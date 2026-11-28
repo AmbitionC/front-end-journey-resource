@@ -354,14 +354,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 22,
+            "heat": 23,
             "currRank": 5,
             "updatedAt": "2026-10-14",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "上下文工程决定模型此刻能看到哪些指令、工具、历史、记忆和检索证据。按任务与预算选择内容，保留来源与权限，压缩后做回归；提供更多文本并不自动让回答更可靠。"
             },
-            "interviewCount": 16,
+            "interviewCount": 17,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1380,14 +1380,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 30,
+            "heat": 31,
             "currRank": 5,
             "updatedAt": "2026-07-14",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "智能体围绕目标感知、行动并读取结果，模型只是可能的决策组件。用PEAS界定绩效、环境、执行器和观察，循环还需状态、权限、预算与终止条件；路径固定时普通工作流也可能更可靠。"
             },
-            "interviewCount": 24,
+            "interviewCount": 25,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1476,14 +1476,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 20,
+            "heat": 21,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 10,
             "quickRead": {
               "text": "ReAct 交替选择行动、执行工具与观察结果，直到满足终止条件。它与 React UI 库不同；模型决定动作后仍由宿主校验权限、预算和结果，循环不能无限继续。"
             },
-            "interviewCount": 10,
+            "interviewCount": 11,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1615,6 +1615,22 @@
             }
           },
           {
+            "label": "任务规划、分解与动态重规划",
+            "key": "agent-planning",
+            "isLeaf": true,
+            "filePath": "llm/agent",
+            "contentStatus": "published",
+            "heat": 14,
+            "currRank": 5,
+            "updatedAt": "2026-07-16",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "可靠规划先固定目标、约束与完成证据，再用依赖和状态组织任务，观察经过校验的结果后有限重规划。已完成副作用、授权与预算不能被新计划悄悄改写。"
+            },
+            "interviewCount": 8,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "Subagent 子智能体设计",
             "key": "agent-subagents",
             "isLeaf": true,
@@ -1626,22 +1642,6 @@
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "子智能体承担边界清楚的子任务，拥有必要上下文、工具与预算，向父任务返回可验证结果。职责拆分不自动提升质量，重复工作、共享写入与失败归并需要治理。Deep Agents 使用隔离子任务与文件上下文，规划能力依版本配置，归并与授权仍由宿主负责。"
-            },
-            "interviewCount": 7,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "任务规划、分解与动态重规划",
-            "key": "agent-planning",
-            "isLeaf": true,
-            "filePath": "llm/agent",
-            "contentStatus": "published",
-            "heat": 13,
-            "currRank": 5,
-            "updatedAt": "2026-07-16",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "可靠规划先固定目标、约束与完成证据，再用依赖和状态组织任务，观察经过校验的结果后有限重规划。已完成副作用、授权与预算不能被新计划悄悄改写。"
             },
             "interviewCount": 7,
             "interviewCountBasis": "verified-public-posts"
@@ -2729,13 +2729,13 @@
             "isLeaf": true,
             "filePath": "backend/java",
             "contentStatus": "published",
-            "updatedAt": "2026-11-12",
+            "updatedAt": "2026-11-28",
             "quickRead": {
-              "text": "ThreadPoolExecutor 的核心数、最大数、队列和拒绝策略共同决定容量：核心数不足先建线程，否则优先排队，队列满才扩容。拆分业务池仍需限制总资源并确认 RPC 回调的执行位置；动态改参数与替换池不同，shutdown 仅发起关闭，shutdownNow 仅尽力中断，须观察任务实际结束与终止状态。"
+              "text": "ThreadPoolExecutor 先核心线程、后排队、队列满再扩容，关闭或饱和进入拒绝协议。execute 返回 void，submit 返回 Future；默认 submit 包装任务后仍走 execute，任务失败须检查 Future，关闭和资源回收另有完成边界。"
             },
             "interviewBaseHeat": 0,
-            "interviewCount": 11,
-            "heat": 11,
+            "interviewCount": 12,
+            "heat": 12,
             "currRank": 5,
             "interviewCountBasis": "verified-public-posts"
           },
@@ -2744,13 +2744,13 @@
             "key": "java-runtime-memory",
             "isLeaf": true,
             "filePath": "backend/java",
-            "updatedAt": "2026-11-21",
+            "updatedAt": "2026-11-28",
             "quickRead": {
-              "text": "JVM 问题先区分运行时数据区与 Java 内存模型，并按资源区域定位 OOM。类加载再区分加载、链接和初始化：父委派是 ClassLoader 默认策略，类身份由二进制名称与定义加载器共同确定，读到 class 文件不等于执行了静态初始化。"
+              "text": "先区分运行时数据区与 JMM，再按资源定位 OOM。volatile 用 happens-before 约束读写，JVM在目标硬件上落实优化和排序；C1后端随架构不同，OS调度不替代同步，每次访问不要求系统调用。"
             },
             "interviewBaseHeat": 0,
-            "interviewCount": 11,
-            "heat": 11,
+            "interviewCount": 12,
+            "heat": 12,
             "currRank": 5,
             "interviewCountBasis": "verified-public-posts"
           },
@@ -2994,6 +2994,21 @@
             "updatedAt": "2026-10-31"
           },
           {
+            "key": "java-collections",
+            "label": "Java 集合：接口分类与选型",
+            "isLeaf": true,
+            "filePath": "backend/java",
+            "interviewBaseHeat": 0,
+            "updatedAt": "2026-11-28",
+            "quickRead": {
+              "text": "集合先按序列、成员、队列或键值映射选接口；Map 不继承 Collection。自定义对象排序用 Comparable 定义自然顺序，或给 List.sort 传 Comparator；复合键、null、稳定性与可修改性须明确。"
+            },
+            "interviewCount": 2,
+            "heat": 2,
+            "currRank": 2,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "请求上下文与洋葱模型",
             "key": "koa-middleware",
             "isLeaf": true,
@@ -3037,21 +3052,6 @@
             "heat": 1,
             "currRank": 1,
             "updatedAt": "2026-10-31"
-          },
-          {
-            "key": "java-collections",
-            "label": "Java 集合：接口分类与选型",
-            "isLeaf": true,
-            "filePath": "backend/java",
-            "interviewBaseHeat": 0,
-            "updatedAt": "2026-11-06",
-            "quickRead": {
-              "text": "先按序列、成员、待处理元素或键值映射选择接口，再检查遍历顺序、可修改性和并发约束；Map 不继承 Collection。"
-            },
-            "interviewCount": 1,
-            "heat": 1,
-            "currRank": 1,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "key": "java-aqs-reentrant-lock",
@@ -3118,6 +3118,51 @@
             "heat": 1,
             "interviewCount": 1,
             "currRank": 1
+          },
+          {
+            "label": "Java Lambda 与函数式接口",
+            "key": "java-functional-interfaces",
+            "isLeaf": true,
+            "filePath": "backend/java",
+            "interviewBaseHeat": 0,
+            "heat": 1,
+            "currRank": 1,
+            "contentStatus": "published",
+            "quickRead": {
+              "text": "lambda 的目标是上下文要求的函数式接口，排序可用 Comparator，任务可用 Runnable。SAM 看抽象函数合同；求值取得实现接口的对象引用，调用接口方法才执行函数体，不保证每次分配新对象。"
+            },
+            "updatedAt": "2026-11-28",
+            "interviewCount": 1
+          },
+          {
+            "label": "Java 多态与动态分派",
+            "key": "java-polymorphism-dispatch",
+            "isLeaf": true,
+            "filePath": "backend/java",
+            "interviewBaseHeat": 0,
+            "heat": 1,
+            "currRank": 1,
+            "contentStatus": "published",
+            "quickRead": {
+              "text": "编译期按引用类型确定调用合同，运行期按实际接收对象选择合法重写；没有重写可执行继承实现。重载、static、private 与 super 各有规则，分派表不是语言规定的固定布局。"
+            },
+            "updatedAt": "2026-11-28",
+            "interviewCount": 1
+          },
+          {
+            "label": "策略模式与模板方法：控制权与扩展点",
+            "key": "strategy-template-method",
+            "isLeaf": true,
+            "filePath": "backend/framework",
+            "interviewBaseHeat": 0,
+            "heat": 1,
+            "currRank": 1,
+            "contentStatus": "published",
+            "quickRead": {
+              "text": "策略把可替换算法放到协作对象，由上下文委派；模板方法在基类保留流程骨架，让子类补充受控步骤。组合与继承各有替换成本，两者可组合，是否适合先看真实变化点。"
+            },
+            "updatedAt": "2026-11-28",
+            "interviewCount": 1
           }
         ]
       },
@@ -3324,14 +3369,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 41,
+            "heat": 42,
             "currRank": 5,
-            "updatedAt": "2026-10-31",
+            "updatedAt": "2026-11-28",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "Cache-aside 以数据库为权威，读缓存未命中后回填，写数据库后失效缓存。TTL、失效通知和并发请求合并分别约束旧值、传播与负载，却不能保证跨层强一致或阻止旧请求回填；关键决策仍须在权威数据上校验，并设计失效失败的恢复路径。"
+              "text": "以数据库为权威管理缓存失效和旧值窗口；TTL过期与容量淘汰不同。Redis近似LRU/LFU按候选采样选择，LFU概率计数与时间衰减只是估计热度，不能当业务精确次数。"
             },
-            "interviewCount": 31,
+            "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3356,14 +3401,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 20,
+            "heat": 21,
             "currRank": 5,
-            "updatedAt": "2026-10-16",
+            "updatedAt": "2026-11-28",
             "interviewBaseHeat": 1,
             "quickRead": {
-              "text": "事务定义提交与隔离边界。InnoDB 普通一致性读用 ReadView 与 undo 选择可见版本，锁定读与写语句另按当前数据和锁规则处理；锁范围取决于索引、条件与隔离级别。持久化、错误回滚和跨系统幂等都要说明具体配置与失败边界。"
+              "text": "事务定义提交/回滚与隔离边界；MVCC用ReadView和undo选可见版本，锁协调冲突。日志生成、写入与持久化有别，启用binlog时需按配置协调prepare、binlog和引擎commit，不能编三类日志无条件落盘全序。"
             },
-            "interviewCount": 19,
+            "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4349,14 +4394,14 @@
             "isLeaf": true,
             "filePath": "network/tcpIp",
             "contentStatus": "published",
-            "heat": 22,
+            "heat": 23,
             "currRank": 5,
-            "updatedAt": "2026-10-31",
+            "updatedAt": "2026-11-28",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "TCP 建连、关闭、状态与拥塞控制各有合同，经典握手和挥手不是 TLS 握手。丢失后的重传与窗口调整依算法和信号决定，不能认为窗口始终翻倍或所有错误同样恢复。"
+              "text": "从状态机理解建连与关闭：末ACK丢失时LAST-ACK端重传FIN，TIME-WAIT端再次ACK并重启2MSL。"
             },
-            "interviewCount": 12,
+            "interviewCount": 13,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4397,14 +4442,14 @@
             "isLeaf": true,
             "filePath": "cs/os",
             "contentStatus": "published",
-            "heat": 14,
+            "heat": 15,
             "currRank": 5,
-            "updatedAt": "2026-11-17",
+            "updatedAt": "2026-11-28",
             "interviewBaseHeat": 1,
             "quickRead": {
-              "text": "线程同步的核心是为共享可变状态建立一致的访问协议。区分互斥、条件等待、许可计数、原子更新与公平性；实现读写锁时先约定等待原语和读写策略，比较 synchronized 与 volatile 时分清互斥及可见性，解释 HotSpot 锁实现时注明 JDK 版本。"
+              "text": "同步先区分互斥、可见性、等待和公平。实例 synchronized 锁 this，静态同步锁声明类 Class 对象；HotSpot 锁状态、持有者与等待记录随 JDK 和锁模式变化，不能把线程ID固定塞进对象头。"
             },
-            "interviewCount": 13,
+            "interviewCount": 14,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4413,14 +4458,14 @@
             "isLeaf": true,
             "filePath": "network/tcpIp",
             "contentStatus": "published",
-            "heat": 13,
+            "heat": 14,
             "currRank": 5,
             "updatedAt": "2026-07-18",
             "interviewBaseHeat": 10,
             "quickRead": {
               "text": "TCP 提供有序可靠字节流，UDP 提供数据报；QUIC 在 UDP 上自行实现可靠流、恢复与拥塞控制。HTTP/2 的 TCP 丢包可阻塞后续字节交付，QUIC 独立流仍共享部分连接资源。"
             },
-            "interviewCount": 3,
+            "interviewCount": 4,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4453,6 +4498,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "内存、虚拟内存与分页",
+            "key": "os-virtual-memory",
+            "isLeaf": true,
+            "filePath": "cs/os",
+            "contentStatus": "published",
+            "heat": 6,
+            "currRank": 4,
+            "updatedAt": "2026-11-28",
+            "interviewBaseHeat": 1,
+            "interviewCount": 5,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "虚拟地址空间不等于物理驻留；超额申请要看准入、回收、swap和OOM，缺页不保证可恢复。"
+            }
+          },
+          {
             "label": "死锁、检测与避免",
             "key": "os-deadlock",
             "isLeaf": true,
@@ -4467,22 +4528,6 @@
             "interviewBaseHeat": 1,
             "interviewCount": 4,
             "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "内存、虚拟内存与分页",
-            "key": "os-virtual-memory",
-            "isLeaf": true,
-            "filePath": "cs/os",
-            "contentStatus": "published",
-            "heat": 5,
-            "currRank": 4,
-            "updatedAt": "2026-11-04",
-            "interviewBaseHeat": 1,
-            "interviewCount": 4,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "虚拟内存负责地址映射和访问保护，不能承诺无限容量。分配器碎片、page fault、回收等待、swap与OOM要分层诊断；文件Page Cache的脏页写回、映射同步和fsync持久化确认也不是同一件事。WAL以日志先持久化和恢复链完整为前提，不能修复所有I/O故障。"
-            }
           },
           {
             "label": "垃圾回收：可达性、标记与生命周期",
@@ -4521,12 +4566,15 @@
             "isLeaf": true,
             "filePath": "cs/os",
             "contentStatus": "published",
-            "heat": 1,
-            "currRank": 1,
-            "updatedAt": "2026-08-29",
+            "heat": 2,
+            "currRank": 2,
+            "updatedAt": "2026-11-28",
             "interviewBaseHeat": 0,
-            "interviewCount": 1,
-            "interviewCountBasis": "verified-public-posts"
+            "interviewCount": 2,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "用read(fd,buf,count)理解受控入口、描述符定位、数据返回与机器现场恢复；特权切换不等于线程切换。"
+            }
           },
           {
             "label": "C 对象的存储期与生命周期",

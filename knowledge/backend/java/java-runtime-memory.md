@@ -25,6 +25,39 @@
 
 HotSpot 的元空间是实现类元数据的一种机制，不能把“方法区”这个规范概念与某一实现名称完全等同。堆使用量也不等于 RSS；映射、保留与实际提交内存须分别理解。
 
+## volatile 怎样从 JMM 落到 JVM 和硬件
+
+先用发布例子确定要实现的语义，而不是先背“刷新缓存”。假设只运行一个写线程和一个读线程，初值 `data=0`、`ready=false`，只有写线程写它们，写入后不再修改；以下为 Java 21 语义推演，并非本机执行记录：
+
+```java
+int data;
+volatile boolean ready;
+
+// 写线程
+data = 42;
+ready = true;
+
+// 读线程
+if (ready) {
+    use(data); // 这些条件下，进入分支后可观察到发布前写入的 42
+}
+```
+
+写线程中 `data=42` 在 volatile 写之前；读线程读到发布的 ready 后，再读取 data。程序顺序与同一 volatile 的写读同步边一起形成 happens-before，解释了普通字段为何也能安全地随该标记发布。若增加后续无同步写者、读另一份标记或在读标记之前就使用 data，必须重新分析；volatile 引用不自动同步对象的一切后续修改。[JLS 21 §17.4.4–17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
+
+| 层次 | 负责什么 | 不能混成什么 |
+|---|---|---|
+| JMM 规范 | 限定同步顺序、happens-before 和允许的读值 | 一块叫“主内存”的物理区域 |
+| 编译器与 JVM | 约束优化，识别 volatile 访问并生成满足合同的代码 | 每次都机械插入同一组指令 |
+| 目标处理器 | 按其内存顺序模型执行访问与所需排序机制 | 只凭缓存一致性协议就解释完整 JMM |
+| 操作系统 | 提供线程运行、地址空间和调度等运行基础 | 每次 volatile 访问都调系统调用或靠切换线程刷新全部变量 |
+
+具体实现必须固定版本与编译路径。例如 **OpenJDK 21 GA HotSpot C1** 的 `do_LoadField/do_StoreField` 识别 volatile 字段，以 `MO_SEQ_CST` 装饰相应访问后交给后端处理。这说明字段语义沿编译管线传递，不表示所有后端最终输出完全相同的机器码。[C1 LIRGenerator 源码](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/c1/c1_LIRGenerator.cpp)
+
+同一版本的 x86 C1 汇编器中，`membar_acquire`、`membar_release` 不额外输出栅栏，而 StoreLoad 屏障调用目标汇编器的 `membar`；AArch64 后端则有不同的屏障映射。**空的后端函数不等于 volatile 没有语义**：还要考虑此前优化约束、访问代码与硬件已有顺序保证。这只是源码层面的实现对照，不是本环境生成的反汇编，也不推广到 C2、所有 CPU 或未来版本。[x86 C1](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/cpu/x86/c1_LIRAssembler_x86.cpp)、[AArch64 C1](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/cpu/aarch64/c1_LIRAssembler_aarch64.cpp)
+
+由这些用户态代码生成路径可知，volatile 的普通访问不要求每次进入内核；这是对实现路径的推断。操作系统让线程获得执行机会，不能替代正确同步；线程一直未获调度时，volatile 也不会让它自动运行或保证忙等及时结束。若追问某次访问到底是哪条 CPU 指令，应给出目标 JDK、架构、编译级别和对应反汇编后再回答。
+
 ## JDK 8 到元空间：改的是实现，不是全部共享区
 
 “共享区在 JDK 8 之后变成元空间”混合了规范区域和 HotSpot 实现。准确说法是：JDK 8 的 HotSpot 移除了永久代，把类元数据改在本地内存中分配；Java 堆仍然存在，方法区这个规范概念也没有消失。[JEP 122](https://openjdk.org/jeps/122)的目标是移除永久代及其容量调优需求，而非让所有共享数据搬进元空间；它明确把减少类元数据内存列为非目标。
@@ -154,6 +187,7 @@ Java 有垃圾回收，为什么仍会出现内存泄漏？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [腾讯云智二面：Spring、Java 内存模型与 IO 多路复用](../../../interview/tencent/ai/tencent-ai-32.md)
 - [字节 Agent：幻觉、任务恢复与 Java 基础](../../../interview/bytedance/base/bytedance-base-50.md)
 - [阿里 Java 研发一面：Agent 协作、Kafka 与 Redis](../../../interview/alibaba/ai/alibaba-ai-33.md)
@@ -168,6 +202,12 @@ Java 有垃圾回收，为什么仍会出现内存泄漏？
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+本批 volatile 实现层次补充固定到 OpenJDK 21 GA 的 C1 源码；下列链接用于核对编译路径，不是性能测试结果。
+
+- [OpenJDK 21 GA：C1 对 volatile 字段访问的语义标记](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/c1/c1_LIRGenerator.cpp)
+- [OpenJDK 21 GA：x86 C1 的屏障生成](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/cpu/x86/c1_LIRAssembler_x86.cpp)
+- [OpenJDK 21 GA：AArch64 C1 的屏障生成](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/cpu/aarch64/c1_LIRAssembler_aarch64.cpp)
 
 原有区域与诊断说明采用 Java 21；程序计数器、本地方法栈、可达性及 JMM 的补充分别按下列 Java 8/17 规范核对。永久代迁移依据 JEP 122，运行版本检查依据 JDK 17 迁移指南；HotSpot 细节不代表所有 JVM。
 

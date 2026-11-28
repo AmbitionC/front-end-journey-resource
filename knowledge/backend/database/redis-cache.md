@@ -307,6 +307,41 @@ TTL 决定一个 key 到何时不再有效；物理清理不意味着为每个 k
 
 内存淘汰则是在配置的容量压力与 `maxmemory-policy` 下选择牺牲对象，可能处理尚未到 TTL 的 key；它不等同于过期扫描。排查时分别看逻辑有效期、实际访问与过期清理、内存水位和淘汰策略。业务优惠券截止时间等权威规则仍应在使用时校验，不能用 Redis 清理事件代替业务到期判断。
 
+## 内存不够时：候选集合与淘汰算法分开回答
+
+先确认 `maxmemory`、当前内存与是否允许丢掉缓存，再选择候选键集合。`allkeys-*` 从全部键选；`volatile-*` 只从设置了过期时间的键选，若没有这样的候选，会表现得像 `noeviction`。`noeviction` 不主动牺牲键，无法接纳需要更多内存的写入时返回错误，读现有数据仍可继续；它不是自动扩容。[Redis key eviction](https://redis.io/docs/latest/develop/reference/eviction/)
+
+| 策略族 | 用什么判断牺牲对象 | 适用边界 |
+|---|---|---|
+| `allkeys-lru` / `volatile-lru` | 近似最近最少使用 | 能适应近期热点，但顺序扫描可能挤掉常用键 |
+| `allkeys-lfu` / `volatile-lfu` | 近似访问频率，结合衰减 | 热点稳定时可评估；旧热点若不衰减会长期占位 |
+| `allkeys-random` / `volatile-random` | 随机候选 | 不维护精细热度，命中效果取决于负载 |
+| `volatile-ttl` | 候选中剩余 TTL | TTL 表达业务可牺牲顺序时才有意义 |
+| `noeviction` | 不淘汰，容量不足时拒绝相应写入 | 调用方必须处理错误和容量告警 |
+
+这是便于解释常见策略的分组，并非所有 Redis 版本的完整枚举。下文实现固定为 **Redis 7.2.7**；滚动文档中的后来新增策略不代表原面试环境。
+
+### LRU、LFU 都有预测失误和维护成本
+
+精确 LRU 要维护访问顺序；Redis 用抽样与候选池近似选择，增大 `maxmemory-samples` 会增加选样工作，是否改善命中需测量。纯 LFU 只积累历史次数会让过去的热点难以下降，还会遇到计数溢出、维护成本与新键冷启动；Redis 因此采用有上限的概率分值、时间衰减与候选采样。LRU 看“最近”，LFU 更关注“近期频率”，两者都不能预知未来请求，也没有所有负载通用的最优策略。
+
+### Redis LFU 的分值为什么不能当精确业务计数
+
+在 [Redis 7.2.7 的 `evict.c`](https://raw.githubusercontent.com/redis/redis/7.2.7/src/evict.c) 中，对象原有的 24 位 `lru` 元数据在 LFU 模式复用为 **16 位时间信息 + 8 位频率分值**。新对象的初始分值常量是 5；计数到 255 饱和。`LFULogIncr` 使用概率递增，设当前分值为 $c$、配置 `lfu-log-factor` 为 $f$，未饱和时的递增概率为：
+
+$$
+p = \frac{1}{\max(c-5,0)\,f+1}
+$$
+
+例如 $c=10,f=10$ 时，下一次可计数访问触发加一的概率是 $1/51$，不是每次都增加一。这是依据源码公式的教学计算，未运行随机实验，不能从分值 10 反推出真实访问总数。
+
+![Redis 7.2.7 LFU复用24位元数据，按时间衰减频率分值，再概率递增；淘汰时在抽样候选中比较估计分值，而非精确访问次数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/redis-cache-lfu-estimate-v1.dark.png)
+*图：访问历史被压缩成有限分值；衰减、概率递增和候选采样分别控制旧热点、计数尺度和搜索成本。*
+
+`LFUDecrAndReturn` 按已过去的衰减周期数减少分值，最低为 0；`lfu-decay-time=0` 时关闭衰减。核对这一固定版本要读函数体：附近旧注释仍有“减半”描述，但实际代码是按周期数做饱和减法，不能把注释当现行实现。元数据更新时间与分值发生在实现规定的访问路径，候选评估也会计算衰减，不是为每个 key 创建独立定时器。[同版本 `server.h` 的对象字段与初始常量](https://raw.githubusercontent.com/redis/redis/7.2.7/src/server.h)
+
+增大 `lfu-log-factor` 会降低高分时继续递增的概率，延后饱和，同时降低低访问量间的区分度；缩短衰减周期能更快忘掉旧热点，也可能损失对间歇热点的保护。调参要同时观察命中率、`evicted_keys`、拒绝写入、CPU和尾延迟，按真实工作负载比较，不能保证命中或性能固定提升。LFU 的目标是低成本估计淘汰价值，并不保证精确次数；审计、计费等精确统计应采用另行设计的计数与持久化合同，不能读取 LFU 分值替代。
+
 ## 布隆过滤器重建：覆盖未确认时，阴性结果也不能拒绝
 
 [Redis 的布隆过滤器说明](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)解释了近似成员判断与容量、误判率的关系。这里的假阳性率以**实际不在集合中的查询**为分母，不能理解成“所有肯定回答中错误的比例”。标准布隆过滤器无假阴性的性质还依赖：本应存在的元素确实已按同一规则加入当前过滤器。
@@ -353,6 +388,7 @@ Redis 里的 key 已删除，进程内 L1 缓存却还是旧值。原因可能�
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [字节 AI 应用一、二面：MySQL、Redis 与编程基础](../../../interview/bytedance/base/bytedance-base-36.md)
 - [百度网盘后端二面：图生图工作流、任务管理与缓存一致性](../../../interview/baidu/ai/baidu-ai-5.md)
 - [蚂蚁后端一面：多级缓存、库存容灾与消息选型](../../../interview/antfin/base/antfin-base-1.md)
@@ -398,3 +434,6 @@ Redis 滚动文档，核验于 2026-10-02。本文配置、客户端片段与协
 - [Redis：Distributed locks（有限租约与安全释放）](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)
 - [Redis：Replication（异步复制边界）](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
 - [Redis：BF.RESERVE（容量、误判率与哈希数量）](https://redis.io/docs/latest/commands/bf.reserve/)
+
+- [Redis 7.2.7：LFU 函数与候选选择](https://raw.githubusercontent.com/redis/redis/7.2.7/src/evict.c)
+- [Redis 7.2.7：对象元数据与 LFU 初值](https://raw.githubusercontent.com/redis/redis/7.2.7/src/server.h)

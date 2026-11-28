@@ -117,6 +117,28 @@ sem_post(&sem);          // 归还
 
 信号量还需正确实现“检查并消耗许可”、归还许可、等待与唤醒、取消等状态转换。仅让许可计数可见，不能防止两个线程同时消费同一个许可。以 [Java 25 AbstractQueuedSynchronizer](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/AbstractQueuedSynchronizer.html)这一同步框架为例，`getState/setState` 有 volatile 读写语义，而 `compareAndSetState` 提供原子条件更新，框架另负责排队与阻塞机制。这里用它说明原子状态更新与等待协议的分工，不把特定 Semaphore 内部算法当作所有版本的公共 API 保证；公平性、释放数量和中断仍按所用 Semaphore 合同核对。
 
+### Class 锁也是对象，但不是业务类的普通实例
+
+假设 `Account` 声明实例同步方法 `change` 和静态同步方法 `reset`：`a.change()` 获取 a 的 monitor，`b.change()` 获取 b 的 monitor；只有 a、b 是同一对象时，这两次调用才因同一把锁互斥。`Account.reset()` 获取表示声明类的 `Account.class` 对象的 monitor。这个对象是 `java.lang.Class` 的实例，不需要先执行 `new Account()`；它也不是任意一个 Account 对象。静态同步方法与 `synchronized(Account.class)` 可以使用同一 monitor，而 `synchronized(a)` 属于另一锁身份。[JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1)
+
+因此，“类锁”和“对象锁”只是便于口述的简称，类锁并非没有对象的全局魔法锁。[Class 官方 API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html)明确 Class 实例表示运行中的类或接口，其创建由 VM 管理。不同类身份还要区分类加载器；不能仅凭同名字符串推断锁相同。互斥的单位是 monitor 身份，既不是方法名，也不是该方法访问的某个字段。
+
+### 锁标记放哪里：状态、所有者与等待者分开看
+
+语言规范只要求每个对象关联 monitor、同一时刻至多一个线程持有它并允许重入；**不规定对象头位数，也不要求线程 ID 永远存进对象头**。回答“实例已被当前线程持有的标记在哪里”时，应先交代使用的 VM、JDK 和锁模式，再解释状态位如何与持有者记录配合。
+
+以 **OpenJDK 25 GA HotSpot 的 `LM_LIGHTWEIGHT` 路径**为例，`markWord` 的锁位可表示未锁定、快锁定和 monitor 等状态；快锁路径用 CAS 尝试把对象头改成快锁定状态，成功后把对象记入当前线程的 `LockStack`。这时对象头中的“已锁定”状态与线程侧的对象记录是两件事，不能读到锁位就直接推导出一个固定线程指针。[markWord.hpp](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/oops/markWord.hpp)、[LightweightSynchronizer::fast_lock_try_enter](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/runtime/lightweightSynchronizer.cpp)与[LockStack](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/runtime/lockStack.hpp)共同支持这条实现路径。
+
+| 同一版本中的实现路径 | 应分别查找的信息 |
+|---|---|
+| `LM_LEGACY` 栈锁 | 对象头可编码指向栈上锁记录的指针，不能与新快锁布局等同 |
+| `LM_LIGHTWEIGHT` 快锁 | 对象头锁状态，加上当前线程的 LockStack 记录 |
+| 膨胀后的 ObjectMonitor | monitor 维护所有者、重入和竞争/等待协议；对象与 monitor 的关联方式还受 UseObjectMonitorTable 影响 |
+
+`UseObjectMonitorTable=false` 时，对象头可编码 monitor 指针；为 true 时，源码把相应关联放到表中，不能一概说“膨胀后对象头一定保存 ObjectMonitor 地址”。紧凑对象头也有单独布局。这些都是上述 **25 GA** 源码中的条件，不是所有 JVM 或所有 JDK 的通用物理布局。
+
+互斥来自原子的所有权竞争与完整释放/等待协议，而非单独一个布尔标记。快锁路径只有成功 CAS 的竞争者取得本次权限；已有持有者重入与其他线程竞争走各自分支。膨胀路径中，ObjectMonitor 用原子操作竞争所有者，并处理重入、排队、唤醒等；被唤醒的线程仍须取得所有权才可进入。可核对 [ObjectMonitor 的所有者不变量和进入路径](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/runtime/objectMonitor.cpp)。普通 Java 字段写成 `locked=true` 无法替代这些步骤；锁本身也不承诺 FIFO 公平。
+
 ## HotSpot 的“锁升级”：版本和触发条件先于术语
 
 偏向锁、栈锁、轻量锁和 `ObjectMonitor` 是虚拟机的实现策略，不是 JLS 为 synchronized 规定的四段固定流程。口述前先确认 JDK 版本、虚拟机和相关启动选项，再说明在该实现中如何从低竞争快路径进入需要更多协调的路径。
@@ -385,6 +407,7 @@ graph LR
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [字节 AI 应用一、二面：MySQL、Redis 与编程基础](../../../interview/bytedance/base/bytedance-base-36.md)
 - [美团小象超市后端一面：写时复制、并发与消息](../../../interview/meituan/base/meituan-base-1.md)
 - [字节 Agent 开发一面：RAG、AI Coding 与高并发系统（2026 年 8 月）](../../../interview/bytedance/base/bytedance-base-14.md)
@@ -402,6 +425,11 @@ graph LR
 
 ## 参考资料
 
+- [JLS 21：实例同步、静态同步与对象 monitor](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1)
+- [Java SE 21：Class 对象表示的类型与 VM 创建机制](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html)
+- [OpenJDK 25 GA：markWord 的锁位及不同锁模式布局](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/oops/markWord.hpp)
+- [OpenJDK 25 GA：LockStack 的线程侧对象记录](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/runtime/lockStack.hpp)
+- [OpenJDK 25 GA：ObjectMonitor 所有权与竞争协议](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/runtime/objectMonitor.cpp)
 - [POSIX pthread_mutex_lock](https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html)
 - [MySQL 8.4：条件 UPDATE 的锁与访问范围](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-locks-set.html)（2026-11-17 核验）
 - [Java SE 25：ReentrantReadWriteLock 的公平性与使用条件](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html)（2026-11-17 核验）

@@ -4495,6 +4495,23 @@
             "department": "其他",
             "role": "大模型应用实习",
             "updatedAt": "2026-11-28"
+          },
+          {
+            "label": "美团后端一面：Agent 项目追问、Java 与系统基础",
+            "key": "meituan-base-2",
+            "isLeaf": true,
+            "filePath": "meituan/base",
+            "tags": [
+              "后端",
+              "Java",
+              "Agent",
+              "操作系统",
+              "Redis"
+            ],
+            "contentFormat": "short-qa-v2",
+            "department": "其他",
+            "role": "后端开发",
+            "updatedAt": "2026-11-28"
           }
         ]
       },

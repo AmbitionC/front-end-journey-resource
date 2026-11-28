@@ -40,6 +40,17 @@ TCP 是全双工字节流，两个方向可以独立关闭。主动关闭方发�
 
 `TIME-WAIT` 让主动关闭方在一段时间内保留连接标识：一方面可以重发最后的 ACK，另一方面让网络中的旧重复段过期，避免污染相同四元组的新连接。大量 TIME-WAIT 不应直接通过危险内核参数“消除”，应先确认连接复用、上游 keep-alive、短连接模式和端口预算。
 
+### 最后一个 ACK 丢失：谁重传，谁继续等待
+
+限定为上面的常规关闭：A 主动关闭，B 被动关闭，B 的 FIN 是常画的“第三次挥手”。A 收到该 FIN 后已经进入 `TIME-WAIT`，B 则在 `LAST-ACK` 等待自己的 FIN 被确认。如果 A 发出的最后 ACK 丢失，**先触发重传的是 B：它的 FIN 尚未得到确认，重传计时器到期后会重传 FIN**。A 在 `TIME-WAIT` 收到重复 FIN 后重新发送 ACK，并重新启动 2MSL 等待；B 收到有效的 FIN 确认后进入 `CLOSED`。[RFC 9293 §3.10.7.4：LAST-ACK 与 TIME-WAIT](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.10.7.4)、[§3.10.8：超时](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.10.8)
+
+![A 主动关闭并处于 TIME-WAIT，B 被动关闭并处于 LAST-ACK；最后 ACK 丢失后，B 超时重传未获确认的 FIN，A 收到重复 FIN 后再次 ACK 并重启 2MSL，B 收到确认后关闭](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/tcp-final-ack-loss-v1.dark.png)
+*图：沿时间向下读，重传 FIN 的是 B，响应重复 FIN 并重启 TIME-WAIT 计时的是 A；图中省略了已经完成的前两次挥手。*
+
+因此，“是不是重发第三次挥手”在这个四报文示意中可以答“是，B 重传未获确认的 FIN”；准确对象是 **FIN 及其序列号**，不是固定编号的第三个数据包。ACK 本身不占用序列号，纯 ACK 不作为等待确认的报文按自己的重传定时器周期重发；此处 A 的再次 ACK 是对重复 FIN 的响应。如果 FIN 或再次发送的 ACK 继续丢失，仍要依状态机和重传/用户超时处理，不能保证网络永久不可达时最终一定正常关闭。
+
+### RST 与有序关闭的区别
+
 RST 表示连接被拒绝、状态不存在或需要异常复位。对于落在接收窗口内的可疑 RST/SYN，[RFC 5961](https://www.rfc-editor.org/rfc/rfc5961.html)引入 challenge ACK 等加固建议，降低盲注入直接终止连接的风险。RST 与 FIN 的区别是：FIN 参与有序关闭，RST 通常立即中止并丢弃未完成语义。
 
 ## 对端突然掉电时，本端为什么不会立刻断开
@@ -128,6 +139,7 @@ TCP 关闭连接一定要发四个报文吗？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [字节全栈一二面：调度器、流式恢复与浏览器网络](../../../interview/bytedance/base/bytedance-base-53.md)
 - [腾讯云智二面：Spring、Java 内存模型与 IO 多路复用](../../../interview/tencent/ai/tencent-ai-32.md)
 - [阿里云 SRE 运维开发一面：部署、网络与最大拼接数](../../../interview/alibaba/ai/alibaba-ai-20.md)

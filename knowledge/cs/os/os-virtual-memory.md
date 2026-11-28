@@ -190,14 +190,14 @@ Linux `write` 成功不等于数据已经提交到磁盘，错误也可能延迟
 
 ### 高频考点题 2：缺页
 
-访问一个尚未调入物理内存的页面，会发生什么？
+访问一个属于合法映射、允许当前访问，且内核能够补齐的尚未驻留页面，会发生什么？
 
 - A. 程序立即崩溃
 - B. 返回全零数据
 - C. 缺页异常，调入后重试
 - D. CPU 自动跳过这条指令继续执行
 
-**答案：C。** 只有访问非法地址时才会变成段错误。
+**答案：C。** 在题设可修复的条件下，内核补齐映射后重试原指令。一般的 page fault 也可能来自权限错误或写时复制；若地址/权限不合法或后备资源、I/O 等条件不满足，可能收到信号或遇到 OOM，不能承诺所有缺页都可恢复。
 
 ### 高频考点题 3：内存碎片
 
@@ -213,6 +213,7 @@ Linux `write` 成功不等于数据已经提交到磁盘，错误也可能延迟
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [美团小象超市后端一面：写时复制、并发与消息](../../../interview/meituan/base/meituan-base-1.md)
 - [阿里云 Agent Infra 一面：SGX、吞吐与日志写入](../../../interview/alibaba/ai/alibaba-ai-8.md)
 - [腾讯 CDG 金融科技二面：Agent 评估、协程与存储基础](../../../interview/tencent/ai/tencent-ai-29.md)

@@ -60,6 +60,37 @@ InnoDB 聚簇索引记录包含 `DB_TRX_ID`（最近修改事务）和 `DB_ROLL_
 
 三类日志职责不同。提交需要协调存储引擎与 binlog 的状态，但 MySQL 内部 redo/binlog 协调不等于应用自动获得任意外部系统的分布式事务。[Redo Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-redo-log.html)、[Binary Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/binary-log.html)
 
+## 提交时三类日志的顺序：先区分生成、写入与持久化
+
+“三份日志按什么顺序落盘”不是一个脱离前提的全序问题。对普通持久表的修改，undo 在修改过程中形成，其页变更也受 InnoDB redo 保护；用户临时表的相关 undo 不写 redo，不能把两者混同；redo 随引擎修改产生，脏数据页按检查点等机制写回，不必等每次提交把所有数据页刷完。binlog 事件先在事务相关缓冲中组织，提交时由 Server 层与存储引擎协调。一次内存追加、写进操作系统缓存、`fsync` 要求持久化是三个动作，不能都叫“落盘”。[Undo Logs](https://dev.mysql.com/doc/refman/8.4/en/innodb-undo-logs.html)、[Redo Log](https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html)
+
+对启用 binlog 的普通 InnoDB 事务，在日志与存储正常、持久化配置为 `innodb_flush_log_at_trx_commit=1`、`sync_binlog=1` 的前提下，可先用下面的内部协调过程解释：
+
+1. 引擎进入 prepare，为崩溃恢复保留能够继续完成事务的信息；此时不是已向客户端承诺最终提交。
+2. Server 写出 binlog 并按配置同步，再完成引擎 commit。这是提交阶段的协调次序，不能倒推成所有 undo、redo 字节都只在这一刻一次性产生。
+3. 崩溃恢复检查已 prepare 的事务和有效 binlog 中的事务标识，对应决定完成或撤回；这不是“看到任意 redo 就一律提交”。[MySQL 8.4 Binary Log](https://dev.mysql.com/doc/refman/8.4/en/binary-log.html)
+
+![启用binlog且双1配置的普通InnoDB事务，在执行阶段生成undo和redo，再经prepare、binlog写入同步和引擎commit；脏数据页不必在提交前全部写回](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/db-transaction-lock-commit-coordination-v1.dark.png)
+*图：按执行与提交两个阶段阅读；prepare 与最终 commit 分开，数据页写回不与提交日志逐条绑定。*
+
+### 两个参数分别控制什么
+
+| 配置 | 写入、同步的基本含义 | 故障边界 |
+|---|---|---|
+| `innodb_flush_log_at_trx_commit=1` | 每次提交要求写入并同步 InnoDB 日志 | 依赖操作系统与存储正确履行持久化 |
+| 值为 `2` | 每次提交写日志，通常周期性同步 | 操作系统故障或断电可能丢掉未同步部分 |
+| 值为 `0` | 通常周期性写日志并同步 | 进程故障也可能丢掉尚在内存的部分 |
+| `sync_binlog=1` | 提交前同步当前 binlog 提交组 | 同步组可能有多笔事务，并非每笔单独一次 fsync |
+| 值为 `0` / `N>1` | 不主动按提交组同步 / 累积 N 组再同步 | 已返回提交的事务可能尚未持久化到 binlog |
+
+InnoDB 的周期也受 `innodb_flush_log_at_timeout` 与调度影响，“每秒”不是最多只丢一秒的无条件承诺。双 1 是官方建议的日志一致持久化配置，但存储虚假报告刷盘完成、介质损坏等故障仍须另行考虑。[InnoDB 日志参数](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit)、[sync_binlog](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_sync_binlog)
+
+### Group commit 为什么不等于打乱事务协调
+
+[MySQL 8.4.6 `MYSQL_BIN_LOG::ordered_commit`](https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.6/sql/binlog.cc) 将工作分成 FLUSH、SYNC、COMMIT 等阶段，通过队列领导者为一组事务做批量工作。FLUSH 阶段写出日志与 SYNC 阶段要求持久化仍有区别；组提交减少同步调用，不能解释成“先对所有事务确认成功，日志以后再补”。正常协调仍要满足所选参数和恢复合同。
+
+`binlog_group_commit_sync_delay` 可为组收集增加等待，较大的组可能摊薄同步成本，也会增加延迟，争用还可能降低吞吐；没有通用最优值。这里仅据文档与固定源码说明机制，未运行 MySQL 负载实验，也不假设面试项目实际使用双 1 或某个延迟参数。[组提交参数](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay)
+
 ## 锁的类型体系
 
 <iframe src="https://www.agent-journey.cn/archify/innodb-record-gap-deadlock.html" title="InnoDB 记录锁、间隙锁、插入等待与死锁" width="100%" height="760" loading="lazy"></iframe>
@@ -370,6 +401,7 @@ MySQL 默认 RR 隔离级别下，同一事务里的普通 SELECT 会怎样？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [美团小象超市后端一面：写时复制、并发与消息](../../../interview/meituan/base/meituan-base-1.md)
 - [小红书产品工程师一面：一致性、知识来源与多模态评估](../../../interview/redbook/ai/redbook-ai-6.md)
 - [字节后端与 Agent：运行链路、数据库与网络](../../../interview/bytedance/base/bytedance-base-55.md)
@@ -410,3 +442,6 @@ MySQL 默认 RR 隔离级别下，同一事务里的普通 SELECT 会怎样？
 - [MySQL 8.4：XA Transactions](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/xa.html)
 
 TypeORM 在线文档随项目版本更新；此处将其 API 示例与 0.3.27 固定源码核对分开记录，不将在线文档视为所有版本的行为保证。事务发件箱部分是故障窗口分析与教学设计建议，本文未实现或运行发送器。
+
+- [MySQL 8.4：binlog 持久化与组提交参数](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html)
+- [MySQL 8.4.6：ordered_commit 固定源码](https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.6/sql/binlog.cc)
