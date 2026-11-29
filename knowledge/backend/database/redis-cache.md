@@ -5,6 +5,23 @@
 
 Redis 缓存能大幅降低数据库压力，但使用不当会引发穿透、击穿、雪崩三类经典故障，甚至在 AI Agent 后端造成 LLM 调用成本失控。本文从读写策略选型、三大故障防护、持久化与高可用，到 Semantic Cache 的落地实践，重点判断缓存如何失效、何时可能读旧值以及故障后谁保存权威数据。本文使用接口中立伪代码与配置示意，未在完整服务运行；缓存读写与数据库提交的具体API由实际部署实现。
 
+## 先比较 MySQL 与 Redis：数据职责决定能否替代
+
+比较时先区分产品、引擎与使用方式。下面把 **MySQL 8.4 / InnoDB** 与 Redis 的常见键值命令模式作教学比较；不假定面试项目采用这些版本，也不把 Redis 限定成只能做缓存。Redis 可承载需要恢复的数据，前提是其持久化、复制与丢失窗口满足业务合同。
+
+| 维度 | MySQL 8.4 / InnoDB | Redis 常见命令模式 |
+|---|---|---|
+| 模型与访问 | 表、行、列与 SQL；用约束、连接和聚合表达业务关系 | 按 key 访问 String、Hash、Set、ZSet 等类型，按命令选择操作语义 |
+| 数据与恢复 | 持久页、索引与缓冲配合；事务日志支撑提交、回滚与崩溃恢复 | 以内存数据集服务访问，可选 RDB、AOF 或关闭持久化；恢复与丢失窗口依配置而定 |
+| 并发与事务 | InnoDB 事务有提交/回滚及隔离级别，锁与 MVCC 协调并发 | 单条命令的原子操作不等于任意业务流程原子；MULTI/EXEC 中的命令顺序执行且不被其他客户端插入，但运行期命令错误不触发整组回滚 |
+| 常见职责 | 需要关系查询、完整性约束和事务边界的业务事实 | 可重建缓存、计数、排行榜、会话等，容量、过期与故障恢复另行定义 |
+
+MySQL 的关系模型与 InnoDB 的事务、磁盘索引由[MySQL 8.4 产品说明](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/what-is-mysql.html)和[InnoDB 简介](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-introduction.html)说明；Redis 的[数据类型](https://redis.io/docs/latest/develop/data-types/)、[事务边界](https://redis.io/docs/latest/develop/using-commands/transactions/)与[持久化选项](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)应分别核对。这里的职责是按这些能力作出的工程选择，不是固定性能排名；MySQL 也利用内存，Redis 也可以持久化，不能简化成“一个只用磁盘、一个不会落盘”。
+
+例如订单与明细需要共同提交、按用户关联查询，可把它们放在 InnoDB 的事务与约束边界内；热门商品页可以用 Redis 保存可重建读视图。付款校验仍回到权威事务。若决定让 Redis 承载权威状态，应先独立证明允许的丢失窗口、恢复与约束，而不是因为有 AOF 就视为等价替换。两套系统各自支持原子操作，也不会自动使“写 MySQL + 写 Redis”成为一次原子提交。
+
+口述时可按“数据模型 → 查询与约束 → 事务语义 → 持久化与恢复 → 业务职责”展开，避免只回答“Redis 更快”。延迟取决于命令、SQL、索引、数据量、网络与部署，本文没有运行两者的性能对照实验。下文进一步讨论两者协作时的缓存一致性窗口。
+
 ## 贯穿案例：Redis 删除了，为什么 L1 还会读旧值
 
 租户 A 的订单 `o17` 在 DB 为 v1，Redis 和两个进程的 L1 都缓存 v1。写请求提交 DB v2，再删除 Redis；若进程 2 的 L1 未失效，它仍会返回 v1。两级缓存意味着两套生命周期，删除 L2 不能自然通知所有 L1。
@@ -410,6 +427,7 @@ Redis 里的 key 已删除，进程内 L1 缓存却还是旧值。原因可能�
 - [快手主站 SRE 一二三面：Agent Skill、性能排障与数据链路](../../../interview/kuaishou/ai/kuaishou-ai-5.md)
 - [阿里 AI 应用开发二面：项目验证、多智能体与记忆治理](../../../interview/alibaba/ai/alibaba-ai-36.md)
 - [蚂蚁暑期面经：线程池、数据来源与多 Agent 评测](../../../interview/antfin/ai/antfin-ai-14.md)
+- [字节 TikTok 后端一面：双 Agent 追问、MySQL 与互斥锁](../../../interview/bytedance/base/bytedance-base-85.md)
 - [腾讯混元后台开发二面：推理调度、队列与缓存故障](../../../interview/tencent/ai/tencent-ai-30.md)
 - [网易后端开发秋招一面：缓存一致性、死锁与分布式锁](../../../interview/netease/base/netease-base-1.md)
 - [快手效果营销实习一面：意图路由、模型容错与业务校验](../../../interview/kuaishou/ai/kuaishou-ai-18.md)
@@ -426,6 +444,10 @@ Redis 里的 key 已删除，进程内 L1 缓存却还是旧值。原因可能�
 
 Redis 滚动文档，核验于 2026-10-02。本文配置、客户端片段与协议伪代码未在完整 Redis/DB 服务运行，无性能实验结论。
 
+- [MySQL 8.4：关系模型与 SQL](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/what-is-mysql.html)（MySQL/Redis 比较段核验于 2026-11-29）
+- [MySQL 8.4：InnoDB 事务、约束与持久页](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-introduction.html)（2026-11-29 核验）
+- [Redis：数据类型与访问语义](https://redis.io/docs/latest/develop/data-types/)（比较段核验于 2026-11-29）
+- [Redis：MULTI/EXEC 与无运行期回滚边界](https://redis.io/docs/latest/develop/using-commands/transactions/)（2026-11-29 核验）
 - [Redis client-side caching](https://redis.io/docs/latest/develop/reference/client-side-caching/)
 - [Redis key eviction](https://redis.io/docs/latest/develop/reference/eviction/)
 

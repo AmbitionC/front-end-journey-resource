@@ -3369,14 +3369,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 42,
+            "heat": 43,
             "currRank": 5,
-            "updatedAt": "2026-11-28",
+            "updatedAt": "2026-11-29",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "以数据库为权威管理缓存失效和旧值窗口；TTL过期与容量淘汰不同。Redis近似LRU/LFU按候选采样选择，LFU概率计数与时间衰减只是估计热度，不能当业务精确次数。"
+              "text": "MySQL 以关系表、SQL、约束和事务表达业务关系；Redis 以 key 与数据类型命令组织访问，事务与恢复合同各异。缓存协作仍须指定权威源、失效与重建协议，不能把各自的原子操作当作跨系统原子提交；TTL过期与容量淘汰也不同。"
             },
-            "interviewCount": 32,
+            "interviewCount": 33,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3401,14 +3401,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 21,
+            "heat": 22,
             "currRank": 5,
             "updatedAt": "2026-11-28",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "事务定义提交/回滚与隔离边界；MVCC用ReadView和undo选可见版本，锁协调冲突。日志生成、写入与持久化有别，启用binlog时需按配置协调prepare、binlog和引擎commit，不能编三类日志无条件落盘全序。"
             },
-            "interviewCount": 20,
+            "interviewCount": 21,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4421,6 +4421,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "锁、信号量与并发同步",
+            "key": "os-thread-sync",
+            "isLeaf": true,
+            "filePath": "cs/os",
+            "contentStatus": "published",
+            "heat": 16,
+            "currRank": 5,
+            "updatedAt": "2026-11-28",
+            "interviewBaseHeat": 1,
+            "quickRead": {
+              "text": "同步先区分互斥、可见性、等待和公平。实例 synchronized 锁 this，静态同步锁声明类 Class 对象；HotSpot 锁状态、持有者与等待记录随 JDK 和锁模式变化，不能把线程ID固定塞进对象头。"
+            },
+            "interviewCount": 15,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "进程、线程与协程",
             "key": "os-process-thread",
             "isLeaf": true,
@@ -4432,22 +4448,6 @@
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "进程承载地址空间与资源，内核线程是系统调度的执行流，协程由语言运行时挂起与恢复。Linux/POSIX经典启动路径中fork创建子进程，exec替换映像且不改变PID；普通Python脚本与JVM业务代码在运行时所在进程内执行。C++20协程机制与调度器职责、等待和就绪积压仍需分别理解。"
-            },
-            "interviewCount": 14,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "锁、信号量与并发同步",
-            "key": "os-thread-sync",
-            "isLeaf": true,
-            "filePath": "cs/os",
-            "contentStatus": "published",
-            "heat": 15,
-            "currRank": 5,
-            "updatedAt": "2026-11-28",
-            "interviewBaseHeat": 1,
-            "quickRead": {
-              "text": "同步先区分互斥、可见性、等待和公平。实例 synchronized 锁 this，静态同步锁声明类 Class 对象；HotSpot 锁状态、持有者与等待记录随 JDK 和锁模式变化，不能把线程ID固定塞进对象头。"
             },
             "interviewCount": 14,
             "interviewCountBasis": "verified-public-posts"
