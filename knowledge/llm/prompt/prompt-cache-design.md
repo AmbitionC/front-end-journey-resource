@@ -129,6 +129,12 @@ Prompt Cache 的工程价值来自可复用的稳定前缀，而不是隐藏魔�
 
 **答案：C。** 用户问题本来就在动态后缀里，不属于缓存前缀。政策、工具、Schema、示例、模型或授权范围的变化都应产生新版本，不能为了命中继续用旧前缀。
 
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
+<!-- interview-source-history:end -->
+
 ## 参考资料
 
 - [OpenAI — Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

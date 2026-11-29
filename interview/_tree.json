@@ -295,6 +295,23 @@
             "department": "TikTok",
             "role": "后端开发",
             "updatedAt": "2026-11-29"
+          },
+          {
+            "label": "字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发",
+            "key": "bytedance-base-86",
+            "isLeaf": true,
+            "filePath": "bytedance/base",
+            "tags": [
+              "Agent",
+              "后端",
+              "Java",
+              "Redis",
+              "操作系统"
+            ],
+            "contentFormat": "short-qa-v2",
+            "department": "TikTok",
+            "role": "后端开发",
+            "updatedAt": "2026-11-29"
           }
         ]
       },

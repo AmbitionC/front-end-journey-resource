@@ -64,7 +64,12 @@ Coding Agent 的工具集通常很小：读文件、搜索（按文件名和内�
 
 ## Plan 模式：先想清楚再动手
 
-复杂任务直接让 Agent 改，常见的结果是改了一大片才发现方向错了。Plan 模式让 Agent 先只读不写：搜索代码、理解调用关系，然后输出一份计划（改哪些文件、为什么、怎么验证），人确认后再开始改。计划阶段花几分钟，往往能省掉一轮大返工。
+Plan 模式把“提出改动方案”和“执行方案”分成两个阶段。规划阶段先检索代码、核对调用关系和约束，形成要改什么、依赖什么、怎样验收的计划；执行阶段才按获准范围调用修改工具。区别是运行时允许产生的效果，不是提示词里多写一句“先思考”。
+
+自己实现时，把模式和计划版本保存到 Run 状态；规划阶段由执行器限制业务写入，必要时仅允许保存计划草稿，并检查 Shell、MCP 等间接写入入口。切换执行阶段由受信事件触发，重新核对当前资源、权限与计划版本；进入执行模式也不等于所有发布、删除或发信都已获准。Todo 工具只记录任务状态，不能靠勾选清单代替完成证据，具体依赖与验收见[任务规划、分解与动态重规划](agent-planning.md)。这是应用层设计，不是任何产品名自动提供的保证。
+
+具体产品须核对实际版本、入口与权限配置。2026-11-29 阅读的 [Claude Code 权限模式文档](https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode)说明 Plan 模式用于研究并提出改动、通常在批准前阻止源代码编辑，但 Shell 命令处理及交互终端中可用的 bypass 配置存在例外。因此，不能只看 UI 显示“Plan”就认定整个环境没有写权限。
+
 
 ## 子 Agent：什么时候值得拆
 
@@ -197,6 +202,7 @@ Coding Agent 接到一个修 bug 的任务，发现工作区里有几个用户�
 
 <!-- interview-source-history:start -->
 - [美团 AI 应用开发实习二面：降级、工具调用与 AI Coding](../../../interview/meituan/ai/meituan-ai-9.md)
+- [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
 - [蚂蚁 AI 应用一面：响应延迟、幻觉与 AI Coding](../../../interview/antfin/ai/antfin-ai-12.md)
 - [字节 AI 应用一、二面：MySQL、Redis 与编程基础](../../../interview/bytedance/base/bytedance-base-36.md)
 - [字节 Agent 一面：会话记忆、并发更新与算法](../../../interview/bytedance/base/bytedance-base-29.md)
@@ -280,3 +286,4 @@ Coding Agent 接到一个修 bug 的任务，发现工作区里有几个用户�
 - [Git — git-status](https://git-scm.com/docs/git-status)
 - [GitHub：Copilot inline suggestions 的过程、局限与评测](https://docs.github.com/en/copilot/responsible-use/inline-suggestions)
 - [VS Code：内联补全的文档、位置、上下文与取消接口](https://code.visualstudio.com/api/language-extensions/programmatic-language-features#show-inline-completions)
+- [本次核验的官方说明](https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode)（2026-11-29 核验）

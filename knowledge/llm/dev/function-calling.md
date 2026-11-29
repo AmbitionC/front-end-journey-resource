@@ -20,6 +20,12 @@
 
 模型只是控制面的“提议者”；应用才是数据面的“执行者”。如果把模型返回的工具名直接拼进 `eval`、Shell 或 SQL，就失去了这条安全边界。
 
+## 工具描述放在哪里
+
+优先使用所接 API 的原生 `tools` 定义，把名称、用途说明和参数 Schema 放在对应字段；system / developer 指令表达稳定的调用原则，用户消息表达本轮任务，不让用户输入注册新的受信工具。[Anthropic 的工具调用文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)用 `tools` 数组传入定义，并说明服务内部会为工具使用加入特殊系统提示。这不意味着应用应把整份工具目录复制进用户消息，也不能把某家服务的内部序列化方式当作所有 API 的标准。
+
+没有原生工具接口而采用文本协议时，可以由受信应用提供带版本的工具目录与输出合同，但工具名仍须限定在本轮允许集合，参数、授权与副作用由执行器核验。描述位置影响模型能否正确选择工具，不授予工具执行权。
+
 ## 二、定义一个清晰工具
 
 工具应当职责单一、描述具体、参数尽量窄：
@@ -264,6 +270,7 @@ async function cancelOrder(orderId: string, session: Session) {
 
 <!-- interview-source-history:start -->
 - [美团 AI 应用开发实习二面：降级、工具调用与 AI Coding](../../../interview/meituan/ai/meituan-ai-9.md)
+- [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
 - [阿里云 Agent 开发秋招一面](../../../interview/alibaba/ai/alibaba-ai-1.md)
 - [字节 Managed Agent 校招一面：评测、运行链路与后端基础](../../../interview/bytedance/base/bytedance-base-26.md)
 - [快手 AI 应用一面：沙箱中的 Skill、工具调用与记忆压缩](../../../interview/kuaishou/ai/kuaishou-ai-12.md)
@@ -284,3 +291,4 @@ async function cancelOrder(orderId: string, session: Session) {
 - [OpenAI：Function calling](https://developers.openai.com/api/docs/guides/function-calling)
 - [OpenAI：Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [DeepSeek：Tool Calls](https://api-docs.deepseek.com/guides/tool_calls/)
+- [本次核验的官方说明](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)（2026-11-29 核验）

@@ -7,6 +7,24 @@ Redis 提供多种具有不同顺序性、唯一性和访问操作的数据类�
 
 内部编码与配置示例以 Redis 8.4 分支为核验范围（2026-10-15）；默认值不等于部署配置，先用实际版本与 `OBJECT ENCODING` 核对。下列 TypeScript 片段为伪代码，未连接 Redis，也未在固定客户端版本下运行；不提供吞吐或可靠投递保证。
 
+## Redis 6.0：线程化网络 I/O 不等于并行执行常规命令
+
+解释“Redis 是不是单线程”，先限定版本和工作范围。这里研究固定的 **Redis 6.0.20** 源码，作为原题 Redis 6.0 的一个可核验实现；面经没有给补丁版本或配置，不能声称作者实际运行了 6.0.20。本节不套用后来版本的执行架构，也不说整个 Redis 进程只有一条线程。
+
+![Redis6.0.20通过多路复用获取socket就绪，主线程默认读和解析，启用且条件适用时可用I/O线程读与协议解析；随后主线程执行常规命令，回复写出由主线程或可选I/O线程处理](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/redis-data-structure-redis6-io-command-v1.dark.png)
+*图：关注“可选分派”与回到主线程的路径；I/O并行处理没有把常规数据命令变成多个线程同时执行。*
+
+| 环节 | Redis 6.0.20 的边界 |
+|---|---|
+| 等待连接就绪 | 主事件循环调用多路复用后端，获得可读/可写事件，再调用处理函数；就绪不证明完整请求已到达 |
+| socket 读与协议解析 | 默认由主线程处理；启用 I/O 线程并开启读开关，且符合实现适用条件时，可分派给 I/O 线程；主线程也参与处理一部分客户端 |
+| 常规命令执行 | 线程读阶段把待执行命令标记并交回，常规数据结构操作与命令逻辑仍在主线程执行，不在每个 I/O 线程上并行运行 |
+| 回复写出 | 可由主线程处理，也可在配置与负载条件适用时分派给 I/O 线程；部分写仍须保存未写出的缓冲进度 |
+
+[6.0.20 的示例配置](https://github.com/redis/redis/blob/6.0.20/redis.conf)说明 I/O 线程默认关闭，`io-threads=1` 只使用主线程；启用后默认线程化写，读与协议解析另由 `io-threads-do-reads` 控制。不能看见版本号 6.0 就假定已启用多线程读，也不能把该功能适用于 TLS、复制连接等所有路径。[networking.c](https://github.com/redis/redis/blob/6.0.20/src/networking.c)中的 `postponeClientRead`、`IOThreadMain`、`handleClientsWithPendingReadsUsingThreads` 和 `CLIENT_PENDING_COMMAND` 分支共同说明了分派、等待完成与回到主线程执行的过程。
+
+[同版本 ae.c](https://github.com/redis/redis/blob/6.0.20/src/ae.c)的事件循环先通过后端取得就绪事件，再调用读写回调。多路复用负责“一次等多个连接”，I/O 线程负责在适用配置下分担字节读写或协议解析，两者解决的不是同一层问题。普通命令执行如果耗时很长，仍会拖住主线程；增加 I/O 线程不能自动使它并行。性能取决于请求、网络、命令复杂度和配置，本节只做源码机制分析，没有运行负载实验。
+
 ## String（字符串）——最通用的瑞士军刀
 
 [Redis data types](https://redis.io/docs/latest/develop/data-types/) 按 string、hash、list、set、sorted set、stream 等类型定义顺序性、唯一性和访问模式；选型应从操作语义出发。
@@ -469,7 +487,7 @@ Redis 的 SDS 相比 C 字符串，下面哪项是它的优势？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
-- [美团后端暑期一面：RAG 消融、工具调用与并发一致性](../../../interview/meituan/ai/meituan-ai-2.md)
+- [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
 - [网易云全栈一面：评估闭环、异步任务与数据查询](../../../interview/netease/fullstack/netease-fullstack-1.md)
 - [百度北京后端秋招一面：Agent 安全、检索与存储](../../../interview/baidu/ai/baidu-ai-3.md)
 - [字节后端与 Agent：运行链路、数据库与网络](../../../interview/bytedance/base/bytedance-base-55.md)
@@ -480,11 +498,16 @@ Redis 的 SDS 相比 C 字符串，下面哪项是它的优势？
 - [阿里国际 AI 应用研发一面：JDK 8、消息可靠性与 RAG](../../../interview/alibaba/ai/alibaba-ai-25.md)
 - [腾讯云智武汉多轮：运行时、索引、锁与消息消费](../../../interview/tencent/base/tencent-base-4.md)
 - [字节 Agent 实习：生成质量、多智能体与缓存](../../../interview/bytedance/base/bytedance-base-52.md)
+- [美团后端暑期一面：RAG 消融、工具调用与并发一致性](../../../interview/meituan/ai/meituan-ai-2.md)
 - [字节 Agent：任务取消、Spring 配置与并发执行](../../../interview/bytedance/base/bytedance-base-45.md)
 - [字节 Agent 实习：缓存一致性、定时任务与后端基础](../../../interview/bytedance/base/bytedance-base-47.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+- [Redis 6.0.20：线程化I/O配置边界](https://github.com/redis/redis/blob/6.0.20/redis.conf)（2026-11-29核验）。
+- [Redis 6.0.20：网络读写、协议解析与主线程命令执行](https://github.com/redis/redis/blob/6.0.20/src/networking.c)（2026-11-29核验）。
+- [Redis 6.0.20：事件循环与就绪回调](https://github.com/redis/redis/blob/6.0.20/src/ae.c)（2026-11-29核验）。
 
 实现范围：Redis 8.4 分支，核验于 2026-10-15。以下来源用于本次精确修正；代码未连接实际 Redis 执行。
 

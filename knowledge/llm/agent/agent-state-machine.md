@@ -69,6 +69,8 @@ context 保存状态所需的最小结构化数据：目标、待处理 call ID�
 
 action 不应直接“先发请求、后写状态”，否则进程在中间崩溃会丢失事实。每个副作用带 operation ID 和幂等键。恢复时查询状态或重发安全命令，而不是猜上次是否成功。
 
+Outbox 通常仍是至少一次投递，不能单独保证外部效果恰好一次。下游要识别同一业务操作的幂等键，并核对参数；如果远端可能已经提交而本地尚未记账，先查结果或对账，将无法确认的状态保留为 unknown。已确认的动作参数不能在恢复时交给模型重新生成；模型若提出新目标或参数，应作为新候选重新验证与确认。[AWS 的幂等 API 设计](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)说明幂等记录与变更需要原子边界，并对同键不同参数返回冲突。
+
 ## 非法事件是重要信号
 
 迟到工具结果、重复批准、终态后的新消息和错误状态下的 `RESUME` 都应有策略：ignore with audit、reject、quarantine 或补偿。静默吞掉会掩盖竞态，直接接受则可能破坏不变量。
@@ -119,7 +121,7 @@ action 不应直接“先发请求、后写状态”，否则进程在中间崩�
 - C. 先写状态，外部请求失败就算了
 - D. 不记录状态，每次从头开始
 
-**答案：B。** 「先发请求后写状态」在中间崩溃会丢失事实，恢复时只能猜。Outbox 加幂等键可以安全重发，不会重复产生副作用。
+**答案：B。** 「先发请求后写状态」在中间崩溃会丢失事实，恢复时只能猜。Outbox 让命令不会随进程崩溃丢失；投递可能重复，外部效果还依赖下游幂等合同，未知结果须先查询或对账。
 
 ### 高频考点题 3：非法事件
 
@@ -135,6 +137,7 @@ action 不应直接“先发请求、后写状态”，否则进程在中间崩�
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
 - [腾讯 AI 应用开发面试：跨会话记忆与多 Agent](../../../interview/tencent/ai/tencent-ai-4.md)
 - [腾讯微信支付后台开发日常实习一面](../../../interview/tencent/ai/tencent-ai-5.md)
 <!-- interview-source-history:end -->
@@ -144,3 +147,4 @@ action 不应直接“先发请求、后写状态”，否则进程在中间崩�
 - [W3C — State Chart XML (SCXML)](https://www.w3.org/TR/scxml/)
 - [Stately/XState — Transitions](https://stately.ai/docs/transitions)
 - [Stately/XState — Guards](https://stately.ai/docs/guards)
+- [本次核验的官方说明](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)（2026-11-29 核验）
