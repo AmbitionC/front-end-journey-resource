@@ -112,6 +112,7 @@ Condition 是另一类等待：条件不满足时 await 释放该锁并等待，
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
 - [商盟支付 Java 开发实习一面：交易去重、并发与消息](../../../interview/shangmeng/ai/shangmeng-ai-1.md)
 <!-- interview-source-history:end -->
 

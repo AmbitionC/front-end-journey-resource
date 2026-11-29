@@ -21,6 +21,29 @@ function balanced(text) {
 }
 ```
 
+## 简单表达式：从两栈构树到短路求值
+
+括号匹配只回答“能否配对”；表达式还需定义词法、优先级、类型和执行规则。下面是自选教学合同，不是 QLExpress 某版本的实现或面经作者的项目：支持数值/布尔常量、从只读上下文取值的标识符、`>`、`<`、`==`、`&&`、`||`、一元 `!` 与括号；不支持赋值、函数调用、一元负号和任意宿主代码执行。数值比较只接收数值，逻辑运算只接收布尔，等值比较按本合同要求同类值；缺少变量、类型不匹配或多余输入均报错，不偷偷把字符串转为数字。
+
+![表达式先分词，经运算符栈与值或AST片段栈按括号和优先级构树，再按类型和短路规则求值；两栈只是读完10尚未处理右括号时的教学快照](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-stack-queue-expression-ast-v1.dark.png)
+*图：按输入、分词、两栈快照、归约、完整 AST、求值的顺序阅读；示例数据仅用于解释教学协议。*
+
+先把字符转换为 token，匹配多字符运算符时识别完整符号，例如把 `==` 作为一个 token，而不是两个 `=`。再维护运算符栈和“值或 AST 片段”栈。常量或标识符形成叶节点；运算符按优先级与结合性决定何时归约；归约时弹出所需数量的操作数，保持左、右顺序并生成新节点。二元运算要先弹右操作数，再弹左操作数；一元 `!` 只弹一个，不能用二元模板硬套。
+
+| 优先级（高到低） | 本教学合同的处理 |
+|---|---|
+| 一元 `!` | 前缀运算，右结合，例如 `!!flag`；只接收布尔 |
+| `>`、`<` | 数值比较；同级按左结合构树，`a < b < c` 会因布尔/数值类型不符被拒绝 |
+| `==` | 同类值的等值比较 |
+| `&&` | 左侧为 false 时，不求右子树 |
+| `||` | 左侧为 true 时，不求右子树 |
+
+左括号作为归约边界入栈；遇右括号，归约直到匹配的左括号，再移除该括号。输入结束后归约剩余运算符，要求没有未匹配括号、缺少的操作数或多余 AST 片段。处理新的左结合二元运算符时，先归约栈顶更高或同级的运算符；右结合前缀运算则按它的一元规则处理，不能仅按一张数字优先级表忽略元数和结合性。
+
+例如输入 `(a > 10) && !flag`，刚读完 10、尚未处理 `)` 时，运算符栈为 `(`、`>`，值/AST 栈为 `a`、`10`，均以右端为栈顶。处理右括号后形成 `>(a,10)`，继续读完剩余输入可形成 `&&(>(a,10),!(flag))`。在只读上下文 `a=12, flag=false` 下结果为 true；这只是手工语义推演，没有执行完整解析器。
+
+构树和求值分开，才能使 `false && 右表达式` 不求右侧；把后缀表达式的所有操作数先全部求值，会破坏这项短路合同。解析前还应限制输入长度、token 数和嵌套深度，求值限制节点访问与可用变量；不把“自己写了解析器”当成任意代码的安全沙盒。[LLVM 官方解析教程](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html)展示 AST、括号递归解析与二元优先级解析；这里的双栈、类型子集和逻辑短路是明确自选的教材设计，需在真实实现中验证。
+
 ## 最长有效括号：用下标栈界定连续区间
 
 “判断整串括号是否匹配”和“找最长连续有效括号子串”是不同任务。仅统计左右括号总数，无法排除先出现右括号的非法前缀；只保存括号字符，也不足以计算连续区间的长度。这里自选教学合同：输入只含 ASCII `(`、`)` 的字符串，返回最长连续有效括号子串的长度，空串为 0，非法字符拒绝。原面经仅给题名，没有输入规模、语言和完整现场约束，以下是编辑整理的解法。
@@ -136,12 +159,15 @@ dequeue():
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
 - [阿里云 Agent Infra 一面：SGX、吞吐与日志写入](../../../interview/alibaba/ai/alibaba-ai-8.md)
 - [美团大模型应用实习一面：归一化、QLoRA 与推理](../../../interview/meituan/ai/meituan-ai-17.md)
 - [淘天 AI 应用研发实习：后端基础、Transformer 与训练](../../../interview/alibaba/ai/alibaba-ai-32.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+- [LLVM：AST、递归下降与二元运算优先级解析](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html)（表达式教学设计参考，2026-11-29核验）。
 
 - [MIT OCW 6.006（2011）：Lecture Notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/)
 - [MIT OCW 6.046J：Lecture Notes](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/lecture-notes/)
