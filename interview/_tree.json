@@ -278,6 +278,23 @@
             "department": "TikTok",
             "originalLabel": "字节 TikTok Shop 质量方向一面：LLM Judge 与测试集覆盖",
             "roleCategory": "AI 与 Agent 工程"
+          },
+          {
+            "label": "字节 TikTok 后端一面：双 Agent 追问、MySQL 与互斥锁",
+            "key": "bytedance-base-85",
+            "isLeaf": true,
+            "filePath": "bytedance/base",
+            "tags": [
+              "后端",
+              "Agent",
+              "MySQL",
+              "Redis",
+              "并发"
+            ],
+            "contentFormat": "short-qa-v2",
+            "department": "TikTok",
+            "role": "后端开发",
+            "updatedAt": "2026-11-29"
           }
         ]
       },
