@@ -57,6 +57,12 @@ function slidingWindows(tokens: number[], size: number, overlap: number) {
 
 缺点是边界可能落在句子、列表或代码块中间。解码 token 后还可能出现难读片段。因此固定切分适合做性能基线，不应默认是质量最优方案。
 
+### 结构化数据为何有时能按固定行组切
+
+“固定分块”要先说明固定的是 token 窗口还是完整记录数。若每条记录相对独立、字段稳定且长度接近，可以把固定数量的完整记录打包，在每块重复表名、列头和单位，并用 token 上限兜底；这样实现简单、边界容易复现。它不等于每隔若干字符就把 JSON 对象或表格行切断。结构化内容按对象、数组元素、标题等边界切分的依据，可参照 [LangChain 文档结构分块说明](https://docs.langchain.com/oss/python/integrations/splitters/index)。
+
+例如工单列表可按完整工单打包，但一张工单含很长的评论链、跨行表头或引用另一行的限制条件时，固定行数也会破坏回答所需上下文。此时先恢复记录及关系，保留父子 ID，超长记录内部再递归拆分并按需回读父块。需要统计整表结果时应交给 SQL 等计算路径，不能靠分块召回的样本完成全量聚合。这里是条件化教学方案，不表示某个原项目已经采用或证实最优。
+
 ## 四、递归结构切分
 
 递归切分遵循“先大结构，后小结构”：
@@ -280,6 +286,7 @@ function chunkDocument(nodes: Node[], limits: ChunkLimits) {
 - [字节全栈一面：RAG、Java 与线程池](../../../interview/bytedance/base/bytedance-base-37.md)
 - [快手 Agent 开发实习一面：MySQL、Kafka 与 RAG](../../../interview/kuaishou/ai/kuaishou-ai-21.md)
 - [OPPO AI 全栈一面：Prompt 到 UI、RAG 与前端性能](../../../interview/oppo/ai/oppo-ai-2.md)
+- [腾讯实习二面：Text2SQL、RAG 检索与 Agent 设计](../../../interview/tencent/base/tencent-base-40.md)
 - [字节 Agent 后端实习一面：LangGraph、评测集与混合检索](../../../interview/bytedance/base/bytedance-base-22.md)
 - [字节 Agent 二面：RAG 分块、查询改写与随机采样](../../../interview/bytedance/base/bytedance-base-28.md)
 - [京东零售后端一面：RAG 分块、证据与工具调用](../../../interview/jd/ai/jd-ai-4.md)
@@ -295,3 +302,4 @@ function chunkDocument(nodes: Node[], limits: ChunkLimits) {
 - [Lost in the Middle：长上下文信息利用研究](https://arxiv.org/abs/2307.03172)
 - [Retrieval-Augmented Generation 原始论文](https://arxiv.org/abs/2005.11401)
 - [OpenAI：Retrieval](https://developers.openai.com/api/docs/guides/retrieval)
+- [LangChain：Text splitter integrations，长度与文档结构边界](https://docs.langchain.com/oss/python/integrations/splitters/index)（2026-11-29 核验）。

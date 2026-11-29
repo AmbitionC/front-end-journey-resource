@@ -14,6 +14,18 @@ LangChain 是组装大模型应用与 Agent 的框架；RAG 是在生成时引�
 
 还要区分固定的“先检索、后生成”与由 Agent 决定何时检索的方式：前者路径明确，后者允许按任务多次检索，但调用次数、延迟和停止条件需要额外约束。本文下面主要展开固定检索—生成链路；不能因为接入了 LangChain，就把所有应用都描述成自主 Agent。
 
+## RAG 与小模型微调如何选择
+
+先判断缺的是“当前事实”还是“稳定行为”。RAG 在推理时读取外部资料；监督微调（SFT）用示范输入输出更新可训练参数，目的是让输出更符合目标任务。小模型只是模型容量与服务资源的选择，不等于已经具备正确领域知识；微调也不自动提供数据来源或实时更新。[LangChain RAG 文档](https://docs.langchain.com/oss/python/deepagents/rag)说明运行时访问私有、近期资料的作用，[TRL SFT Trainer](https://huggingface.co/docs/trl/sft_trainer)说明了以示范序列监督训练的机制。
+
+| 任务缺口 | 优先验证的方案 | 仍需解决的问题 |
+| --- | --- | --- |
+| 政策常变、私有文档多、要求引用或撤权 | RAG，按资料版本和权限检索真实证据 | 解析、召回、上下文和引用是否正确 |
+| 任务边界稳定，有足量高质量示范，希望统一分类、抽取或输出行为 | 先做提示基线，再比较小模型 SFT 或 LoRA 适配 | 留出集泛化、能力退化、训练与维护成本 |
+| 既要稳定行为又要最新事实 | 微调行为，运行时继续检索证据 | 两层分别评测，不能用微调掩盖漏召回 |
+
+例如客服助手的退款政策每周更新，先治理检索比反复训练更直接；工单分类的标签和规则稳定，且提示基线仍有可重复的错误，才值得用脱敏标注数据验证小模型适配。这是基于两种机制的工程判断，不是普遍性能排名。固定任务集、资料可用范围和验收标准，比较答案/分类正确率、引用、延迟与总成本；微调的数据准备和版本维护也应计入。是否实际训练、所用模型和改进数字，只能由真实训练记录及留出集结果说明。
+
 ## 一、两条流水线
 
 RAG 可以拆成两条相互关联的路径：
@@ -405,6 +417,7 @@ async function answerWithRag(question: string, session: Session) {
 - [百度大模型研发一面：Context、Harness 与 RAG](../../../interview/baidu/ai/baidu-ai-1.md)
 - [阿里国际 AI 应用研发一面：JDK 8、消息可靠性与 RAG](../../../interview/alibaba/ai/alibaba-ai-25.md)
 - [字节 Agent 开发一面：评分、Harness 与任务可靠性](../../../interview/bytedance/base/bytedance-base-57.md)
+- [腾讯实习二面：Text2SQL、RAG 检索与 Agent 设计](../../../interview/tencent/base/tencent-base-40.md)
 - [腾讯微信支付后台开发日常实习一面](../../../interview/tencent/ai/tencent-ai-5.md)
 - [字节 Agent 二面：RAG 分块、查询改写与随机采样](../../../interview/bytedance/base/bytedance-base-28.md)
 - [阿里云 AI 应用二面：评测、工作流与日志分析](../../../interview/alibaba/ai/alibaba-ai-35.md)
@@ -435,3 +448,5 @@ async function answerWithRag(question: string, session: Session) {
 - [OpenAI：Retrieval](https://developers.openai.com/api/docs/guides/retrieval)
 - [pgvector 官方索引说明](https://github.com/pgvector/pgvector)
 - [Pinecone：Indexing overview](https://docs.pinecone.io/guides/index-data/indexing-overview)
+- [LangChain：Retrieval Augmented Generation with Deep Agents](https://docs.langchain.com/oss/python/deepagents/rag)（2026-11-29 核验）。
+- [Hugging Face TRL：SFT Trainer](https://huggingface.co/docs/trl/sft_trainer)（2026-11-29 核验）。
