@@ -30,6 +30,22 @@ CallerRuns 中的 caller 不是固定的 main 线程。如果请求处理线程�
 
 静默丢弃尤其要小心 Future 等待：未运行的任务若也没有取消或失败通知，等待者可能一直等下去。“低优先级”也不等于可以不记失败，应先定义可损失契约。
 
+## execute 与 submit：结果和失败怎样被观察
+
+`execute(Runnable)` 返回 `void`，表达把任务交给执行器；`ExecutorService.submit` 接受 Runnable 或 Callable 并返回 Future，便于等待结果、观察失败和请求取消。`submit(Runnable)` 成功时 `get()` 得到 null，`submit(Runnable, result)` 成功时得到给定 result，`submit(Callable<T>)` 成功时得到 Callable 的返回值。[Java 21 ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)规定了这三个入口，不是“execute 同步、submit 异步”的区分；执行位置还要看执行器及拒绝策略。
+
+以本文的 ThreadPoolExecutor 为范围，JDK 21 从 AbstractExecutorService 继承的默认 `submit` 先用 `newTaskFor` 包装成 RunnableFuture，再调用 `execute`。默认包装使用 FutureTask；子类可以改写包装点，所以不能把默认实现推广为任意 ExecutorService 的内部结构。[AbstractExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/AbstractExecutorService.html)与[OpenJDK 21 GA 源码](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/concurrent/AbstractExecutorService.java)展示了这条复用路径。
+
+| 情况 | 在本文线程池中如何观察 |
+|---|---|
+| 普通 Runnable 经 execute 在工作线程中抛未捕获 RuntimeException/Error | 可在 afterExecute 的 Throwable 参数观察；异常逃出工作线程时还走线程的未捕获异常处理路径 |
+| submit 的任务体失败 | 默认 FutureTask 保存失败，Future.get 以 ExecutionException 报告原因；不检查 Future 就可能漏报 |
+| 提交时已关闭或饱和 | 两个入口都仍受拒绝协议约束，不能因拿到 Future 就推断任务一定运行 |
+
+这里说的 execute 路径假设传入普通 Runnable，并由工作线程执行；若传入的本来就是 FutureTask，或拒绝策略改成 CallerRuns，异常路径须按实际包装与执行线程分析。`submit` 也不会自动把任务异常打印出来。ThreadPoolExecutor 文档特意说明：被 FutureTask 捕获的计算异常不会作为 `afterExecute` 的 Throwable 传入，若要统一记录，需要在任务完成后检查对应 Future，并处理失败、取消和中断。[Java 21 afterExecute](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html#afterExecute(java.lang.Runnable,java.lang.Throwable))
+
+教学推演：`submit(() -> 42)` 的 Future 在成功后可给出 42；`submit` 的任务抛出异常时，调用方要在 `get` 的 ExecutionException 中查看 cause。实际代码还要设置等待期限、定义取消后的副作用边界，并在捕获 InterruptedException 时遵守上层中断合同。Future 的取消请求不是回滚事务的证明。
+
 ## 为什么核数加一不是答案
 
 CPU 密集任务通常接近实际可用 CPU 并行度开始测量；“核数+1”最多是试图覆盖偶发等待的经验值，没有 JDK 保证。容器限额、其他线程负载、锁竞争、内存带宽与任务粒度都会改变最优点。I/O 阻塞较多时可以需要更多并发，但仍受连接池与下游容量限制。
@@ -116,6 +132,7 @@ ThreadPoolExecutor 在核心线程已满后，新提交的任务会先怎样？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [美团小象超市后端一面：写时复制、并发与消息](../../../interview/meituan/base/meituan-base-1.md)
 - [小红书产品工程师 Agent 一面：线程池与幻觉控制](../../../interview/redbook/ai/redbook-ai-9.md)
 - [快手 AI 全栈一面：分布式锁、线程池与 AI 编码](../../../interview/kuaishou/ai/kuaishou-ai-20.md)
@@ -131,5 +148,8 @@ ThreadPoolExecutor 在核心线程已满后，新提交的任务会先怎样？
 
 ## 参考资料
 
+- [Java SE 21：ExecutorService 的 submit 与 Future 结果合同](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+- [Java SE 21：AbstractExecutorService 的默认任务包装](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/AbstractExecutorService.html)
+- [OpenJDK 21 GA：submit 经 newTaskFor 后调用 execute](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/concurrent/AbstractExecutorService.java)
 - [JDK 21：ThreadPoolExecutor 参数、排队与拒绝](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)（2026-10-03核验，适用JDK 21）
 - [grpc-java：服务回调执行器与关闭责任](https://grpc.github.io/grpc-java/javadoc/io/grpc/ServerBuilder.html#executor(java.util.concurrent.Executor))（本节按 2026-11-08 可见文档核验，不假定来源项目采用该框架）

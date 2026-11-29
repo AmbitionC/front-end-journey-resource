@@ -47,6 +47,34 @@ Map 的 value 可以重复，例如 A 和 B 都映射到同一个分类；“key
 
 普通容器不会因为放进 singleton 服务就自动线程安全；采用并发容器也不自动使多次调用构成一个原子业务动作。若问题真正关心多个线程同时更新，应进一步说明一致性协议，而不是把“选择 Map”当作并发设计的完成。
 
+## List 放自定义对象，怎样定义排序
+
+先确定排序规则由谁拥有。对象有明确且通用的**自然顺序**时，可以实现 [`Comparable<T>` 的 `compareTo`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html)；同一对象需要按年龄、姓名等不同规则排序时，传入外部 `Comparator<T>` 更合适，不必为了每种页面排序改对象类。`list.sort(comparator)` 按比较器重排当前列表；传 `null` 表示使用元素的自然顺序。这里固定使用 [Java 21 List.sort 合同](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#sort(java.util.Comparator))，不是要求 List 自己知道业务上的“大于”。
+
+下面是 Java 21 教学示例，假设每个 Person 的 name 非空，年龄为 int；未在本环境编译运行。它先按年龄升序，同年龄再按姓名；列表中的空元素放到最后。
+
+```java
+record Person(String name, int age) {}
+
+List<Person> people = new ArrayList<>();
+people.add(new Person("Bo", 20));
+people.add(new Person("An", 20));
+people.add(null);
+people.add(new Person("Yu", 18));
+
+Comparator<Person> byAgeThenName = Comparator
+    .comparingInt(Person::age)
+    .thenComparing(Person::name);
+people.sort(Comparator.nullsLast(byAgeThenName));
+// 按规则推演：Yu(18), An(20), Bo(20), null
+```
+
+`thenComparing` 只在前一规则认为相等时继续比较；外层 `nullsLast` 处理的是 **Person 本身为 null**，不会自动处理 `person.name()` 为 null。若姓名也允许空，要为姓名提取器另外提供空值规则。降序时还要注意 `reversed()` 的作用范围：反转整个 `nullsLast` 比较器也会把 null 移到前面。[Comparator API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html)定义了这些组合行为。
+
+若确实选择自然顺序，类声明可写 `implements Comparable<Person>`，在 `compareTo` 中用 `Integer.compare(this.age, other.age)` 等实现约定规则，再调用 `people.sort(null)`；这条路线要求元素满足自然比较的前提，不能直接套到上面含 null 的输入。不要用 `this.age - other.age` 代替整数比较，极端值可能溢出而颠倒顺序。比较器还必须满足符号对称性、传递性与相等比较的一致性，排序期间不能随意改变参与比较的字段。
+
+`List.sort` 保证稳定：比较结果为 0 的元素保留原相对顺序。它修改列表，列表须支持相应修改，但不要求可增删；若输入不可修改或需要保留原序列，先 `new ArrayList<>(input)` 再排序。稳定性保留的是“比较为相等”的顺序，不等于按 `equals` 去重，也不是给业务自动补第二排序键。排序的通用原理见[排序算法与稳定性](../../cs/algorithm/algorithm-sorting.md)。
+
 ## 面试口述怎样保持准确
 
 可以先说：“若按常见用途分，List 保存序列，Set 表达不重复成员，Map 表达键值映射；但 Map 不属于 Collection 继承体系。Collection 还包括 Queue，Deque 则支持双端操作。接着根据位置、唯一性、处理顺序、可修改性和并发需求选择实现。”
@@ -91,10 +119,14 @@ Map 的 value 可以重复，例如 A 和 B 都映射到同一个分类；“key
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [商盟支付 Java 开发实习一面：交易去重、并发与消息](../../../interview/shangmeng/ai/shangmeng-ai-1.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
 
+- [Java SE 21：List.sort 的稳定性、自然顺序与可修改要求](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#sort(java.util.Comparator))
+- [Java SE 21：Comparable 的自然顺序与 compareTo 合同](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html)
+- [Java SE 21：Comparator 的比较合同、复合排序与 null 规则](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html)
 - [Oracle Java Tutorials：集合接口体系及 Map、Collection 的区别](https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html)（教程基于 JDK 8，本文只采用其基础接口语义）
 - [Java SE 21 java.util：接口、实现类与 Sequenced 集合 API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html)（2026-11-06 核验，版本固定为 Java 21）

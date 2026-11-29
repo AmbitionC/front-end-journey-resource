@@ -57,6 +57,25 @@
 
 用户指针不能直接信任。地址可能无效、跨页、在校验后变化，或故意指向未授权区域；内核使用专门的 `copy_from_user` / `copy_to_user` 等机制安全访问，并处理可能发生的 fault。
 
+## 用 read 串起参数、文件与返回值
+
+以 Linux 的普通同步 `read(fd, buf, count)` 为例，应用传入的是**文件描述符、用户缓冲区地址和请求字节数**，不是每次都传文件路径。`open` 返回的 `fd` 是进程文件描述符表中的索引；内核通过该表项找到对应的打开文件描述（open file description），其中保存文件偏移和文件状态标志，再进入适合该对象的读取路径。同一个文件描述符数值在不同进程中可以指向不同对象，`read` 也可以用于管道、终端和 socket 等对象。[open(2)：描述符与打开文件描述](https://man7.org/linux/man-pages/man2/open.2.html)
+
+调用可分成以下几层理解：
+
+1. libc 包装器按当前系统调用 ABI 放置调用号与参数，通过对应入口进入内核。参数在哪些寄存器或栈位置，由架构和 ABI 规定，不能把某一种布局当成所有平台的规则。
+2. 内核查找 `fd`、检查对象是否可读并安全访问用户缓冲区；无效描述符可能返回 `EBADF`，不可访问的缓冲区可能返回 `EFAULT`。
+3. 内核执行读取：数据可已在缓存或内核缓冲区中，也可能需要等待 I/O。阻塞时线程可被调度出去；不能由“调用 read”直接推断“一定访问磁盘”。
+4. 成功时数据进入 `buf`，返回实际读取字节数，可能小于 `count`；普通非零长度文件读取返回 0 表示到达 EOF。失败时 libc 接口通常返回 `-1` 并设置 `errno`。只应处理已返回的有效字节，不能默认缓冲区全部填满。
+
+参数、短读和错误语义见 [read(2)](https://man7.org/linux/man-pages/man2/read.2.html)；各架构入口、参数与返回寄存器差异见 [syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html)。`read` 内核接口的结果如何变成 C 接口的返回值和 `errno`，也属于包装器与 ABI 的约定。
+
+### “返回到下一行”应理解为恢复机器执行流
+
+正常返回依靠入口时保存的用户执行现场与体系结构规定的返回机制，恢复用户指令地址、栈指针和所需状态。随后包装器返回给应用调用者；**恢复的是机器执行位置，不保证是源码文本的下一行**。编译优化、内联、一个源语句对应多条指令，以及信号处理和可重启系统调用，都会让“源码下一行”的说法过于粗糙。应先区分普通函数返回、系统调用返回与信号后的恢复，再看具体平台的实现。[Linux 内核 Entry/Exit](https://docs.kernel.org/core-api/entry.html)；例如 [Linux v6.12 x86-64 入口源码](https://github.com/torvalds/linux/blob/v6.12/arch/x86/entry/entry_64.S)展示了用户返回地址与用户栈指针如何进入保存现场，不能据此外推所有架构的栈布局。
+
+用户栈、内核栈、异常帧和线程管理结构的布局依赖操作系统、CPU 和配置；不存在仅凭“保存上下文的表”这几个字就能确定的统一表名或固定存放位置。
+
 ## 特权级切换不等于上下文切换
 
 这两个概念经常被混淆：
@@ -146,11 +165,16 @@ Agent 生成的代码通常在用户态受限进程中运行。容器 namespace�
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [字节 AML / 火山方舟 AI Infra 一面：Agent Runtime、OS 与网络（2026 年 8 月）](../../../interview/bytedance/base/bytedance-base-17.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
 
 - [Linux kernel — Entry/exit handling for exceptions, interrupts, syscalls and KVM](https://docs.kernel.org/core-api/entry.html)
+- [Linux man-pages — read(2)](https://man7.org/linux/man-pages/man2/read.2.html)
+- [Linux man-pages — open(2)](https://man7.org/linux/man-pages/man2/open.2.html)
+- [Linux man-pages — syscall(2)：架构调用约定](https://man7.org/linux/man-pages/man2/syscall.2.html)
 - [Linux man-pages — syscalls(2)](https://man7.org/linux/man-pages/man2/syscalls.2.html)
 - [Linux kernel — Memory Management Documentation](https://docs.kernel.org/mm/index.html)
+- [Linux v6.12：x86-64 entry_SYSCALL_64 入口与返回实现](https://github.com/torvalds/linux/blob/v6.12/arch/x86/entry/entry_64.S)
