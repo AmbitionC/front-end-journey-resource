@@ -1,5 +1,5 @@
-![SQL 逻辑处理阶梯：FROM/JOIN→WHERE→GROUP BY→HAVING→SELECT→DISTINCT→ORDER BY→LIMIT；旁边用三值逻辑 TRUE/FALSE/UNKNOWN 展示 NULL 过滤行为](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-logical-query-processing-order-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是关系查询的逻辑处理顺序讲清 SELECT、JOIN、GROUP BY、HAVING、子查询、CTE 与 NULL 三值逻辑。*
+![SQL 的逻辑执行顺序与 NULL 的三值逻辑。书写顺序和执行顺序不同，逻辑上依次是：FROM 和 JOIN 取表并连接；WHERE 按行过滤，这里还不能用聚合；GROUP BY 分组；HAVING 按组过滤；SELECT 计算表达式、起别名；DISTINCT 去重；ORDER BY 排序，可以用 SELECT 里的别名；LIMIT 截取。所以 WHERE 里用不了 SELECT 的别名，ORDER BY 可以。NULL 参与比较时结果是 UNKNOWN：WHERE 只保留结果为 TRUE 的行，FALSE 和 UNKNOWN 都被过滤掉，NULL = NULL 也是 UNKNOWN，要判断空值得用 IS NULL](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-logical-query-processing-order-v2.dark.png)
+*图：逻辑执行顺序是 FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT；NULL 比较得到 UNKNOWN，会被 WHERE 过滤掉。*
 
 ---
 
