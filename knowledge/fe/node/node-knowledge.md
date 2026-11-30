@@ -1,6 +1,6 @@
 Node.js 把 JavaScript、V8、libuv、操作系统 I/O 和模块系统组合成服务器运行时。它擅长让一个线程管理大量等待型 I/O，但“异步”不等于所有工作都并行：长 JavaScript 回调仍会阻塞 event loop，CPU 密集任务需要 worker/process 或外部计算服务。
 
-![Node.js 主线程、事件循环阶段、微任务、libuv 线程池、Streams 背压、Worker Threads 与进程退出](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-knowledge-runtime-subsystems-v1.webp)
+![Node.js 运行时的分层。最上层是你的 JavaScript，在主线程上由 V8 执行并管理堆和 GC；Node 提供 fs、http、stream、process 等 API 和 C++ 绑定；libuv 抽象事件循环、线程池和跨平台 I/O；最底层是操作系统。事件循环按阶段运行：timers、pending callbacks、poll、check、close；每个回调结束后先清空 process.nextTick 队列，再清空 Promise 微任务。网络 I/O 多由系统异步机制（epoll、kqueue、IOCP）完成，部分文件、DNS 查询和 crypto 走 libuv 线程池。CPU 密集的 JavaScript 用 Worker Threads 在独立 V8 isolate 里并行，普通异步 I/O 不需要 worker。同步 fs、巨大 JSON 序列化、灾难性正则和复杂循环会阻塞主线程，让所有连接一起停顿](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-knowledge-runtime-subsystems-v2.dark.png)
 *图：网络 I/O 多由系统异步机制完成，部分文件/DNS/crypto 使用线程池；Worker Thread 用于并行 JavaScript 计算。*
 
 ## 运行时边界

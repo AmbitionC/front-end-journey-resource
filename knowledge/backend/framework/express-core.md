@@ -1,5 +1,5 @@
-![Express 5 中间件栈从上到下：通用 middleware→router→handler→404；正常 next 向下，抛错/Promise rejection 跳到四参数 error middleware，已发送响应走 close 分支](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/express-middleware-stack-error-flow-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是中间件栈顺序、路由匹配、next/Promise 错误传播和终止响应为核心。*
+![Express 5 的中间件栈和错误流。请求按注册顺序从上往下经过：通用中间件（日志、JSON 解析、CORS、认证），然后 Router 匹配路径和方法，再到路由处理函数；都没匹配就落到 404 处理。正常情况下每一层调用 next() 交给下一层，或者直接发送响应结束。出错时，同步抛出异常、调用 next(err)、或者 Express 5 中 async 处理函数返回被拒绝的 Promise，都会跳过后面的普通中间件，直接进入错误处理中间件。Express 通过参数个数识别错误处理中间件，必须声明 err、req、res、next 四个参数。如果响应头已经发送，错误中间件要交给默认处理器关闭连接，而不是再写一次响应](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/express-middleware-stack-error-flow-v2.dark.png)
+*图：请求按注册顺序经过中间件和路由；同步抛错、`next(err)` 或 async 函数被拒绝，都会跳过普通中间件直达四参数的错误处理中间件。*
 
 ---
 
