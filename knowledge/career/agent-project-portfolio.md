@@ -1,4 +1,4 @@
-![GitHub 主页汇总多个项目，展开其中一个 Agent 作品，它的证据栈包括：清晰问题、在线演示、README 架构、评测集与结果、Trace 可观测、失败分析、安全与局限、可复现设置](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-portfolio-evidence-stack-v2.dark.png)
+![GitHub 主页汇总多个项目，展开其中一个 Agent 作品，它的证据栈包括：清晰问题、在线演示、README 架构、评测集与结果、Trace 可观测、失败分析、安全与局限、可复现设置](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-portfolio-evidence-stack-anim.dark.png)
 *图：主页让人找到项目；展开单个项目，从问题定义到可复现设置，每一层都是面试官能核对的证据。*
 
 ---
