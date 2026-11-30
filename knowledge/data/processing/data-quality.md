@@ -1,5 +1,5 @@
-![数据进入 schema/contract gate，依次执行 completeness、validity、uniqueness、consistency、freshness 检查，再做分布漂移检测；失败进入 quarantine 与责任人修复，指标回流监控](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-quality-dimensions-detection-loop-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是完整性、有效性、一致性、唯一性、及时性与分布漂移转成可执行 checks 和数据契约。*
+![数据质量检查流水线。新到的一批数据先过契约门禁，检查 schema、类型和必填字段；再逐条跑维度检查；然后和历史比较分布漂移，比如均值和缺失率；全部通过才发布给下游。维度检查或漂移检测失败的数据进入隔离区，不污染下游，并通知 owner 修复。五个维度都要写成可执行的检查：完整性看缺失率和必填为空；有效性看取值范围和格式；唯一性看主键重复；一致性看跨表能否对上；及时性看数据是否准时到达。处理缺失值前先判断缺失机制：完全随机缺失、随机缺失、非随机缺失的处理方式不同，不能一律填 0 或直接删掉](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-quality-dimensions-detection-loop-v2.dark.png)
+*图：数据先过契约门禁，再跑完整性、有效性、唯一性、一致性、及时性检查和分布漂移检测；失败的进隔离区，由 owner 修复。*
 
 ---
 

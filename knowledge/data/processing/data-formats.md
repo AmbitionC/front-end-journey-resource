@@ -1,5 +1,5 @@
-![同一小表分别编码为 JSON 对象、CSV 行和 Parquet 列块；标出 schema/type fidelity、嵌套、压缩、行扫描与列裁剪，给出交换数据和分析读取两条选择路径](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-formats-row-column-tradeoffs-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是JSON、CSV 和 Parquet 的结构、schema、类型、压缩、列裁剪与跨系统互操作比较，不做单一格式推荐。*
+![JSON、CSV 和 Parquet 的取舍。同一张小表（id、name、age 三列三行）可以按行存，也可以按列存。行式的 CSV 和 JSON Lines 一行写一条记录：1 Ann 30、2 Bob 25、3 Cat 41；列式的 Parquet 一列写一块：id 1 2 3、name Ann Bob Cat、age 30 25 41，只读 age 这一列时就只扫这一块，这就是列裁剪。三种格式：JSON 嵌套灵活、自带字段名，但类型少、体积大，适合交换数据和 API；CSV 没有 schema 和类型，引号、换行、编码是常见的坑，适合人工查看；Parquet 带 schema，支持列裁剪和压缩，不适合逐行修改，适合分析和训练集。没有通用最优，要看 schema 是否稳定、要不要列裁剪、下游用什么工具读](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-formats-row-column-tradeoffs-v2.dark.png)
+*图：CSV 和 JSON 按行写，Parquet 按列写；只读几列时列式能跳过其余数据。没有通用最优，看 schema、读取方式和下游工具。*
 
 ---
 

@@ -1,5 +1,5 @@
-![Source→incremental extract watermark→immutable raw/staging→validate/deduplicate→transform→warehouse；每步写 checkpoint 与 lineage，失败可从安全点重跑，late data 进入回补分支](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/etl-idempotent-staging-quality-gates-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是明确抽取水位线、幂等 staging、schema evolution、质量门禁、重跑和 lineage。*
+![ETL 流水线的幂等设计。数据源（数据库、API、文件）按水位线做增量抽取，比如按 updated_at；原始数据原样落到不可变的 staging；质量门禁做校验和去重；转换时单条失败不能拖垮整批；加载用分区先删后插或 upsert，保证重跑结果一致。旁路处理三件事：坏数据进死信队列单独存，修好后重放；每一步写 checkpoint 记录进度，失败后从安全点重跑；水位线之后才到的迟到数据走回补分支。核心是幂等：同一批重跑多少次，结果都一样](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/etl-idempotent-staging-quality-gates-v2.dark.png)
+*图：按水位线增量抽取、原样落地 staging、过质量门禁后幂等加载；坏数据进死信队列，迟到数据走回补，每步可从 checkpoint 重跑。*
 
 ---
 

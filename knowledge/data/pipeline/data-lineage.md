@@ -1,6 +1,6 @@
 数据血缘要回答两类事故问题：“这个错误结果从哪里来？”以及“这个上游变更会影响谁？”它不是手工绘制的架构图，而是由实际运行事件、稳定的数据集身份、schema 和列级变换持续生成的可查询证据。
 
-![从作业 Run、输入输出 Dataset 到列级映射和下游影响分析的数据血缘](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-lineage-column-provenance-v1.webp)
+![数据血缘的核心实体与用途。两个输入 Dataset：pg://prod/orders（price、qty、user_id）和 pg://prod/users（id、region），被一次 Run 读取；Run 是 Job daily_revenue 的一次真实执行，记录输入、输出和统计；输出 Dataset 是 wh://dw/revenue_daily（amount、region）。列级血缘：amount 来自 orders.price 乘 orders.qty，region 来自 users.region。改上游字段之前，顺着血缘往下找受影响的下游：日报看板、模型特征、对账任务，结合 owner 和 SLA 判断影响范围。Dataset 的身份要能跨系统解析：同名的 orders 在不同库里可能是不同对象，名字要带上 namespace](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-lineage-column-provenance-v2.dark.png)
 *图：Run 连接一次真实执行的输入输出；Job 表示稳定逻辑，Dataset 与 Column 使用跨系统可解析的身份。*
 
 ## 核心实体
