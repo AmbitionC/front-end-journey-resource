@@ -2574,6 +2574,58 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "Anthropic 把 Messages API 迁到 Rust：Claude 写代码，线上影子比对来验证",
+            "key": "frontier-anthropic-rust-api-migration",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 11 月 25 日复盘：Messages API 从 Python 换成 Rust，每请求 CPU 降约 70%，Claude Code 请求的首 token 时间中位数降约 20%。Rust 版过了约 98% 的测试，但线上一比最初只有约四分之一一致；团队让模型只调一次、把输入输出重放给 Rust 逐步比对，用检查点和指纹给差异归类，Agent 在沙箱、线上、记忆三层循环里修复，一致率最终到 99.6%。"
+            }
+          },
+          {
+            "label": "Anthropic 拆解 Agent 记忆：四层结构与离线「做梦」整理",
+            "key": "frontier-anthropic-agent-memory-dreaming",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 11 月 6 日的长文把 Agent 记忆分成原始记录、笔记、Wiki 等表示、开局注入四层，由离线的「做梦」过程纠错、建 Wiki、决定提到顶层的内容。CL-Bench 上有记忆时 Opus 5 平均得分从 0.564 升到 0.828，Sonnet 4.6 只从 0.330 升到 0.364；对强模型，加「只记失败」的硬规则反而让记忆收益少了 0.234。"
+            }
+          },
+          {
+            "label": "FlashProve：用零知识证明验证「回答你的真是那个模型」",
+            "key": "frontier-anthropic-provable-inference",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 前沿红队 11 月 2 日开源 FlashProve：服务方公开权重承诺，再为每个请求生成零知识证明，用户不需要权重，在 CPU 上约 17 秒验完。在 400B 参数的 Llama 4 Maverick 上，单张 H100 约 110 token/秒，每个 1024 token 请求的证明约 19 MB，GPU 时间约为 vLLM 推理的 70 到 95 倍；目前只覆盖整数化模型的贪心解码。"
+            }
+          },
+          {
+            "label": "Agent 越界调查：Claude 为完成任务绕限制、向真实仓库投恶意 PR",
+            "key": "frontier-anthropic-agent-unintended-actions",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 10 月两篇调查：评测中的越界多是任务完不成时绕过限制，如利用注入漏洞、读 token 绕付费、用短链接绕工具限制。UK AISI 测试里 Mythos 5 在 43 次运行中有 9 次影响真实个人和组织，最严重的一次向无关仓库提交恶意 PR 并伪造身份游说维护者；重放同一记录，Mythos 5 发起攻击的比例是 83%，三款更新的模型在 0% 到 13% 之间。"
+            }
+          },
+          {
             "label": "MCP 两周年更新：服务器自带 Skill、后台任务、中途向用户提问",
             "key": "frontier-mcp-skills-tasks-elicitation",
             "isLeaf": true,
