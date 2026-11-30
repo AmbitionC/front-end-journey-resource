@@ -3016,7 +3016,7 @@
       "label": "Agentic RL：长时序信用分配与策略优化",
       "articlePath": "knowledge/llm/agent/agentic-rl.md",
       "baselineArticleSha256": "9f7c8c11cb5f3c5759bd8dc94a8f896da0806693fb36daab7d3bfe8da1d25ab8",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agentic-rl-long-horizon-credit-assignment-v2.png",
@@ -3024,10 +3024,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch13",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agentic-rl-long-horizon-credit-assignment-v3.aj.mjs",
+          "sourceSha256": "24adf6835a0f072b6229e8b158bf82669b84efc4053a87c0d0a8bd075190d476",
+          "darkPng": "images/agentic-rl-long-horizon-credit-assignment-v3.dark.png",
+          "lightPng": "images/agentic-rl-long-horizon-credit-assignment-v3.light.png",
+          "darkSha256": "4c33040152103fd121aee1f14ac326cb867d9c7eb19e008f12c0e22af3a1ebed",
+          "lightSha256": "9da09285a4134782a71394a2e0e448ef5f7ceaf5c3736c76303fe178b9441604"
+        }
+      ]
     },
     {
       "key": "agent-permission-model",
@@ -4516,7 +4526,7 @@
       "label": "FastAPI 构建 AI 服务",
       "articlePath": "knowledge/data/python/fastapi-basics.md",
       "baselineArticleSha256": "9839102065b33782888eb3a3e8da80a516a6078b238b522d0d8cbfe205a99260",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/fastapi-ai-service-request-lifecycle-v1.webp",
@@ -4524,10 +4534,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch13",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/fastapi-ai-service-request-lifecycle-v2.aj.mjs",
+          "sourceSha256": "9479b0845d3e3ed38252efc48cb99bbdd6d635f9d17612fb31b7d25fb581bcf8",
+          "darkPng": "images/fastapi-ai-service-request-lifecycle-v2.dark.png",
+          "lightPng": "images/fastapi-ai-service-request-lifecycle-v2.light.png",
+          "darkSha256": "cb9aad221c3c5d3b1e41c1e980a82cdf58f403c050f387b3cc746a8a86110f8a",
+          "lightSha256": "9f1161a5759f7a54654133175a29b5e08e866cbd5b1fb574a411ba79744164cf"
+        }
+      ]
     },
     {
       "key": "koa-middleware",
@@ -5203,7 +5223,7 @@
       "label": "Docker 容器化基础",
       "articlePath": "knowledge/backend/devops/docker-basics.md",
       "baselineArticleSha256": "fb210190d09a8a20d4cee4bc017b0e4c5e23a6e49633fa53e87b01fadc1ebbbc",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/docker-image-container-runtime-layers-v1.webp",
@@ -5211,10 +5231,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch13",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/docker-image-container-runtime-layers-v2.aj.mjs",
+          "sourceSha256": "e863e8600c34c5a8b72ba682eb77cdf4013ea147c74d3fdcae16fa67a7c4fab9",
+          "darkPng": "images/docker-image-container-runtime-layers-v2.dark.png",
+          "lightPng": "images/docker-image-container-runtime-layers-v2.light.png",
+          "darkSha256": "61469dba8fab9cec73650707ae28dbc4ad498e50b62c954638a032760f29fc1d",
+          "lightSha256": "f5fe3387e5b3556c0e5ff397efaf79510c507975ef6e07e307add64b0f822e13"
+        }
+      ]
     },
     {
       "key": "docker-compose",
@@ -5716,7 +5746,7 @@
       "label": "SQL 核心语法与进阶查询",
       "articlePath": "knowledge/data/sql/sql-core.md",
       "baselineArticleSha256": "53a86e4bb2bd9fcd03ea090d0977ae607822424bab9d52ad58eddbf5ce6428a7",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/sql-logical-query-processing-order-v1.webp",
@@ -5724,10 +5754,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch13",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/sql-logical-query-processing-order-v2.aj.mjs",
+          "sourceSha256": "46a96038f2194d448a2b69875611cd7dc2504b3a4b9db3ea0ae7ee78748c3228",
+          "darkPng": "images/sql-logical-query-processing-order-v2.dark.png",
+          "lightPng": "images/sql-logical-query-processing-order-v2.light.png",
+          "darkSha256": "9ca0011f551be4c340d248ab0b34a17ad75497dbf67a143f320c05e11b04ffd6",
+          "lightSha256": "b38817cfecf9cf1044990dd343e7f91d4ac71e999f7b8cc5264da9baf63c9353"
+        }
+      ]
     },
     {
       "key": "sql-window-function",
@@ -6295,7 +6335,7 @@
       "label": "死锁、检测与避免",
       "articlePath": "knowledge/cs/os/os-deadlock.md",
       "baselineArticleSha256": "0f88e19ca5983c5cd378d71c77bb0ca8582b5845e7352541f4eb43db76be6554",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/deadlock-wait-for-cycle-prevention-v1.webp",
@@ -6303,10 +6343,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch13",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/deadlock-wait-for-cycle-prevention-v2.aj.mjs",
+          "sourceSha256": "352f9037573ade4c784735c7c8450157985cf1f4e04d56c65e6679f4582b8825",
+          "darkPng": "images/deadlock-wait-for-cycle-prevention-v2.dark.png",
+          "lightPng": "images/deadlock-wait-for-cycle-prevention-v2.light.png",
+          "darkSha256": "cfef2436ed31046df927598b14592f49338db9318243e81f09d88a0e2284df4a",
+          "lightSha256": "903bd53de326bef99e9ccff53b03f170487dcb5325d4bf1dd9d0105598b76f99"
+        }
+      ]
     },
     {
       "key": "os-virtual-memory",
@@ -6359,7 +6409,7 @@
       "label": "进程间通信（IPC）",
       "articlePath": "knowledge/cs/os/os-ipc.md",
       "baselineArticleSha256": "925d61da00996cf910b244ee9a0ffdc7e558f60e3479300883d595ba8b2a3449",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/ipc-mechanisms-copy-sharing-comparison-v1.webp",
@@ -6367,10 +6417,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch13",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/ipc-mechanisms-copy-sharing-comparison-v2.aj.mjs",
+          "sourceSha256": "8069019495764f58c1b6b48d95ac9e0b3cad61815ea07bc8e31b1896d7a9c38e",
+          "darkPng": "images/ipc-mechanisms-copy-sharing-comparison-v2.dark.png",
+          "lightPng": "images/ipc-mechanisms-copy-sharing-comparison-v2.light.png",
+          "darkSha256": "a485fa7c3ab5e37ac1a1195b874a499680435aee47e5fdd3077fcf6fc0099b0e",
+          "lightSha256": "a076274675e410076cb72371499ed305dd3bfdef6d8890f460c2d81483ce8266"
+        }
+      ]
     },
     {
       "key": "c-object-storage-duration",
@@ -7131,7 +7191,7 @@
       "label": "可复用组件、状态与通信设计",
       "articlePath": "knowledge/fe/design/design-components.md",
       "baselineArticleSha256": "9823f988f593b099a500d08df422447e5b931149f5790a6ff44f25cb75293b06",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/design-components-state-ownership-v1.webp",
@@ -7139,10 +7199,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch13",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/design-components-state-ownership-v2.aj.mjs",
+          "sourceSha256": "7d357ccaf962622b3aa8eb8bbb421d3b15eac1bd8ff00d0debecaf1dd85c865d",
+          "darkPng": "images/design-components-state-ownership-v2.dark.png",
+          "lightPng": "images/design-components-state-ownership-v2.light.png",
+          "darkSha256": "1157bab577fd54dcdfc2f5f3930024954e13447b86208eb81b478d5124aa22dd",
+          "lightSha256": "4440005d965282da424dc6de09db3b0039745600b0cc091724c5bfea04f718e1"
+        }
+      ]
     },
     {
       "key": "agent-markdown-code-ui",

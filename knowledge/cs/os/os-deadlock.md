@@ -1,5 +1,5 @@
-![两个线程与两把锁构成 wait-for cycle：T1 持有 L1 等 L2，T2 持有 L2 等 L1；旁边列出四个必要条件，并展示全局 lock ordering 打破循环、检测后回滚一个事务](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deadlock-wait-for-cycle-prevention-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是讲清 Coffman 条件、wait-for graph、预防/避免/检测恢复和工程上的锁顺序/超时。*
+![死锁的等待环与应对。两个线程两把锁：T1 持有 L1、等待 L2；T2 持有 L2、等待 L1，形成一个等待环，谁也走不下去。死锁需要四个必要条件同时成立：互斥、持有并等待、不可剥夺、循环等待，破坏任意一个就不会死锁。三种应对思路：预防，比如规定全局加锁顺序（都先拿编号小的锁），破坏循环等待；避免，分配前检查系统是否仍处于安全状态，如银行家算法；检测与恢复，找出等待环后回滚或终止其中一个，数据库就是检测到死锁后回滚一个事务。工程上最常用的是固定加锁顺序、tryLock 加超时失败后释放已持有的锁、缩小锁的范围](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deadlock-wait-for-cycle-prevention-v2.dark.png)
+*图：两个线程各持一把锁、又等对方那把，就形成等待环；四个必要条件破坏任意一个即可，工程上最常用的是固定加锁顺序。*
 
 ---
 
