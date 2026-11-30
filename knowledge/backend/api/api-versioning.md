@@ -1,5 +1,5 @@
-![API 版本生命周期：v1 stable 与 v2 并行，客户端通过明确版本选择路由；v1 依次进入 deprecation notice、Sunset deadline、迁移窗口、关闭，兼容适配层连接两版](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-versioning-deprecation-lifecycle-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是明确 URL/header/media type 版本选择与 SemVer 不能直接等同 HTTP API 兼容。*
+![API 版本管理与弃用生命周期。客户端显式选择版本，请求分别路由到 /v1/orders（稳定版）和 /v2/orders（新契约），两版共享业务层，中间用兼容适配层转换新旧表示。v1 的生命周期：稳定运行；宣布弃用，加 Deprecation 响应头并在文档和通知里说明；给出 Sunset 日期，用 Sunset 响应头写明截止时间；迁移窗口里看各客户端的调用量，逐个联系迁移；到日期按计划下线。选择版本的方式有三种：URL 路径 /v1/ 直观、好调试；请求头让 URL 保持干净，但要在文档里说明；media type 在 Accept 里带版本，最贴近 HTTP 语义。SemVer 不能直接等同 HTTP API 兼容：只有破坏性变更才需要新的大版本，新增可选字段不用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-versioning-deprecation-lifecycle-v2.dark.png)
+*图：新旧版本并行、共享业务层；旧版按宣布弃用、Sunset 日期、迁移窗口到下线的时间表退场。*
 
 ---
 

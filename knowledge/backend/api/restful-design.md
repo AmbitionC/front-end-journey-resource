@@ -1,5 +1,5 @@
-![资源状态与表示图：客户端用 URI 定位资源，通过 GET/PUT/POST/DELETE 交换 representations；标出 safe、idempotent、cacheable 语义以及统一接口约束](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rest-resource-http-semantics-v1.webp)
-*图：客户端先用 URI 定位资源，再通过不同 HTTP 方法交换表示；方法旁的 safe、idempotent、cacheable 标签是需要分别判断的语义。*
+![REST 的资源、方法和状态码。客户端用 URI 定位资源，比如 /orders/42，URI 用名词，不写动作；交换的是资源的表示，比如 JSON，表示资源当前的状态。HTTP 方法的语义要分别判断：GET 安全、幂等、可缓存；PUT 整体替换，幂等；DELETE 删除，幂等；POST 创建或处理，不保证幂等；PATCH 部分修改，不保证幂等。常用状态码：200 和 201 表示成功和已创建；400 和 422 表示请求格式或校验错误；401 和 403 表示没登录和没权限；404 和 409 表示不存在和冲突。幂等不等于安全：DELETE 重复调用结果一样，但它会改变状态，所以不是安全方法](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rest-resource-http-semantics-v2.dark.png)
+*图：客户端先用 URI 定位资源，再通过不同 HTTP 方法交换表示；安全、幂等、可缓存是需要分别判断的语义。*
 
 ---
 
