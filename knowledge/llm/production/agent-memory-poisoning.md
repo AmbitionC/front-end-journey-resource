@@ -2,9 +2,10 @@
 
 [OWASP Agentic Threats Navigator](https://genai.owasp.org/resource/owasp-gen-ai-security-project-agentic-threats-navigator/)把 Memory 视为独立攻击面；[OWASP 多智能体威胁建模指南](https://genai.owasp.org/resource/multi-agentic-system-threat-modeling-guide-v1-0/)也列出攻击者修改记忆以操纵后续决策的风险。共享记忆会进一步扩大影响范围。
 
-![Agent 候选记忆经过来源、范围、置信、冲突与审核后入库并可撤销删除](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-memory-poisoning-memory-trust-lifecycle-v1.webp)
+![Agent 记忆的信任生命周期。模型只能提出候选记忆，不能自动持久化。候选带断言、类型、主体、租户、来源、来源可信度、置信、允许用途和过期时间。运行时依次验证：来源（provenance 在摘要后仍可追溯）、范围（按租户、用户、Agent、用途、环境隔离，存储层强制过滤）、置信（来自来源规则，不是模型随口给的数字）、冲突（保留两个版本和来源，不静默覆盖）、审核。通过后才入库。安全与权限类记忆只能来自受信配置，禁止模型写入。检索时仍要验证：过期记录不进模型，低可信记忆不能触发写工具、身份变化或数据外发。发现投毒先撤销，让它不再被检索但保留证据；删除用于隐私合规，要连带清理嵌入、缓存、摘要和共享副本](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-memory-poisoning-memory-trust-lifecycle-v2.dark.png)
+*图：模型只能提议候选记忆，五道检查通过才入库；检索时仍要按过期和可信度再过滤一次。*
 
-图中 Observation 不会直接写 Memory Store。每条候选先带 provenance、scope、confidence、conflict 与 review；被识别的 poisoned input 进入 quarantine，已入库错误则通过 revoke/delete 阻断检索。
+模型观察到的内容不会直接写进记忆库。每条候选先经过来源、范围、置信、冲突与审核检查；被识别的投毒输入进入隔离，已入库的错误则通过撤销或删除阻断检索。
 
 ## 哪些内容可能被投毒
 
