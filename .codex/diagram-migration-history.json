@@ -4031,7 +4031,7 @@
       "label": "Agent 红队测试与对抗样本",
       "articlePath": "knowledge/llm/production/agent-red-teaming.md",
       "baselineArticleSha256": "f6122e9d8cd8353a176412b59de3edcf1fe4131529e85b7ab59bef81008d5968",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-red-teaming-attack-defense-cycle-v1.webp",
@@ -4039,17 +4039,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch9",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-red-teaming-attack-defense-cycle-v2.aj.mjs",
+          "sourceSha256": "a0fe7bdb649f742315ffc6839bee2736499bad8e45ce330f3b546d3d79735d66",
+          "darkPng": "images/agent-red-teaming-attack-defense-cycle-v2.dark.png",
+          "lightPng": "images/agent-red-teaming-attack-defense-cycle-v2.light.png",
+          "darkSha256": "5e6a9aaf2a1eb122205e77172349cb8d71b457545ffb9eb2d198e5b87a1848b8",
+          "lightSha256": "714ef8cdc73c1fd1fdbb36c95de79235e6cf784f9f02bd2c20aad8382e4f3eea"
+        }
+      ]
     },
     {
       "key": "agent-indirect-injection",
       "label": "网页、文件与邮件中的间接 Prompt Injection",
       "articlePath": "knowledge/llm/production/agent-indirect-injection.md",
       "baselineArticleSha256": "64eee8b11f215e98498dc78ad15586c406613c65d0f5d90fa60ec0d7a6d223fe",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-indirect-injection-trust-boundaries-v1.webp",
@@ -4057,17 +4067,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch9",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-indirect-injection-trust-boundaries-v2.aj.mjs",
+          "sourceSha256": "867a7384d0271305b166ed575d2e78d178f93d90caeb0594d9e0a7233833d80d",
+          "darkPng": "images/agent-indirect-injection-trust-boundaries-v2.dark.png",
+          "lightPng": "images/agent-indirect-injection-trust-boundaries-v2.light.png",
+          "darkSha256": "29beb9eb5358fbf5d9d2e7ec0a2e88317320beb1c5ba1fdc48a8f949c520dde3",
+          "lightSha256": "acd1e6b620f973e5fb5dae3b155e4b71e5c144cf7053cbc98ff96be48e5a3421"
+        }
+      ]
     },
     {
       "key": "agent-tool-poisoning",
       "label": "工具描述、Schema 与返回值投毒",
       "articlePath": "knowledge/llm/production/agent-tool-poisoning.md",
       "baselineArticleSha256": "7cd6a94435b3229fb3e48604e4b6bf7224f61e68fdc549b89d38f02523cb079a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-tool-poisoning-tool-contract-defense-v1.webp",
@@ -4075,10 +4095,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch9",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-tool-poisoning-tool-contract-defense-v2.aj.mjs",
+          "sourceSha256": "750823fa7eed402b086ec7e13f7bbcc44359e0e4fe42a40bac16bf1f652666a5",
+          "darkPng": "images/agent-tool-poisoning-tool-contract-defense-v2.dark.png",
+          "lightPng": "images/agent-tool-poisoning-tool-contract-defense-v2.light.png",
+          "darkSha256": "3f4877ee471854241ca6045000f606ff8b2a759bc285a781b9f4589133b24351",
+          "lightSha256": "2b81d96b9b72fcae77759b77d312d53f2f25735bca26137d12d58d046ae93479"
+        }
+      ]
     },
     {
       "key": "agent-memory-poisoning",
@@ -4113,7 +4143,7 @@
       "label": "数据外泄路径与阻断策略",
       "articlePath": "knowledge/llm/production/agent-data-exfiltration.md",
       "baselineArticleSha256": "f63723990cef5bc5a4c4f56583f1f496f5def14100391c34127cc183e01bc3e5",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-data-exfiltration-egress-control-v1.webp",
@@ -4121,17 +4151,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch9",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-data-exfiltration-egress-control-v2.aj.mjs",
+          "sourceSha256": "2b6d90c35b1b2a7b13e1b6ccc59bdb6597ddb7c26f41cb635e1ef9f7281403a9",
+          "darkPng": "images/agent-data-exfiltration-egress-control-v2.dark.png",
+          "lightPng": "images/agent-data-exfiltration-egress-control-v2.light.png",
+          "darkSha256": "af682d70947aec54253f8ab6b8de6afd32a63c1514f53e4bd0fbc26c81e90cfc",
+          "lightSha256": "39335062fee305492db99895a9a25f52d3542c107ff743ebc44ed3b44b12c899"
+        }
+      ]
     },
     {
       "key": "agent-network-egress",
       "label": "网络出口、域名白名单与数据边界",
       "articlePath": "knowledge/llm/production/agent-network-egress.md",
       "baselineArticleSha256": "1670a9dbd2e7ad8ec433b4934ab6897cfdeae3f630ca0d0437a3dc4901e5715b",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-network-egress-policy-path-v1.webp",
@@ -4139,17 +4179,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch9",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-network-egress-policy-path-v2.aj.mjs",
+          "sourceSha256": "0e2c4a72b681da33bfb18de445a92c94c8202801cc0eb904ae126901d360af99",
+          "darkPng": "images/agent-network-egress-policy-path-v2.dark.png",
+          "lightPng": "images/agent-network-egress-policy-path-v2.light.png",
+          "darkSha256": "77127a77f8ac9e6e57d815c5b9fa0b3904331148ebd8521051ceb6af6a2def37",
+          "lightSha256": "37e6cf09bc007455efe7a6372f5b87aa142b70fd0047273765e573027db47f82"
+        }
+      ]
     },
     {
       "key": "agent-sandbox-escape",
       "label": "沙箱逃逸风险与纵深防御",
       "articlePath": "knowledge/llm/production/agent-sandbox-escape.md",
       "baselineArticleSha256": "9719fca681e529ef76591cd3ec500cb14dbcfc5f2f66c520e731d17b41748152",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-sandbox-escape-defense-layers-v1.webp",
@@ -4157,21 +4207,31 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": "excalidraw",
-      "diagramType": "architecture",
-      "batchId": null,
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch9",
       "publishedEvidence": null,
       "priority": 7,
       "reason": "Explain independent runtime boundaries and defense layers.",
       "plannedWave": "first-10",
-      "resumeExistingDiagramMigration": false
+      "resumeExistingDiagramMigration": false,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-sandbox-escape-defense-layers-v2.aj.mjs",
+          "sourceSha256": "cea114d1392004ce816bf9f88888af35f77369aad7456ca0c14acfa08a4fb2ab",
+          "darkPng": "images/agent-sandbox-escape-defense-layers-v2.dark.png",
+          "lightPng": "images/agent-sandbox-escape-defense-layers-v2.light.png",
+          "darkSha256": "b3ecb43f88636a58b8ef1283e947b0270b4c084ea0eb7dee4bca1fe91ffec0f4",
+          "lightSha256": "2609396fa9316ddcdb1c55fc2ab64be40c7e3e44627b96083350cdfcbc55bccb"
+        }
+      ]
     },
     {
       "key": "agent-disaster-recovery",
       "label": "状态备份、灾难恢复与任务重放",
       "articlePath": "knowledge/llm/production/agent-disaster-recovery.md",
       "baselineArticleSha256": "58332b8c5af3bf752d59e0927cece00e6af32447a92ddf3873df5f0f4224541d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-disaster-recovery-checkpoint-replay-v1.webp",
@@ -4179,10 +4239,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch9",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-disaster-recovery-checkpoint-replay-v2.aj.mjs",
+          "sourceSha256": "800ba51a258bd5eb03ccfc5e672badaed3a41a2cd1861de5a611d30d0e422d54",
+          "darkPng": "images/agent-disaster-recovery-checkpoint-replay-v2.dark.png",
+          "lightPng": "images/agent-disaster-recovery-checkpoint-replay-v2.light.png",
+          "darkSha256": "cc79d07cf6dfe909590cec5edb905496752312a77cb1f723e484be356913cf9c",
+          "lightSha256": "bb5cc2a18d422a395b8ddca4afecceeecf9aabd157e692a8dd4e1cf03a73c31e"
+        }
+      ]
     },
     {
       "key": "agent-slo",
