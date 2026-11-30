@@ -1,6 +1,6 @@
 把 Agent Demo 变成线上服务，差距主要不在再写一个 prompt，而在身份、秘密、持久状态、可观测、容量、发布与事故责任。Agent 还把模型、检索、工具和策略组合成动态执行系统，因此发布与回滚的单位必须是完整兼容 bundle。
 
-![Agent 上线前从身份与状态、观测 SLO、容量安全到 Canary、回滚和事故归属的生产就绪检查](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-project-deployment-production-readiness-v1.webp)
+![Agent 项目上线的生产就绪检查。发布 bundle 把应用 commit、模型和参数、system prompt、检索索引、工具 schema、policy 一起固定，一起回滚。上线前检查六项：身份与秘密，用户身份贯穿检索和工具，不共用管理员 key；持久状态，Run、Event、Approval 分开存，用 lease 和幂等防重复；可观测，用 traceId 串起整条链，看任务成功率和首 token 延迟；容量与背压，总 deadline 向子调用递减，队列有上限；降级，切备用模型要重新评估能力和安全，工具失败不假装已执行；事故归属，有 on-call、运行手册和事后复盘。发布流程：先内部试用，再小比例 Canary，对比成功率、延迟和安全指标，没问题再逐步全量；异常就回滚到上一个 bundle 和兼容的状态](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-project-deployment-production-readiness-v2.dark.png)
 *图：release bundle 同时固定模型、Prompt、索引、工具与 Policy；Canary 指标异常时回到兼容版本和状态。*
 
 ## 先让另一个人能复现部署环境

@@ -1,4 +1,4 @@
-![对比两条路径：危险字符串拼接让用户输入进入 SQL 语法树；安全参数化先固定 SQL 模板再把输入绑定为 data。旁边展示表名/排序字段必须 allowlist、数据库账号最小权限](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-injection-data-code-separation-v1.webp)
+![SQL 注入与参数化查询对比。危险路径：用户输入像 \' OR 1=1 -- 这样的内容，被字符串拼接直接嵌进 SQL，改变了语法树，条件恒为真、后半句被注释掉，结果是越权读取、修改或删除数据。安全路径：先写固定模板 WHERE name = ?，数据库先确定语法结构，再把输入绑定为参数，输入永远只被当作数据，结构不会变。另外三点：表名、列名、排序方向这类结构没法参数化，必须走固定 allowlist；数据库账号最小权限，即使被注入也只能查不能删；Text-to-SQL Agent 里模型生成的 SQL 同样不可信，用只读账号并做校验。根源是数据库分不清指令和数据，参数化让两者从结构上分开](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-injection-data-code-separation-v2.dark.png)
 *图：上路展示字符串拼接让输入进入 SQL 语法树，下路展示固定模板与参数绑定保持代码/数据分离；动态标识符另走 allowlist。*
 
 ---

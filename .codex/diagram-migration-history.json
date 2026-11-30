@@ -4572,7 +4572,7 @@
       "label": "Lua 脚本与宿主运行边界",
       "articlePath": "knowledge/backend/runtime/lua-host-runtime.md",
       "baselineArticleSha256": "a6bb7d05490c29cd6f7856621b37a286cf6106bc9943ec28b3bf7dff4c707dc4",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/lua-host-runtime-execution-boundaries-v1.png",
@@ -4580,10 +4580,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch15",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/lua-host-runtime-execution-boundaries-v2.aj.mjs",
+          "sourceSha256": "b89e2b68265988f94c8f5752eb4295f94f400fa1a042386978deb663ff375ac3",
+          "darkPng": "images/lua-host-runtime-execution-boundaries-v2.dark.png",
+          "lightPng": "images/lua-host-runtime-execution-boundaries-v2.light.png",
+          "darkSha256": "20a39af9c81807cefcde3add35b9094a7f60bb05cbaa819e1200787fa5de000e",
+          "lightSha256": "526eed30c54cc1d34c1007fcf4468ed602159c48718d57e0f31ed623a74a2607"
+        }
+      ]
     },
     {
       "key": "websocket",
@@ -5327,7 +5337,7 @@
       "label": "数据库备份、恢复与演练",
       "articlePath": "knowledge/backend/ops/backup-restore.md",
       "baselineArticleSha256": "4f82b1a428fe2e26e0115584153e296fee470a80a71f8465622852113fce2601",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/backup-restore-rpo-rto-drill-v1.webp",
@@ -5335,17 +5345,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch15",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/backup-restore-rpo-rto-drill-v2.aj.mjs",
+          "sourceSha256": "bc1f19ebfff141b6f37d3f6fbb86ce112d4e068d66563abd55ab03800b219a17",
+          "darkPng": "images/backup-restore-rpo-rto-drill-v2.dark.png",
+          "lightPng": "images/backup-restore-rpo-rto-drill-v2.light.png",
+          "darkSha256": "42a5f23361aacda5b20e87f458c69cde23a4385c46f2844de5dfa4f7102cde81",
+          "lightSha256": "e98f221cfd1ee5dbe5427fa3bac9ffa25007b18afd1834fb887119a071c63227"
+        }
+      ]
     },
     {
       "key": "sql-injection",
       "label": "SQL 注入与参数化查询",
       "articlePath": "knowledge/backend/auth/sql-injection.md",
       "baselineArticleSha256": "aca1368a48337daba5f46282a0b700de7abaa0a60ff8710d63a278b42f18edd2",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/sql-injection-data-code-separation-v1.webp",
@@ -5353,10 +5373,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch15",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/sql-injection-data-code-separation-v2.aj.mjs",
+          "sourceSha256": "68f14a29f86778657cddf1098832ff1030cc5ec072a6a59ed80a34a807760fd7",
+          "darkPng": "images/sql-injection-data-code-separation-v2.dark.png",
+          "lightPng": "images/sql-injection-data-code-separation-v2.light.png",
+          "darkSha256": "14894b0c04dd60037dda6be0270c562122b12cb3c35dc2a49d44c3e92357b162",
+          "lightSha256": "862800a574af83c9b60f09920f51075333043fd45a372c4d4dce7cd84a5fcf5a"
+        }
+      ]
     },
     {
       "key": "password-encrypt",
@@ -5381,7 +5411,7 @@
       "label": "Nginx 反向代理与负载均衡",
       "articlePath": "knowledge/backend/devops/nginx-proxy.md",
       "baselineArticleSha256": "c71afca6ced2f2fb563ea079255d9417cd472ddd0f09a384ead4ed64c54de4b0",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/nginx-reverse-proxy-upstream-routing-v1.webp",
@@ -5389,10 +5419,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch15",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/nginx-reverse-proxy-upstream-routing-v2.aj.mjs",
+          "sourceSha256": "2e468cd809e77de78937204e482763aa4ce4ee4b5ee0d2186cddcf408ae4ac6f",
+          "darkPng": "images/nginx-reverse-proxy-upstream-routing-v2.dark.png",
+          "lightPng": "images/nginx-reverse-proxy-upstream-routing-v2.light.png",
+          "darkSha256": "ba60d8402bdbc5d84b62e04cc54cd65365349fdadeafdee1c2f1e2461e91022e",
+          "lightSha256": "55bc06625ade70716e52b6d65faf4fdff350f96822609e61e78c054c1b50ca50"
+        }
+      ]
     },
     {
       "key": "secrets-config",
@@ -6096,7 +6136,7 @@
       "label": "特征、标签与 Feature Store 基础",
       "articlePath": "knowledge/data/analysis/feature-store.md",
       "baselineArticleSha256": "25c0fe1f81156629764fd5aa5a95219a7c974d6d421dca3afb0737553ee781fc",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/feature-store-offline-online-consistency-v1.webp",
@@ -6104,10 +6144,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch15",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/feature-store-offline-online-consistency-v2.aj.mjs",
+          "sourceSha256": "54958ec92596e1d3fc0a2be091d62cc3c50b1f18ba6a1240acc08475772b586e",
+          "darkPng": "images/feature-store-offline-online-consistency-v2.dark.png",
+          "lightPng": "images/feature-store-offline-online-consistency-v2.light.png",
+          "darkSha256": "e8ac7d5b1faa5cdc12e8ed9c4768c5ec68f7dab94afe999889d928b8f2cba44f",
+          "lightSha256": "a12e68d8ff90f47e7a32fe4682b7bb934e05659666654367d2a494b42b4dd6b6"
+        }
+      ]
     },
     {
       "key": "experiment-analysis",
@@ -6835,7 +6885,7 @@
       "label": "Trie、前缀检索与自动补全",
       "articlePath": "knowledge/cs/algorithm/algorithm-trie.md",
       "baselineArticleSha256": "213be06982708b6fe07ce5bc19533a737ea4e25e9cfe7d907b64f4627e38bd3d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/algorithm-trie-prefix-search-v1.webp",
@@ -6843,10 +6893,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch15",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-trie-prefix-search-v2.aj.mjs",
+          "sourceSha256": "9a5ad17da9508479a64e56c982603498f1c693142cfb133a493bf1978e5a87c5",
+          "darkPng": "images/algorithm-trie-prefix-search-v2.dark.png",
+          "lightPng": "images/algorithm-trie-prefix-search-v2.light.png",
+          "darkSha256": "70edbddc547fcb2f8b2dc0cffb97e9d0c70365a83512457ebc367a05aacee697",
+          "lightSha256": "4d9a1678c9d483d0a187d2d50df650b2e0ca99233012ea378ab3c4bc0dbdcceb"
+        }
+      ]
     },
     {
       "key": "probability-statistics-ai",
@@ -7754,7 +7814,7 @@
       "label": "将 Demo 做成可运行的线上项目",
       "articlePath": "knowledge/career/agent-project-deployment.md",
       "baselineArticleSha256": "ec6c2913640047b3659782e8fd2e8932c6b858369b73dcb4cdc8bfaa587bbffd",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-project-deployment-production-readiness-v1.webp",
@@ -7762,10 +7822,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch15",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-project-deployment-production-readiness-v2.aj.mjs",
+          "sourceSha256": "600a4cdee068ea2e95db170806de22a64658248d068dfd46c053bec03a67c344",
+          "darkPng": "images/agent-project-deployment-production-readiness-v2.dark.png",
+          "lightPng": "images/agent-project-deployment-production-readiness-v2.light.png",
+          "darkSha256": "ce1e053fb22747cda8e2aa5d06ab242deed90f2c50b4deb008c078c55ecc757d",
+          "lightSha256": "7692fcdc62bb79acaf0899d039849d28caadd8d221ca2f1cb9899f74cdf39885"
+        }
+      ]
     },
     {
       "key": "agent-eval-framework",
