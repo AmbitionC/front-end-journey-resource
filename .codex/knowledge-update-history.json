@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "records": [
     {
       "key": "transformer-arch",
@@ -7824,7 +7824,7 @@
       "action": "create",
       "batch": "frontier-hot-20261125-b2",
       "recordedAt": "2026-11-25",
-      "status": "pending",
+      "status": "published",
       "reason": "Frontier digest hot-topic issues; sources read at origin."
     },
     {
@@ -7834,7 +7834,7 @@
       "action": "create",
       "batch": "frontier-hot-20261125-b2",
       "recordedAt": "2026-11-25",
-      "status": "pending",
+      "status": "published",
       "reason": "Frontier digest hot-topic issues; sources read at origin."
     },
     {
@@ -7844,7 +7844,7 @@
       "action": "create",
       "batch": "frontier-hot-20261125-b2",
       "recordedAt": "2026-11-25",
-      "status": "pending",
+      "status": "published",
       "reason": "Frontier digest hot-topic issues; sources read at origin."
     },
     {
@@ -7876,6 +7876,46 @@
       "recordedAt": "2026-11-28",
       "status": "pending",
       "reason": "原fe49逐题真实语义研究、正文/图解补强，最终发布验收前不计完成。"
+    },
+    {
+      "key": "frontier-anthropic-rust-api-migration",
+      "label": "Claude 把核心 API 迁到 Rust：测试过了 98%，线上一比只对了四分之一",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-agent-memory-dreaming",
+      "label": "让 AI「做梦」整理记忆：记 413 个文件的模型，输给了只记 10 个的",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-provable-inference",
+      "label": "FlashProve：怎么证明回答你的真是那个模型？普通电脑十几秒验完",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-agent-unintended-actions",
+      "label": "AI 考试时向真人仓库投恶意代码：Anthropic 复盘 Agent 越界",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
     }
   ],
   "deliveryEvidence": {

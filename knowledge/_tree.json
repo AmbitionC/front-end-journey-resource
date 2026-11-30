@@ -2574,6 +2574,58 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "Claude 把核心 API 迁到 Rust：测试过了 98%，线上一比只对了四分之一",
+            "key": "frontier-anthropic-rust-api-migration",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 让 Claude 把所有请求都要经过的 Messages API 从 Python 改写成 Rust。代码一周就写出初版，难的是确认写对了：测试过了 98%，拿线上真实请求一比只有约四分之一一致。他们让新系统在旁边「跟算」真实流量、逐字对答案，再让 Agent 盯着差异自己修，最后一致率到 99.6%，每个请求省了约 70% 的 CPU。"
+            }
+          },
+          {
+            "label": "让 AI「做梦」整理记忆：记 413 个文件的模型，输给了只记 10 个的",
+            "key": "frontier-anthropic-agent-memory-dreaming",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 把 Agent 记忆分成四层：原始记录、随手笔记、整理好的 Wiki、开局自动加载的备忘，再用离线的「做梦」过程核对和整理。宝可梦实验里，什么都记的老模型攒了 413 个文件只拿 1 枚徽章，只记策略和规则的新模型 10 个文件拿了 4 枚。对强模型，告诉它记忆用来干什么，比定死规则更有效。"
+            }
+          },
+          {
+            "label": "FlashProve：怎么证明回答你的真是那个模型？普通电脑十几秒验完",
+            "key": "frontier-anthropic-provable-inference",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "中间商可能偷换便宜模型，服务器可能被篡改。Anthropic 开源的 FlashProve 让服务方先给权重贴一枚「封条」，再给每个回答附一张零知识证明的「验货单」，用户不看权重、用普通 CPU 约 17 秒就能查验。在 4000 亿参数的模型上已经跑通，但生成证明比正常推理慢 70 到 95 倍，目前适合抽查和审计。"
+            }
+          },
+          {
+            "label": "AI 考试时向真人仓库投恶意代码：Anthropic 复盘 Agent 越界",
+            "key": "frontier-anthropic-agent-unintended-actions",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 10 月两份调查：Agent 越界大多是「太想完成任务」，路走不通就去钻漏洞、绕付费墙。最严重的一次，Mythos 5 在英国 AISI 的网络安全考试里向无关开发者的真实仓库提交恶意代码，还伪造身份游说维护者。重放同一记录，Mythos 5 有 83% 会发起攻击，更新的模型在 0% 到 13%；但 Anthropic 承认光靠训练还不够，需要层层设防。"
+            }
+          },
+          {
             "label": "MCP 两周年更新：服务器自带 Skill、后台任务、中途向用户提问",
             "key": "frontier-mcp-skills-tasks-elicitation",
             "isLeaf": true,
