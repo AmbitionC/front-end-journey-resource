@@ -2051,7 +2051,7 @@
       "label": "RAG 数据权限与多租户隔离",
       "articlePath": "knowledge/llm/rag/rag-access-control.md",
       "baselineArticleSha256": "51904bf187fef856a7fa149ed7cce626d69a2f84aaa48d3c7034cad210adb9e7",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-access-control-tenant-boundary-v1.webp",
@@ -2059,14 +2059,24 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": "excalidraw",
-      "diagramType": "architecture",
-      "batchId": null,
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch4",
       "publishedEvidence": null,
       "priority": 10,
       "reason": "Explain tenant/identity boundaries at indexing and retrieval.",
       "plannedWave": "first-10",
-      "resumeExistingDiagramMigration": false
+      "resumeExistingDiagramMigration": false,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-access-control-tenant-boundary-v2.aj.mjs",
+          "sourceSha256": "68bf33f4940c2dedc4f8dcdb9e803ab0af185477bea88f731b59d7e2e856f9f5",
+          "darkPng": "images/rag-access-control-tenant-boundary-v2.dark.png",
+          "lightPng": "images/rag-access-control-tenant-boundary-v2.light.png",
+          "darkSha256": "fd5bd33ddb2c55a4a8897470135ff648ee6dc68c64ebb98bbcfa4aea672b5d8f",
+          "lightSha256": "34f569fb0e1a9778b33d0b0fd02618b54f677ac5b1da7e9721981514a544b0dc"
+        }
+      ]
     },
     {
       "key": "rag-metadata-filtering",
@@ -2127,7 +2137,7 @@
       "label": "文档去重、近重复检测与规范化",
       "articlePath": "knowledge/llm/rag/rag-deduplication.md",
       "baselineArticleSha256": "2614dcc8fe988a2468de439ba608eecebaa628bc08b3982736183ddfae257308",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-deduplication-near-duplicate-v1.webp",
@@ -2135,10 +2145,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch4",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-deduplication-near-duplicate-v2.aj.mjs",
+          "sourceSha256": "a110d22b9f85d8cec9fc2943602d3c6392fca98ff610df42048f31b8a13da836",
+          "darkPng": "images/rag-deduplication-near-duplicate-v2.dark.png",
+          "lightPng": "images/rag-deduplication-near-duplicate-v2.light.png",
+          "darkSha256": "8a42264cabde4ffe1cb099c47cd6ffa93636ffdf2ca7a4110d65bcb01b6cf81c",
+          "lightSha256": "4fa0ff46c6698b7144150ca916487a79712d071c12c0a53723e3b88be6b8ed50"
+        }
+      ]
     },
     {
       "key": "agent-coding",
@@ -2632,7 +2652,7 @@
       "label": "Computer-use 桌面操作智能体",
       "articlePath": "knowledge/llm/agent/agent-computer-use.md",
       "baselineArticleSha256": "e16aafcebf254ccf607a68f35737b515ce69ae0ff4b36dbce16d0468a0d0a2a2",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-computer-use-perception-action-safety-v1.webp",
@@ -2640,17 +2660,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch4",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-computer-use-perception-action-safety-v2.aj.mjs",
+          "sourceSha256": "ddec3b541f8d41bcd872b27cc19dce08fd03a2dfb02d2ab7f3235e2dafafbe50",
+          "darkPng": "images/agent-computer-use-perception-action-safety-v2.dark.png",
+          "lightPng": "images/agent-computer-use-perception-action-safety-v2.light.png",
+          "darkSha256": "b14d972aa9c32869abb6f4d225cc39bfeabd42fc9a53cac895b9ae71237c609f",
+          "lightSha256": "a357b771286f37f48a17099966b34bfe9de1357b6e7c75248fb20f2bebd85af1"
+        }
+      ]
     },
     {
       "key": "agent-browser-use",
       "label": "Browser-use 网页操作智能体",
       "articlePath": "knowledge/llm/agent/agent-browser-use.md",
       "baselineArticleSha256": "731a1799f3972231f65387c619a5308dd6a77f4cf8167e7adf1bfec09e2223ba",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-browser-use-observe-act-verify-v1.webp",
@@ -2658,10 +2688,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch4",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-browser-use-observe-act-verify-v2.aj.mjs",
+          "sourceSha256": "36bf27addc2f3cd937e8a98232003d668bf4b76f0cde98d0e21ef5a823499214",
+          "darkPng": "images/agent-browser-use-observe-act-verify-v2.dark.png",
+          "lightPng": "images/agent-browser-use-observe-act-verify-v2.light.png",
+          "darkSha256": "dcc9c4b554d6f9ce2d8d27a681565380ce7a502aa2ae2707cc5ed8047d7ae603",
+          "lightSha256": "3dfcecef906b70a0596bb341d9c3399426b4cf32683a763605ab64d53b767988"
+        }
+      ]
     },
     {
       "key": "agent-first-demo",
@@ -2722,7 +2762,7 @@
       "label": "动态工作流生成与执行",
       "articlePath": "knowledge/llm/agent/agent-dynamic-workflow.md",
       "baselineArticleSha256": "9e1bf843d05b1a6d14c2337f890bfed728ddabb59740c22d93a6b6746e05302c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-dynamic-workflow-plan-validation-v1.webp",
@@ -2730,17 +2770,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch4",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-dynamic-workflow-plan-validation-v2.aj.mjs",
+          "sourceSha256": "e5ecb657c92ae8f9dcee2a48ebf4f828218d7ec1cd3bbadc529cd9c47009f1d5",
+          "darkPng": "images/agent-dynamic-workflow-plan-validation-v2.dark.png",
+          "lightPng": "images/agent-dynamic-workflow-plan-validation-v2.light.png",
+          "darkSha256": "e1ad7937fdc8159aa82917df69239b6caa1f39b200531f59c7ee57ef55bdcef9",
+          "lightSha256": "697ce94a819ab13b07adeeeb036d0d93d0bde414e99214b5885033fb2b320a96"
+        }
+      ]
     },
     {
       "key": "agent-delegation",
       "label": "任务委派、职责与结果合并",
       "articlePath": "knowledge/llm/agent/agent-delegation.md",
       "baselineArticleSha256": "827c0ec961474423bdb2dee13451a5bb068d2ea434f5b0e7493145ab6078cbff",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-delegation-responsibility-merge-v1.webp",
@@ -2748,10 +2798,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch4",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-delegation-responsibility-merge-v2.aj.mjs",
+          "sourceSha256": "0a814ff036166cd0f3dcc63b70954d3349c038a87d43bc38f87525cacad6b5e2",
+          "darkPng": "images/agent-delegation-responsibility-merge-v2.dark.png",
+          "lightPng": "images/agent-delegation-responsibility-merge-v2.light.png",
+          "darkSha256": "7810702655f9ce5ea81db58c9d175fdbdda2699d3d4408b4d2219d5bfb61e1e7",
+          "lightSha256": "92194b548eeb8cc2641d89b206879387751bb9159288e0f6efec53eedd83b844"
+        }
+      ]
     },
     {
       "key": "agent-voice",
@@ -3378,7 +3438,7 @@
       "label": "在线评估、抽样与质量监控",
       "articlePath": "knowledge/llm/production/agent-online-eval.md",
       "baselineArticleSha256": "48e1816da984e9a8cefeea5a73d966ad0b9536c5ddf4254ef644cdc29d8a2528",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-online-eval-sampling-monitoring-loop-v1.webp",
@@ -3386,10 +3446,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch4",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-online-eval-sampling-monitoring-loop-v2.aj.mjs",
+          "sourceSha256": "f835d39625079e4841c61de100765505a9142a3ac2fdc244848172135b96b009",
+          "darkPng": "images/agent-online-eval-sampling-monitoring-loop-v2.dark.png",
+          "lightPng": "images/agent-online-eval-sampling-monitoring-loop-v2.light.png",
+          "darkSha256": "6e452cbe38ae86e4f3d3a39022538851f3394c1136b0146de5e1b5703a8c2a5d",
+          "lightSha256": "6b30bf3c8fd67fdb0e51b9f2f98c524ac1018f7a1d4bd8ef61860f4f5cb5d69f"
+        }
+      ]
     },
     {
       "key": "agent-test-pyramid",

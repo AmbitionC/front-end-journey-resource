@@ -21,8 +21,8 @@ decode → Unicode normalize → whitespace normalize
 
 精确 hash 命中可以直接归入同一候选簇，但 canonical 选择仍要考虑权限、来源质量和版本。不同租户即使内容相同，也不能因为 hash 相同就共享未隔离的索引或缓存。
 
-![文档经规范化和精确哈希后，再由 MinHash、SimHash 生成近重复候选，语义复核才决定合并或分开，并保留全部来源](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-deduplication-near-duplicate-v1.webp)
-*图：近似算法只产生 CANDIDATES；最终 MERGE / KEEP SEPARATE 由复核层决定。*
+![RAG 语料去重的分层管线。先做版本化的规范化：解码、Unicode 归一、空白归一、去掉批准过的模板，但不删数字、否定词、日期和标题。精确重复用确定性 hash：字节 hash、规范化文本 hash、段落 hash。近重复由 MinHash 加 LSH、SimHash、语义向量三路只生成候选，不做最终决定。语义复核输出合并、分开或人工复查，并记下原因和信号。合并后选 canonical 作为检索代表，但簇内每个来源都保留 URI、时间、ACL、版本和 hash；canonical 只能在当前授权集合内选。误合并会隐藏版本差异、产生错误引用，通常比漏判风险更高](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-deduplication-near-duplicate-v2.dark.png)
+*图：近似算法只产生候选，最终合并还是分开由复核层决定；canonical 只是检索代表，不删来源。*
 
 ## Shingling 与 MinHash
 
