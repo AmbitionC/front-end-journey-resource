@@ -8,7 +8,7 @@ Tokenizer 是文本与神经网络之间的“编译器”：它把字符串切�
 
 ## 从字符串到 embedding
 
-![文本经过规范化子词切分和ID映射再进入embedding的流程](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-tokenizer-segmentation-pipeline-v1.webp)
+![文本进入模型前的四步：规范化（Unicode、空白、大小写等规则，因模型而异）、子词切分（BPE 合并高频相邻单元，Unigram 从大词表按概率删减，byte fallback 用字节兜底覆盖任意输入）、查词表映射成 token ID、再查 embedding 表得到向量。示例里 lower 可能切成 low 和 er 两个子词，ID 只是示意，真实切分和 ID 完全由具体模型的 tokenizer 与词表决定。token 数影响上下文长度、成本和延迟；词表偏向某些语言时，其他语言表达同样内容要更多 token；代码的缩进、运算符和长标识符、JSON 的重复键名也会消耗大量 token。服务端和客户端要用同一个 tokenizer 估算长度，并记录 tokenizer 和聊天模板版本](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-tokenizer-segmentation-pipeline-v2.dark.png)
 *图：示例 ID 只用于说明映射关系；真实切分和 ID 完全由具体模型的 tokenizer 与词表决定。*
 
 一条常见流水线包含：
