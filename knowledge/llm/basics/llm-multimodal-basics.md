@@ -12,8 +12,8 @@
 
 ## 一条典型的多模态流水线
 
-![文本图像音频经过专用编码器和跨模态融合进入生成模型](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-multimodal-basics-fusion-pipeline-v1.webp)
-*图：原始模态先经过 tokenizer 或专用编码器，再以 embedding/token 形式融合；具体系统支持哪些输出，取决于是否配置了相应输出头或解码器。*
+![一条典型的多模态流水线分三段。第一段模态编码：文本经过 tokenizer 变成 token ID 再映射成 embedding；图像切成 patch，由视觉编码器提取空间特征；音频先转成频谱等时频表示，再由音频编码器处理。第二段对齐与融合，常见四种方式：共享表示空间，把不同模态投影到可比较的向量空间，适合检索和分类；跨注意力，让文本查询去选择视觉或音频特征，适合问答和条件生成；统一 token 序列，把模态特征投影成模型能处理的 token；晚期融合，各模型先独立判断，再在分数或决策层组合。第三段输出解码：生成文本、图像、音频或动作，具体支持哪些输出，取决于系统是否配置了相应的输出头或解码器。每一步都会丢信息：图像缩放、视频抽帧、音频窗口都可能丢掉细节](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-multimodal-basics-fusion-pipeline-v2.dark.png)
+*图：各模态先经 tokenizer 或专用编码器变成向量，再按中间四种方式之一融合；能输出哪些模态，取决于是否配置了对应的输出头或解码器。*
 
 ### 1. 模态编码
 
