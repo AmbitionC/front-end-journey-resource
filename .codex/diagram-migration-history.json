@@ -324,7 +324,7 @@
       "label": "多模态模型基础：文本 / 图像 / 音频",
       "articlePath": "knowledge/llm/basics/llm-multimodal-basics.md",
       "baselineArticleSha256": "2100b8bff787e89f4ef9064c30d2cec7b8bf0b7dd58e2374a45f5234e22888cc",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-multimodal-basics-fusion-pipeline-v1.webp",
@@ -332,17 +332,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-multimodal-basics-fusion-pipeline-v2.aj.mjs",
+          "sourceSha256": "28d3acca3e140d2e345e6b761bcb4352e23f1666832e35f41199a11b71fd3400",
+          "darkPng": "images/llm-multimodal-basics-fusion-pipeline-v2.dark.png",
+          "lightPng": "images/llm-multimodal-basics-fusion-pipeline-v2.light.png",
+          "darkSha256": "1347a853b3983844bde6e9af1ec1854662b5c8c7eafed83643e59fdb422a6c39",
+          "lightSha256": "0933d7668f2cda3f15db6654185de8c601a8b9fedba313cb5edb6c52859d8a4c"
+        }
+      ]
     },
     {
       "key": "llm-reasoning-models",
       "label": "推理模型、思考预算与使用边界",
       "articlePath": "knowledge/llm/basics/llm-reasoning-models.md",
       "baselineArticleSha256": "2546f4b5014d1a139663508ec488bc61f7af8d22fc83998548ce904024ddbe9c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-reasoning-models-budget-loop-v1.webp",
@@ -350,10 +360,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-reasoning-models-budget-loop-v2.aj.mjs",
+          "sourceSha256": "8f6c1bcfe569dc4b7cb7798d21eeca73bdb4c6f99d9ed1533cc1c8c6f22bb9c6",
+          "darkPng": "images/llm-reasoning-models-budget-loop-v2.dark.png",
+          "lightPng": "images/llm-reasoning-models-budget-loop-v2.light.png",
+          "darkSha256": "a2e432575f9cc5f5508c4f402bb2f1f9f8b1d173f6b98638bf2111c62814bc75",
+          "lightSha256": "bb81e9ab4c12da113ac0f978c0cc8a50ec2c31c8598135a8e6286a04843207a3"
+        }
+      ]
     },
     {
       "key": "llm-inference-params",
@@ -3260,7 +3280,7 @@
       "label": "灰度、Canary 与模型版本发布",
       "articlePath": "knowledge/llm/production/agent-canary-release.md",
       "baselineArticleSha256": "becf8915ab1db1f7929819e906a9888807ca1f7ff1ee43dc1b22bdd92fb895a4",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-canary-release-progressive-rollout-v2.png",
@@ -3268,10 +3288,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-canary-release-progressive-rollout-v3.aj.mjs",
+          "sourceSha256": "6f9b0b2695d604a6294283ceb0964a81228ba9417b3f4ebc50f3e3cce7127342",
+          "darkPng": "images/agent-canary-release-progressive-rollout-v3.dark.png",
+          "lightPng": "images/agent-canary-release-progressive-rollout-v3.light.png",
+          "darkSha256": "daa0a412c7db89bc5385b883a9f282b5bc62c62ef78686a08b14c62cb59e1cab",
+          "lightSha256": "317ccb26e8077a233e536748e3c6c5e89e58a9fb8f1185ce12d5491176f35e4f"
+        }
+      ]
     },
     {
       "key": "agent-online-eval",
@@ -3352,7 +3382,7 @@
       "label": "敏感数据、日志脱敏与隐私保护",
       "articlePath": "knowledge/llm/production/agent-data-privacy.md",
       "baselineArticleSha256": "a49c6264be0b7f89e250a5500321d9d0858905bd95348070a579a6841f888af9",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-data-privacy-data-lifecycle-v1.webp",
@@ -3360,10 +3390,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-data-privacy-data-lifecycle-v2.aj.mjs",
+          "sourceSha256": "680bf969a4dac2153530501ab57c80d7284cafe67ce99b0fcdd9b9c4dd7a53d4",
+          "darkPng": "images/agent-data-privacy-data-lifecycle-v2.dark.png",
+          "lightPng": "images/agent-data-privacy-data-lifecycle-v2.light.png",
+          "darkSha256": "b3199c9e898ef52584c0f2cae9f56823748e4cd48173e310156c6ecd9a9c17dd",
+          "lightSha256": "b271e5e0b33a7aad22352a9f26fd43edde2cf1a2116eb8d9ba8a5a73ed08902c"
+        }
+      ]
     },
     {
       "key": "agent-simulation",
@@ -3488,7 +3528,7 @@
       "label": "Agent A/B 测试与实验设计",
       "articlePath": "knowledge/llm/production/agent-ab-testing.md",
       "baselineArticleSha256": "98d55b23c266df5a9984b0933e13c6c21a80aa15b6d1bae28e3d9404d97f0658",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-ab-testing-experiment-funnel-v1.webp",
@@ -3496,10 +3536,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-ab-testing-experiment-funnel-v2.aj.mjs",
+          "sourceSha256": "71ebc78bc1502f97d4ea083389d8fffec0c51fa591865f7adb500c0909270238",
+          "darkPng": "images/agent-ab-testing-experiment-funnel-v2.dark.png",
+          "lightPng": "images/agent-ab-testing-experiment-funnel-v2.light.png",
+          "darkSha256": "cbcaf33c4d259fc22a4cf194683002bd0d1d93ce39412067d606e2ab6e28c17f",
+          "lightSha256": "66463bff495850d1ca2b48335fd348f6cf6a1ef0a93e34efe1169b3d738e0ef6"
+        }
+      ]
     },
     {
       "key": "agent-metrics",
@@ -4023,7 +4073,7 @@
       "label": "文件上传、分片与对象存储",
       "articlePath": "knowledge/backend/api/file-upload-service.md",
       "baselineArticleSha256": "8fa61fcb2e68c522c750809da15ef4df0f040c83b01efc8828d5f1c6a945d8ce",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/file-upload-service-multipart-object-flow-v2.png",
@@ -4031,10 +4081,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/file-upload-service-multipart-object-flow-v3.aj.mjs",
+          "sourceSha256": "7610cff6c55cec0cc0e4cd26add3e8d39cc62662166be95174600ceaf0ea2c84",
+          "darkPng": "images/file-upload-service-multipart-object-flow-v3.dark.png",
+          "lightPng": "images/file-upload-service-multipart-object-flow-v3.light.png",
+          "darkSha256": "021c06dd4a7bf5fefd65a28d099e8a648d84126cde407b21a48669bf17947622",
+          "lightSha256": "157b9db17e0505f890f5171e0e5be41e53fa2035587b518cd9ad4482659bc625"
+        }
+      ]
     },
     {
       "key": "api-pagination-filtering",
@@ -6808,7 +6868,7 @@
       "label": "参与 Agent 开源项目与技术社区",
       "articlePath": "knowledge/career/agent-open-source-contribution.md",
       "baselineArticleSha256": "90e6eccfd845149b7055d718595877abc7c74c77887af0b6a317d2e76290cc68",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-open-source-contribution-contribution-loop-v1.webp",
@@ -6816,10 +6876,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-open-source-contribution-contribution-loop-v2.aj.mjs",
+          "sourceSha256": "fb72b4788ebc1ca2ca307752088fea0d330d07cfa2ad34cca1744d8ae4564e55",
+          "darkPng": "images/agent-open-source-contribution-contribution-loop-v2.dark.png",
+          "lightPng": "images/agent-open-source-contribution-contribution-loop-v2.light.png",
+          "darkSha256": "bb1110ef65d7a3fe6bdebba5c58082f89388cde546594b3a7c630460582e1892",
+          "lightSha256": "26543ec96118166c180bdac743737fa4a3af0dd21adc9fb37646d572a5c6fc9a"
+        }
+      ]
     },
     {
       "key": "agent-interview-system-design",

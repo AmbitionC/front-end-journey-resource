@@ -2,8 +2,8 @@
 
 [Amazon S3 Multipart Upload Overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)将流程分为 initiate、upload parts、complete 或 abort，并用 upload ID 标识一次上传。这里用 S3 作为具体实现例子，其他对象存储的限制、ETag 和校验语义需要查其官方契约。
 
-![应用建立上传会话后，客户端分片直传并记录校验；未终止会话可恢复补缺，Abort终止旧uploadId，Complete后验证才READY](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/file-upload-service-multipart-object-flow-v2.png)
-*图：以S3分片为例，Resume只对仍有效且未Abort/Complete的uploadId对账补缺；Abort后旧会话不能恢复，重新上传需新建uploadId。上传完成仍须服务端验收，客户端不能直接设READY。*
+![以 S3 分片上传为例的大文件上传流程。应用先验证身份、配额、大小、用途和允许类型，创建上传会话：对象 key 由服务端生成并绑定租户，返回 uploadSessionId、partSize、过期时间，按窗口签发 part 预签名 URL。客户端有界并发地把分片直传对象存储，每个 part 记录编号、字节范围、checksum 和 ETag，失败只重传该 part。断点续传前先向服务端或对象存储列出已上传的 parts 对账补缺，只对仍有效、未 Abort 也未 Complete 的 uploadId 有效；Abort 后旧会话不能恢复，重新上传要新建 uploadId。Complete 带会话版本和幂等键，状态从 uploading 条件更新为 processing 再提交，超时后先查状态。字节完整还不是 READY：还要探测真实 MIME 和魔数、限制解压和页数、做恶意软件扫描和业务校验，全部通过才原子写 READY，失败写 rejected。过期会话由定时任务 abort，对象存储再配一层生命周期兜底，避免孤儿分片一直计费。下游只读 READY 记录](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/file-upload-service-multipart-object-flow-v3.dark.png)
+*图：以 S3 分片为例，续传只对仍有效、未 Abort / Complete 的 uploadId 对账补缺；上传完成后仍须服务端验收，客户端不能直接设 READY。*
 
 ## 领域状态与身份
 

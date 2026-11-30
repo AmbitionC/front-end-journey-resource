@@ -2,7 +2,8 @@ A/B 测试用于估计“把符合条件的用户随机分配给 Agent A 或 B �
 
 [NIST 对实验设计的定义](https://itl.nist.gov/div898/handbook/pri/section1/pri11.htm)强调在实验前制定详细计划，有意改变因素并观察响应，以获得有效、客观的结论。Agent 实验也必须先决定目标和分析，再看数据；否则很容易从几十个指标里挑一条“显著”的故事。
 
-![Agent A/B 实验从随机分配、曝光记录到效应估计](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-ab-testing-experiment-funnel-v1.webp)
+![Agent A/B 实验的流程。开始前写预注册实验卡并冻结：假设、人群、随机化单位、主指标、护栏、最小样本和分析窗口。随机化单位通常按用户，用稳定实验 ID 加单位 ID 做哈希分桶并保持粘性；按消息随机会让同一对话在 A、B 之间跳，污染状态和记忆。分配不等于曝光：曝光在确定版本、请求即将被处理时记录，失败的请求也要算进分母，只在成功时记曝光会让 B 看起来异常好。观察期要覆盖工作日、周末和任务周期，不能每天看显著性、在最好看的那天停。分析报告绝对差、相对差、置信区间、样本量和缺失。决策规则：主指标改善且护栏通过，考虑推广；只有成本或延迟改善，按预注册的非劣界判断；主指标改善但护栏失败，不推广；证据不足就延长或重新设计。安全违规、越权工具、重复副作用这类护栏不进加权总分，一次严重事件不能被平均质量抵消](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-ab-testing-experiment-funnel-v2.dark.png)
+*图：红色虚线框是两种最常见的污染；最后一行的决策规则要在实验开始前写进实验卡。*
 
 图中的 Control A 与 Treatment B 使用同一资格规则和结果窗口，Exposure Logging 用于记录实际处理版本，不是自动剔除未曝光者的分析门。主要分析若采用 intention-to-treat，应按预先随机分配保留实验单位；只分析曝光人群则是另一种分析口径，须说明选择机制。不能分组后再根据结果剔除“麻烦样本”。
 

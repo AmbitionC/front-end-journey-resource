@@ -2,8 +2,8 @@ Agent 发布的行为单元不是一个容器镜像，而是模型、Prompt、�
 
 [Google SRE Workbook 的 Canarying Releases](https://sre.google/workbook/canarying-releases/)把 Canary 定义为在完整发布前，将变更部署到部分生产环境并评估结果。小流量本身不构成安全；必须有对照、观察窗口、门禁和可执行回滚。
 
-![固定发布 bundle，比较 95% 控制组与 5% Canary 的质量、安全、延迟和成本；每级复核门禁后扩流至 100% 并结束本次发布，未通过则暂停或回滚](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-canary-release-progressive-rollout-v2.png)
-*图：比例仅为示例；每级都需满足本次发布的门禁和观察窗口，100% 表示本次扩流完成。模糊质量退化先暂停判断，严重且高置信故障才触发预设回滚。*
+![Agent 灰度发布：先把模型、Prompt、工具契约、安全策略、检索索引、运行时镜像和路由策略固定成一个不可变的 release bundle，请求、Trace 和日志都记录 releaseId。按租户或会话稳定哈希分桶，同一对话不在版本间跳动；同一时间段里，控制组跑旧 bundle，Canary 跑新 bundle。门禁分四组同时看：质量（任务完成、输出合法、用户纠正）、安全（越权工具、敏感数据、严重事件）、可靠性（超时、重试、fallback）、效率（延迟、token、单位成功成本），每项既有绝对阈值也有相对控制组的差。扩流阶梯通常是内部、1%、5%、25%、50%、100%，每一级都要满足最小样本和观察窗口，扩流有冷却时间。模糊的质量退化先暂停、交给人判断；严重安全事件或错误率、延迟快速越线这类高置信信号才自动回滚，回滚是把流量路由回旧 bundle](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-canary-release-progressive-rollout-v3.dark.png)
+*图：比例只是示例；每一级都要满足本次发布的门禁和观察窗口。模糊的质量退化先暂停判断，严重且高置信的故障才触发预设回滚。*
 
 ## 不可变 Release Bundle
 
