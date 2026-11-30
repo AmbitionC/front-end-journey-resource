@@ -8,7 +8,8 @@
 
 ReAct 论文将推理轨迹与任务动作交错，让外部观察反过来更新后续计划。[ReAct 论文](https://arxiv.org/abs/2210.03629) 现代 API 通常以结构化 Tool Calling 实现 Action，不必让模型手写一行容易解析失败的文本。
 
-![最小智能体按照模型、Action、工具执行、Observation 的顺序循环，并由停止条件限制运行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-first-demo-loop-v2.png)
+![最小智能体循环。用户问题交给模型思考（Thought），模型判断能否直接返回最终回答：能就结束；不能就提出 Action，也就是结构化的工具调用。程序先校验参数再真实执行工具，结果无论成功还是错误都变成 Observation 写回轨迹，作为下一轮输入交还模型。循环外有停止条件：达到最大步数、超时、权限不足或预算耗尽时强制停止。有副作用的 Action 要走模型提议、程序验证、用户批准、工具执行这条路](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-first-demo-loop-v3.dark.png)
+*图：模型能回答就结束，不能就提出 Action；程序执行工具后，成功或错误都作为 Observation 回到下一轮，停止条件随时可以强制结束。*
 
 ## 二、我们要完成什么
 

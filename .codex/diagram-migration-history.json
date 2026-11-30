@@ -2278,7 +2278,7 @@
       "label": "生产级文档解析、索引与增量更新",
       "articlePath": "knowledge/llm/rag/rag-production-ingestion.md",
       "baselineArticleSha256": "fa0161ac6bf673cb14a56b5757744efd0305d97efd70fc575723403f064a74eb",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-production-ingestion-versioned-pipeline-v2.png",
@@ -2286,10 +2286,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-production-ingestion-versioned-pipeline-v3.aj.mjs",
+          "sourceSha256": "71846359206c0fbe3e0192b300a617545ecda5a34ac9094e32273316ca712d10",
+          "darkPng": "images/rag-production-ingestion-versioned-pipeline-v3.dark.png",
+          "lightPng": "images/rag-production-ingestion-versioned-pipeline-v3.light.png",
+          "darkSha256": "2eda21a84b8adf23e36b5f8020ee3334a3e7b2379cdb89bc9b8993772d5beb21",
+          "lightSha256": "67733580d7d95480e2ff8ca24ddb834970418c543544c2e21dbe96b98efdb925"
+        }
+      ]
     },
     {
       "key": "rag-failure-debugging",
@@ -3179,7 +3189,7 @@
       "label": "实现第一个 Thought-Action-Observation Agent",
       "articlePath": "knowledge/llm/agent/agent-first-demo.md",
       "baselineArticleSha256": "76e2b540ca66e524f880caa652d0577ce893115d673a48e553f3c88780503b6e",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-first-demo-loop-v2.png",
@@ -3187,17 +3197,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-first-demo-loop-v3.aj.mjs",
+          "sourceSha256": "9c807aa3d8bf55ca3b22f37bfe8070337acf4578f95728132270a41ae68d5f18",
+          "darkPng": "images/agent-first-demo-loop-v3.dark.png",
+          "lightPng": "images/agent-first-demo-loop-v3.light.png",
+          "darkSha256": "89c4856beab0c4c7acc2fc90e5536d8ad061f9943542cb66ca2d1d97a98bce3c",
+          "lightSha256": "55ac8e17dea51fdc619759da6bb9db8a6690384b2616de99b90621b8bb87a0c7"
+        }
+      ]
     },
     {
       "key": "agent-history",
       "label": "智能体发展史",
       "articlePath": "knowledge/llm/agent/agent-history.md",
       "baselineArticleSha256": "ada69eae1eb828c5d6bed4b0c0b580e9b9508208a653bad9c05a6cebca0eeace",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-history-timeline-v2.png",
@@ -3205,10 +3225,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-history-timeline-v3.aj.mjs",
+          "sourceSha256": "4f56ff5b4140bcd2bff79999d52f1dc15a5331f62832fed6c493d569038ad035",
+          "darkPng": "images/agent-history-timeline-v3.dark.png",
+          "lightPng": "images/agent-history-timeline-v3.light.png",
+          "darkSha256": "48dda0bfc604433456f7089010c9b2c89e15a4ae13f0c4e27517718e2fde02c1",
+          "lightSha256": "8413c1d16c7d7972ba27b574592e01c84131d10d0403ae2d67086e6efa8ce29e"
+        }
+      ]
     },
     {
       "key": "agent-deep-research",
@@ -5540,7 +5570,7 @@
       "label": "分库分表、读写分离与扩展",
       "articlePath": "knowledge/backend/database/db-sharding.md",
       "baselineArticleSha256": "6b51343dc520562681e382583cb8b8be48bbcf32d6cb8b3fa1d518db9e601bbf",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/database-sharding-routing-replication-v1.webp",
@@ -5548,10 +5578,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/database-sharding-routing-replication-v2.aj.mjs",
+          "sourceSha256": "f21d3edf1854d6cd38f3faa51b68709ee306e59ebccd3dc83f2b3659506aa287",
+          "darkPng": "images/database-sharding-routing-replication-v2.dark.png",
+          "lightPng": "images/database-sharding-routing-replication-v2.light.png",
+          "darkSha256": "f52bc9120e179a9b7969d3bf1caeb77695454347be2de994fdb6469a3d1a37e8",
+          "lightSha256": "6ada162b55f767cecfd0b8812ce08b9700833efba37a91d89f48fb804e293fc6"
+        }
+      ]
     },
     {
       "key": "typeorm-entity",
@@ -6116,7 +6156,7 @@
       "label": "Jupyter Notebook 工程实践",
       "articlePath": "knowledge/data/analysis/jupyter-practices.md",
       "baselineArticleSha256": "c1ff06f9126322f3140571a370d03878ee76cb0eb66bd3a9b1b3967cc8b4c4a7",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/jupyter-reproducible-notebook-pipeline-v1.webp",
@@ -6124,10 +6164,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/jupyter-reproducible-notebook-pipeline-v2.aj.mjs",
+          "sourceSha256": "7302ad12fa839d2eb66d64b5c7d98e08c19a64cf73a78ba11dcc53074a027928",
+          "darkPng": "images/jupyter-reproducible-notebook-pipeline-v2.dark.png",
+          "lightPng": "images/jupyter-reproducible-notebook-pipeline-v2.light.png",
+          "darkSha256": "4f11e26297e4b3948099a113e0343ac3548c571b16c5937d04b2e54b49c93244",
+          "lightSha256": "308b815f496a16943c000387cc7e573a279c29263b875ab0c2b14a74928d199e"
+        }
+      ]
     },
     {
       "key": "data-schema-evolution",
@@ -7663,7 +7713,7 @@
       "label": "字符串、匹配与文本处理",
       "articlePath": "knowledge/data-structure/algorithm/algorithm-string.md",
       "baselineArticleSha256": "169d80df783772b99e48c7558c9ca7a13613c5fd32b3c32adac4239eb1f2653d",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/string-kmp-prefix-fallback-v1.webp",
@@ -7671,10 +7721,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/string-kmp-prefix-fallback-v2.aj.mjs",
+          "sourceSha256": "dc94348852ccdc9985d005aeeb6ce371abd40dc0af2cd41223e7455a4e401384",
+          "darkPng": "images/string-kmp-prefix-fallback-v2.dark.png",
+          "lightPng": "images/string-kmp-prefix-fallback-v2.light.png",
+          "darkSha256": "5c95cd7c218a04af28782e4fcf27b8dc612862f77144482e3eb71ff8093a0302",
+          "lightSha256": "936342fd014e2190fb34d52a9a6df20a6abe23a805b5ba174b7b05d2566cecb9"
+        }
+      ]
     },
     {
       "key": "algorithm-trie",

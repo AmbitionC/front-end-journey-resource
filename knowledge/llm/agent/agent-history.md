@@ -1,6 +1,7 @@
 智能体的发展不是一条“旧技术被新技术完全替代”的直线。规则系统、规划、强化学习、神经网络和语言模型在不同年代解决了不同问题，今天仍会在同一个产品里同时出现。理解这段历史，重点不是背年份，而是看每一代系统怎样扩大“感知—决策—行动”的能力边界。
 
-![从图灵测试、Shakey、专家系统与强化学习，到 Transformer、ReAct 和现代 LLM 智能体的发展时间线](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-history-timeline-v2.png)
+![智能体发展时间线，分两行。第一行：1950 年图灵测试把「机器能思考吗」变成可检验的行为；1956 年达特茅斯会议让人工智能成为研究议程；1966 到 1972 年 Shakey 第一次把感知、规划和行动接成闭环；1970 到 80 年代专家系统用 IF…THEN 规则做推理，可解释但难维护。1990 到 2010 年代软件 Agent 与多智能体持续发展。第二行：2016 年 AlphaGo 用搜索加强化学习从反馈中改进策略；2017 年 Transformer 提供通用语言与上下文基础，但它本身不是智能体；2022 年 ReAct 让推理与外部行动交错；2023 年以来 LLM Agent 加上工具、记忆、权限和评测，从 Demo 走向工程系统。智能体的骨架一直没变：观察、建状态、规划、行动、再观察；变的是决策核心](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-history-timeline-v3.dark.png)
+*图：从 Shakey 到 LLM Agent，「观察、规划、行动、再观察」的骨架一直在，变的是做决策的核心。*
 
 ## 一、1950：先把“机器能思考吗”变成可讨论的问题
 
