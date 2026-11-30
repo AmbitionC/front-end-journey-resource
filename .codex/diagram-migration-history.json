@@ -698,7 +698,7 @@
       "label": "Prompt 调试、测试与回归验证",
       "articlePath": "knowledge/llm/prompt/prompt-testing-debugging.md",
       "baselineArticleSha256": "c5c7dbf9538a8a25fb5c453e032cf06afdf217cf69a61d966c39e70e17359478",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-testing-debugging-eval-loop-v1.webp",
@@ -706,10 +706,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-testing-debugging-eval-loop-v2.aj.mjs",
+          "sourceSha256": "d6fcecbd8685d3f6a017963b5c9797012be19bd5ae1ecf78dcccb472340207a8",
+          "darkPng": "images/prompt-testing-debugging-eval-loop-v2.dark.png",
+          "lightPng": "images/prompt-testing-debugging-eval-loop-v2.light.png",
+          "darkSha256": "ded2baa1e3bd7a4a799d019041f86be6eea63fb45e6d544ad617d5c48fac523e",
+          "lightSha256": "fa1ae23a1a0ac1e9c1b92987ad7770dcca7cca18d0e9a62e47aa37f67294d931"
+        }
+      ]
     },
     {
       "key": "prompt-few-shot",
@@ -1001,7 +1011,7 @@
       "label": "Token 预算、截断与上下文分配",
       "articlePath": "knowledge/llm/dev/llm-token-budget.md",
       "baselineArticleSha256": "56aae1b0d71139ac7d27df61239cb6b45d25ea23206da78fa820f148c76cd5db",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-token-budget-context-allocation-v1.webp",
@@ -1009,17 +1019,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-token-budget-context-allocation-v2.aj.mjs",
+          "sourceSha256": "8c569bcccea1f4b753debec2a29321889f8492904e3de49da3a8b32e547543c0",
+          "darkPng": "images/llm-token-budget-context-allocation-v2.dark.png",
+          "lightPng": "images/llm-token-budget-context-allocation-v2.light.png",
+          "darkSha256": "c2f11833117b8197c9113dccb74ad23938183cb3454773daa3b3630b79429db4",
+          "lightSha256": "b9256cd8e01c98f25c20b6bff3ebec44582de70fe5f8b4e93a9a9e2e4c5908be"
+        }
+      ]
     },
     {
       "key": "llm-api-basics",
       "label": "大模型 API 通用模型：消息、响应与计费",
       "articlePath": "knowledge/llm/dev/llm-api-basics.md",
       "baselineArticleSha256": "6f558e3b649bf1269ee546c5ddea865ccffb236608c2bf84dd240298b39b626a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-api-basics-request-lifecycle-v1.webp",
@@ -1027,10 +1047,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-api-basics-request-lifecycle-v2.aj.mjs",
+          "sourceSha256": "b48daf3de41ae8977e3cea6218fdc99f8996909d61a740b87f3f917f885a821d",
+          "darkPng": "images/llm-api-basics-request-lifecycle-v2.dark.png",
+          "lightPng": "images/llm-api-basics-request-lifecycle-v2.light.png",
+          "darkSha256": "8fcb93fb91cd4d03910ba63db88ffe10f7356dabc6b51fa10e777fab6952c45a",
+          "lightSha256": "27aa6926bad6795c4f65fca6f6fc4c2564cdf411ae56360b7970f150557905c7"
+        }
+      ]
     },
     {
       "key": "llm-error-retry-fallback",
@@ -1765,7 +1795,7 @@
       "label": "表格、数据库与结构化数据检索",
       "articlePath": "knowledge/llm/rag/rag-table-retrieval.md",
       "baselineArticleSha256": "635350e630ea32e801f37973a12c640a52620940844f623a91adeaee58a6d5a9",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-table-retrieval-query-routing-v1.webp",
@@ -1773,10 +1803,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-table-retrieval-query-routing-v2.aj.mjs",
+          "sourceSha256": "5657c879881010fb47fde15e448304083554bb7d9e0201cbf5be9cca525ef523",
+          "darkPng": "images/rag-table-retrieval-query-routing-v2.dark.png",
+          "lightPng": "images/rag-table-retrieval-query-routing-v2.light.png",
+          "darkSha256": "c7dd7e2b94523f588e15157476710322281186473143d5bbe7d69f2d09d2b992",
+          "lightSha256": "12762d85aadae0dafb7df5af30281cdcb28c2a583d59245e4d2e6c833109c003"
+        }
+      ]
     },
     {
       "key": "rag-production-ingestion",
@@ -1829,7 +1869,7 @@
       "label": "代码仓库切分、索引与检索",
       "articlePath": "knowledge/llm/rag/rag-code-retrieval.md",
       "baselineArticleSha256": "40724dfcef4726385bb3332248deabe667c3e94d80f59f355c27be18c14a7f9d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-code-retrieval-symbol-graph-v1.webp",
@@ -1837,17 +1877,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-code-retrieval-symbol-graph-v2.aj.mjs",
+          "sourceSha256": "35cce7f1f135792180212a6e8891cc9b3ed4ec668a19e0c7fc1d7a69c4f9751b",
+          "darkPng": "images/rag-code-retrieval-symbol-graph-v2.dark.png",
+          "lightPng": "images/rag-code-retrieval-symbol-graph-v2.light.png",
+          "darkSha256": "ad3bb58b4364938fbe9d94f8e67a5050cc78b8c865698dbeef95828e6e9d1d4a",
+          "lightSha256": "d8b4dede9bdd71bd48f963b4197c687abebf3e50c365767af64acbc2aca2c5d8"
+        }
+      ]
     },
     {
       "key": "rag-graph-rag",
       "label": "GraphRAG 与知识图谱增强检索",
       "articlePath": "knowledge/llm/rag/rag-graph-rag.md",
       "baselineArticleSha256": "d3404c6b5e12f301915723b59b5a98a6a17b76d65b430e032f7e831cf3833191",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-graph-rag-local-global-v1.webp",
@@ -1855,10 +1905,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-graph-rag-local-global-v2.aj.mjs",
+          "sourceSha256": "453ada16786642113c007217700019633aa9344407040d2a3b87323a2ff51238",
+          "darkPng": "images/rag-graph-rag-local-global-v2.dark.png",
+          "lightPng": "images/rag-graph-rag-local-global-v2.light.png",
+          "darkSha256": "5dcee57d825cbe19b6c13925d5a0031cb26718ffd3cfde42787b0baa5fa92deb",
+          "lightSha256": "497abe1f7243de09c0bdecb73468e83e4cff869bbb5ffca961196f47f2697d42"
+        }
+      ]
     },
     {
       "key": "rag-parent-child",
@@ -3999,7 +4059,7 @@
       "label": "API 幂等键与重复请求处理",
       "articlePath": "knowledge/backend/api/api-idempotency.md",
       "baselineArticleSha256": "ef391195a998f0769c5b39db9871443af1c599953f4e4b1c143aa450eb29ac41",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/api-idempotency-request-ledger-v1.webp",
@@ -4007,10 +4067,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/api-idempotency-request-ledger-v2.aj.mjs",
+          "sourceSha256": "4e266f1b1f1d0a461910036dc405d45eccdc30d21f4ebd28abfedd38483ec2da",
+          "darkPng": "images/api-idempotency-request-ledger-v2.dark.png",
+          "lightPng": "images/api-idempotency-request-ledger-v2.light.png",
+          "darkSha256": "a54077f20e2649a6dc2ac6826b896d3b41159219c04430e992cc67b8d3d0839b",
+          "lightSha256": "fff7d1f3f4a5a125e4749f6f652a688adf2dd5e729de09d10e3fd4c948a00e11"
+        }
+      ]
     },
     {
       "key": "grpc-basics",
