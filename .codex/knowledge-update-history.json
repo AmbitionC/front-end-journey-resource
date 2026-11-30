@@ -415,23 +415,33 @@
       "key": "rag-chunking",
       "label": "文本分块策略（Chunking）",
       "filePath": "llm/rag",
+      "action": "update",
+      "batch": "daily-content-20261129-b03-short",
+      "recordedAt": "2026-11-29",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-plus-thirty-175-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
+      "reason": "原文已有固定token窗口、递归结构、表格与父子块及完整边界；新增固定记录数并不等于固定字符的前提与反例，补齐本题结构化数据为何选择固定分块的条件。长文档部分已有强内容，保留。",
       "previousRecord": {
         "key": "rag-chunking",
         "label": "文本分块策略（Chunking）",
         "filePath": "llm/rag",
         "status": "pending",
         "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "historical-source-bindings-20261028",
-        "previousPublication": {
-          "status": "published",
-          "batch": "frontend-scenarios-and-rag-foundations-2026-07-14",
-          "recordedAt": "2026-07-14"
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-plus-thirty-175-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "previousRecord": {
+          "key": "rag-chunking",
+          "label": "文本分块策略（Chunking）",
+          "filePath": "llm/rag",
+          "status": "pending",
+          "action": "audited",
+          "recordedAt": "2026-10-28",
+          "batch": "historical-source-bindings-20261028",
+          "previousPublication": {
+            "status": "published",
+            "batch": "frontend-scenarios-and-rag-foundations-2026-07-14",
+            "recordedAt": "2026-07-14"
+          }
         }
       }
     },
@@ -459,28 +469,28 @@
       "label": "RAG 完整流程实战",
       "filePath": "llm/rag",
       "action": "update",
-      "batch": "conversion-polish-20261121",
-      "recordedAt": "2026-11-21",
+      "batch": "daily-content-20261129-b03-short",
+      "recordedAt": "2026-11-29",
       "status": "pending",
-      "reason": "Hot-article conversion polish (top real views): interview hook and speakable 30-second answer added. Final independent review and same-SHA publication pending.",
+      "reason": "RAG流程文完整但未正面给出与小模型微调的条件比较；LoRA文区分SFT/参数化/RAG但重点在训练参数。把选择逻辑补在RAG总览，并保留LoRA作为邻近候选，不新增重复条目。",
       "previousRecord": {
         "key": "rag-pipeline",
         "label": "RAG 完整流程实战",
         "filePath": "llm/rag",
+        "action": "update",
+        "batch": "conversion-polish-20261121",
+        "recordedAt": "2026-11-21",
         "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-11-18",
-        "batch": "daily-content-20261118-b03",
-        "reason": "Source-grounded actual processing; awaiting reviewed publication.",
+        "reason": "Hot-article conversion polish (top real views): interview hook and speakable 30-second answer added. Final independent review and same-SHA publication pending.",
         "previousRecord": {
           "key": "rag-pipeline",
           "label": "RAG 完整流程实战",
           "filePath": "llm/rag",
           "status": "pending",
-          "action": "audited",
-          "recordedAt": "2026-10-29",
-          "batch": "agentjourney-plus-thirty-175-20261029",
-          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "action": "updated",
+          "recordedAt": "2026-11-18",
+          "batch": "daily-content-20261118-b03",
+          "reason": "Source-grounded actual processing; awaiting reviewed publication.",
           "previousRecord": {
             "key": "rag-pipeline",
             "label": "RAG 完整流程实战",
@@ -488,7 +498,7 @@
             "status": "pending",
             "action": "audited",
             "recordedAt": "2026-10-29",
-            "batch": "agentjourney-next-thirty-20261029",
+            "batch": "agentjourney-plus-thirty-175-20261029",
             "reason": "Actual source-question processing; final independent review and online release are pending.",
             "previousRecord": {
               "key": "rag-pipeline",
@@ -496,9 +506,9 @@
               "filePath": "llm/rag",
               "status": "pending",
               "action": "audited",
-              "recordedAt": "2026-10-28",
-              "batch": "agentjourney-thirty-20261028",
-              "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+              "recordedAt": "2026-10-29",
+              "batch": "agentjourney-next-thirty-20261029",
+              "reason": "Actual source-question processing; final independent review and online release are pending.",
               "previousRecord": {
                 "key": "rag-pipeline",
                 "label": "RAG 完整流程实战",
@@ -506,21 +516,31 @@
                 "status": "pending",
                 "action": "audited",
                 "recordedAt": "2026-10-28",
-                "batch": "historical-source-bindings-20261028",
-                "reason": "Reclassifies the existing Ant2 backlink as learning-only after actual primary question binding review; this navigation outside the canonical heat block is a real Markdown update and requires current-version quality review.",
-                "previousPublication": {
-                  "status": "pending",
-                  "batch": "title-body4-quality-20261014",
-                  "recordedAt": "2026-10-14"
-                },
+                "batch": "agentjourney-thirty-20261028",
+                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
                 "previousRecord": {
                   "key": "rag-pipeline",
                   "label": "RAG 完整流程实战",
                   "filePath": "llm/rag",
-                  "status": "published",
-                  "action": "updated",
-                  "recordedAt": "2026-07-14",
-                  "batch": "frontend-scenarios-and-rag-foundations-2026-07-14"
+                  "status": "pending",
+                  "action": "audited",
+                  "recordedAt": "2026-10-28",
+                  "batch": "historical-source-bindings-20261028",
+                  "reason": "Reclassifies the existing Ant2 backlink as learning-only after actual primary question binding review; this navigation outside the canonical heat block is a real Markdown update and requires current-version quality review.",
+                  "previousPublication": {
+                    "status": "pending",
+                    "batch": "title-body4-quality-20261014",
+                    "recordedAt": "2026-10-14"
+                  },
+                  "previousRecord": {
+                    "key": "rag-pipeline",
+                    "label": "RAG 完整流程实战",
+                    "filePath": "llm/rag",
+                    "status": "published",
+                    "action": "updated",
+                    "recordedAt": "2026-07-14",
+                    "batch": "frontend-scenarios-and-rag-foundations-2026-07-14"
+                  }
                 }
               }
             }
@@ -1503,14 +1523,24 @@
       "key": "rag-table-retrieval",
       "label": "表格、数据库与结构化数据检索",
       "filePath": "llm/rag",
+      "action": "update",
+      "batch": "daily-content-20261129-b03-short",
+      "recordedAt": "2026-11-29",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-28",
-      "batch": "historical-source-bindings-20261028",
-      "previousPublication": {
+      "reason": "既有表格检索文章已经完整回答结构化检索、Schema、语义层与SQL/Row/Text路由，语义直接命中，另建Text2SQL会重复。元数据过滤文回答授权筛选而非Schema/取值；SQL核心文讲查询语义，注入文讲安全，均不足以主绑定这四题。保留既有文章，新增表数/行数/取值复杂度选型、行与列取值成本比较、模型未知边界和核实过的框架路线。",
+      "previousRecord": {
+        "key": "rag-table-retrieval",
+        "label": "表格、数据库与结构化数据检索",
+        "filePath": "llm/rag",
         "status": "pending",
-        "batch": "nowcoder-partial-archive-2026-09-01",
-        "recordedAt": "2026-09-01"
+        "action": "audited",
+        "recordedAt": "2026-10-28",
+        "batch": "historical-source-bindings-20261028",
+        "previousPublication": {
+          "status": "pending",
+          "batch": "nowcoder-partial-archive-2026-09-01",
+          "recordedAt": "2026-09-01"
+        }
       }
     },
     {
@@ -4511,20 +4541,20 @@
       "key": "mcp-protocol",
       "label": "MCP / A2A 智能体通信协议",
       "filePath": "llm/agent",
+      "action": "update",
+      "batch": "daily-content-20261129-b03-short",
+      "recordedAt": "2026-11-29",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-next-thirty-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
+      "reason": "现文覆盖协议结构、能力原语、传输、CLI包装和验收，但用户配置Agent与自定义服务的完整衔接较分散。新增产品无关接入步骤并明确2025与2026协议版本边界；不虚构某个产品字段。保留现有图，新增文字不改变其限定版本。",
       "previousRecord": {
         "key": "mcp-protocol",
         "label": "MCP / A2A 智能体通信协议",
         "filePath": "llm/agent",
         "status": "pending",
         "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "agentjourney-thirty-20261028",
-        "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-next-thirty-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
         "previousRecord": {
           "key": "mcp-protocol",
           "label": "MCP / A2A 智能体通信协议",
@@ -4532,31 +4562,41 @@
           "status": "pending",
           "action": "audited",
           "recordedAt": "2026-10-28",
-          "batch": "historical-source-bindings-20261028",
-          "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
+          "batch": "agentjourney-thirty-20261028",
+          "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
           "previousRecord": {
             "key": "mcp-protocol",
             "label": "MCP / A2A 智能体通信协议",
             "filePath": "llm/agent",
             "status": "pending",
-            "action": "updated",
-            "recordedAt": "2026-10-19",
-            "batch": "interview-halfday-b-20261019",
-            "reason": "Bounded teaching fix for selected B interview questions; no publication claimed.",
+            "action": "audited",
+            "recordedAt": "2026-10-28",
+            "batch": "historical-source-bindings-20261028",
+            "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
             "previousRecord": {
               "key": "mcp-protocol",
               "label": "MCP / A2A 智能体通信协议",
               "filePath": "llm/agent",
               "status": "pending",
               "action": "updated",
-              "recordedAt": "2026-09-01",
-              "batch": "nowcoder-partial-archive-2026-09-01"
+              "recordedAt": "2026-10-19",
+              "batch": "interview-halfday-b-20261019",
+              "reason": "Bounded teaching fix for selected B interview questions; no publication claimed.",
+              "previousRecord": {
+                "key": "mcp-protocol",
+                "label": "MCP / A2A 智能体通信协议",
+                "filePath": "llm/agent",
+                "status": "pending",
+                "action": "updated",
+                "recordedAt": "2026-09-01",
+                "batch": "nowcoder-partial-archive-2026-09-01"
+              }
+            },
+            "previousPublication": {
+              "status": "pending",
+              "batch": "interview-seven-coherent-local-20261020",
+              "recordedAt": "2026-10-20"
             }
-          },
-          "previousPublication": {
-            "status": "pending",
-            "batch": "interview-seven-coherent-local-20261020",
-            "recordedAt": "2026-10-20"
           }
         }
       }

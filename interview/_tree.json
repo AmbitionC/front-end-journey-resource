@@ -1716,6 +1716,21 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-11-20"
+          },
+          {
+            "label": "腾讯实习二面：Text2SQL、RAG 检索与 Agent 设计",
+            "key": "tencent-base-40",
+            "isLeaf": true,
+            "filePath": "tencent/base",
+            "tags": [
+              "Agent",
+              "Text2SQL",
+              "RAG",
+              "MCP"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-11-29",
+            "department": "其他"
           }
         ]
       },

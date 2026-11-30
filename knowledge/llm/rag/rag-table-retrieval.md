@@ -35,6 +35,42 @@ type GovernedSchema = {
 
 模型看到的 schema 必须是授权后的投影，不是先生成 SQL 再尝试过滤结果。行级与列级策略由数据库、查询代理或策略引擎强制执行；Prompt 里的“不要访问工资表”不构成访问控制。
 
+## Text2SQL 选型：先区分表多、行多和取值复杂
+
+Text2SQL 是把自然语言意图转成可执行查询。它需要找到正确表、字段、关联关系和条件取值，再让数据库计算。这里的“量级”至少有三个维度，不能只报一个行数就决定框架：
+
+| 主要压力 | 合理起点 | 验证重点 |
+| --- | --- | --- |
+| 授权后只有少量表，Schema 与业务口径能放入上下文 | 明确指定表，给出精简 Schema、指标定义和少量示例 | 字段选择、join 与结果正确性 |
+| 表和字段很多，Schema 超出上下文或容易混淆 | 按业务域缩小范围，再检索表、列及允许的 join 邻域 | Schema Recall、遗漏关联表、上下文预算 |
+| 表不多但行很多 | 继续由数据库过滤、连接和聚合；检查索引、分区、执行计划与资源上限 | 扫描量、延迟与高成本查询，不是全表向量化率 |
+| 字段值与用户叫法不一致，或描述字段需要语义匹配 | 在 Schema 之外按需检索列取值、实体别名或样例行 | 取值命中、更新延迟、敏感数据与索引成本 |
+
+这张表是工程选型框架，没有跨数据库通用的“超过多少行必须向量化”阈值。[LlamaIndex 的 Text-to-SQL 指南](https://developers.llamaindex.ai/python/examples/index_structs/struct_indices/sqlindexdemo/)分别展示指定表、查询时检索表 Schema，以及补充行和列取值的做法；后两者解决的并不是同一个缺口。
+
+### Schema 元数据、过滤元数据和行向量不要混为一谈
+
+Schema 元数据描述“有哪些表列、类型和关联”；检索系统的 metadata filter 描述“当前用户能搜哪个租户、版本或时间范围”。前者帮助生成正确 SQL，后者限制候选范围，都不能仅凭名字推断出业务字段实际存了什么值。
+
+| 检索对象 | 能补什么 | 主要代价与边界 |
+| --- | --- | --- |
+| 表/列 Schema、描述与关系 | 选表、选列、理解口径；数据行更新时通常无须重建整份 Schema 表示 | 注释可能缺失；无法穷举实际实体别名和取值 |
+| 带列名的样例行 | 同时看到多个字段的实际表达，帮助实体和值对齐 | 行量大时昂贵；重复类别被反复编码；宽行可能挤掉关键值 |
+| 选定列的去重取值/词典 | 为类别、地区、产品别名等提供紧凑取值候选 | 丢失跨列组合关系；高基数或频繁变化字段仍需成本控制 |
+
+例如用户说“US 的城市数”，Schema 只告诉模型有 `country` 列，样例行或取值词典才能提示库里使用 `United States`。检索出的少数行只是**生成条件的上下文**；最终数量应通过授权范围内的 SQL 计算，不能把向量 top-k 的长度当总数。这个例子与行/列取值检索的差异来自上述官方指南；生产中还应通过已确认的别名和语义层校验，避免把相似但不同的实体强行合并。
+
+![问题先在授权范围内检索Schema，再按需补充行或列取值，校验生成的查询后由数据库计算，样例行不充当全量答案](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-table-retrieval-schema-values-v1.dark.png)
+*图：先确定可用结构，再补缺失取值；底部的数据库计算不能被样例向量召回替代。*
+
+行向量化是可选设计，不能替项目作者回答“实际用了哪个 Embedding 模型”。真实介绍需提供模型标识与版本、语言覆盖、query/document 编码约定、维度、距离函数、更新策略，以及业务取值检索的验收结果；对精确主键、数字范围和汇总查询，先比较确定性字典、关键词与 SQL 基线。
+
+### 框架提供入口，正确性仍要分层验收
+
+[LangChain SQL Agent 教程](https://docs.langchain.com/oss/python/langchain/sql-agent)展示查看表与 Schema、生成并检查查询、执行及依据错误修正的工具循环；LlamaIndex 上述指南提供 `NLSQLTableQueryEngine` 与 `SQLTableRetrieverQueryEngine` 等入口。它们是已核验的实现路线，不表示某个项目实际采用，也不表示重试越多越正确。
+
+接入时固定当前依赖版本，并分别检查 Schema 选择、实体取值、SQL 方言、join 基数、时间与 NULL、权限和执行成本。数据库报错只能暴露部分失败，业务口径错误可能返回一个完全合法的结果；用有标准结果的业务题验证执行结果，并设置有界修正、只读权限和查询预算。本文说明机制，未运行这些框架的数据库实验或报告模型成绩。
+
 ## 生成的是查询计划，不是任意 SQL
 
 [PostgreSQL Queries 总览](https://www.postgresql.org/docs/current/queries.html)把数据检索拆为表表达式、选择列表、组合、排序、限制和 WITH 等可组合部分。让模型输出受限的结构化计划，再由服务器编译和校验，比直接接受长 SQL 更可控：
@@ -169,6 +205,7 @@ Text-to-SQL 场景下，下面哪种做法更安全？
 
 <!-- interview-source-history:start -->
 - [OPPO IT 开发一面：ReAct、MCP 与智能问数](../../../interview/oppo/ai/oppo-ai-3.md)
+- [腾讯实习二面：Text2SQL、RAG 检索与 Agent 设计](../../../interview/tencent/base/tencent-base-40.md)
 - [58同城 Agent 开发一面：MCP、数据查询与后端基础](../../../interview/58tongcheng/ai/58tongcheng-ai-1.md)
 <!-- interview-source-history:end -->
 
@@ -176,3 +213,5 @@ Text-to-SQL 场景下，下面哪种做法更安全？
 
 - [PostgreSQL — Queries](https://www.postgresql.org/docs/current/queries.html)
 - [PostgreSQL — Table Expressions](https://www.postgresql.org/docs/17/queries-table-expressions.html)
+- [LlamaIndex — Text-to-SQL Guide：表 Schema、行与列取值检索](https://developers.llamaindex.ai/python/examples/index_structs/struct_indices/sqlindexdemo/)（滚动文档，2026-11-29 核验）。
+- [LangChain — Build a SQL agent](https://docs.langchain.com/oss/python/langchain/sql-agent)（滚动文档，2026-11-29 核验）。

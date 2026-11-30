@@ -98,6 +98,20 @@ CLI 通常以命令、参数、标准输入输出与退出状态提供进程接�
 
 任务的状态、流式响应与具体操作随协议绑定和版本而定，不能用一个虚构REST路径图代替规范。使用A2A也不自动去掉协调者、实现全P2P或保证一次执行；委托方仍需验证对方结果、数据范围、超时、取消与幂等。MCP工具还可由远端Agent在内部使用，任务互操作和工具接入是可组合的不同责任。
 
+## 用户自定义 Agent 与 MCP 的接入流程
+
+自定义 Agent 是配置任务目标、指令、模型、可用知识与工具、状态和停止条件；自定义 MCP 则是实现或接入外部能力的协议服务。两者由宿主组合，不能把保存一段角色提示词当成工具已经可用。具体产品的配置界面和字段并非 MCP 统一规定，[MCP 2026-07-28 架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)也明确协议不规定宿主怎样使用模型或管理上下文。
+
+一个产品无关的实现流程是：
+
+1. 用户明确目标、资料范围、允许操作和完成标准；宿主保存有版本的 Agent 配置。
+2. 选择可信的现成 Server，或将现有业务 API 封装为 Server；为工具定义名称、用途、输入 Schema、输出及错误语义。先从最小只读能力验证。
+3. 按宿主支持的协议版本和传输登记本地进程或远程地址；凭证通过安全配置提供，认证和授权范围由应用与服务端检查，不能写进公开提示词。
+4. 读取服务版本与能力，再发现当前凭证可见的工具，只将当前任务需要的部分提供给模型。2025-11-25 初始化合同与 2026-07-28 的 `server/discover`、逐请求元数据合同应分别实现。
+5. 运行允许、参数错误、拒绝、超时等样例，核对业务后置条件，保存脱敏轨迹；有副作用的能力再按业务需要加入确认、幂等和恢复策略。
+
+[2026-07-28 Tools 规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)定义 `tools/list`、`tools/call` 和输入输出 Schema，并允许清单按请求授权范围变化。能发现一个工具仍不证明当前调用获准或业务完成；宿主和 Server 需在执行时再次校验。以上是教学接入流程，不指定任何产品私有字段，也不代述原面试者实际实现。
+
 ## 从一次真实接入验收
 
 先保存协商版本与实际能力清单，再核对一次允许调用、一次参数错误、一次授权拒绝及一次超时。调用结果和目标业务状态分别检查，日志按字段脱敏。对升级做旧客户端、新服务及可选能力缺失测试；协议名相同不能代替互操作验收。选服务器还应核维护者、来源、依赖与当前版本，而不是假设某个目录或包永远“官方且最好”。
@@ -156,6 +170,7 @@ CLI 通常以命令、参数、标准输入输出与退出状态提供进程接�
 - [蚂蚁财富技术部一面：协作式 Agent、交付门禁与后端基础](../../../interview/antfin/ai/antfin-ai-4.md)
 - [腾讯混元 AI 后台开发暑期实习一面：数据安全、OpenClaw 与并发手写](../../../interview/tencent/ai/tencent-ai-27.md)
 - [美团本地核心一面：缓存一致性、库存故障与 Agent 记忆](../../../interview/meituan/ai/meituan-ai-4.md)
+- [腾讯实习二面：Text2SQL、RAG 检索与 Agent 设计](../../../interview/tencent/base/tencent-base-40.md)
 - [字节抖音电商 Agent 一至三面：AI Coding、证据校验与长文档](../../../interview/bytedance/base/bytedance-base-63.md)
 - [字节剪映 AI 前端一面：Agent 运行时、MCP 与性能](../../../interview/bytedance/base/bytedance-base-30.md)
 - [小红书 AI 全栈实习二面：工具服务选择与开发闭环](../../../interview/redbook/ai/redbook-ai-12.md)
@@ -179,3 +194,4 @@ CLI 通常以命令、参数、标准输入输出与退出状态提供进程接�
 - [MCP 2025-11-25 Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 - [A2A Protocol Specification](https://a2a-protocol.org/latest/specification/)（读取于2026-10-19；接入时固定协议版本）
 - [MCP 2026-07-28 架构：无状态与发现](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)（2026-10-20 北京时间核验；本文原顺序图仍限定 2025-11-25）
+- [MCP 2026-07-28 Tools：发现、调用及 Schema](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)（2026-11-29 核验）。
