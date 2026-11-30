@@ -1,6 +1,6 @@
 Agent 请求可能跨模型、检索、工具和外部系统，失败不再是一个“网络错误”。界面要先区分用户能否修复、重试是否安全、部分工作是否保留、外部副作用是否未知，再提供 Retry、修改输入、重新授权、降级或联系支持。错误文案与恢复动作必须来自同一机器可读类型。
 
-![Agent 错误恢复决策树按暂时故障、输入错误、授权过期、策略拒绝与副作用未知选择动作](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-error-retry-ui-recovery-decision-v1.webp)
+![Agent 错误恢复决策。先给错误分类，每类对应不同动作：暂时故障（断网、超时、5xx、服务拥塞）有限次自动重试，指数退避加抖动并遵守 Retry-After；输入或工具参数错误让用户改输入，错误和字段关联；登录或授权过期引导重新授权，保留草稿和附件；策略拒绝说明可以修改的范围，但不泄露检测细节；流式回答中途断开保留已生成内容，标记未完成，提供从断点继续或重新生成；副作用未知（外部可能已执行但响应丢失）先按 operationId 对账，不能把没收到 200 当成没发生而直接重试。只有可安全重放的暂时错误才自动重试，其余先保住用户的工作](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-error-retry-ui-recovery-decision-v2.dark.png)
 *图：只有可安全重放的暂时错误直接重试；已产生部分内容或未知副作用时先对账并保留用户工作。*
 
 ## 建立错误分类

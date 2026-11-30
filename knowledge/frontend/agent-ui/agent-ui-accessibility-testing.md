@@ -1,6 +1,6 @@
 Agent UI 把聊天日志、流式更新、代码、工具审批和长任务状态集中在一个页面，普通静态扫描无法覆盖。测试策略要横跨键盘、屏幕阅读器、缩放、减少动画、移动端、慢网和错误恢复，并把每个动态状态当成可重复的场景。
 
-![Agent UI 在键盘、屏幕阅读器、缩放、移动端、减少动画与慢失败网络上的测试矩阵](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-ui-accessibility-testing-multimodal-matrix-v1.webp)
+![Agent UI 无障碍测试矩阵。先列关键任务：发送和取消、阅读长回答、打开引用、审批工具、恢复错误；每个任务都要过一遍 idle、streaming、待审批、失败、离线等状态。再按五个维度测：键盘（Tab 顺序符合阅读、弹窗焦点进出正确、Escape 不误取消真实工具执行）；屏幕阅读器（VoiceOver 和 NVDA 跑关键路径，流式 token 不逐字播报）；缩放与对比（200% 缩放和 320px 宽度无横向滚动，强制颜色下状态仍可区分）；移动与触摸（虚拟键盘、旋转不丢草稿、触摸目标够大）；慢网与断线（高延迟、离线、事件重复或缺口，状态不会永久 busy）。自动化分层从 lint、组件测试、axe 扫描、视觉回归、E2E 键盘流程到人工读屏，越往后越接近真实体验，自动扫描只能发现一部分问题。发布门禁：键盘陷阱、关键控件没有名称、审批内容读不出来，都阻断发布](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-ui-accessibility-testing-multimodal-matrix-v2.dark.png)
 *图：组件、集成和人工辅助技术测试覆盖互补风险；自动扫描只能发现其中一部分。*
 
 ## 先列关键任务与状态
