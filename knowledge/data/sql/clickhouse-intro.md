@@ -1,5 +1,5 @@
-![ClickHouse MergeTree：批量写入形成多个 immutable data parts，每个 part 按列存储并带稀疏 primary index，后台 merge 合并 parts；查询先做 partition/index pruning 再只读所需列](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/clickhouse-mergetree-column-parts-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是解释列式存储、MergeTree parts、primary key 稀疏索引、后台 merge 和 OLAP 查询适用边界。*
+![ClickHouse MergeTree 的写入和查询。写入时按批插入，每批生成一个新的数据 part，part 不可变、按列存储、按排序键排好序；后台不断把小 part 合并成大 part。一个 part 内部有稀疏主键索引，每 8192 行一个标记，只存每组第一行的键，可以整个放进内存；每一列是单独的文件，有序且压缩率高。查询时依次做分区裁剪，跳过整个分区目录；用稀疏索引只读可能命中的数据块；只读查询用到的列；向量化地一批一批聚合。适合大表扫描聚合，比如日志、事件和报表；不适合高频单行更新、按主键点查和事务](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/clickhouse-mergetree-column-parts-v2.dark.png)
+*图：批量写入生成不可变的列式 part，后台合并；查询依次做分区裁剪、稀疏索引跳块、只读需要的列，再向量化聚合。*
 
 ---
 

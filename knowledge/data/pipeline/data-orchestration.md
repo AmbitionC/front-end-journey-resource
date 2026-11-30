@@ -1,6 +1,6 @@
 数据编排器负责“何时运行什么、依赖是否满足、失败怎样恢复”，不应承载实际数据计算。一个可靠 DAG 要把逻辑数据区间、任务幂等性、重试、回填和并发上限显式化；仅把一串脚本画成箭头，仍然无法安全重跑。
 
-![数据编排 DAG 中逻辑日期、任务依赖、重试退避、回填与并发限制](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-orchestration-dag-retry-backfill-v1.webp)
+![数据编排 DAG 的运行方式。任务依次是：等上游就绪，用传感器或数据就绪信号而不是固定时间；抽取；转换；发布，原子切换分区。每次 Run 绑定一个逻辑日期，只写自己的分区：Run 11-28 写 dt=11-28，Run 11-29 写 dt=11-29，Run 11-30 写 dt=11-30，互不覆盖。重试用指数退避，任务幂等才安全；Backfill 是受控的再计算，要限制并发，不挤占日常任务；SLA 告警覆盖晚到和失败，并有明确 owner 处理。逻辑日期不是启动时间，11 月 30 日凌晨跑的通常是 29 日的数据](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-orchestration-dag-retry-backfill-v2.dark.png)
 *图：每个 Run 对应明确数据区间；任务输出按区间和版本寻址，重试与 backfill 不覆盖其他运行。*
 
 ## DAG 是控制面

@@ -1,5 +1,5 @@
-![Git 保存 code、dvc.yaml、.dvc metadata，DVC cache/remote 保存大文件对象；commit A/B 分别指向数据 hash；pipeline DAG 从 raw→prepare→train→metrics，变更只重跑受影响节点](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/dvc-data-version-pipeline-dag-v1.webp)
-*图：上半部比较 Git 中的 code/dvc.yaml/.dvc metadata 与 DVC cache/remote 的大对象；下半部沿 raw → prepare → train → metrics 读取增量重跑。*
+![DVC 如何给数据做版本管理。Git 仓库保存代码、dvc.yaml 和 .dvc 指针文件，指针里只记数据的哈希；DVC 缓存和远端存储保存大文件本体，按内容哈希寻址。Commit A 的 data.dvc 记录哈希 3f2a，指向旧版数据集对象；Commit B 记录哈希 9c1e，指向新版数据集对象。流水线写在 dvc.yaml 里，只重跑受影响的阶段：raw 没变，跳过；prepare 的脚本改了，重跑；train 的依赖变了，重跑；metrics 重新计算。git checkout 切换代码，dvc checkout 按指针把对应版本的数据拉回来](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/dvc-data-version-pipeline-dag-v2.dark.png)
+*图：Git 里只存代码和指向数据哈希的指针，大文件放在 DVC 缓存和远端；流水线只重跑受改动影响的阶段。*
 
 ---
 
