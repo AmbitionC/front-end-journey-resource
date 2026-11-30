@@ -5,6 +5,10 @@ RSI 是 Recursive Self-Improvement 的缩写，意思是递归自我改进：让
 > 2. 最大的风险是过拟合和越改越臃肿：Google 的 RRSI 给自我改进加了「正则化」，在没见过的 5 个基准上最多提升 4.3 分，同时比不加约束的做法少用 30% 的 token。
 > 3. 效果是真的，但很看模型也很花钱：Flex-RSI 基准测了 18 个模型，自我改进在 Agent 需要自己搭方案的任务上帮助最大，开源模型在检查严格的任务上落后最多。
 
+![现在的 RSI 怎么做：模型权重冻结，Agent 只改外面那层 Harness。改进是一个四步循环：从失败记录里诊断问题，生成代码补丁，过验证闸门（改过的代码确实跑到了、留出集上没有退步），通过才部署，一次只改一个模块。评分脚本放在 Agent 碰不到的只读存储里。论文实验里，不加约束地重写解决率 42.5%，每个任务用 451.6k token；按模块改、过闸门才合入解决率 40.0%，只用 46.7k token。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-rsi-improve-loop-v1.dark.png)
+
+*图 1：四步循环，过闸门才合入；按模块改的 token 少了约九成。*
+
 ## 先弄清楚：RSI 改的是什么
 
 一个 Agent 可以改的东西，从轻到重大致有这几层：

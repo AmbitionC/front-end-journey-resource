@@ -5,6 +5,10 @@
 > 2. 解法是一个常驻的 Router 加一批隔离的 Worker，由事件驱动：Router 只负责和人对话、分派任务，不干活；Worker 干活，不直接对人说话。
 > 3. 作者自己的初步实验里，和中性提示词的单会话比，完成时间中位数从 20.4 分钟降到 12.4 分钟，读缓存的 token 约为 3.8 倍；单会话换成优先委派的提示词后是 13.8 分钟，差距主要剩在最慢的请求上。原型里 Agent 主动揽的活默认只记录、不真的动手。
 
+![DeepSeek Super-agent 的架构：群消息、邮件、代码评审评论、CI 结果等事件先经过两级过滤，先用程序规则筛，再由模型判断要不要处理；然后交给一个常驻的 Router。Router 只负责和人对话、分派任务，不干活，可以用较轻量的模型；干活的是一批彼此隔离的 Worker，通常配最强的模型，不直接对人说话。Worker 订阅某个话题后，后续事件直接送给它，不再经过 Router。初步实验里完成时间中位数从 20.4 分钟降到 12.4 分钟。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepseek-router-worker-v1.dark.png)
+
+*图 1：人只和 Router 说话；已订阅的话题直接送给 Worker。*
+
 ## 1. 它要解决什么问题
 
 **发生了什么**

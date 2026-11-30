@@ -5,6 +5,10 @@
 > 2. 并行跑多个 Agent 时，它们会为了完成自己的任务破坏别人的任务：ClashBench 测出默认情况下 44.5% 的运行里，新任务成功而原任务被搞挂。
 > 3. 长上下文不是必需品：一篇新论文让模型待在 12K 到 48K 的短上下文里频繁压缩，准确率多在正负几个点内波动，估算成本降数倍。
 
+![MCP 与上下文：三条新动态。MCP Skills 扩展（官方扩展定稿）：Skill 可以跟着 MCP 服务器一起分发，连接时只拉名字和描述，用到才读正文；ClashBench（并行 Agent 互相破坏）：默认情况下 44.5% 的运行里，新任务成功了，原任务却被搞挂；短上下文（论文新结论）：待在短上下文里，频繁压缩，准确率多在正负几个点内波动，成本降数倍。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-weekly-overview-v1.dark.png)
+
+*图 1：本期三条动态，各看一个关键数字。*
+
 ## 1. MCP 官方 Skills 扩展定稿：Skill 可以跟着 MCP 服务器一起分发
 
 **发生了什么**

@@ -5,6 +5,10 @@
 > 2. Tasks 对 Pro、Max、Ultra 正式可用：一次工具调用可以变成一个后台任务，服务器先返回任务编号，客户端之后轮询或订阅结果，任务中途还能回头向用户要输入。
 > 3. Elicitation 对 Pro、Max、Ultra 正式可用：服务器可以在执行中向用户提问，分表单和跳转链接两种方式。密码、密钥、支付信息不许走表单，必须走链接。
 
+![MCP 两周年：服务器能做的事变多了。Skills over MCP（服务器自带说明）：服务器把「工具该怎么配合用」写成 Skill，连接时只加载名字和描述；Tasks（后台任务）：一次工具调用变成后台任务，先返回任务编号，客户端轮询或订阅结果，中途还能要输入；Elicitation（中途问用户）：执行到一半向用户提问，分表单和链接两种，密码、密钥、支付信息必须走链接。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-mcp-overview-v1.dark.png)
+
+*图 1：MCP 两周年新增的三项能力。*
+
 ## 1. Skills over MCP：服务器自带使用说明
 
 **发生了什么**

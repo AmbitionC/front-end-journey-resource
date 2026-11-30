@@ -5,6 +5,10 @@
 > 2. 把「大脑」和「手」分开：Anthropic 的 Managed Agents 把模型循环、执行环境和会话日志拆成三块，首个 token 的等待时间中位数降了约 60%。
 > 3. 不训练模型，只改 Harness 也能省一半 token：SoL-Pi 论文在 EdgeBench 上少用 49.0% 的 token，保住了原方案 93.7% 的得分。
 
+![Harness 与长任务：三条新做法。长任务 Harness（规划·生成·评估）：分工做成了单 Agent 那次没做成的应用，换了更强的模型后，又拆掉了其中一部分；Managed Agents（大脑和手分开）：模型循环、执行环境、会话日志拆成三块，首个 token 等待时间中位数降了约 60%；SoL-Pi（只改 Harness）：不训练模型，在 EdgeBench 上少用 49.0% 的 token，保住了原方案 93.7% 的得分。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-harness-overview-v1.dark.png)
+
+*图 1：同一个模型，换个 Harness，能干多久、花多少 token 差很多。*
+
 ## 1. Anthropic 的长任务 Harness：规划、生成、评估三个角色
 
 **发生了什么**
