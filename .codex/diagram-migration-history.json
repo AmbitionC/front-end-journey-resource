@@ -5443,7 +5443,7 @@
       "label": "密码哈希、Salt 与凭证存储",
       "articlePath": "knowledge/backend/auth/password-encrypt.md",
       "baselineArticleSha256": "60c3f782e6b7a77e4d85d5f6d5c69b105965775a8e1ecc74c2e03af7f0ab2609",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/password-hash-salt-pepper-verification-v1.webp",
@@ -5451,10 +5451,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch18",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/password-hash-salt-pepper-verification-v2.aj.mjs",
+          "sourceSha256": "1d251113a145b14b62d28a46613164b4fe8797f20e062233bff17d528050282d",
+          "darkPng": "images/password-hash-salt-pepper-verification-v2.dark.png",
+          "lightPng": "images/password-hash-salt-pepper-verification-v2.light.png",
+          "darkSha256": "5ce64742d91aeedc7dc6f511b4036a91c2af1dac212a6dfadb6bb339628bd56e",
+          "lightSha256": "c6ef87f3c3d427beffc359d11afb43130ac876f8617da6d8a7d09709e3ee28b7"
+        }
+      ]
     },
     {
       "key": "nginx-proxy",
@@ -5489,7 +5499,7 @@
       "label": "配置、Secret 与环境隔离",
       "articlePath": "knowledge/backend/ops/secrets-config.md",
       "baselineArticleSha256": "60c3c71faadfdba1906b0def4cb18c5f0d74c5adde15bf0b764a3d78392d26c9",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/secrets-config-environment-boundaries-v1.webp",
@@ -5497,17 +5507,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch18",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/secrets-config-environment-boundaries-v2.aj.mjs",
+          "sourceSha256": "8707a02a2ce11caff2863c4a7feceaf4793de45b0248506e1c183874a732cddf",
+          "darkPng": "images/secrets-config-environment-boundaries-v2.dark.png",
+          "lightPng": "images/secrets-config-environment-boundaries-v2.light.png",
+          "darkSha256": "c765b654efdcf0b5cc0922ff05a9cadf3ab0b99850d1a4e9fa93c3820d3f6fd4",
+          "lightSha256": "60092ae13545ad478b065209ab512f558f43f75f241d012f894cf601635cc9bc"
+        }
+      ]
     },
     {
       "key": "health-check",
       "label": "健康检查、优雅启停与就绪探针",
       "articlePath": "knowledge/backend/ops/health-check.md",
       "baselineArticleSha256": "7ee4d6318e16a12ea9b58b015525a8a895dc4cae919da7d35a1b0c3850519125",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/health-check-startup-readiness-shutdown-v1.webp",
@@ -5515,10 +5535,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch18",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/health-check-startup-readiness-shutdown-v2.aj.mjs",
+          "sourceSha256": "1c6d9aacacbb5d712cc38fa459f96e282f6440dbc8dd3e15286d9751a107f534",
+          "darkPng": "images/health-check-startup-readiness-shutdown-v2.dark.png",
+          "lightPng": "images/health-check-startup-readiness-shutdown-v2.light.png",
+          "darkSha256": "7f39b2d6df0314258885d3ece69dfa55b0ed2d72145fcda0028173aa1784d777",
+          "lightSha256": "8702cfd6c5e1364ba96c30b216478688c873ef1f1c67cc296b6185b7482b3377"
+        }
+      ]
     },
     {
       "key": "python-async",
@@ -5558,7 +5588,7 @@
       "label": "Python 环境与包管理",
       "articlePath": "knowledge/data/python/python-env.md",
       "baselineArticleSha256": "10d5e73a4ff9f27089ada3bb887943256a34122baeef16c433ca2ad421ee061f",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/python-environment-package-resolution-v1.webp",
@@ -5566,17 +5596,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch18",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/python-environment-package-resolution-v2.aj.mjs",
+          "sourceSha256": "b3f8bd66b1b2a076040da2c98fa7f2a2062833e30d63e1c2d86605ab7a4fdd87",
+          "darkPng": "images/python-environment-package-resolution-v2.dark.png",
+          "lightPng": "images/python-environment-package-resolution-v2.light.png",
+          "darkSha256": "fe5dc18cbab3f3576af29b39b5effdf9497bde53f690d11017fe5f434e1d81a7",
+          "lightSha256": "bb850aa973e9f0db0ba2a1244945cf8bed8667190107283b53fc4a031f1272fe"
+        }
+      ]
     },
     {
       "key": "python-typing",
       "label": "Python 类型注解与 Pydantic",
       "articlePath": "knowledge/data/python/python-typing.md",
       "baselineArticleSha256": "f2a27bb83a30c811d3f3d4304aaa838e0ee4fde1e66f48f8932cb5771cbb408c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/python-typing-static-runtime-validation-v1.webp",
@@ -5584,17 +5624,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch18",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/python-typing-static-runtime-validation-v2.aj.mjs",
+          "sourceSha256": "b14c89a59f2d0ab40ed96860b2782bcc8742608829652f5c1d4820147011bb7c",
+          "darkPng": "images/python-typing-static-runtime-validation-v2.dark.png",
+          "lightPng": "images/python-typing-static-runtime-validation-v2.light.png",
+          "darkSha256": "c8f614fd1bb8685f8fc1b093f3980d01e39290682de1cb418b02e46ec893eb55",
+          "lightSha256": "08a650c6b5c522abfd53017853663c60ed6bf471b1d80cf65d749edd91c998a4"
+        }
+      ]
     },
     {
       "key": "python-oop",
       "label": "Python 数据模型与面向对象",
       "articlePath": "knowledge/data/python/python-oop.md",
       "baselineArticleSha256": "a2565cb4e5020b9959e77552cbad658e2b54ca94c090fc23d2e8457970d92032",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/python-object-model-attribute-lookup-v1.webp",
@@ -5602,17 +5652,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch18",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/python-object-model-attribute-lookup-v2.aj.mjs",
+          "sourceSha256": "0aca261aff3302ab6fb1cbfb80350c0b8c8c25ea4acbadf32142f851536cab98",
+          "darkPng": "images/python-object-model-attribute-lookup-v2.dark.png",
+          "lightPng": "images/python-object-model-attribute-lookup-v2.light.png",
+          "darkSha256": "5c81516e09641a03ab58ca9395ac799dad0b793f2dc92bce63be217befc78062",
+          "lightSha256": "ec78a385d77b4d9a4c43fa53668230a4a613d41515a72ca2cb01738f1db34f06"
+        }
+      ]
     },
     {
       "key": "numpy-basics",
       "label": "NumPy 数值计算基础",
       "articlePath": "knowledge/data/processing/numpy-basics.md",
       "baselineArticleSha256": "729a84d52ab8450583f72e018e13f2ba5244acf3c107c78e2c0689b297e00289",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/numpy-ndarray-shape-stride-broadcast-v1.webp",
@@ -5620,10 +5680,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch18",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/numpy-ndarray-shape-stride-broadcast-v2.aj.mjs",
+          "sourceSha256": "a06e8bf67a13148701fc2e00db0af4b3845fd0f60e909f4fef82d1d9361e65d8",
+          "darkPng": "images/numpy-ndarray-shape-stride-broadcast-v2.dark.png",
+          "lightPng": "images/numpy-ndarray-shape-stride-broadcast-v2.light.png",
+          "darkSha256": "a4e57cc3d2fe9005bcc9a5818c66a50017f6d446ece2105d43fef267028848cf",
+          "lightSha256": "daa44c0971202af35cbf1a4dd8c3e2720dd85dfd861f5b08c41666f266c7a028"
+        }
+      ]
     },
     {
       "key": "jupyter-practices",

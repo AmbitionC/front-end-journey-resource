@@ -1,5 +1,5 @@
-![Python 项目环境链路：pyproject 声明依赖→resolver 选择版本→lock/constraints 固定→venv 隔离安装→解释器运行；区分全局 Python、虚拟环境和缓存 wheel](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-environment-package-resolution-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是明确解释器、venv、installer、lock/constraints 与可复现环境边界。*
+![Python 依赖从声明到运行的路径。pyproject.toml 声明直接依赖和版本范围；解析器（pip 或 uv）挑出一组互相兼容的版本；锁文件或约束文件把全部依赖的确切版本钉死；虚拟环境 .venv 隔离安装到自己的 site-packages；解释器运行时 sys.path 先找 .venv。三处不要混：系统 Python 别往里 pip install；每个项目一个 .venv，互不干扰；下载缓存和 wheel 缓存是共享的，只省下载时间。用 python -m pip 确保装进当前解释器；CI 和生产按锁文件安装，不在线上重新解析](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-environment-package-resolution-v2.dark.png)
+*图：pyproject 声明版本范围，解析器挑出兼容版本，锁文件钉死，虚拟环境隔离安装；系统 Python、项目 .venv 和下载缓存各管一处。*
 
 ---
 

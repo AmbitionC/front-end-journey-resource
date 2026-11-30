@@ -1,5 +1,5 @@
-![二维 ndarray 映射到连续内存，标出 shape、dtype、strides；slice 形成 shared view，copy 独立内存；右侧展示 (3,1) 与 (1,4) broadcasting 成 (3,4)](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/numpy-ndarray-shape-stride-broadcast-v1.webp)
-*图：左侧沿 shape/dtype/strides 把二维 ndarray 映射到字节内存，比较共享 slice 与独立 copy；右侧读取 `(3,1)` 和 `(1,4)` 的广播结果。*
+![NumPy 数组的内存模型和广播。一个 ndarray 由元数据和一块连续内存组成：shape 为 (2, 3)，dtype 为 int64，每格 8 字节，strides 为 (24, 8)，即行步长 24 字节跨 3 格、列步长 8 字节跨 1 格；六个元素 0,0 到 1,2 按行依次排在内存里。切片通常是视图：b = a[:, 1:] 和 a 共享内存，改 b 会改到 a；a.copy() 得到独立内存，互不影响。广播：形状 (3, 1) 的列向量加 (1, 4) 的行向量，长度为 1 的维度被拉伸，并不真的复制内存，结果形状是 (3, 4)。规则是从右往左逐维比较，相等或其中一个是 1 才能广播](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/numpy-ndarray-shape-stride-broadcast-v2.dark.png)
+*图：shape、dtype、strides 把二维数组映射到一块连续内存；切片共享内存，copy 独立；`(3,1)` 和 `(1,4)` 广播成 `(3,4)`。*
 
 ---
 
