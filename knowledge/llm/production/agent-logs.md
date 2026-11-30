@@ -2,7 +2,8 @@
 
 [OpenTelemetry 对信号的区分](https://opentelemetry.io/docs/concepts/signals/)很实用：Trace 表达请求路径，Metric 表达运行时测量，Log 记录事件。三者应共享关联 ID，但承担不同责任；把所有内容都塞进日志，既昂贵，也会失去因果结构。
 
-![结构化 Agent 日志通过 Trace、Run、Span 标识关联并在入库前脱敏](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-logs-correlation-flow-v1.webp)
+![Agent 结构化日志的关联与脱敏。网关、Agent Worker、工具网关、队列和后台任务都输出同一个日志信封：事实发生时间和采集观察时间、事件名、严重级别、服务、环境、runId、traceId、spanId、事件 ID、Schema 版本、结果，details 按事件类型扩展。Run ID 表达一次产品执行，Trace ID 表达因果传播，Span ID 表达当前操作，HTTP 调用、队列消息和工具调用都显式传播 Trace 上下文。日志在进入存储之前先过隐私过滤器：系统指令、消息、检索查询、工具参数和结果默认不进通用日志，只留分类、长度、摘要和引用。入库后只给 Trace ID、Run ID、事件名、结果、错误类型、服务、版本这类低基数字段建索引。调查从告警或投诉开始：用 Run ID 找生命周期事件，用 Trace ID 看调用瀑布，用 Span ID 聚焦某一步](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-logs-correlation-flow-v2.dark.png)
+*图：所有组件共用一个日志信封，隐私过滤器位于日志存储之前。*
 
 图中的隐私过滤器必须位于日志存储之前。若先把 Prompt、密钥和工具结果落进通用日志，再依赖查询权限“保护”，原始敏感数据已经进入了复制、备份和导出链路。
 

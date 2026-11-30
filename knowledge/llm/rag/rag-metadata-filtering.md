@@ -24,7 +24,7 @@ type ChunkMetadata = {
 
 字段需要明确类型、是否必填、谁产生、如何更新和缺失时怎样处理。权限字段采用拒绝默认：缺少 `tenantId` 或 ACL 的记录不进入可服务索引。日期使用统一时区和可比较格式；枚举值做规范化，避免 `zh-CN`、`zh_cn`、`中文` 被当成不同策略。
 
-![预过滤先缩小集合，检索内过滤由元数据索引与向量搜索协同，后过滤则可能得到过少结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-metadata-filtering-pre-post-filter-v1.webp)
+![RAG 元数据过滤的三个位置。预过滤先用元数据把集合缩小，再在子集里做向量检索，严格隔离最可靠，但过滤后集合很小时 ANN 图里合格近邻少，数据库需要扩大搜索或改用精确搜索。检索内过滤让向量引擎在 ANN 遍历过程中结合元数据索引判断候选，兼顾召回和隔离。后过滤先从全库取 top-k，再在应用层删掉不匹配项，有两个问题：无权或过期的文档已经进入候选处理链，过滤后可能只剩很少结果。严格授权必须在候选生成前或过程中执行，后过滤只能用来整理结果。过滤器由服务端构造：客户端只能表达语言、产品这类偏好，租户和权限条件来自认证会话和策略引擎。强租户隔离用 namespace，租户内的产品、语言、时间用 metadata](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-metadata-filtering-pre-post-filter-v2.dark.png)
 *图：严格授权需要在候选生成前或过程中执行；检索完成后的筛除只能作为结果整理。*
 
 ## 三种过滤位置
