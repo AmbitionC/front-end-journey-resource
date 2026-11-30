@@ -1,6 +1,6 @@
 Schema 演进不是“新 schema 能否注册”，而是不同版本的读者与写者在滚动发布、回放历史和灾难恢复时能否彼此理解。每次变更都要从两个方向推演：旧读者读新数据，以及新读者读旧数据；只验证当前最新版本，会漏掉最危险的跨版本组合。
 
-![数据 Schema 演进中旧新 Reader 与 Writer 的前向、后向和完全兼容矩阵](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-schema-evolution-compatibility-matrix-v1.webp)
+![数据 Schema 演进的兼容矩阵，看的是 writer 和 reader 两个版本的组合。旧 writer 配旧 reader、新 writer 配新 reader 是同版本，自然能读。旧 writer 写的数据被新 reader 读，叫后向兼容（backward），通常先升级 reader；新 writer 写的数据被旧 reader 读，叫前向兼容（forward），通常先升级 writer。完全兼容（full）等于前向加后向，滚动发布时两种组合都会出现。另外三点：兼容规则取决于序列化格式，Avro 用 writer schema 和 reader schema 一起解析，Protobuf 看字段编号；Schema Registry 不是全部防线，运行时还要处理未知 schema 和 registry 不可用；确实要破坏性变更时，新增字段或新事件版本，双轨迁移后再停掉旧的。CI 要保存真实历史样本，覆盖旧写新读、新写旧读、未知字段和未知枚举](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-schema-evolution-compatibility-matrix-v2.dark.png)
 *图：兼容性描述的是 reader/writer 版本关系；部署顺序、历史回放和格式规则必须一起验证。*
 
 ## 先明确兼容方向

@@ -1,5 +1,5 @@
-![Compose 应用图：web、api、db 三个 service 位于显式 network；db 使用 named volume，api 等待 db healthcheck，配置与 secret 分开注入；标出 depends_on 只表达启动依赖](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/docker-compose-service-dependency-network-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是明确 services、networks、volumes、depends_on 健康条件、配置合并与 secrets。*
+![Docker Compose 的 Agent 服务栈。同一项目的服务都在一个共享网络里，服务名就是 hostname：agent-api 按服务名连接 postgres:5432，并把 3000 端口映射到宿主机；postgres 配了 healthcheck（pg_isready），数据放在命名卷 pgdata；redis 做任务队列；qdrant 是向量库，数据放在命名卷。depends_on 加上 condition: service_healthy 才会等依赖真正就绪再启动 api。命名卷在 docker compose down 时保留，加 -v 才删除。.env 文件不进 Git，密钥单独注入。depends_on 只表达启动顺序，不保证依赖一直可用，应用仍然要重试连接。Compose 主要用于本地开发和集成测试，不是生产部署](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/docker-compose-service-dependency-network-v2.dark.png)
+*图：同一项目的服务共享网络、按服务名互连；depends_on 配合健康检查只管启动顺序，数据放命名卷，密钥单独注入。*
 
 ---
 

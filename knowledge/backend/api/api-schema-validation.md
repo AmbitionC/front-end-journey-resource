@@ -2,7 +2,7 @@ API 文档、运行时校验、错误语义和兼容性测试是四件事。Open
 
 [OpenAPI Specification 3.2.0](https://spec.openapis.org/oas/v3.2.0.html)把 OpenAPI 定义为与语言无关的 HTTP API 描述。规范正文是权威来源，工具附带的 convenience schema 不能替代规范语义。生成器、校验器和文档工具还可能只支持规范的一部分，版本必须显式固定。
 
-![同一 API 契约用于设计 lint、运行时请求解析与校验及 Provider/Consumer 契约测试；非法请求进入 Problem Details，结构校验与业务授权分别处理](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-schema-validation-contract-pipeline-v1.webp)
+![同一份 API 契约贯穿设计、运行时和测试。OpenAPI 契约基于 JSON Schema 2020-12，放在版本控制里作为单一来源。设计时做 lint 和破坏性变更检查，进 CI；运行时做请求解析和结构校验，业务规则另外判断；契约测试里 Provider 测试证明实现符合规范，Consumer 测试证明真实客户端的依赖没被破坏。运行时按顺序检查：先做请求大小、内容类型、解析这类基本限制，再认证，再做结构校验，最后做业务授权；任何一步失败都返回稳定的 Problem Details 错误结构（RFC 9457），包含 type、title、status、detail 和字段错误列表。兼容性：向响应新增可选字段通常兼容，删除、改名、收紧枚举、改变类型都会破坏](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-schema-validation-contract-pipeline-v2.dark.png)
 *图：Schema 是贯穿设计、运行时与测试的契约，但每一层承担不同责任。*
 
 ## 设计时的单一来源
