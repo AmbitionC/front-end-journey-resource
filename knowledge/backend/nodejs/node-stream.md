@@ -1,5 +1,5 @@
-![Readable→Transform→Writable 管道，展示每段 highWaterMark 缓冲区；当 writable.write 返回 false 时暂停读取，drain 后恢复，错误与销毁信号沿管道传播](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-stream-backpressure-flow-v1.webp)
-*图：沿 Readable → Transform → Writable 读取数据流；`write()` 返回 `false` 时反向暂停读取，`drain` 后恢复，错误与销毁信号沿管道传播。*
+![Node Stream 管道与背压。数据按块从 Readable 经 Transform 流到 Writable，每一段都有按 highWaterMark 设定的内部缓冲区。Writable 的 write() 返回 false 表示缓冲区已满，上游应暂停读取；Writable 把缓冲排空后触发 drain 事件，上游再恢复。这样快速的 Readable 不会压垮慢速的 Writable，内存峰值不随数据量增长。pipe() 会处理背压但不会自动处理错误，也不会在失败时销毁其他流；推荐用 stream.pipeline()，它把错误传播给回调或 Promise，并在失败时销毁整条管道，避免文件句柄泄漏](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-stream-backpressure-flow-v2.dark.png)
+*图：沿 Readable → Transform → Writable 读取数据流；`write()` 返回 `false` 时上游暂停读取，`drain` 后恢复；要传播错误、销毁整条管道，用 `pipeline()`。*
 
 ---
 

@@ -1,6 +1,6 @@
 数据库迁移是一次跨版本协议升级：旧应用、新应用和迁移任务会在一段时间内同时访问同一份数据。安全目标不是“脚本能执行”，而是整个发布窗口都保持读写兼容、锁时间可控、数据可验证，并且在任一关卡失败时有明确恢复路径。
 
-![数据库迁移按 Expand、Migrate、Contract 展开并通过兼容与观测门禁发布](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/database-migration-expand-contract-release-v1.webp)
+![数据库迁移的 Expand、Migrate、Contract 三段。动手前先识别风险：表多大、写入多快、语句拿什么锁、会不会重写整表、旧版本怎么读写、回填怎么限速、失败怎么观测。Expand 只做向后兼容的增加：加可空列、新表、在线建索引，旧版本可以忽略新结构；门禁是旧版本集成测试通过。Migrate 先部署兼容版本（双写或读新兼容旧），再按稳定主键分页小批量回填，可限速、可暂停、每批保存游标；门禁是延迟、错误率、复制延迟不越线，读切换前新旧结果一致。Contract 是最后一步：所有旧实例、异步消费者、报表、脚本和回滚版本都不再依赖旧结构后，先停写旧字段观察，再删兼容代码，最后删旧结构；门禁是依赖扫描为零。回滚窗口内不做不可逆的删除](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/database-migration-expand-contract-release-v2.dark.png)
 *图：先增加兼容结构，再迁移流量和历史数据，最后在旧版本完全退出后删除旧结构。*
 
 ## 先识别风险，不先写 DDL

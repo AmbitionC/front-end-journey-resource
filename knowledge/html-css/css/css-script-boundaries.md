@@ -4,7 +4,7 @@
 
 浏览器将样式表解析为规则，根据文档、状态和环境计算样式，再参与布局与绘制。页面 JavaScript 则由脚本运行时执行，可以通过 DOM 和 CSSOM 改变元素或样式。常见的 Sass 工程还多一步：编译器先把 SCSS/Sass 转成 CSS，再交给浏览器。[WHATWG 的 style 元素处理规则](https://html.spec.whatwg.org/multipage/semantics.html#the-style-element)、[CSSOM 的脚本接口](https://www.w3.org/TR/cssom-1/#introduction)与 [Sass 编译说明](https://sass-lang.com/guide/#preprocessing)分别规定了这些职责。
 
-![构建阶段将 SCSS 编译成 CSS；浏览器分别解释 CSS 样式规则和执行 JavaScript，后者通过 DOM 与 CSSOM 操作页面](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/css-script-boundaries-build-style-js-v1.png)
+![三种不同的处理过程。构建阶段：SCSS 源码经预处理器编译，变量、循环和混入在这一步展开，输出纯 CSS 文件。浏览器样式：CSS 规则被解析成 CSSOM，再匹配元素计算样式，媒体查询、:has 条件和动画都还是声明式样式。脚本：JavaScript 在 JS 引擎里执行，通过 DOM 和 CSSOM 接口修改页面。CSS 不会调用 JavaScript 运行时；脚本改了 class 或 style 之后，会触发浏览器重新计算样式。三行是三种职责，不是严格串行的时间表](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/css-script-boundaries-build-style-js-v2.dark.png)
 *图：三行比较不同的处理职责，不表示严格串行的渲染时间表。脚本改变 DOM 或 CSSOM 后可以触发样式重新计算；这不意味着 CSS 调用了 JavaScript 运行时。*
 
 因此，“用 JavaScript 生成 CSS”“CSS 引用了绘制扩展”和“CSS 声明本身执行任意脚本”是不同说法。看到函数括号或源码里出现 script，也不足以判断谁在执行什么。

@@ -1,5 +1,5 @@
-![两个隔离进程之间四条 IPC 通道：pipe 单向字节流、Unix socket 双向消息、shared memory 共享页加同步锁、message queue 内核排队；比较复制次数、边界、同步和适用范围](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/ipc-mechanisms-copy-sharing-comparison-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是数据方向、命名、复制/共享、同步和故障边界比较 pipe、socket、shared memory 与 message queue。*
+![进程间通信的几种方式。两个进程地址空间相互隔离，要交换数据得经过内核提供的通道：管道是单向字节流，没有消息边界，常见于父子进程继承文件描述符；消息队列在内核里排队，保留每条消息的边界；共享内存把同一块物理页映射进两个进程，不用复制数据，但要自己用信号量或锁同步；Unix socket 双向通信，接口和网络 socket 一样，还能传递文件描述符。另外三个：信号只传一个编号，用来异步通知；信号量不传数据，只管谁能进入临界区；跨主机通信用 TCP socket、HTTP 或 RPC。选型：大数据量用共享内存加同步，需要消息语义用队列或 socket](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/ipc-mechanisms-copy-sharing-comparison-v2.dark.png)
+*图：管道、消息队列、共享内存和 Unix socket 的区别在于要不要复制数据、有没有消息边界、由谁负责同步。*
 
 ---
 

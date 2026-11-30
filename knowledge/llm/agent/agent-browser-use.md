@@ -15,8 +15,8 @@ type BrowserStep = {
 };
 ```
 
-![Browser-use Agent 观察 DOM 与截图，使用 Locator 规划动作，经过可见、稳定、启用等 actionability 检查，动作后验证 UI 与服务端状态；不可信页面内容不能越过策略边界](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-browser-use-observe-act-verify-v1.webp)
-*图：Submit 前需要审批；Postcondition 同时检查界面和权威后端状态。*
+![Browser-use Agent 的观察、规划、动作、验证循环。观察保存 URL 和 origin、标题、可见交互元素、关键文本、网络和下载状态、截图。规划用语义定位器：role、可访问名称、label、test id，重复按钮结合所在区域消歧，不默认点第一个。动作前做 actionability 检查：可见、稳定、能接收事件、已启用，但这只证明动作能发生。动作后等待可观察的后置条件，关键写入再向后端确认。动作按风险分三级：只读导航、填写草稿、最终提交；付款、发布、删除等提交前暂停审批。页面内容是数据不是指令，登录态按任务隔离，限制允许的 origin。提交超时不能直接重试，先查订单列表确认是否已生效](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-browser-use-observe-act-verify-v2.dark.png)
+*图：最终提交前需要审批；后置条件同时检查界面和权威后端状态。*
 
 ## 语义定位器优先
 

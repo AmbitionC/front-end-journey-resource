@@ -2,7 +2,7 @@ Agent 平台只看 5xx 和延迟，会把很多真实失败算作成功：HTTP 2
 
 [Google SRE Workbook 的 Implementing SLOs](https://sre.google/workbook/implementing-slos/)区分 SLI、SLO 和错误预算：SLI 是对服务行为的测量，SLO 是在一个窗口内的目标，允许的不可靠部分构成错误预算。目标不是追求抽象的 100%，而是在可靠性与变更速度之间建立可执行契约。
 
-![任务成功、安全结果、延迟和成本等 SLI 汇入 SLO，再形成错误预算；预算消耗速度驱动发布、告警、缓解和可靠性投入](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-slo-error-budget-loop-v1.webp)
+![Agent SLO 与错误预算的闭环。先从用户旅程定义好事件，例如用户提交文档后 30 秒内得到通过 Schema 校验、引用可追溯的摘要；SLI 包括任务成功、安全结果、延迟和成本，分母要写清用户取消、策略正确拒绝、测试流量和重复重试怎么算。SLI 汇入 SLO 目标和窗口，目标由用户期望、当前基线和业务成本决定。1 减去目标就是错误预算。用多窗口 burn rate 衡量预算消耗速度：1 倍表示窗口结束刚好用完，14 倍表示很快耗尽，短窗口抓突发、长窗口确认趋势。消耗速度驱动决策：正常时照常发布；燃烧快时告警和缓解；预算耗尽时按错误预算政策暂停非必要变更，把精力投入可靠性。按任务类型、风险级别、地区、模型、发布版本和租户切片，防止全局平均掩盖局部只有 80% 的情况。错误预算是决策输入，不是给团队排名的分数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-slo-error-budget-loop-v2.dark.png)
 *图：错误预算是决策输入，不是给团队排名或追责的分数。*
 
 ## 从用户旅程定义“好事件”

@@ -1,5 +1,5 @@
-![GraphQL 查询经过 parse/validate 后按 selection tree 调用 resolver；左侧 schema 类型与字段，右侧响应树，展示 nullable field 错误向上冒泡但 data 可部分返回](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/graphql-schema-resolver-execution-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是type system、operation、selection set、resolver 执行与错误/nullable 传播按规范分层。*
+![GraphQL 请求的执行过程。客户端发来查询文本，先 parse 成语法树，再对照 schema 做 validate，检查字段、参数和类型；execute 按选择集逐层调用 resolver，最后返回 data 和 errors。N+1 问题：Query.user 返回 100 个用户后，User.posts 的 resolver 会对每个用户各调一次，变成 100 次数据库查询；DataLoader 把同一轮里的这些调用合并成一次批量查询。错误传播：可空字段出错时该字段置为 null，错误写进 errors，其余数据照常返回；非空字段出错会向上冒泡到最近的可空父字段。context 每个请求创建一份，所有 resolver 共享，用来传认证信息和 DataLoader 实例。所以 HTTP 200 也可能有错，要看响应里的 errors，data 可能只返回了一部分](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/graphql-schema-resolver-execution-v2.dark.png)
+*图：请求经过 parse、validate、execute 三步；按选择集逐层调 resolver 时要用 DataLoader 防 N+1，字段出错会按可空性向上冒泡，data 可能只返回一部分。*
 
 ---
 

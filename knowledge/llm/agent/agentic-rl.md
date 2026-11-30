@@ -1,7 +1,7 @@
 Agentic RL 不是给普通问答换一个新名字，而是把模型放进会持续变化的环境：模型要读取观察、选择动作、调用工具，再根据新观察继续决策。轨迹可能跨几十到几百步，最终奖励却只在任务结束时出现。真正的难点因此从“怎样给一段回答打分”扩展成“怎样解释一条长轨迹为什么成功或失败”。
 
-![可见状态输入策略，策略动作进入环境，观察更新下一状态；稀疏终局奖励需要跨长轨迹进行信用分配](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agentic-rl-long-horizon-credit-assignment-v2.png)
-*图：灰线将可见状态送入策略，蓝线 a_t 是策略发往工具或环境的动作，青色虚线 o_t 将观察带入下一状态。终局奖励 R_T 的归因要跨越长轨迹；环境随机性与部分可观测状态仍会增加难度。*
+![Agentic RL 的长轨迹信用分配与优化方法。Agent 轨迹由多步组成，每一步读取观察、选择动作或调用工具、环境返回新观察：比如第 1 步澄清需求、第 2 步搜索、第 3 步改代码，最后测试通过才拿到一个稀疏的终局奖励。难点是把这一个奖励分给前面每一步，即信用分配。四种优化方法：PPO 用 Critic 估计状态价值，用 GAE 算优势；GRPO 对同一问题采样一组回答，用组内相对表现代替 Critic；DAPO 面向长推理训练，组合了 Clip-Higher、动态采样、Token 级损失和过长惩罚；DSPO 用整条轨迹的序列级重要性比，让优化单位贴近终局奖励。另外两个边界：上下文压缩要当成环境转移，训练器保留完整历史，避免不同历史压成同一摘要导致状态混叠；Agent 能修改测试和评分输入，奖励和隐藏测试要和 Agent 隔离，防止 reward hacking。先定义轨迹，再选算法](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agentic-rl-long-horizon-credit-assignment-v3.dark.png)
+*图：长轨迹往往只在终局拿到一个奖励，难点是把它分给前面每一步；PPO、GRPO、DAPO、DSPO 是处理这件事的不同取舍。*
 
 ## 先定义轨迹，而不是先选算法
 

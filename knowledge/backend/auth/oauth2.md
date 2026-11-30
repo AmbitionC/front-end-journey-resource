@@ -1,5 +1,5 @@
-![Authorization Code + PKCE 时序：客户端生成 verifier/challenge→授权端点→用户同意→带 code 返回→token 端点验证 verifier→access token→resource server；标出 state、防重放和 redirect URI 精确匹配](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/oauth2-authorization-code-pkce-flow-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是突出 Authorization Code + PKCE、客户端类型、state/nonce 和 token 边界。*
+![Authorization Code 加 PKCE 的时序。客户端先生成随机的 code_verifier，算出 code_challenge = SHA256(verifier)，再生成 state（OIDC 还有 nonce）。① 浏览器带 challenge 和 state 跳到授权端点；② 用户登录并同意；③ 授权服务器重定向回 redirect_uri，带一次性的 code 和原样的 state，客户端核对 state 防 CSRF；④ 客户端后端用 code 加 verifier 请求 token 端点，服务器重新哈希 verifier 和之前的 challenge 比对，被截走的 code 没有 verifier 就换不到 token；⑤ 返回 access token（OIDC 另有 id_token，要核对 nonce）；⑥ 带 access token 调资源服务器，资源服务器校验签发者、受众、过期和 scope。access token 存内存，refresh token 放 HttpOnly Cookie，不存 localStorage](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/oauth2-authorization-code-pkce-flow-v2.dark.png)
+*图：state 防 CSRF，verifier 证明换 token 的就是发起授权的客户端；code 被截走也换不到 token。*
 
 ---
 

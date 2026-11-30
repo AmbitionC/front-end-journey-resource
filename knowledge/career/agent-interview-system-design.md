@@ -1,6 +1,6 @@
 Agent 系统设计面试考察的不是能否画出“用户—LLM—工具”三格图，而是能否从模糊需求收敛目标，量化 workload 和质量/安全指标，追踪一次请求的状态与故障边界，并解释为什么当前方案比替代方案合适。
 
-![Agent 系统设计面试从需求澄清、指标与容量到架构、请求链路、瓶颈和权衡的答题框架](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-interview-system-design-requirement-architecture-v1.webp)
+![Agent 系统设计面试的答题框架，六步依次推进：前五分钟澄清需求（用户是谁、输出是草稿还是自动发送、用哪些数据和工具、风险等级）；定指标与 SLO（任务成功、引用支持、严重错误、首 token 和端到端延迟）；画端到端架构（网关、run 服务、编排与模型网关、带权限过滤的检索、工具网关与审批、事件流到 UI）；追踪一条请求（幂等创建 run、授权过滤检索、按 token 预算组装 prompt、流式 typed events、工具走策略和审批）；容量与成本估算（用 QPS、token 数、流式连接时长算）；最后讲故障和权衡（每种故障给检测、用户行为、恢复方式；单 Agent 优先，SSE 还是 WebSocket）。状态要拆开存：Thread、Run、Message、Checkpoint、Approval、Tool Operation；事件用 eventId 去重，外部写入用幂等键](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-interview-system-design-requirement-architecture-v2.dark.png)
 *图：先定义用户结果与权限，再画控制/数据流；每个组件都连接容量、失败、状态和观测。*
 
 ## 前五分钟：收敛问题

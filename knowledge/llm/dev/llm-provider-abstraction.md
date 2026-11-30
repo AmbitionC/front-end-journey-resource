@@ -31,7 +31,7 @@ type ModelEvent =
 
 这里的 `DomainMessage`、`DomainTool` 和 `ModelEvent` 是产品内部契约。适配器负责映射成供应商请求，并把返回事件转换回来。内部类型不应泄漏某个 SDK 的类实例，否则升级 SDK 时业务层仍会一起震荡。
 
-![应用请求先经过能力目录和路由，再由不同适配器保留原生差异并归一化结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-provider-abstraction-capability-adapter-v1.webp)
+![供应商抽象层。应用先写业务契约：需要什么能力，而不是照某个 SDK 改字段名。能力目录比供应商枚举重要，按供应商、模型、接口记录模态、上下文、工具、结构化输出、流式、区域和价格版本。路由按能力协商选出可用的适配器，每个适配器把内部请求转换成供应商原生格式，再把结果归一化。适合统一的是稳定的领域概念：请求 ID、文本增量、工具意图、结束原因、usage、可重试分类、超时和取消信号，内部用带类型的异步事件流并支持取消。错误归一化成认证、权限、限流、非法请求、内容拦截、超时、供应商故障等类别，但保留原始状态码和请求 ID。归一化覆盖不了的特性通过受控的原始响应逃生舱访问，只在适配器边界使用。每个适配器跑同一组黑盒契约测试](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-provider-abstraction-capability-adapter-v2.dark.png)
 *图：能力协商决定可用适配器；统一结果和受控原始响应同时保留。*
 
 ## 能力目录比供应商枚举重要

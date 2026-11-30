@@ -1,6 +1,6 @@
 事务的价值不是把几条 SQL 包在 `BEGIN` 和 `COMMIT` 之间，而是让并发执行仍然维护业务不变量。设计 PostgreSQL 事务时，先写清“任何时刻都不能被破坏的条件”，再决定隔离级别、锁、约束与重试策略；从语法出发往往会得到能运行、却经不起并发的代码。
 
-![PostgreSQL 事务从 MVCC 快照、行版本到锁等待、提交和重试的生命周期](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/postgresql-transaction-mvcc-lock-lifecycle-v1.webp)
+![PostgreSQL 转账事务的生命周期。参数校验和可缓存的计算放在事务外；BEGIN 之后先做快照读，MVCC 让读取者看旧版本，读不挡写；接着用 SELECT FOR UPDATE 按账户 ID 从小到大锁住两行，固定顺序减少死锁；UPDATE 写出新的行版本，旧版本保留给其他快照；COMMIT 之后再发通知。如果遇到死锁或序列化失败，这是可重试错误，必须整个事务重来：重新取快照、重新计算，而不是只重放最后一条 UPDATE。隔离级别：默认 Read Committed 每条语句取新快照，同一事务里两次查询可能不同；Repeatable Read 整个事务一个快照，适合只读报表；FOR UPDATE SKIP LOCKED 抢任务时跳过已被锁的行。transfer.id 唯一约束让重试多次也只生效一次](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/postgresql-transaction-mvcc-lock-lifecycle-v2.dark.png)
 *图：普通读取主要依赖快照和行版本，冲突写入通过行锁串行化；死锁或串行化失败应由事务边界统一重试。*
 
 ## 从不变量定义事务

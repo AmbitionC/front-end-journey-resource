@@ -1,5 +1,5 @@
-![两个 DataFrame 按 index/column labels 对齐后合并，缺失位置变为 NA；数据清洗管线依次 dtype 规范化、缺失处理、过滤、groupby 聚合，并标出 view/copy 与 chained assignment 风险](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pandas-index-alignment-cleaning-flow-v1.webp)
-*图：先看两个 DataFrame 如何按 index/column labels 对齐并产生 NA，再沿 dtype 规范化 → 缺失处理 → 过滤 → groupby 聚合读取清洗管线。*
+![pandas 的索引对齐和清洗流程。上排：s1 的索引是 a、b、c，值 1、2、3；s2 的索引是 b、c、d，值 10、20、30；两者相加时按标签对齐而不是按位置，结果 a 为 NA，b 为 12，c 为 23，d 为 NA。中排是常见清洗管线：读取时指定 dtype，dtype 规范化（日期、类别、可空整数），缺失处理（fillna 或 dropna，按业务决定），过滤，groupby 聚合。下排两条风险：链式赋值可能改在副本上，应该用 df.loc 加条件一次赋值；优先用向量化运算，apply 逐行调用 Python 函数会慢很多](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pandas-index-alignment-cleaning-flow-v2.dark.png)
+*图：两个 Series 相加时按索引标签对齐，对不上的位置变成 NA；清洗管线依次做 dtype 规范化、缺失处理、过滤和 groupby 聚合。*
 
 ---
 

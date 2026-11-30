@@ -1,7 +1,7 @@
 参与 Agent 开源项目的核心不是尽快提交一段代码，而是理解项目的目标、治理、贡献者契约和维护成本，然后用小而完整的改动建立信任。文档、复现、测试、设计讨论和 issue 整理都可能比贸然重写核心模块更有价值。
 
-![从选择健康项目、理解贡献规范、讨论范围、实现测试到评审协作的开源贡献闭环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-open-source-contribution-contribution-loop-v1.webp)
-*图：先验证需求与维护者方向，再提交可审查的小改动；review与后续维护是贡献的一部分。图中Merge是可能的流程结果，是否合并由项目维护者决定。*
+![参与 Agent 开源项目的贡献闭环。第一步选健康的项目：看许可证、近期提交和发布是否活跃、issue 和 PR 有没有人响应，Agent 项目还要看模型 provider、工具插件、sandbox 等核心依赖有没有人维护，Star 数不代表健康。第二步读贡献者契约：README、license、CONTRIBUTING、行为规范、历史 issue 和 PR。第三步从可验证的问题开始：写清最小复现、期望和实际、环境和版本；涉及 API 或架构的改动先写设计草案，等维护者确认方向；安全漏洞走私密渠道。第四步建立本地闭环：先跑原始测试，复现 bug 先写能失败的测试再做最小修复，默认 CI 不调真实付费模型。第五步提交可审查的小 PR，一个 PR 只解决一个问题，说明问题、方案、验证和风险。第六步和 review 协作，把反馈当技术约束讨论。是否合并由维护者决定；合并后继续关注回归和后续问题。文档、复现、issue 整理等非代码贡献同样有价值；用 AI 辅助时提交者对每一行负责](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-open-source-contribution-contribution-loop-v2.dark.png)
+*图：③ 是最容易跳过的一步：先确认需求和维护者方向，再提交可审查的小改动。是否合并由维护者决定。*
 
 ## 选择值得投入的项目
 

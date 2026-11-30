@@ -16,6 +16,9 @@ $$
 
 ## token 如何被路由
 
+![MoE 层的路由。稠密 Transformer 里每个 token 都经过同一个 FFN；MoE 层有多个专家，路由器（一个小线性层）对每个 token 算出专家 logits，softmax 后选 top-1 或 top-2，把 token 发给选中的少数专家，再按门控分数加权合并输出。所以总参数大、但每个 token 只激活一小部分参数。专家分工是训练中学出来的，不是人工规定的数学专家或代码专家。负载均衡很关键：大多数 token 涌向少数专家会让热门专家超出容量、其他专家学不到数据、设备等最慢的分片，训练时用每专家容量上限和负载均衡损失约束，超出容量的 token 被丢弃、重路由或填充。专家分布在不同 GPU 上，token 要先 all-to-all 通信再传回，瓶颈可能从计算变成通信。评估时要和相同推理预算的稠密模型比，而不是和相同总参数比](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-moe-routing-experts-v2.dark.png)
+*图：路由器按 token 计算门控分数，选择少数专家并加权合并；负载均衡与跨设备通信决定实际效率。*
+
 路由器通常是一个小型线性层。对每个 token 计算专家 logits，softmax 后选 top-1 或 top-2。专家并非由人手工规定“数学专家”“代码专家”；即使分析中能观察到某些分工，它们也可能按语法、位置、语言或更抽象模式专业化。
 
 [Switch Transformer](https://jmlr.org/papers/v23/21-0998.html) 使用简化的 top-1 路由来降低通信与实现复杂度，并通过辅助损失鼓励 token 更均匀地分配给专家。top-1 计算少，top-2 通常有更多冗余和表达能力，选择取决于质量与系统预算。

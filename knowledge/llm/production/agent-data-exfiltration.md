@@ -2,9 +2,10 @@ Agent 能从用户输入、记忆、工具结果和密钥系统读取数据，�
 
 [OWASP Sensitive Information Disclosure](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)把个人、金融、健康、凭证和专有数据列为风险，并明确指出仅依赖系统 Prompt 限制返回并不可靠，可能被 Prompt Injection 绕过。关键控制必须位于模型之外的数据路径上。
 
-![Agent 数据来源经过分类并在模型、工具、日志、文件和网络出口前统一检查](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-data-exfiltration-egress-control-v1.webp)
+![Agent 数据外泄的出口控制。数据来源先分类：公开、内部、机密、受限，附租户、主体、用途、地区和保留期，标签随派生数据传播；密钥单独一类，永远不流向任何出口。所有出口跨同一条控制边界：模型请求、工具调用、日志与 Trace、文件与下载、网络。边界上依次做：最小化（只取完成任务必需的字段）、脱敏或令牌化、授权（用户能否读、Agent 是否被委托外发、接收方是否批准、目的是否匹配）、目的地检查（域名允许列表、TLS 身份、工作负载身份）。通过的流量写审计，拒绝的流量阻断并告警，防止和发现同时存在。检测关注异常体积、未知域名、首次接收方、密钥模式和跨租户访问](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-data-exfiltration-egress-control-v3.dark.png)
+*图：分类后的数据经过最小化、脱敏、授权和目的地检查才能到达任何出口。*
 
-图中的每个 sink 都跨越同一控制边界；Secrets 不会直接流向任何出口。通过的流量写 Audit，拒绝的流量 Block + Alert，使“防止”和“发现”同时存在。
+图中的每个出口都跨越同一控制边界；密钥不会流向任何出口。通过的流量写审计，拒绝的流量阻断并告警，使“防止”和“发现”同时存在。
 
 ## 先做数据流盘点
 

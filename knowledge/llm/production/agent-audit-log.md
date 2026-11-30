@@ -2,7 +2,7 @@ Agent 审计日志回答的不是“服务有没有报错”，而是“谁以�
 
 [NIST SP 800-92](https://csrc.nist.gov/pubs/sp/800/92/final)把日志管理视为生成、传输、存储、访问、分析、保留和处置的完整生命周期。审计设计因此不能停在一条 JSON Schema；采集端、传输链、写入权限、时间、完整性、查询审批和删除都属于证据链。
 
-![Agent 事件经规范化形成带序号的规范记录，再通过哈希链和签名批次进入只追加归档，并由独立验证器校验](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-audit-log-evidence-chain-v1.webp)
+![Agent 审计日志的证据链。各服务先把领域事件映射到受控词表，形成规范记录：事件 ID、序号、事件时间和观察时间、租户、操作者和代理 Agent（含 runId）、动作、资源、授权决定和策略版本、结果、操作 ID、traceId、Schema 版本和证据引用。记录默认只存标识符、分类、摘要和对象引用，不存完整 Prompt、模型输出、文件内容和令牌，需要调查的原文放在受控证据仓库。中央写入管道对规范序列化后的记录算摘要，把前一批摘要写进下一批形成哈希链，周期性签名批次根，写入只追加归档。写入账号只有追加权限，查询账号不能改写，保留期处置由单独角色批准，签名密钥在受管密钥系统。独立验证器周期性重算链，断链、重复序号、时间回退或 Schema 不可解析都报警。归档端暂时不可用时用受限本地缓冲或可靠队列，不能悄悄丢事件](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-audit-log-evidence-chain-v2.dark.png)
 *图：可验证性来自有序记录、完整性保护、受限写入和独立校验，不来自一个名为 immutable 的布尔字段。*
 
 ## 审计、运行日志和 Trace 的边界

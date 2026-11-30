@@ -1,5 +1,5 @@
-![Embedding 选型漏斗：任务与语言过滤→离线 MTEB/领域集评测→向量维度与存储成本→ANN recall/latency 联合测试→线上 A/B；展示 query/document 双塔编码和 cosine 检索](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-model-evaluation-funnel-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是任务/语言/域、维度、归一化、上下文长度、检索指标和成本做选型。*
+![Embedding 检索与选型：Query 和 Document 按兼容的模型版本、角色、指令、池化、维度、归一化与度量契约编码；前缀按具体模型卡处理。选型从任务语言、领域集评测、维度存储成本到 ANN 召回与延迟联合测试，再做线上验证；更换不兼容编码空间时须重建索引](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-model-evaluation-funnel-v2.dark.png)
+*图：上半部分以共享编码器方案为例，Query 前缀按具体模型卡处理；双编码器也可通过联合训练对齐。维度是存储与测评的成本轴，实际延迟还取决于模型、索引和硬件，须联合测试。*
 
 ---
 

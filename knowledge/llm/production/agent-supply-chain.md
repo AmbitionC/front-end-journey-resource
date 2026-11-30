@@ -2,9 +2,10 @@ Agent 的供应链不只包含 npm/pip 依赖，还包含模型权重与路由�
 
 [SLSA v1.2](https://slsa.dev/spec/v1.2/)用分层要求描述源代码与构建供应链的安全保证，包括 provenance、受控构建和源控制。它为 Agent 制品提供通用框架，但模型、MCP 与工具还要增加能力、数据和运行时策略。
 
-![模型、工具、MCP 与依赖通过 provenance 和策略验证后进入运行允许列表](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-supply-chain-provenance-map-v1.webp)
+![Agent 供应链从制品清单开始：代码和容器、软件依赖、Prompt 与策略配置、模型版本与路由、工具和 MCP 描述与 Server、检索索引与嵌入模型、评估 Harness 与评分器。每个制品带摘要（标识内容）、签名（把摘要和签名者绑定）和 provenance（何时何地由什么流程和输入构建）。新制品先进隔离区，按消费者预先配置的信任期望核对源码仓库、构建器、签名者、模型供应商、MCP 发布者和允许能力，再查漏洞、许可证、Schema 和能力差异、跑评估，生成批准记录后晋级到可信 Registry。生产只从可信 Registry 按摘要拉取，不用浮动 tag 或模型别名。运行时持续验证摘要、签名和工作负载身份，工具注册变化、模型路由变化、未知下载和新域名触发告警。出事时用 SBOM 和 provenance 查受影响版本，撤销制品、轮换凭证、回滚](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-supply-chain-provenance-map-v2.dark.png)
+*图：制品先进隔离区，对照信任期望和晋级检查后才进可信 Registry；生产按摘要拉取。*
 
-图中的 Policy Verifier 不只检查“有签名”，而是将 digest、signature、provenance、SBOM、build ID 与 review 和 Trusted Expectations 比较。未知或不符制品进入 Quarantine，Registry 与 Runtime Allowlist 只接收通过者。
+验证不只检查“有签名”，而是把摘要、签名、provenance、SBOM、构建 ID 和审核记录与预先写好的信任期望比较。所有制品先进隔离区，可信 Registry 和运行时允许列表只接收通过者。
 
 ## 建立制品清单
 

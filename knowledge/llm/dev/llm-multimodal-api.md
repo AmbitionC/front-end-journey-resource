@@ -19,7 +19,7 @@ interface AssetRef {
 }
 ```
 
-![文本、图像、音频与文档经校验组成有序内容部件，再产生多类型输出](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-multimodal-api-content-parts-pipeline-v1.webp)
+![多模态调用的发送前管线。输入可以是文本、图像、音频、文档。按顺序执行：鉴权（当前用户能否访问资源）；真实类型检测（看文件签名和解码结果，不信扩展名）；安全扫描（恶意内容、压缩炸弹、元数据）；资源规范化（旋转、色彩空间、采样率、页码）；能力匹配（模型和接口是否支持该类型、大小、数量）；预算预估（分辨率、时长、页数影响 token、延迟和费用）；引用转换（内联数据、短时签名 URL 或供应商文件对象）；顺序装配（保持问题和媒体的邻接关系，比如先给照片再问指示灯是否异常）。模型输出可以是文本、结构化数据或媒体，结构化结果要带证据定位（页码、区域、时间段）和不确定性](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-multimodal-api-content-parts-pipeline-v2.dark.png)
 *图：多模态调用先规范化与校验，再按顺序装配内容部件；输出也可能是文本、结构化数据或媒体。*
 
 统一模型不要假装所有供应商都支持所有类型。`detail`、视频、音频回传、PDF 版面理解等能力必须由能力目录判断；适配失败应在调用前显式报错，而不是静默丢掉附件。

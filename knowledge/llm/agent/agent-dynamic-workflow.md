@@ -24,7 +24,7 @@
 
 但 schema 不知道“这个主体能否读取客户 A”“两个节点组合后是否泄露数据”“预算是否符合部门政策”。因此 pipeline 至少包含：schema、工具 allowlist、授权与数据区域、图结构、输入输出兼容、业务策略、资源预算和审批要求。
 
-![模型生成的候选 DAG 依次通过 Schema、策略、工具白名单、无环与预算校验，失败返回诊断修复，通过后才交给调度器执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-dynamic-workflow-plan-validation-v1.webp)
+![动态工作流的计划验证。模型生成的 DAG 只是候选计划，用稳定 schema 表达，节点只引用 capability ID，不带任意代码、URL 或 shell。候选计划依次过五道检查：JSON Schema 结构；DAG 结构（ID 唯一、边端点存在、无环、fan-out 和深度上限）；语义（上游输出能否满足下游输入）；授权（主体和租户来自可信会话，按节点算资源范围，检查敏感数据组合流向）；预算（token、工具次数、时间、并发，fan-out 按条数乘单条算）。失败返回机器可读诊断，模型在有限次数内修复出新候选，并记下父计划 ID。通过后固化为不可变的可执行计划，审批绑定计划摘要、验证器版本和能力版本，任何改动都产生新摘要、需要重新验证。运行中条件变化时 worker 不能临时插节点，只能发出需要重规划的信号，回到验证栅栏](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-dynamic-workflow-plan-validation-v3.dark.png)
 *图：验证栅栏之前没有执行路径；运行条件变化只能触发重新规划与再次验证。*
 
 ## 验证 DAG 的结构与语义

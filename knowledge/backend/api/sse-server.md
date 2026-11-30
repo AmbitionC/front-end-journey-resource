@@ -1,5 +1,5 @@
-![浏览器 EventSource 到 SSE server 的长连接时序：text/event-stream 持续发送 id/event/data，网络断开后按 retry 延迟携带 Last-Event-ID 重连；中间代理明确关闭缓冲](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sse-reconnect-event-id-flow-v1.webp)
-*图：沿 EventSource 与服务端时间线读取 `id/event/data` 事件；断线后顺着 `retry` 和 `Last-Event-ID` 回到重连分支，并留意代理缓冲边界。*
+![SSE 长连接与断线重连时序。浏览器 EventSource 发起 GET 请求，Accept 为 text/event-stream；服务端返回 200，Content-Type 为 text/event-stream，并加 X-Accel-Buffering: no 关闭代理缓冲。之后服务端持续推送事件，每个事件有 id、event、data 字段，以空行结束；空闲时发冒号开头的注释行做心跳，客户端忽略。网络断开后，浏览器按服务端下发的 retry 毫秒数等待，然后自动重连，请求头带上 Last-Event-ID 等于最后收到的事件 id；服务端如果保存了事件并且有权限重放，就从下一个 id 开始补发。中间的 Nginx 等代理必须关闭缓冲，否则 token 会攒一批才到达浏览器](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sse-reconnect-event-id-flow-v2.dark.png)
+*图：服务端在一条长连接上持续推送 `id/event/data` 事件，空闲时发注释行心跳；断线后浏览器按 `retry` 等待，带 `Last-Event-ID` 重连，服务端从下一条补发。*
 
 ---
 

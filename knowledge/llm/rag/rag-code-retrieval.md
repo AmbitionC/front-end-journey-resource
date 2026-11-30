@@ -33,8 +33,8 @@ type RepoSnapshot = {
 
 每个 chunk 保存 `filePath, startLine, endLine, language, symbolId, commitSha`。注释可以进入文本，但不能替代实际实现。
 
-![仓库快照经语法树生成符号图、文本与向量索引，查询在 ACL 后按定义、引用、调用链和语义路径返回带 commit 的代码证据](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-code-retrieval-symbol-graph-v1.webp)
-*图：所有索引来自同一个 commit；生成文件被排除，证据保留 FILE、LINES 与 COMMIT。*
+![代码检索从一个不可变的仓库快照开始：绑定仓库、commit SHA、子模块版本和构建配置，分支名会移动，不能当证据版本。生成文件、vendor、构建产物、二进制和秘密文件在解析前按服务端策略排除。解析器用 Tree-sitter 构建语法树，按函数、类、接口、导入的边界切出符号 chunk、文件摘要、结构窗口和文档 chunk。同一快照生成三种索引：符号图记录定义、引用、调用和导入关系，文本索引支持精确的标识符和字符串匹配，向量索引支持语义相似。查询先过 ACL，再由查询路由选择路径：找定义、找引用、查调用链，或做语义搜索。返回的代码证据带文件路径、起止行号和 commit，三种索引都来自同一个 commit](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-code-retrieval-symbol-graph-v2.dark.png)
+*图：三种索引都从同一个 commit 生成，生成文件和秘密文件在解析前就被排除；返回的证据带文件、行号和 commit。*
 
 ## 符号图回答结构问题
 

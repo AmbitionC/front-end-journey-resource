@@ -1,5 +1,5 @@
-![洋葱模型剖面：请求按 middleware A→B→C 向内，await next 后响应按 C→B→A 向外；标出 Context、计时器、错误捕获与最终 response body](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/koa-onion-middleware-unwind-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是async/await 控制流准确解释请求 Context、洋葱模型、异常回溯和响应写入时机。*
+![Koa 洋葱模型。中间件一层包一层：最外层 A 负责计时和错误捕获，中间 B 负责鉴权，内层 C 负责路由，最里面的处理函数写 ctx.body。请求向内时按 A、B、C 的顺序执行各自 await next() 之前的代码；处理函数返回后，响应向外按 C、B、A 的顺序执行 await next() 之后的代码。同一个 ctx 贯穿请求和响应。A 包住一切，它的 try/catch 能接住内层抛出的所有异常，计时也能覆盖整个处理过程。如果不写 await，外层就拿不到内层的结果和异常](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/koa-onion-middleware-unwind-v2.dark.png)
+*图：请求按 A → B → C 向内执行 await next() 之前的代码，响应按 C → B → A 向外执行之后的代码；最外层能接住内层所有异常。*
 
 ---
 

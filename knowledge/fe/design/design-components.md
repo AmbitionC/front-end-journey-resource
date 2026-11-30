@@ -1,6 +1,6 @@
 可复用组件不是“把 JSX 拆进一个文件”，而是定义稳定职责、状态所有权、公开语义和扩展边界。好的组件让使用者表达意图，内部 DOM、样式和临时状态可以演进；坏组件暴露几十个布尔 prop，让调用者远程操纵实现细节。
 
-![可复用组件树中的单一状态所有者、Props 向下、Events 向上、受控边界与 Context 范围](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/design-components-state-ownership-v1.webp)
+![可复用组件的状态所有权。表单父组件是状态所有者，value 只存在这一处，负责校验和持久化；props 向下传给子组件：日期范围选择器是受控组件，接收 value 和 onChange，自己不另存一份；摘要预览只读展示 props。用户操作通过事件（onChange）向上交给所有者更新。Context 用来传 theme、locale 这类深层共享的值，不当全局 store。三种模式：受控组件用 value 加 onChange，父级能校验和协调；非受控组件用 defaultValue 内部自管，用起来简单；children 和 slots 让父级决定内容结构，组合优于不断加 prop。单一所有者：同一份状态只存一处，两处各存一份迟早不同步](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/design-components-state-ownership-v2.dark.png)
 *图：共享状态只有一个 owner；composition 决定结构，context 解决远距离读取，不应替代清晰的数据流。*
 
 ## 从职责与不变量开始

@@ -1,5 +1,5 @@
-![从 tidy DataFrame 到 Seaborn semantic mapping（x/y/hue/style）再到 Matplotlib Figure/Axes/Artist；展示同一数据分别用分布、关系、分类图回答不同问题，配色通过色盲安全检查](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/matplotlib-seaborn-layered-grammar-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是区分 Matplotlib Figure/Axes 底层控制与 Seaborn semantic mapping，并强调图形选择、尺度和可访问性。*
+![从数据到图形的分层。tidy DataFrame 一行一个观测、一列一个变量；Seaborn 做语义映射，把列名映射到 x、y、hue、style 等视觉通道；落到 Matplotlib 的 Figure，即整张画布，可以包含多个 Axes；Axes 是一个坐标系，包括坐标轴、刻度和图例；Artist 是最底层的线、点、文字。同一份数据按问题选图：分布用 histplot 或 kdeplot，看数据怎么分布；关系用 scatterplot 或 lineplot，看两个变量怎么变化；分类用 boxplot 或 barplot，比较各组。建议用面向对象接口 fig, ax = plt.subplots()，显式指定画在哪个 Axes；配色用色盲安全的方案，不只靠颜色区分系列](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/matplotlib-seaborn-layered-grammar-v2.dark.png)
+*图：Seaborn 把数据列映射到视觉通道，最终落到 Matplotlib 的 Figure、Axes 和 Artist；按要回答的问题选择分布、关系或分类图。*
 
 ---
 

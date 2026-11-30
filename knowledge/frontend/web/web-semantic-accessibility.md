@@ -1,6 +1,6 @@
 可访问性不是给现有界面补几个 ARIA 属性，而是让内容结构、名称、状态和操作方式能被浏览器转换为一致的 accessibility tree。优先使用原生 HTML，再补充必要 ARIA，并通过键盘、屏幕阅读器和自动化共同验证。
 
-![语义化 HTML 经 DOM 与 Accessibility API 形成地标、标题、名称、焦点和动态通知树](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/web-semantic-accessibility-tree-v1.webp)
+![语义化 HTML 如何到达辅助技术。HTML 语义元素，比如 button、nav、h1、label，先形成 DOM，浏览器再据此生成可访问性树，经平台无障碍 API 交给辅助技术，包括读屏、语音控制和开关设备。可访问性树里每个节点有：角色，比如按钮、标题、导航；名称，来自按钮文字、label 或 aria-label；状态，比如展开、选中、禁用；焦点顺序，Tab 顺序应与 DOM 一致。三条做法：原生元素优先，不用 div 模拟按钮；动态更新用 aria-live 区域通知；测试要自动扫描、键盘走一遍并用读屏实测。视觉布局不等于可访问性树](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/web-semantic-accessibility-tree-v2.dark.png)
 *图：视觉布局不等于可访问性树；正确元素、可访问名称和状态决定辅助技术获得的交互模型。*
 
 ## 原生语义优先

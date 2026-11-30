@@ -1,5 +1,5 @@
-![客户端→Nginx listener→location 匹配→proxy_pass→三台 upstream；显示请求头重写、缓冲区、连接超时与 round-robin/least_conn 选择，响应反向返回](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/nginx-reverse-proxy-upstream-routing-v1.webp)
-*图：沿“客户端 → listener → location → proxy_pass → upstream”读取请求。location 框列出的是匹配形式，不是四项固定优先级；缓冲和超时框是配置职责示意，不表示响应必须依次经过这些处理节点。*
+![Nginx 反向代理的请求路径。客户端连到 Nginx 监听的 443 端口，在这里终止 TLS；按路径匹配 location，比如 /api/ 和流式接口；proxy_pass 转发到 upstream 组，组里有三台后端，按 round-robin 或 least_conn 选择。代理层要配好四件事：请求头，转发 Host、X-Forwarded-For、X-Real-IP；缓冲，SSE 要关掉 proxy_buffering，否则 token 会攒一批才发出去；超时，LLM 推理慢，要调长 proxy_read_timeout；WebSocket，要显式转发 Upgrade 和 Connection 头。反向代理让客户端只看到 Nginx，后端换机器、扩容对客户端透明](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/nginx-reverse-proxy-upstream-routing-v2.dark.png)
+*图：请求经 listener、location 匹配和 proxy_pass 转发到 upstream 组；代理层要配好请求头、缓冲、超时和 WebSocket 升级。*
 
 ---
 

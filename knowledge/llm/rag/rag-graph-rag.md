@@ -25,8 +25,8 @@ type Relation = {
 
 不要把 `confidence` 当成真实性概率。它只是一条抽取信号；重要关系应通过多证据、一致性规则或人工标注校验。
 
-![文本单元生成实体图与社区摘要，局部查询和全局查询走不同路径，但答案引用始终回到原始文本](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-graph-rag-local-global-v1.webp)
-*图：Community Summary 标为 DERIVED；底部 CITE 轨道返回 SOURCE TEXT，而不是只引用生成摘要。*
+![GraphRAG 的索引和两条查询路径。原始文档切成 TextUnit，从中抽取实体、关系和声明，经实体消歧合成实体图，再做社区检测，为每个社区生成社区摘要；社区摘要是派生内容，不是事实源。每个抽取对象都保存来源：sourceId、TextUnit ID、字符或页码范围、抽取模型和 Prompt 版本。局部查询针对具体实体，从实体出发沿图扩展到相邻实体和关系，再取回支持它们的 TextUnit；全局查询针对整个语料的主题，在社区摘要上做 map-reduce 汇总。两条路径的答案引用最终都回到原始文本，而不是只引用生成的摘要。confidence 只是抽取信号，不是真实性概率](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-graph-rag-local-global-v2.dark.png)
+*图：社区摘要是派生内容（虚线框）；局部和全局两条路径的答案，引用最终都回到原始 TextUnit。*
 
 ## 实体消歧决定图的质量
 

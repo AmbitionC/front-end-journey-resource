@@ -1,6 +1,6 @@
 知识蒸馏让学生模型学习教师模型的输出分布。真正区分离线蒸馏与在线策略蒸馏（On-Policy Distillation，OPD）的，不是教师是否输出软标签，而是训练状态由谁生成：OPD 让学生按当前策略访问环境，再由教师监督学生实际到达的状态。
 
-![左侧离线蒸馏使用固定数据分布，右侧 OPD 由学生生成轨迹、多领域专家返回全词表分布并随学生策略循环更新](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/on-policy-distillation-student-distribution-v1.png)
+![离线蒸馏和在线策略蒸馏 OPD 的对比。离线蒸馏的训练分布是固定的：固定数据来自人工语料或教师预先生成的轨迹，学生在上面训练，部署后会遇到训练里没见过的状态，误差沿着轨迹累积。OPD 的训练分布跟着学生走：学生按当前策略生成回答或 Agent 轨迹，系统记录学生访问的状态，一个或多个领域教师在这些状态上给出全词表概率分布，用 KL 等分布损失更新学生，新学生再次采样，形成循环。下方三点：KL 方向不同效果不同，学生对教师更关注学生已放概率的地方，教师对学生要求覆盖教师认为可能的 Token；多教师要按任务路由，冲突要有规则，词表要对齐；代价是教师全词表前向，计算、网络和存储开销都大。OPD 仍是蒸馏，数据来自学生，监督来自教师分布，不等于强化学习](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/on-policy-distillation-student-distribution-v2.dark.png)
 *图：OPD 的监督分布会随学生变化，能够覆盖学生当前真正会犯错的状态。*
 
 ## 离线蒸馏与 OPD 的分布差异

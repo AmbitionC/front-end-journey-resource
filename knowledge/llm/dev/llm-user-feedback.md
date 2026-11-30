@@ -24,7 +24,7 @@ type FeedbackEvent = {
 
 `responseId` 连接当时的可复现快照；`reason` 比单一正负反馈更可行动；内容复核和训练使用分别取得授权。不要把邮箱、完整提示和模型回复默认复制进分析表。
 
-![用户反馈经过隐私处理、抽样和人工标注进入离线评测，再通过实验、灰度与回滚形成质量闭环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-user-feedback-quality-loop-v1.webp)
+![用户反馈质量闭环。每条反馈先落成 FeedbackEvent：responseId、traceId、信号类型（点赞、点踩、改正、举报）、原因码、模型/Prompt/检索版本，以及分开授权的内容审阅和训练使用。六类信号：显式评分、用户改正、行为信号、业务结果、客服与安全事件、专家抽样，它们不直接相加，而是按任务、用户群、语言、风险和版本分层看。处理流水线：聚合去重、归因到可修的一层、抽样（随机样本加差评与高风险、低覆盖切片、新功能与漂移、正向对照）、按 rubric 人工标注并看一致性、进入离线评测、最后经实验、灰度和可回滚的发布。反馈是进入评测的证据，不是自动写回模型的训练命令](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-user-feedback-quality-loop-v2.dark.png)
 *图：反馈是进入评测的证据，不是自动写回模型的训练命令。*
 
 ## 组合六类信号

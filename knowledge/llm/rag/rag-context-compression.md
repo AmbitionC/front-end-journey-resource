@@ -10,8 +10,8 @@ authorization → retrieval → rerank → compression → generation
 
 不能先跨租户召回和压缩，再尝试删除不可见内容。压缩器可能把受限句子的信息写进摘要，即使原句后来被过滤也无法撤回。候选和缓存都绑定 tenant、ACL 与索引版本。
 
-![已授权候选依次进行片段抽取、去重和 token 预算压缩，保留 Source Span 并在生成前通过忠实度检查](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-context-compression-evidence-filter-v1.webp)
-*图：UNAUTHORIZED 路径在压缩前终止；被保留的每个 span 都能返回原候选。*
+![RAG 上下文压缩的安全顺序：授权、检索、重排、压缩、生成。不能先跨租户召回和压缩再删除不可见内容，压缩器可能已经把受限信息写进摘要，所以无权候选在压缩之前就终止。压缩有三类操作：相关片段抽取（优先，抽出的字符范围必须真实存在于原块）；冗余删除（按稳定 ID 和内容 hash 去重，再做近重复聚类，每簇留最可信、最新的）；抽象摘要（最后手段，输出摘要、支持片段 ID 和省略的主题）。token 预算按证据价值分配，不是每个文档平均分。限定词和反证（仅当、不适用于、截至某日）要和主断言作为一个证据单元保留。生成前做忠实度检查：抽取结果核对原文范围，摘要的每条声明映射到支持片段，检查数值、实体、否定和时间。每个保留的片段都能追溯回原候选](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-context-compression-evidence-filter-v2.dark.png)
+*图：无权候选在压缩之前终止；被保留的每个片段都能追回原候选。*
 
 ## 三类压缩操作
 

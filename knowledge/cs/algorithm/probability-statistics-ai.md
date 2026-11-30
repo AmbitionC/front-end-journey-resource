@@ -1,6 +1,6 @@
 概率描述不确定性模型，统计用有限样本反推总体。机器学习中的损失、预测概率、实验区间和线上阈值都建立在这条链上。关键不是背分布名称，而是区分随机变量、参数、样本统计量和决策，并明确独立同分布等假设何时不成立。
 
-![从总体分布、随机采样、样本统计量到参数估计、置信区间和决策阈值](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/probability-statistics-ai-distribution-estimation-v1.webp)
+![从总体到决策的统计推断链。总体参数比如均值 μ 是固定但未知的；随机抽样每次得到不同的样本；样本统计量比如样本均值随抽样变化，有自己的抽样分布；据此给出点估计和 95% 置信区间；模型分数经过概率校准后，还要按业务成本选决策阈值。例子：从同一总体抽三次，样本均值分别是 10.2、9.7、10.4，各不相同。三个要点：95% 置信区间的含义是重复抽样时约 95% 的区间会盖住真值，不是真值有 95% 的概率落在这个区间里；Bayes 公式中后验正比于似然乘先验，基础率很关键；期望有线性性，E[X+Y] 等于 E[X] 加 E[Y]，不要求独立。阈值是业务决策，要按误报和漏报的成本来选](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/probability-statistics-ai-distribution-estimation-v2.dark.png)
 *图：样本统计量随抽样而变化；模型分数经校准后仍需结合成本选择阈值。*
 
 ## 随机变量与分布

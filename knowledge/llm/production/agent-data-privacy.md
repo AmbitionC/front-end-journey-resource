@@ -6,8 +6,8 @@ Agent 会把用户内容送入模型、工具、记忆、日志和评估系统�
 
 [NIST Privacy Framework](https://www.nist.gov/privacy-framework)提供以风险为基础识别、治理、控制、沟通和保护隐私的组织框架。具体法律义务按地区和业务判断；工程系统至少要知道数据在哪里、为何处理、谁能访问、何时删除。
 
-![敏感数据从收集进入上下文、工具、记忆、遥测、保留与删除阶段；最小化发生在采集前，允许列表、脱敏、哈希、截断、访问控制和加密分层保护，删除传播到索引、缓存、追踪和备份策略](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-data-privacy-data-lifecycle-v1.webp)
-*图：Audit 记录数据 owner 与 purpose，不复制敏感原文。*
+![Agent 里敏感数据的生命周期：采集、模型上下文与工具、长期记忆与向量索引、日志与遥测、保留与删除。最小化发生在采集点，用允许列表只取任务需要的字段，凭证换成短期句柄；进上下文前按用途过滤并标注来源和敏感级别，工具只传必要字段、结果先清洗；记忆按租户和用户隔离，embedding 和摘要按原数据级别保护；日志默认只记事件和引用，不记完整 prompt 和 response，需要关联时用带密钥的 HMAC，因为普通哈希对低熵的邮箱、电话可以被字典反查；保留期按数据类别设置并自动过期。用户删除时发出幂等的删除事件，传播到主库、向量索引、缓存、trace、导出和分析副本，备份到期后清理、恢复后重放删除日志。审计只记录数据 owner 和用途，不复制敏感原文](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-data-privacy-data-lifecycle-v2.dark.png)
+*图：最小化放在采集点，越往右保护手段越多；删除要作为一个事件传到所有副本，审计只记 owner 和用途，不复制原文。*
 
 ## 数据最小化优先于脱敏
 

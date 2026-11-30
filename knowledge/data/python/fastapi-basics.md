@@ -1,5 +1,5 @@
-![FastAPI AI 服务请求生命周期：ASGI server→路由→Pydantic 校验→依赖注入→async handler→模型/任务队列→响应；把 CPU 密集工作明确移到 worker，把取消与超时贯穿](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/fastapi-ai-service-request-lifecycle-v1.webp)
-*图：沿 ASGI server → 路由 → Pydantic 校验 → 依赖注入 → async handler → 响应读取；CPU 密集推理转入 worker，取消与超时贯穿链路。*
+![FastAPI AI 服务的请求生命周期。Uvicorn 作为 ASGI 服务器运行事件循环；请求先经过中间件（CORS、统一错误处理）；Pydantic 校验请求体，失败直接返回 422；Depends 注入鉴权和数据库会话；async 路由 await 远端模型调用，等待网络时不阻塞事件循环；最后按 response_model 裁剪字段返回，或用 StreamingResponse 流式推送。路由里要处理三件事：CPU 密集的工作移到 worker 或进程池，别堵住事件循环；BackgroundTasks 在响应发出后执行，适合入库和统计，重任务交给任务队列；客户端断开或超时要停掉上游模型调用。在 async def 里调用 requests、同步 ORM、time.sleep 这类阻塞操作会卡住整个服务；普通 def 路由由 FastAPI 放进线程池执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/fastapi-ai-service-request-lifecycle-v2.dark.png)
+*图：请求依次经过中间件、Pydantic 校验、依赖注入、async 路由到响应；CPU 密集工作移到 worker，断开和超时要停掉上游调用。*
 
 ---
 

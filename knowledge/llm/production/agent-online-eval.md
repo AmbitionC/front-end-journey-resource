@@ -2,9 +2,10 @@
 
 [OpenTelemetry 对 Trace、Metric 和 Log 等信号的说明](https://opentelemetry.io/docs/concepts/signals/)提供了连接聚合与单次 Run 的基础：指标发现趋势，Trace 还原路径，日志保存结构化事实。在线评估必须保留这些关联，否则一个质量低分无法定位到模型、工具、策略和数据版本。
 
-![生产 Run 经隐私过滤、分层采样、自动与人工评审进入反馈集](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-online-eval-sampling-monitoring-loop-v1.webp)
+![Agent 在线评估闭环。生产 Run 先过隐私边界：密钥和令牌永不进入评估，个人信息按 schema 脱敏，抽样器只看最小化的事件摘要。三种采样合并去重并保留入选原因：随机采样记录概率、用来估总体；风险采样提高高权限写工具、敏感数据等的概率，擅长发现严重问题；触发采样由点踩、人工接管、高成本、超时、评分器分歧触发。自动评估先跑确定性检查（schema、后置状态、权限、引用、成本），模型评分器给分、置信度和理由；低置信、高风险和分歧进人工按 rubric 评审。产出三类信号分开报：加权总体估计、风险发现率、触发处置量，并监控输入、行为、结果三种漂移。命中跨租户、数据外泄、未授权写这类规则直接开事故。反馈集经去重、脱敏、许可确认后只进离线测试集，不直接回流生产](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-online-eval-sampling-monitoring-loop-v2.dark.png)
+*图：三种采样合并去重后进入自动和人工评审；关键安全问题直接走事故流程。*
 
-图中 Feedback Set 只进入 Offline Test Set，不直接回流生产。评审样本需要去重、标注、复核和版本控制，再通过正常发布门禁成为改进证据；自动把用户反馈写进 Prompt 或记忆，会形成投毒通道。
+反馈集只进入离线测试集，不直接回流生产。评审样本需要去重、标注、复核和版本控制，再通过正常发布门禁成为改进证据；自动把用户反馈写进 Prompt 或记忆，会形成投毒通道。
 
 ## 在线评估回答什么
 

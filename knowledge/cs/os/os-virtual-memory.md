@@ -1,5 +1,5 @@
-![CPU virtual address 经 TLB/page table 转换到 physical frame；缺页触发 kernel page fault handler，从 file/swap/zero page 装入；fork 后共享只读页，写入触发 copy-on-write](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/virtual-memory-page-table-fault-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是解释虚拟地址、页表、TLB、page fault、匿名/文件映射、copy-on-write 与回收边界。*
+![虚拟地址翻译和缺页处理。CPU 给出的是虚拟地址，拆成页号和页内偏移；MMU 先查 TLB，命中就直接得到物理页框号，未命中才遍历多级页表，读出页表项（PTE）里的页框号和标志位，并把结果填回 TLB。物理地址等于页框号加上原样保留的偏移。如果页表项不存在或权限不符，CPU 触发 page fault，交给内核判断：文件页从磁盘读入页缓存；匿名页首次访问给零页或从 swap 换回；fork 之后父子进程共享只读页，写入时才复制（copy-on-write）；真正的非法访问则发 SIGSEGV。修复后重新执行那条指令。缺页不等于读磁盘，零页、写时复制、页缓存命中都不碰磁盘](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/virtual-memory-page-table-fault-v2.dark.png)
+*图：MMU 先查 TLB，未命中再走多级页表；页表项缺失或权限不符时触发缺页，由内核按文件页、匿名页、写时复制或非法访问分别处理。*
 
 ---
 

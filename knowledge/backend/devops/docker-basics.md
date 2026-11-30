@@ -1,5 +1,5 @@
-![Docker 从 Dockerfile 构建多层 image，运行时添加 writable container layer；下方 container runtime 使用 namespace/cgroup 隔离，共享 host kernel；volume 与 network 明确在容器层外](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/docker-image-container-runtime-layers-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是准确区分 image layers、container writable layer、namespace/cgroup、volume 与网络。*
+![Docker 镜像、容器和运行时的分层。Dockerfile 的每条 RUN、COPY、ADD 指令生成一个只读镜像层，从下往上是基础层（FROM node alpine）、依赖层（RUN npm ci）、代码层（COPY dist），层按内容寻址，内容不变就复用构建缓存。容器启动时在镜像之上加一层可写的容器层，重启或删除后里面的改动就没了。再往下是容器运行时：用 namespace 隔离进程、网络和文件系统视图，用 cgroup 限制 CPU 和内存；所有容器共享宿主机内核，这是容器比虚拟机轻的原因。数据卷和网络在容器层之外：Volume 让数据库文件、上传文件在重启后不丢；网络负责端口映射和隔离。多阶段构建把构建环境和运行环境分开，只拷贝产物，镜像更小。层的顺序决定缓存：先拷依赖清单装依赖，再拷代码，改代码时就不用重装依赖](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/docker-image-container-runtime-layers-v2.dark.png)
+*图：镜像是只读层叠加，容器在上面加一层可写层；运行时靠 namespace 和 cgroup 隔离，所有容器共享宿主机内核，持久数据放在 Volume。*
 
 ---
 

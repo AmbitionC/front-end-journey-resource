@@ -1,5 +1,5 @@
-![一段连续字节内存被 Buffer、Uint8Array 和 slice 视图共同引用；右侧展示 UTF-8 字符编码成多字节以及错误边界解码，标出 copy 与 shared view 的区别](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-buffer-bytes-encoding-views-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是Buffer 视为字节视图，准确解释编码、切片/共享内存、边界检查和文本解码。*
+![Buffer 是字节视图。一块底层 ArrayBuffer 内存可以同时被 Buffer、Uint8Array 和 subarray 切片引用，改切片会改到原数据；Buffer.from(buf) 才会复制出一份独立内存。创建方式：Buffer.alloc 分配并清零，安全；Buffer.allocUnsafe 不清零，更快，但读之前必须写满，否则可能泄露旧内存；Buffer.from 从字符串、数组或已有 buffer 创建。编码：同一个字符串在 utf8、base64、hex 下字节不同，中文“中”在 UTF-8 里是三个字节 e4 b8 ad。按字节切分时可能把一个多字节字符切成两半，直接 toString 会得到替换字符，跨块解码要用 StringDecoder 或 TextDecoder 的流式模式保留边界状态](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-buffer-bytes-encoding-views-v2.dark.png)
+*图：`subarray()` 和原 Buffer 共享内存，`Buffer.from(buf)` 才复制；多字节字符被切断要用 StringDecoder 处理边界，`allocUnsafe` 读前必须写满。*
 
 ---
 

@@ -2,8 +2,8 @@
 
 [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)定义 PUT、DELETE 等方法的幂等语义，POST 默认不具备。应用可以用 client-generated key 让某个具体 POST 操作具备重试安全性，但必须定义作用域、请求一致性、并发和保留期。
 
-![请求携带 Idempotency Key 与请求指纹进入原子账本，首个请求成为 owner 并执行一次；相同请求重放已存响应，不同请求复用同 key 返回冲突](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-idempotency-request-ledger-v1.webp)
-*图中的一次业务效果以账本与业务变更在同一数据库事务中原子提交为前提。IN PROGRESS 是并发协调状态；跨系统效果仍需下游幂等与对账，单一 owner 不能自动保证一次效果。*
+![请求带着 Idempotency-Key 和请求指纹进入原子账本。账本里同一作用域的一个 key 只有一行：没有记录时，第一个请求用唯一约束插入成功，成为 owner，状态进入 IN_PROGRESS，执行一次业务副作用；完成后保存响应，状态变为 COMPLETED，结果不可变。之后再来的请求分三种：同 key 同指纹，重放已保存的响应；同 key 但指纹不同，返回稳定的 409 冲突，不覆盖也不重放；并发到达的相同请求遇到 IN_PROGRESS，在有限时间内等待，或返回 409、202 加状态地址。TTL 至少覆盖客户端最长重试、队列延迟和对账窗口；跨系统的副作用还需要下游幂等和对账。前提是账本和业务变更在同一数据库事务里原子提交](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-idempotency-request-ledger-v2.dark.png)
+*图：同一作用域里一个 key 只占一行，第一个插入成功的请求才执行；之后按指纹决定是重放、冲突还是等待。跨系统的副作用仍要靠下游幂等和对账。*
 
 ## 契约
 

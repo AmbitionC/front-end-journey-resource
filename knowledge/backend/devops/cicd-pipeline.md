@@ -1,5 +1,5 @@
-![提交→构建→测试→依赖/密钥扫描→生成 SBOM→签名制品→staging→审批→production；同一不可变 artifact 在环境间晋级，失败回滚到上一签名版本](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/cicd-secure-artifact-promotion-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是build/test/scan/sign/deploy、制品不可变、环境审批和回滚做成可审计路径。*
+![CI/CD 安全流水线与制品晋级。提交走 PR 和分支保护；构建只做一次，得到制品；然后跑单元测试和 Agent 评测（evals）；安全扫描检查依赖漏洞和泄露的密钥；生成 SBOM 记录制品来源并签名防篡改。制品存进仓库，用 digest 固定、不可变；同一个制品依次晋级到 staging、经过人工审批、再到 production，各环境不重新构建，只换配置，密钥从密钥管理服务取。生产出问题时回滚到上一个签名版本](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/cicd-secure-artifact-promotion-v2.dark.png)
+*图：构建只做一次，经过测试、扫描、签名后，同一个不可变制品逐级晋级到生产；出问题回滚到上一个签名版本。*
 
 ---
 

@@ -1,5 +1,5 @@
-![TypeORM 实体关系图：User 与 Profile/Order，标出 owning side、foreign key、cascade；查询路径对比显式 join、eager 与 lazy，事务边界包住 repository 操作并警示 N+1](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/typeorm-entity-relation-query-boundaries-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是明确 Entity 映射、relation owning side、级联、lazy/eager 加载和事务查询边界。*
+![TypeORM 实体关系和查询边界。User 实体有 id 和 email。Profile 用 @OneToOne 加 @JoinColumn 关联 User，是拥有方，外键 userId 存在这一侧；Order 用 @ManyToOne 关联 User，外键 userId 也存在 Order 这一侧。User 上的 @OneToMany 只是反向声明，不存列。关系的加载方式：eager 每次都带上关联，容易查多；lazy 访问时才查，在循环里会变成 N+1；QueryBuilder 显式 join，一次查完；事务用 manager 包住，保证多个 repository 操作在同一连接里。cascade 要慎用，级联保存和删除会悄悄改关联表，删除尤其要显式](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/typeorm-entity-relation-query-boundaries-v2.dark.png)
+*图：外键存在 @ManyToOne 和带 @JoinColumn 的一侧；lazy 加载在循环里会变成 N+1，用 QueryBuilder 显式 join 一次查完。*
 
 ---
 

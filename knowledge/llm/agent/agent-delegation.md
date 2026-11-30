@@ -21,8 +21,8 @@ type Delegation = {
 
 [OpenAI orchestration 文档](https://developers.openai.com/api/docs/guides/agents/orchestration)指出 handoff 会把当前会话控制转给专家，而 manager-as-tools 中管理者仍控制最终回答。两种方式都可以称为协作，但责任链不同。本篇默认“管理者委派、管理者合并”。
 
-![Owner 将带目标、范围、证据与完成条件的合同委派给三个 Worker，结果经过覆盖、冲突与来源审查后合并，最终责任仍归 Owner](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-delegation-responsibility-merge-v1.webp)
-*图：fan-out 不等于结果自动可合并；Merge Review 是独立阶段。*
+![任务委派与结果合并。主 Agent 向每个执行者发一份委派合同：目标、范围（包含与排除）、冻结版本的上下文引用、约束、交付物、所需证据、完成条件和合并键。子任务尽量互斥且合起来覆盖目标，交叉区要写明。委派不扩大权限，发布、付款、删除仍由执行层按当前主体校验。执行者返回结果时带委派 ID、基线版本、结论、证据、假设、风险和未完成项。合并审查是独立阶段：校验合同与版本、去重、检查覆盖率、标出冲突、按来源时效和适用范围仲裁、生成带来源映射的最终结果。不能让最后返回的专家覆盖前面的结果，多数投票也不保证正确。最终责任始终在主 Agent](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-delegation-responsibility-merge-v2.dark.png)
+*图：扇出不等于结果自动可合并；合并审查是独立阶段，最终责任仍在主 Agent。*
 
 ## 分解时保持 MECE，但不迷信完全独立
 

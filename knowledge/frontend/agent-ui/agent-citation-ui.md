@@ -1,6 +1,6 @@
 引用 UI 的目标不是在回答末尾堆链接，而是让用户知道“哪条主张由哪段证据支持、证据来自何时何处、是否真的蕴含这条主张”。引用存在不等于事实正确；界面必须把模型主张、检索片段和原始来源分开。
 
-![Agent 引用界面中 Claim、Citation、Source 与 Evidence Span 的可追溯关系](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-citation-ui-claim-source-evidence-v1.webp)
+![Agent 引用界面的数据模型和展示。四层结构：Claim 是回答里的可验证陈述，保存 claimId 和文本位置；Citation 把 claimId 连到 evidenceId，并记录支持类型和置信度；Evidence 保存定位、摘录、检索时间和内容 hash；Source 保存规范 URL、发布方、日期和文档类型。一条主张可以由多条证据支持，同一来源也可以支持多条主张。检索相似度高不等于支持，Citation 要标明关系：支持、部分支持、冲突或只是背景。界面上，引用标记放在对应句子后面，键盘可聚焦，点开侧栏先显示定位和支持片段；来源拉取失败时保留主张，标注来源暂不可访问；分享或导出时重新检查来源权限，citationId 不是访问授权。互相转载不算独立来源，要按规范地址、域名和内容 hash 聚类，追到原始报告](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-citation-ui-claim-source-evidence-v2.dark.png)
 *图：一条主张可由多个证据支持，同一来源可支持多条主张；定位、抓取时间和版本属于 provenance。*
 
 ## 数据模型先于脚注样式

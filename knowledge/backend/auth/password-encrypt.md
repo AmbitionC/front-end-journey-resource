@@ -1,5 +1,5 @@
-![注册路径：password+unique salt→memory-hard KDF→hash，pepper 来自独立 secret store；登录路径重算并 constant-time compare，成功后若参数过旧则 rehash。明确“不可逆哈希，不是加密”](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/password-hash-salt-pepper-verification-v1.webp)
-*图：注册路径把 password + unique salt 送入 memory-hard KDF，pepper 来自独立 secret store；登录重算并常量时间比较，参数过旧时再 rehash。*
+![密码存储和校验流程。注册时：明文密码加上每个用户唯一的随机盐，送进慢哈希函数 Argon2id 或 bcrypt，胡椒来自独立的密钥库，不和数据库放在一起；存下来的是包含算法、参数、盐和哈希值的一串字符。登录时从右往左：先取出这个用户的盐和参数，用同样参数对输入的密码重算，再做常量时间比较；通过后如果参数已经过时，就用新参数重新哈希。哈希不是加密，不可逆，没有解密这一步；MD5 和 SHA-256 太快，GPU 每秒能猜数十亿次，不适合存密码](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/password-hash-salt-pepper-verification-v2.dark.png)
+*图：注册时密码加唯一盐送进慢哈希，胡椒单独存放；登录时取出盐和参数重算，常量时间比较，参数过时就顺手重哈希。*
 
 ---
 
