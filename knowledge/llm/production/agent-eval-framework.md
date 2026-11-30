@@ -14,14 +14,8 @@ Agent 会选择工具、改变外部状态并持续执行。评测因此要回�
 
 ## 一次评测如何运行
 
-![运行顺序：评测执行器先恢复初始状态，再输入任务并启动 Agent；Agent 调用工具并接收结果。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-eval-framework-run-sequence-v2.png)
-*图 1：先恢复环境，再运行任务；被测 Agent 与工具在隔离环境内执行。*
-
-![外部评测系统分别记录模型与工具交互形成执行轨迹、读取环境终态形成状态快照。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-eval-framework-evidence-sequence-v2.png)
-*图 2：轨迹与环境终态分别取证，采集由被测 Agent 之外的评测系统完成。*
-
-![成功规则、执行轨迹和状态快照分别送入评分器，评分器输出评分与理由形成评测报告。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-eval-framework-grading-sequence-v2.png)
-*图 3：评分器按规则验收两类证据；隐藏验收条件不额外提示给被测 Agent。图中输入的排列不限定到达顺序。*
+![一次 Agent 评测分三步。第一步运行：任务用例提供输入、初始状态和成功规则，评测执行器先把隔离环境恢复到初始状态，再输入任务、启动被测 Agent，Agent 调用工具并接收结果，环境保存实际变化。第二步取证：由 Agent 之外的评测系统分别记录模型与工具的交互，形成执行轨迹，并读取环境终态，形成状态快照。第三步评分：成功规则（包括不提示给 Agent 的隐藏验收条件）、执行轨迹和状态快照一起交给评分器，评分器可以是程序、模型或人工，输出分数和理由，形成评测报告。之所以分开取证，是因为同一句最终回复可能对应完全不同的环境状态](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-eval-framework-run-evidence-grading-anim.dark.png)
+*图：先恢复环境再运行任务；执行轨迹和环境终态由 Agent 之外的评测系统分别取证；评分器按规则验收两类证据，隐藏验收条件不额外提示给被测 Agent。*
 
 图中的任务用例提供输入、初始状态和成功规则。评测执行器（Eval Runner）恢复隔离环境后启动 Agent；Agent 调用工具，环境返回结果并保存实际变化。运行结束后，轨迹记录（Trace Log）与状态快照（State Snapshot）分别进入评分器（Graders），再汇总为带理由和场景分类的报告。
 

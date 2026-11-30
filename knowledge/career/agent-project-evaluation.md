@@ -1,6 +1,6 @@
 证明 Agent 项目价值需要把技术轨迹与业务结果连接起来。离线任务集回答“在可控案例上会不会做”，shadow/canary 回答“在真实流量与系统中怎样表现”，上线监控回答“长期是否持续创造价值”。任何阶段都要与 baseline 比，并同时测质量、安全、延迟和成本。
 
-![固定基线后依次判断质量、安全、业务结果和净收益；任一未通过都暂停扩量并修订重评，全部通过后才逐步扩大上线并监控](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-project-evaluation-gates-archify-v2.png)
+![决定 Agent 能不能扩大上线的四道门槛。先固定比较基线，用同一批任务和同一套标准。然后依次判断：质量是否优于基线（看离线集、切片和区间）；安全硬门槛是否通过（越权、注入、副作用）；Shadow 和 Canary 中业务结果是否改善；算上 SLO 和全流程成本后净收益是否成立。任何一道没过，或者证据不足，都暂停扩量，保留失败案例，修订后重新评测。四道全过才逐步扩大上线，放量后仍持续监控，越线就停止或回滚](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-project-evaluation-gates-anim.dark.png)
 *图：聚焦是否扩大上线的决策。四项门槛必须全部通过；证据不足或任一未通过都暂停扩量，修订后重新评测。放量后仍须持续监控，越线即停止或回滚。*
 
 ## 建立可复现 Baseline

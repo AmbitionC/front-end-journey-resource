@@ -8622,9 +8622,9 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": "archify",
-      "diagramType": "workflow",
-      "batchId": "agent-project-evaluation-gates-20261106",
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-eval-anim",
       "publishedEvidence": null,
       "rendererVersion": "3.2.0",
       "editableSources": [
@@ -8646,7 +8646,22 @@
         }
       ],
       "replacementReason": "Any failed quality, safety, business-outcome or value gate must hold expansion; only all-pass reaches rollout. Print export trims unused lane background without changing semantic nodes or paths.",
-      "reviewStatus": "independent_review_pending"
+      "reviewStatus": "independent_review_pending",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-project-evaluation-gates-anim.aj.mjs",
+          "sourceSha256": "f80bb400a94ea84ce7f3f0e0bf80cc7dd48260aa34ccafc11347c2588510b590",
+          "darkPng": "images/agent-project-evaluation-gates-anim.dark.png",
+          "lightPng": "images/agent-project-evaluation-gates-anim.light.png",
+          "darkSha256": "b0ebfbf2b2e82efd3a824d055b52b08dd0f7c220affd89351d3d5f102fdd0cbb",
+          "lightSha256": "1c4624a4c5c0b913e718a6ad1231cc1f54f479853544cf425c49217ed9a1ab3a",
+          "darkSvg": "images/agent-project-evaluation-gates-anim.dark.svg",
+          "lightSvg": "images/agent-project-evaluation-gates-anim.light.svg",
+          "darkSvgSha256": "0a0ccd68874da957724477ac21aabfea3c9b4792baa34b65a254baca48f7b43d",
+          "lightSvgSha256": "e9aa56603ae4fa7afee50575523bd85a4d306264a3c1f231549c7ab993dd530e"
+        }
+      ],
+      "animated": true
     },
     {
       "key": "agent-skill-map",
@@ -8811,9 +8826,9 @@
           "provenance": "existing_archify_static_export_source_not_found_in_current_tree"
         }
       ],
-      "renderer": "archify",
-      "diagramType": "sequence",
-      "batchId": null,
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-eval-anim",
       "publishedEvidence": null,
       "rendererVersion": "3.2.0",
       "repairId": "agent-eval-framework-readability-20261106",
@@ -8915,7 +8930,22 @@
         "historicalEvidenceBinding": "Prior diagram-fix reports and old source hashes are retained as historical bindings to the archived original SVG bytes. Current normalized SVG bytes are bound by this new proof.",
         "archifyJsonUnchanged": true,
         "reviewedPngUnchanged": true
-      }
+      },
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-eval-framework-run-evidence-grading-anim.aj.mjs",
+          "sourceSha256": "9aadd098d6ca0a1cb533486d795951b1708d1e46d2ff39f5f55926a79aa5a4d7",
+          "darkPng": "images/agent-eval-framework-run-evidence-grading-anim.dark.png",
+          "lightPng": "images/agent-eval-framework-run-evidence-grading-anim.light.png",
+          "darkSha256": "915b743df75b9e9358641f0f666f50a0d653cda034b3cdf6fb1a8eafd1500110",
+          "lightSha256": "2d924d27c8450c81e3bcbc1cc3c5a8c9a778d3e7a0af18b00c75dde72026b109",
+          "darkSvg": "images/agent-eval-framework-run-evidence-grading-anim.dark.svg",
+          "lightSvg": "images/agent-eval-framework-run-evidence-grading-anim.light.svg",
+          "darkSvgSha256": "4a26204d73d4681726cd55ba6481ed0be36dbd9416034b2e8a726a37da73d1a5",
+          "lightSvgSha256": "cb264adc4deb0822416d40c543e1f43dd2e54e6b6dad46389d31658c3e687567"
+        }
+      ],
+      "animated": true
     }
   ],
   "verificationCompletedOn": "2026-10-30"
