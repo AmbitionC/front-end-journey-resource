@@ -1264,14 +1264,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-vision-app-two-pipelines-v2.aj.mjs",
-          "sourceSha256": "bbf55ef6866ec744b9b16e2a81585a1fe589309e3385d13863e4d906bb2b8080",
-          "darkPng": "images/llm-vision-app-two-pipelines-v2.dark.png",
-          "lightPng": "images/llm-vision-app-two-pipelines-v2.light.png",
+          "source": "images/diagram-sources/llm-vision-app-two-pipelines-anim.aj.mjs",
+          "sourceSha256": "8eb91fefdaef0091cfe0cd8d14c30f7ee9ca74068babc68ddc1a109fe9a7d385",
+          "darkPng": "images/llm-vision-app-two-pipelines-anim.dark.png",
+          "lightPng": "images/llm-vision-app-two-pipelines-anim.light.png",
           "darkSha256": "81567764a5523637d8dcaba57acda9de085d11b833c298c5e143a2d97435ffb5",
-          "lightSha256": "fdfa88fc7476884dfdf6030db97d7d9e65a722e1ab4cf673f79b9c33e040d54b"
+          "lightSha256": "fdfa88fc7476884dfdf6030db97d7d9e65a722e1ab4cf673f79b9c33e040d54b",
+          "darkSvg": "images/llm-vision-app-two-pipelines-anim.dark.svg",
+          "lightSvg": "images/llm-vision-app-two-pipelines-anim.light.svg",
+          "darkSvgSha256": "2e262108ee460f47144ad27a048821d1fe88e82b64238233a870485c86632408",
+          "lightSvgSha256": "cf19b4e24684f13863dab43e8f760347fd0b6335fcca601905187fb604942441"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-conversation-state",
@@ -3652,14 +3657,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/prompt-injection-defense-boundary-v4.aj.mjs",
-          "sourceSha256": "617ff9fc193800a97dddadc0891a09aca3a59127d6b78ee23335677b255bc4ca",
-          "darkPng": "images/prompt-injection-defense-boundary-v4.dark.png",
-          "lightPng": "images/prompt-injection-defense-boundary-v4.light.png",
+          "source": "images/diagram-sources/prompt-injection-defense-boundary-anim.aj.mjs",
+          "sourceSha256": "ddf98375383df765bb58204f9fcbaedffa8a9dcfa72305dde6f82783fe3109fb",
+          "darkPng": "images/prompt-injection-defense-boundary-anim.dark.png",
+          "lightPng": "images/prompt-injection-defense-boundary-anim.light.png",
           "darkSha256": "40185435f9b16e11fb58dda3d5ca680fda0e2ee03deee3763909c165d5c95836",
-          "lightSha256": "b949885284b39dcb3e6cdbf08037248b3c492f6eccb02a71e94f3d092a979f04"
+          "lightSha256": "b949885284b39dcb3e6cdbf08037248b3c492f6eccb02a71e94f3d092a979f04",
+          "darkSvg": "images/prompt-injection-defense-boundary-anim.dark.svg",
+          "lightSvg": "images/prompt-injection-defense-boundary-anim.light.svg",
+          "darkSvgSha256": "1397b114118abf52b00eea4e541895c8dd7a4a75a53e51d479d9ddaae0ab316b",
+          "lightSvgSha256": "a559f51778e7193d37b69932cb52ae7a596910036d0831cc8d6cda9ca42dbe05"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-cost-optimize",
@@ -3858,14 +3868,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-model-fallback-decision-v2.aj.mjs",
-          "sourceSha256": "6684ca08488e2cb550d90bdfb57067f8f5ae166874ef19113f3c47c4cdf36132",
-          "darkPng": "images/agent-model-fallback-decision-v2.dark.png",
-          "lightPng": "images/agent-model-fallback-decision-v2.light.png",
+          "source": "images/diagram-sources/agent-model-fallback-decision-anim.aj.mjs",
+          "sourceSha256": "805ae9aeb3df574fe33cc1f101385b216fe93570840483a1868c514c3e4444cf",
+          "darkPng": "images/agent-model-fallback-decision-anim.dark.png",
+          "lightPng": "images/agent-model-fallback-decision-anim.light.png",
           "darkSha256": "3f655e6630d9e972111bcff3fc5eec1ed75259d9926eca3b3f911976797685a0",
-          "lightSha256": "f59c1dec216de2b77f669569d36b03033f733b2d61a17d110cefd535e1081518"
+          "lightSha256": "f59c1dec216de2b77f669569d36b03033f733b2d61a17d110cefd535e1081518",
+          "darkSvg": "images/agent-model-fallback-decision-anim.dark.svg",
+          "lightSvg": "images/agent-model-fallback-decision-anim.light.svg",
+          "darkSvgSha256": "a94ce4d3e37dbcfdb98662aa216e9edd886b8d6cc4d5e2d96500fbdb0fd90ff2",
+          "lightSvgSha256": "af7dc8eee53e53a274ecd54169289b0db8925e1eb06b8afb3b594471beec27e8"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-data-privacy",
@@ -3974,14 +3989,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-deployment-bundle-rollout-v3.aj.mjs",
-          "sourceSha256": "b86878d1e51286ac80b5137fd97d95ef5452b5f8fd1dc2ee2434ec01d7aeac6a",
-          "darkPng": "images/agent-deployment-bundle-rollout-v3.dark.png",
-          "lightPng": "images/agent-deployment-bundle-rollout-v3.light.png",
+          "source": "images/diagram-sources/agent-deployment-bundle-rollout-anim.aj.mjs",
+          "sourceSha256": "57cdbc1a4ebdcf8a93c80d016404c8158a7a220b21df88c456daad196508eff9",
+          "darkPng": "images/agent-deployment-bundle-rollout-anim.dark.png",
+          "lightPng": "images/agent-deployment-bundle-rollout-anim.light.png",
           "darkSha256": "2b9d7b8fbbc547fcda173a3bde2158c38c92981100117b27c6c2828ae6b5587b",
-          "lightSha256": "5b6d8cbb47afbbce660064563003a7e6ecdfb44f63a8cd3c134242a003d285a6"
+          "lightSha256": "5b6d8cbb47afbbce660064563003a7e6ecdfb44f63a8cd3c134242a003d285a6",
+          "darkSvg": "images/agent-deployment-bundle-rollout-anim.dark.svg",
+          "lightSvg": "images/agent-deployment-bundle-rollout-anim.light.svg",
+          "darkSvgSha256": "c3adb6baaf4a37406937dd2ace0e610cbfa38201e273470695bf4fde24418bbe",
+          "lightSvgSha256": "05baba509f7a5051b40c92f3efff8f5e736ef2f15afb2055c56bd8b34ba9db40"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-prompt-regression",
@@ -4034,14 +4054,19 @@
       "resumeExistingDiagramMigration": false,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-api-gateway-pipeline-v3.aj.mjs",
-          "sourceSha256": "85edcfe48c33c8df80ee22a3f93b0e105f31f788febfb018ac9f878263abbf5a",
-          "darkPng": "images/agent-api-gateway-pipeline-v3.dark.png",
-          "lightPng": "images/agent-api-gateway-pipeline-v3.light.png",
+          "source": "images/diagram-sources/agent-api-gateway-pipeline-anim.aj.mjs",
+          "sourceSha256": "ef75258d22ee0da5dbff41dff019d8290233e567da4d291225f65df6e4b10788",
+          "darkPng": "images/agent-api-gateway-pipeline-anim.dark.png",
+          "lightPng": "images/agent-api-gateway-pipeline-anim.light.png",
           "darkSha256": "8ede78dc1897c1bad0281fa0ded9906d5be264a46e1bc68be98c2557bffda3d2",
-          "lightSha256": "810b818dec305ffa9b37c72f359db09a7318eacaec327ef604c7318cb6652816"
+          "lightSha256": "810b818dec305ffa9b37c72f359db09a7318eacaec327ef604c7318cb6652816",
+          "darkSvg": "images/agent-api-gateway-pipeline-anim.dark.svg",
+          "lightSvg": "images/agent-api-gateway-pipeline-anim.light.svg",
+          "darkSvgSha256": "e48d9e1f7784aa62c8feb78eef72e75ddf5df52d4e3ac7ab3a82ccae6797d7c7",
+          "lightSvgSha256": "f75e1d6532ffe06e5dae465f3040d894ce8919c3ff125a18fbf1995296f8e48d"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-ab-testing",
