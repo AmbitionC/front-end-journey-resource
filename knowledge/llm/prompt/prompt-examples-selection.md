@@ -26,8 +26,8 @@ Soft Prompt Tuning 则是在冻结模型条件下通过反向传播学习连续�
 
 ## 动态 Few-Shot 流水线
 
-![示例池经资格过滤、向量检索、相关性多样性平衡和 token 预算形成 Few-Shot Prompt](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-examples-selection-retrieval-ranking-v1.webp)
-*图：敏感或错误标签样例先被拒绝；相关性、多样性与标签平衡在预算内共同决定最终集合。图内 Token 数只是示意，准确性、泛化与稳健性属于优化目标，是否改善必须用同一任务评测；收益措辞和“自动平衡”不表示通用效果或无需实现的能力。*
+![动态 Few-Shot 示例选择的六步流水线。示例池里每条示例带稳定 ID、标签、语言、来源、审核状态、敏感级别和 token 估算。第一步资格过滤：审核状态、语言、权限、版本、标签完整性，含敏感数据或错误标签的示例直接拒绝，这是硬规则，不折算成分数。第二步候选检索：用当前请求召回 top-k。第三步重排：综合相关性、示例质量、标签覆盖需要、新旧程度，并扣掉与已选示例的冗余，例如 0.55 相关性加 0.20 质量加 0.15 标签需要加 0.10 新旧减 0.25 冗余，权重不是通用答案。第四步预算装箱：先为指令、用户输入和输出预留，再装示例，不截断单个示例。第五步排序：示例顺序本身会影响模型，要实测波动。第六步记录所选 ID、各项分值、顺序和选择器版本，方便解释和复现。准确性和稳健性是否改善，必须在同一任务上评测](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-examples-selection-retrieval-ranking-v2.dark.png)
+*图：硬性资格先过滤，敏感或错误标签的样例直接拒绝；重排分数的权重只是起点，收益要在同一任务上评测。*
 
 推荐顺序：
 

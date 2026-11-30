@@ -19,8 +19,8 @@ messages = [
 
 较新的接口倾向用多类型 item 或 interaction 表达生命周期：输入可以是消息、图片、文件或工具结果，输出可以是文本、工具调用、结构化数据、拒绝和状态引用，流中则产生带类型的事件。这不是简单改 endpoint，而是从“一个完成对象”转为“一个可继续的执行记录”。
 
-![Chat 消息与富内容请求经应用适配器归一化为事件，并供 UI、工具、存储和观测消费](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-response-api-patterns-adapter-matrix-v1.webp)
-*图：统一层应对齐业务语义和事件，同时保留供应商特有能力的受控出口。*
+![生成接口的应用分层。业务用例只表达任务和验收标准；生成服务负责路由、预算、工具权限、事件和观测，输入是统一的内容部件、指令、已获权工具和输出约束；供应商适配器把统一请求映射到 Chat、Responses、Messages 或 generateContent 等具体 API。供应商的流先变成统一事件：started、text 增量、工具调用就绪、item 完成、completed、failed，再交给 reducer 聚合成和非流式请求一样的结果。事件分别被四类消费者使用：界面渲染增量，工具执行器只订阅已就绪的调用，存储只在 item 或响应完成时提交，观测记录全部状态。适合归一化的是跨供应商稳定的概念：内容部件、工具 Schema、增量和终态、拒绝和截断、usage 和请求 ID；供应商独有的推理控制、缓存断点、后台模式通过受控的 providerOptions 出口传递，只允许生成基础设施使用。供应商 response ID 不能当应用的 conversation ID](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-response-api-patterns-adapter-matrix-v2.dark.png)
+*图：统一层对齐业务语义和事件，同时保留供应商特有能力的受控出口。*
 
 统一接口并不自动等于应用应该直接依赖它。供应商会继续演化字段；应用仍需要自己的生成契约，把业务与某个 SDK 版本隔离。
 
