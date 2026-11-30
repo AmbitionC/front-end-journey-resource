@@ -1111,7 +1111,7 @@
       "id": "agent-evaluation:mermaid:157",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/agent/agent-evaluation.md",
-      "articleSha256": "fe70c236d1d7c4870484a3a2d01c766edba2ba062de0ffafe11b907f80c31938",
+      "articleSha256": "913c78e05912c1e30bd51e82f40b8e47209caf6e69f0a09a7ae4abd8bd2ba394",
       "line": 157,
       "sourceText": "flowchart LR\n    A[冻结任务集与环境版本] --> B[运行 Agent\\n记录输出与轨迹]\n    B --> C[规则判定环境终态]\n    C --> D[必要时运行校准后的 Judge]\n    D --> E[按场景与风险切片]\n    E --> F[比较质量、成本与延迟]\n    F --> G[保存运行配置与失败样本]\n",
       "sourceSha256": "025b70f2881d6e39ddac2ee1abed5e9636924d99532da31fa39b5355f404c780",

@@ -117,14 +117,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-training-lifecycle-v2.aj.mjs",
-          "sourceSha256": "6277a262ee7f6ff0c8f3a783e4e7f38951d190725e16d69a5b6f588a82df4999",
-          "darkPng": "images/llm-training-lifecycle-v2.dark.png",
-          "lightPng": "images/llm-training-lifecycle-v2.light.png",
+          "source": "images/diagram-sources/llm-training-lifecycle-anim.aj.mjs",
+          "sourceSha256": "1b937184b306a6542cacc99063ab6c723e1b7f4ee96ef59de368e031496b2386",
+          "darkPng": "images/llm-training-lifecycle-anim.dark.png",
+          "lightPng": "images/llm-training-lifecycle-anim.light.png",
           "darkSha256": "0f8686f69e95ff86c7864bc141a47dbdda8abbd69c0456880158b89d828f903d",
-          "lightSha256": "ac65d2f6339d14251eb1e2576366ac8bd88277690856ad388da6868e6868f025"
+          "lightSha256": "ac65d2f6339d14251eb1e2576366ac8bd88277690856ad388da6868e6868f025",
+          "darkSvg": "images/llm-training-lifecycle-anim.dark.svg",
+          "lightSvg": "images/llm-training-lifecycle-anim.light.svg",
+          "darkSvgSha256": "cfb1dc518261655696c5b0684f339babc32b1cfbd9a20c229062df4fcbf4afea",
+          "lightSvgSha256": "ec91b63a26fae65ed25ca85a9398b4e80fdc560b66842d3f3a340a375cd13016"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-model-selection",
@@ -645,14 +650,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/prompt-structured-output-validation-path-v4.aj.mjs",
-          "sourceSha256": "7c6cc08854cab34d01433c4e99babb52d7023d990edd65110f64f7fab662df47",
-          "darkPng": "images/prompt-structured-output-validation-path-v4.dark.png",
-          "lightPng": "images/prompt-structured-output-validation-path-v4.light.png",
+          "source": "images/diagram-sources/prompt-structured-output-validation-path-anim.aj.mjs",
+          "sourceSha256": "7a76e8d1d1c081f54b499a572a500d2d29492a6bc0df697b51733da418f702df",
+          "darkPng": "images/prompt-structured-output-validation-path-anim.dark.png",
+          "lightPng": "images/prompt-structured-output-validation-path-anim.light.png",
           "darkSha256": "7bd5a32153d0e1f9643ab2e15209e6a0d9a148f8513478767bf6744fecbf4bc3",
-          "lightSha256": "1f2d1e6d4ea01172b7ee606fac3ba8a4acad2aeeef8d55dc51500e4599571b19"
+          "lightSha256": "1f2d1e6d4ea01172b7ee606fac3ba8a4acad2aeeef8d55dc51500e4599571b19",
+          "darkSvg": "images/prompt-structured-output-validation-path-anim.dark.svg",
+          "lightSvg": "images/prompt-structured-output-validation-path-anim.light.svg",
+          "darkSvgSha256": "3d16fa1f0f5b9c28d13d339a38ee4a0eeb1d165504a5d3b68bb18681338afa87",
+          "lightSvgSha256": "8849fc3d68c1e14a9b35aa9c8a0180c614d453107df03f61c8661b02f918b753"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "prompt-cache-design",
@@ -2683,14 +2693,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-evaluation-task-trace-result-v2.aj.mjs",
-          "sourceSha256": "5c388f9a8fc72c05014c7aa288e24b525e74eea659751a8d995f6889dbe21513",
-          "darkPng": "images/agent-evaluation-task-trace-result-v2.dark.png",
-          "lightPng": "images/agent-evaluation-task-trace-result-v2.light.png",
+          "source": "images/diagram-sources/agent-evaluation-task-trace-result-anim.aj.mjs",
+          "sourceSha256": "ac2fc958e0fa0532be11ec1a0dd05ea9ff126e1955c7f80f8b4ad1b13302262d",
+          "darkPng": "images/agent-evaluation-task-trace-result-anim.dark.png",
+          "lightPng": "images/agent-evaluation-task-trace-result-anim.light.png",
           "darkSha256": "e26e7b16c9c5fd520409cd20363c5008ed527750dc5a6ff1edeece7e4c5d7831",
-          "lightSha256": "30df6d98deca13b664b67aca449f01f2e6d8c747aa7be68b18e015e3df9fd111"
+          "lightSha256": "30df6d98deca13b664b67aca449f01f2e6d8c747aa7be68b18e015e3df9fd111",
+          "darkSvg": "images/agent-evaluation-task-trace-result-anim.dark.svg",
+          "lightSvg": "images/agent-evaluation-task-trace-result-anim.light.svg",
+          "darkSvgSha256": "db409878ffbd302e1bd2e30ec31636eecdb60d2dd18e2ae4499c3abfdeb9e12e",
+          "lightSvgSha256": "d3c9d4205661b3d55ffd740ef0ceac698ac9511c0c19fc17e6fa69662cbfd2c9"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-subagents",
@@ -3103,14 +3118,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-permission-model-capability-approval-v2.aj.mjs",
-          "sourceSha256": "d7f6fba6a084ec7d8ac7472d7d43b77dbde0fd01015829760f8a3b2e6f99c7ac",
-          "darkPng": "images/agent-permission-model-capability-approval-v2.dark.png",
-          "lightPng": "images/agent-permission-model-capability-approval-v2.light.png",
+          "source": "images/diagram-sources/agent-permission-model-capability-approval-anim.aj.mjs",
+          "sourceSha256": "20d5a940fc91ad6f6a736571ee1c70ba46dcb49e728da79e70e5b96ff2607f74",
+          "darkPng": "images/agent-permission-model-capability-approval-anim.dark.png",
+          "lightPng": "images/agent-permission-model-capability-approval-anim.light.png",
           "darkSha256": "131285da27f84e5f044c39afd178ff683a05b0b6bb0776aa5b508fd0494b88ba",
-          "lightSha256": "bbcc7105ce29b7140c10ddf4395f3febe2b35eb4d6cc4c13eaaf431d538c2e0e"
+          "lightSha256": "bbcc7105ce29b7140c10ddf4395f3febe2b35eb4d6cc4c13eaaf431d538c2e0e",
+          "darkSvg": "images/agent-permission-model-capability-approval-anim.dark.svg",
+          "lightSvg": "images/agent-permission-model-capability-approval-anim.light.svg",
+          "darkSvgSha256": "ee7c9a68f6a0bd865b1fc406b15a32a9658e8b705c88b48cdeb26d123c43800f",
+          "lightSvgSha256": "24b021ea803ede451e66ce9dff556bb93fb846d08ebb2e466486e82fb9477d11"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-failure-recovery",
@@ -3131,14 +3151,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-failure-recovery-classify-verify-v3.aj.mjs",
-          "sourceSha256": "bcd83e31d573d96b87aa42ad4b9adede713c5389c90db2fd652df2c577468e4a",
-          "darkPng": "images/agent-failure-recovery-classify-verify-v3.dark.png",
-          "lightPng": "images/agent-failure-recovery-classify-verify-v3.light.png",
+          "source": "images/diagram-sources/agent-failure-recovery-classify-verify-anim.aj.mjs",
+          "sourceSha256": "ea42873fbbb62a955fed171ee8c907f4ebbea6b9669c5fe8356ce5388bdb81ef",
+          "darkPng": "images/agent-failure-recovery-classify-verify-anim.dark.png",
+          "lightPng": "images/agent-failure-recovery-classify-verify-anim.light.png",
           "darkSha256": "b2735f5c1da95a12b4ad3d58293fa1d8e04e20c75c275250fb9eceb5f003c421",
-          "lightSha256": "ed3712459d8eb78f099c5a4db82f3fc5ca8c5f3c13bb763187aee01159cf4e3a"
+          "lightSha256": "ed3712459d8eb78f099c5a4db82f3fc5ca8c5f3c13bb763187aee01159cf4e3a",
+          "darkSvg": "images/agent-failure-recovery-classify-verify-anim.dark.svg",
+          "lightSvg": "images/agent-failure-recovery-classify-verify-anim.light.svg",
+          "darkSvgSha256": "7bd61b0859d6f4c037fcab805ed656abc8eb29f28a274a15f9c48bb046251d01",
+          "lightSvgSha256": "64368dff0f75b061bdb9984f88fe8eb93fc8bb16c5f0911756ba7ae0b4bf373b"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-quality-gates",
@@ -3187,14 +3212,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-debugging-freeze-replay-regress-v2.aj.mjs",
-          "sourceSha256": "38a46b9cb242c8a7e28a600f55828b04990f05bbaceaa04bdef6aad0d1b16525",
-          "darkPng": "images/agent-debugging-freeze-replay-regress-v2.dark.png",
-          "lightPng": "images/agent-debugging-freeze-replay-regress-v2.light.png",
+          "source": "images/diagram-sources/agent-debugging-freeze-replay-regress-anim.aj.mjs",
+          "sourceSha256": "20f387852924ed43126e4a49c403ecb3ea68e79af44bf7a6dc22f9e77d7341ae",
+          "darkPng": "images/agent-debugging-freeze-replay-regress-anim.dark.png",
+          "lightPng": "images/agent-debugging-freeze-replay-regress-anim.light.png",
           "darkSha256": "a3a1df4bad28a54471e9f60d5aa68ae2b441d7862d0f676a8cd0283066b97200",
-          "lightSha256": "2e582f8518040ec750f88cba3f72c4c1d032e559ee116bef0823a174efa4d5e9"
+          "lightSha256": "2e582f8518040ec750f88cba3f72c4c1d032e559ee116bef0823a174efa4d5e9",
+          "darkSvg": "images/agent-debugging-freeze-replay-regress-anim.dark.svg",
+          "lightSvg": "images/agent-debugging-freeze-replay-regress-anim.light.svg",
+          "darkSvgSha256": "71c6e9245f71846ab89e5aa53bafd8dd4099b93b33d41077c6ca6d7e8b67fb00",
+          "lightSvgSha256": "cd09baf61f7c56ce8037412b8fa32c3b557496e26605bf03592b6d9b2b26cb48"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-identity-auth",
@@ -3283,14 +3313,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-feedback-case-eval-canary-v2.aj.mjs",
-          "sourceSha256": "a8e4573103a50a6a5320c98783182aa698fff25390cbd3f437dfd910c06b7ed6",
-          "darkPng": "images/agent-feedback-case-eval-canary-v2.dark.png",
-          "lightPng": "images/agent-feedback-case-eval-canary-v2.light.png",
+          "source": "images/diagram-sources/agent-feedback-case-eval-canary-anim.aj.mjs",
+          "sourceSha256": "4d9b81f1d8dbbe542ab364056769ed933805002bb262b3a909042ae9cf5a9a16",
+          "darkPng": "images/agent-feedback-case-eval-canary-anim.dark.png",
+          "lightPng": "images/agent-feedback-case-eval-canary-anim.light.png",
           "darkSha256": "7b094a790ab3522f18e04f877a51904552f405c8bb7c5b8b13ab86cc483558dd",
-          "lightSha256": "f80f07f98055720b400e619757a1fdafb5799d143d4c293e8a5c54952c616205"
+          "lightSha256": "f80f07f98055720b400e619757a1fdafb5799d143d4c293e8a5c54952c616205",
+          "darkSvg": "images/agent-feedback-case-eval-canary-anim.dark.svg",
+          "lightSvg": "images/agent-feedback-case-eval-canary-anim.light.svg",
+          "darkSvgSha256": "7dd535cc2dcb3196e761a35ba6ff8d093cd748a9d15535224624c9c30122e8a6",
+          "lightSvgSha256": "7b094f2cf934ea239e8e3f7991a61fe492caa58943cb6909ad8230b413bdf3ab"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-cache",
