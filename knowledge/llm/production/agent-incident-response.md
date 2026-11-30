@@ -2,7 +2,7 @@ Agent 事故既可能是传统可用性故障，也可能是“服务正常但�
 
 [NIST SP 800-61 Rev.3](https://csrc.nist.gov/pubs/sp/800/61/r3/final)把事故响应放进更广的风险管理周期，连接准备、检测、响应、恢复和持续改进。这个框架适合 Agent：事故处置不是孤立值班动作，还依赖平时的资产、身份、日志、备份、演练和供应链治理。
 
-![事故从 Detect、Triage、Contain、Mitigate、Recover 到 Learn 循环推进，指挥中枢同步管理技术、沟通和证据，优先降低用户伤害](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-incident-response-detection-recovery-loop-v1.webp)
+![Agent 事故响应的六个阶段：检测、分诊、止损、缓解、恢复、复盘。严重级别预先定义，由用户影响、数据与权限、不可逆副作用、扩散速度和恢复难度决定，单次高权限越权也可能是最高级。单一指挥：事故指挥统筹，操作负责人、沟通负责人和记录者分工。止损按可逆、影响面小和速度快排序：暂停特定工具或高风险动作、把 Agent 切只读、关闭故障版本、限制地区或租户、撤销令牌。证据保全和止损并行：建立只读事件包，包含告警、用户报告、配置和发布摘要、关键 Trace、审计事件、模型 Prompt 工具版本。恢复不是大盘变绿，要验证新危险动作已停止、在途任务已隔离、队列不再扩大、外部系统对账完成。沟通尽早说明已知事实、影响和下次更新时间。复盘无责，看系统为何允许合理的人类行动造成影响，纠正项有负责人并进入演练](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-incident-response-detection-recovery-loop-v2.dark.png)
 *图：缓解用户伤害和保全证据可以并行，根因分析不应阻塞止损。*
 
 ## 预先定义严重级别

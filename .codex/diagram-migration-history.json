@@ -4259,7 +4259,7 @@
       "label": "Agent SLI、SLO 与错误预算",
       "articlePath": "knowledge/llm/production/agent-slo.md",
       "baselineArticleSha256": "ff6ae20c25527e584b0ec721d76ed1facffcd537638742196a1e78d61732d043",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-slo-error-budget-loop-v1.webp",
@@ -4267,17 +4267,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch10",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-slo-error-budget-loop-v2.aj.mjs",
+          "sourceSha256": "a064cd3d5fa951da9a90e2f455aee28cb6b2fce734aa16a840d39aa52c208645",
+          "darkPng": "images/agent-slo-error-budget-loop-v2.dark.png",
+          "lightPng": "images/agent-slo-error-budget-loop-v2.light.png",
+          "darkSha256": "e61f1dd0b361f80f96a838f03fc695b5ec1c9a7f1e828f86ef80648b8e2e6de4",
+          "lightSha256": "9ce3377dc5817259bfc71dfed61cbd7159af6b03a9833a78077f80e130992a51"
+        }
+      ]
     },
     {
       "key": "agent-incident-response",
       "label": "Agent 线上事故响应与复盘",
       "articlePath": "knowledge/llm/production/agent-incident-response.md",
       "baselineArticleSha256": "2a8d1dd31683d874ba87f310ea0e2d52d4d177752bb5e5d7d367f325b8de5224",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-incident-response-detection-recovery-loop-v1.webp",
@@ -4285,10 +4295,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch10",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-incident-response-detection-recovery-loop-v2.aj.mjs",
+          "sourceSha256": "d78f47ff1ab209765eb358a20824ad91e8f27dcafdf445404e0f23c5eeb281f5",
+          "darkPng": "images/agent-incident-response-detection-recovery-loop-v2.dark.png",
+          "lightPng": "images/agent-incident-response-detection-recovery-loop-v2.light.png",
+          "darkSha256": "50d73e7b125d130084952652e5f938a69210e46e331efaa60f49b7efdc45b232",
+          "lightSha256": "93f3f8bafafdad12e7a17512197e7c01cecbed4882bde678f88ac668cc74b5d4"
+        }
+      ]
     },
     {
       "key": "node-event-loop-deep",
@@ -4328,7 +4348,7 @@
       "label": "Node.js 运行时与核心模块",
       "articlePath": "knowledge/fe/node/node-knowledge.md",
       "baselineArticleSha256": "3c4e570efeecc9321ed799a2e6754e5b18318a0f75aca3c5e6a4ce26e74b40de",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/node-knowledge-runtime-subsystems-v1.webp",
@@ -4336,17 +4356,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch10",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/node-knowledge-runtime-subsystems-v2.aj.mjs",
+          "sourceSha256": "74ee4f6335a1fc4c0fd7b782d585b44d4b5b7e91de035cf26c984d85ea8aff39",
+          "darkPng": "images/node-knowledge-runtime-subsystems-v2.dark.png",
+          "lightPng": "images/node-knowledge-runtime-subsystems-v2.light.png",
+          "darkSha256": "b697038edf5653a5e1c494fb044919560e402227987df543a2a0e223e5c1d7e9",
+          "lightSha256": "6594fd5a9fa307d92f68dd8aac49747adb2a562537743efeace972eda8e3a10c"
+        }
+      ]
     },
     {
       "key": "node-stream",
       "label": "Stream 流式处理原理与实践",
       "articlePath": "knowledge/backend/nodejs/node-stream.md",
       "baselineArticleSha256": "8a992116d3576264eda8372de6e229e5e4bff9e34e076d48f696cc0d694bce3d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/node-stream-backpressure-flow-v1.webp",
@@ -4354,17 +4384,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch10",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/node-stream-backpressure-flow-v2.aj.mjs",
+          "sourceSha256": "b7b26da5f01e3d1b2fdfaa2d5f509b190fcab989baa60e123a5a56c4f794b01c",
+          "darkPng": "images/node-stream-backpressure-flow-v2.dark.png",
+          "lightPng": "images/node-stream-backpressure-flow-v2.light.png",
+          "darkSha256": "415f873abd9d4f80885f274b1c3de47547c53f5138bea84b46065ad4a3daff59",
+          "lightSha256": "84a55b3fe3e992bfe389d2a1838c71fe886dac1cfd6cc0ead178fb62a4aee6a5"
+        }
+      ]
     },
     {
       "key": "node-buffer",
       "label": "Buffer、二进制与编码",
       "articlePath": "knowledge/backend/nodejs/node-buffer.md",
       "baselineArticleSha256": "0991a7bdb108c0a665fea1a9296c2c009c115992a0014392247a8bbafd492e3c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/node-buffer-bytes-encoding-views-v1.webp",
@@ -4372,17 +4412,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch10",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/node-buffer-bytes-encoding-views-v2.aj.mjs",
+          "sourceSha256": "97a59092cc1698ad449f481a5afcdb1bcd8661bfe60ed68d9097d17698fad6ce",
+          "darkPng": "images/node-buffer-bytes-encoding-views-v2.dark.png",
+          "lightPng": "images/node-buffer-bytes-encoding-views-v2.light.png",
+          "darkSha256": "174f1df40f59dc1d9d48835b1cff53772fd87ec70c9061f69fa7b1132c440e24",
+          "lightSha256": "3ab3eceb2ae5243e1023b3842557c0a097e83df2373f557190d7d0b7e008825d"
+        }
+      ]
     },
     {
       "key": "node-worker-threads",
       "label": "Worker Threads 与 CPU 密集任务",
       "articlePath": "knowledge/backend/nodejs/node-worker-threads.md",
       "baselineArticleSha256": "5b56ea67be802bea3c075d52607f6dce678313aba76f0bcfb6158f99d08c1367",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/node-worker-thread-pool-messaging-v1.webp",
@@ -4390,17 +4440,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch10",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/node-worker-thread-pool-messaging-v2.aj.mjs",
+          "sourceSha256": "40cdb74715224944bb260566404340f8925af7951c3022eea9ed26d7af3acb50",
+          "darkPng": "images/node-worker-thread-pool-messaging-v2.dark.png",
+          "lightPng": "images/node-worker-thread-pool-messaging-v2.light.png",
+          "darkSha256": "dae2b5d97a9c1bb9538efdb8775d1dc2443b4dd2bb91713bfea6ccafd6a63716",
+          "lightSha256": "3655ea0da34987d67130b4a115c450c1fe07dcaffa778c43cfb35c56c935ac3b"
+        }
+      ]
     },
     {
       "key": "express-core",
       "label": "Express 核心原理与中间件",
       "articlePath": "knowledge/backend/framework/express-core.md",
       "baselineArticleSha256": "91615da3eb1bc8a8b1e2c1906ec97c9da1b68f99c443beff16d5ec3477b5cef4",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/express-middleware-stack-error-flow-v1.webp",
@@ -4408,10 +4468,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch10",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/express-middleware-stack-error-flow-v2.aj.mjs",
+          "sourceSha256": "14221ebbb502949210df2e737a455059d85a8aebf31b3d4eb26fb2f40c8fec02",
+          "darkPng": "images/express-middleware-stack-error-flow-v2.dark.png",
+          "lightPng": "images/express-middleware-stack-error-flow-v2.light.png",
+          "darkSha256": "27d7483f38041df8d7c975d2aab3432da655c0d5b0e6cd34b949a964219793e8",
+          "lightSha256": "9cc98f7019c2bdfd17e028d007a0cb1c6f00353e2e5d0153b15786611ba8edf1"
+        }
+      ]
     },
     {
       "key": "nestjs-architecture",

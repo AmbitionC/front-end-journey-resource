@@ -1,5 +1,5 @@
-![主线程 event loop 把 CPU 任务分发到固定 worker pool，MessagePort 返回结果；对比 structured clone、transfer ArrayBuffer、SharedArrayBuffer 三条数据通道，并标出池化和取消](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-worker-thread-pool-messaging-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是说明 worker 适合 CPU 密集任务而非普通异步 I/O，并明确消息复制、Transferable 与 SharedArrayBuffer。*
+![Node Worker Threads 线程池与消息通道。主线程运行事件循环，CPU 密集任务（大 JSON 解析、embedding 计算、图像处理、压缩）会阻塞它，所以分发给固定大小的 worker 池复用，而不是每个任务新建 worker（初始化 V8 实例开销大）。任务排队，空闲 worker 取任务，通过 MessagePort 返回结果；池要处理超时、取消、worker 崩溃后替换。数据有三条通道：structured clone 默认复制一份，大数据有复制开销；transfer ArrayBuffer 转移所有权，零拷贝，原线程不能再用；SharedArrayBuffer 双方共享同一块内存，需要 Atomics 同步。worker 适合 CPU 密集的 JavaScript，普通异步 I/O 用 Node 自身的异步机制即可，不需要 worker。worker 之间不共享全局变量](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-worker-thread-pool-messaging-v2.dark.png)
+*图：主线程只分发任务和收结果，CPU 密集的计算交给固定大小的 worker 池；数据按开销从高到低可以复制、转移或共享。*
 
 ---
 
