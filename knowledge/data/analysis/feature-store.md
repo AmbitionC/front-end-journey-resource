@@ -1,6 +1,6 @@
 Feature Store 的价值是让同一特征定义在离线训练和在线推理中可发现、可复用、可回放，而不是再建一个键值数据库。它必须处理实体、事件时间、point-in-time join、物化延迟和版本；否则“共用一份定义”仍会产生训练—服务偏差和未来泄漏。
 
-![Feature Store 从离线历史、点时正确 Join、在线物化到低延迟服务的一致性链路](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/feature-store-offline-online-consistency-v1.webp)
+![Feature Store 的离线和在线一致性。同一份特征定义（名称、实体键、事件时间戳、变换逻辑、TTL、版本）同时服务两条路径。离线路径：offline store 保存完整历史事件，训练时按时间点回放，point-in-time join 对每个样本取事件时间不晚于样本时间、且在 TTL 内的最近值。在线路径：物化任务把最新值写进 online store，毫秒级读取；推理服务按实体键读取，再加上请求时现算的特征。例子：样本时间是 10:00，9:00 的值可以用；10:30 的值是未来数据，用了就泄漏；超出 TTL 的旧值不能用。训练和服务的偏差常来自离线 SQL 和在线代码两套实现、时区、窗口边界和默认值不一致](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/feature-store-offline-online-consistency-v2.dark.png)
 *图：训练按 entity timestamp 查找事件时间不晚于该时刻、且在 TTL 内最近的历史值；在线读取最新已物化值，两侧共享实体和特征版本。事件时间匹配不自动证明该值当时已可用。*
 
 ## 特征的身份

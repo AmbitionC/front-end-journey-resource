@@ -1,6 +1,6 @@
 Trie 把字符串的公共前缀共享成路径。查找成本主要取决于 key 长度，而不是词典中有多少单词，因此适合前缀检索、路由和自动补全。代价是节点与子边可能占用大量内存；排序和推荐质量也不是 Trie 自动提供的。
 
-![Trie 从字符路径、终止标记到前缀定位、候选遍历和自动补全排名](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-trie-prefix-search-v1.webp)
+![Trie 前缀树示例，存了 car、cart、cat、dog 四个词。根节点下分出 c 和 d；c 下是 a，a 下分出 r 和 t；r 是 car 的结尾，再往下的 t 是 cart 的结尾；a 下的 t 是 cat 的结尾；d 下是 o 再是 g，g 是 dog 的结尾。绿色节点带终止标记，表示一个完整单词在这里结束。查前缀 ca：沿 c、a 走到 a 节点，它的子树里就是全部候选。右侧要点：精确查找走完 key 之后还要检查终止标记；前缀查找先定位到前缀节点，再遍历子树；自动补全的子树只给候选，排序靠频次、新鲜度等元数据；子边用数组表示转移快但费空间，用 HashMap 节省稀疏节点的空间。查找成本取决于 key 的长度，和词典里有多少个词无关](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-trie-prefix-search-v2.dark.png)
 *图：到达 prefix 节点只确定候选子树；终止标记区分完整词，频次与新鲜度等元数据决定排序。*
 
 ## 节点与终止标记

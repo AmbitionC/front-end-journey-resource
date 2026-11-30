@@ -21,7 +21,7 @@ Lua 可嵌入宿主程序，宿主能执行 Lua 代码并注册可调用的原�
 
 Lua 协程是协作式调度，运行后持续到返回、出错或显式让出。创建协程不等于创建操作系统线程，也不自动获得 CPU 并行。跨原生调用的让出还受 C API 与宿主适配限制。[协程与 C 侧让出边界](https://www.lua.org/manual/5.4/manual.html#2.6)。
 
-![宿主控制器调用和恢复 Lua VM，VM 可调用原生或 I/O 接口；指令 hook 只观察 Lua 指令，外部监督器可在可丢弃 Worker 方案中管理进程终止](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/lua-host-runtime-execution-boundaries-v1.png)
+![Lua 脚本运行的三层边界。在可丢弃的 worker 进程里：宿主控制器调用和恢复 Lua VM，在批次之间检查取消标志；Lua VM 执行脚本，可以 yield 让出；脚本调用宿主注册的原生或 I/O 函数时，如果这些函数阻塞，指令 hook 也管不到，因为指令 hook 只观察 Lua 指令。进程外的监督器在超时后终止整个 worker 进程，不依赖脚本配合。但终止执行不会撤销已经提交的外部写入，要靠提交前检查版本和幂等来保证正确。长业务逻辑的做法：先在应用侧算好候选更新，提交前再检查目标版本和业务条件，只执行必要的短更新](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/lua-host-runtime-execution-boundaries-v2.dark.png)
 *图：语言执行、宿主接口和外部进程监督是不同边界。终止执行也不会自动撤销已经提交的外部动作。*
 
 ## 让出、资源预算与进程隔离怎样配合
