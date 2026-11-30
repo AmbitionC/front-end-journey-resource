@@ -1,5 +1,5 @@
-![Python obj.attr 查找流程：data descriptor→instance dictionary→non-data descriptor/class attribute→__getattr__；旁边展示 class、instance、MRO 和 composition 关系](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-object-model-attribute-lookup-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是Python 数据模型解释对象、类、属性查找、descriptor、继承、特殊方法和组合边界。*
+![Python 读取 obj.attr 时的查找顺序。第一步，沿类型的 MRO 找数据描述符，也就是定义了 __set__ 的属性，比如 property；第二步，实例自己的 __dict__；第三步，非数据描述符和类属性，比如普通方法；第四步，前面都没找到才调用 __getattr__；最后抛出 AttributeError。MRO 是 C3 线性化的结果：class D(B, C) 的查找顺序是 D、B、C、A、object，共同基类 A 排在两个父类之后。另外两条：组合优于继承，持有对象再委托；可变的类属性会被所有实例共享](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-object-model-attribute-lookup-v2.dark.png)
+*图：obj.attr 依次查数据描述符、实例 __dict__、类属性，最后才调 __getattr__；类上的查找顺序由 C3 线性化得到的 MRO 决定。*
 
 ---
 

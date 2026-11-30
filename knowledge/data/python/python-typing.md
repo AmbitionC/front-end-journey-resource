@@ -1,5 +1,5 @@
-![同一个 typed data model 左侧进入 static type checker 检查调用关系，右侧进入 Pydantic runtime validator 解析外部 JSON；输出 validated model，再序列化。标出类型注解本身不执行运行时检查](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-typing-static-runtime-validation-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是区分静态 type hints 与运行时 Pydantic 校验，覆盖 union/generic/protocol、模型边界和序列化。*
+![Python 类型注解的两条用途。开发时：在函数上写类型注解，静态检查器 mypy 或 pyright 不运行代码就能分析，在编辑器和 CI 里提前报错。运行时：外部 JSON 这类请求体或配置类型未知，交给 Pydantic 按注解校验，必要时做类型转换，失败抛出 ValidationError；通过后得到合法模型，之后字段类型可以信任；最后用 model_dump 序列化输出。注解本身在运行时不检查任何东西，函数收到错误类型照样执行，只有校验库会去读注解。做法是在系统边界校验，内部信任类型](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-typing-static-runtime-validation-v2.dark.png)
+*图：同一套注解，静态检查器在运行前读它，Pydantic 在系统边界读它；注解本身不做任何运行时检查。*
 
 ---
 

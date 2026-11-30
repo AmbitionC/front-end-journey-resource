@@ -1,7 +1,7 @@
 健康检查不是一个统一的“服务还活着吗”布尔值。启动、可接流量、需要重启和准备退出是四种不同状态；如果都塞进 `/health`，短暂依赖抖动可能触发重启风暴，慢启动可能被不断杀死，退出实例也可能继续接收请求。
 
-![服务从启动探测、就绪、运行、失去就绪到优雅终止的状态机](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/health-check-startup-readiness-shutdown-v1.webp)
-*图：startup 保护初始化，readiness 控制流量，liveness 只处理不可恢复的本地故障，终止时先摘流量再清理。*
+![服务实例的健康状态和三类探针。状态依次是：启动中，startup 探针通过前不检查其他探针；就绪，readiness 通过才接流量；排空中，收到 SIGTERM 后先摘流量；已终止，清理连接后退出。就绪和暂时不就绪之间可以来回切换，依赖抖动时只摘流量不重启。慢启动应用要给启动探针足够时间。优雅关闭顺序：readiness 置为失败，等负载均衡摘除，处理完在途请求，关闭连接池，最后退出。三类探针：startup 只回答启动完成没有；readiness 回答能不能接流量，可以检查关键依赖；liveness 只在进程卡死、无法自愈时触发重启，不要检查外部依赖](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/health-check-startup-readiness-shutdown-v2.dark.png)
+*图：startup 保护初始化，readiness 控制流量，liveness 只处理无法自愈的本地故障；终止时先摘流量再清理。*
 
 ## 四种信号的职责
 
