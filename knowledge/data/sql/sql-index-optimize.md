@@ -1,5 +1,5 @@
-![查询优化闭环：慢查询→EXPLAIN ANALYZE 计划树→比较 estimated/actual rows→检查统计与过滤→设计复合/部分索引→再测；右侧标出索引空间与写入成本](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-explain-index-optimization-loop-v1.webp)
-*图中数字为教学示意，未在本次运行数据库；观察计划、统计与写成本如何进入诊断，候选索引可能不改善，应回退或继续定位。*
+![SQL 慢查询优化闭环。从慢查询出发，先在同一时间窗口核对瓶颈；用 EXPLAIN ANALYZE 看实际执行；比较估计行数和实际行数，偏差大先查它；定位原因：统计信息过期、对列用了函数、复合索引缺前导列；设计候选索引：复合索引、部分索引、覆盖索引；再测，对比执行计划和耗时。没有改善就回退索引，继续定位。另外两件事：如果索引筛完仍有两亿行，问题是输出本身太大，要改查询合同，比如分页、聚合或预计算；索引不是免费的，占空间、放大写入，索引越多写越慢](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-explain-index-optimization-loop-v2.dark.png)
+*图：先看执行计划里估计和实际行数的偏差，再定位原因、试候选索引并复测；没有改善就回退。输出本身太大时要改查询合同。*
 
 ---
 

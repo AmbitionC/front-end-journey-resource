@@ -4715,7 +4715,7 @@
       "label": "SSE 服务端推送与连接管理",
       "articlePath": "knowledge/backend/api/sse-server.md",
       "baselineArticleSha256": "cad4aea13a97953553e462976f96ad7b875560beed9bfe92bac4d250250d1405",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/sse-reconnect-event-id-flow-v1.webp",
@@ -4723,10 +4723,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch12",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/sse-reconnect-event-id-flow-v2.aj.mjs",
+          "sourceSha256": "1ae9013589bd57090c6d492e505a21a0dd6259a82c16e10c6d6ef97d4a8cfe22",
+          "darkPng": "images/sse-reconnect-event-id-flow-v2.dark.png",
+          "lightPng": "images/sse-reconnect-event-id-flow-v2.light.png",
+          "darkSha256": "ce447c6c38b5b3c4a649906e8de5497fe3e59007c85ffc68d4b0a83915e57e45",
+          "lightSha256": "f7bb3fbb3324438fba1fd32c703528f13e878619851719c725f6710f6f031df1"
+        }
+      ]
     },
     {
       "key": "graphql-core",
@@ -5678,7 +5688,7 @@
       "label": "索引、执行计划与查询优化",
       "articlePath": "knowledge/data/sql/sql-index-optimize.md",
       "baselineArticleSha256": "453007421f77afc8af996831fbcc669d8531abe6769fb35995c28e3220d4026b",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/sql-explain-index-optimization-loop-v1.webp",
@@ -5686,10 +5696,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch12",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/sql-explain-index-optimization-loop-v2.aj.mjs",
+          "sourceSha256": "c74d1a1071fb7f452d344e7208b10b9969764f24758608b15b95710b530d51c2",
+          "darkPng": "images/sql-explain-index-optimization-loop-v2.dark.png",
+          "lightPng": "images/sql-explain-index-optimization-loop-v2.light.png",
+          "darkSha256": "c416dd6a8de7524048370dce1a59001468f8eaa3e6d44cbf20d3613de96b0075",
+          "lightSha256": "62e040d2ec0956f180084471ac93bf36cf13e76cd9777fe46f7c55e215eb73cc"
+        }
+      ]
     },
     {
       "key": "sql-core",
@@ -7219,7 +7239,7 @@
       "label": "引用、来源与检索证据展示",
       "articlePath": "knowledge/frontend/agent-ui/agent-citation-ui.md",
       "baselineArticleSha256": "7226428d90917272ccdc25f93bc8cb7884d9d07bcf8ab364fe7ad7d9ec832758",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-citation-ui-claim-source-evidence-v1.webp",
@@ -7227,17 +7247,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch12",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-citation-ui-claim-source-evidence-v2.aj.mjs",
+          "sourceSha256": "da7ddb02717ad4884cd964fd1f3e220f5e197c9f779e5c8d1ebc3c6ac158f553",
+          "darkPng": "images/agent-citation-ui-claim-source-evidence-v2.dark.png",
+          "lightPng": "images/agent-citation-ui-claim-source-evidence-v2.light.png",
+          "darkSha256": "2a49a7bf04fc0d3e5118a254c9083a97feee6d279fe9e344cba35ac2f1390b6f",
+          "lightSha256": "d343b86d518494e9490d13db9d0c7abebce03a472ec7f4e614d61cefaf0d34a9"
+        }
+      ]
     },
     {
       "key": "agent-tool-approval-ui",
       "label": "工具调用状态、参数预览与审批界面",
       "articlePath": "knowledge/frontend/agent-ui/agent-tool-approval-ui.md",
       "baselineArticleSha256": "5d7f49b26791f171ac7f71a3dd535e7b40c6a31189ad985e1aa420bf83f24db2",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-tool-approval-ui-risk-review-state-v1.webp",
@@ -7245,17 +7275,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch12",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-tool-approval-ui-risk-review-state-v2.aj.mjs",
+          "sourceSha256": "790e40a99b30c0f5c4f8a93bd95c34f074a70cd2f14ed33ff327ddb96c3f4431",
+          "darkPng": "images/agent-tool-approval-ui-risk-review-state-v2.dark.png",
+          "lightPng": "images/agent-tool-approval-ui-risk-review-state-v2.light.png",
+          "darkSha256": "6f3d9815d9b5a146c35987d671aad5f4a6288e5d9796383d12842d8effa5b0af",
+          "lightSha256": "640a65eb3f65dd49634df08e863c8763ffe465de8dbede4289d6facc8d069c8b"
+        }
+      ]
     },
     {
       "key": "agent-error-retry-ui",
       "label": "错误、重试、恢复与降级交互",
       "articlePath": "knowledge/frontend/agent-ui/agent-error-retry-ui.md",
       "baselineArticleSha256": "f2edcdebf8d25e0af357765dc47a3a9184dc2d663cedee2f70f3bde40a88639d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-error-retry-ui-recovery-decision-v1.webp",
@@ -7263,17 +7303,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch12",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-error-retry-ui-recovery-decision-v2.aj.mjs",
+          "sourceSha256": "34c6f89ff4b2d349035bcd70fe57fabc8cdf2a96a6307221f782c5b7b02d2bd4",
+          "darkPng": "images/agent-error-retry-ui-recovery-decision-v2.dark.png",
+          "lightPng": "images/agent-error-retry-ui-recovery-decision-v2.light.png",
+          "darkSha256": "1e699816d091a7480648e09f7b1672ae3952b927570fbda316d43f807a67bb93",
+          "lightSha256": "e0d91ffc504c49bb58c0ab74551fa33da11f80391789e64375aa1127611139da"
+        }
+      ]
     },
     {
       "key": "agent-ui-accessibility-testing",
       "label": "Agent UI 可访问性、测试与跨端适配",
       "articlePath": "knowledge/frontend/agent-ui/agent-ui-accessibility-testing.md",
       "baselineArticleSha256": "2280ecf777c8b0411aa48e1954e2cb34bbde43916c543ad466cc9e191a11ee75",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-ui-accessibility-testing-multimodal-matrix-v1.webp",
@@ -7281,10 +7331,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch12",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-ui-accessibility-testing-multimodal-matrix-v2.aj.mjs",
+          "sourceSha256": "67ff2e130177805bd573e8888d6434bd7c1330fefcf5ec55c3eea26af2610aac",
+          "darkPng": "images/agent-ui-accessibility-testing-multimodal-matrix-v2.dark.png",
+          "lightPng": "images/agent-ui-accessibility-testing-multimodal-matrix-v2.light.png",
+          "darkSha256": "56e76adc5e82e12c69eac1bf7d01eefda50ed8d20918417489a6b57232232fd1",
+          "lightSha256": "11455e3fa37cb8e7260eb6c51ae461d044f71e5185a1120f88da84de8c58f310"
+        }
+      ]
     },
     {
       "key": "agent-resume-interview",
@@ -7526,7 +7586,7 @@
       "label": "Agent 系统设计面试与案例拆解",
       "articlePath": "knowledge/career/agent-interview-system-design.md",
       "baselineArticleSha256": "b00a8ff36aa30abe37f2a052821f3834a016005658d17fbce741d8137f9f40cd",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-interview-system-design-requirement-architecture-v1.webp",
@@ -7534,10 +7594,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch12",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-interview-system-design-requirement-architecture-v2.aj.mjs",
+          "sourceSha256": "b413e321caadb1b4aa5fae420d2e2bdc277692906dc07c29b15265cd51bd68c7",
+          "darkPng": "images/agent-interview-system-design-requirement-architecture-v2.dark.png",
+          "lightPng": "images/agent-interview-system-design-requirement-architecture-v2.light.png",
+          "darkSha256": "3f03546f475908b0e861a0f459ecef2e53d72519b0e0232c36b97c0977294d6a",
+          "lightSha256": "262684b90a1d0d81047e8f9f1e5fc16f22460ee4095223836dd7aca8ae0a9145"
+        }
+      ]
     },
     {
       "key": "agent-project-deployment",

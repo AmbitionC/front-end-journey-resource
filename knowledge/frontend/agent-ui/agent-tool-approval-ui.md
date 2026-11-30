@@ -1,6 +1,6 @@
 工具审批不是“Agent 要操作，是否允许？”的泛化弹窗。用户需要看到具体动作、规范化参数、目标、数据去向、可逆性和最坏影响，并把批准绑定到这一份不可变请求。任何参数在审批后变化，都必须重新批准。
 
-![工具审批界面从风险分类、参数预览、作用域与副作用说明到绑定批准和执行结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-tool-approval-ui-risk-review-state-v1.webp)
+![Agent 工具审批界面。先按效果分级：读公开数据可以自动执行；读私有数据或可逆写入需要用户审批；对外发送、付款、批量删除这类不可逆外部动作需要审批加二次验证。审批状态机：模型提出请求（proposed），等待用户决定（awaiting_approval），批准后绑定请求 hash（approved），用短期凭证执行（executing），成功后记审计（succeeded）。用户拒绝或批准过期是正常终态，模型不应反复弹窗；执行结果未知（unknown）时先按 operationId 查询外部系统，不能直接重试再发一次邮件或付款。服务端把工具名、schema 版本和参数规范化后算 requestHash，执行端只接受审批时的同一个 hash，参数一变就要重新审批，防止审批时 1 个文件、执行时展开成 1000 个](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-tool-approval-ui-risk-review-state-v2.dark.png)
 *图：读操作、可逆写入和不可逆外部动作使用不同门槛；approval hash 把用户决定绑定到规范化请求。*
 
 ## 先按效果分类
