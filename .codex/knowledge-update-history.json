@@ -7924,7 +7924,7 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130-b2",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
     },
     {
@@ -7934,7 +7934,7 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130-b2",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
     },
     {
@@ -7944,7 +7944,7 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130-b2",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
     },
     {
@@ -7954,8 +7954,118 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130-b2",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-agent-eval",
+      "label": "评测专题：需求不清时的交付、评测作弊与评测方法",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-agent-memory",
+      "label": "记忆专题：分层记忆、离线整理与记忆带偏答案",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-harness-long-running",
+      "label": "Harness 与长任务专题：三角色分工、大脑和手分离、只改 Harness 省 token",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-mcp-skills-tasks-elicitation",
+      "label": "MCP 两周年更新：服务器自带 Skill、后台任务、中途向用户提问",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-multi-agent-skill",
+      "label": "多 Agent 与 Skill 专题：子 Agent 往回收、Skill 路由成瓶颈",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-permission-sandbox",
+      "label": "权限与沙箱专题：分类器代替弹窗、隔离强度、凭证不进沙箱",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-weekly-2026-11-25",
+      "label": "MCP 与上下文：Skill 进了 MCP、并行 Agent 抢资源、短上下文也够用",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-deepseek-super-agent",
+      "label": "DeepSeek Super-agent：一个 Router 带一群 Worker，让人少盯会话",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-google-semantic-governance",
+      "label": "Google 语义治理策略：工具调用执行前先问一句「用户要求过吗」",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-openai-dots-always-on-agent",
+      "label": "OpenAI dot：常驻 Agent 的三层权限设计",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-rsi-self-improving-harness",
+      "label": "RSI 递归自我改进：让 Agent 自己改自己的 Harness",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     }
   ],
   "deliveryEvidence": {
