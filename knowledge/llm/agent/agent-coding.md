@@ -29,7 +29,7 @@ def run(task, tools, max_turns=50):
 3. **改（Edit）**：小步修改，优先复用已有写法，不顺手重构无关代码。
 4. **验证（Verify）**：跑类型检查和相关测试，看 diff，失败就回到第 3 步。
 
-![Coding Agent 从任务和验收标准出发，先读仓库、做计划、建检查点，再进入隔离 worktree 打补丁；依次格式化、类型检查、单元测试和集成测试，失败就修复重测，通过后还要做 diff 审查，最后带着实际改动和验证证据交付](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-coding-repo-loop-v2.dark.png)
+![Coding Agent 从任务和验收标准出发，先读仓库、做计划、建检查点，再进入隔离 worktree 打补丁；依次格式化、类型检查、单元测试和集成测试，失败就修复重测，通过后还要做 diff 审查，最后带着实际改动和验证证据交付](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-coding-repo-loop-anim.dark.png)
 *图：测试通过后仍要做 Diff 审查；交付时附上实际改动和验证证据。验证失败就回到打补丁，修完重跑全部检查。*
 
 ## 工具：为什么编辑用「片段替换」

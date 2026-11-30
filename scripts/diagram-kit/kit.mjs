@@ -229,6 +229,35 @@ export function createKit(theme, { mode = 'still' } = {}) {
   k.step = (n, parts, { mode = 'dim' } = {}) =>
     `<g data-aj-step="${n}"${mode === 'reveal' ? ' data-aj-mode="reveal"' : ''}>${Array.isArray(parts) ? parts.join('') : parts}</g>`;
 
+  /**
+   * 把一张已发布的静态图拆成分步动效：用代理 k 运行静态图源码，记下每个图元的输出，再按 at 给的步号包进 k.step。
+   * at[i] 是第 i 个图元（按出现顺序）的步号，0 表示一直显示；长度必须和图元数一致，静态图改了会直接报错。
+   * still 模式下仍由调用方直接返回静态图本身，保证 PNG / PDF 不变。
+   */
+  k.stepify = (still, { steps, at, title, subtitle, h }) => {
+    const SEP = '\u0001';
+    const PRIMS = new Set(['text', 'box', 'arrow', 'frame', 'panel', 'node', 'edge', 'cells', 'matrix', 'sum', 'note', 'legend', 'lineChart', 'barChart']);
+    let cap = null;
+    const proxy = new Proxy(k, {
+      get(target, prop) {
+        if (prop === 'figure') return (o) => { cap = o; return ''; };
+        const v = target[prop];
+        if (typeof v === 'function' && PRIMS.has(prop)) return (...a) => SEP + v(...a);
+        return v;
+      },
+    });
+    still(proxy);
+    if (!cap) throw new Error('stepify: 静态图没有调用 k.figure');
+    const body = typeof cap.body === 'string' ? cap.body : [].concat(cap.body).join('');
+    const chunks = body.split(SEP);
+    const head = chunks.shift();
+    if (chunks.length !== at.length) throw new Error(`stepify: 图元 ${chunks.length} 个，at 给了 ${at.length} 个`);
+    const max = Math.max(...at);
+    if (max !== steps.length) throw new Error(`stepify: 最大步号 ${max}，steps 有 ${steps.length} 条`);
+    const out = head + chunks.map((c, i) => (at[i] ? k.step(at[i], c) : c)).join('');
+    return k.figure({ h: h ?? cap.h, width: cap.width, title: title ?? cap.title, subtitle: subtitle ?? cap.subtitle, steps, body: out });
+  };
+
   /** 帧动画里跨帧追踪的图元：同一个 key 在相邻两帧位置不同，播放时会从旧位置滑到新位置。 */
   k.keyed = (key, parts) => `<g data-aj-key="${esc(key)}">${Array.isArray(parts) ? parts.join('') : parts}</g>`;
 
