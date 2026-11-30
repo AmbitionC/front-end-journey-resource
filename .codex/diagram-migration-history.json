@@ -4554,7 +4554,7 @@
       "label": "请求上下文与洋葱模型",
       "articlePath": "knowledge/backend/framework/koa-middleware.md",
       "baselineArticleSha256": "071f49955e45a8dfe957a90eea97f03375d16630e0b6e4df2c27f19cf3c269fb",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/koa-onion-middleware-unwind-v1.webp",
@@ -4562,10 +4562,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch17",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/koa-onion-middleware-unwind-v2.aj.mjs",
+          "sourceSha256": "bea385435de28cc496f4023b28654bbdee2ca97cb9dff346e13a469b1ad76865",
+          "darkPng": "images/koa-onion-middleware-unwind-v2.dark.png",
+          "lightPng": "images/koa-onion-middleware-unwind-v2.light.png",
+          "darkSha256": "b5fe3fa84953e71978fffa8335fa9d52a29d4cf99a19df048f9fb69b991f2f07",
+          "lightSha256": "b125225812460d889d1fc1f68a6a4f84a00665e1a2c4733ba3cfa79cb1d51394"
+        }
+      ]
     },
     {
       "key": "lua-host-runtime",
@@ -4829,7 +4839,7 @@
       "label": "RESTful API 设计规范",
       "articlePath": "knowledge/backend/api/restful-design.md",
       "baselineArticleSha256": "fbdc82fb6633223f93d3e7686cb7c685d1620e196c65217bd9fc316fb7d63128",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rest-resource-http-semantics-v1.webp",
@@ -4837,17 +4847,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch17",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rest-resource-http-semantics-v2.aj.mjs",
+          "sourceSha256": "aa00aa330ca6d3ab70474c5101ef208b5a50e726e137e70c5db0cbad45444e7d",
+          "darkPng": "images/rest-resource-http-semantics-v2.dark.png",
+          "lightPng": "images/rest-resource-http-semantics-v2.light.png",
+          "darkSha256": "a3b2f288e4427bde2d05b7134ce35cf9d6fa329de7ac184379da398332986bfa",
+          "lightSha256": "542fd2da11e7e7c9966318c3990f3337a84befcdde67839751526f02b8568f7b"
+        }
+      ]
     },
     {
       "key": "api-versioning",
       "label": "API 版本管理与兼容性",
       "articlePath": "knowledge/backend/api/api-versioning.md",
       "baselineArticleSha256": "e79bb44af3cbbcf3e72dcf2cda133a11cd51167bb4213f4664014a98d9aa90d4",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/api-versioning-deprecation-lifecycle-v1.webp",
@@ -4855,17 +4875,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch17",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/api-versioning-deprecation-lifecycle-v2.aj.mjs",
+          "sourceSha256": "792b1454432eebbb90f5d4802a028b2bff689e1df4a3607ae28b67be7972db3a",
+          "darkPng": "images/api-versioning-deprecation-lifecycle-v2.dark.png",
+          "lightPng": "images/api-versioning-deprecation-lifecycle-v2.light.png",
+          "darkSha256": "585e6438648c036fa6bea74fc03ebbee88ab33c3f31b16e74682bbe59205aece",
+          "lightSha256": "c52b8cbed8a9a4447ff3690623636aaf9127313907f3a3505fb0ff1531760289"
+        }
+      ]
     },
     {
       "key": "webhook-design",
       "label": "Webhook 签名、重试与幂等",
       "articlePath": "knowledge/backend/api/webhook-design.md",
       "baselineArticleSha256": "5867270006c96b12256ab2f51fe268111268576795fe2e0cd571e1cc0d33493f",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/webhook-design-signature-retry-ledger-v1.webp",
@@ -4873,10 +4903,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch17",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/webhook-design-signature-retry-ledger-v2.aj.mjs",
+          "sourceSha256": "d6ceba074adef66da8b9a28af3d11d54668bd5a675f456c667d82364bafe7164",
+          "darkPng": "images/webhook-design-signature-retry-ledger-v2.dark.png",
+          "lightPng": "images/webhook-design-signature-retry-ledger-v2.light.png",
+          "darkSha256": "e57c7779ac121d1dabb05e40d865bfa3fde72ba9d3f381d0699f478b9ac692c5",
+          "lightSha256": "f7f227f34301a07a7c49a0aff1d61928eba72ca69a192f75e9ba9f73f0aa4921"
+        }
+      ]
     },
     {
       "key": "redis-cache",
@@ -5112,7 +5152,7 @@
       "label": "ORM 实体、关系与查询边界",
       "articlePath": "knowledge/backend/database/typeorm-entity.md",
       "baselineArticleSha256": "fadd24fb75dfe0bbce106614f12918bc3f89310788c0cee404629eac11b7a965",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/typeorm-entity-relation-query-boundaries-v1.webp",
@@ -5120,10 +5160,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch17",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/typeorm-entity-relation-query-boundaries-v2.aj.mjs",
+          "sourceSha256": "8374fc57ff0ca1c4883a572da7b4a3f8f43e243890a6ebf716755b7c9a21600e",
+          "darkPng": "images/typeorm-entity-relation-query-boundaries-v2.dark.png",
+          "lightPng": "images/typeorm-entity-relation-query-boundaries-v2.light.png",
+          "darkSha256": "b0860da93782fa58846391381f90623b5d799cceadd64544b3e93751e98435b5",
+          "lightSha256": "54863ec8d41a74d65fac70fef26656c5edb0d1c063a7efeda5b4bcb8a99c5fba"
+        }
+      ]
     },
     {
       "key": "jwt-auth",
@@ -6581,7 +6631,7 @@
       "label": "操作系统的用户态、内核态与切换",
       "articlePath": "knowledge/cs/os/os-user-kernel-mode.md",
       "baselineArticleSha256": "21a42f303788a868ae5d36ced4913c687d9c39c99e3cdccbcc100476f31aa08a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/os-user-kernel-mode-boundary-v1.png",
@@ -6589,10 +6639,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch17",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/os-user-kernel-mode-boundary-v2.aj.mjs",
+          "sourceSha256": "acec684ce131bf9a94cc829ce8e41833509988d12f42bd88c3fc0f545bd9ea28",
+          "darkPng": "images/os-user-kernel-mode-boundary-v2.dark.png",
+          "lightPng": "images/os-user-kernel-mode-boundary-v2.light.png",
+          "darkSha256": "a4107504b5580b48b58129efd5de364ce1ba9426cb572a7180d9d4953f3ac645",
+          "lightSha256": "626ab24eba75cba6c1e32b15c3246af5105a49b14a31a7951488b93ce6c97cc1"
+        }
+      ]
     },
     {
       "key": "os-ipc",
@@ -6983,7 +7043,7 @@
       "label": "概率、分布、采样与统计估计",
       "articlePath": "knowledge/cs/algorithm/probability-statistics-ai.md",
       "baselineArticleSha256": "74867ab2cb4da6ee2284f9656aaea0f6ef93937d59516dab384daca3fbd8a1ad",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/probability-statistics-ai-distribution-estimation-v1.webp",
@@ -6991,10 +7051,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch17",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/probability-statistics-ai-distribution-estimation-v2.aj.mjs",
+          "sourceSha256": "6f7608fbcb327febb3eb60048418d203bb768454bb9e3332a958ebab638948a4",
+          "darkPng": "images/probability-statistics-ai-distribution-estimation-v2.dark.png",
+          "lightPng": "images/probability-statistics-ai-distribution-estimation-v2.light.png",
+          "darkSha256": "ae071f4c6d5ea7eedad839eb2f4402c80981c74a92bd2efcf9115aa0306cbf99",
+          "lightSha256": "23e6890d811300a21baea5b6de44f5be4eea929718f2175e62fb6ddfe3fcb098"
+        }
+      ]
     },
     {
       "key": "linear-algebra-ai",

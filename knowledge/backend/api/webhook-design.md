@@ -1,6 +1,6 @@
 Webhook 是“提供方主动调用接收方”的跨边界写入协议。接收方必须假设请求会延迟、重复、乱序，甚至被攻击者重放；提供方必须假设网络在任何时刻断开，无法从一次 timeout 判断对方到底有没有提交。可靠设计因此围绕原始报文验签、时间与重放门禁、持久收件箱、幂等处理和可观测重试展开。
 
-![提供方发送带签名、时间戳和 Delivery ID 的原始请求，接收方在解析和副作用之前依次验证时间窗口、原始正文签名与重放账本，再异步交给幂等处理器](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/webhook-design-signature-retry-ledger-v1.webp)
+![Webhook 接收方的验证和处理流程。提供方发来请求，带签名、时间戳和 Delivery ID。接收方在解析和产生副作用之前依次检查：时间窗口，拒绝过旧或来自未来的请求；验签，对原始正文验证，在解析 JSON 之前做；重放账本，按 endpoint 加 deliveryId 记录，见过就跳过；然后持久化，立刻返回 2xx。之后由异步处理器处理业务：按 eventId 保证幂等，按 resourceVersion 处理乱序。提供方只对超时、429 和部分 5xx 做指数退避重试，400、401、403 通常要修配置。eventId 标识业务事件，deliveryId 标识一次 HTTP 投递；每个 endpoint 用独立密钥，带 keyId 以便轮换。先收下再处理，业务副作用和网络响应解耦](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/webhook-design-signature-retry-ledger-v2.dark.png)
 *图：先验证并持久接收，再快速返回 2xx；业务副作用与网络响应解耦。*
 
 ## 事件与投递是两个身份
