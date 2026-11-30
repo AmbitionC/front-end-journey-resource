@@ -258,14 +258,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-rlhf-rlaif-dpo-paths-v2.aj.mjs",
-          "sourceSha256": "76f9a9049ec92ff076475041352b0fe492464804cf16a91fba1d36ae10b58e40",
-          "darkPng": "images/llm-rlhf-rlaif-dpo-paths-v2.dark.png",
-          "lightPng": "images/llm-rlhf-rlaif-dpo-paths-v2.light.png",
+          "source": "images/diagram-sources/llm-rlhf-rlaif-dpo-paths-anim.aj.mjs",
+          "sourceSha256": "b74a0426f4534870f6a5514a33188c7dcc4a2b9f623577eca5025bc5a05a476f",
+          "darkPng": "images/llm-rlhf-rlaif-dpo-paths-anim.dark.png",
+          "lightPng": "images/llm-rlhf-rlaif-dpo-paths-anim.light.png",
           "darkSha256": "c75a0b6e4d326cfb5292b4274f1c4cdbc12f7fdc1a3173f7734a449f93812209",
-          "lightSha256": "86f43a1085289a2b499919e1d3d68a52038299412e9bc66b91db5d8471c1fb71"
+          "lightSha256": "86f43a1085289a2b499919e1d3d68a52038299412e9bc66b91db5d8471c1fb71",
+          "darkSvg": "images/llm-rlhf-rlaif-dpo-paths-anim.dark.svg",
+          "lightSvg": "images/llm-rlhf-rlaif-dpo-paths-anim.light.svg",
+          "darkSvgSha256": "5027235ed41f9843078d8c7d0be87bbf7905eee9fbb13e21e3c02e5bd1646750",
+          "lightSvgSha256": "023a0d3ff4da5d0cc446e7a351c1e1eae686f3997b5281e8e967a565e98a13fb"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-long-context",
@@ -1830,14 +1835,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-cache-layer-keys-invalidation-v2.aj.mjs",
-          "sourceSha256": "1d00bebe7de1e7bef0a58d939f85da5fc651895dd11120e15d7409d6764dd4c5",
-          "darkPng": "images/rag-cache-layer-keys-invalidation-v2.dark.png",
-          "lightPng": "images/rag-cache-layer-keys-invalidation-v2.light.png",
+          "source": "images/diagram-sources/rag-cache-layer-keys-invalidation-anim.aj.mjs",
+          "sourceSha256": "2291298d7feac2d6840aee15a3a7d81bf79da98d1c893decb5a144d7e6e6db46",
+          "darkPng": "images/rag-cache-layer-keys-invalidation-anim.dark.png",
+          "lightPng": "images/rag-cache-layer-keys-invalidation-anim.light.png",
           "darkSha256": "edd3ca232bdf06f4e24117f051c9756b53bf0ebba93409bf06fcb39279c5dfe3",
-          "lightSha256": "c562554820c27921f11cd1bcc1c803e28e6a03372fca997d0baa81ebdc1cb0a6"
+          "lightSha256": "c562554820c27921f11cd1bcc1c803e28e6a03372fca997d0baa81ebdc1cb0a6",
+          "darkSvg": "images/rag-cache-layer-keys-invalidation-anim.dark.svg",
+          "lightSvg": "images/rag-cache-layer-keys-invalidation-anim.light.svg",
+          "darkSvgSha256": "aa662cb13b7f0c6c672a78adba5d2a69c82b835e8805eaf175b3e9de811f8396",
+          "lightSvgSha256": "8c65457c36c2427c0e2bd2f5d4cb784f27fe453711ff5807aa775d43d2ee00b1"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "vector-db-selection",
@@ -1914,14 +1924,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-routing-gate-confidence-merge-v2.aj.mjs",
-          "sourceSha256": "768b7e682a631aeaa2620ae3b6952b961572fb47f5581984595cfbd893d6e251",
-          "darkPng": "images/rag-routing-gate-confidence-merge-v2.dark.png",
-          "lightPng": "images/rag-routing-gate-confidence-merge-v2.light.png",
+          "source": "images/diagram-sources/rag-routing-gate-confidence-merge-anim.aj.mjs",
+          "sourceSha256": "0533a88d2978128cef4890225835ded10d4b3f0d464531cc1210fb0ec296d0d3",
+          "darkPng": "images/rag-routing-gate-confidence-merge-anim.dark.png",
+          "lightPng": "images/rag-routing-gate-confidence-merge-anim.light.png",
           "darkSha256": "8eae37f654360a67653cdafe7b739e18ac2028da7bf207d31037ae9578aa4cdc",
-          "lightSha256": "a3f651c446c58b2b2e11076d98a21066f48045647217ebd7e228ac85908a1dd3"
+          "lightSha256": "a3f651c446c58b2b2e11076d98a21066f48045647217ebd7e228ac85908a1dd3",
+          "darkSvg": "images/rag-routing-gate-confidence-merge-anim.dark.svg",
+          "lightSvg": "images/rag-routing-gate-confidence-merge-anim.light.svg",
+          "darkSvgSha256": "8b2affb393dc183702ea53b8b090ce3e7af398b903df69605dcce8fc63eb3b52",
+          "lightSvgSha256": "7ecdb50d5ab9187eb48ef21b144ed19847f496dae4cb0f1ce1e604a10ca7aa56"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-image-retrieval",
@@ -1970,14 +1985,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-query-rewrite-diagnose-guard-v2.aj.mjs",
-          "sourceSha256": "d12c4265bc142fc4199869c1f720c747443129e9c7db73f4c4b416dbf7a7d3be",
-          "darkPng": "images/rag-query-rewrite-diagnose-guard-v2.dark.png",
-          "lightPng": "images/rag-query-rewrite-diagnose-guard-v2.light.png",
+          "source": "images/diagram-sources/rag-query-rewrite-diagnose-guard-anim.aj.mjs",
+          "sourceSha256": "613c3c21aa3a9a6ff3b895b356e7601dfef79f601a27f90a2af548e808edafaa",
+          "darkPng": "images/rag-query-rewrite-diagnose-guard-anim.dark.png",
+          "lightPng": "images/rag-query-rewrite-diagnose-guard-anim.light.png",
           "darkSha256": "7e51f4b0366e03ab5a90079876911e6b0d52547bd2f0d5e2798f3b3c55dd287d",
-          "lightSha256": "6d9f413171f40a028f8d35d3c274ac0d963a97623d107a2231094b0ca8d568e9"
+          "lightSha256": "6d9f413171f40a028f8d35d3c274ac0d963a97623d107a2231094b0ca8d568e9",
+          "darkSvg": "images/rag-query-rewrite-diagnose-guard-anim.dark.svg",
+          "lightSvg": "images/rag-query-rewrite-diagnose-guard-anim.light.svg",
+          "darkSvgSha256": "01d7569e08d9c7c4dec180a2507b6c47187f4bc29daf7529d234c7340ee90de7",
+          "lightSvgSha256": "403cd742f6daf55cc4f6912957f6d2b710f6706cc2fbb11f1b9a3c153fffb4c6"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-latency-cost",
@@ -1998,14 +2018,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-latency-budget-degrade-v2.aj.mjs",
-          "sourceSha256": "4f77410908f36c4c145ec6400ccd88eadc55c76635a59582d5998a764e26fb74",
-          "darkPng": "images/rag-latency-budget-degrade-v2.dark.png",
-          "lightPng": "images/rag-latency-budget-degrade-v2.light.png",
+          "source": "images/diagram-sources/rag-latency-budget-degrade-anim.aj.mjs",
+          "sourceSha256": "7bf8786dc3b0555c790afa1f35a0c2264108c845498747f632ad3bedbb866fe9",
+          "darkPng": "images/rag-latency-budget-degrade-anim.dark.png",
+          "lightPng": "images/rag-latency-budget-degrade-anim.light.png",
           "darkSha256": "f4609195ffffb6a8bbd874938b2f8e0617ab044a6296088d8c51e229e57ecd64",
-          "lightSha256": "2f18137397a9a8de01474830c8d98a584c6ab53f913429b584b52001d68df7e1"
+          "lightSha256": "2f18137397a9a8de01474830c8d98a584c6ab53f913429b584b52001d68df7e1",
+          "darkSvg": "images/rag-latency-budget-degrade-anim.dark.svg",
+          "lightSvg": "images/rag-latency-budget-degrade-anim.light.svg",
+          "darkSvgSha256": "4b4c1bc11e3e6891d5859c01ab90bff58c4ada2420c81161d9c17064a1dfd928",
+          "lightSvgSha256": "8cdd5449dd0ce346988aa1bcf57c4420a547ed41a60a430a67284eb4e3dd53fa"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-testing",
@@ -2754,14 +2779,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-event-driven-envelope-consumer-dlq-v2.aj.mjs",
-          "sourceSha256": "87df16026b04a3d4c26a1d2ba2a2c5f87f942d869923991b5f6d082cc855471e",
-          "darkPng": "images/agent-event-driven-envelope-consumer-dlq-v2.dark.png",
-          "lightPng": "images/agent-event-driven-envelope-consumer-dlq-v2.light.png",
+          "source": "images/diagram-sources/agent-event-driven-envelope-consumer-dlq-anim.aj.mjs",
+          "sourceSha256": "a0454e97f6f5ed5b57ebefa59b3cd1f9341f86fa01976ea5a568972c82ba424d",
+          "darkPng": "images/agent-event-driven-envelope-consumer-dlq-anim.dark.png",
+          "lightPng": "images/agent-event-driven-envelope-consumer-dlq-anim.light.png",
           "darkSha256": "2ea11366ced7ea4b4f8a7c4e1b52f5c905fca44d7f6213f26ebbd4ee33e1fca1",
-          "lightSha256": "600e6f0988d2c30552a4def7eb0c051f88745ea8f6640b142b7bc0aaa9359d05"
+          "lightSha256": "600e6f0988d2c30552a4def7eb0c051f88745ea8f6640b142b7bc0aaa9359d05",
+          "darkSvg": "images/agent-event-driven-envelope-consumer-dlq-anim.dark.svg",
+          "lightSvg": "images/agent-event-driven-envelope-consumer-dlq-anim.light.svg",
+          "darkSvgSha256": "b45212d6b34ed869a4cbb41bced3f2555ef3a607e59f47807d194fb9d776ebfa",
+          "lightSvgSha256": "6629fab01486aa08501b9b7f841205b1bbd05702a05708b188ee7ce65fedfb78"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-memory-forgetting",
@@ -5341,14 +5371,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/observability-signals-correlate-alert-v2.aj.mjs",
-          "sourceSha256": "12102068eb4448b496204a6d4240b2f222db08e53d7895627624a023070e75b5",
-          "darkPng": "images/observability-signals-correlate-alert-v2.dark.png",
-          "lightPng": "images/observability-signals-correlate-alert-v2.light.png",
+          "source": "images/diagram-sources/observability-signals-correlate-alert-anim.aj.mjs",
+          "sourceSha256": "42eef653cb15e45aab03c9719010157dd01d733de2f158d7c37f96440053a109",
+          "darkPng": "images/observability-signals-correlate-alert-anim.dark.png",
+          "lightPng": "images/observability-signals-correlate-alert-anim.light.png",
           "darkSha256": "7b250fbe1ef5284f18385919f09de2f6ef1a991782b1e22007803c2ad1e192ef",
-          "lightSha256": "64fe4568b236e0fb82484871b8fb0318c7ce7013bed753e28d932cf466249bd8"
+          "lightSha256": "64fe4568b236e0fb82484871b8fb0318c7ce7013bed753e28d932cf466249bd8",
+          "darkSvg": "images/observability-signals-correlate-alert-anim.dark.svg",
+          "lightSvg": "images/observability-signals-correlate-alert-anim.light.svg",
+          "darkSvgSha256": "61927d92a08c31971a57c9c491c8f08f86590319e3a5bc87b8b72166ce84a35a",
+          "lightSvgSha256": "6a1da7c43f4cbba18df01046b6bf6e23c7f00dea2d5f947443954ae0c61aec38"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "oauth2",
