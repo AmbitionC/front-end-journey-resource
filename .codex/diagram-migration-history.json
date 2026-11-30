@@ -4763,7 +4763,7 @@
       "label": "GraphQL Schema、查询与 Resolver",
       "articlePath": "knowledge/backend/api/graphql-core.md",
       "baselineArticleSha256": "26d5d20a6afc8b44ac6355ace1c2ab3c55fa546497a6a26adc7d65306c91dab5",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/graphql-schema-resolver-execution-v1.webp",
@@ -4771,17 +4771,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch14",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/graphql-schema-resolver-execution-v2.aj.mjs",
+          "sourceSha256": "3e7bcbcd1d17d082c1b2453272df6a9457c657ab846f8797ef99cfc209c37a77",
+          "darkPng": "images/graphql-schema-resolver-execution-v2.dark.png",
+          "lightPng": "images/graphql-schema-resolver-execution-v2.light.png",
+          "darkSha256": "0f0afe65ddfe5fb4bf2128b9de67bd597df1ff3642fc3081051493d3e7c01fec",
+          "lightSha256": "74a5f96a47a1cf0418162d6a099e10ab4c69ee67560e4f53818749ee807146e5"
+        }
+      ]
     },
     {
       "key": "api-schema-validation",
       "label": "API Schema 校验、错误码与契约测试",
       "articlePath": "knowledge/backend/api/api-schema-validation.md",
       "baselineArticleSha256": "b59f3cc69166047e220e15b500bfffec0d133766f235d31d855ba55888e50b41",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/api-schema-validation-contract-pipeline-v1.webp",
@@ -4789,10 +4799,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch14",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/api-schema-validation-contract-pipeline-v2.aj.mjs",
+          "sourceSha256": "0a6d02509fd84eacc69765b9700c0e4e5c6c3641d13b55dcaa7535222716531f",
+          "darkPng": "images/api-schema-validation-contract-pipeline-v2.dark.png",
+          "lightPng": "images/api-schema-validation-contract-pipeline-v2.light.png",
+          "darkSha256": "727002d9896edef4f24fdbed1fe2f88e6ed2db345dc6adac0343900beb0721b0",
+          "lightSha256": "ea2fd981e81005040b23ab9dccbd172c0379370d4537716247419ae628eb3be3"
+        }
+      ]
     },
     {
       "key": "restful-design",
@@ -5251,7 +5271,7 @@
       "label": "Docker Compose 多服务开发环境",
       "articlePath": "knowledge/backend/devops/docker-compose.md",
       "baselineArticleSha256": "29b1e5a7a51d75db1e69cfec216f249999562ac6a56ba23b7baf247ba4cdfc9b",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/docker-compose-service-dependency-network-v1.webp",
@@ -5259,17 +5279,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch14",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/docker-compose-service-dependency-network-v2.aj.mjs",
+          "sourceSha256": "51c1f3ff3653e9c80440ec67cc749f54f18747afb1e1e71d8866c2d5b161f0d3",
+          "darkPng": "images/docker-compose-service-dependency-network-v2.dark.png",
+          "lightPng": "images/docker-compose-service-dependency-network-v2.light.png",
+          "darkSha256": "cad5e49823dcb5f9c53878c953fbb4ecc2682a5ab6e1b21689dd867854d9da5b",
+          "lightSha256": "713b54ab52c3772dea814d47f41e0a78d8f1d7947ab3f34c762625baf4dba0dd"
+        }
+      ]
     },
     {
       "key": "cicd-pipeline",
       "label": "CI/CD 流水线与安全发布",
       "articlePath": "knowledge/backend/devops/cicd-pipeline.md",
       "baselineArticleSha256": "b627e3dbe4057a800506fcc13741cacae2f8a54c944dd0bb98c7d170291521f8",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/cicd-secure-artifact-promotion-v1.webp",
@@ -5277,10 +5307,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch14",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/cicd-secure-artifact-promotion-v2.aj.mjs",
+          "sourceSha256": "d841e32519d3bd7b6c03fcadd8d4300e98f4f85a0b2fd2884047999effd7b3fa",
+          "darkPng": "images/cicd-secure-artifact-promotion-v2.dark.png",
+          "lightPng": "images/cicd-secure-artifact-promotion-v2.light.png",
+          "darkSha256": "4fb93a4d76b56fc2bc69b512fe36c39acdcb11140faf944e32a8cb66361ed37e",
+          "lightSha256": "dd85da74e8f98a54f99d372f985debca66d82a5695fb3887f535cb794ecc4250"
+        }
+      ]
     },
     {
       "key": "backup-restore",
@@ -5518,7 +5558,7 @@
       "label": "数据 Schema 演进与兼容性",
       "articlePath": "knowledge/data/processing/data-schema-evolution.md",
       "baselineArticleSha256": "f73abbf828b50900605d26c412b25aa73161599596944686140f43d8f431d8b9",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-schema-evolution-compatibility-matrix-v1.webp",
@@ -5526,10 +5566,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch14",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-schema-evolution-compatibility-matrix-v2.aj.mjs",
+          "sourceSha256": "b232093faba383d028952f71f5706971f8b6664c40d0fddadf6fe80f5bba1068",
+          "darkPng": "images/data-schema-evolution-compatibility-matrix-v2.dark.png",
+          "lightPng": "images/data-schema-evolution-compatibility-matrix-v2.light.png",
+          "darkSha256": "5996673096718a2e8eaae21509925421758f278639bfd7262ae1a5b197871d1a",
+          "lightSha256": "c0eb8692bb7c1346e6ca69d0b9317d4cd2a8fc56d9cd7264c93fb27c19fb2b3f"
+        }
+      ]
     },
     {
       "key": "data-quality",
@@ -5774,7 +5824,7 @@
       "label": "窗口函数与分析查询",
       "articlePath": "knowledge/data/sql/sql-window-function.md",
       "baselineArticleSha256": "4fed253dc07e53365276f4bfea912950c55957861db7ad078f049466de7f1f41",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/sql-window-partition-order-frame-v1.webp",
@@ -5782,10 +5832,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch14",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/sql-window-partition-order-frame-v2.aj.mjs",
+          "sourceSha256": "dbb9f53ca52f6035b9cc2139225982760460476a88ba6fc42e4381a60311796e",
+          "darkPng": "images/sql-window-partition-order-frame-v2.dark.png",
+          "lightPng": "images/sql-window-partition-order-frame-v2.light.png",
+          "darkSha256": "4c9779fabd1ef9815a3f6d3cf42609fce616c4127a90054ec1ad4d0521a89d4f",
+          "lightSha256": "c8d6b2000fb0e2ea42e90642cba5865effe355f3d7701fab2c43f678f93aba75"
+        }
+      ]
     },
     {
       "key": "embedding-models",
@@ -5918,7 +5978,7 @@
       "label": "Data Contract 与上下游协作",
       "articlePath": "knowledge/data/pipeline/data-contracts.md",
       "baselineArticleSha256": "980a8816ce01c16f075e89ec83cf35b60958f83de7d87744ca81b7dc8aa11626",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-contracts-producer-consumer-change-v1.webp",
@@ -5926,10 +5986,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch14",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-contracts-producer-consumer-change-v2.aj.mjs",
+          "sourceSha256": "3c9a4f83790e044e1d6eec35300da8287b16d005d6ca7b92da1b3051f78daf97",
+          "darkPng": "images/data-contracts-producer-consumer-change-v2.dark.png",
+          "lightPng": "images/data-contracts-producer-consumer-change-v2.light.png",
+          "darkSha256": "2ef7658ffd9e8cdc7182365a7cf71dd86d748677a2e3ccc66ca670d56a323603",
+          "lightSha256": "bc4ab06b2743ca361f9fc5ade49cad4fcbfc4c479c87851d1fb411ae471e0055"
+        }
+      ]
     },
     {
       "key": "data-orchestration",

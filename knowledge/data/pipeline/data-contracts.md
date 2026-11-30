@@ -1,6 +1,6 @@
 数据契约不是一份只写字段名的 Wiki，而是生产者对身份、结构、语义、质量、时效和变更流程作出的可执行承诺。消费者据此生成代码、验证输入和规划升级；平台则在 CI、注册和运行时持续检查。没有 owner 与演进规则的 schema，只是格式说明。
 
-![生产者与消费者围绕 Schema、语义、质量 SLO、兼容检查和弃用流程协作的数据契约](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-contracts-producer-consumer-change-v1.webp)
+![数据契约的生产者、消费者和变更流程。生产者是 owner，最了解数据语义，对契约和 SLO 负责；数据契约写明稳定身份、owner、字段 schema、业务语义、主键、单位、质量 SLO 和变更流程；消费者声明自己用了哪些字段，用真实解析器验证生产者样本。CI 检查语法、兼容性、敏感标记，并跑消费者契约测试；运行时按 SLO 监控完整率、主键重复和 freshness。弃用而不是突然删除：先标记 deprecated 并公布替代字段，通过 lineage 和查询日志追踪还在用的人，到最后写入日停止产出，到删除日才删除。新旧组合都要演练：新 producer 配旧 consumer、旧 producer 配新 consumer](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-contracts-producer-consumer-change-v2.dark.png)
 *图：契约由生产者负责、消费者验证，CI 管结构兼容，运行时质量与 freshness 监控实际履约。*
 
 ## 契约包含什么

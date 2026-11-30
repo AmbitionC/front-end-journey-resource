@@ -1,5 +1,5 @@
-![按部门 partition、时间 order 的表，移动 frame 从当前行向前展开；并排展示 ROW_NUMBER、LAG 和 running SUM 结果，强调窗口函数不折叠原始行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-window-partition-order-frame-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是区分 partition、order、frame 与聚合分组，覆盖 ranking、running total、lag/lead 和默认 frame 陷阱。*
+![SQL 窗口函数示例表：按部门分区、按月份排序。部门 A 三行（1 月 100、2 月 120、3 月 90），部门 B 两行（1 月 200、2 月 150）。ROW_NUMBER 在每个分区内从 1 开始编号；LAG(金额) 取同一分区上一行的金额，分区第一行是 NULL；累计 SUM 是从分区开头到当前行的和，A 依次为 100、220、310，B 依次为 200、350，换分区就重置。对 A 的 3 月这一行，frame 是从分区开头到当前行。三个控制项：PARTITION BY 部门让每个分区独立计算；ORDER BY 月份决定排名和累计的方向；frame 默认到当前行及其同值行，滑动平均要显式写 ROWS。和 GROUP BY 不同，窗口函数不折叠行，每行都保留，只是多了一列计算结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-window-partition-order-frame-v2.dark.png)
+*图：PARTITION BY 划分区、ORDER BY 定顺序、frame 定当前行能看到哪些行；窗口函数不折叠行，换分区就重置计算。*
 
 ---
 
