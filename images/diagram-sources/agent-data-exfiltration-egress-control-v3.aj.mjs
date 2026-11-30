@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'agent-data-exfiltration-egress-control-v2',
+  name: 'agent-data-exfiltration-egress-control-v3',
   article: 'knowledge/llm/production/agent-data-exfiltration.md',
   alt: 'Agent 数据外泄的出口控制。数据来源先分类：公开、内部、机密、受限，附租户、主体、用途、地区和保留期，标签随派生数据传播；密钥单独一类，永远不流向任何出口。所有出口跨同一条控制边界：模型请求、工具调用、日志与 Trace、文件与下载、网络。边界上依次做：最小化（只取完成任务必需的字段）、脱敏或令牌化、授权（用户能否读、Agent 是否被委托外发、接收方是否批准、目的是否匹配）、目的地检查（域名允许列表、TLS 身份、工作负载身份）。通过的流量写审计，拒绝的流量阻断并告警，防止和发现同时存在。检测关注异常体积、未知域名、首次接收方、密钥模式和跨租户访问',
 };

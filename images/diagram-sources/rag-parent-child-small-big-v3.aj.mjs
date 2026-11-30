@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'rag-parent-child-small-big-v2',
+  name: 'rag-parent-child-small-big-v3',
   article: 'knowledge/llm/rag/rag-parent-child.md',
   alt: '父子分块的 Small-to-Big 检索。离线时文档切成父块和子块，只有子块进向量索引，父块放在文档存储里，靠 parentId 关联。查询时先用子块检索 topK 20 并带 ACL 过滤，再重排，然后按父块聚合分数（取子块最高分），按 token 预算分配名额，取回父块原文，在预算内去重后交给模型。顺序是小块负责找准、大块负责给全，不能反过来。相邻窗口扩展是另一种局部补上下文的办法',
 };

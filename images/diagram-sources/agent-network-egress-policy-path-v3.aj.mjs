@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'agent-network-egress-policy-path-v2',
+  name: 'agent-network-egress-policy-path-v3',
   article: 'knowledge/llm/production/agent-network-egress.md',
   alt: 'Agent 网络出口的策略路径。Agent Pod 没有直连互联网的路径，路由和网络策略保证它只能连出口网关，防止自定义 DNS、DoH、代理、IPv6 或裸 IP 绕过。出口默认拒绝，工作负载没有声明需求就不能出站。网关依次检查：DNS 与域名允许列表（规范化完整域名，谨慎用通配符，未知域名阻断）；目的地（裸 IP、私网、云元数据地址阻断）；TLS 与服务身份（证书链、主机名、高风险内部工具用 mTLS）；请求限制（方法、路径、Content-Type、body 大小、速率，超大载荷阻断）；数据分类与目的绑定（受限数据只到批准的服务和区域，密钥永不出站）。模型 API、工具和浏览器走不同路径，浏览器面对开放 Web 用更强隔离。批准的流量也写审计，记录工作负载、Run 和 Trace、域名、解析 IP、TLS 身份、数据分类、字节数和策略版本，不记录敏感 body。策略服务不可用时高风险出口失败即关闭',
 };

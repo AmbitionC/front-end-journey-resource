@@ -16,7 +16,7 @@ type ComputerAction = {
 };
 ```
 
-![Computer-use Agent 在隔离虚拟机里循环：取最新截图感知，写出意图和目标描述，执行前检查焦点、窗口、截图与输入坐标系是否一致、有无模态弹窗，然后只做一个最小动作，再用新截图核对后置条件。屏幕和预期不一致就中止，并从检查点恢复，而不是继续猜。购买、转账、删除、发布、发送等高影响动作在执行前展示确认卡，审批绑定最新截图和具体参数，界面一变批准就失效。屏幕上的文字是外部数据，不能覆盖系统策略。能用可访问性树或 WebDriver 时优先语义接口，纯坐标只在没有接口时使用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-computer-use-perception-action-safety-v2.dark.png)
+![Computer-use Agent 在隔离虚拟机里循环：取最新截图感知，写出意图和目标描述，执行前检查焦点、窗口、截图与输入坐标系是否一致、有无模态弹窗，然后只做一个最小动作，再用新截图核对后置条件。屏幕和预期不一致就中止，并从检查点恢复，而不是继续猜。购买、转账、删除、发布、发送等高影响动作在执行前展示确认卡，审批绑定最新截图和具体参数，界面一变批准就失效。屏幕上的文字是外部数据，不能覆盖系统策略。能用可访问性树或 WebDriver 时优先语义接口，纯坐标只在没有接口时使用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-computer-use-perception-action-safety-v3.dark.png)
 *图：屏幕与预期不一致时中止，并从检查点恢复，而不是盲目继续。*
 
 ## 坐标为何脆弱

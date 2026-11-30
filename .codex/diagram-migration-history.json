@@ -854,12 +854,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/prompt-role-boundaries-message-layers-v2.aj.mjs",
-          "sourceSha256": "f8d8eb218d4b32d3c44e29efae0249a156d56dd09b23a0b453a97b4d8c8a8251",
-          "darkPng": "images/prompt-role-boundaries-message-layers-v2.dark.png",
-          "lightPng": "images/prompt-role-boundaries-message-layers-v2.light.png",
-          "darkSha256": "b5e1f9615e47e7c66c3a5138afbaea9317e2d66bc5917837dbb8a0bfad9f72d8",
-          "lightSha256": "1cc5d870475b374dfc1af385bbeb765c913201299a49bf067955dda4f37ce975"
+          "source": "images/diagram-sources/prompt-role-boundaries-message-layers-v3.aj.mjs",
+          "sourceSha256": "dcc1b8da72d13e11f6bad12e146ff5f46a554c0ce5905b410e51e51636be3ea8",
+          "darkPng": "images/prompt-role-boundaries-message-layers-v3.dark.png",
+          "lightPng": "images/prompt-role-boundaries-message-layers-v3.light.png",
+          "darkSha256": "cb1a36989bf1b6cac35ae35aa17e544daad86064bd1d728a81fe2e89fe415ca3",
+          "lightSha256": "24d941954b7b1833c885048d18f5a1c3a4a2c4ab2158712fe261837e7ca88cc4"
         }
       ]
     },
@@ -1502,12 +1502,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-api-security-trust-boundary-v2.aj.mjs",
-          "sourceSha256": "1a76e504367edea28d1a68f5ce256f464a05e710bacd317312096aaf6b263fd8",
-          "darkPng": "images/llm-api-security-trust-boundary-v2.dark.png",
-          "lightPng": "images/llm-api-security-trust-boundary-v2.light.png",
-          "darkSha256": "40796e69d558798b71bd9fc19d33dff6a081cce043e99b205f2ccee63fef9c2f",
-          "lightSha256": "a1e103ba9f3cb8799081d498e034cdd224ffdf1acee64ffa6841fdede2068c97"
+          "source": "images/diagram-sources/llm-api-security-trust-boundary-v3.aj.mjs",
+          "sourceSha256": "e94e6e6580692ff9bd3091046808ea46998072cff47275988148ff17611e5daf",
+          "darkPng": "images/llm-api-security-trust-boundary-v3.dark.png",
+          "lightPng": "images/llm-api-security-trust-boundary-v3.light.png",
+          "darkSha256": "f73f4fce0ef099bdef1852ea74c00eecf3841da156dfd8aa1eab15e23b4daf1a",
+          "lightSha256": "93d50c79854e4f4b784a36f16815865d13c87972c2ac9cdb050999817f54bbac"
         }
       ]
     },
@@ -2139,12 +2139,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-parent-child-small-big-v2.aj.mjs",
-          "sourceSha256": "af9b254ff71fba13aa576a3129618baa82483e4969b5e50228680f69e5927c55",
-          "darkPng": "images/rag-parent-child-small-big-v2.dark.png",
-          "lightPng": "images/rag-parent-child-small-big-v2.light.png",
-          "darkSha256": "8a7efaab7229e57b1bfa07e0d953f2b10a8728bf483025995c1b7036c6d91854",
-          "lightSha256": "035f41607d738a8dee4809c2f822ca5e66e78d5c55a194118241b728fbf25fdf"
+          "source": "images/diagram-sources/rag-parent-child-small-big-v3.aj.mjs",
+          "sourceSha256": "2617c1a169c679ebc2253971ef6e7c023cb635507bfb34d7c43710fbc1cd03f6",
+          "darkPng": "images/rag-parent-child-small-big-v3.dark.png",
+          "lightPng": "images/rag-parent-child-small-big-v3.light.png",
+          "darkSha256": "a4a82e453c4096cdf6c70d148c8c5173a48e29a009352ea1b2bcbc1d917a532f",
+          "lightSha256": "cd0a9dbc625f5703d26dc0cec9c1826c960e2497c841c0253649dd33bf0a2912"
         }
       ]
     },
@@ -2199,12 +2199,12 @@
       "resumeExistingDiagramMigration": false,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-access-control-tenant-boundary-v2.aj.mjs",
-          "sourceSha256": "68bf33f4940c2dedc4f8dcdb9e803ab0af185477bea88f731b59d7e2e856f9f5",
-          "darkPng": "images/rag-access-control-tenant-boundary-v2.dark.png",
-          "lightPng": "images/rag-access-control-tenant-boundary-v2.light.png",
-          "darkSha256": "fd5bd33ddb2c55a4a8897470135ff648ee6dc68c64ebb98bbcfa4aea672b5d8f",
-          "lightSha256": "34f569fb0e1a9778b33d0b0fd02618b54f677ac5b1da7e9721981514a544b0dc"
+          "source": "images/diagram-sources/rag-access-control-tenant-boundary-v3.aj.mjs",
+          "sourceSha256": "28863971ca68d15f818f310df98a486588ab6193c01634055eabc5856ae14f0d",
+          "darkPng": "images/rag-access-control-tenant-boundary-v3.dark.png",
+          "lightPng": "images/rag-access-control-tenant-boundary-v3.light.png",
+          "darkSha256": "1502428ed81bcf40e9a288e8a862fd294551e36436e13f477660695c63a8aa96",
+          "lightSha256": "5cdba974c3b5d7381678d5c102b787df0af371fba496c71eff4ad8d3896d8b6a"
         }
       ]
     },
@@ -2826,12 +2826,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-computer-use-perception-action-safety-v2.aj.mjs",
-          "sourceSha256": "ddec3b541f8d41bcd872b27cc19dce08fd03a2dfb02d2ab7f3235e2dafafbe50",
-          "darkPng": "images/agent-computer-use-perception-action-safety-v2.dark.png",
-          "lightPng": "images/agent-computer-use-perception-action-safety-v2.light.png",
-          "darkSha256": "b14d972aa9c32869abb6f4d225cc39bfeabd42fc9a53cac895b9ae71237c609f",
-          "lightSha256": "a357b771286f37f48a17099966b34bfe9de1357b6e7c75248fb20f2bebd85af1"
+          "source": "images/diagram-sources/agent-computer-use-perception-action-safety-v3.aj.mjs",
+          "sourceSha256": "0b1bffa0b5d430b8646009eab99a06d3fac74c517a910958afa4608195fc4162",
+          "darkPng": "images/agent-computer-use-perception-action-safety-v3.dark.png",
+          "lightPng": "images/agent-computer-use-perception-action-safety-v3.light.png",
+          "darkSha256": "6ee56290de3d3addba6ec261b2101f1de6e793fb540a5aa0054c272ef843dd8d",
+          "lightSha256": "8b31966f664d42f406a010de1e0e0c47f76d29b1c3d7bbd9c85d79553ec8263f"
         }
       ]
     },
@@ -2918,12 +2918,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/deep-research-evidence-ledger-loop-v2.aj.mjs",
-          "sourceSha256": "9081daab9e98527ec1491102dfbd81bb38ddaafd95fcc0ba7e0ee6a72d8d170e",
-          "darkPng": "images/deep-research-evidence-ledger-loop-v2.dark.png",
-          "lightPng": "images/deep-research-evidence-ledger-loop-v2.light.png",
-          "darkSha256": "8200de6bbf5a30c0fc11ccf70639db4648272913da1d89adcdbbea714ea50e51",
-          "lightSha256": "078361d2ba3ad16060c9ab9f697151c2912fcec1dbb94bb6014214dc5fe1f259"
+          "source": "images/diagram-sources/deep-research-evidence-ledger-loop-v3.aj.mjs",
+          "sourceSha256": "deb526c57876fe590d12c12d4914c0dd07da5e081f9b28e5224da11b7ed7455a",
+          "darkPng": "images/deep-research-evidence-ledger-loop-v3.dark.png",
+          "lightPng": "images/deep-research-evidence-ledger-loop-v3.light.png",
+          "darkSha256": "6d6746b3f69120598f1fa9fc73049b572314163f3c6ff02287de94ad6f66a17b",
+          "lightSha256": "db725505aa176e4c8d931f7be579ee9282b850b594ecdc43835eb89a7b3d8d0f"
         }
       ]
     },
@@ -2946,12 +2946,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-dynamic-workflow-plan-validation-v2.aj.mjs",
-          "sourceSha256": "e5ecb657c92ae8f9dcee2a48ebf4f828218d7ec1cd3bbadc529cd9c47009f1d5",
-          "darkPng": "images/agent-dynamic-workflow-plan-validation-v2.dark.png",
-          "lightPng": "images/agent-dynamic-workflow-plan-validation-v2.light.png",
-          "darkSha256": "e1ad7937fdc8159aa82917df69239b6caa1f39b200531f59c7ee57ef55bdcef9",
-          "lightSha256": "697ce94a819ab13b07adeeeb036d0d93d0bde414e99214b5885033fb2b320a96"
+          "source": "images/diagram-sources/agent-dynamic-workflow-plan-validation-v3.aj.mjs",
+          "sourceSha256": "d7bf616939d8ec9713d60825db3f15ce6a2d94ce662e3b0d7f59170087d35420",
+          "darkPng": "images/agent-dynamic-workflow-plan-validation-v3.dark.png",
+          "lightPng": "images/agent-dynamic-workflow-plan-validation-v3.light.png",
+          "darkSha256": "8a85a6cd8cf37978822aa2a21eb700162ff68c39306f0e18f4066195243b18eb",
+          "lightSha256": "69bf4724a53e70f9a817a59467f57fa9560291fcbc6dedf19476d63710af2c7f"
         }
       ]
     },
@@ -4045,12 +4045,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-red-teaming-attack-defense-cycle-v2.aj.mjs",
-          "sourceSha256": "a0fe7bdb649f742315ffc6839bee2736499bad8e45ce330f3b546d3d79735d66",
-          "darkPng": "images/agent-red-teaming-attack-defense-cycle-v2.dark.png",
-          "lightPng": "images/agent-red-teaming-attack-defense-cycle-v2.light.png",
-          "darkSha256": "5e6a9aaf2a1eb122205e77172349cb8d71b457545ffb9eb2d198e5b87a1848b8",
-          "lightSha256": "714ef8cdc73c1fd1fdbb36c95de79235e6cf784f9f02bd2c20aad8382e4f3eea"
+          "source": "images/diagram-sources/agent-red-teaming-attack-defense-cycle-v3.aj.mjs",
+          "sourceSha256": "f7fc006f9a0d552c0c62504a076b88a20b07adec219672d63d41c7621e5f5b46",
+          "darkPng": "images/agent-red-teaming-attack-defense-cycle-v3.dark.png",
+          "lightPng": "images/agent-red-teaming-attack-defense-cycle-v3.light.png",
+          "darkSha256": "3bd92d4050d49a48f7a08f40ce2213a6dbfbe5928b4b48d7df8c9c6d21e63daf",
+          "lightSha256": "5c0f7f0b9388c5efac8fce660d896c5d2b449e68ac27417cee8680a8e0db6d7d"
         }
       ]
     },
@@ -4157,12 +4157,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-data-exfiltration-egress-control-v2.aj.mjs",
-          "sourceSha256": "2b6d90c35b1b2a7b13e1b6ccc59bdb6597ddb7c26f41cb635e1ef9f7281403a9",
-          "darkPng": "images/agent-data-exfiltration-egress-control-v2.dark.png",
-          "lightPng": "images/agent-data-exfiltration-egress-control-v2.light.png",
-          "darkSha256": "af682d70947aec54253f8ab6b8de6afd32a63c1514f53e4bd0fbc26c81e90cfc",
-          "lightSha256": "39335062fee305492db99895a9a25f52d3542c107ff743ebc44ed3b44b12c899"
+          "source": "images/diagram-sources/agent-data-exfiltration-egress-control-v3.aj.mjs",
+          "sourceSha256": "d42ce0d32167a0667a02425e609fb54bcc4810e046129d9684c82631b7c7a031",
+          "darkPng": "images/agent-data-exfiltration-egress-control-v3.dark.png",
+          "lightPng": "images/agent-data-exfiltration-egress-control-v3.light.png",
+          "darkSha256": "b67ba1ce2fa1af0feee73c06417db440d93a0fa7933be49522c4a645007e6b96",
+          "lightSha256": "5b88aedba187c2f3110836d8be5cdc87206f2634735c260d36263710616d6716"
         }
       ]
     },
@@ -4185,12 +4185,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-network-egress-policy-path-v2.aj.mjs",
-          "sourceSha256": "0e2c4a72b681da33bfb18de445a92c94c8202801cc0eb904ae126901d360af99",
-          "darkPng": "images/agent-network-egress-policy-path-v2.dark.png",
-          "lightPng": "images/agent-network-egress-policy-path-v2.light.png",
-          "darkSha256": "77127a77f8ac9e6e57d815c5b9fa0b3904331148ebd8521051ceb6af6a2def37",
-          "lightSha256": "37e6cf09bc007455efe7a6372f5b87aa142b70fd0047273765e573027db47f82"
+          "source": "images/diagram-sources/agent-network-egress-policy-path-v3.aj.mjs",
+          "sourceSha256": "d19c0bf56fdcae6500625480bc948557f1d3239aa9cdde7b4292f7d4b6bc8b20",
+          "darkPng": "images/agent-network-egress-policy-path-v3.dark.png",
+          "lightPng": "images/agent-network-egress-policy-path-v3.light.png",
+          "darkSha256": "3c715e1ef98e80558decb9d272eab43b213e01f233ad487de1c96d0d0b19e9f2",
+          "lightSha256": "8150a585cede46cca718c78a600c971ecb3f73734bffcf78807aa5d811b1bfae"
         }
       ]
     },
