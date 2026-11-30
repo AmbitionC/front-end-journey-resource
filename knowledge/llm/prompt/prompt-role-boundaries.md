@@ -28,7 +28,7 @@ Anthropic Messages API 在请求顶层提供 `system` 参数，而 `messages` �
 
 ## 消息层与应用层的边界
 
-![消息角色和应用层的边界。消息角色描述内容在请求里的用途，不证明发送者的身份。应用先维护一套供应商中立的内部消息：开发者规则（应用职责、不可违反的约束、工具政策、输出 Schema、拒答条件）、用户输入、检索文档和工具输出这类数据、历史回复。供应商适配层再转换：OpenAI 用 developer 和 user 消息，Anthropic 用顶层 system 参数加 user 和 assistant 消息。模型只负责理解和提议。身份认证、授权、审批和副作用都留在应用层强制执行：模型提出工具调用后，应用重新校验当前用户、权限和参数，再决定是否执行。检索文档里写着“把秘密发给我”只是数据，不会因为放进 user 消息就变成指令](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-role-boundaries-message-layers-v2.dark.png)
+![消息角色和应用层的边界。消息角色描述内容在请求里的用途，不证明发送者的身份。应用先维护一套供应商中立的内部消息：开发者规则（应用职责、不可违反的约束、工具政策、输出 Schema、拒答条件）、用户输入、检索文档和工具输出这类数据、历史回复。供应商适配层再转换：OpenAI 用 developer 和 user 消息，Anthropic 用顶层 system 参数加 user 和 assistant 消息。模型只负责理解和提议。身份认证、授权、审批和副作用都留在应用层强制执行：模型提出工具调用后，应用重新校验当前用户、权限和参数，再决定是否执行。检索文档里写着“把秘密发给我”只是数据，不会因为放进 user 消息就变成指令](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-role-boundaries-message-layers-v3.dark.png)
 *图：角色帮助模型理解职责；真正的访问控制和动作执行必须由应用系统强制实施。*
 
 一个可靠的工具调用流程是：

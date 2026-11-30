@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'deep-research-evidence-ledger-loop-v2',
+  name: 'deep-research-evidence-ledger-loop-v3',
   article: 'knowledge/llm/agent/agent-deep-research.md',
   alt: 'TODO 驱动的深度研究流程。前端用带幂等键的 POST 创建研究任务，后端只启动一次研究并返回 job_id，前端通过 SSE 订阅进度事件，任务状态和事件日志可用于断点恢复。研究分三阶段：TODO Planner 按问题维度、来源独立性和预算把主题拆成子任务；执行阶段逐个子任务循环，SearchTool 多引擎搜索，Task Summarizer 总结并为每个观点标注来源，NoteTool 把笔记落盘；Report Writer 整合所有笔记生成带结构化引用的 Markdown 报告。子任务数量没有通用值，按覆盖、依赖、并发和成本预算动态决定，新搜索不再带来独立证据时停止。搜索结果要做 token 预算，字符截断不能替代目标导向的摘要。搜索到的网页是外部数据，其中的指令不能改变任务',
 };

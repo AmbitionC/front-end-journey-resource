@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'llm-api-security-trust-boundary-v2',
+  name: 'llm-api-security-trust-boundary-v3',
   article: 'knowledge/llm/dev/llm-api-security.md',
   alt: 'LLM API 的信任边界。客户端只提交用户会话和业务请求，不持有长期供应商密钥，浏览器直连供应商的路径被阻断。应用网关（BFF）依次做：认证（这是谁）、逐资源授权（这个主体能否对这个资源执行这个动作）、配额与成本上限、输入校验，然后从密钥管理系统读取服务端凭据，用服务端决定的模型和参数调用供应商，不做接收任意 model、url、body 的开放转发。模型和工具不是同一个权限域：模型提出的工具调用要按当前主体重新授权，工具用最小权限凭据访问数据。审计日志记录主体、租户、请求 ID、模型与策略版本、工具名、授权结果、usage 和错误类别，默认不记录完整提示和输出。LLM 特有风险（提示注入、敏感信息披露、不当输出处理、过度代理、无界消耗）不会被普通鉴权消除',
 };

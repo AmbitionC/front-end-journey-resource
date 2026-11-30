@@ -2,7 +2,7 @@ gRPC 用一份服务定义连接客户端与服务端：在 proto 中声明消�
 
 [gRPC Introduction](https://grpc.io/docs/what-is-grpc/introduction/)说明，gRPC 常用 Protocol Buffers 作为接口定义语言和消息格式，并从服务定义生成客户端和服务端代码。不同语言 API 风格不同，线上的方法与字段身份仍来自 proto。
 
-![proto 服务和消息经 protoc 生成客户端 Stub 与服务端 Interface，RPC 通过 HTTP/2 传输，并沿调用传播 deadline、metadata、status 和 cancellation](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/grpc-basics-protobuf-call-path-v1.webp)
+![gRPC 调用路径。proto 文件声明 service 和 message，字段编号是线上身份；protoc 加语言插件生成客户端 Stub 和服务端 Interface。客户端像调本地方法一样调用 Stub，请求经 HTTP/2 以二进制 Protobuf 传输，一条连接承载多路流，有流控和 keepalive；服务端实现 Interface，返回响应。每次调用都随身携带四样东西：deadline（超时后服务端停止子调用）、metadata（认证和追踪，只转发白名单）、status（按 code 决定修正、等待或重试）、取消（停止流和后台任务，但不回滚已提交的副作用）。能编译不等于线上兼容：删除字段要 reserved 编号，旧编号不能复用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/grpc-basics-protobuf-call-path-v2.dark.png)
 *图：生成代码提供类型边界，调用的可靠性仍由状态、超时、取消和兼容策略共同决定。*
 
 ## 定义服务

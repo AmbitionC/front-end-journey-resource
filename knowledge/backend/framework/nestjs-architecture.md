@@ -1,5 +1,5 @@
-![NestJS 模块边界图：AppModule 导入 FeatureModule，FeatureModule 内 Controller 依赖 Service Provider；请求依次经过 middleware、guard、interceptor、pipe、controller，异常进入 filter](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/nestjs-module-di-request-pipeline-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是Module、Controller、Provider、依赖注入作用域与请求管线画成清晰边界。*
+![NestJS 请求管线和模块依赖注入。请求依次经过：Middleware（路由匹配前执行，读不到路由元数据）、Guard（canActivate 决定是否放行）、Interceptor 前半段（计时、日志）、Pipe（参数校验和转换）、Controller 调用 Service、Interceptor 后半段（反向执行，改写响应）。Guard 拒绝、Pipe 校验失败或业务抛错，都进入 ExceptionFilter 统一转成错误响应。下半部分：AppModule 导入各功能模块；功能模块内 Controller 只做路由，通过构造函数注入 Service；Service 用 exports 暴露给其他模块。Provider 作用域有三种：DEFAULT 全局单例、REQUEST 每个请求一个、TRANSIENT 每次注入一个；REQUEST 作用域会传染给注入它的上游](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/nestjs-module-di-request-pipeline-v2.dark.png)
+*图：请求依次经过 Middleware、Guard、Interceptor、Pipe 到 Controller，任一环节出错都进 ExceptionFilter；Service 由模块容器注入，作用域决定实例何时创建。*
 
 ---
 
