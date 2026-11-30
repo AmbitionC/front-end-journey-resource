@@ -19,8 +19,8 @@
 
 manifest 内容可生成不可变 build ID。查询 trace、缓存键、评测报告和引用都记录该 ID，避免“同名索引内容已变”。
 
-![V1 持续通过 Alias 服务流量，V2 从同一构建清单独立生成，经影子查询和质量门禁后原子切换，并可回滚](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-index-versioning-blue-green-v1.webp)
-*图：V1、V2 是并行不可变索引；GC 只发生在回滚宽限期之后。*
+![RAG 索引的蓝绿发布。每次构建先写清单：indexVersion、源数据水位、解析器、分块策略、embedding 模型、schema 版本和 ACL 快照，生成不可变的构建 ID。V2 从原始解析产物重建，双写只在短窗口内带事件 ID 进行。先做影子查询，再过质量门禁：结构检查、检索 Recall@K 和 nDCG、答案忠实度、ACL 回归为零、运维指标。通过后用别名原子切换，缓存键里带 indexVersion。回滚就是把别名指回 V1，V1 在宽限期内保持只读，V2 隔离排查；宽限期过后才回收旧索引](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-index-versioning-blue-green-v2.dark.png)
+*图：V1、V2 是并行的不可变索引；回滚只改别名，旧索引在宽限期之后才回收。*
 
 ## 先构建目标，再复制数据
 

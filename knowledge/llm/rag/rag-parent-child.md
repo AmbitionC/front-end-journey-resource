@@ -26,8 +26,8 @@ type ParentRecord = {
 
 只有 child 进入向量检索；parent 保存在文档存储。查询命中 child 后按 `parentId` 批量读取 parent。[LangChain 的 retriever 集成目录](https://python.langchain.com/docs/integrations/retrievers/)把 Parent Document Retriever 归入多种可组合检索器之一，具体类名会随版本变化，文章关注的是这一稳定的两级机制。ID 同时包含 sourceVersion 与逻辑路径，防止更新后指向旧内容。
 
-![小块先负责匹配，再通过 Parent ID 回填较大上下文，最后去重并受 token 预算约束](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-parent-child-small-big-v1.webp)
-*图：Small-to-Big 的顺序不能反转；Adjacent Window 是另一种局部扩展路径。*
+![父子分块的 Small-to-Big 检索。离线时文档切成父块和子块，只有子块进向量索引，父块放在文档存储里，靠 parentId 关联。查询时先用子块检索 topK 20 并带 ACL 过滤，再重排，然后按父块聚合分数（取子块最高分），按 token 预算分配名额，取回父块原文，在预算内去重后交给模型。顺序是小块负责找准、大块负责给全，不能反过来。相邻窗口扩展是另一种局部补上下文的办法](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-parent-child-small-big-v2.dark.png)
+*图：Small-to-Big 的顺序不能反转；相邻窗口扩展是另一种局部补上下文的路径。*
 
 ## 为什么小块更适合匹配
 
