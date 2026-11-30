@@ -398,7 +398,7 @@
       "label": "Tokenizer、词表与子词切分",
       "articlePath": "knowledge/llm/basics/llm-tokenizer.md",
       "baselineArticleSha256": "c39821de986b677a394ed7bcafeafea0292175a22ab3c78c4c7ed4aa91e60a80",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-tokenizer-segmentation-pipeline-v1.webp",
@@ -406,17 +406,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-tokenizer-segmentation-pipeline-v2.aj.mjs",
+          "sourceSha256": "d678246ea1f3add30e2a30445469c30a143b04f37698e3c71dec2f21d06feb52",
+          "darkPng": "images/llm-tokenizer-segmentation-pipeline-v2.dark.png",
+          "lightPng": "images/llm-tokenizer-segmentation-pipeline-v2.light.png",
+          "darkSha256": "fb59d8c1aa5871f8b9e42f6375e8c772c8b9ae112d631aa636bd35849360e075",
+          "lightSha256": "3b76f9bd8736b3cb8266166e74fc755fea91f98873adcffb40482cc7e3b01566"
+        }
+      ]
     },
     {
       "key": "llm-pretraining",
       "label": "预训练目标、数据与 Scaling",
       "articlePath": "knowledge/llm/basics/llm-pretraining.md",
       "baselineArticleSha256": "7159d226b0ebd841c592efb710987da2940cd5dd56ce8c0c3434c9bfbdd3ce9e",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-pretraining-scaling-triangle-v1.webp",
@@ -424,10 +434,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-pretraining-scaling-triangle-v2.aj.mjs",
+          "sourceSha256": "cc555794bcef90040b97bb2400ebebea5fa28ea6474195b02e3ebf309d0e8d28",
+          "darkPng": "images/llm-pretraining-scaling-triangle-v2.dark.png",
+          "lightPng": "images/llm-pretraining-scaling-triangle-v2.light.png",
+          "darkSha256": "eca52ff6d7171615aad95fc9a6c58fa1d7fbda56967eb8f26a72893983d99bcd",
+          "lightSha256": "174afde13d42d4d476b32120af742cee6ec4549c1b7d0f3c0d25af3b6a5f7b7a"
+        }
+      ]
     },
     {
       "key": "llm-model-compare",
@@ -452,7 +472,7 @@
       "label": "模型量化与精度权衡",
       "articlePath": "knowledge/llm/basics/llm-quantization.md",
       "baselineArticleSha256": "c12f93f91886a3d26a2884b3c9f366cb39ac1a8c56c137779f87d9a6776c4d2e",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-quantization-memory-accuracy-v1.webp",
@@ -460,17 +480,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-quantization-memory-accuracy-v2.aj.mjs",
+          "sourceSha256": "b8e6d61d47be0aca57e039e868806965e87e79f36216165a2b7107bd2bbdd428",
+          "darkPng": "images/llm-quantization-memory-accuracy-v2.dark.png",
+          "lightPng": "images/llm-quantization-memory-accuracy-v2.light.png",
+          "darkSha256": "2ad4633db292493b566e497721bb02649ca6e5345eb00aa1ce6913d6237ac468",
+          "lightSha256": "836fd9cb1f8ddfb187c2c7967a2f4e1f1e6d2ce9b1a198bb99eb4f5cfe69c8d6"
+        }
+      ]
     },
     {
       "key": "llm-moe",
       "label": "MoE 混合专家模型原理",
       "articlePath": "knowledge/llm/basics/llm-moe.md",
       "baselineArticleSha256": "857cf8321482eaa87401d7bd3cea2167147b7ef90cf6c8a9c8051fb383412aac",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-moe-routing-experts-v1.webp",
@@ -478,10 +508,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-moe-routing-experts-v2.aj.mjs",
+          "sourceSha256": "0f9fa9f5aaec5aca7d477e84fc3923f67db20cd7515ba20ce28169ec9382f49a",
+          "darkPng": "images/llm-moe-routing-experts-v2.dark.png",
+          "lightPng": "images/llm-moe-routing-experts-v2.light.png",
+          "darkSha256": "055cf80479b7e22cb123703c0748b065ef2a06dc332ddeb02271ed7cfa10cd60",
+          "lightSha256": "4f31eb5474172affc4173ad9c9b218e316eb610b188e84e50c332e7f8dc0af28"
+        }
+      ]
     },
     {
       "key": "on-policy-distillation",
@@ -800,7 +840,7 @@
       "label": "System、Developer、User 消息的职责边界",
       "articlePath": "knowledge/llm/prompt/prompt-role-boundaries.md",
       "baselineArticleSha256": "6872314cd92cf010e038a64c03d34376cfb67a55826f446c46ee527fdba3f650",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-role-boundaries-message-layers-v1.webp",
@@ -808,17 +848,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-role-boundaries-message-layers-v2.aj.mjs",
+          "sourceSha256": "f8d8eb218d4b32d3c44e29efae0249a156d56dd09b23a0b453a97b4d8c8a8251",
+          "darkPng": "images/prompt-role-boundaries-message-layers-v2.dark.png",
+          "lightPng": "images/prompt-role-boundaries-message-layers-v2.light.png",
+          "darkSha256": "b5e1f9615e47e7c66c3a5138afbaea9317e2d66bc5917837dbb8a0bfad9f72d8",
+          "lightSha256": "1cc5d870475b374dfc1af385bbeb765c913201299a49bf067955dda4f37ce975"
+        }
+      ]
     },
     {
       "key": "prompt-instruction-hierarchy",
       "label": "指令优先级与冲突处理",
       "articlePath": "knowledge/llm/prompt/prompt-instruction-hierarchy.md",
       "baselineArticleSha256": "12ee14e8a06d14a903cc259ae390a10cdb93afc9d1cfa4146ab8dae4fa9e19b9",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-instruction-hierarchy-conflict-resolution-v1.webp",
@@ -826,10 +876,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-instruction-hierarchy-conflict-resolution-v2.aj.mjs",
+          "sourceSha256": "3a09792a75dedc76bf3ed68fbd1b66409a08aace04745ff26470a41007fb60e3",
+          "darkPng": "images/prompt-instruction-hierarchy-conflict-resolution-v2.dark.png",
+          "lightPng": "images/prompt-instruction-hierarchy-conflict-resolution-v2.light.png",
+          "darkSha256": "fa25bc6d2af26b0412c4aa45c46f7e0fe5d3681fe4e8208b75d921542d241cb9",
+          "lightSha256": "32513609a016efef337f225e4815af6132c18a52b696eeb1061067d1686cb996"
+        }
+      ]
     },
     {
       "key": "prompt-examples-selection",
@@ -6683,7 +6743,7 @@
       "label": "Vite、前端构建与测试基础",
       "articlePath": "knowledge/frontend/engineering/vite-testing.md",
       "baselineArticleSha256": "57aacd4c48fbbd3ffe8cd8fa5a08a1b86066a4cc8af4bf860c49f9820bd94d04",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/vite-testing-build-test-pipeline-v1.webp",
@@ -6691,10 +6751,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/vite-testing-build-test-pipeline-v2.aj.mjs",
+          "sourceSha256": "3f32b5115c545b49ff671def9efd03b16dd51bc78c71b903b6213eecc9f49856",
+          "darkPng": "images/vite-testing-build-test-pipeline-v2.dark.png",
+          "lightPng": "images/vite-testing-build-test-pipeline-v2.light.png",
+          "darkSha256": "c59368f380387b36c18719036f0f69df92d45cc0e950258d51867aa32f5675f1",
+          "lightSha256": "4dbcd6e2a31ab361bb2722ee0c5af8b866afb41bb15d7a6b85449de5a954a2d0"
+        }
+      ]
     },
     {
       "key": "design-components",

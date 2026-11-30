@@ -14,7 +14,7 @@ $$
 
 ## 量化对象不只有权重
 
-![权重、激活与 KV Cache 量化在显存、速度和精度之间的权衡](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-quantization-memory-accuracy-v1.webp)
+![量化的三个对象和权衡。权重量化（W8、W4）主要减小模型体积，最常用于单卡或边缘部署；激活量化（A8、A4）还能降低计算和中间张量带宽，但激活随输入变化，校准更难；KV Cache 量化不改变权重大小，却能降低随序列长度增长的缓存成本，长上下文和大批量时最重要。W4A16 表示 4-bit 权重、16-bit 激活。显存估算：权重字节约等于参数量乘位宽除以 8，70 亿参数 FP16 约 14 GB，INT4 理想值约 3.5 GB，真实还要加 scale、zero point、未量化层、KV Cache 和运行时开销。位宽降低通常减少内存和带宽，但速度取决于硬件内核，不一定更快；误差对任务不均匀，困惑度变化小不代表数学、代码、长上下文和工具参数同样稳定，要在目标任务上验收](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-quantization-memory-accuracy-v2.dark.png)
 *图：降低位宽通常减少内存和带宽需求，但收益依赖硬件内核，误差也会随量化对象与任务而变化。*
 
 - **权重量化（W8/W4）**：主要减少模型权重体积，最常用于单卡或边缘部署。

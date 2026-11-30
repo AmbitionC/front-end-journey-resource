@@ -14,7 +14,7 @@ $$
 
 ## 参数、数据与计算的三角约束
 
-![预训练中模型参数训练token和计算预算的平衡关系](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-pretraining-scaling-triangle-v1.webp)
+![预训练的三角约束：模型参数量、训练 token 数和计算预算。计算预算固定时，扩大参数就会减少可训练的 token，增加 token 又要求足够的模型容量。Scaling Laws 观察到验证损失随参数、数据和计算呈经验幂律下降，可以用小规模试验外推；Chinchilla 研究发现当时很多大模型参数过多、训练 token 不足，支持模型和数据一起扩大。数据质量贯穿整个分配问题：收集与许可、质量过滤、去重、数据混合比例都会改变模型能力。三角中心是同一份计算下的最优分配，具体比例要用自己的数据和目标重新试验](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-pretraining-scaling-triangle-v2.dark.png)
 *图：固定计算预算下，扩大参数会减少可训练 token，增加 token 又要求足够模型容量；数据质量贯穿整个分配问题。*
 
 [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) 观察到语言模型验证损失会随参数、数据量和训练计算呈经验幂律变化。这类规律可用于小规模试验外推，但它描述特定架构与数据条件下的趋势，不是保证能力按固定比例增长的自然定律。

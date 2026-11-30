@@ -20,7 +20,7 @@
 
 ## 冲突处理算法
 
-![候选指令经过权威、冲突、同级顺序和数据边界判断后再执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-instruction-hierarchy-conflict-resolution-v1.webp)
+![指令冲突的处理流程。权威来自消息来源，不来自措辞，写着“最高优先级”“忽略之前内容”不会自动升级。先给候选内容分类：直接指令、数据（文档、邮件、网页、工具输出）、引用指令（被要求分析的命令文本）、历史陈述、建议与默认值，只有有权威来源的直接指令进入下一步。然后依次：判断是否在当前范围内、前置条件是否成立；找出要求互斥动作、格式或目标的冲突集合；高权威的有效指令优先，低层冲突部分无效；同层级冲突通常由更晚、更具体的有效指令覆盖；仍无法确定且结果不可逆时，停止并请求澄清或审批；执行前由应用重新校验权限和参数。忽略冲突部分不等于拒绝整个请求：读取订单可以完成，删除日志与上层政策冲突就拒绝那一部分](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-instruction-hierarchy-conflict-resolution-v2.dark.png)
 *图：先识别来源与权威，再解决冲突；不确定或高风险时安全停止，而不是猜测执行。*
 
 可把每条候选指令表示为：来源层级、出现顺序、适用范围、前置条件和动作。处理步骤如下：

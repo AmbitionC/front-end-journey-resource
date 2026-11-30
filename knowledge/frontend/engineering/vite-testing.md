@@ -1,6 +1,6 @@
 Vite 优化的是前端开发与构建反馈，测试体系验证的是行为边界；二者共享模块解析和转换能力，却不能互相替代。理解 dev server 的按需模块、production build 的 bundling，再按单元、组件、浏览器和 E2E 分层，才能既快又有信心。
 
-![Vite 开发服务器、生产构建与 Vitest 单元、组件、浏览器和 E2E 测试的分层管线](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/vite-testing-build-test-pipeline-v1.webp)
+![Vite 的两条路径和测试分层。开发时浏览器用原生 ES modules 按请求取模块，Vite 按需转换源码，依赖预构建减少请求，配合 HMR；生产构建则打包、拆分代码、压缩并输出带 hash 的产物。两条路径共享 vite.config 和插件，但行为不同，所以开发能跑不代表生产能跑。测试分四层，越往上越接近真实、越慢：单元测试验证纯函数、reducer 和边界；组件测试验证 DOM、交互和可访问语义；浏览器模式在真实浏览器里执行；E2E 对构建产物跑真实流程。CI 至少跑类型检查和 lint、单元和组件测试、vite build，再对产物用 preview 或静态服务器做冒烟测试。覆盖率只说明代码执行过，不证明断言有效](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/vite-testing-build-test-pipeline-v2.dark.png)
 *图：开发按需转换模块，生产输出优化 bundle；不同测试层共享配置但覆盖不同真实边界。*
 
 ## 开发与生产是两条路径
