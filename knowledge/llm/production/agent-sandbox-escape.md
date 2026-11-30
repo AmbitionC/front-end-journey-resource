@@ -2,7 +2,7 @@
 
 [NIST SP 800-190](https://csrc.nist.gov/pubs/sp/800/190/final)把容器风险放在镜像、注册表、编排器、容器运行时和宿主操作系统等多个层面分析。这个视角很重要：只检查镜像漏洞，或者只写一份容器权限配置，都无法覆盖整条执行链。
 
-![不可信任务被限制在应用策略、容器、内核与隔离宿主的多层边界中，网络出口另受策略控制，并由审计检测兜底](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-sandbox-escape-defense-layers-v1.webp)
+![沙箱的多层防御。最内层是不可信任务：用户代码、模型生成的命令、下载的依赖、解压文件、浏览器内容和工具返回值。外面依次是：应用策略层（可执行的操作、资源配额、超时）；容器层（最小镜像、固定摘要、非 root、只读根文件系统、去掉能力、不装编译器和包管理器）；内核层（seccomp 系统调用允许列表、AppArmor 或 SELinux，seccomp 不是完整沙箱）；隔离宿主层（gVisor、Kata、微虚拟机或专用节点，不与高价值负载混部）。每层都假设内层可能失守。旁边两道第二防线：网络出口控制（很多攻击不需要内核逃逸，只要能访问云元数据、内部管理接口或任意公网就能偷凭据），以及审计检测（异常系统调用、权限提升、敏感路径、意外子进程、网络扫描、元数据访问），发现后终止并恢复。沙箱不接触长期密钥，由可信网关签发短时窄权限的能力令牌](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-sandbox-escape-defense-layers-v2.dark.png)
 *图：每层都假设内层可能失守；出口控制和审计检测不是装饰，而是逃逸后的第二道防线。*
 
 ## 先定义真正的安全边界

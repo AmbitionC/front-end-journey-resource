@@ -2,8 +2,8 @@ Agent 灾难恢复不只是给数据库做备份。一次 Run 还依赖事件历
 
 [NIST SP 800-34 Rev.1](https://csrc.nist.gov/pubs/sp/800/34/r1/final)把应急规划与业务影响分析、恢复策略、计划、测试和维护连接起来。RTO 与 RPO 应从业务影响反推，而不是由备份产品默认值决定。
 
-![Run 状态、检查点、事件和产物被备份；故障后先恢复并验证，再安全重放和恢复，外部副作用通过幂等账本去重](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-disaster-recovery-checkpoint-replay-v1.webp)
-*图：备份只有在完整 restore drill 中被证明可用后，才是恢复能力。*
+![Agent 灾难恢复：备份、演练、恢复与安全重放。备份范围包括任务、线程、检查点、事件、幂等账本和 outbox；Prompt、工具、策略、工作流和模型 bundle 的不可变版本；对象存储与元数据；数据库 Schema 和迁移；密钥材料与版本映射；身份授权、网络与基础设施定义；审计完整性根和运行手册。跨区域复制不是备份，误删和坏迁移会立即复制过去，要保留不可变、隔离权限的历史版本。恢复演练在隔离账户从备份启动最小系统：恢复密钥和身份根、恢复数据并校验摘要、应用匹配的 Schema 和版本、验证审计链和引用完整性、只读重放代表性 Run、验证幂等和补偿、测量实际 RTO 和 RPO。真正恢复时先建立恢复 fence 阻止旧 Worker 写入，产生新的 executionEpoch，状态更新带 fencing token。重放只重复可重构的决策，不重复已确认的副作用：按 operationId 查幂等账本，已提交就读结果，未开始才执行，状态未知进入对账或人工](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-disaster-recovery-checkpoint-replay-v2.dark.png)
+*图：备份只有在完整恢复演练中被证明可用后，才是恢复能力。*
 
 ## RTO、RPO 与恢复层级
 

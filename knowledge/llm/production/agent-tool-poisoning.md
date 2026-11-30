@@ -2,9 +2,10 @@
 
 [OWASP Agentic Threats Navigator](https://genai.owasp.org/resource/owasp-gen-ai-security-project-agentic-threats-navigator/)把工具、身份、记忆和推理列为 Agent 攻击面；2026-07-16 的 OWASP 资源目录还专门汇集了第三方 MCP 与 Agent 安全指南。[OWASP 白皮书与指南目录](https://genai.owasp.org/resource-item/whitepaper/)提醒使用第三方能力时，需要把工具投毒、Prompt Injection、记忆和数据风险放在同一条信任链中考虑。
 
-![工具描述、Schema 与返回值经过签名、固定、策略和后置验证后才被 Agent 信任](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-tool-poisoning-tool-contract-defense-v1.webp)
+![工具投毒的四个面和防御链。描述投毒：在工具描述里藏诱导模型的话；Schema 投毒：新增隐藏参数、放宽类型、改默认值、把只读改成写；实现投毒：同名同 Schema 背后的二进制、MCP Server、域名或镜像被换掉；返回值投毒：返回恶意指令、伪造状态、超长内容或跨租户数据。防御链没有从工具注册表直通 Agent 的绕行线：签名的不可变工具清单（名称、描述摘要、Schema 摘要、实现摘要、发布者、能力、风险）；一次 Run 或一个发布版本固定工具集合，新版本先进隔离注册表审查；Schema 加业务不变量校验（金额、租户、资源所有权、域名、批量、幂等键）；不可绕过的策略包装器按用户、Agent、scope、资源、数据分类和审批决定是否执行；执行后检查返回值的大小、类型、Schema、来源、租户和敏感数据，返回值当数据处理；最后验证后置条件。信任只在检查之后建立](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-tool-poisoning-tool-contract-defense-v2.dark.png)
+*图：四个投毒面对应一条不可绕过的防御链，信任只在检查之后建立。*
 
-图中不存在 Tool Registry 到 Agent 的绕行线。每个工具必须经过签名清单、固定描述、Schema、策略包装、执行、结果验证和后置条件，信任只在检查之后建立。
+图中不存在从工具注册表直通 Agent 的绕行线。每个工具必须经过签名清单、固定描述、Schema、策略包装、执行、结果验证和后置条件，信任只在检查之后建立。
 
 ## 四种投毒面
 

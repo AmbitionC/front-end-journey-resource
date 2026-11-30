@@ -2,9 +2,10 @@
 
 [Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/)可以在支持的网络插件上控制 Pod 的 L3/L4 流量，并明确指出 Pod 默认对 egress 是非隔离的；只有适用 `Egress` 策略后，才只允许规则列出的连接。创建 YAML 但网络插件不执行，策略没有效果。
 
-![Agent Pod 的出站流量经过网关、DNS、目的地、TLS 与数据分类策略](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-network-egress-policy-path-v1.webp)
+![Agent 网络出口的策略路径。Agent Pod 没有直连互联网的路径，路由和网络策略保证它只能连出口网关，防止自定义 DNS、DoH、代理、IPv6 或裸 IP 绕过。出口默认拒绝，工作负载没有声明需求就不能出站。网关依次检查：DNS 与域名允许列表（规范化完整域名，谨慎用通配符，未知域名阻断）；目的地（裸 IP、私网、云元数据地址阻断）；TLS 与服务身份（证书链、主机名、高风险内部工具用 mTLS）；请求限制（方法、路径、Content-Type、body 大小、速率，超大载荷阻断）；数据分类与目的绑定（受限数据只到批准的服务和区域，密钥永不出站）。模型 API、工具和浏览器走不同路径，浏览器面对开放 Web 用更强隔离。批准的流量也写审计，记录工作负载、Run 和 Trace、域名、解析 IP、TLS 身份、数据分类、字节数和策略版本，不记录敏感 body。策略服务不可用时高风险出口失败即关闭](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-network-egress-policy-path-v2.dark.png)
+*图：出站流量只能经过网关，五个检查点各自可以阻断并告警。*
 
-图中的 Pod 没有直连互联网路径。Unknown Domain、Raw IP、Metadata Endpoint 和 Oversized Payload 在各自检查点进入 Block + Alert；批准流量也写 Audit Log。
+图中的 Pod 没有直连互联网路径。未知域名、裸 IP 与元数据地址、超大载荷在各自检查点被阻断并告警；批准的流量也写审计日志。
 
 ## 为什么 IP 与端口不够
 
