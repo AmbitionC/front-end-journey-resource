@@ -2476,14 +2476,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/mcp-a2a-protocol-boundaries-v2.aj.mjs",
-          "sourceSha256": "3e438f06754d255f1e2a0aff4ab38031f2b9b28cac98bfc8f98e9f73b8e61702",
-          "darkPng": "images/mcp-a2a-protocol-boundaries-v2.dark.png",
-          "lightPng": "images/mcp-a2a-protocol-boundaries-v2.light.png",
+          "source": "images/diagram-sources/mcp-a2a-protocol-boundaries-anim.aj.mjs",
+          "sourceSha256": "0fc8ed48c3590f46db9094d85d10aa718b7c45b323034baf51b159138f65bd88",
+          "darkPng": "images/mcp-a2a-protocol-boundaries-anim.dark.png",
+          "lightPng": "images/mcp-a2a-protocol-boundaries-anim.light.png",
           "darkSha256": "b0a23b6bc648c2a13a53461e46773bc6a9173ee54cefdeb077315d58f95b0778",
-          "lightSha256": "47cd94e8d465cc3ef6f1d1c063fe32ca53f997c16c9dca01d63961dc02eec452"
+          "lightSha256": "47cd94e8d465cc3ef6f1d1c063fe32ca53f997c16c9dca01d63961dc02eec452",
+          "darkSvg": "images/mcp-a2a-protocol-boundaries-anim.dark.svg",
+          "lightSvg": "images/mcp-a2a-protocol-boundaries-anim.light.svg",
+          "darkSvgSha256": "5a381cf2a9a4bc2607f781a1e26fe1c456ea9b93d94ddf973c9ace2a63f1782c",
+          "lightSvgSha256": "b0e9f267438043f85414d42c8aceb087e0a9981682e2101b99ddf22cf9c81510"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "multi-agent",
@@ -2504,14 +2509,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/multi-agent-orchestrator-worker-tradeoffs-v2.aj.mjs",
-          "sourceSha256": "b33384982f1e7cddc549d7bb417e642492232f0ed44b82c07cd93b216bceeeae",
-          "darkPng": "images/multi-agent-orchestrator-worker-tradeoffs-v2.dark.png",
-          "lightPng": "images/multi-agent-orchestrator-worker-tradeoffs-v2.light.png",
+          "source": "images/diagram-sources/multi-agent-orchestrator-worker-tradeoffs-anim.aj.mjs",
+          "sourceSha256": "28c0675d4198d21c25038d5fe733f0e031ebed610dee9889c78cb1bf9e373518",
+          "darkPng": "images/multi-agent-orchestrator-worker-tradeoffs-anim.dark.png",
+          "lightPng": "images/multi-agent-orchestrator-worker-tradeoffs-anim.light.png",
           "darkSha256": "db0c523919920cd97c17060b023ea3a519d4cc0a57c47b5a7c8018882d908205",
-          "lightSha256": "e7487cf4430c161f709c7c7d5e1e9419739ea115464a48cc052a254f4f3887b2"
+          "lightSha256": "e7487cf4430c161f709c7c7d5e1e9419739ea115464a48cc052a254f4f3887b2",
+          "darkSvg": "images/multi-agent-orchestrator-worker-tradeoffs-anim.dark.svg",
+          "lightSvg": "images/multi-agent-orchestrator-worker-tradeoffs-anim.light.svg",
+          "darkSvgSha256": "8837eec527150189199835f5daa4ae452f85f4de90f684bf63aaa8eb06bc6e5b",
+          "lightSvgSha256": "34a5dfe51a508424e522a53bad5794ae8f89a256769a2719c3f041e69e358094"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "build-agent-framework",
@@ -2532,14 +2542,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/build-agent-framework-runtime-boundaries-v2.aj.mjs",
-          "sourceSha256": "298d8aa7f1995dd51619de7d44dcbec62c41418b4156603d87fbeca882dc5dc1",
-          "darkPng": "images/build-agent-framework-runtime-boundaries-v2.dark.png",
-          "lightPng": "images/build-agent-framework-runtime-boundaries-v2.light.png",
+          "source": "images/diagram-sources/build-agent-framework-runtime-boundaries-anim.aj.mjs",
+          "sourceSha256": "eb2c061ca3f5d78cc826bf6bf9b1fccf836a766dc32b04635772e42499e6c3ca",
+          "darkPng": "images/build-agent-framework-runtime-boundaries-anim.dark.png",
+          "lightPng": "images/build-agent-framework-runtime-boundaries-anim.light.png",
           "darkSha256": "26b8d32de0ce6c0774fcc167d6356b4fc4a8f3f173ad3bab18995baaee4ece94",
-          "lightSha256": "4007359dc4725f3061df78bab48388c2abb9a467220f8d3b2c006e077994ba34"
+          "lightSha256": "4007359dc4725f3061df78bab48388c2abb9a467220f8d3b2c006e077994ba34",
+          "darkSvg": "images/build-agent-framework-runtime-boundaries-anim.dark.svg",
+          "lightSvg": "images/build-agent-framework-runtime-boundaries-anim.light.svg",
+          "darkSvgSha256": "289fe9759777f08678141f1d76a53910fe3e808fb8d926923953f67cafdafd8d",
+          "lightSvgSha256": "a391df08a7d26b8885b8f796ddf8372a04e11fa98fb06ac007ee3b68b25a4ab2"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-react",
@@ -2654,14 +2669,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-tool-design-contract-v2.aj.mjs",
-          "sourceSha256": "07746ce9afd2ee91d2dcde82377bd7412502524a7b501b602295becb8c71953e",
-          "darkPng": "images/agent-tool-design-contract-v2.dark.png",
-          "lightPng": "images/agent-tool-design-contract-v2.light.png",
+          "source": "images/diagram-sources/agent-tool-design-contract-anim.aj.mjs",
+          "sourceSha256": "e0541253a19c0ce8fcdcbda07a30ba2879dbc72555e075c4d6a73ee6427d8656",
+          "darkPng": "images/agent-tool-design-contract-anim.dark.png",
+          "lightPng": "images/agent-tool-design-contract-anim.light.png",
           "darkSha256": "8eb119cc4d3c9262809472a8b7561bd7e27b5f47d05460ae8a75c4e318d6e69a",
-          "lightSha256": "e33273e938e594358dbf6b2235b5de13296e0e2baeb22f2c0a845e9cc1965aaa"
+          "lightSha256": "e33273e938e594358dbf6b2235b5de13296e0e2baeb22f2c0a845e9cc1965aaa",
+          "darkSvg": "images/agent-tool-design-contract-anim.dark.svg",
+          "lightSvg": "images/agent-tool-design-contract-anim.light.svg",
+          "darkSvgSha256": "58b50dac80cc11ce16875c15a7d5c8248c97ef0b7b10d099bccf1924cfe31c3c",
+          "lightSvgSha256": "e9ca681a0a6d1d974b211b6b5690a410e2c001ef92e03366637d18bfe09173ca"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-multi-agent-messaging",
@@ -2907,16 +2927,12 @@
       "resumeExistingDiagramMigration": false,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-parallel-tools-fanout-join-anim.aj.mjs",
-          "sourceSha256": "f6b8bcf159b8a2e909a91d221ffc5ff5bd92c7de760062f1113d77ae65d8147c",
-          "darkPng": "images/agent-parallel-tools-fanout-join-anim.dark.png",
-          "lightPng": "images/agent-parallel-tools-fanout-join-anim.light.png",
-          "darkSha256": "2a3079e9f563fe7e4f1b4aa04fd858ceedffb2393986ae91e5a20ce6fa0047d3",
-          "lightSha256": "277f76cc56c6209d8ed7d10c24667471d85fafd05b1998e9189368ed7e4756d1",
-          "darkSvg": "images/agent-parallel-tools-fanout-join-anim.dark.svg",
-          "lightSvg": "images/agent-parallel-tools-fanout-join-anim.light.svg",
-          "darkSvgSha256": "6d36d5a9f357c81a1e5a6bbe03fa0b3ba37df48376dfedaab2cddcb4303e66ed",
-          "lightSvgSha256": "3babaed6bfeda55fd0fb9852ef6bcdd5223ee943d4004b4bc5b2d0f943931e5a"
+          "source": "images/diagram-sources/agent-parallel-tools-fanout-join-anim-v2.aj.mjs",
+          "sourceSha256": "98898e6284ca6e4a4da0de86b63b3137f50ed4098a78d6898d8d3c58791d6038",
+          "darkPng": "images/agent-parallel-tools-fanout-join-anim-v2.dark.png",
+          "lightPng": "images/agent-parallel-tools-fanout-join-anim-v2.light.png",
+          "darkSha256": "6663295f337314fc3b7eca1872737316987f4de470d87fe4bab4bc95d1f4eac4",
+          "lightSha256": "e2e91435ab2e06e6e46668a4b88c76283dcafa838212305b3f3145b311879974"
         }
       ],
       "followUps": [
@@ -8175,14 +8191,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-resume-interview-evidence-funnel-v2.aj.mjs",
-          "sourceSha256": "09e09ba23a9b6e2cbde8f0a4f21ed33e917b16990f4bcbae481878c0c0f997b5",
-          "darkPng": "images/agent-resume-interview-evidence-funnel-v2.dark.png",
-          "lightPng": "images/agent-resume-interview-evidence-funnel-v2.light.png",
+          "source": "images/diagram-sources/agent-resume-interview-evidence-funnel-anim.aj.mjs",
+          "sourceSha256": "0712f6567dcd9c1cf81d8d59fe6188c86996e4fca837540d11c9717f739fd095",
+          "darkPng": "images/agent-resume-interview-evidence-funnel-anim.dark.png",
+          "lightPng": "images/agent-resume-interview-evidence-funnel-anim.light.png",
           "darkSha256": "1631548468f2709fc277692a80e00fdd934a5903c2c9cbcbbbfbb4b1dc7dd9b0",
-          "lightSha256": "8cc39ce71f3597fbb9582cdfb171dbc71372b318a115d0cc8915d5b0b92f4e7a"
+          "lightSha256": "8cc39ce71f3597fbb9582cdfb171dbc71372b318a115d0cc8915d5b0b92f4e7a",
+          "darkSvg": "images/agent-resume-interview-evidence-funnel-anim.dark.svg",
+          "lightSvg": "images/agent-resume-interview-evidence-funnel-anim.light.svg",
+          "darkSvgSha256": "8475d93167bb4eaaeb61f831750ca249f6bcb910e231c35d422b4c634e316e66",
+          "lightSvgSha256": "e1c61dc9bfe7a87587b05bc782cc2d07d8c95a70620edc618b8dbff40981f7df"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-project-portfolio",
@@ -8203,14 +8224,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-portfolio-evidence-stack-v2.aj.mjs",
-          "sourceSha256": "2d668e4d025aeee57e37156ee98331bcb9461174e673922ded22eeff8baeb29a",
-          "darkPng": "images/agent-portfolio-evidence-stack-v2.dark.png",
-          "lightPng": "images/agent-portfolio-evidence-stack-v2.light.png",
+          "source": "images/diagram-sources/agent-portfolio-evidence-stack-anim.aj.mjs",
+          "sourceSha256": "f51c2c15bfae235f8a58e39194cf8d4990b1ee7f18c2ba9f2e411bc19aa5c827",
+          "darkPng": "images/agent-portfolio-evidence-stack-anim.dark.png",
+          "lightPng": "images/agent-portfolio-evidence-stack-anim.light.png",
           "darkSha256": "8e74a7072c3e2afe25e9ccb8cb78a973c11c667884c999cd4b846c26fad447da",
-          "lightSha256": "9e50db3fa06c38cfb0638c6868cfd4bca2ceb1b7c268c0aa1bbbef19b990444f"
+          "lightSha256": "9e50db3fa06c38cfb0638c6868cfd4bca2ceb1b7c268c0aa1bbbef19b990444f",
+          "darkSvg": "images/agent-portfolio-evidence-stack-anim.dark.svg",
+          "lightSvg": "images/agent-portfolio-evidence-stack-anim.light.svg",
+          "darkSvgSha256": "4d91fc504fc56bfe0bca40a27883309cb2d9668cbafa996aa69833e9147ab18b",
+          "lightSvgSha256": "de001ae43e7325a32b06d2d34e211f404a78ab60e4a91c7ec3ed2c4b54e62bd3"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-project-requirements",
@@ -8231,14 +8257,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-project-requirements-value-risk-scope-v2.aj.mjs",
-          "sourceSha256": "a4980da55a6949a61e5e151492bfe768ad48dec8036f53239b17406170196c5d",
-          "darkPng": "images/agent-project-requirements-value-risk-scope-v2.dark.png",
-          "lightPng": "images/agent-project-requirements-value-risk-scope-v2.light.png",
+          "source": "images/diagram-sources/agent-project-requirements-value-risk-scope-anim.aj.mjs",
+          "sourceSha256": "e067521e47b0b06a881d397a721c02363eedf9755f138c376da57d9fb6e944ab",
+          "darkPng": "images/agent-project-requirements-value-risk-scope-anim.dark.png",
+          "lightPng": "images/agent-project-requirements-value-risk-scope-anim.light.png",
           "darkSha256": "076aa60aa07f08650db57eadf331bc90ba6a0f0aca2988815df6155a62eb90f2",
-          "lightSha256": "5d1fa3e764b294fe9aa48e4690c01b8385907ab3701bfc35ff3a2265e7574a10"
+          "lightSha256": "5d1fa3e764b294fe9aa48e4690c01b8385907ab3701bfc35ff3a2265e7574a10",
+          "darkSvg": "images/agent-project-requirements-value-risk-scope-anim.dark.svg",
+          "lightSvg": "images/agent-project-requirements-value-risk-scope-anim.light.svg",
+          "darkSvgSha256": "f54c5ad876c15bdbd1f8af2423552ac4714fc54816374c1f0be770690bcccfa3",
+          "lightSvgSha256": "97efea3f31dd1490640615393025ca56034058b28d76e875e8fece4131fe0adb"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-role-landscape",

@@ -1,4 +1,4 @@
-![求职证据漏斗：简历成果要点、作品集、技术筛选、Agent 系统设计、评测调试练习、行为面试逐层加深，每一层验证的能力不同，但都要回到同一个项目的可验证事实](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-resume-interview-evidence-funnel-v2.dark.png)
+![求职证据漏斗：简历成果要点、作品集、技术筛选、Agent 系统设计、评测调试练习、行为面试逐层加深，每一层验证的能力不同，但都要回到同一个项目的可验证事实](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-resume-interview-evidence-funnel-anim.dark.png)
 *图：面试从简历一路追问到调试和协作，每一轮验证的能力不同，但证据都要回到同一个项目事实。*
 
 ---
