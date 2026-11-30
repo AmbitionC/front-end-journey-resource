@@ -117,14 +117,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-training-lifecycle-v2.aj.mjs",
-          "sourceSha256": "6277a262ee7f6ff0c8f3a783e4e7f38951d190725e16d69a5b6f588a82df4999",
-          "darkPng": "images/llm-training-lifecycle-v2.dark.png",
-          "lightPng": "images/llm-training-lifecycle-v2.light.png",
+          "source": "images/diagram-sources/llm-training-lifecycle-anim.aj.mjs",
+          "sourceSha256": "1b937184b306a6542cacc99063ab6c723e1b7f4ee96ef59de368e031496b2386",
+          "darkPng": "images/llm-training-lifecycle-anim.dark.png",
+          "lightPng": "images/llm-training-lifecycle-anim.light.png",
           "darkSha256": "0f8686f69e95ff86c7864bc141a47dbdda8abbd69c0456880158b89d828f903d",
-          "lightSha256": "ac65d2f6339d14251eb1e2576366ac8bd88277690856ad388da6868e6868f025"
+          "lightSha256": "ac65d2f6339d14251eb1e2576366ac8bd88277690856ad388da6868e6868f025",
+          "darkSvg": "images/llm-training-lifecycle-anim.dark.svg",
+          "lightSvg": "images/llm-training-lifecycle-anim.light.svg",
+          "darkSvgSha256": "cfb1dc518261655696c5b0684f339babc32b1cfbd9a20c229062df4fcbf4afea",
+          "lightSvgSha256": "ec91b63a26fae65ed25ca85a9398b4e80fdc560b66842d3f3a340a375cd13016"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-model-selection",
@@ -145,14 +150,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-model-selection-six-step-loop-v4.aj.mjs",
-          "sourceSha256": "58d3674e4b08a03cd39e012dfe0a9d5529092e4d426e504655cf354fdb847d2f",
-          "darkPng": "images/llm-model-selection-six-step-loop-v4.dark.png",
-          "lightPng": "images/llm-model-selection-six-step-loop-v4.light.png",
+          "source": "images/diagram-sources/llm-model-selection-six-step-loop-anim.aj.mjs",
+          "sourceSha256": "099745511dea672b3d6750132418aa5dece073cd170d190b159dd1dae14b71a3",
+          "darkPng": "images/llm-model-selection-six-step-loop-anim.dark.png",
+          "lightPng": "images/llm-model-selection-six-step-loop-anim.light.png",
           "darkSha256": "c5840d9bfba67288949e7d85671f3343102c149b8bcaa0544091d2acd6bc01d6",
-          "lightSha256": "8a27b2dcc77f6a0e188d6d8e75ad619e679f7e5aa819c2de7ba5aa83be3d32fe"
+          "lightSha256": "8a27b2dcc77f6a0e188d6d8e75ad619e679f7e5aa819c2de7ba5aa83be3d32fe",
+          "darkSvg": "images/llm-model-selection-six-step-loop-anim.dark.svg",
+          "lightSvg": "images/llm-model-selection-six-step-loop-anim.light.svg",
+          "darkSvgSha256": "37f0d352607fa5044d2b14e47f4980b50e9c3a0e536dca9b95662e7bae3ae198",
+          "lightSvgSha256": "5375d90ccaba705d8ddca267341717739f7313dbf68f8feda739c9405c08a795"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-open-source-deployment",
@@ -253,14 +263,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-rlhf-rlaif-dpo-paths-v2.aj.mjs",
-          "sourceSha256": "76f9a9049ec92ff076475041352b0fe492464804cf16a91fba1d36ae10b58e40",
-          "darkPng": "images/llm-rlhf-rlaif-dpo-paths-v2.dark.png",
-          "lightPng": "images/llm-rlhf-rlaif-dpo-paths-v2.light.png",
+          "source": "images/diagram-sources/llm-rlhf-rlaif-dpo-paths-anim.aj.mjs",
+          "sourceSha256": "b74a0426f4534870f6a5514a33188c7dcc4a2b9f623577eca5025bc5a05a476f",
+          "darkPng": "images/llm-rlhf-rlaif-dpo-paths-anim.dark.png",
+          "lightPng": "images/llm-rlhf-rlaif-dpo-paths-anim.light.png",
           "darkSha256": "c75a0b6e4d326cfb5292b4274f1c4cdbc12f7fdc1a3173f7734a449f93812209",
-          "lightSha256": "86f43a1085289a2b499919e1d3d68a52038299412e9bc66b91db5d8471c1fb71"
+          "lightSha256": "86f43a1085289a2b499919e1d3d68a52038299412e9bc66b91db5d8471c1fb71",
+          "darkSvg": "images/llm-rlhf-rlaif-dpo-paths-anim.dark.svg",
+          "lightSvg": "images/llm-rlhf-rlaif-dpo-paths-anim.light.svg",
+          "darkSvgSha256": "5027235ed41f9843078d8c7d0be87bbf7905eee9fbb13e21e3c02e5bd1646750",
+          "lightSvgSha256": "023a0d3ff4da5d0cc446e7a351c1e1eae686f3997b5281e8e967a565e98a13fb"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-long-context",
@@ -659,14 +674,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/prompt-structured-output-validation-path-v4.aj.mjs",
-          "sourceSha256": "7c6cc08854cab34d01433c4e99babb52d7023d990edd65110f64f7fab662df47",
-          "darkPng": "images/prompt-structured-output-validation-path-v4.dark.png",
-          "lightPng": "images/prompt-structured-output-validation-path-v4.light.png",
+          "source": "images/diagram-sources/prompt-structured-output-validation-path-anim.aj.mjs",
+          "sourceSha256": "7a76e8d1d1c081f54b499a572a500d2d29492a6bc0df697b51733da418f702df",
+          "darkPng": "images/prompt-structured-output-validation-path-anim.dark.png",
+          "lightPng": "images/prompt-structured-output-validation-path-anim.light.png",
           "darkSha256": "7bd5a32153d0e1f9643ab2e15209e6a0d9a148f8513478767bf6744fecbf4bc3",
-          "lightSha256": "1f2d1e6d4ea01172b7ee606fac3ba8a4acad2aeeef8d55dc51500e4599571b19"
+          "lightSha256": "1f2d1e6d4ea01172b7ee606fac3ba8a4acad2aeeef8d55dc51500e4599571b19",
+          "darkSvg": "images/prompt-structured-output-validation-path-anim.dark.svg",
+          "lightSvg": "images/prompt-structured-output-validation-path-anim.light.svg",
+          "darkSvgSha256": "3d16fa1f0f5b9c28d13d339a38ee4a0eeb1d165504a5d3b68bb18681338afa87",
+          "lightSvgSha256": "8849fc3d68c1e14a9b35aa9c8a0180c614d453107df03f61c8661b02f918b753"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "prompt-cache-design",
@@ -772,12 +792,16 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/prompt-template-design-render-pipeline-v3.aj.mjs",
-          "sourceSha256": "94d36eb661c6cbd476a3bf81a73d6f2139a6d828096f846f5cb62d482880a525",
-          "darkPng": "images/prompt-template-design-render-pipeline-v3.dark.png",
-          "lightPng": "images/prompt-template-design-render-pipeline-v3.light.png",
+          "source": "images/diagram-sources/prompt-template-design-render-pipeline-anim.aj.mjs",
+          "sourceSha256": "4d2ec35322928c94475e4c6e1b221b8706e704f594a99e6c95cea89c73ad3d57",
+          "darkPng": "images/prompt-template-design-render-pipeline-anim.dark.png",
+          "lightPng": "images/prompt-template-design-render-pipeline-anim.light.png",
           "darkSha256": "db05c013d3cefa3d52324ccef456b85647764320c728c21cac9ffeafb6bf39c0",
-          "lightSha256": "be96cdd6daca7ccf5394ca72bcb05181b5274ed12f96a36187832606c3eba385"
+          "lightSha256": "be96cdd6daca7ccf5394ca72bcb05181b5274ed12f96a36187832606c3eba385",
+          "darkSvg": "images/prompt-template-design-render-pipeline-anim.dark.svg",
+          "lightSvg": "images/prompt-template-design-render-pipeline-anim.light.svg",
+          "darkSvgSha256": "d8ca1773a888decfa5c95b245685b79b1ceff9d0a1da630b787d46680e3f7646",
+          "lightSvgSha256": "a056b21ff2dfc7a965ed7933a2d3f47861761ee8149ec6663987fdd430cf526d"
         }
       ],
       "followUps": [
@@ -785,7 +809,8 @@
           "batchId": "aj-diagrams-pr131-followups",
           "note": "按 #131 独立审核的非阻塞意见修图，换新版本名，不覆盖已发布图片"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "prompt-testing-debugging",
@@ -1070,14 +1095,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/aigc-openai-responses-request-chain-v4.aj.mjs",
-          "sourceSha256": "d7edc87accc028f3f4658ee4a7eebf2d24131dd399b86c90ed3524a68a08fc11",
-          "darkPng": "images/aigc-openai-responses-request-chain-v4.dark.png",
-          "lightPng": "images/aigc-openai-responses-request-chain-v4.light.png",
+          "source": "images/diagram-sources/aigc-openai-responses-request-chain-anim.aj.mjs",
+          "sourceSha256": "2ee833977c80a89825b3d209136f352ebd99749d4a19d739f0285718492028ba",
+          "darkPng": "images/aigc-openai-responses-request-chain-anim.dark.png",
+          "lightPng": "images/aigc-openai-responses-request-chain-anim.light.png",
           "darkSha256": "578c705f34c630f2820256f0069350d1eac362901087cfb55d7433208d72ee3e",
-          "lightSha256": "90ab5a4f2b3da217180035318e0cee35fac32bb76c620e27cf56cfad35066a3e"
+          "lightSha256": "90ab5a4f2b3da217180035318e0cee35fac32bb76c620e27cf56cfad35066a3e",
+          "darkSvg": "images/aigc-openai-responses-request-chain-anim.dark.svg",
+          "lightSvg": "images/aigc-openai-responses-request-chain-anim.light.svg",
+          "darkSvgSha256": "ac760a9827382a837a7232bcc5d8c70c516145c3c11b3f01e712c8dc3b712d5f",
+          "lightSvgSha256": "4ae2cf00dc7a7cf6c89e5abdf2f2980025468df19c4137aec137c9ae02378ff8"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "aigc-frontend",
@@ -1248,14 +1278,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-vision-app-two-pipelines-v2.aj.mjs",
-          "sourceSha256": "bbf55ef6866ec744b9b16e2a81585a1fe589309e3385d13863e4d906bb2b8080",
-          "darkPng": "images/llm-vision-app-two-pipelines-v2.dark.png",
-          "lightPng": "images/llm-vision-app-two-pipelines-v2.light.png",
+          "source": "images/diagram-sources/llm-vision-app-two-pipelines-anim.aj.mjs",
+          "sourceSha256": "8eb91fefdaef0091cfe0cd8d14c30f7ee9ca74068babc68ddc1a109fe9a7d385",
+          "darkPng": "images/llm-vision-app-two-pipelines-anim.dark.png",
+          "lightPng": "images/llm-vision-app-two-pipelines-anim.light.png",
           "darkSha256": "81567764a5523637d8dcaba57acda9de085d11b833c298c5e143a2d97435ffb5",
-          "lightSha256": "fdfa88fc7476884dfdf6030db97d7d9e65a722e1ab4cf673f79b9c33e040d54b"
+          "lightSha256": "fdfa88fc7476884dfdf6030db97d7d9e65a722e1ab4cf673f79b9c33e040d54b",
+          "darkSvg": "images/llm-vision-app-two-pipelines-anim.dark.svg",
+          "lightSvg": "images/llm-vision-app-two-pipelines-anim.light.svg",
+          "darkSvgSha256": "2e262108ee460f47144ad27a048821d1fe88e82b64238233a870485c86632408",
+          "lightSvgSha256": "cf19b4e24684f13863dab43e8f760347fd0b6335fcca601905187fb604942441"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-conversation-state",
@@ -1834,14 +1869,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-cache-layer-keys-invalidation-v2.aj.mjs",
-          "sourceSha256": "1d00bebe7de1e7bef0a58d939f85da5fc651895dd11120e15d7409d6764dd4c5",
-          "darkPng": "images/rag-cache-layer-keys-invalidation-v2.dark.png",
-          "lightPng": "images/rag-cache-layer-keys-invalidation-v2.light.png",
+          "source": "images/diagram-sources/rag-cache-layer-keys-invalidation-anim.aj.mjs",
+          "sourceSha256": "2291298d7feac2d6840aee15a3a7d81bf79da98d1c893decb5a144d7e6e6db46",
+          "darkPng": "images/rag-cache-layer-keys-invalidation-anim.dark.png",
+          "lightPng": "images/rag-cache-layer-keys-invalidation-anim.light.png",
           "darkSha256": "edd3ca232bdf06f4e24117f051c9756b53bf0ebba93409bf06fcb39279c5dfe3",
-          "lightSha256": "c562554820c27921f11cd1bcc1c803e28e6a03372fca997d0baa81ebdc1cb0a6"
+          "lightSha256": "c562554820c27921f11cd1bcc1c803e28e6a03372fca997d0baa81ebdc1cb0a6",
+          "darkSvg": "images/rag-cache-layer-keys-invalidation-anim.dark.svg",
+          "lightSvg": "images/rag-cache-layer-keys-invalidation-anim.light.svg",
+          "darkSvgSha256": "aa662cb13b7f0c6c672a78adba5d2a69c82b835e8805eaf175b3e9de811f8396",
+          "lightSvgSha256": "8c65457c36c2427c0e2bd2f5d4cb784f27fe453711ff5807aa775d43d2ee00b1"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "vector-db-selection",
@@ -1890,14 +1930,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-loader-parser-layout-tree-v2.aj.mjs",
-          "sourceSha256": "fce344a4b790a4be260a4b0c76f6827ad52a68bc42b74eb13a029b46de63e514",
-          "darkPng": "images/rag-loader-parser-layout-tree-v2.dark.png",
-          "lightPng": "images/rag-loader-parser-layout-tree-v2.light.png",
+          "source": "images/diagram-sources/rag-loader-parser-layout-tree-anim.aj.mjs",
+          "sourceSha256": "f548f05888e44a0a88abe320f534421e737674c561dae659b2911767628e9abf",
+          "darkPng": "images/rag-loader-parser-layout-tree-anim.dark.png",
+          "lightPng": "images/rag-loader-parser-layout-tree-anim.light.png",
           "darkSha256": "e6d60de53b02a17e198414b0189faa93ffa462034fea65d7f596ac30ace16324",
-          "lightSha256": "787199c21f1cba1869d828f038346c70ff409ead151b0639f5d3fc80be3c7b11"
+          "lightSha256": "787199c21f1cba1869d828f038346c70ff409ead151b0639f5d3fc80be3c7b11",
+          "darkSvg": "images/rag-loader-parser-layout-tree-anim.dark.svg",
+          "lightSvg": "images/rag-loader-parser-layout-tree-anim.light.svg",
+          "darkSvgSha256": "844a305f75fa7705773d6638fed332cea46c5c64ba63b2cb6da3b3482a96f227",
+          "lightSvgSha256": "f807b6c7463e5f1cfb6f790a24aeceb840b7f38b7fcee4e40f21340a62bf94ee"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-routing",
@@ -1918,14 +1963,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-routing-gate-confidence-merge-v2.aj.mjs",
-          "sourceSha256": "768b7e682a631aeaa2620ae3b6952b961572fb47f5581984595cfbd893d6e251",
-          "darkPng": "images/rag-routing-gate-confidence-merge-v2.dark.png",
-          "lightPng": "images/rag-routing-gate-confidence-merge-v2.light.png",
+          "source": "images/diagram-sources/rag-routing-gate-confidence-merge-anim.aj.mjs",
+          "sourceSha256": "0533a88d2978128cef4890225835ded10d4b3f0d464531cc1210fb0ec296d0d3",
+          "darkPng": "images/rag-routing-gate-confidence-merge-anim.dark.png",
+          "lightPng": "images/rag-routing-gate-confidence-merge-anim.light.png",
           "darkSha256": "8eae37f654360a67653cdafe7b739e18ac2028da7bf207d31037ae9578aa4cdc",
-          "lightSha256": "a3f651c446c58b2b2e11076d98a21066f48045647217ebd7e228ac85908a1dd3"
+          "lightSha256": "a3f651c446c58b2b2e11076d98a21066f48045647217ebd7e228ac85908a1dd3",
+          "darkSvg": "images/rag-routing-gate-confidence-merge-anim.dark.svg",
+          "lightSvg": "images/rag-routing-gate-confidence-merge-anim.light.svg",
+          "darkSvgSha256": "8b2affb393dc183702ea53b8b090ce3e7af398b903df69605dcce8fc63eb3b52",
+          "lightSvgSha256": "7ecdb50d5ab9187eb48ef21b144ed19847f496dae4cb0f1ce1e604a10ca7aa56"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-image-retrieval",
@@ -1974,14 +2024,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-query-rewrite-diagnose-guard-v2.aj.mjs",
-          "sourceSha256": "d12c4265bc142fc4199869c1f720c747443129e9c7db73f4c4b416dbf7a7d3be",
-          "darkPng": "images/rag-query-rewrite-diagnose-guard-v2.dark.png",
-          "lightPng": "images/rag-query-rewrite-diagnose-guard-v2.light.png",
+          "source": "images/diagram-sources/rag-query-rewrite-diagnose-guard-anim.aj.mjs",
+          "sourceSha256": "613c3c21aa3a9a6ff3b895b356e7601dfef79f601a27f90a2af548e808edafaa",
+          "darkPng": "images/rag-query-rewrite-diagnose-guard-anim.dark.png",
+          "lightPng": "images/rag-query-rewrite-diagnose-guard-anim.light.png",
           "darkSha256": "7e51f4b0366e03ab5a90079876911e6b0d52547bd2f0d5e2798f3b3c55dd287d",
-          "lightSha256": "6d9f413171f40a028f8d35d3c274ac0d963a97623d107a2231094b0ca8d568e9"
+          "lightSha256": "6d9f413171f40a028f8d35d3c274ac0d963a97623d107a2231094b0ca8d568e9",
+          "darkSvg": "images/rag-query-rewrite-diagnose-guard-anim.dark.svg",
+          "lightSvg": "images/rag-query-rewrite-diagnose-guard-anim.light.svg",
+          "darkSvgSha256": "01d7569e08d9c7c4dec180a2507b6c47187f4bc29daf7529d234c7340ee90de7",
+          "lightSvgSha256": "403cd742f6daf55cc4f6912957f6d2b710f6706cc2fbb11f1b9a3c153fffb4c6"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-latency-cost",
@@ -2002,14 +2057,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-latency-budget-degrade-v2.aj.mjs",
-          "sourceSha256": "4f77410908f36c4c145ec6400ccd88eadc55c76635a59582d5998a764e26fb74",
-          "darkPng": "images/rag-latency-budget-degrade-v2.dark.png",
-          "lightPng": "images/rag-latency-budget-degrade-v2.light.png",
+          "source": "images/diagram-sources/rag-latency-budget-degrade-anim.aj.mjs",
+          "sourceSha256": "7bf8786dc3b0555c790afa1f35a0c2264108c845498747f632ad3bedbb866fe9",
+          "darkPng": "images/rag-latency-budget-degrade-anim.dark.png",
+          "lightPng": "images/rag-latency-budget-degrade-anim.light.png",
           "darkSha256": "f4609195ffffb6a8bbd874938b2f8e0617ab044a6296088d8c51e229e57ecd64",
-          "lightSha256": "2f18137397a9a8de01474830c8d98a584c6ab53f913429b584b52001d68df7e1"
+          "lightSha256": "2f18137397a9a8de01474830c8d98a584c6ab53f913429b584b52001d68df7e1",
+          "darkSvg": "images/rag-latency-budget-degrade-anim.dark.svg",
+          "lightSvg": "images/rag-latency-budget-degrade-anim.light.svg",
+          "darkSvgSha256": "4b4c1bc11e3e6891d5859c01ab90bff58c4ada2420c81161d9c17064a1dfd928",
+          "lightSvgSha256": "8cdd5449dd0ce346988aa1bcf57c4420a547ed41a60a430a67284eb4e3dd53fa"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-testing",
@@ -2104,14 +2164,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-failure-debugging-reverse-chain-v2.aj.mjs",
-          "sourceSha256": "29439f3abcd28e8a147504d13b1bfe906c8f6067afbada2c38d6542e51ef13d5",
-          "darkPng": "images/rag-failure-debugging-reverse-chain-v2.dark.png",
-          "lightPng": "images/rag-failure-debugging-reverse-chain-v2.light.png",
+          "source": "images/diagram-sources/rag-failure-debugging-reverse-chain-anim.aj.mjs",
+          "sourceSha256": "8bfa3063699ea2b48e10ea4c96e32b22c82bf5525f1d13163128a80164532665",
+          "darkPng": "images/rag-failure-debugging-reverse-chain-anim.dark.png",
+          "lightPng": "images/rag-failure-debugging-reverse-chain-anim.light.png",
           "darkSha256": "ccb276162679e10cc5ac894380744d0e456bd19ad690151361ad66bd11ea21c4",
-          "lightSha256": "fa3b038e9495925112e4d94e2488eb6b66765b15d3b6414955f294ce359fe137"
+          "lightSha256": "fa3b038e9495925112e4d94e2488eb6b66765b15d3b6414955f294ce359fe137",
+          "darkSvg": "images/rag-failure-debugging-reverse-chain-anim.dark.svg",
+          "lightSvg": "images/rag-failure-debugging-reverse-chain-anim.light.svg",
+          "darkSvgSha256": "95ea6f73c50218093de5590228e4ecc57b2f572412a82d55e866cba8beddfa76",
+          "lightSvgSha256": "5db17a8d34baec61457144ff7861bb1a281416a1329a6182e02e21af39fec19e"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-code-retrieval",
@@ -2697,14 +2762,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-evaluation-task-trace-result-v2.aj.mjs",
-          "sourceSha256": "5c388f9a8fc72c05014c7aa288e24b525e74eea659751a8d995f6889dbe21513",
-          "darkPng": "images/agent-evaluation-task-trace-result-v2.dark.png",
-          "lightPng": "images/agent-evaluation-task-trace-result-v2.light.png",
+          "source": "images/diagram-sources/agent-evaluation-task-trace-result-anim.aj.mjs",
+          "sourceSha256": "ac2fc958e0fa0532be11ec1a0dd05ea9ff126e1955c7f80f8b4ad1b13302262d",
+          "darkPng": "images/agent-evaluation-task-trace-result-anim.dark.png",
+          "lightPng": "images/agent-evaluation-task-trace-result-anim.light.png",
           "darkSha256": "e26e7b16c9c5fd520409cd20363c5008ed527750dc5a6ff1edeece7e4c5d7831",
-          "lightSha256": "30df6d98deca13b664b67aca449f01f2e6d8c747aa7be68b18e015e3df9fd111"
+          "lightSha256": "30df6d98deca13b664b67aca449f01f2e6d8c747aa7be68b18e015e3df9fd111",
+          "darkSvg": "images/agent-evaluation-task-trace-result-anim.dark.svg",
+          "lightSvg": "images/agent-evaluation-task-trace-result-anim.light.svg",
+          "darkSvgSha256": "db409878ffbd302e1bd2e30ec31636eecdb60d2dd18e2ae4499c3abfdeb9e12e",
+          "lightSvgSha256": "d3c9d4205661b3d55ffd740ef0ceac698ac9511c0c19fc17e6fa69662cbfd2c9"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-subagents",
@@ -2753,14 +2823,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-event-driven-envelope-consumer-dlq-v2.aj.mjs",
-          "sourceSha256": "87df16026b04a3d4c26a1d2ba2a2c5f87f942d869923991b5f6d082cc855471e",
-          "darkPng": "images/agent-event-driven-envelope-consumer-dlq-v2.dark.png",
-          "lightPng": "images/agent-event-driven-envelope-consumer-dlq-v2.light.png",
+          "source": "images/diagram-sources/agent-event-driven-envelope-consumer-dlq-anim.aj.mjs",
+          "sourceSha256": "a0454e97f6f5ed5b57ebefa59b3cd1f9341f86fa01976ea5a568972c82ba424d",
+          "darkPng": "images/agent-event-driven-envelope-consumer-dlq-anim.dark.png",
+          "lightPng": "images/agent-event-driven-envelope-consumer-dlq-anim.light.png",
           "darkSha256": "2ea11366ced7ea4b4f8a7c4e1b52f5c905fca44d7f6213f26ebbd4ee33e1fca1",
-          "lightSha256": "600e6f0988d2c30552a4def7eb0c051f88745ea8f6640b142b7bc0aaa9359d05"
+          "lightSha256": "600e6f0988d2c30552a4def7eb0c051f88745ea8f6640b142b7bc0aaa9359d05",
+          "darkSvg": "images/agent-event-driven-envelope-consumer-dlq-anim.dark.svg",
+          "lightSvg": "images/agent-event-driven-envelope-consumer-dlq-anim.light.svg",
+          "darkSvgSha256": "b45212d6b34ed869a4cbb41bced3f2555ef3a607e59f47807d194fb9d776ebfa",
+          "lightSvgSha256": "6629fab01486aa08501b9b7f841205b1bbd05702a05708b188ee7ce65fedfb78"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-memory-forgetting",
@@ -3117,14 +3192,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-permission-model-capability-approval-v2.aj.mjs",
-          "sourceSha256": "d7f6fba6a084ec7d8ac7472d7d43b77dbde0fd01015829760f8a3b2e6f99c7ac",
-          "darkPng": "images/agent-permission-model-capability-approval-v2.dark.png",
-          "lightPng": "images/agent-permission-model-capability-approval-v2.light.png",
+          "source": "images/diagram-sources/agent-permission-model-capability-approval-anim.aj.mjs",
+          "sourceSha256": "20d5a940fc91ad6f6a736571ee1c70ba46dcb49e728da79e70e5b96ff2607f74",
+          "darkPng": "images/agent-permission-model-capability-approval-anim.dark.png",
+          "lightPng": "images/agent-permission-model-capability-approval-anim.light.png",
           "darkSha256": "131285da27f84e5f044c39afd178ff683a05b0b6bb0776aa5b508fd0494b88ba",
-          "lightSha256": "bbcc7105ce29b7140c10ddf4395f3febe2b35eb4d6cc4c13eaaf431d538c2e0e"
+          "lightSha256": "bbcc7105ce29b7140c10ddf4395f3febe2b35eb4d6cc4c13eaaf431d538c2e0e",
+          "darkSvg": "images/agent-permission-model-capability-approval-anim.dark.svg",
+          "lightSvg": "images/agent-permission-model-capability-approval-anim.light.svg",
+          "darkSvgSha256": "ee7c9a68f6a0bd865b1fc406b15a32a9658e8b705c88b48cdeb26d123c43800f",
+          "lightSvgSha256": "24b021ea803ede451e66ce9dff556bb93fb846d08ebb2e466486e82fb9477d11"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-failure-recovery",
@@ -3145,14 +3225,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-failure-recovery-classify-verify-v3.aj.mjs",
-          "sourceSha256": "bcd83e31d573d96b87aa42ad4b9adede713c5389c90db2fd652df2c577468e4a",
-          "darkPng": "images/agent-failure-recovery-classify-verify-v3.dark.png",
-          "lightPng": "images/agent-failure-recovery-classify-verify-v3.light.png",
+          "source": "images/diagram-sources/agent-failure-recovery-classify-verify-anim.aj.mjs",
+          "sourceSha256": "ea42873fbbb62a955fed171ee8c907f4ebbea6b9669c5fe8356ce5388bdb81ef",
+          "darkPng": "images/agent-failure-recovery-classify-verify-anim.dark.png",
+          "lightPng": "images/agent-failure-recovery-classify-verify-anim.light.png",
           "darkSha256": "b2735f5c1da95a12b4ad3d58293fa1d8e04e20c75c275250fb9eceb5f003c421",
-          "lightSha256": "ed3712459d8eb78f099c5a4db82f3fc5ca8c5f3c13bb763187aee01159cf4e3a"
+          "lightSha256": "ed3712459d8eb78f099c5a4db82f3fc5ca8c5f3c13bb763187aee01159cf4e3a",
+          "darkSvg": "images/agent-failure-recovery-classify-verify-anim.dark.svg",
+          "lightSvg": "images/agent-failure-recovery-classify-verify-anim.light.svg",
+          "darkSvgSha256": "7bd61b0859d6f4c037fcab805ed656abc8eb29f28a274a15f9c48bb046251d01",
+          "lightSvgSha256": "64368dff0f75b061bdb9984f88fe8eb93fc8bb16c5f0911756ba7ae0b4bf373b"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-quality-gates",
@@ -3173,14 +3258,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-quality-gates-evidence-ladder-v2.aj.mjs",
-          "sourceSha256": "a7f512313bb5a8e5e75c7bc0ead26180d84d483bcf343ae8d057869ee0140695",
-          "darkPng": "images/agent-quality-gates-evidence-ladder-v2.dark.png",
-          "lightPng": "images/agent-quality-gates-evidence-ladder-v2.light.png",
+          "source": "images/diagram-sources/agent-quality-gates-evidence-ladder-anim.aj.mjs",
+          "sourceSha256": "9b3231c37b74cb823eee013a08a28183d7b73c50c7a59344f98ad0598a21826e",
+          "darkPng": "images/agent-quality-gates-evidence-ladder-anim.dark.png",
+          "lightPng": "images/agent-quality-gates-evidence-ladder-anim.light.png",
           "darkSha256": "9e9ccb87367e00253ee4e2061b8f44e930258f40f6bd913c4cebd241b94479d4",
-          "lightSha256": "b5a3dc0a835c37f1454f6c135e664e5c7fdd0a827174e052c3fcbd71ebc62c01"
+          "lightSha256": "b5a3dc0a835c37f1454f6c135e664e5c7fdd0a827174e052c3fcbd71ebc62c01",
+          "darkSvg": "images/agent-quality-gates-evidence-ladder-anim.dark.svg",
+          "lightSvg": "images/agent-quality-gates-evidence-ladder-anim.light.svg",
+          "darkSvgSha256": "8087e5fe718437d0fcbc12be0418a5c722835578c87b997598620b130cd01677",
+          "lightSvgSha256": "aed9eb959d93c4359f003decdf33818b309efa38e91e8f70342cfb4ac00dead3"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-debugging",
@@ -3201,14 +3291,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-debugging-freeze-replay-regress-v2.aj.mjs",
-          "sourceSha256": "38a46b9cb242c8a7e28a600f55828b04990f05bbaceaa04bdef6aad0d1b16525",
-          "darkPng": "images/agent-debugging-freeze-replay-regress-v2.dark.png",
-          "lightPng": "images/agent-debugging-freeze-replay-regress-v2.light.png",
+          "source": "images/diagram-sources/agent-debugging-freeze-replay-regress-anim.aj.mjs",
+          "sourceSha256": "20f387852924ed43126e4a49c403ecb3ea68e79af44bf7a6dc22f9e77d7341ae",
+          "darkPng": "images/agent-debugging-freeze-replay-regress-anim.dark.png",
+          "lightPng": "images/agent-debugging-freeze-replay-regress-anim.light.png",
           "darkSha256": "a3a1df4bad28a54471e9f60d5aa68ae2b441d7862d0f676a8cd0283066b97200",
-          "lightSha256": "2e582f8518040ec750f88cba3f72c4c1d032e559ee116bef0823a174efa4d5e9"
+          "lightSha256": "2e582f8518040ec750f88cba3f72c4c1d032e559ee116bef0823a174efa4d5e9",
+          "darkSvg": "images/agent-debugging-freeze-replay-regress-anim.dark.svg",
+          "lightSvg": "images/agent-debugging-freeze-replay-regress-anim.light.svg",
+          "darkSvgSha256": "71c6e9245f71846ab89e5aa53bafd8dd4099b93b33d41077c6ca6d7e8b67fb00",
+          "lightSvgSha256": "cd09baf61f7c56ce8037412b8fa32c3b557496e26605bf03592b6d9b2b26cb48"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-identity-auth",
@@ -3229,12 +3324,16 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-identity-auth-token-exchange-v3.aj.mjs",
-          "sourceSha256": "9b30f1f56deb74469c481350bf02cffce39ad0f5f0c5bfa09cacf233b25ce995",
-          "darkPng": "images/agent-identity-auth-token-exchange-v3.dark.png",
-          "lightPng": "images/agent-identity-auth-token-exchange-v3.light.png",
+          "source": "images/diagram-sources/agent-identity-auth-token-exchange-anim.aj.mjs",
+          "sourceSha256": "b019e9fc7d98467821ed9e1cb0a0b922129c4c1dc41d1791b489bb5cb315d1ef",
+          "darkPng": "images/agent-identity-auth-token-exchange-anim.dark.png",
+          "lightPng": "images/agent-identity-auth-token-exchange-anim.light.png",
           "darkSha256": "92846837080444c8c349b89e29800402bf440114ee1e6cc0bfbb33e24cc93953",
-          "lightSha256": "8ecde559e7bf1362e71baa8e883e7fc3fd4d6c09222d5ad08b73f259cac3c135"
+          "lightSha256": "8ecde559e7bf1362e71baa8e883e7fc3fd4d6c09222d5ad08b73f259cac3c135",
+          "darkSvg": "images/agent-identity-auth-token-exchange-anim.dark.svg",
+          "lightSvg": "images/agent-identity-auth-token-exchange-anim.light.svg",
+          "darkSvgSha256": "e0efec2a4f6579fca9810ec01c5479321fa7774108b0bfb2acc46d987c9c6744",
+          "lightSvgSha256": "874f7c54fffdea10ab3c9b2e6b4443b9dedfd928553433aef2a6fe48a20b9e55"
         }
       ],
       "followUps": [
@@ -3242,7 +3341,8 @@
           "batchId": "aj-diagrams-pr131-followups",
           "note": "按 #131 独立审核的非阻塞意见修图，换新版本名，不覆盖已发布图片"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-benchmark",
@@ -3297,14 +3397,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-feedback-case-eval-canary-v2.aj.mjs",
-          "sourceSha256": "a8e4573103a50a6a5320c98783182aa698fff25390cbd3f437dfd910c06b7ed6",
-          "darkPng": "images/agent-feedback-case-eval-canary-v2.dark.png",
-          "lightPng": "images/agent-feedback-case-eval-canary-v2.light.png",
+          "source": "images/diagram-sources/agent-feedback-case-eval-canary-anim.aj.mjs",
+          "sourceSha256": "4d9b81f1d8dbbe542ab364056769ed933805002bb262b3a909042ae9cf5a9a16",
+          "darkPng": "images/agent-feedback-case-eval-canary-anim.dark.png",
+          "lightPng": "images/agent-feedback-case-eval-canary-anim.light.png",
           "darkSha256": "7b094a790ab3522f18e04f877a51904552f405c8bb7c5b8b13ab86cc483558dd",
-          "lightSha256": "f80f07f98055720b400e619757a1fdafb5799d143d4c293e8a5c54952c616205"
+          "lightSha256": "f80f07f98055720b400e619757a1fdafb5799d143d4c293e8a5c54952c616205",
+          "darkSvg": "images/agent-feedback-case-eval-canary-anim.dark.svg",
+          "lightSvg": "images/agent-feedback-case-eval-canary-anim.light.svg",
+          "darkSvgSha256": "7dd535cc2dcb3196e761a35ba6ff8d093cd748a9d15535224624c9c30122e8a6",
+          "lightSvgSha256": "7b094f2cf934ea239e8e3f7991a61fe492caa58943cb6909ad8230b413bdf3ab"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-cache",
@@ -3329,14 +3434,19 @@
       "resumeExistingDiagramMigration": false,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-cache-layered-keys-v2.aj.mjs",
-          "sourceSha256": "dfca99a83d51b5671388d47afeb77a827ed4de32878887f44426b6c81647eb95",
-          "darkPng": "images/agent-cache-layered-keys-v2.dark.png",
-          "lightPng": "images/agent-cache-layered-keys-v2.light.png",
+          "source": "images/diagram-sources/agent-cache-layered-keys-anim.aj.mjs",
+          "sourceSha256": "a7f90b6a1dbd24257ccdbe636176d14246a820ec24b82c586ffdc256fa73f1ee",
+          "darkPng": "images/agent-cache-layered-keys-anim.dark.png",
+          "lightPng": "images/agent-cache-layered-keys-anim.light.png",
           "darkSha256": "94c48e25c55618a0d6c98808ddf41770cfbabf6b66f9b7307ab556a91aa1d9a2",
-          "lightSha256": "9ce06293e83fd19d3f58bb81dff113252a5b94f01935fdfca46666dda66f41bd"
+          "lightSha256": "9ce06293e83fd19d3f58bb81dff113252a5b94f01935fdfca46666dda66f41bd",
+          "darkSvg": "images/agent-cache-layered-keys-anim.dark.svg",
+          "lightSvg": "images/agent-cache-layered-keys-anim.light.svg",
+          "darkSvgSha256": "f1c701e3aa1537e27a0abe983027f24e447edd1cb7a5b2445676b88766e97356",
+          "lightSvgSha256": "6e1458c774e29fffdd6f6d0a24e4a4b91c47e33d13b5729d69482a02171181d4"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-concurrency",
@@ -3423,14 +3533,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-secrets-management-runtime-lifecycle-v2.aj.mjs",
-          "sourceSha256": "bfb3ff7125e40f8ade6c9b301ca22ec1397c28969fe49c12f786c9ea026f2cf3",
-          "darkPng": "images/agent-secrets-management-runtime-lifecycle-v2.dark.png",
-          "lightPng": "images/agent-secrets-management-runtime-lifecycle-v2.light.png",
+          "source": "images/diagram-sources/agent-secrets-management-runtime-lifecycle-anim.aj.mjs",
+          "sourceSha256": "de6f3cf642fa67e1065a990b3688850c268da9914932cc749a3d83d5980120db",
+          "darkPng": "images/agent-secrets-management-runtime-lifecycle-anim.dark.png",
+          "lightPng": "images/agent-secrets-management-runtime-lifecycle-anim.light.png",
           "darkSha256": "45f60414bc67522cac7290eafc0b14b6f824a60834b14e156a8507a553a05f9d",
-          "lightSha256": "48d5b98a7271640d39533075fb3b42d43c543e0398b5afc45a306a03cb1ddf93"
+          "lightSha256": "48d5b98a7271640d39533075fb3b42d43c543e0398b5afc45a306a03cb1ddf93",
+          "darkSvg": "images/agent-secrets-management-runtime-lifecycle-anim.dark.svg",
+          "lightSvg": "images/agent-secrets-management-runtime-lifecycle-anim.light.svg",
+          "darkSvgSha256": "90630e966e7db6f7f16f42f3d274028191f2c7a04e84da8003c66bfac5b2c9f6",
+          "lightSvgSha256": "669a02966722a5fd69678f507ce27617bd4a7d0ccf8e6ea58f2ecc2d80d9ed53"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "ai-observability",
@@ -3556,14 +3671,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/prompt-injection-defense-boundary-v4.aj.mjs",
-          "sourceSha256": "617ff9fc193800a97dddadc0891a09aca3a59127d6b78ee23335677b255bc4ca",
-          "darkPng": "images/prompt-injection-defense-boundary-v4.dark.png",
-          "lightPng": "images/prompt-injection-defense-boundary-v4.light.png",
+          "source": "images/diagram-sources/prompt-injection-defense-boundary-anim.aj.mjs",
+          "sourceSha256": "ddf98375383df765bb58204f9fcbaedffa8a9dcfa72305dde6f82783fe3109fb",
+          "darkPng": "images/prompt-injection-defense-boundary-anim.dark.png",
+          "lightPng": "images/prompt-injection-defense-boundary-anim.light.png",
           "darkSha256": "40185435f9b16e11fb58dda3d5ca680fda0e2ee03deee3763909c165d5c95836",
-          "lightSha256": "b949885284b39dcb3e6cdbf08037248b3c492f6eccb02a71e94f3d092a979f04"
+          "lightSha256": "b949885284b39dcb3e6cdbf08037248b3c492f6eccb02a71e94f3d092a979f04",
+          "darkSvg": "images/prompt-injection-defense-boundary-anim.dark.svg",
+          "lightSvg": "images/prompt-injection-defense-boundary-anim.light.svg",
+          "darkSvgSha256": "1397b114118abf52b00eea4e541895c8dd7a4a75a53e51d479d9ddaae0ab316b",
+          "lightSvgSha256": "a559f51778e7193d37b69932cb52ae7a596910036d0831cc8d6cda9ca42dbe05"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-cost-optimize",
@@ -3645,14 +3765,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-guardrails-five-boundaries-v2.aj.mjs",
-          "sourceSha256": "0e133cf49687a7bff3019d2a112d3707e30a2345968b27b86df232730cce2d0d",
-          "darkPng": "images/agent-guardrails-five-boundaries-v2.dark.png",
-          "lightPng": "images/agent-guardrails-five-boundaries-v2.light.png",
+          "source": "images/diagram-sources/agent-guardrails-five-boundaries-anim.aj.mjs",
+          "sourceSha256": "c85d426dbe050bd91c4b9fcfe14c815a6f29db7e922cdd2a65f5fb257f3b7b48",
+          "darkPng": "images/agent-guardrails-five-boundaries-anim.dark.png",
+          "lightPng": "images/agent-guardrails-five-boundaries-anim.light.png",
           "darkSha256": "46740cf22e7549f74f45b08b1ae5e09f1178b8b1a1055f927b92abb59bc7e9e8",
-          "lightSha256": "eb711ab781cb4817106407d95b6c4f964c02dd6e5f8124aa7e30a2cf9cac48d5"
+          "lightSha256": "eb711ab781cb4817106407d95b6c4f964c02dd6e5f8124aa7e30a2cf9cac48d5",
+          "darkSvg": "images/agent-guardrails-five-boundaries-anim.dark.svg",
+          "lightSvg": "images/agent-guardrails-five-boundaries-anim.light.svg",
+          "darkSvgSha256": "3a57648fb63043b6657e2c7ca709e55deb06304165e06ed139861b7c29b22a5d",
+          "lightSvgSha256": "b044f1bb6324052a9ed878576bdc810a7409ca9d467112621fc7f7d7c42e55e1"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-canary-release",
@@ -3757,14 +3882,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-model-fallback-decision-v2.aj.mjs",
-          "sourceSha256": "6684ca08488e2cb550d90bdfb57067f8f5ae166874ef19113f3c47c4cdf36132",
-          "darkPng": "images/agent-model-fallback-decision-v2.dark.png",
-          "lightPng": "images/agent-model-fallback-decision-v2.light.png",
+          "source": "images/diagram-sources/agent-model-fallback-decision-anim.aj.mjs",
+          "sourceSha256": "805ae9aeb3df574fe33cc1f101385b216fe93570840483a1868c514c3e4444cf",
+          "darkPng": "images/agent-model-fallback-decision-anim.dark.png",
+          "lightPng": "images/agent-model-fallback-decision-anim.light.png",
           "darkSha256": "3f655e6630d9e972111bcff3fc5eec1ed75259d9926eca3b3f911976797685a0",
-          "lightSha256": "f59c1dec216de2b77f669569d36b03033f733b2d61a17d110cefd535e1081518"
+          "lightSha256": "f59c1dec216de2b77f669569d36b03033f733b2d61a17d110cefd535e1081518",
+          "darkSvg": "images/agent-model-fallback-decision-anim.dark.svg",
+          "lightSvg": "images/agent-model-fallback-decision-anim.light.svg",
+          "darkSvgSha256": "a94ce4d3e37dbcfdb98662aa216e9edd886b8d6cc4d5e2d96500fbdb0fd90ff2",
+          "lightSvgSha256": "af7dc8eee53e53a274ecd54169289b0db8925e1eb06b8afb3b594471beec27e8"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-data-privacy",
@@ -3873,14 +4003,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-deployment-bundle-rollout-v3.aj.mjs",
-          "sourceSha256": "b86878d1e51286ac80b5137fd97d95ef5452b5f8fd1dc2ee2434ec01d7aeac6a",
-          "darkPng": "images/agent-deployment-bundle-rollout-v3.dark.png",
-          "lightPng": "images/agent-deployment-bundle-rollout-v3.light.png",
+          "source": "images/diagram-sources/agent-deployment-bundle-rollout-anim.aj.mjs",
+          "sourceSha256": "57cdbc1a4ebdcf8a93c80d016404c8158a7a220b21df88c456daad196508eff9",
+          "darkPng": "images/agent-deployment-bundle-rollout-anim.dark.png",
+          "lightPng": "images/agent-deployment-bundle-rollout-anim.light.png",
           "darkSha256": "2b9d7b8fbbc547fcda173a3bde2158c38c92981100117b27c6c2828ae6b5587b",
-          "lightSha256": "5b6d8cbb47afbbce660064563003a7e6ecdfb44f63a8cd3c134242a003d285a6"
+          "lightSha256": "5b6d8cbb47afbbce660064563003a7e6ecdfb44f63a8cd3c134242a003d285a6",
+          "darkSvg": "images/agent-deployment-bundle-rollout-anim.dark.svg",
+          "lightSvg": "images/agent-deployment-bundle-rollout-anim.light.svg",
+          "darkSvgSha256": "c3adb6baaf4a37406937dd2ace0e610cbfa38201e273470695bf4fde24418bbe",
+          "lightSvgSha256": "05baba509f7a5051b40c92f3efff8f5e736ef2f15afb2055c56bd8b34ba9db40"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-prompt-regression",
@@ -3933,14 +4068,19 @@
       "resumeExistingDiagramMigration": false,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-api-gateway-pipeline-v3.aj.mjs",
-          "sourceSha256": "85edcfe48c33c8df80ee22a3f93b0e105f31f788febfb018ac9f878263abbf5a",
-          "darkPng": "images/agent-api-gateway-pipeline-v3.dark.png",
-          "lightPng": "images/agent-api-gateway-pipeline-v3.light.png",
+          "source": "images/diagram-sources/agent-api-gateway-pipeline-anim.aj.mjs",
+          "sourceSha256": "ef75258d22ee0da5dbff41dff019d8290233e567da4d291225f65df6e4b10788",
+          "darkPng": "images/agent-api-gateway-pipeline-anim.dark.png",
+          "lightPng": "images/agent-api-gateway-pipeline-anim.light.png",
           "darkSha256": "8ede78dc1897c1bad0281fa0ded9906d5be264a46e1bc68be98c2557bffda3d2",
-          "lightSha256": "810b818dec305ffa9b37c72f359db09a7318eacaec327ef604c7318cb6652816"
+          "lightSha256": "810b818dec305ffa9b37c72f359db09a7318eacaec327ef604c7318cb6652816",
+          "darkSvg": "images/agent-api-gateway-pipeline-anim.dark.svg",
+          "lightSvg": "images/agent-api-gateway-pipeline-anim.light.svg",
+          "darkSvgSha256": "e48d9e1f7784aa62c8feb78eef72e75ddf5df52d4e3ac7ab3a82ccae6797d7c7",
+          "lightSvgSha256": "f75e1d6532ffe06e5dae465f3040d894ce8919c3ff125a18fbf1995296f8e48d"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-ab-testing",
@@ -5123,14 +5263,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/object-storage-presigned-upload-v2.aj.mjs",
-          "sourceSha256": "b95be83fa4f74df2e97ea0ac61411896ba2efe3881c1ae0d150e0ba50e998852",
-          "darkPng": "images/object-storage-presigned-upload-v2.dark.png",
-          "lightPng": "images/object-storage-presigned-upload-v2.light.png",
+          "source": "images/diagram-sources/object-storage-presigned-upload-anim.aj.mjs",
+          "sourceSha256": "e9cdf8c6e4ab721949ea0b59ea7d9afa9994b2cb05a86decf1252f705d56a9d9",
+          "darkPng": "images/object-storage-presigned-upload-anim.dark.png",
+          "lightPng": "images/object-storage-presigned-upload-anim.light.png",
           "darkSha256": "49b241868c4d7832d44cbf3ebbf3ff53d3aef4cb10ee8415ece55bbefcb84ba7",
-          "lightSha256": "bada2b196a6c4ff82ad8b707b541c62ad777aa0a1488f19ffdc1d8d6a734fc4e"
+          "lightSha256": "bada2b196a6c4ff82ad8b707b541c62ad777aa0a1488f19ffdc1d8d6a734fc4e",
+          "darkSvg": "images/object-storage-presigned-upload-anim.dark.svg",
+          "lightSvg": "images/object-storage-presigned-upload-anim.light.svg",
+          "darkSvgSha256": "7ba48182026ca6dec1800cc78a1691da5584d99f421fc4897e6790db1623ed29",
+          "lightSvgSha256": "bc0c89e85ad1a4a6331e438aea2c140322be606545502d42ff25260fdc4f4f95"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "database-migration",
@@ -5253,12 +5398,16 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/jwt-validation-trust-boundary-v3.aj.mjs",
-          "sourceSha256": "945e70e3a2ba9cb68cd46df5cdf7465e04bff4b9a4ad0326d0ec9c4cf08e35de",
-          "darkPng": "images/jwt-validation-trust-boundary-v3.dark.png",
-          "lightPng": "images/jwt-validation-trust-boundary-v3.light.png",
+          "source": "images/diagram-sources/jwt-validation-trust-boundary-anim.aj.mjs",
+          "sourceSha256": "44bc0e4fa57af96160b601259c8896bd9a28e82f601f4cdf53e8b8844dcd6546",
+          "darkPng": "images/jwt-validation-trust-boundary-anim.dark.png",
+          "lightPng": "images/jwt-validation-trust-boundary-anim.light.png",
           "darkSha256": "32963ae1615d5f163e1a817e4e764919ec039b37cfedfa7373de42e0fea1dcd6",
-          "lightSha256": "462ded0037e38780531479e6fc0c07c1891905d43899b11e1efff09ae0ab5054"
+          "lightSha256": "462ded0037e38780531479e6fc0c07c1891905d43899b11e1efff09ae0ab5054",
+          "darkSvg": "images/jwt-validation-trust-boundary-anim.dark.svg",
+          "lightSvg": "images/jwt-validation-trust-boundary-anim.light.svg",
+          "darkSvgSha256": "73b842a77e1491e82bcb574135be6ca1dada7a3b921b95d248ac849e92feaa19",
+          "lightSvgSha256": "c78acbec860f34991a697a147f0e058b4b48286b828ec5f382526d7ef49d3371"
         }
       ],
       "followUps": [
@@ -5266,7 +5415,8 @@
           "batchId": "aj-diagrams-pr131-followups",
           "note": "按 #131 独立审核的非阻塞意见修图，换新版本名，不覆盖已发布图片"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rate-limit-circuit",
@@ -5320,14 +5470,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/observability-signals-correlate-alert-v2.aj.mjs",
-          "sourceSha256": "12102068eb4448b496204a6d4240b2f222db08e53d7895627624a023070e75b5",
-          "darkPng": "images/observability-signals-correlate-alert-v2.dark.png",
-          "lightPng": "images/observability-signals-correlate-alert-v2.light.png",
+          "source": "images/diagram-sources/observability-signals-correlate-alert-anim.aj.mjs",
+          "sourceSha256": "42eef653cb15e45aab03c9719010157dd01d733de2f158d7c37f96440053a109",
+          "darkPng": "images/observability-signals-correlate-alert-anim.dark.png",
+          "lightPng": "images/observability-signals-correlate-alert-anim.light.png",
           "darkSha256": "7b250fbe1ef5284f18385919f09de2f6ef1a991782b1e22007803c2ad1e192ef",
-          "lightSha256": "64fe4568b236e0fb82484871b8fb0318c7ce7013bed753e28d932cf466249bd8"
+          "lightSha256": "64fe4568b236e0fb82484871b8fb0318c7ce7013bed753e28d932cf466249bd8",
+          "darkSvg": "images/observability-signals-correlate-alert-anim.dark.svg",
+          "lightSvg": "images/observability-signals-correlate-alert-anim.light.svg",
+          "darkSvgSha256": "61927d92a08c31971a57c9c491c8f08f86590319e3a5bc87b8b72166ce84a35a",
+          "lightSvgSha256": "6a1da7c43f4cbba18df01046b6bf6e23c7f00dea2d5f947443954ae0c61aec38"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "oauth2",
@@ -6015,14 +6170,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/vector-database-internals-filter-index-consistency-v2.aj.mjs",
-          "sourceSha256": "81daec541282477d312a1ef24d60daae85c1055e3f213fa9c5b29ab932764324",
-          "darkPng": "images/vector-database-internals-filter-index-consistency-v2.dark.png",
-          "lightPng": "images/vector-database-internals-filter-index-consistency-v2.light.png",
+          "source": "images/diagram-sources/vector-database-internals-filter-index-consistency-anim.aj.mjs",
+          "sourceSha256": "0deaf19a10edb446a8962ea0f3a099f57371a1ca6cd7f3619654f4e129c80505",
+          "darkPng": "images/vector-database-internals-filter-index-consistency-anim.dark.png",
+          "lightPng": "images/vector-database-internals-filter-index-consistency-anim.light.png",
           "darkSha256": "6dc996a2a13e1760da2a8a09212ac4286c887248e3e137fd6d7104d9224d2831",
-          "lightSha256": "6c5ce3afe3b1f2695651be04cc8abbcef86c157b555616b75302b0ac032d4c3a"
+          "lightSha256": "6c5ce3afe3b1f2695651be04cc8abbcef86c157b555616b75302b0ac032d4c3a",
+          "darkSvg": "images/vector-database-internals-filter-index-consistency-anim.dark.svg",
+          "lightSvg": "images/vector-database-internals-filter-index-consistency-anim.light.svg",
+          "darkSvgSha256": "34a1ef1fd28dde6ab070dea8756d64f7ccc6aa90828b9ff612ec4929f753ddf4",
+          "lightSvgSha256": "10084337f4e821d9f9f343e8513caac29e32daeb33b63f7e67eb977e1de73645"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "ann-hnsw",
@@ -7822,12 +7982,16 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-markdown-code-ui-safe-render-pipeline-v3.aj.mjs",
-          "sourceSha256": "b46e781058816ed28efce25f321f4a1724b7151835724e9e10d5a0b682bb1bcb",
-          "darkPng": "images/agent-markdown-code-ui-safe-render-pipeline-v3.dark.png",
-          "lightPng": "images/agent-markdown-code-ui-safe-render-pipeline-v3.light.png",
+          "source": "images/diagram-sources/agent-markdown-code-ui-safe-render-pipeline-anim.aj.mjs",
+          "sourceSha256": "efbfb653a83872449d500cd7e12e70ff6a18aa2344a7144ac5038f3bf590b06b",
+          "darkPng": "images/agent-markdown-code-ui-safe-render-pipeline-anim.dark.png",
+          "lightPng": "images/agent-markdown-code-ui-safe-render-pipeline-anim.light.png",
           "darkSha256": "1d26683f76a78b24b7e02a748e9ba846e3be0c7ea9e44234b6ec43b735d1755a",
-          "lightSha256": "e33f35d26ea582e9ed4dd5b59466bb0e87ef1b47165ccbba7455954f82f11467"
+          "lightSha256": "e33f35d26ea582e9ed4dd5b59466bb0e87ef1b47165ccbba7455954f82f11467",
+          "darkSvg": "images/agent-markdown-code-ui-safe-render-pipeline-anim.dark.svg",
+          "lightSvg": "images/agent-markdown-code-ui-safe-render-pipeline-anim.light.svg",
+          "darkSvgSha256": "c81e18c5eaa614397d2b4327da21787faeded282bbc0fc4647a5eb2f8cb462f7",
+          "lightSvgSha256": "7bb32a8e6b51b452484a3eab8b33aa03359cbcc6cde29bd1bf88d92c9e082885"
         }
       ],
       "followUps": [
@@ -7835,7 +7999,8 @@
           "batchId": "aj-diagrams-pr131-followups",
           "note": "按 #131 独立审核的非阻塞意见修图，换新版本名，不覆盖已发布图片"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-chat-ui",
