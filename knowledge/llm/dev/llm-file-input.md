@@ -4,7 +4,7 @@
 
 服务端先验证用户是否有权向目标租户/会话上传，以及业务是否允许该文件类别。不要只在前端限制扩展名。上传接口设置单文件、单请求、用户日配额和并发上限，流式写入隔离区，超过上限立即终止，避免先把整个文件读进内存。
 
-![文件先进入隔离区，经类型、大小、恶意内容与解压检测，再分流解析、保留页级溯源并进入模型](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-file-input-ingestion-pipeline-v1.webp)
+![文件输入的摄入状态机。服务端先验证用户是否有权向目标租户或会话上传，不能只靠前端限制扩展名。状态依次是：发起、上传中、隔离区、检测中，检测不过则拒绝；检测包括真实类型（扩展名、客户端 MIME、魔数都只是部分证据）、大小、恶意内容和解压炸弹。通过后进入解析，解析失败单独标记；解析分两条路径：文本提取（可复制文字的 PDF、文档）和视觉理解（扫描件、图表、版式），都保留页级溯源。之后建立索引、可用，最后按保留期过期或删除。每个文件有自己的 asset_id，记录租户、所有者、存储键、检测类型、哈希和供应商文件引用。同一哈希不一定能跨用户复用，去重会泄露文件是否存在。删除要连带解析文本、索引、缓存和供应商文件引用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-file-input-ingestion-pipeline-v2.dark.png)
 *图：任何解析和模型调用都发生在安全门禁之后；索引、保存期和删除属于同一生命周期。*
 
 [OWASP 文件上传安全清单](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)建议采用允许列表、不要信任 Content-Type、重命名文件、限制大小、隔离存储、权限控制和恶意内容检测等组合防线。没有任何单一检查足够安全。
