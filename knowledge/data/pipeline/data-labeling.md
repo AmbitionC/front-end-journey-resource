@@ -1,5 +1,5 @@
-![数据样本经过标注规范与示例培训后并行分配给两名 annotator；一致结果入库，分歧进入 adjudicator；质量抽样、版本化 guideline、provenance 和隐私审计贯穿](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-labeling-consensus-audit-flow-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是覆盖任务规范、gold examples、多人标注、一致性、分歧裁决、数据表与隐私审计。*
+![数据标注的一致性和审计流程。先写标注规范，包括定义和正反例，并做版本管理；标注员经过培训，用黄金集考核后上岗；每条样本由两人独立标注，互相看不到结果；再做一致性检查，用 Kappa 等指标衡量。一致的结果直接入库，并记录来源和规范版本；有分歧的交给裁决人，裁决后入库。分歧多说明规范不清，要回头修改规范。贯穿全程的还有：质量抽样，把黄金题混进任务持续监控准确率；预标注，模型先标、人只改错，要防止标注员被锚定；隐私审计，包括脱敏、授权和来源可追溯](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-labeling-consensus-audit-flow-v2.dark.png)
+*图：规范和黄金集先行，两人独立标注；一致的直接入库，分歧交给裁决人，分歧多时回头修改规范。*
 
 ---
 

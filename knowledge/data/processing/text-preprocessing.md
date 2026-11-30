@@ -1,5 +1,5 @@
-![原始多语言文本经过编码验证→Unicode normalization→语言感知清洗→sentence/token segmentation→质量抽样；旁边展示过度 lowercasing/去标点造成实体与代码语义丢失](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/text-preprocessing-normalization-tokenization-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是避免在规范化、大小写或标点处理中无意改变语义。*
+![文本预处理管线和过度处理的风险。管线依次是：编码校验，统一为 UTF-8 并修复乱码；Unicode 规范化，比如 NFKC 统一全角半角；清洗，去掉 HTML 标签但保留代码块；分词，中文用 jieba，英文按词；分块，按文档结构或递归切分并带重叠。过度处理会改掉语义：全部转小写，US 变成 us，专名和缩写混淆；去掉标点，代码和版本号 v1.2 变成 v12；去停用词，否定词「不」被去掉，意思反了。每一步之后抽样对照原文和结果，规则要版本化以便回溯](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/text-preprocessing-normalization-tokenization-v2.dark.png)
+*图：编码校验、Unicode 规范化、清洗、分词、分块依次进行；全部小写、去标点、去停用词都可能悄悄改掉语义。*
 
 ---
 

@@ -1,5 +1,5 @@
-![PostgreSQL 查询把 metadata filter 与 vector distance 排序组合；对比 exact scan、HNSW、IVFFlat 三条路径，展示索引候选、过滤、recheck、top-k 与 recall/latency 调参点](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pgvector-filter-ann-query-plan-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是准确说明 exact/approximate search、distance operator、filter 与 recall 调参。*
+![pgvector 带过滤条件的向量查询执行路径。查询用 embedding <=> $1 计算距离，带 WHERE 过滤和 LIMIT k。查询规划器根据过滤选择性和代价估计选路：过滤条件很严或数据量小时走顺序扫描，计算精确距离；有向量索引时走 HNSW，参数 ef_search 越大召回越高；或走 IVFFlat，先选最近的 probes 个簇再扫描。三条路径最后都按距离排序返回前 k 条。两个坑：近似索引先给候选再过滤，过滤很严时候选会被筛光，返回不足 k 条，需要调大 ef_search 或 probes；用 EXPLAIN ANALYZE 核对走的是 Index Scan 还是 Seq Scan，并给过滤列建 B-tree 索引，让规划器估准基数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pgvector-filter-ann-query-plan-v2.dark.png)
+*图：规划器按过滤选择性和代价，在精确顺序扫描、HNSW、IVFFlat 之间选路；近似索引先给候选再过滤，过滤太严可能不足 k 条。*
 
 ---
 
