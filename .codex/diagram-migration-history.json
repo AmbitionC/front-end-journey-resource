@@ -528,7 +528,7 @@
       "label": "在线策略蒸馏（On-Policy Distillation）",
       "articlePath": "knowledge/llm/basics/on-policy-distillation.md",
       "baselineArticleSha256": "0d05e89c2c45b8b98548803e2e99c68cde639fee5f423e1fde9e496f0447a85e",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/on-policy-distillation-student-distribution-v1.png",
@@ -536,10 +536,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch21",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/on-policy-distillation-student-distribution-v2.aj.mjs",
+          "sourceSha256": "01c0415ab01ac58c77452ff791dc7f6cbe8fd1e211d03d8ed10fb26cef379d4e",
+          "darkPng": "images/on-policy-distillation-student-distribution-v2.dark.png",
+          "lightPng": "images/on-policy-distillation-student-distribution-v2.light.png",
+          "darkSha256": "061adfdfcdccbb5e29f583822839fb0f7e1c4cfb3307e352c99984ad2d06b568",
+          "lightSha256": "5770d0d1cfdd8662d222c0cc7f6c4eb1080913427fd87816d06b270c592a6146"
+        }
+      ]
     },
     {
       "key": "prompt-context-compression",
@@ -6530,7 +6540,7 @@
       "label": "用 Python 构建可复现数据报告",
       "articlePath": "knowledge/data/analysis/python-data-report.md",
       "baselineArticleSha256": "669e6bb6a88726a6e8fe0deb21ce10f5207f25a3d20e3f48e731f4d3c372c3ec",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/python-reproducible-report-build-v1.webp",
@@ -6538,10 +6548,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch21",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/python-reproducible-report-build-v2.aj.mjs",
+          "sourceSha256": "ed95d92ee4bcdc6e1936617587fd23c6a9e27b57a3c71795291387adfe5cce7f",
+          "darkPng": "images/python-reproducible-report-build-v2.dark.png",
+          "lightPng": "images/python-reproducible-report-build-v2.light.png",
+          "darkSha256": "1de42526aa35cf0262ba48a06b5e037f1302559d1c5f11e4961eda4396ef1a80",
+          "lightSha256": "ced415cbb6f32810309fb5685411088cf52b2c254b166733e6375de9fa005851"
+        }
+      ]
     },
     {
       "key": "tcp-handshake",
@@ -6897,7 +6917,7 @@
       "label": "C 对象的存储期与生命周期",
       "articlePath": "knowledge/cs/language/c-object-storage-duration.md",
       "baselineArticleSha256": "89d54910e80e2d8d4396f6a90e39f3e9e3cd70ed8254c99a6bd0af7614e7581d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/c-object-storage-duration-lifetime-boundaries-v1.png",
@@ -6905,10 +6925,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch21",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/c-object-storage-duration-lifetime-boundaries-v2.aj.mjs",
+          "sourceSha256": "0c61738b7f8a8384e610f44e23c45d30f65c7878be0d353d4b0d048a60a115c3",
+          "darkPng": "images/c-object-storage-duration-lifetime-boundaries-v2.dark.png",
+          "lightPng": "images/c-object-storage-duration-lifetime-boundaries-v2.light.png",
+          "darkSha256": "c97533529ec727571755961a12afb43e5f675c6603c3aacd20cb6eecc66ce872",
+          "lightSha256": "b5836fd0b066de0b08bb7e680099992d738237c9c0b6a74bffbcd29fc0849c5b"
+        }
+      ]
     },
     {
       "key": "algorithm-hash",
@@ -7281,7 +7311,7 @@
       "label": "向量、矩阵与线性代数直觉",
       "articlePath": "knowledge/cs/algorithm/linear-algebra-ai.md",
       "baselineArticleSha256": "a6f49d734e8fc99e6c16ea0211c10988a0816c30c1157e92c80f4f0ccddb9f7a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/linear-algebra-ai-vector-matrix-transform-v1.webp",
@@ -7289,10 +7319,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch21",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/linear-algebra-ai-vector-matrix-transform-v2.aj.mjs",
+          "sourceSha256": "78615151428479d31375cfcc405714352917b9c2e705dc000333e634d7e8f620",
+          "darkPng": "images/linear-algebra-ai-vector-matrix-transform-v2.dark.png",
+          "lightPng": "images/linear-algebra-ai-vector-matrix-transform-v2.light.png",
+          "darkSha256": "06d4d4f2603291765fbeff0ea27c0be70cc7c3b2979267c2fec8dfe0b773e14b",
+          "lightSha256": "41a36926b73ddb5b93c3123bd03f18de937ad1d933b27819e302a6740c2bb765"
+        }
+      ]
     },
     {
       "key": "event-loop",
@@ -7457,7 +7497,7 @@
       "label": "语义化 HTML 与 Web 可访问性",
       "articlePath": "knowledge/frontend/web/web-semantic-accessibility.md",
       "baselineArticleSha256": "e464a59f1c58079c3480b7642e3322775e11f6ad988c48657b88dbb12aa99c29",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/web-semantic-accessibility-tree-v1.webp",
@@ -7465,17 +7505,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch21",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/web-semantic-accessibility-tree-v2.aj.mjs",
+          "sourceSha256": "e0bea30e08acb41450d9ebe7c9a2db23d614df3f0b464c26793e5a0b6dfb8bde",
+          "darkPng": "images/web-semantic-accessibility-tree-v2.dark.png",
+          "lightPng": "images/web-semantic-accessibility-tree-v2.light.png",
+          "darkSha256": "53107c512e45afe5d71b87246ad584ba739ff8bacac8f7a5d81cae50c23444aa",
+          "lightSha256": "a51457f53dd07ce25ae5d59419f3befed7ef0c6b834caad52226001b6df0a76a"
+        }
+      ]
     },
     {
       "key": "css-script-boundaries",
       "label": "CSS 与脚本执行的边界",
       "articlePath": "knowledge/html-css/css/css-script-boundaries.md",
       "baselineArticleSha256": "3d0402bc8b2c2567020da9be81145dc11b03892c7096f3c0c16c03f4fc2f9c8c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/css-script-boundaries-build-style-js-v1.png",
@@ -7483,10 +7533,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch21",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/css-script-boundaries-build-style-js-v2.aj.mjs",
+          "sourceSha256": "79c6f7a46db8908b1c081fbbaa5dd970d8d494703d61fbaed911f498278bae82",
+          "darkPng": "images/css-script-boundaries-build-style-js-v2.dark.png",
+          "lightPng": "images/css-script-boundaries-build-style-js-v2.light.png",
+          "darkSha256": "666de7f32e46cbc98023af9c034229a7ddf95442af96a37c1fc8d9a202bc823d",
+          "lightSha256": "d2eac884be451eb8a286c1bc545048b9557cdf7e34e68f2e89e6b8e85c9e84d9"
+        }
+      ]
     },
     {
       "key": "type-system",

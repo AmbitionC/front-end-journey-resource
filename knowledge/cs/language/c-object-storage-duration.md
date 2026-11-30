@@ -19,7 +19,7 @@
 
 下面的图只表示一次成功分配的概念时间线。蓝线是局部指针对象，橙线是被分配对象，绿线是独立的静态对象；横向间距不表示实测时长。
 
-![一次调用中，自动指针 p 从进入调用到返回时结束；分配对象从 malloc 成功持续到调用方 free，跨过返回点；静态 count 贯穿程序执行。图表示生命周期，不承诺栈堆布局](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/c-object-storage-duration-lifetime-boundaries-v1.png)
+![C 语言对象生命周期的概念时间线，横向表示程序执行的先后，不表示实测时长，也不承诺栈或堆的布局。静态存储期的 count 贯穿整个程序执行。自动存储期的局部指针 p 只在 make_number 这次调用里存在，从进入调用到返回。分配存储期的对象 *p 从 malloc 成功开始，跨过函数返回点，一直持续到调用方 free。main 里的自动对象 value 接住返回的地址，之后由它负责释放。下方列出四种存储期：自动，从进入块到离开块；静态，贯穿程序执行；线程，_Thread_local，每个线程一份；分配，从成功分配到释放。函数返回只结束局部指针 p，不会释放它指向的分配对象](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/c-object-storage-duration-lifetime-boundaries-v2.dark.png)
 *图：函数返回结束的是该次调用中的局部指针对象，不会因此终止仍由调用方持有的分配对象。释放发生在哪里，由程序的所有权约定决定。*
 
 ## 一个局部指针，为什么能把对象交给调用方

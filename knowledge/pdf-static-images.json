@@ -5670,7 +5670,7 @@
       "id": "python-data-report:mermaid:25",
       "kind": "mermaid",
       "articlePath": "knowledge/data/analysis/python-data-report.md",
-      "articleSha256": "936b862c85400d126a59fe38ebfb162c660a8c9d767d2bb04c0a79d3da8dc648",
+      "articleSha256": "c8b9e15b39f75610c0768fb3d796b2d454c7226b5b9903ee5dd8ded38d47d4dc",
       "line": 25,
       "sourceText": "flowchart LR\n    A[\"原始数据\\nCSV / DB / API\"] --> B[\"数据处理\\npandas\"]\n    B --> C[\"可视化\\nmatplotlib / seaborn\"]\n    C --> D[\"模板渲染\\nJinja2\"]\n    D --> E[\"输出\\nHTML / PDF\"]\n    E --> F[\"分发\\n邮件 / 对象存储 / BI 平台\"]\n",
       "sourceSha256": "9640c7f9c42e6baa6557943def1f5482b56128ab04824c0eda12f4595e721691",

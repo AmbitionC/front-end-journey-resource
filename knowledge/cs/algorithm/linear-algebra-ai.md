@@ -1,6 +1,6 @@
 线性代数为机器学习提供一种统一语言：向量表示对象，点积衡量沿某方向的投影，矩阵表示从一个坐标空间到另一个空间的线性变换。与其把公式当符号操作，不如始终追踪形状、基底和“这个变换对空间做了什么”。
 
-![向量、点积、矩阵变换、基底变化与奇异值分解的几何直觉](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/linear-algebra-ai-vector-matrix-transform-v1.webp)
+![AI 里常用的线性代数直觉。向量是方向加大小，也是特征的坐标；点积是投影长度，归一化后就是余弦相似度；矩阵是线性变换，每一列是一个基向量被送到的位置；矩阵乘法是变换的复合，先做右边的再做左边的。SVD 把任何矩阵拆成三步：V 转置先旋转到输入的主方向，Σ 沿各方向按奇异值缩放，U 再旋转到输出方向。另外三点：特征向量是变换下方向不变的向量；在 AI 里，embedding 相似度、注意力里的 Q 乘 K 转置、LoRA 的低秩分解都是这些概念；数值稳定靠归一化，并避免直接求逆](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/linear-algebra-ai-vector-matrix-transform-v2.dark.png)
 *图：矩阵列给出基向量的去向；复合变换对应矩阵乘法，SVD 把变换拆为旋转、缩放、旋转。*
 
 ## 向量不只是一列数

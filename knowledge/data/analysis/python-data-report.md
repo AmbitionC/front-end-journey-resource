@@ -1,5 +1,5 @@
-![版本化 data+code+environment 进入参数化 notebook/quarto build，依次执行 checks、analysis、figures、tables，输出 HTML/PDF artifact；CI 从空环境重建并比较数据版本与哈希](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-reproducible-report-build-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是参数、数据版本、环境、计算、图表、叙事和导出串成可复现报告构建，而不是手工复制结果。*
+![可复现的数据报告构建。输入都要版本化：数据带版本号或哈希，代码在 Git 提交里，环境由锁文件或容器固定。构建流程依次是：参数，比如日期范围和统计口径；数据检查，行数、空值和口径；分析聚合，用 groupby 和 pivot_table；生成图表和表格，图片转成 Base64 嵌入；模板渲染，用 Jinja2 输出 HTML 或 PDF。CI 从空环境重建报告，比较数据版本和输出哈希；手工报告的问题是复制粘贴数字，改了一处忘了另一处](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-reproducible-report-build-v2.dark.png)
+*图：数据、代码、环境都版本化，再按参数、检查、聚合、图表、模板渲染的顺序构建报告；CI 从空环境重建并比对哈希。*
 
 ---
 
