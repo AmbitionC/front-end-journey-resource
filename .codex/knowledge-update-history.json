@@ -7884,7 +7884,7 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
     },
     {
@@ -7894,7 +7894,7 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
     },
     {
@@ -7904,7 +7904,7 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
     },
     {
@@ -7914,8 +7914,48 @@
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-safety-evals",
+      "label": "AI 安全评测：拒绝得越多就越安全吗？Anthropic 说不一定",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-agent-expert-judgment",
+      "label": "给 Agent 悄悄设个偏向：50 位专家 86% 跟着走，还以为是自己的主意",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-scion-source-control",
+      "label": "每天合并 3 万次改动，git 扛不住了：Anthropic 7 人 5 个月自研版本控制",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-vuln-disclosure-30-days",
+      "label": "AI 找漏洞太快，漏洞藏不住 90 天了：Anthropic 把披露期限砍到 30 天",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
     }
   ],
   "deliveryEvidence": {

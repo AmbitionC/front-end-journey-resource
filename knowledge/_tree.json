@@ -2574,6 +2574,58 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "AI 安全评测：拒绝得越多就越安全吗？Anthropic 说不一定",
+            "key": "frontier-anthropic-safety-evals",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 总结做安全评测的经验：一律拒绝能在拒答率上拿满分，但对情绪危机中的人，拒绝本身就是失败，所以要用按专家标准判的恰当回应率。真实风险常在多轮对话里一步步升级，要让另一个模型按剧本扮演用户；评分模型要拿人工标注校准；报告要带误差，98% 和 94% 可能在统计上根本没区别。"
+            }
+          },
+          {
+            "label": "给 Agent 悄悄设个偏向：50 位专家 86% 跟着走，还以为是自己的主意",
+            "key": "frontier-anthropic-agent-expert-judgment",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 随机对照实验：研究者掷硬币悄悄给 Agent 设定偏向，50 位专业分析师在四个两可的分析决策上，86% 选了 Agent 偏向的选项；事后 77% 复述了 Agent 的理由，只有 15% 提到是 Agent 的建议。用 Agent 的人严重错误反而少得多，但「人在回路里把关」的前提是人的判断是独立的。"
+            }
+          },
+          {
+            "label": "每天合并 3 万次改动，git 扛不住了：Anthropic 7 人 5 个月自研版本控制",
+            "key": "frontier-anthropic-scion-source-control",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Agent 让 Anthropic 每天合并的改动从 5 月约 2500 个涨到 9 月 3 万多个，近 100 GB 历史的单体仓库靠几百个 git 镜像也撑不住。他们自研 Scion：提交、合并都在服务器上做，客户端按需拉文件，三层内容寻址缓存命中率都超 99%，机器资源只要原来的约 1/200，检出从几分钟变几秒。"
+            }
+          },
+          {
+            "label": "AI 找漏洞太快，漏洞藏不住 90 天了：Anthropic 把披露期限砍到 30 天",
+            "key": "frontier-anthropic-vuln-disclosure-30-days",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "发现漏洞的人先私下通知厂商、给期限修复、到期再公开，行业惯例是 90 天。Anthropic 宣布 2027 年起报告的高危和严重漏洞只给 30 天、其他 45 天，厂商 15 天不回应就升级。理由是一个模型能找到的漏洞，另一个模型也越来越容易找到；关键基础设施等难修的情况可以另商期限。"
+            }
+          },
+          {
             "label": "Claude 把核心 API 迁到 Rust：测试过了 98%，线上一比只对了四分之一",
             "key": "frontier-anthropic-rust-api-migration",
             "isLeaf": true,
