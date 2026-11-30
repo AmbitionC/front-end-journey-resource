@@ -1,5 +1,5 @@
-![Embedding 选型漏斗：任务与语言过滤→离线 MTEB/领域集评测→向量维度与存储成本→ANN recall/latency 联合测试→线上 A/B；展示 query/document 双塔编码和 cosine 检索](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-model-evaluation-funnel-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是任务/语言/域、维度、归一化、上下文长度、检索指标和成本做选型。*
+![Embedding 模型的检索流程与选型漏斗。检索时 query 和 document 用同一个模型分别编码，非对称检索的指令模型要给 query 和 passage 加不同前缀；超过模型 token 上限的内容要先分块。向量做 L2 归一化后点积就等于余弦相似度，再用 ANN 索引取 top-k。选型漏斗：先按任务和语言筛，是对称还是非对称检索、中文还是领域文本；离线评测里 MTEB 只作参考，以自建领域集为准；再看维度和成本，维度越高存储和延迟越高；然后和 ANN 索引一起测召回和延迟；最后线上 A/B 看真实检索效果。换模型要重建索引，新旧向量不在同一个空间，不能混着查](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-model-evaluation-funnel-v2.dark.png)
+*图：query 和 document 用同一模型编码、归一化后做 ANN 检索；选型从任务和语言筛起，以自建领域集评测为准，再和索引一起测召回与延迟。*
 
 ---
 

@@ -5626,7 +5626,7 @@
       "label": "数据质量评估与异常检测",
       "articlePath": "knowledge/data/processing/data-quality.md",
       "baselineArticleSha256": "a242c2521d33a97e4a8d0e0a186f48b8707ac3ef5053ff93c99e736143fe6823",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-quality-dimensions-detection-loop-v1.webp",
@@ -5634,17 +5634,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-quality-dimensions-detection-loop-v2.aj.mjs",
+          "sourceSha256": "7934ad33dff1c5b7a8d1d53812daa6d47f051574ba225fa86dc6d47cd086f2f4",
+          "darkPng": "images/data-quality-dimensions-detection-loop-v2.dark.png",
+          "lightPng": "images/data-quality-dimensions-detection-loop-v2.light.png",
+          "darkSha256": "2c3869632a7fbe7769bc0c982c3b98f85fec90f44d356da20c2c181bb9a7f4fa",
+          "lightSha256": "2525fadf5f689033d7d05e9944cf00384ca976accffd319e497e1c1d8a02005f"
+        }
+      ]
     },
     {
       "key": "data-formats",
       "label": "JSON / CSV / Parquet 数据格式",
       "articlePath": "knowledge/data/processing/data-formats.md",
       "baselineArticleSha256": "0bcb11b52ff008fd23bf2599b1847418d420414d31b4a81d71e8bb782595b1fe",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-formats-row-column-tradeoffs-v1.webp",
@@ -5652,10 +5662,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-formats-row-column-tradeoffs-v2.aj.mjs",
+          "sourceSha256": "24f59b8c2f7960c31c437ee5f19f2c80ab80c502876effe4b32031f6dcecf9a6",
+          "darkPng": "images/data-formats-row-column-tradeoffs-v2.dark.png",
+          "lightPng": "images/data-formats-row-column-tradeoffs-v2.light.png",
+          "darkSha256": "963f053642ab39c40bb1e52ea3dae0545631296f0a5c766b6e15678169126440",
+          "lightSha256": "ea97f999017de0ad1548fcbd425d218a643da3858eb0e9c7298ce40f3ebc32db"
+        }
+      ]
     },
     {
       "key": "pandas-basics",
@@ -5892,7 +5912,7 @@
       "label": "Embedding 模型评估与选型",
       "articlePath": "knowledge/data/vector/embedding-models.md",
       "baselineArticleSha256": "b942f7551b4418cd774ee973256d64695ecbb34724f0459fd6a372031ccacaa0",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/embedding-model-evaluation-funnel-v1.webp",
@@ -5900,10 +5920,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/embedding-model-evaluation-funnel-v2.aj.mjs",
+          "sourceSha256": "ab6a149ec6a59c46fcea2132e42aae5a0eed437fd63d10e5fb89b653deaa7c95",
+          "darkPng": "images/embedding-model-evaluation-funnel-v2.dark.png",
+          "lightPng": "images/embedding-model-evaluation-funnel-v2.light.png",
+          "darkSha256": "f65dca227cae4d7551d843f886fb97ea2763fec0cadc6e9c696b7c3e91cf854a",
+          "lightSha256": "597c1e1b1b6a1d8a4b12e0a18613e9222ad609cc5d8f2b6c776333aebb95ada6"
+        }
+      ]
     },
     {
       "key": "postgresql-features",
@@ -5982,7 +6012,7 @@
       "label": "ETL / ELT 流程设计",
       "articlePath": "knowledge/data/pipeline/etl-design.md",
       "baselineArticleSha256": "ab7cea8a57880f67770696f5005afdbc2d2da2c0d383eb3cf3e441fdf522c053",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/etl-idempotent-staging-quality-gates-v1.webp",
@@ -5990,17 +6020,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/etl-idempotent-staging-quality-gates-v2.aj.mjs",
+          "sourceSha256": "4b5fe64316dbe777154ad4d05fd29e3cd7a3f821f810a88be19759ae9c2911c5",
+          "darkPng": "images/etl-idempotent-staging-quality-gates-v2.dark.png",
+          "lightPng": "images/etl-idempotent-staging-quality-gates-v2.light.png",
+          "darkSha256": "c9153f8ff6f8822f428304a24a751db9aedf6964aec79fa61d0d84e5770c5549",
+          "lightSha256": "bb3d4094e229a28c7e4e17bf4823f3926749f6c6f513d4bc0982ab6011711f2a"
+        }
+      ]
     },
     {
       "key": "batch-stream-processing",
       "label": "批处理、流处理与 Lambda/Kappa 架构",
       "articlePath": "knowledge/data/pipeline/batch-stream-processing.md",
       "baselineArticleSha256": "ee6695c28e794f2eecf442aaa7f7e822608f5bba9062bdbaac15775e0adf3376",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/batch-stream-processing-time-model-v1.webp",
@@ -6008,10 +6048,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/batch-stream-processing-time-model-v2.aj.mjs",
+          "sourceSha256": "450dda54c5f9540f0bb835c3b4ba466c59e4647611634793574722de568de6c9",
+          "darkPng": "images/batch-stream-processing-time-model-v2.dark.png",
+          "lightPng": "images/batch-stream-processing-time-model-v2.light.png",
+          "darkSha256": "54a7e45e4d18ff77b29f0ec3656d6c4405316b0eb37d89478873d9e3d363aa08",
+          "lightSha256": "f4a675b9303fd06ad59d40d27d4b10f5424eb8344369b3a1c22ff759072294da"
+        }
+      ]
     },
     {
       "key": "data-contracts",
@@ -6118,7 +6168,7 @@
       "label": "数据血缘、元数据与可追溯性",
       "articlePath": "knowledge/data/pipeline/data-lineage.md",
       "baselineArticleSha256": "e63adefb39dd7461ead62a3f7aebbdf3b828bdb55463fa0604a8444e68f5de13",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-lineage-column-provenance-v1.webp",
@@ -6126,10 +6176,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-lineage-column-provenance-v2.aj.mjs",
+          "sourceSha256": "f64a3f05f00f89197200d6dc35d04ab8c69c7621381e45330866650ab2650fa7",
+          "darkPng": "images/data-lineage-column-provenance-v2.dark.png",
+          "lightPng": "images/data-lineage-column-provenance-v2.light.png",
+          "darkSha256": "cd26a6631831c85ff61fd46445f514a0ee7375f4a4d26ca7d2303384a25a1046",
+          "lightSha256": "ac79fae4f9dcb6fbb4355130894b48dc866c156875d7f0836157786b78d9b591"
+        }
+      ]
     },
     {
       "key": "feature-store",
@@ -6164,7 +6224,7 @@
       "label": "实验设计、显著性与效果分析",
       "articlePath": "knowledge/data/analysis/experiment-analysis.md",
       "baselineArticleSha256": "bf081f733d1c47e96e8cd7438a2f7b6c4d219a1570773acc38be9a4d21e0dd12",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/experiment-analysis-estimand-confidence-v1.webp",
@@ -6172,10 +6232,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/experiment-analysis-estimand-confidence-v2.aj.mjs",
+          "sourceSha256": "2801424e54f4a3112ed4d0a34d0dfba3c75ddde71070bde2ce53bcaa1a51a708",
+          "darkPng": "images/experiment-analysis-estimand-confidence-v2.dark.png",
+          "lightPng": "images/experiment-analysis-estimand-confidence-v2.light.png",
+          "darkSha256": "cfcad5f50c52b752d6e77af1825d2f57172174fe009d12836aa51ada81187b79",
+          "lightSha256": "01af55e52d5d0d6996524bae05793bc480ca09db29e7e6887fe1694a0748a8e1"
+        }
+      ]
     },
     {
       "key": "matplotlib-seaborn",
