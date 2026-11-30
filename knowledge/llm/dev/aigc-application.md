@@ -2,7 +2,8 @@
 
 演示项目只需要在浏览器里发出请求；可上线的产品还要处理密钥、身份、配额、流式状态、内容安全、工具权限、上下文和可观测性。最稳妥的基本架构是：**浏览器只访问自己的 BFF，BFF 再访问模型与工具服务**。
 
-![大模型前端应用的 BFF 与流式架构](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/aigc-application-bff-stream-v3.webp)
+![大模型前端应用的 BFF 与流式架构。浏览器负责聊天 UI、消息状态机、用 AbortController 取消，以及 Markdown 安全渲染，绝不持有模型密钥，只请求自己的 BFF。BFF 依次做登录鉴权、限流与配额、Prompt 和上下文拼装、工具授权、日志与 request_id，模型的 Provider Key 只在这里。BFF 向模型 API 发请求并接收流式事件，再转成自己的 SSE 事件推给浏览器；同时按授权调用工具服务、读写数据库和对象存储](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/aigc-application-bff-stream-v4.dark.png)
+*图：前端只连自家 BFF，鉴权、限流、密钥和模型调用都在服务端，结果按流式一段段推回页面。*
 
 ## 一、为什么必须有自己的服务端
 

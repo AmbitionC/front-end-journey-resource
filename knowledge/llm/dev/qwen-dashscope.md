@@ -10,8 +10,8 @@
 
 官方文档当前列出 OpenAI-compatible Chat Completions、OpenAI-compatible Responses、Anthropic-compatible Messages 和 DashScope 原生接口；其中原生接口提供最完整的能力集合。[Model Studio 文本生成接口总览](https://www.alibabacloud.com/help/en/model-studio/qwen-api-reference/)
 
-![业务服务先按地域与 Workspace 选择端点，再通过 OpenAI 兼容接口或 DashScope 原生接口调用 Qwen](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/qwen-dashscope-integration-v3.webp)
-*图：两条路径共享密钥保护、流式处理、工具校验、错误与用量监控，但请求参数和能力支持需要分别验证。*
+![接入通义千问的路径。业务服务在服务端保存 DASHSCOPE_API_KEY，先确定资源地域和 Workspace，因为 API Key、模型可用性和端点都要属于同一地域。然后二选一：OpenAI 兼容接口，只改 API Key、baseURL 和模型名，迁移成本最低；DashScope 原生接口，能用兼容层没覆盖的参数和多模态能力，错误语义也更完整。兼容不等于完全相同：模型、上下文、参数范围、工具与流式组合、错误码和用量字段都要分别验证。两条路径共享同一套流式处理、工具校验、错误分类和用量监控](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/qwen-dashscope-integration-v4.dark.png)
+*图：先定地域与 Workspace，再在 OpenAI 兼容接口和 DashScope 原生接口之间二选一；两条路径的流式、工具、错误和用量都要分别验证。*
 
 ## 方案一：OpenAI 兼容接口
 
