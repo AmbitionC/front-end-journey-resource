@@ -100,7 +100,8 @@ export function createKit(theme, { mode = 'still' } = {}) {
   };
 
   /** 实线面板：内放图表或多个元素，label 写在左上角。 */
-  k.panel = ({ x, y, w, h, label, tone = 'default' }) => {
+  k.panel = ({ x, y, w, h, label: lbl, title, tone = 'default' }) => {
+    const label = lbl ?? title;
     const id = `p${++uid}`;
     let s = `<rect data-panel="1" data-box-id="${id}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${fill(tone)}" stroke="${color(tone)}" stroke-width="1.5"/>`;
     if (label) s += k.text({ x: x + 14, y: y + 26, text: label, size: 'label', tone: 'muted', box: id });
