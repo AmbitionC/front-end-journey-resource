@@ -2213,7 +2213,7 @@
       "label": "元数据过滤与结构化检索",
       "articlePath": "knowledge/llm/rag/rag-metadata-filtering.md",
       "baselineArticleSha256": "b6f2544370d0e1f107037b314d9931a7ed9af7a3acacce3f3d05993e5ad8c757",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-metadata-filtering-pre-post-filter-v1.webp",
@@ -2221,17 +2221,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch8",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-metadata-filtering-pre-post-filter-v2.aj.mjs",
+          "sourceSha256": "fc6d1b00a11abd28ae535cab6ab2962e651bb433945659461c289a6ab2a71e0a",
+          "darkPng": "images/rag-metadata-filtering-pre-post-filter-v2.dark.png",
+          "lightPng": "images/rag-metadata-filtering-pre-post-filter-v2.light.png",
+          "darkSha256": "e663e2dd847638ae135e66caf726c0aa25a97b5da594610f6fa805a5a0aefe5c",
+          "lightSha256": "95160a956f9182bd000b7c67ef5468d80a6a7b2a67ade271943d44733cab688b"
+        }
+      ]
     },
     {
       "key": "rag-multi-query",
       "label": "Multi-Query 与多路召回",
       "articlePath": "knowledge/llm/rag/rag-multi-query.md",
       "baselineArticleSha256": "d6ba62de83ade041d54e4cbdf8fed1e81793a6c20ab64bc43570fc70c2a3b805",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-multi-query-fusion-v1.webp",
@@ -2239,17 +2249,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch8",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-multi-query-fusion-v2.aj.mjs",
+          "sourceSha256": "f465c50cf94ebf0390965e7abb4ed98150acadfeb95fe58175225afe1b68d90c",
+          "darkPng": "images/rag-multi-query-fusion-v2.dark.png",
+          "lightPng": "images/rag-multi-query-fusion-v2.light.png",
+          "darkSha256": "6b1b3aa3c4c12c776977b76b3c276dfb87502052756d5d1ce67646b1053a41dd",
+          "lightSha256": "c915597457fce011ebc4e3dfb75aad5fa662e65685a8f7d8cd92db469db6f65a"
+        }
+      ]
     },
     {
       "key": "rag-context-compression",
       "label": "检索上下文压缩与去噪",
       "articlePath": "knowledge/llm/rag/rag-context-compression.md",
       "baselineArticleSha256": "fd37422e8da07b687aa2114b59aeb9722e599b65cf752acd8b447a9c54193ce2",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-context-compression-evidence-filter-v1.webp",
@@ -2257,10 +2277,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch8",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-context-compression-evidence-filter-v2.aj.mjs",
+          "sourceSha256": "14d4f1099410c9e8874e0e6e54fbfaea5dc3ab2d13aa4f8ba7986061f1c3d843",
+          "darkPng": "images/rag-context-compression-evidence-filter-v2.dark.png",
+          "lightPng": "images/rag-context-compression-evidence-filter-v2.light.png",
+          "darkSha256": "196acc8772c2381ce6be69a2b34dd49729592673ad89c995101cbdcfc6bfd126",
+          "lightSha256": "b46c86ac6df7f3675286b288a3f6e9e253f7e7649f7a3254bcd36c7db86148d6"
+        }
+      ]
     },
     {
       "key": "rag-deduplication",
@@ -2874,7 +2904,7 @@
       "label": "深度研究智能体实战",
       "articlePath": "knowledge/llm/agent/agent-deep-research.md",
       "baselineArticleSha256": "11ccc90371a2e25f324d37f0b7a96cd2667adb05b6bb960d255ae4cbe8ac2cfc",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/deep-research-evidence-ledger-loop-v1.webp",
@@ -2882,10 +2912,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch8",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/deep-research-evidence-ledger-loop-v2.aj.mjs",
+          "sourceSha256": "9081daab9e98527ec1491102dfbd81bb38ddaafd95fcc0ba7e0ee6a72d8d170e",
+          "darkPng": "images/deep-research-evidence-ledger-loop-v2.dark.png",
+          "lightPng": "images/deep-research-evidence-ledger-loop-v2.light.png",
+          "darkSha256": "8200de6bbf5a30c0fc11ccf70639db4648272913da1d89adcdbbea714ea50e51",
+          "lightSha256": "078361d2ba3ad16060c9ab9f697151c2912fcec1dbb94bb6014214dc5fe1f259"
+        }
+      ]
     },
     {
       "key": "agent-dynamic-workflow",
@@ -2948,7 +2988,7 @@
       "label": "Voice Agent 与实时对话编排",
       "articlePath": "knowledge/llm/agent/agent-voice.md",
       "baselineArticleSha256": "4e6e370a4b655a648be5acea35b3f59999b5acfc00440f14d9d6e4cee096d96c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-voice-realtime-turn-taking-v1.webp",
@@ -2956,10 +2996,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch8",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-voice-realtime-turn-taking-v2.aj.mjs",
+          "sourceSha256": "411f79185d0ffe7aeb82cde7908135bff162bd157862dd31ad03a7d16d34d88f",
+          "darkPng": "images/agent-voice-realtime-turn-taking-v2.dark.png",
+          "lightPng": "images/agent-voice-realtime-turn-taking-v2.light.png",
+          "darkSha256": "ab3199aaae21ee9221e12f5b694f1ff81e1d27111fe8f1026747dcbf0dc0c093",
+          "lightSha256": "cc9dff962e0d0c5b52adb2b9f753727e296bcc6243ecff1ef79a7b3c57d98565"
+        }
+      ]
     },
     {
       "key": "agentic-rl",
@@ -3925,7 +3975,7 @@
       "label": "不可抵赖审计日志与合规留痕",
       "articlePath": "knowledge/llm/production/agent-audit-log.md",
       "baselineArticleSha256": "4378a2a4c0fbdb19ce3eaa5b6468d3493ba23a906b13d6aefa8bc6914cc49ab2",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-audit-log-evidence-chain-v1.webp",
@@ -3933,17 +3983,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch8",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-audit-log-evidence-chain-v2.aj.mjs",
+          "sourceSha256": "3d1e3f4e46546feb916a05af7a0fb1a617e3ddaef4425aea3b4a5e1dcd15b72f",
+          "darkPng": "images/agent-audit-log-evidence-chain-v2.dark.png",
+          "lightPng": "images/agent-audit-log-evidence-chain-v2.light.png",
+          "darkSha256": "33a1e4afbc189cf567f7f3603119acd2c80d6e0a2c5f541510f28dc827694bd5",
+          "lightSha256": "c0e7105333f9a74292bc5236ba12026ef9c50b2b97c0af722edf42480d2734b2"
+        }
+      ]
     },
     {
       "key": "agent-logs",
       "label": "Agent 结构化日志与上下文关联",
       "articlePath": "knowledge/llm/production/agent-logs.md",
       "baselineArticleSha256": "65eb59e9b4276e767f9e3f99e784bba891d85e06ace17ca4dad23f6360b05ef3",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-logs-correlation-flow-v1.webp",
@@ -3951,10 +4011,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch8",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-logs-correlation-flow-v2.aj.mjs",
+          "sourceSha256": "a579a5624ac7d6e8726bdfeb3a44f89f45f28cf90f3f6b200a6a43d3cca0d5b7",
+          "darkPng": "images/agent-logs-correlation-flow-v2.dark.png",
+          "lightPng": "images/agent-logs-correlation-flow-v2.light.png",
+          "darkSha256": "006fa8e2ce38e71ab6f958d75908441ceff2dd43b76ca666bb0137f6dad07564",
+          "lightSha256": "85d26dfb93aa7b88e3fb149bd389309b3d424f3ef5057e069d015c264ebab342"
+        }
+      ]
     },
     {
       "key": "agent-red-teaming",

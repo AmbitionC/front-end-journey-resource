@@ -9,7 +9,7 @@ Voice Agent 把实时音频、对话状态、模型推理和工具调用编排�
 
 选择取决于场景：自然对话与低延迟优先实时音频；合规脚本、精确文本记录、复杂工具和可解释性可能更适合 chained。也可混合：实时前台维持会话，关键业务步骤转入结构化文本流程。
 
-![Voice Agent 的 Speech-to-Speech 实时会话与 STT—Text Agent—TTS 串联架构对比，两者分别处理轮次检测、插话、工具调用、传输和恢复](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-voice-realtime-turn-taking-v1.webp)
+![Voice Agent 的两种架构对比。Speech-to-Speech：一个实时模型直接听音频、出音频，延迟低、语气自然，但中间文本和控制点少。串联架构：语音识别 STT、文本 Agent、语音合成 TTS 三段，每段可单独替换和检查，转录和工具调用更好控制，代价是延迟叠加。两种架构都要处理同样的问题：轮次检测（VAD、语义结束、按键说话，过敏会把停顿切成两轮，过迟增加延迟）；插话（停止或淡出正在播放的音频、取消未发送部分、告诉模型用户听到了多少）；工具调用期间给短而真实的进度提示，允许取消；传输上浏览器常用 WebRTC，服务端常用 WebSocket；断线恢复。延迟要拆成上传与 VAD、模型首音频、工具、TTS、网络抖动和播放缓冲，分别看 p50、p95、p99](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-voice-realtime-turn-taking-v2.dark.png)
 *图：WebRTC 常用于浏览器实时媒体，WebSocket 常用于服务端；架构选择影响延迟、控制、转录和恢复。*
 
 ## 会话与传输
