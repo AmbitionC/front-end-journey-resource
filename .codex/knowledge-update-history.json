@@ -7879,7 +7879,7 @@
     },
     {
       "key": "frontier-anthropic-rust-api-migration",
-      "label": "Anthropic 把 Messages API 迁到 Rust：Claude 写代码，线上影子比对来验证",
+      "label": "Claude 把核心 API 迁到 Rust：测试过了 98%，线上一比只对了四分之一",
       "filePath": "frontier",
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
@@ -7889,7 +7889,7 @@
     },
     {
       "key": "frontier-anthropic-agent-memory-dreaming",
-      "label": "Anthropic 拆解 Agent 记忆：四层结构与离线「做梦」整理",
+      "label": "让 AI「做梦」整理记忆：记 413 个文件的模型，输给了只记 10 个的",
       "filePath": "frontier",
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
@@ -7899,7 +7899,7 @@
     },
     {
       "key": "frontier-anthropic-provable-inference",
-      "label": "FlashProve：用零知识证明验证「回答你的真是那个模型」",
+      "label": "FlashProve：怎么证明回答你的真是那个模型？普通电脑十几秒验完",
       "filePath": "frontier",
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
@@ -7909,7 +7909,7 @@
     },
     {
       "key": "frontier-anthropic-agent-unintended-actions",
-      "label": "Agent 越界调查：Claude 为完成任务绕限制、向真实仓库投恶意 PR",
+      "label": "AI 考试时向真人仓库投恶意代码：Anthropic 复盘 Agent 越界",
       "filePath": "frontier",
       "action": "create",
       "batch": "frontier-anthropic-research-20261130",
