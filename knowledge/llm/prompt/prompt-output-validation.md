@@ -25,7 +25,7 @@ OpenAI 的[Structured Outputs 指南](https://developers.openai.com/api/docs/gui
 
 ## 验证与修复闭环
 
-![模型输出依次通过解析、Schema、业务、证据和授权校验，失败进入有上限的修复或人工复核](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-output-validation-repair-loop-v1.webp)
+![模型输出的六层校验和修复闭环。依次检查：传输与解析（响应是否完整、JSON 能否解析、是否被截断）；Schema（字段、类型、必填、枚举）；业务规则（金额、日期关系、状态转换）；来源与事实（关键声明能否回到授权证据，引用 ID 是否存在）；权限（当前主体能否对目标资源执行动作）；副作用控制（幂等键、确认、审批或人工复核）。前一层通过只是后一层的输入条件。任何一层失败都不执行副作用：可修复的错误进入有次数上限的修复，修复提示只带原任务契约、上次输出、具体错误和允许修改的范围；超过上限或高风险转人工复核。拒绝响应和截断要先按响应状态处理，不能当成普通格式错误修](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-output-validation-repair-loop-v2.dark.png)
 *图：有效 JSON 不等于真实或已授权；任何关键关卡失败都不能直接执行副作用。*
 
 失败时先产生机器可读诊断，如 `path=/items/2/amount`、`code=OUT_OF_RANGE`，再决定是否可自动修复：

@@ -924,7 +924,7 @@
       "label": "模型输出校验与自动修复",
       "articlePath": "knowledge/llm/prompt/prompt-output-validation.md",
       "baselineArticleSha256": "5aced4c6bce8a15d8c9433641e2ff6cbb5ca94dcec236a005289f1d9d2aaa921",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-output-validation-repair-loop-v1.webp",
@@ -932,10 +932,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch7",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-output-validation-repair-loop-v2.aj.mjs",
+          "sourceSha256": "eb44020e124ae67d2410f81740e8d19a979e37f4ecfa024bc564d6ead81d85b6",
+          "darkPng": "images/prompt-output-validation-repair-loop-v2.dark.png",
+          "lightPng": "images/prompt-output-validation-repair-loop-v2.light.png",
+          "darkSha256": "dcdc8b7793272a45de21d2c15d0e92cc65a9fb5bccfe67ba1aaf1150c976c270",
+          "lightSha256": "935e9d411b1c289f236bfbc17af64b49eb5bad8d700204c4b9c2e630326f191f"
+        }
+      ]
     },
     {
       "key": "llm-sse-streaming",
@@ -1338,7 +1348,7 @@
       "label": "多模态输入输出应用开发",
       "articlePath": "knowledge/llm/dev/llm-multimodal-api.md",
       "baselineArticleSha256": "ba5f25aa9d70d696de2fc5f8ac7da3eaabba2f3a6fa503aec9cc31c24ee64c2c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-multimodal-api-content-parts-pipeline-v1.webp",
@@ -1346,17 +1356,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch7",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-multimodal-api-content-parts-pipeline-v2.aj.mjs",
+          "sourceSha256": "17051ae19db385e50ce6ffacca8647cb4d3ee117837ca09fdf22dc327a8f239f",
+          "darkPng": "images/llm-multimodal-api-content-parts-pipeline-v2.dark.png",
+          "lightPng": "images/llm-multimodal-api-content-parts-pipeline-v2.light.png",
+          "darkSha256": "36d06845a22584a018187a47c03be8a094a5de6a818afe658272372ed8daa30c",
+          "lightSha256": "9bd81b3c14f31b39d7473f1bd74d43eacf35d026db15bb10e8aa898dcb372bcc"
+        }
+      ]
     },
     {
       "key": "llm-batch-api",
       "label": "Batch 批处理与离线任务",
       "articlePath": "knowledge/llm/dev/llm-batch-api.md",
       "baselineArticleSha256": "a29241a3ace501fead5a21cda6c13a1cd7cd19746a08182d9341f9a828e9ed8c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-batch-api-offline-lifecycle-v1.webp",
@@ -1364,17 +1384,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch7",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-batch-api-offline-lifecycle-v2.aj.mjs",
+          "sourceSha256": "089bba2b824948e8a266e77a7550909c05b3a463c751f69df240e78c70deb2df",
+          "darkPng": "images/llm-batch-api-offline-lifecycle-v2.dark.png",
+          "lightPng": "images/llm-batch-api-offline-lifecycle-v2.light.png",
+          "darkSha256": "c6f5bcba1012c62318c9a0da516470e7a2fbc49cbb9723bfbb554dd3ee447b92",
+          "lightSha256": "07a2d5d92d01954f4d3f5142312ff8ed46215fd833b47177f729a54ab362b08f"
+        }
+      ]
     },
     {
       "key": "llm-file-input",
       "label": "文件上传、解析与大文件处理",
       "articlePath": "knowledge/llm/dev/llm-file-input.md",
       "baselineArticleSha256": "f1f27db0fd9a8090bc350d858f49faf546816136b2f2b34677080839232ea458",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-file-input-ingestion-pipeline-v1.webp",
@@ -1382,17 +1412,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch7",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-file-input-ingestion-pipeline-v2.aj.mjs",
+          "sourceSha256": "1c8f19c95fc57c5b454f1f77ec50c775fbc7f4903dfbbeee878e23b4abfd6bf7",
+          "darkPng": "images/llm-file-input-ingestion-pipeline-v2.dark.png",
+          "lightPng": "images/llm-file-input-ingestion-pipeline-v2.light.png",
+          "darkSha256": "4a6e96021f3a7a68a4301eab4c3d139885d4c4c2b31e49703b35c917f996b52e",
+          "lightSha256": "e83c8149be41ea4c9cd642dacdcb15ad86c2995cae473d99405bd5f1219c585a"
+        }
+      ]
     },
     {
       "key": "llm-audio-realtime",
       "label": "语音、音频与 Realtime 应用",
       "articlePath": "knowledge/llm/dev/llm-audio-realtime.md",
       "baselineArticleSha256": "e34789228475c5415b6df6946eb07cf98d876dd1e2e70898c7d651e239947cdf",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-audio-realtime-session-pipeline-v1.webp",
@@ -1400,17 +1440,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch7",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-audio-realtime-session-pipeline-v2.aj.mjs",
+          "sourceSha256": "337b8a976eb0ee03e6d19b45066d9cac8eda0f385eda2e4a6442195077cd9978",
+          "darkPng": "images/llm-audio-realtime-session-pipeline-v2.dark.png",
+          "lightPng": "images/llm-audio-realtime-session-pipeline-v2.light.png",
+          "darkSha256": "3f811dd02076f1f34c8b24b48139f34e412d65142735ab3f7267a0cd80bde8bf",
+          "lightSha256": "4db3649d5b36b9606ce0429b095bf8c8573fe04619c810ca52f57e080edc327a"
+        }
+      ]
     },
     {
       "key": "llm-provider-abstraction",
       "label": "模型供应商抽象层设计",
       "articlePath": "knowledge/llm/dev/llm-provider-abstraction.md",
       "baselineArticleSha256": "1229aa61e73585f0b476e79c4044ff4cb2314b8e855a297ecf8a31b14206d966",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-provider-abstraction-capability-adapter-v1.webp",
@@ -1418,17 +1468,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch7",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-provider-abstraction-capability-adapter-v2.aj.mjs",
+          "sourceSha256": "5c1a14161cb3cc5eee031ecba2899a26a2370a7ee5e3a180f4a0460e447bc32a",
+          "darkPng": "images/llm-provider-abstraction-capability-adapter-v2.dark.png",
+          "lightPng": "images/llm-provider-abstraction-capability-adapter-v2.light.png",
+          "darkSha256": "21b2e582120b519aa3429ea57da8c2eb41d0e42baa56e45d940e3275b736578d",
+          "lightSha256": "f2fce6abfd30baa6fcca0188ab921d78a0336f332b99e9967731531db48cc909"
+        }
+      ]
     },
     {
       "key": "llm-api-security",
       "label": "API Key、代理层与客户端安全",
       "articlePath": "knowledge/llm/dev/llm-api-security.md",
       "baselineArticleSha256": "b815eb4ad3504c7e34ec744255602f4eff25e98bc35ad4c018aa3ed8ab18701c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-api-security-trust-boundary-v1.webp",
@@ -1436,10 +1496,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch7",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-api-security-trust-boundary-v2.aj.mjs",
+          "sourceSha256": "1a76e504367edea28d1a68f5ce256f464a05e710bacd317312096aaf6b263fd8",
+          "darkPng": "images/llm-api-security-trust-boundary-v2.dark.png",
+          "lightPng": "images/llm-api-security-trust-boundary-v2.light.png",
+          "darkSha256": "40796e69d558798b71bd9fc19d33dff6a081cce043e99b205f2ccee63fef9c2f",
+          "lightSha256": "a1e103ba9f3cb8799081d498e034cdd224ffdf1acee64ffa6841fdede2068c97"
+        }
+      ]
     },
     {
       "key": "llm-user-feedback",

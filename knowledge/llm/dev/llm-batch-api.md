@@ -12,7 +12,7 @@ Batch API 适合不要求即时返回的大量独立任务：离线分类、数�
 
 强交互、严格秒级 SLA、请求间有顺序依赖、需要多轮动态工具调用的工作不适合直接放进 Batch。可先把复杂工作流拆成多个有依赖的阶段，每一阶段内部再批处理独立单元。
 
-![请求记录逐行校验后进入离线批次，并行处理产生乱序结果，再用稳定 key 关联成功与失败](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-batch-api-offline-lifecycle-v1.webp)
+![Batch API 的离线生命周期。清单是不可变的输入快照，每一行有唯一 custom_id、目标操作和请求体，逐行校验后上传。应用侧状态：草稿、校验、已上传、已提交、处理中，然后对账，最后是全部完成或部分失败，也可能过期或失败；处理中可以取消。供应商 batch ID 只是外部引用，原始状态继续保留，轮询器有退避和单实例租约。结果顺序可能和输入不同，绝不能按行号回写，必须按 custom_id 关联成功和失败。失败重跑不重新提交整个批次：只挑可重试的失败和缺失项，生成带父批次引用的新清单；请求错误和内容策略拒绝不自动重试](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-batch-api-offline-lifecycle-v2.dark.png)
 *图：输出顺序可能变化，关联依赖唯一业务 key；失败项独立进入受控重跑。*
 
 ## 清单是不可变输入快照
