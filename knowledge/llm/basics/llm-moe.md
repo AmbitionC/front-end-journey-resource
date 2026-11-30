@@ -16,7 +16,7 @@ $$
 
 ## token 如何被路由
 
-![MoE 层的路由。稠密 Transformer 里每个 token 都经过同一个 FFN；MoE 层有多个专家，路由器（一个小线性层）对每个 token 算出专家 logits，softmax 后选 top-1 或 top-2，把 token 发给选中的少数专家，再按门控分数加权合并输出。所以总参数大、但每个 token 只激活一小部分参数。专家分工是训练中学出来的，不是人工规定的数学专家或代码专家。负载均衡很关键：大多数 token 涌向少数专家会让热门专家超出容量、其他专家学不到数据、设备等最慢的分片，训练时用每专家容量上限和负载均衡损失约束，超出容量的 token 被丢弃、重路由或填充。专家分布在不同 GPU 上，token 要先 all-to-all 通信再传回，瓶颈可能从计算变成通信。评估时要和相同推理预算的稠密模型比，而不是和相同总参数比](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-moe-routing-experts-v2.dark.png)
+![MoE 层的路由。稠密 Transformer 里每个 token 都经过同一个 FFN；MoE 层有多个专家，路由器（一个小线性层）对每个 token 算出专家 logits，softmax 后选 top-1 或 top-2，把 token 发给选中的少数专家，再按门控分数加权合并输出。所以总参数大、但每个 token 只激活一小部分参数。专家分工是训练中学出来的，不是人工规定的数学专家或代码专家。负载均衡很关键：大多数 token 涌向少数专家会让热门专家超出容量、其他专家学不到数据、设备等最慢的分片，训练时用每专家容量上限和负载均衡损失约束，超出容量时可跳过专家计算或重路由。专家分布在不同 GPU 上，token 要先 all-to-all 通信再传回，瓶颈可能从计算变成通信。评估时要和相同推理预算的稠密模型比，而不是和相同总参数比](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-moe-routing-experts-v3.dark.png)
 *图：路由器按 token 计算门控分数，选择少数专家并加权合并；负载均衡与跨设备通信决定实际效率。*
 
 路由器通常是一个小型线性层。对每个 token 计算专家 logits，softmax 后选 top-1 或 top-2。专家并非由人手工规定“数学专家”“代码专家”；即使分析中能观察到某些分工，它们也可能按语法、位置、语言或更抽象模式专业化。
@@ -27,7 +27,7 @@ $$
 
 如果大多数 token 都涌向少数专家，会出现三个问题：热门专家超出容量、其他专家学不到数据、设备等待最慢分片。
 
-训练系统通常设置每个专家的 capacity，并加入 load-balancing loss。容量不足时可以丢弃、重路由或填充 token；每种策略都会影响质量和吞吐。辅助损失过强又可能迫使路由平均化，牺牲有价值的专业分工。
+训练系统通常设置每个专家的 capacity，并加入 load-balancing loss。超过容量时，具体处理取决于路由实现：[Switch Transformer 第 2.2 节](https://www.jmlr.org/papers/volume23/21-0998/21-0998.pdf)跳过溢出 token 的专家计算，并让其表示沿残差连接传递；该论文附录 B 还讨论了尝试重路由的变体。固定形状缓冲中的 padding 用来补齐未占满的槽位，不能解决容量溢出。容量、路由策略与辅助损失都影响质量和吞吐；辅助损失过强又可能迫使路由平均化，牺牲有价值的专业分工。
 
 路由还可能在训练早期不稳定。噪声、路由器精度、初始化和 batch 构成都可能造成 expert collapse，因此需要同时观察每个专家的 token 数、丢弃率、路由熵和分域质量。
 

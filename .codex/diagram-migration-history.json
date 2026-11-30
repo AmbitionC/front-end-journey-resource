@@ -534,12 +534,12 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-moe-routing-experts-v2.aj.mjs",
-          "sourceSha256": "0f9fa9f5aaec5aca7d477e84fc3923f67db20cd7515ba20ce28169ec9382f49a",
-          "darkPng": "images/llm-moe-routing-experts-v2.dark.png",
-          "lightPng": "images/llm-moe-routing-experts-v2.light.png",
-          "darkSha256": "055cf80479b7e22cb123703c0748b065ef2a06dc332ddeb02271ed7cfa10cd60",
-          "lightSha256": "4f31eb5474172affc4173ad9c9b218e316eb610b188e84e50c332e7f8dc0af28"
+          "source": "images/diagram-sources/llm-moe-routing-experts-v3.aj.mjs",
+          "sourceSha256": "6b49b8ca0103a45517aa187adb01bf6d52307b345678543098d43ffc217014ce",
+          "darkPng": "images/llm-moe-routing-experts-v3.dark.png",
+          "lightPng": "images/llm-moe-routing-experts-v3.light.png",
+          "darkSha256": "9918679954989920c7c84092b3353fef6c1085ab83340d8b1bafebd64ff64023",
+          "lightSha256": "188490d1c06a4c3ff21586d5e4140be0fffde98f44f9aa843bb93b93e10edcc5"
         },
         {
           "path": "images/diagram-sources/llm-moe-v3-router-v2.aj.mjs",
@@ -555,7 +555,17 @@
         }
       ],
       "reviewStatus": "independent_release_review_pending",
-      "reason": "保留上游通用MoE主题图，同时新增本批明确DeepSeek-V3版本的评分、选择索引、原分数权重与共享专家图；旧资产保留。"
+      "reason": "修正通用MoE图/正文容量溢出与padding混淆；保留Switch式跳过专家计算/残差和重路由实现边界，以及独立DeepSeek-V3评分选择机制图；旧图保留。",
+      "retainedPreviousAssets": [
+        {
+          "source": "images/diagram-sources/llm-moe-routing-experts-v2.aj.mjs",
+          "sourceSha256": "0f9fa9f5aaec5aca7d477e84fc3923f67db20cd7515ba20ce28169ec9382f49a",
+          "darkPng": "images/llm-moe-routing-experts-v2.dark.png",
+          "lightPng": "images/llm-moe-routing-experts-v2.light.png",
+          "darkSha256": "055cf80479b7e22cb123703c0748b065ef2a06dc332ddeb02271ed7cfa10cd60",
+          "lightSha256": "4f31eb5474172affc4173ad9c9b218e316eb610b188e84e50c332e7f8dc0af28"
+        }
+      ]
     },
     {
       "key": "on-policy-distillation",
