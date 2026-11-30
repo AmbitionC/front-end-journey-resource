@@ -1,7 +1,7 @@
 字符串算法首先要定义“字符”和“相等”，再选择扫描、窗口或模式匹配。直接套用 `split('')`、正则或反转数组，常会在 Unicode、转义和复杂度上产生隐藏错误。
 
-![文本指针从左到右扫描，模式指针失配后依据 prefix table 回退而不回退文本，同时区分 code unit、code point 与 grapheme cluster](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/string-kmp-prefix-fallback-v1.webp)
-*图：KMP 用已匹配前后缀决定 fallback；上方 Unicode 层次提醒“用户看到的字符”不一定等于一个索引单位。*
+![KMP 失配回退示意。文本是 ABABAC，模式串是 ABAC，前缀表 lps 为 0、0、1、0。第一步：前三位 ABA 都对上，在 text[3]=B 与 pattern[3]=C 处失配。第二步：文本指针 i 保持在 3 不动，模式指针 j 退到 lps[2]=1，相当于模式串右移两格，因为已匹配的 ABA 前后缀都是 A，开头的 A 不用再比，接着比较 text[3]=B 和 pattern[1]=B。文本指针从不回退，建表 O(m)、搜索 O(n)。下方提醒字符有三个层次：JavaScript 的 length 和下标按 UTF-16 code unit 计，for...of 按 code point 走，用户看到的字符是 grapheme cluster，可能由多个 code point 组成](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/string-kmp-prefix-fallback-v2.dark.png)
+*图：失配时文本指针 i 不动，模式指针 j 按前缀表退到 lps[j-1]；下方提醒「用户看到的字符」不一定等于一个索引单位。*
 
 ---
 

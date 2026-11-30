@@ -1,5 +1,5 @@
-![应用请求先到 shard router，按 shard key 分到三个主分片，每个主分片有只读副本；画出 rebalance 数据迁移、跨分片查询 fan-out 和复制延迟导致的 read-after-write 风险](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/database-sharding-routing-replication-v1.webp)
-*图：应用按 shard key 经路由访问主分片，虚线表示跨片查询 fan-out、再平衡迁移与副本复制；右下指出复制延迟可能影响写后读。图中没有画跨片事务协议。*
+![分库分表与读写分离的整体结构。应用的请求先到分片路由，路由按分片键算出数据在哪个主分片，三个主分片各自承接自己那部分写入。只带分片键的查询只打一片；不带分片键的查询要 fan-out 到所有分片，再在应用层归并，成本更高。数据增长后要在分片之间做再平衡迁移。每个主分片异步复制到只读副本，读流量可以分给副本，但复制有延迟：刚写完主库就去读副本，可能读到旧数据，需要写后读的请求应走主库。分片分担数据量和写入，副本分担读流量，两者解决的是不同问题](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/database-sharding-routing-replication-v2.dark.png)
+*图：路由按分片键把请求送到对应主分片；不带分片键的查询要 fan-out 再归并，副本复制有延迟，写后马上读要走主库。图中没有画跨片事务协议。*
 
 ---
 

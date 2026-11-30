@@ -1,5 +1,5 @@
-![Notebook 从干净 kernel 按 cell 1→2→3 顺序执行，输入数据与环境锁定，输出 artifact 通过 nbconvert/CI 重建；对比随意乱序执行导致 hidden state。秘密只从环境注入](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/jupyter-reproducible-notebook-pipeline-v1.webp)
-*图：左侧按干净 kernel 的 cell 1 → 2 → 3 顺序执行，右侧对比乱序造成的 hidden state；数据、环境和 secrets 从外部注入，artifact 由 CI 重建。*
+![可复现与不可复现的 Notebook 对比。上半部分：输入数据和运行环境都锁定版本，密钥只从环境变量注入，在一个干净的 Kernel 里按 Cell 1、Cell 2、Cell 3 的顺序执行，得到输出产物，并能用 nbconvert 在 CI 里从头重建。下半部分：Kernel 没有重启，里面还残留着上次运行剩下的变量，Cell 又按 3、1、2 的乱序执行，输出的结果取决于执行历史而不是代码本身，别人无法复现。检查办法是重启 Kernel 后从头跑一遍，结果对得上才算数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/jupyter-reproducible-notebook-pipeline-v2.dark.png)
+*图：上面从干净 Kernel 按顺序执行、能被 CI 重建；下面旧 Kernel 残留变量加乱序执行，结果取决于运行历史。*
 
 ---
 
