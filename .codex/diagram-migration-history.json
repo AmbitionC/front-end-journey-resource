@@ -415,7 +415,7 @@
       "label": "LLM 推理参数：Temperature / Top-P / Top-K",
       "articlePath": "knowledge/llm/basics/llm-inference-params.md",
       "baselineArticleSha256": "74e3b978d08ee584f1da8a82868fef13ffb1de097b8a289e67ff621ffb799991",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-inference-params-sampling-v3.webp",
@@ -423,10 +423,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-inference-params-sampling-v4.aj.mjs",
+          "sourceSha256": "d3b5943b28121efb37ccdd7c71e5c67072944e90fa23ba9ceb0e2613a48c9510",
+          "darkPng": "images/llm-inference-params-sampling-v4.dark.png",
+          "lightPng": "images/llm-inference-params-sampling-v4.light.png",
+          "darkSha256": "9ace15be63a999a8b52b1e6260ab72771777e6b11c1438d03e47aacd5be78c66",
+          "lightSha256": "2bb7b50754019e18ebb9a41abc4bc8a739017ad142311bb6cc7c50fe1648d63d"
+        }
+      ]
     },
     {
       "key": "llm-tokenizer",
@@ -489,7 +499,7 @@
       "label": "主流模型能力与适用场景对比",
       "articlePath": "knowledge/llm/basics/llm-model-compare.md",
       "baselineArticleSha256": "50ae33b4d02d3ac369cf0ebe8aa73d10e6cc0d299736847c4397ac2fd35adbdb",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-model-compare-selection-v3.webp",
@@ -497,10 +507,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-model-compare-selection-v4.aj.mjs",
+          "sourceSha256": "436707e3810f9ece687ca296bf0d0b078b67548f2be4fdcd20566824c28195cf",
+          "darkPng": "images/llm-model-compare-selection-v4.dark.png",
+          "lightPng": "images/llm-model-compare-selection-v4.light.png",
+          "darkSha256": "ffd2819c69345626e12d3c055218ea463ec046cc83fdcb6a357665834573d520",
+          "lightSha256": "d2c0a1859ad2aca8367336ae7318fcc27e000ac77cdf50af56e9948b3bcfc3b9"
+        }
+      ]
     },
     {
       "key": "llm-quantization",
@@ -766,7 +786,7 @@
       "label": "System Prompt 设计模式",
       "articlePath": "knowledge/llm/prompt/prompt-system.md",
       "baselineArticleSha256": "282b6570f9bfb7a58081f8a536ba46372113160b4540b4bcbfc86e9be9689b20",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-system-boundaries-v3.webp",
@@ -774,10 +794,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-system-boundaries-v4.aj.mjs",
+          "sourceSha256": "259b85a89b20da89710e563e12d695958e1fa16472cfeb2199bb19f6d090e025",
+          "darkPng": "images/prompt-system-boundaries-v4.dark.png",
+          "lightPng": "images/prompt-system-boundaries-v4.light.png",
+          "darkSha256": "4a97e6bd60b080be5939429abcf0736999fa918e149379ef6cdf037f9f5440e1",
+          "lightSha256": "3d4bfdeb084b42d7c2d39dad9def2620be1c828cef4c5de95f2650e886dc2d07"
+        }
+      ]
     },
     {
       "key": "prompt-template-design",
@@ -851,7 +881,7 @@
       "label": "Few-Shot 与 Zero-Shot 提示",
       "articlePath": "knowledge/llm/prompt/prompt-few-shot.md",
       "baselineArticleSha256": "19f5f69352383661335d9267676568d50425cb718bd58ce95eebcd05e96cdb24",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-few-shot-strategies-v3.webp",
@@ -859,17 +889,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-few-shot-strategies-v4.aj.mjs",
+          "sourceSha256": "65c46864ede9087bdf646fc51818c04e670897092f77df889443e4cca9dca84c",
+          "darkPng": "images/prompt-few-shot-strategies-v4.dark.png",
+          "lightPng": "images/prompt-few-shot-strategies-v4.light.png",
+          "darkSha256": "f2ed20340ae984b587de94f40a4d099b1e8786b8308d15885ffaff9820ffc4b7",
+          "lightSha256": "06dfcb45ec2d3ee49f2a92d814b7fa07602463cb1e4558ad33ce72be303f1665"
+        }
+      ]
     },
     {
       "key": "prompt-cot",
       "label": "推理提示策略与适用边界",
       "articlePath": "knowledge/llm/prompt/prompt-cot.md",
       "baselineArticleSha256": "38f4db088132214394ead57d22972789d0cd95afdeccff7e849f37343b88fd75",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-cot-verification-v3.webp",
@@ -877,17 +917,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-cot-verification-v4.aj.mjs",
+          "sourceSha256": "d68ff1fa00edb4b80146d9b2d97d22669b486231e43d0b628d6b57f4deda5f97",
+          "darkPng": "images/prompt-cot-verification-v4.dark.png",
+          "lightPng": "images/prompt-cot-verification-v4.light.png",
+          "darkSha256": "91e7c46a3118237e0dc071367f95f694280659e9c52e6af27df3a907807b3478",
+          "lightSha256": "aae1478e2d311ebba65cda3261d8b72be6c66ebec0ba3c028b6106c5465f05e1"
+        }
+      ]
     },
     {
       "key": "prompt-versioning",
       "label": "Prompt 版本管理与 A/B 测试",
       "articlePath": "knowledge/llm/prompt/prompt-versioning.md",
       "baselineArticleSha256": "5d1f50084cfec9d84075e3cfe9c866369e792310f111e4ce9e404e4a143cb14e",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-versioning-experiment-v3.webp",
@@ -895,10 +945,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-versioning-experiment-v4.aj.mjs",
+          "sourceSha256": "2a0e0de0bb9820ea5f1ced65802a484da34aa7202ac49dfb5f77311b6dac72d1",
+          "darkPng": "images/prompt-versioning-experiment-v4.dark.png",
+          "lightPng": "images/prompt-versioning-experiment-v4.light.png",
+          "darkSha256": "110a8e09633a6bbc824f12d9ad386775bd997279e756ef3c297b279a77808c80",
+          "lightSha256": "f4e94ce697ceccb790a25f3330a1161a3e9e0714a92d2da06b66adf1c0b85eb8"
+        }
+      ]
     },
     {
       "key": "prompt-role-boundaries",

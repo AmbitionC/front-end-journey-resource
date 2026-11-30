@@ -2,8 +2,8 @@ Zero-Shot 只给任务说明和当前输入；Few-Shot 额外提供若干示例�
 
 ## 三种提示方式
 
-![Zero-Shot、固定 Few-Shot 与动态 Few-Shot 的输入和示例选择流程](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-few-shot-strategies-v3.webp)
-*图：动态 Few-Shot 不只追求相似度，还要考虑类别覆盖、多样性和测试泄漏。*
+![三种提示方式的对比。Zero-Shot：指令加当前输入直接给模型，Prompt 短、好维护，也是 Few-Shot 的基线。固定 Few-Shot：每次都把同一组示例和当前输入拼进 Prompt，示例同时传递任务边界、标签拼写和输出格式。动态 Few-Shot：先为当前输入计算检索表示，从同任务、同版本的示例库召回候选，按相似度、类别覆盖、多样性和质量重排，去重并控制 Token 预算后，用固定模板拼进 Prompt，并记录选中了哪些示例。示例必须正确、格式一致，且不能泄漏测试集答案](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-few-shot-strategies-v4.dark.png)
+*图：动态 Few-Shot 不只追求相似度，还要考虑类别覆盖、多样性、Token 预算和测试泄漏。*
 
 ### Zero-Shot
 

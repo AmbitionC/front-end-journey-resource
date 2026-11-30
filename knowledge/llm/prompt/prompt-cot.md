@@ -13,8 +13,8 @@ Chain-of-Thought（CoT）最初指在示例或输出中展示中间推理步骤�
 
 简单分类、抽取或固定格式转换通常不需要长推理，强制展开会增加延迟、成本和出错机会。
 
-![复杂问题经过推理预算、候选答案、可验证证据和检查器后得到最终答案](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-cot-verification-v3.webp)
-*图：生产系统需要可核验的结论、引用、工具结果或测试，而不是依赖模型暴露私有思维过程。*
+![可验证的推理流程：复杂问题先按难度决定推理预算，简单任务跳过推理；再分解问题或生成多个候选答案；关键结论要配可验证的证据，如规则编号、计算结果、工具结果 ID 或测试；检查器用规则、代码、第二个模型或人工核对硬约束，通过才返回 status、answer、evidence_ids；不通过就带着具体错误重新求解。生产系统要的是可核验的结论和证据，而不是模型暴露的完整思维过程](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-cot-verification-v4.dark.png)
+*图：生产系统需要可核验的结论、引用、工具结果或测试；检查器不通过就带着具体错误重新求解。*
 
 ## 三种常见方式
 
