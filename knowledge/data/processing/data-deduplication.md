@@ -1,7 +1,7 @@
 数据去重首先是“什么算同一个”的领域定义，其次才是算法。订单按业务单号相同、文档按内容完全相同、图片近似相同，使用的是三种不同等价关系。若不保留规则、来源和处置记录，去重会从质量工具变成无法解释的数据删除器。
 
-![数据从规范化、精确键与内容指纹到近重复候选、复核和可审计决策的管线](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-deduplication-exact-near-duplicate-v1.webp)
-*图：精确去重直接判断身份；近重复先召回候选再精排，所有决策保留来源与代表样本。*
+![数据去重管线。原始记录先规范化，包括 Unicode 归一和空白处理，规则带版本；然后精确去重，业务键用唯一约束，内容用哈希；再找近重复候选，用 MinHash 加 LSH，只负责召回候选；最后复核确认，用精确相似度和业务规则判断。处置时保留每条来源记录和合并边，结果分为保留、关联到同一个 clusterId、逐字段合并、转人工复核。三种不同的相同：订单是业务单号相同，文档是内容相同，图片是近似相同。训练集和测试集之间也要跨集合去重，防止评估泄漏](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-deduplication-exact-near-duplicate-v2.dark.png)
+*图：先规范化，再用业务键和内容哈希做精确去重，用 MinHash 加 LSH 召回近重复候选并复核；处置时保留来源记录和合并边。*
 
 ## 三类重复问题
 

@@ -5802,7 +5802,7 @@
       "label": "Pandas 数据清洗与分析",
       "articlePath": "knowledge/data/processing/pandas-basics.md",
       "baselineArticleSha256": "4b582c28ebf86de40079af89deb6a1e96e17ff306142d3804d5f4911517ece77",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/pandas-index-alignment-cleaning-flow-v1.webp",
@@ -5810,17 +5810,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch19",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/pandas-index-alignment-cleaning-flow-v2.aj.mjs",
+          "sourceSha256": "8858525014038bb6e6109f47351c37cf4954bdba9280adee9fced45629053687",
+          "darkPng": "images/pandas-index-alignment-cleaning-flow-v2.dark.png",
+          "lightPng": "images/pandas-index-alignment-cleaning-flow-v2.light.png",
+          "darkSha256": "b7641205afa4d0183b7538f48074deaabcd59f52f95f0907e78a7ead37e9755e",
+          "lightSha256": "fe37aefe41d0012770b5c322ec38376d4d2429a3ae152ae18ce9691bd4a67930"
+        }
+      ]
     },
     {
       "key": "text-preprocessing",
       "label": "文本预处理与清洗策略",
       "articlePath": "knowledge/data/processing/text-preprocessing.md",
       "baselineArticleSha256": "a9fb3dda0c708231a0afe4f4fd323e3f9a4b0d5c482d967e27a556e994087e10",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/text-preprocessing-normalization-tokenization-v1.webp",
@@ -5828,17 +5838,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch19",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/text-preprocessing-normalization-tokenization-v2.aj.mjs",
+          "sourceSha256": "701a78a025157fe7dc2955a3ab2727d56c447e310f0ea0b0affae031a6443306",
+          "darkPng": "images/text-preprocessing-normalization-tokenization-v2.dark.png",
+          "lightPng": "images/text-preprocessing-normalization-tokenization-v2.light.png",
+          "darkSha256": "c106cf2d490778cb32bbf996cbf0d111d4dd9ae4e466e5cd901ea1f9bd7e8539",
+          "lightSha256": "7a080f121836066b123d88d4608c0dad354e0d8889ef39b72a1245ddb794b04a"
+        }
+      ]
     },
     {
       "key": "data-labeling",
       "label": "AI 数据采集、标注与审核",
       "articlePath": "knowledge/data/pipeline/data-labeling.md",
       "baselineArticleSha256": "de3ce923ca1afcc3ed4100608c6e83a40a07f3655d111a7750673b0bf6fddc23",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-labeling-consensus-audit-flow-v1.webp",
@@ -5846,17 +5866,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch19",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-labeling-consensus-audit-flow-v2.aj.mjs",
+          "sourceSha256": "0515d004ff2524d580beb740361649c6080e36c25803643d6716cec81e6677d1",
+          "darkPng": "images/data-labeling-consensus-audit-flow-v2.dark.png",
+          "lightPng": "images/data-labeling-consensus-audit-flow-v2.light.png",
+          "darkSha256": "dc59c9b246c49c02e443dc6f3fe3b2dcc53b8748f04eaf127f69fdcaf284e908",
+          "lightSha256": "c2ddcbe512c90ca96b3a649a6c18ed29fdeb27f634994c76d2ba9b82a484ed31"
+        }
+      ]
     },
     {
       "key": "data-deduplication",
       "label": "精确去重、近似去重与污染控制",
       "articlePath": "knowledge/data/processing/data-deduplication.md",
       "baselineArticleSha256": "08ca3710ce19b8683b64dbc1225b0d4faea12f6f969ac4c9398a2db1caa2440b",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-deduplication-exact-near-duplicate-v1.webp",
@@ -5864,17 +5894,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch19",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-deduplication-exact-near-duplicate-v2.aj.mjs",
+          "sourceSha256": "602c5525f346cd5f6809f1c46aba13a3bd8b8324925306be8276c34aec6ac6b6",
+          "darkPng": "images/data-deduplication-exact-near-duplicate-v2.dark.png",
+          "lightPng": "images/data-deduplication-exact-near-duplicate-v2.light.png",
+          "darkSha256": "b90caadc5158402bdfbfc56ef3c51a3312848b39ba23682de268fd6e931475d1",
+          "lightSha256": "f3f049dea8cbc3d8e660408f09c534c797af675ec633fa78fe9e537c4fc32b72"
+        }
+      ]
     },
     {
       "key": "data-sampling",
       "label": "数据采样、分层与代表性",
       "articlePath": "knowledge/data/processing/data-sampling.md",
       "baselineArticleSha256": "0a4775fd5846dfec3e77de85cf78163df4684f86a0e18c73eec6bd7e8e881700",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-sampling-stratified-representative-v1.webp",
@@ -5882,10 +5922,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch19",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-sampling-stratified-representative-v2.aj.mjs",
+          "sourceSha256": "4e7b50e1b0a2128b62e2d1d0d8807a731ce388558b47369e14eb742b6b8b9a08",
+          "darkPng": "images/data-sampling-stratified-representative-v2.dark.png",
+          "lightPng": "images/data-sampling-stratified-representative-v2.light.png",
+          "darkSha256": "9b530de81ee36212687076787f5a5989549fc79812848ce96b3298bf64ae763f",
+          "lightSha256": "51cd7d4526a24fde27816f3bddcebece31ab8e22121f2c53c7a923cbb5f88ca8"
+        }
+      ]
     },
     {
       "key": "vector-database-internals",
@@ -6060,7 +6110,7 @@
       "label": "PostgreSQL 与 JSON 数据",
       "articlePath": "knowledge/data/sql/postgresql-features.md",
       "baselineArticleSha256": "46aad51c34fb6f1b079cf24d247f704880c5fb93af6d9e458bb1e8dadf72be9a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/postgresql-jsonb-relational-hybrid-v1.webp",
@@ -6068,17 +6118,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch19",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/postgresql-jsonb-relational-hybrid-v2.aj.mjs",
+          "sourceSha256": "3398f801bc902826c8102baa89af2370222b30912268c21b41646cad0287f585",
+          "darkPng": "images/postgresql-jsonb-relational-hybrid-v2.dark.png",
+          "lightPng": "images/postgresql-jsonb-relational-hybrid-v2.light.png",
+          "darkSha256": "5459b54202ef113db50ea79f0a3470bb161c1d7a754e6c92cece8eaec0f9b69e",
+          "lightSha256": "5e17c2c37a41ef879cdbb699747be87cb41667527009cb9ef8b126a0ba5868f6"
+        }
+      ]
     },
     {
       "key": "pgvector-usage",
       "label": "pgvector 向量存储与检索",
       "articlePath": "knowledge/data/vector/pgvector-usage.md",
       "baselineArticleSha256": "bcd32f825363151db3efa2026c4362a4684f02cfa202e52031ad544d4670ae4b",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/pgvector-filter-ann-query-plan-v1.webp",
@@ -6086,10 +6146,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch19",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/pgvector-filter-ann-query-plan-v2.aj.mjs",
+          "sourceSha256": "3ff0738dc9c83dc990a42185c25a456668118dc542002f8d3b0cdaff2b27db44",
+          "darkPng": "images/pgvector-filter-ann-query-plan-v2.dark.png",
+          "lightPng": "images/pgvector-filter-ann-query-plan-v2.light.png",
+          "darkSha256": "e63d565f8471b3368cdc4feb57caac61aba594687081cf0263ae3c33e4c8b54e",
+          "lightSha256": "f5d76eceb2f628a9c1408c047e1480253f973fb819afcd17dfda44a1d3f38109"
+        }
+      ]
     },
     {
       "key": "clickhouse-intro",

@@ -1,5 +1,5 @@
-![同一业务记录把稳定字段放关系列，把变化属性放 JSONB；查询同时使用 B-tree 与 GIN 索引，MVCC 快照读取一致版本；标出约束、统计与更新粒度权衡](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/postgresql-jsonb-relational-hybrid-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是突出 JSON/JSONB 操作与索引、MVCC、事务查询，并明确 JSONB 不能替代所有关系建模。*
+![PostgreSQL 中关系列和 JSONB 列的混合建模。同一行记录里，稳定、要约束的字段放关系列，比如 id、user_id、status、created_at，有类型、非空、外键约束；经常变化、各条不同的属性放 JSONB 列，比如偏好、标签、模型参数。关系列用 B-tree 索引，支持等值、范围和排序；JSONB 用 GIN 索引，支持 @> 包含查询和 ? 键存在查询。其他常用特性：全文搜索 tsvector、声明式分区、WITH RECURSIVE 递归查询图结构、LISTEN 和 NOTIFY 做轻量事件通知。JSONB 不能替代关系建模，需要约束、外键或频繁单独更新的字段应该放进列](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/postgresql-jsonb-relational-hybrid-v2.dark.png)
+*图：稳定、要约束的字段放关系列配 B-tree，变化的属性放 JSONB 配 GIN；JSONB 不替代关系建模。*
 
 ---
 
