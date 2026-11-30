@@ -12,6 +12,14 @@ $$
 
 这个目标不直接标注“事实”“推理步骤”或“安全回答”，但在足够多样的数据和容量下，模型会为了更好预测而学习语法、世界关联、代码结构和上下文模式。学到什么取决于数据分布，不等于建立完整、可更新的世界模型。
 
+## 预训练与 SFT：差别不只是损失函数
+
+对常见自回归语言模型，预训练和监督微调（SFT）都可以使用下一 Token 的交叉熵。预训练通常在大规模、多领域文本上学习通用分布；SFT 通常从已有 checkpoint 出发，用筛选后的指令、对话或任务示范塑造期望行为。区别首先在数据分布、训练目的和哪些位置提供监督，不能简单说“预训练预测下一个词，SFT 就不预测下一个词”。
+
+例如预训练可学习文章“北京是中国的首都。”的连续 Token；SFT 可把“问：中国首都是什么？答：北京。”按模型聊天模板编码，并只让答案位置贡献损失。**只计算答案损失不是所有 SFT 的固定规则**：prompt-completion、对话和普通文本数据的合同不同，实际范围取决于 labels 掩码、模板和训练器配置。[TRL SFTTrainer 文档](https://huggingface.co/docs/trl/sft_trainer)明确区分 completion-only 与 assistant-only 监督。忽略输入位置的损失也不等于忽略输入：模型仍以问题作为生成答案的条件。
+
+两阶段都可能更新参数；全量更新还是 LoRA 是另一条选择轴。SFT 往往比从头预训练的数据和计算规模小，但不是定义性的固定比例。预训练侧重保留集损失与通用能力，SFT 还要检验任务完成、格式、工具行为和基础能力回归；两者都不能只凭训练 loss 判断成功。整体衔接见[大模型训练全流程](./llm-training-overview.md)。
+
 ## 参数、数据与计算的三角约束
 
 ![预训练中模型参数训练token和计算预算的平衡关系](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-pretraining-scaling-triangle-v1.webp)
@@ -118,6 +126,7 @@ Chinchilla 研究对大模型训练规划的主要启示是？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 <!-- interview-source-history:end -->
 
 ## 学习阅读（不计专题频次）
@@ -129,3 +138,4 @@ Chinchilla 研究对大模型训练规划的主要启示是？
 - [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
 - [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783)
+- [Hugging Face TRL：SFT 数据格式与监督位置](https://huggingface.co/docs/trl/sft_trainer)

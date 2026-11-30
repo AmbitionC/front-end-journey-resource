@@ -97,6 +97,21 @@ SFT 使用“输入—理想输出”示范继续训练模型。它适合教授�
 
 应保留未参与训练的测试集，结合自动 grader、规则验证和人工评审。自动评分器本身也要校准，不能让一个模型同时当选手、裁判和最终证据。
 
+### SFT 效果不能只用词面相似或训练 loss 判断
+
+先问微调要改变什么行为，再选择验收指标。同一训练过程服务于分类、抽取、问答或工具调用时，需要不同的任务判据；[HELM 的评测框架](https://github.com/stanford-crfm/helm)也强调跨场景、超出单一准确率的多维评估。训练/验证 loss 反映目标 token 的拟合情况，比较时还要固定 tokenizer、模板、掩码和归一化口径；loss 下降不保证事实或任务成功率上升。
+
+| 目标行为 | 更直接的验收方式 |
+| --- | --- |
+| 分类、多标签 | 逐类 Precision/Recall/F1；macro-F1 观察少数类，micro-F1 按全局计数，另列无效标签与层级冲突 |
+| 信息抽取、结构化输出 | 字段/实体匹配、遗漏与误报、Schema 合法率；格式正确与值正确分开 |
+| 代码、工具与 Agent | 可执行测试、参数正确、授权约束、实际环境终态与任务成功；调用 JSON 合法只是第一关 |
+| 开放问答与总结 | 关键事实覆盖、事实/引用支持、指令遵循；必要时按明确量表盲评新旧输出并人工复核 |
+
+F1 的 TP/FP/FN 定义和聚合口径参照 [scikit-learn 官方说明](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html)。ROUGE 等词面重合只能辅助衡量覆盖，不能单独证明正确性；有给定资料时逐项验证结论是否得到证据支持，无资料任务则用可核验答案、外部测试或专家量表。
+
+固定基座、提示模板、解码和测试输入，对比微调前后及提示基线；按来源去重、隔离测试，报告样本数与不确定性，并检查困难题、分布外输入、过度拒答和原能力回退。评分模型需用人工金标校准，随机交换答案顺序，避免偏爱长度或特定风格。任务指标改善且关键约束未退化，才构成采用依据；原文未给出实际数据时，不能补造提升数字。
+
 ## 常见误区
 
 - **“SFT 就是注入知识。”** SFT 更擅长塑造任务行为；频繁更新的事实应通过外部知识源提供。
@@ -151,6 +166,7 @@ SFT 使用“输入—理想输出”示范继续训练模型。它适合教授�
 - [美团大模型应用实习一面：归一化、QLoRA 与推理](../../../interview/meituan/ai/meituan-ai-17.md)
 - [阿里大模型算法校招：Attention、后训练与 Agent 评测](../../../interview/alibaba/ai/alibaba-ai-24.md)
 - [淘天 AI Agent / 大模型应用研发二面：幻觉治理、Action 与轨迹偏好](../../../interview/alibaba/ai/alibaba-ai-30.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [华为后训练与强化学习实习一面：分类模型、训练并行与排序](../../../interview/huawei/ai/huawei-ai-4.md)
 - [阿里国际 Java 二面：RAG 数据评测、微调与代码生成](../../../interview/alibaba/ai/alibaba-ai-26.md)
 <!-- interview-source-history:end -->
@@ -164,3 +180,5 @@ SFT 使用“输入—理想输出”示范继续训练模型。它适合教授�
 - [TRL 1.16.0：SFT 数据与目标位置](https://github.com/huggingface/trl/blob/v1.16.0/docs/source/sft_trainer.md)
 - [scikit-learn：分组与时序交叉验证](https://scikit-learn.org/stable/modules/cross_validation.html)
 - [Anthropic：Agent 评测中的轨迹与环境终态](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [Stanford CRFM：HELM，多场景与多维评估框架](https://github.com/stanford-crfm/helm)（2026-11-30 核验）。
+- [scikit-learn：F1 的定义与多类/多标签聚合](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html)（2026-11-30 核验）。

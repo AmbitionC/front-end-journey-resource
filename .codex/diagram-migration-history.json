@@ -450,7 +450,7 @@
       "label": "MoE 混合专家模型原理",
       "articlePath": "knowledge/llm/basics/llm-moe.md",
       "baselineArticleSha256": "857cf8321482eaa87401d7bd3cea2167147b7ef90cf6c8a9c8051fb383412aac",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-moe-routing-experts-v1.webp",
@@ -458,10 +458,26 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "router-state-flow",
+      "batchId": "daily-content-20261130-original-tme",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "path": "images/diagram-sources/llm-moe-v3-router-v2.aj.mjs",
+          "sha256": "30dbbeb84315ffe1a8a6812803dc8606b290ea858da13f3f6ca29ae6abead0a1"
+        },
+        {
+          "path": "images/llm-moe-v3-router-v2.dark.png",
+          "sha256": "a09191d50ea41a5dc503a2f39fccca4aa28dec100e4d5d0e4845eb7d21536fdc"
+        },
+        {
+          "path": "images/llm-moe-v3-router-v2.light.png",
+          "sha256": "b7ab0caeeaf2808ed17eff8e62b173377a3c63a85fcad02ebb43e071b83c2d0f"
+        }
+      ],
+      "reviewStatus": "worker_visual_reviewed_independent_release_review_pending",
+      "reason": "历史Top-2示意图为同Token连出3个路由专家，替换为明确V3版本的评分、选择索引、原分数权重及共享专家示意；旧资产保留。"
     },
     {
       "key": "on-policy-distillation",

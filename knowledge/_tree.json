@@ -29,14 +29,14 @@
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
-            "heat": 20,
+            "heat": 21,
             "currRank": 5,
             "updatedAt": "2026-11-28",
             "interviewBaseHeat": 11,
             "quickRead": {
               "text": "Token 决定序列表示与预算，KV Cache 避免重复计算历史 K/V。PagedAttention 用块表把逻辑位置映射到物理 KV 块，减少预留和碎片浪费；它不减少每个 Token 的 K/V 元素，尾块仍可能有空槽。"
             },
-            "interviewCount": 9,
+            "interviewCount": 10,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -45,14 +45,14 @@
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
-            "heat": 18,
+            "heat": 19,
             "currRank": 5,
-            "updatedAt": "2026-11-28",
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "从 Embedding、因果 Attention、FFN、残差与归一化理解 Decoder-only。LayerNorm 的统计范围与 Pre/Post-Norm 的位置选择是两个维度；训练并行不等于生成并行，FlashAttention 优化 IO 与中间显存，不把全量注意力变成线性复杂度。"
+              "text": "Attention 用 Q/K 匹配、权重汇总 V；MHA 并行多个投影子空间。RoPE 按绝对位置旋转 Q/K，内积呈相对位移，但公式无表长上限不代表性能无限外推。"
             },
-            "interviewCount": 12,
+            "interviewCount": 13,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -70,6 +70,22 @@
             },
             "interviewCount": 11,
             "interviewCountBasis": "verified-public-posts"
+          },
+          {
+            "label": "模型对齐：SFT、偏好数据与安全",
+            "key": "llm-alignment",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "contentStatus": "published",
+            "heat": 13,
+            "currRank": 5,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 6,
+            "interviewCount": 7,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "SFT 用示范教授行为，偏好学习塑造选择，安全还依赖运行时边界与独立评测。Agent 轨迹先核验版本、上下文和终态，再清洗、同源切分并按成功、失败与人工修正分流；工程故障优先修链路，失败动作不能直接当正确示范。"
+            }
           },
           {
             "label": "RLHF、RLAIF 与 DPO 的差异",
@@ -104,35 +120,19 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
-            "label": "模型对齐：SFT、偏好数据与安全",
-            "key": "llm-alignment",
-            "isLeaf": true,
-            "filePath": "llm/basics",
-            "contentStatus": "published",
-            "heat": 12,
-            "currRank": 5,
-            "updatedAt": "2026-11-16",
-            "interviewBaseHeat": 6,
-            "interviewCount": 6,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "SFT 用示范教授行为，偏好学习塑造选择，安全还依赖运行时边界与独立评测。Agent 轨迹先核验版本、上下文和终态，再清洗、同源切分并按成功、失败与人工修正分流；工程故障优先修链路，失败动作不能直接当正确示范。"
-            }
-          },
-          {
             "label": "开源模型选型、推理与本地部署",
             "key": "llm-open-source-deployment",
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
-            "heat": 11,
+            "heat": 12,
             "currRank": 5,
-            "updatedAt": "2026-11-06",
+            "updatedAt": "2026-11-30",
             "quickRead": {
-              "text": "模型部署与推理优化先固定任务、模型、硬件和负载，再核对权重、运行时、KV Cache、批处理与服务边界。用同条件的延迟、吞吐、内存、质量与错误率检验取舍，启动成功或单一 tokens/s 不能代表生产可用。 PD 分离需分别观察 P 排队、KV 传输与 D 解码，并验证兼容性和故障收敛。"
+              "text": "vLLM 通过分页 KV 管理、连续批处理、分块 Prefill、前缀缓存和优化执行提高服务效率。吞吐、首 Token 与逐 Token 延迟需分别验收；收益依模型、硬件、版本和负载，不能只凭启动成功或单一 tokens/s 判断。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 5,
+            "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -141,14 +141,14 @@
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
-            "heat": 10,
+            "heat": 11,
             "currRank": 5,
-            "updatedAt": "2026-07-15",
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
-            "interviewCount": 4,
+            "interviewCount": 5,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
-              "text": "长窗口能容纳更多 token，不保证模型可靠利用全部内容。先区分声明窗口、资源可运行长度与任务上的有效上下文，再固定版本和负载检查首 Token、总延迟与质量；按目标筛选证据、保留来源并验证压缩后的正确性。"
+              "text": "长上下文扩展要同时处理位置分布、长序列训练和计算/缓存成本。FlashAttention优化执行，RoPE缩放调整位置，检索/压缩减少工作上下文；它们分别解决不同瓶颈。"
             }
           },
           {
@@ -172,14 +172,30 @@
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
-            "heat": 7,
-            "currRank": 4,
-            "updatedAt": "2026-07-14",
+            "heat": 8,
+            "currRank": 5,
+            "updatedAt": "2026-11-30",
             "quickRead": {
-              "text": "多模态系统先编码文本、图像、音频，再通过对齐或融合支持检索、理解与生成；具体输出取决于实际模型和解码组件。解析、采样、分辨率、时序对齐、权限与模态冲突都会影响结果，须按任务用原始证据和样本验收，不能把能接收媒体等同可靠理解全部内容。"
+              "text": "多模态先编码，再做对齐或融合，最后按输出模态解码。CLIP 学可比较的图文表示，本身不开放式生成；潜空间扩散通过去噪和图像解码生成像素，离散图像 Token 自回归则走另一条路径，不能混为统一架构。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 1
+            "interviewCount": 2
+          },
+          {
+            "label": "LLM 推理参数：Temperature / Top-P / Top-K",
+            "key": "llm-inference-params",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "contentStatus": "published",
+            "heat": 8,
+            "currRank": 5,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 6,
+            "interviewCount": 2,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "贪心每步只选最高概率 Token，束搜索保留多条候选前缀并按序列分数裁剪；有限束宽不保证全局最优，高模型概率也不保证真实质量。Temperature、Top-K、Top-P 控制选择分布，参数支持须按模型 API 核对。"
+            }
           },
           {
             "label": "推理模型、思考预算与使用边界",
@@ -197,37 +213,39 @@
             "interviewCount": 1
           },
           {
-            "label": "LLM 推理参数：Temperature / Top-P / Top-K",
-            "key": "llm-inference-params",
+            "label": "预训练目标、数据与 Scaling",
+            "key": "llm-pretraining",
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
             "heat": 7,
             "currRank": 4,
-            "updatedAt": "2026-07-14",
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "interviewCount": 1,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
-              "text": "Temperature 改变候选 Token 的概率分布，Top-K 保留固定数量的最高概率候选，Top-P 保留累计概率达到阈值的动态候选集合。过滤后重新归一化采样；具体参数支持和执行顺序以模型 API 为准。低温不保证事实正确，固定版本并用任务评测选择参数。"
+              "text": "预训练与SFT都可用下一Token交叉熵。前者学习广泛文本分布，后者以筛选的任务示范塑造行为；监督哪些位置由数据格式、模板和labels共同决定。"
             }
+          },
+          {
+            "label": "MoE 混合专家模型原理",
+            "key": "llm-moe",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "contentStatus": "published",
+            "heat": 7,
+            "currRank": 4,
+            "updatedAt": "2026-11-30",
+            "quickRead": {
+              "text": "MoE 为每个Token稀疏选择专家。DeepSeek版本须先限定：V3原始671B参考实现用偏置影响所选索引，输出权重仍取原分数；共享专家另外始终计算。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 1
           },
           {
             "label": "Tokenizer、词表与子词切分",
             "key": "llm-tokenizer",
-            "isLeaf": true,
-            "filePath": "llm/basics",
-            "contentStatus": "published",
-            "heat": 6,
-            "currRank": 4,
-            "updatedAt": "2026-07-14",
-            "interviewBaseHeat": 6,
-            "interviewCount": 0,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "预训练目标、数据与 Scaling",
-            "key": "llm-pretraining",
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
@@ -249,16 +267,6 @@
             "updatedAt": "2026-07-14"
           },
           {
-            "label": "MoE 混合专家模型原理",
-            "key": "llm-moe",
-            "isLeaf": true,
-            "filePath": "llm/basics",
-            "contentStatus": "published",
-            "heat": 6,
-            "currRank": 4,
-            "updatedAt": "2026-07-14"
-          },
-          {
             "key": "llm-lora-peft",
             "label": "LoRA 与参数高效微调：目标、增量与资源",
             "filePath": "llm/basics",
@@ -268,14 +276,14 @@
               "微调"
             ],
             "quickRead": {
-              "text": "SFT 定目标，LoRA 训练低秩增量；QLoRA 再量化冻结基座。NF4、嵌套量化与分页优化器分别影响不同资源，4-bit 基座载荷不等于总训练峰值降低四倍。比较同任务质量、峰值和吞吐，明确硬件与训练设置。"
+              "text": "LoRA 训练的是冻结基座之外的低秩增量。一个10000×10000投影、r=100新增200万参数；“两层”若指两个同形基座权重且都适配才新增400万。"
             },
             "isLeaf": true,
             "interviewBaseHeat": 0,
-            "interviewCount": 4,
-            "heat": 4,
-            "currRank": 3,
-            "updatedAt": "2026-11-28"
+            "interviewCount": 5,
+            "heat": 5,
+            "currRank": 4,
+            "updatedAt": "2026-11-30"
           },
           {
             "key": "diffusion-basics",
@@ -309,9 +317,9 @@
             "quickRead": {
               "text": "数据并行切样本并同步梯度，张量并行切层内算子，流水线并行切模型阶段；通信、显存与气泡共同决定组合方式。"
             },
-            "interviewCount": 2,
-            "heat": 2,
-            "currRank": 2
+            "interviewCount": 3,
+            "heat": 3,
+            "currRank": 3
           },
           {
             "label": "在线策略蒸馏（On-Policy Distillation）",
@@ -386,14 +394,14 @@
             "isLeaf": true,
             "filePath": "llm/prompt",
             "contentStatus": "published",
-            "heat": 11,
+            "heat": 12,
             "currRank": 5,
-            "updatedAt": "2026-07-15",
+            "updatedAt": "2026-11-30",
             "quickRead": {
-              "text": "提示缓存复用已计算的共同输入前缀；命中依赖精确前缀、缓存范围与有效期。把稳定说明放前、变化数据放后，并用实际命中与成本指标验证；缓存不是长期记忆，也不保存可直接复用的回答。"
+              "text": "Prefix Cache 跨请求复用稳定前缀计算，主要减少 Prefill。DeepSeek 托管 API 当前默认启用并由 usage 验证命中，自托管则由引擎配置；命中规则、生命周期和计费依版本，不会扩大窗口或缓存答案。"
             },
             "interviewBaseHeat": 10,
-            "interviewCount": 1
+            "interviewCount": 2
           },
           {
             "label": "Prompt 设计基础与原则",
@@ -428,6 +436,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "Prompt 调试、测试与回归验证",
+            "key": "prompt-testing-debugging",
+            "isLeaf": true,
+            "filePath": "llm/prompt",
+            "contentStatus": "published",
+            "heat": 9,
+            "currRank": 5,
+            "updatedAt": "2026-07-15",
+            "quickRead": {
+              "text": "先固定输入与版本、重现失败，再区分任务歧义、证据不足、格式和模型能力问题。每次改动只验证明确假设，把失败例纳入回归，不能用偶然一次成功判定修复。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 3,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "System Prompt 设计模式",
             "key": "prompt-system",
             "isLeaf": true,
@@ -438,22 +462,6 @@
             "updatedAt": "2026-07-14",
             "quickRead": {
               "text": "系统提示组织稳定身份与边界，业务规则、当前任务和外部材料分层。避免不可信材料变成高权限指令，记录组装入口与版本，并在固定任务上检查冲突和过度约束。"
-            },
-            "interviewBaseHeat": 6,
-            "interviewCount": 2,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "Prompt 调试、测试与回归验证",
-            "key": "prompt-testing-debugging",
-            "isLeaf": true,
-            "filePath": "llm/prompt",
-            "contentStatus": "published",
-            "heat": 8,
-            "currRank": 5,
-            "updatedAt": "2026-07-15",
-            "quickRead": {
-              "text": "先固定输入与版本、重现失败，再区分任务歧义、证据不足、格式和模型能力问题。每次改动只验证明确假设，把失败例纳入回归，不能用偶然一次成功判定修复。"
             },
             "interviewBaseHeat": 6,
             "interviewCount": 2,
@@ -887,14 +895,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 44,
+            "heat": 45,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "RAG 分离线和在线两条线：离线解析、切块、Embedding、建索引；在线改写问题、按权限过滤、混合召回、重排、按证据生成并标出处。效果不好就分段查：没召回查切块和召回，召回了答错查重排和生成。"
             },
-            "interviewCount": 38,
+            "interviewCount": 39,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -903,14 +911,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 29,
+            "heat": 30,
             "currRank": 5,
-            "updatedAt": "2026-11-17",
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "RAG 评估先看相关证据是否被召回与正确排序，再看生成结论是否得到证据支持，最后检查真实任务效果。固定数据和版本、保留失败切片并校准模型评分，不能把答案流畅或单一总分当有效证明。"
             },
-            "interviewCount": 23,
+            "interviewCount": 24,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -919,14 +927,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 29,
+            "heat": 30,
             "currRank": 5,
-            "updatedAt": "2026-11-14",
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "混合检索组合词法精确命中与向量语义召回，先约束权限和版本，再去重、融合与重排。不同原始分数不能直接相加；RRF按排名融合也需评测，重排不能补回候选集中已经遗漏的证据。"
             },
-            "interviewCount": 23,
+            "interviewCount": 24,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -951,14 +959,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 19,
+            "heat": 20,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "分块在可检索粒度、语义完整性与模型预算间取舍，保留标题、位置、版本和权限。整篇向量可能稀释局部主题，过细又可能丢条件；按实际token和代表性问题评估边界、重叠与召回，不存在统一最优块长。"
             },
-            "interviewCount": 13,
+            "interviewCount": 14,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1095,15 +1103,31 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 10,
+            "heat": 11,
             "currRank": 5,
-            "updatedAt": "2026-10-28",
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "Loader可靠获取、识别和解码字节，Parser恢复段落、表格与版面结构。页码、坐标、顺序和原生/OCR来源支持取证；错序、乱码、低质量或空文档应分类处理，上传成功不代表已形成可用检索证据。"
             },
-            "interviewCount": 4,
+            "interviewCount": 5,
             "interviewCountBasis": "verified-public-posts"
+          },
+          {
+            "label": "生产级文档解析、索引与增量更新",
+            "key": "rag-production-ingestion",
+            "isLeaf": true,
+            "filePath": "llm/rag",
+            "contentStatus": "published",
+            "heat": 11,
+            "currRank": 5,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 6,
+            "interviewCount": 5,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "RAG 资料先核对来源、业务覆盖、版本与冲突，并对照原件验收解析完整性，再进入带权限和血缘的可重放索引流程。更新与删除传播到派生产物，候选构建经完整性、安全、质量和性能门禁后切换；血缘存在或解析成功都不能单独证明知识适用。"
+            }
           },
           {
             "label": "图像、OCR 与多模态检索",
@@ -1119,22 +1143,6 @@
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "图像检索不是“先 OCR，再把文本扔进向量库”。一张图同时包含像素、空间区域、可见文字、视觉语义和上下文关系。"
-            }
-          },
-          {
-            "label": "生产级文档解析、索引与增量更新",
-            "key": "rag-production-ingestion",
-            "isLeaf": true,
-            "filePath": "llm/rag",
-            "contentStatus": "published",
-            "heat": 10,
-            "currRank": 5,
-            "updatedAt": "2026-11-04",
-            "interviewBaseHeat": 6,
-            "interviewCount": 4,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "RAG 资料先核对来源、业务覆盖、版本与冲突，并对照原件验收解析完整性，再进入带权限和血缘的可重放索引流程。更新与删除传播到派生产物，候选构建经完整性、安全、质量和性能门禁后切换；血缘存在或解析成功都不能单独证明知识适用。"
             }
           },
           {
@@ -4096,12 +4104,15 @@
             "isLeaf": true,
             "filePath": "data/vector",
             "contentStatus": "published",
-            "heat": 2,
-            "currRank": 2,
-            "updatedAt": "2026-07-18",
+            "heat": 3,
+            "currRank": 3,
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 1,
-            "interviewCount": 1,
-            "interviewCountBasis": "verified-public-posts"
+            "interviewCount": 2,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "BGE 是模型家族：中文 v1.5 Dense Encoder、BGE-M3 的稠密/稀疏/多向量检索和联合 Query/Passage 打分的 Reranker 职责不同。结构、池化和检索前缀应核对完整模型 ID，选型还要结合语料、分块和评测。"
+            }
           },
           {
             "label": "PostgreSQL 与 JSON 数据",
@@ -4714,14 +4725,14 @@
             "isLeaf": true,
             "filePath": "cs/algorithm",
             "contentStatus": "published",
-            "heat": 10,
+            "heat": 11,
             "currRank": 5,
-            "updatedAt": "2026-10-29",
+            "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "排序比较稳定性、复杂度、内存和数据访问方式；分块排序还需证明跨块顺序。LC768 允许重复值，可用单调栈合并逆序块，不能套排列版的前缀最大值条件。"
+              "text": "排序先确认稳定性、内存和输入合同。三向快速排序维护小于、等于、待检与大于四区，右端换来的值必须再次检查；随机化控制期望成本，最坏复杂度与递归栈仍须说明。外部排序再考虑分块、归并和I/O。"
             },
-            "interviewCount": 4,
+            "interviewCount": 5,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4741,6 +4752,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "树、图与遍历",
+            "key": "algorithm-tree",
+            "isLeaf": true,
+            "filePath": "data-structure/algorithm",
+            "contentStatus": "published",
+            "heat": 8,
+            "currRank": 5,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 1,
+            "quickRead": {
+              "text": "用BFS层序和DFS顺序推导树题，区分树与含环一般图。右视图保留每层最右真实节点，不能只走右孩子；重建、子结构、宽度与树上DP则各有输入和状态合同，并须处理重复标识及深链栈风险。"
+            },
+            "interviewCount": 7,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "时间复杂度、空间复杂度与性能估算",
             "key": "algorithm-complexity",
             "isLeaf": true,
@@ -4754,22 +4781,6 @@
               "text": "复杂度依输入规模、允许操作、数据结构与数值表示计算，不能只机械数循环。题意或图片缺失时先澄清规格，普通整数与受限数字构造不是同一题，未知内容不猜算法变体。"
             },
             "interviewCount": 1,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "树、图与遍历",
-            "key": "algorithm-tree",
-            "isLeaf": true,
-            "filePath": "data-structure/algorithm",
-            "contentStatus": "published",
-            "heat": 7,
-            "currRank": 4,
-            "updatedAt": "2026-11-04",
-            "interviewBaseHeat": 1,
-            "quickRead": {
-              "text": "树和一般图共享 DFS、BFS 思路，但一般图还需处理重复访问与环。理解遍历顺序、递归区间和状态后，可推导二叉树重建、子结构、宽度及树上动态规划；重建前先确认节点标识唯一，并检查序列一致性与深链栈风险。"
-            },
-            "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts"
           },
           {

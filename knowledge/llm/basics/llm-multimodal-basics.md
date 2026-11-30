@@ -38,6 +38,26 @@
 
 语言模型天然输出文本 token。若系统要生成图像或语音，还需要图像扩散/自回归解码器、声码器或统一的多模态 token 解码机制。界面上能上传图片，不代表模型必然能生成图片；能转录音频，也不代表它理解所有非语音声学事件。
 
+## CLIP 的对齐目标与生成模型有什么区别
+
+以一批正确配对的图像、文本为例，CLIP 分别编码两种输入，投影并归一化后比较图文相似度。训练同时让每张图找到配对文本、每段文本找到配对图像，以批内其他配对作为负例，优化两个方向的对比目标。图像塔可使用 ResNet 或 ViT，文本塔使用 Transformer；这是 [CLIP 原论文](https://arxiv.org/html/2103.00020v1)的架构选择，不是所有图文模型都必须有的结构。
+
+这种“对齐”让向量可比较，适合图文检索、零样本分类。它本身不把图像转成一段自由回答。图生文还需把视觉表示接到语言生成器上，例如前文 Flamingo 的重采样与 cross-attention，再由语言模型逐 Token 解码。仅把两个未对齐的向量拼起来，不会自动学到跨模态对应关系。
+
+回答“你在项目里怎么对齐”时，需要提供自己的配对数据、连接模块、训练目标和评测；没有这些实施事实时，应明确是在说明公开方案，并区分表示对齐、融合与生成。
+
+## 文生图的“解码”要先问是哪一类模型
+
+文生图没有唯一结构。以下是两个明确的历史架构实例，用于解释输出表示的差异：
+
+| 架构实例 | 生成阶段 | 最后怎样得到图像 |
+| --- | --- | --- |
+| 潜空间扩散 LDM | 文本编码提供条件，从随机潜变量出发，去噪网络与采样调度器反复更新潜变量 | 使用预训练图像自编码器的解码器，把潜变量恢复为像素 |
+| 离散图像 Token 的自回归模型（原始 DALL·E） | 在文本条件下逐步预测离散图像 Token | 用离散图像表示对应的解码器重建图像 |
+
+[LDM 论文](https://arxiv.org/abs/2112.10752)说明潜空间生成与 cross-attention 条件机制；[Diffusers 管线教程](https://huggingface.co/docs/diffusers/using-diffusers/write_own_pipeline)具体区分模型预测、调度器更新和 VAE 解码。去噪网络输出不是每一步都直接得到最终像素，也不能把去噪步数叫作文字 Token 数。训练/采样及潜空间流程可结合 [扩散模型基础](./diffusion-basics.md)中的现有图阅读。
+
+[原始 DALL·E 论文](https://arxiv.org/abs/2102.12092)则把文本和图像 Token 作为同一自回归序列建模。这条路线不能用“所有文生图都迭代去噪”概括。面试未指定模型时，应先给出这两类路径，再追问具体架构；网络、解码器和训练设置都应落实到模型版本。
 ## 三类核心任务
 
 ### 理解与检索
@@ -121,6 +141,7 @@ Agent 可以读取截图、听取语音、结合文本指令后调用工具。�
 
 <!-- interview-source-history:start -->
 - [小红书产品工程师一面：一致性、知识来源与多模态评估](../../../interview/redbook/ai/redbook-ai-6.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
@@ -128,3 +149,8 @@ Agent 可以读取截图、听取语音、结合文本指令后调用工具。�
 - [Learning Transferable Visual Models From Natural Language Supervision（CLIP）](https://arxiv.org/abs/2103.00020)
 - [Flamingo: a Visual Language Model for Few-Shot Learning](https://arxiv.org/abs/2204.14198)
 - [Robust Speech Recognition via Large-Scale Weak Supervision（Whisper）](https://arxiv.org/abs/2212.04356)
+
+- [CLIP 原论文全文：对比目标与双编码器](https://arxiv.org/html/2103.00020v1)
+- [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)
+- [Hugging Face Diffusers：Understanding pipelines, models and schedulers](https://huggingface.co/docs/diffusers/using-diffusers/write_own_pipeline)
+- [Zero-Shot Text-to-Image Generation（原始 DALL·E）](https://arxiv.org/abs/2102.12092)

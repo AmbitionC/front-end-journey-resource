@@ -13,6 +13,18 @@ $$
 ![Logits 经 Temperature 缩放，再选择 Top-K 或 Top-P 过滤并采样下一个 Token](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-inference-params-sampling-v3.webp)
 *图：Temperature 改变分布形状；Top-K 固定候选数量，Top-P 按累计概率动态确定候选集合。具体支持和执行顺序以模型 API 为准。*
 
+## 贪心搜索与束搜索：怎样选择整段序列
+
+贪心搜索每步只保留当前概率最大的一个 Token；束搜索（Beam Search）保留若干条候选前缀，扩展后按累计分数裁剪到束宽。常见分数从序列的对数概率之和出发，实际实现还可能加入长度惩罚、结束条件和约束。[Transformers 解码策略说明](https://huggingface.co/docs/transformers/en/generation_strategies#beam-search)给出了两者及 `num_beams` 的用法。
+
+| 策略 | 优点 | 代价与局限 |
+| --- | --- | --- |
+| 贪心 | 只维护一条路径，计算与状态开销较小 | 早期局部最优选择无法回头，不保证整段概率最大 |
+| 束搜索 | 同时保留多种前缀，有机会避免贪心过早选错 | 束越宽通常需要更多计算和缓存；有限束宽仍可能剪掉最终最优路径 |
+
+自选的固定长度例子：第一步 A 概率 0.6、B 为 0.4；假设各自最佳后续的条件概率分别为 0.1、0.9，比较这两条两步路径，联合概率为 0.06 与 0.36。贪心先选 A；束宽足以保留 A、B 时，后续可能选中 B 路径。这说明搜索目标的差异，不是束搜索总能找到全局最优的证明。
+
+模型概率也不等于事实正确率或用户满意度。束搜索常用于翻译、识别等输入约束较强的任务；开放式生成还要比较重复、多样性和任务质量。不能回答“束越宽一定越好”或“贪心质量必然更差”。在 Transformers 的常规生成配置中，`do_sample=False, num_beams=1` 表示贪心，`do_sample=False, num_beams>1` 表示束搜索；其他框架和托管 API 是否开放这些控制项，要查对应接口。
 ## Temperature：改变分布的尖锐程度
 
 常见定义是在 Softmax 前把 Logits 除以温度 $T$：
@@ -56,7 +68,7 @@ $$
 
 若同时启用 Top-K 和 Top-P，最终候选通常不会比单独使用任一过滤器更大；但不要把某个框架的实现顺序当成跨厂商标准。
 
-截至 2026-07-13，Anthropic 官方文档明确说明 Claude Opus 4.7 及之后的部分模型、Claude Sonnet 5 不接受非默认 `temperature`、`top_p`、`top_k`。新一代推理模型也常用 `effort`、thinking 模式或提示词来替代直接采样控制。因此，先查“具体模型 ID”的文档，再写请求参数。
+不同模型可能限制采样参数，或另外提供 `effort`、thinking 模式等计算预算控制。应先核对具体模型 ID、API 和版本，再写请求；不能从 SDK 中存在某个字段推断服务端一定接受它。
 
 ## 其他常见控制项
 
@@ -143,6 +155,7 @@ Temperature 控制分布尖锐程度，Top-K 用固定数量裁剪候选，Top-P
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [小米汽车大模型算法一二面：奖励投机、采样与线上验证](../../../interview/xiaomi/ai/xiaomi-ai-1.md)
 <!-- interview-source-history:end -->
 
@@ -154,3 +167,5 @@ Temperature 控制分布尖锐程度，Top-K 用固定数量裁剪候选，Top-P
 - [OpenAI API：Model guidance](https://developers.openai.com/api/docs/guides/latest-model)
 - [Alibaba Cloud Model Studio：DashScope API Reference](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-dashscope)
 - [DeepSeek API Docs](https://api-docs.deepseek.com/)
+
+- [Hugging Face Transformers：Generation strategies](https://huggingface.co/docs/transformers/en/generation_strategies)

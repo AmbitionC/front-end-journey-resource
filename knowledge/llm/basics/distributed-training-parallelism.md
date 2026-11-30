@@ -81,6 +81,7 @@ DDP 主要同步梯度，不自动替应用把数据正确分给各 rank；采�
 
 <!-- interview-source-history:start -->
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [华为后训练与强化学习实习一面：分类模型、训练并行与排序](../../../interview/huawei/ai/huawei-ai-4.md)
 <!-- interview-source-history:end -->
 

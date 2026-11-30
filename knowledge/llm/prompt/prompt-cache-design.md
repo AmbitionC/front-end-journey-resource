@@ -32,6 +32,15 @@ Prompt Cache 复用的是相同或可识别前缀已经完成的计算，从而�
 
 这些细节高度时效化。代码中应由供应商适配器封装，不把阈值、TTL 或 usage 字段散落在业务逻辑中；升级前重新阅读官方文档并运行命中测试。
 
+## DeepSeek 托管 API 与自托管模型要分开
+
+截至 2026-11-30 核验，[DeepSeek API 的 Context Caching 文档](https://api-docs.deepseek.com/guides/kv_cache/)说明其托管服务默认启用缓存，调用方不需要额外“开启”代码。仍发送完整请求，并检查 `usage.prompt_cache_hit_tokens` 与 `usage.prompt_cache_miss_tokens`。当前文档按已持久化的完整前缀单元匹配，并说明缓存采用尽力而为策略；相同开头不等于下一次必然全部命中。不要把当前规则写成历史所有 DeepSeek 模型的共同实现。
+
+例如稳定材料 A 后接问题 B，再改为 A 后接问题 C，是否能直接复用 A，要看 A 是否已经成为服务端可匹配的持久化前缀单元；不能仅凭文本存在公共子串判断命中。命中的是前缀计算，输出依然重新生成。
+
+自行部署 DeepSeek 权重时，缓存由推理引擎负责，不会自动继承托管 API 的磁盘缓存、计费或生命周期。以本次核验的 [vLLM APC 文档](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/)为例，离线引擎示例使用 `enable_prefix_caching=True`；部署时仍需锁定引擎版本，确认具体模型与缓存后端的支持及实际配置，不能把示例参数当成所有版本的默认值。
+
+APC 主要减少命中部分的 Prefill，不直接加速新 Token 的 Decode。验收要比较冷请求、同前缀热请求和修改前缀后的请求，同时看命中 Token 与 TTFT。面试题若只说“DeepSeek”，应先澄清是托管 API 还是哪个引擎上的哪版权重，再陈述可验证的配置和指标。
 ## 缓存键与版本设计
 
 即使由供应商自动匹配，应用也应维护自己的逻辑指纹，用于观测和失效：
@@ -133,6 +142,7 @@ Prompt Cache 的工程价值来自可复用的稳定前缀，而不是隐藏魔�
 
 <!-- interview-source-history:start -->
 - [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
@@ -141,3 +151,6 @@ Prompt Cache 的工程价值来自可复用的稳定前缀，而不是隐藏魔�
 - [Anthropic — Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [Gemini API — Context caching](https://ai.google.dev/gemini-api/docs/caching)
 - [Gemini API — GenerateContent caching](https://ai.google.dev/gemini-api/docs/generate-content/caching)
+
+- [DeepSeek API：Context Caching](https://api-docs.deepseek.com/guides/kv_cache/)（核验于 2026-11-30）
+- [vLLM：Automatic Prefix Caching](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/)（核验于 2026-11-30）

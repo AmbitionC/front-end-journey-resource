@@ -3,7 +3,7 @@
 
 ---
 
-嵌入模型（Embedding Model）是将文本映射为稠密向量的核心组件，RAG（检索增强生成）和语义搜索管道的检索质量几乎完全取决于嵌入模型的选型与配置。理解其工作原理、相似度度量机制以及工程上的权衡，是构建可靠 AI Agent 系统的必备基础。
+嵌入模型（Embedding Model）是将文本映射为稠密向量的核心组件，嵌入模型的选型与配置会影响 RAG（检索增强生成）和语义搜索的召回质量，分块、语料、索引、过滤与重排也同样需要评估。理解其工作原理、相似度度量机制以及工程上的权衡，是构建可靠 AI Agent 系统的必备基础。
 
 ## 为什么 Embedding 对 RAG 至关重要
 
@@ -32,8 +32,21 @@ flowchart TD
     style 查询阶段 fill:#f0fff4,stroke:#2d9b5a
 ```
 
-嵌入模型在入库和查询两个阶段都参与计算，且必须使用**同一个模型**——不同模型的向量空间不兼容，混用会让相似度计算完全失效。
+嵌入模型在入库和查询两个阶段都参与计算，两端必须遵守**兼容的编码契约**：模型版本、Query/Document 角色或指令、池化、维度、归一化和相似度度量要配套。BGE v1.5 可用同一组权重分别编码；[DPR 的官方实现](https://github.com/facebookresearch/DPR/blob/main/dpr/models/hf_models.py)则分别创建 Query 与 Passage 编码器并联合训练。不能任意混用未对齐模型，仅仅维度相同也不代表可比较。
 
+## “BGE 的结构”必须落实到具体型号
+
+BGE 是模型家族名，不能凭三个字确定层数、隐藏维度、池化方式或检索头。先区分独立编码的 Embedding 与联合打分的 Reranker，再看完整模型 ID。
+
+| 例子 | 输入与输出 | 结构与使用边界 |
+| --- | --- | --- |
+| `BAAI/bge-base-zh-v1.5` | Query、Passage 分别编码成向量，再计算相似度 | [发布配置](https://huggingface.co/BAAI/bge-base-zh-v1.5/blob/main/config.json)为 BERT Encoder：12 层、隐藏维度 768、12 个注意力头；[模型卡](https://huggingface.co/BAAI/bge-base-zh-v1.5)示例取末层首个 `[CLS]` 状态并归一化 |
+| `BAAI/bge-m3` | 可提供 Dense、Sparse 和 Multi-vector 表示 | [配置](https://huggingface.co/BAAI/bge-m3/blob/main/config.json)为 XLM-RoBERTa 骨干；[模型卡](https://huggingface.co/BAAI/bge-m3)说明三类检索功能及最长 8192 Token 输入。仅调用普通句向量接口不等于已使用全部三路检索 |
+| `BAAI/bge-reranker-v2-m3` | 每次联合输入一对 Query、Passage，输出相关性分数 | [官方模型卡](https://huggingface.co/BAAI/bge-reranker-v2-m3)使用 Cross-Encoder/序列分类模型；需对召回候选逐对计算，不能把这个分数当作可预先入库的文档向量 |
+
+对第一类模型，可按“分词与特殊 Token → 多层双向自注意力和 FFN → 池化 → 归一化 → 相似度”说明职责。双塔说的是查询与文档分别前向计算，不必意味着两套不同权重。Reranker 让一对文本在同一次前向中交互，通常放在初步召回之后；两类模型解决的成本问题不同。
+
+面试没有给出 BGE 型号时，应明确以上是代表性实例，再询问具体版本，避免把一个型号的细节套给整个家族。
 ## 相似度度量
 
 ### 三种度量方式对比
@@ -54,7 +67,7 @@ flowchart TD
 cos(a, b) = (a · b) / (‖a‖ × ‖b‖)
 ```
 
-当向量经过 L2 归一化（即令 ‖a‖ = ‖b‖ = 1）后，分母恒为 1，余弦相似度退化为内积。这个性质在工程上非常有用：向量数据库中内积（inner product）索引通常比余弦索引更快，因此只要在写入前对向量做一次归一化，就可以用更高效的内积索引来代替余弦检索。
+当非零向量经过 L2 归一化（即令 ‖a‖ = ‖b‖ = 1）后，分母恒为 1，余弦相似度等于内积。这个性质允许对已归一化的查询和文档使用内积检索并保持余弦排序。实际性能由数据库、索引和实现决定；有些系统会在内部将余弦转换为归一化内积，不能据此断言切换度量必然更快。
 
 ```python
 import numpy as np
@@ -91,7 +104,7 @@ print(f"cosine: {cosine:.6f}, dot: {dot:.6f}")  # 输出一致
 
 ### 指令感知模型（Instruction-Tuned Embedding）
 
-E5 和 BGE 等模型在训练时专门针对非对称检索进行了优化，使用时需要在文本前加特定前缀，以区分 query 和 passage 的编码方式：
+前缀要求依模型而异。下面以 BGE 中文 v1.5 的短查询检索为例，按模型卡给 Query 添加检索指令；不能把这一约定推广到所有 BGE 型号：
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -114,7 +127,7 @@ for passage, score in zip(passages, scores):
     print(f"score={score:.4f}  {passage[:30]}…")
 ```
 
-忽略前缀是 RAG 系统中最常见的低级错误之一，会显著降低召回率。E5 系列（`multilingual-e5-large`）则使用 `"query: "` 和 `"passage: "` 作为前缀。
+是否添加前缀应按模型卡和目标任务评测。BGE v1.5 模型卡也说明其增强了无指令检索能力，不能断言不加前缀就必然失效；E5 的前缀约定也不可直接套给 BGE-M3。
 
 ## Tokenization 限制与分块策略
 
@@ -203,8 +216,8 @@ print(f"shape: {embeddings.shape}")  # (3, 768)
 
 | 模型 | 适用语言 | 向量维度 | 特点 |
 |-----|---------|---------|-----|
-| BAAI/bge-large-zh-v1.5 | 中英 | 1024 | 中文语义检索首选，需加 query 前缀 |
-| BAAI/bge-m3 | 多语言 | 1024 | 支持稠密/稀疏/多粒度混合检索 |
+| BAAI/bge-large-zh-v1.5 | 中英 | 1024 | 中文检索候选，按任务核对 query 指令 |
+| BAAI/bge-m3 | 多语言 | 1024 | 支持稠密、稀疏和多向量检索 |
 | multilingual-e5-large | 100+ 语言 | 1024 | 多语言通用，需加 `query:` / `passage:` 前缀 |
 | BAAI/bge-small-zh-v1.5 | 中英 | 512 | 轻量快速，资源受限场景 |
 
@@ -231,7 +244,7 @@ def encode_batch(texts: list[str], max_length: int = 512) -> torch.Tensor:
     )
     with torch.no_grad():
         outputs = model(**inputs)
-    # BGE 使用 [CLS] token 的隐藏状态作为句子表示
+    # 此处的 bge-base-zh-v1.5 使用末层 [CLS] 状态作为句子表示
     cls_vecs = outputs.last_hidden_state[:, 0, :]
     return F.normalize(cls_vecs, p=2, dim=1)
 
@@ -307,24 +320,30 @@ for batch in batch_iter(all_texts, size=256):
 
 ### Recall@K
 
-最直接的离线评估指标是 recall@K：给定一批查询，每条查询有一个或多个已知的相关文档，计算 Top-K 检索结果中包含相关文档的比例。
+对每条查询，Recall@K 是「Top-K 中命中的相关文档数 / 该查询全部已标注相关文档数」，再对查询取宏平均。若一条查询有 2 篇相关文档，Top-K 只找回 1 篇，其 Recall@K 为 0.5；只判断是否至少命中一篇并统计查询占比，则是 HitRate@K，两者在每题只有一个相关文档时才相等。[Sentence Transformers 的检索评估器](https://sbert.net/docs/package_reference/sentence_transformer/evaluation.html#informationretrievalevaluator)分别报告这类命中指标与 Recall@K。
+
+以下教学代码以文档行号作为 ID，计算精确向量检索的宏平均 Recall@K。空相关集合无法定义召回率，本例将其排除；全部为空时抛错，评估报告应同时披露有效查询数和被排除数。相关标注不完整也会影响指标解释。
 
 ```python
 def recall_at_k(query_vecs, doc_vecs, relevant_doc_ids: list[list[int]], k: int = 10) -> float:
-    """
-    query_vecs:       shape (Q, D)，已归一化
-    doc_vecs:         shape (N, D)，已归一化
-    relevant_doc_ids: 每条 query 对应的相关文档 id 列表
-    """
+    """宏平均 Recall@K；相关集合为空的查询不计入平均。"""
     import numpy as np
 
-    scores = query_vecs @ doc_vecs.T  # (Q, N)
-    hits = 0
+    if k <= 0:
+        raise ValueError("k must be positive")
+    if len(relevant_doc_ids) != len(query_vecs):
+        raise ValueError("one relevance set is required per query")
+    scores = query_vecs @ doc_vecs.T  # 两端已归一化，行号即文档 ID
+    recalls = []
     for i, rel_ids in enumerate(relevant_doc_ids):
-        top_k_ids = np.argsort(scores[i])[::-1][:k].tolist()
-        if any(rid in top_k_ids for rid in rel_ids):
-            hits += 1
-    return hits / len(relevant_doc_ids)
+        relevant = set(rel_ids)
+        if not relevant:
+            continue
+        top_k_ids = set(np.argsort(-scores[i], kind="stable")[:k].tolist())
+        recalls.append(len(top_k_ids & relevant) / len(relevant))
+    if not recalls:
+        raise ValueError("no queries with relevance labels")
+    return float(np.mean(recalls))
 ```
 
 ### 在自己的数据上评估
@@ -342,16 +361,16 @@ def recall_at_k(query_vecs, doc_vecs, relevant_doc_ids: list[list[int]], k: int 
 
 **误区一：维度越高效果越好。** 维度是模型架构的固有属性，不能独立决定质量。训练数据质量和对比学习目标对效果的影响远大于维度本身，盲目追求高维度只会增加存储和索引开销。
 
-**误区二：不同模型生成的向量可以混用。** 每个模型定义了一套独立的向量空间，不同空间之间没有可比性。若中途更换模型，必须对所有历史文档重新生成向量并重建索引。
+**误区二：维度相同就能混用。** 未配套训练或对齐的编码器不能随意混用；兼容的 Query/Document 双编码器可以不同权重。若更换文档编码器或破坏原编码契约，应重新生成受影响文档向量并重建索引；只改查询侧且经验证仍兼容时，不能机械地断言必须重算全部文档。
 
-**误区三：query 和 passage 可以对称编码。** 在 BGE、E5 等指令感知模型中，query 和 passage 使用不同的编码路径（通过前缀区分），混用会导致向量空间语义不对齐，召回率大幅下降。
+**误区三：全家族都采用同一前缀与池化。** Query/Passage 是否用不同指令、取 `[CLS]` 还是其他池化，以及是否输出稀疏或多向量表示，都要核对具体模型卡；不能从一个 BGE 示例推断整个家族。
 
 **误区四：公开排行榜分数直接等于业务效果。** 公开评测集的领域分布与自身业务往往存在偏差。排行榜只能作为初始筛选依据，最终决策必须基于在自己数据上的离线评估结果。
 
 ## 最佳实践
 
 - 选型时先在目标数据上运行 recall@K 离线评估，而不是直接以排行榜为准。
-- 入库前对所有向量做 L2 归一化，统一使用内积检索，减少向量数据库配置复杂度。
+- 按模型约定选择归一化和相似度度量；目标是余弦检索时，可将查询与文档都归一化后用内积保持排序，性能在目标数据库上实测。
 - 分块策略要与模型的 token 上限匹配，保留语义完整性并设置合理的 overlap（10–15% 的 chunk 长度）。
 - 批量入库时使用 `batch_encode`，batch_size 设为显存允许的最大值，避免逐条调用浪费吞吐。
 - 对高频 query 建立缓存层，相同文本（以模型名 + 文本哈希为键）不重复计算。
@@ -360,9 +379,9 @@ def recall_at_k(query_vecs, doc_vecs, relevant_doc_ids: list[list[int]], k: int 
 
 ## 面试常问要点
 
-- **为什么语义检索首选余弦相似度而不是欧氏距离？** 语义信息主要编码在向量方向上，而非模长。余弦相似度只关注两向量的夹角，不受模长影响，在高维空间下比欧氏距离更鲁棒。
+- **余弦与欧氏距离怎样选择？** 先遵循模型的训练目标和使用约定，再按任务评测。对单位向量，平方欧氏距离等于 `2 - 2 × 内积`，与余弦相似度产生相同排序，不能笼统地说高维余弦一定更鲁棒。
 
-- **L2 归一化后余弦等价于内积，这有什么工程意义？** 可以在向量数据库中使用更高效的内积（HNSW inner product）索引，同时避免每次查询时做除法运算，降低检索延迟。
+- **L2 归一化后余弦等价于内积，这有什么工程意义？** 可用内积表达相同排序，但查询与文档都要按约定归一化；是否降低延迟取决于数据库是否已做同类优化，应实测。
 
 - **token 上限超出怎么处理？** 按段落或句子分块，设置适当重叠窗口，保证每块不超过模型最大 token 数（留出 [CLS]/[SEP] 等特殊 token 的空间）；若业务必须处理超长文本，可换用支持更长上下文的嵌入模型（如 BGE-M3）。
 
@@ -370,7 +389,7 @@ def recall_at_k(query_vecs, doc_vecs, relevant_doc_ids: list[list[int]], k: int 
 
 - **非对称检索中 query 和 passage 为什么需要不同编码？** 两者在语言风格和长度上差异显著，模型需要学习如何将"简短提问"的语义与"详细文档片段"的语义对齐。指令感知模型通过不同前缀触发不同的编码模式，使得两类文本最终落入相同的语义子空间，从而提升检索精度。
 
-- **嵌入模型更换后需要做哪些工作？** 必须对所有已入库文档重新生成向量（旧向量与新模型不兼容），重建向量索引，并重新调整相似度阈值和 HNSW 参数。这是更换模型成本极高的根本原因，选型阶段应充分评估。
+- **嵌入模型更换后需要做哪些工作？** 检查编码契约是否仍兼容。更换文档编码器时通常要重算受影响文档并重建索引；如果仅更新兼容查询编码器，则先做质量回归。迁移还应复核维度、阈值、归一化和索引参数。
 
 ## 练一练
 
@@ -379,11 +398,11 @@ def recall_at_k(query_vecs, doc_vecs, relevant_doc_ids: list[list[int]], k: int 
 RAG 系统入库和查询时用的嵌入模型，应该怎样？
 
 - A. 入库用大模型，查询用小模型省钱
-- B. 必须是同一个模型
+- B. 必须遵守兼容的 Query/Document 编码契约
 - C. 可以随便混用，向量都能比较
 - D. 查询时用最新的模型效果最好
 
-**答案：B。** 不同模型的向量空间不同，混用会让相似度失去意义；换模型要重建索引。
+**答案：B。** 可以是同权重编码，也可以是配套训练的双编码器；不能任意混用未对齐模型。更换文档编码器或破坏兼容性时，需要重算文档并重建索引。
 
 ### 高频考点题 2：归一化后的余弦
 
@@ -394,7 +413,7 @@ RAG 系统入库和查询时用的嵌入模型，应该怎样？
 - C. 曼哈顿距离
 - D. 向量长度之差
 
-**答案：B。** 归一化后分母恒为 1，余弦相似度就等于内积，计算更快。
+**答案：B。** 非零向量归一化后分母恒为 1，余弦相似度等于内积；实际检索性能仍需按数据库和索引实现测试。
 
 ### 高频考点题 3：维度越高越好吗
 
@@ -411,9 +430,18 @@ RAG 系统入库和查询时用的嵌入模型，应该怎样？
 
 <!-- interview-source-history:start -->
 - [字节 Agent 暑期实习一面：摘要、工具预算与链表](../../../interview/bytedance/base/bytedance-base-27.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
 
 - [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084)
 - [MTEB: Massive Text Embedding Benchmark](https://arxiv.org/abs/2210.07316)
+
+- [BAAI：bge-base-zh-v1.5 模型卡](https://huggingface.co/BAAI/bge-base-zh-v1.5)
+- [BAAI：bge-base-zh-v1.5 配置](https://huggingface.co/BAAI/bge-base-zh-v1.5/blob/main/config.json)
+- [BAAI：BGE-M3 模型卡](https://huggingface.co/BAAI/bge-m3)
+- [BAAI：BGE-M3 配置](https://huggingface.co/BAAI/bge-m3/blob/main/config.json)
+- [BAAI：bge-reranker-v2-m3 模型卡](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+- [DPR 官方实现：配套 Query 与 Context 编码器](https://github.com/facebookresearch/DPR/blob/main/dpr/models/hf_models.py)
+- [Sentence Transformers：InformationRetrievalEvaluator](https://sbert.net/docs/package_reference/sentence_transformer/evaluation.html#informationretrievalevaluator)

@@ -45,6 +45,16 @@ operation ∈ {UPSERT, DELETE}
 
 这些是可选择的工程验收条件，并非 PROV 或 Tika 自动授予的质量保证。不合格材料保存原件、原因与处理版本后进入隔离；修复、补齐或确认冲突后产生新版本，再通过后面的构建门禁。原始来源质量、解析正确性、检索质量和最终答案质量应分别报告，便于确定下一步该修数据还是修系统。
 
+## 400 万文字怎样拆成可预算的索引任务
+
+“400 万文字”只说明原始字符规模，不能直接推出 token 数、chunk 数或所需模型。先按文档类型抽样，用候选 Embedding 模型的 tokenizer 统计长度分布，再对完整解析结果计数；中文、英文、代码与表格的字符/token 比不同。按标题、段落、表格等结构切分，超长单元才按 token 上限拆，保留来源、位置、版本与权限。块长和重叠通过代表性查询的召回、证据完整性及成本比较选择，不能由总字数指定唯一最优值。
+
+预算要分开看：单块连同标题、前缀及特殊 token 是否超出编码器限制；单批总 token、条数与并发是否满足接口或设备约束；在线取回的证据是否给系统指令、问题、历史与输出留足空间。模型输入约定也可能不同，例如 [E5 模型卡](https://huggingface.co/intfloat/e5-large-v2)要求检索时分别使用 query/passage 对应前缀，并展示长度限制与归一化；这只是一个模型的约定，不表示该语料或原项目采用 E5。
+
+对一段长度为 $T>0$ 的连续 token 序列，若使用最大窗口 $S$、重叠 $O$，且 $0\le O<S$，可估算窗口数为 $1+\lceil\max(0,T-S)/(S-O)\rceil$；实际多文档按各自边界计算后求和，结构拆分、标题重复和过滤还会改变数量。每条向量维度为 $d$、每维占 $b$ 字节时，原始向量约占 $Ndb$ 字节；文本、metadata、ANN 图、备份及构建期间的新旧双份空间另算。这是容量估算，不是性能测试。
+
+Embedding 按 token 预算组成有界批次，记录每项 chunk ID、内容哈希、模型与预处理版本，校验返回项是否齐全并正确对齐，只重试失败项。向量和关键词索引使用一致的来源与权限口径；先在候选构建核对数量、抽检内容和查询质量，再切换。400 万文字本身不足以证明必须分布式或必须使用某种 ANN，应以实际 chunk 数、维度、更新频率、并发与延迟预算决定。
+
 ## 版本属于产物，而不只属于代码
 
 一个索引条目至少受四类版本影响：来源版本、解析器版本、分块策略版本、embedding 模型版本。建议把它们写进不可变 build manifest：
@@ -189,6 +199,7 @@ chunk_id = hash(tenant_id, source_id, source_version,
 
 <!-- interview-source-history:start -->
 - [美团容器平台 JAVA 一二面：消息一致性、MCP 权限与代码审查](../../../interview/meituan/ai/meituan-ai-5.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [字节 Agent 后端实习一面：LangGraph、评测集与混合检索](../../../interview/bytedance/base/bytedance-base-22.md)
 - [阿里国际 Java 二面：RAG 数据评测、微调与代码生成](../../../interview/alibaba/ai/alibaba-ai-26.md)
 - [腾讯 Agent 实习一面：RAG、工具与通信](../../../interview/tencent/ai/tencent-ai-10.md)
@@ -206,3 +217,4 @@ chunk_id = hash(tenant_id, source_id, source_version,
 - [Elastic — Aliases](https://www.elastic.co/guide/en/elasticsearch/reference/current/aliases.html)
 - [Elastic — Multiple alias action results](https://www.elastic.co/docs/manage-data/data-store/aliases#multiple-action-results)
 - [Qdrant — Filtering clauses](https://qdrant.tech/documentation/search/filtering/)
+- [E5 模型卡：检索前缀、输入长度与归一化示例](https://huggingface.co/intfloat/e5-large-v2)（2026-11-30 核验；仅作模型约定示例）。

@@ -39,6 +39,43 @@ function insertionSort(values, compare = (a, b) => a - b) {
 
 验证空、单项、全相等、逆序与重复key对象，检查有序性、多重集合保持与相等key的原始顺序。此例仅交付插入排序，不声称已实现原题可能要求的快速、冒泡、归并、选择或桶排序全部算法。
 
+## 手写快速排序：先写清三向划分的不变量
+
+原题只写“手撕快速排序”，没有指定语言、稳定性或输入范围。以下教学合同选择可变、稠密的有限数值数组，原地升序排列并返回同一个数组；不承诺稳定。字符串、自定义比较器、稀疏数组和非有限数值需要另定合同，不能把这里的选择当作现场题面。
+
+[Princeton《Algorithms》快速排序章节](https://algs4.cs.princeton.edu/23quicksort/)解释了随机选择枢轴、边界终止及重复键的处理。下面将当前区间分为四部分：`lo..lt-1 < pivot`、`lt..i-1 = pivot`、`i..gt` 尚未检查、`gt+1..hi > pivot`。每次都缩小待检区间；交换右端元素到 `i` 时，新来的值尚未分类，因此只减 `gt`，不能同时前移 `i`。
+
+![三向快速排序中，枢轴为3，先把待检的5与右端1交换且不移动i，再把换来的1移到小于区，最终待检区间为空](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-sorting-three-way-partition-v1.dark.png)
+*图：被右端换来的值必须再次检查；分区完成只代表三部分归类，左右两段还要继续排序。*
+
+```javascript
+function quickSortInPlace(values) {
+  if (!Array.isArray(values)) throw new TypeError('Expected a dense finite-number array');
+  for (const value of values) {
+    if (!Number.isFinite(value)) throw new TypeError('Expected finite numbers');
+  }
+  const swap = (a, b) => { [values[a], values[b]] = [values[b], values[a]]; };
+  function sort(lo, hi) {
+    if (lo >= hi) return;
+    const pivot = values[lo + Math.floor(Math.random() * (hi - lo + 1))];
+    let lt = lo, i = lo, gt = hi;
+    while (i <= gt) {
+      if (values[i] < pivot) { swap(lt, i); lt++; i++; }
+      else if (values[i] > pivot) { swap(i, gt); gt--; }
+      else i++;
+    }
+    sort(lo, lt - 1);
+    sort(gt + 1, hi);
+  }
+  sort(0, values.length - 1);
+  return values;
+}
+```
+
+枢轴来自当前非空区间，所以等于区至少包含一个元素；递归区间严格变小，保证终止。随机选枢轴控制期望划分成本，期望时间 O(n log n)，最坏仍是 O(n²)；全相等输入一次划分即可结束。交换本身只需常数辅助空间，但递归栈期望 O(log n)、最坏 O(n)，因此不能把整个实现说成严格 O(1) 空间，也不能保证 JavaScript 运行时处理任意深递归。
+
+验证空数组、单项、全相等、重复值、升序和逆序，与独立数值排序结果比较，并检查返回同一数组、元素多重集合未变；拒绝非法输入发生在第一次交换之前。教学实现不表示原作者现场代码或通过结果。
+
 ## 稳定性为什么重要
 
 稳定排序保证比较 key 相等的元素保持输入相对顺序。先按姓名稳定排序，再按部门稳定排序，最终同部门内仍按姓名；若第二次不稳定，第一次顺序会被破坏。
@@ -157,6 +194,7 @@ function maxSortedChunks(values) {
 
 <!-- interview-source-history:start -->
 - [阿里云 SRE 运维开发一面：部署、网络与最大拼接数](../../../interview/alibaba/ai/alibaba-ai-20.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [字节 Agent 实习：生成质量、多智能体与缓存](../../../interview/bytedance/base/bytedance-base-52.md)
 - [网易云音乐全栈一面：JavaScript、排序与 RAG](../../../interview/netease/fullstack/netease-fullstack-2.md)
 - [58同城 Agent 开发一面：MCP、数据查询与后端基础](../../../interview/58tongcheng/ai/58tongcheng-ai-1.md)
@@ -164,6 +202,7 @@ function maxSortedChunks(values) {
 
 ## 参考资料
 
+- [Princeton Algorithms：Quicksort 与三向划分](https://algs4.cs.princeton.edu/23quicksort/)
 - [MIT OCW 6.006（2008）：Lecture Notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2008/resources/lecture-notes/)
 - [MIT OCW 6.006（2011）：Lecture Notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/)
 - [MDN — Array.sort 比较器与原地排序](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
