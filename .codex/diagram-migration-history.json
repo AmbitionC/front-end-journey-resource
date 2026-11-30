@@ -1452,7 +1452,7 @@
       "label": "OpenAI SDK 核心使用",
       "articlePath": "knowledge/llm/dev/openai-sdk.md",
       "baselineArticleSha256": "ab632ce012ef263a6ad2aa8b683936ad877851b4bab8c75a122df5ec0f9a7241",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/openai-sdk-responses-lifecycle-v3.webp",
@@ -1460,17 +1460,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/openai-sdk-responses-lifecycle-v4.aj.mjs",
+          "sourceSha256": "a6f3596847fba94ac55b9b83da057ebd74f298187e9685aa858f7db791c214d0",
+          "darkPng": "images/openai-sdk-responses-lifecycle-v4.dark.png",
+          "lightPng": "images/openai-sdk-responses-lifecycle-v4.light.png",
+          "darkSha256": "fe7c1d7691a9f92b86b5ff426ef2e5da16a55b2052edfae6a1e5df5f7601f8ab",
+          "lightSha256": "f6446aa6df3ff1effc6d97d18624f9fdaf7f8684822355634a8fe2b1c7bf6d8d"
+        }
+      ]
     },
     {
       "key": "aigc-application",
       "label": "将大模型集成到 Web 应用",
       "articlePath": "knowledge/llm/dev/aigc-application.md",
       "baselineArticleSha256": "1638f7dcfc2e8e40a20fae4fe33f0a20be1436ec7b1c89d2717869ba4621482a",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/aigc-application-bff-stream-v3.webp",
@@ -1478,10 +1488,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/aigc-application-bff-stream-v4.aj.mjs",
+          "sourceSha256": "1b8cc083954ae96b7f6c567e99853ab4154710234f166f005f23136764655d11",
+          "darkPng": "images/aigc-application-bff-stream-v4.dark.png",
+          "lightPng": "images/aigc-application-bff-stream-v4.light.png",
+          "darkSha256": "a1dc198959a46bac9f7c10f1affaf466369f7ae3647ba1204c57e07a6bf38e0c",
+          "lightSha256": "d169d3f12742bd9b78fa2d10fd5c6058adf6d246eeedc0440749fcce90bc7518"
+        }
+      ]
     },
     {
       "key": "llm-multimodal-api",
@@ -1684,7 +1704,7 @@
       "label": "Anthropic Claude SDK 核心使用",
       "articlePath": "knowledge/llm/dev/claude-sdk.md",
       "baselineArticleSha256": "50e491b4ca7ac674460a48ed280b3084948276f78c60caab053d00a541f58129",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/claude-sdk-messages-tools-v3.webp",
@@ -1692,17 +1712,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/claude-sdk-messages-tools-v4.aj.mjs",
+          "sourceSha256": "fe47363dfaa4fbf1dcd2ff85935bde596a4d16883ee63a816f636faca8bd4bb0",
+          "darkPng": "images/claude-sdk-messages-tools-v4.dark.png",
+          "lightPng": "images/claude-sdk-messages-tools-v4.light.png",
+          "darkSha256": "1ce96e78be74ff581e28192d87dd422d40f40e4e053645e7051fd25d0ccf471b",
+          "lightSha256": "4ad6ce2f3bd3f764169293f0f5fb24df26f35a6b7b73e036b1e29f5feea29750"
+        }
+      ]
     },
     {
       "key": "qwen-dashscope",
       "label": "通义千问 DashScope API 接入",
       "articlePath": "knowledge/llm/dev/qwen-dashscope.md",
       "baselineArticleSha256": "0c05d10db2f336bb563f8cad7a5a55f735ae0c1d6b765fd17e77f87d76a502f6",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/qwen-dashscope-integration-v3.webp",
@@ -1710,17 +1740,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/qwen-dashscope-integration-v4.aj.mjs",
+          "sourceSha256": "10752139cea6401eab7b4fb303f35cf351adf7c07033ffb7ee41661c4af2a3dd",
+          "darkPng": "images/qwen-dashscope-integration-v4.dark.png",
+          "lightPng": "images/qwen-dashscope-integration-v4.light.png",
+          "darkSha256": "34ca36f04c5b81e73d96d84b276c48d06b12533237f7f4e8ec32a5cd59450ce1",
+          "lightSha256": "009825fbee28239ab3be31a348d2641e5875ee449966876f2c9f2324de85f8a3"
+        }
+      ]
     },
     {
       "key": "deepseek-api",
       "label": "DeepSeek API 接入实践",
       "articlePath": "knowledge/llm/dev/deepseek-api.md",
       "baselineArticleSha256": "0b100c74db64194b712f833ee5ec2b5e34ff7ed2a7b4e246cdf9b6433469e0f4",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/deepseek-api-thinking-tools-v3.webp",
@@ -1728,10 +1768,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/deepseek-api-thinking-tools-v4.aj.mjs",
+          "sourceSha256": "d457d234fbbe28aa070e3367421feccc3847d09d99b9b71a253b17093ebc18f7",
+          "darkPng": "images/deepseek-api-thinking-tools-v4.dark.png",
+          "lightPng": "images/deepseek-api-thinking-tools-v4.light.png",
+          "darkSha256": "3606fe42eb7d66150d7feba1d4d9d771522370df66991f8f27f0828517d0e01e",
+          "lightSha256": "a0656544dbba35a34f3c4aef6e0babf32223671ec25e38c1e64b4feb70986905"
+        }
+      ]
     },
     {
       "key": "rag-pipeline",
