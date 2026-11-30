@@ -1081,14 +1081,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/aigc-openai-responses-request-chain-v4.aj.mjs",
-          "sourceSha256": "d7edc87accc028f3f4658ee4a7eebf2d24131dd399b86c90ed3524a68a08fc11",
-          "darkPng": "images/aigc-openai-responses-request-chain-v4.dark.png",
-          "lightPng": "images/aigc-openai-responses-request-chain-v4.light.png",
+          "source": "images/diagram-sources/aigc-openai-responses-request-chain-anim.aj.mjs",
+          "sourceSha256": "2ee833977c80a89825b3d209136f352ebd99749d4a19d739f0285718492028ba",
+          "darkPng": "images/aigc-openai-responses-request-chain-anim.dark.png",
+          "lightPng": "images/aigc-openai-responses-request-chain-anim.light.png",
           "darkSha256": "578c705f34c630f2820256f0069350d1eac362901087cfb55d7433208d72ee3e",
-          "lightSha256": "90ab5a4f2b3da217180035318e0cee35fac32bb76c620e27cf56cfad35066a3e"
+          "lightSha256": "90ab5a4f2b3da217180035318e0cee35fac32bb76c620e27cf56cfad35066a3e",
+          "darkSvg": "images/aigc-openai-responses-request-chain-anim.dark.svg",
+          "lightSvg": "images/aigc-openai-responses-request-chain-anim.light.svg",
+          "darkSvgSha256": "ac760a9827382a837a7232bcc5d8c70c516145c3c11b3f01e712c8dc3b712d5f",
+          "lightSvgSha256": "4ae2cf00dc7a7cf6c89e5abdf2f2980025468df19c4137aec137c9ae02378ff8"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "aigc-frontend",
@@ -1906,14 +1911,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-loader-parser-layout-tree-v2.aj.mjs",
-          "sourceSha256": "fce344a4b790a4be260a4b0c76f6827ad52a68bc42b74eb13a029b46de63e514",
-          "darkPng": "images/rag-loader-parser-layout-tree-v2.dark.png",
-          "lightPng": "images/rag-loader-parser-layout-tree-v2.light.png",
+          "source": "images/diagram-sources/rag-loader-parser-layout-tree-anim.aj.mjs",
+          "sourceSha256": "f548f05888e44a0a88abe320f534421e737674c561dae659b2911767628e9abf",
+          "darkPng": "images/rag-loader-parser-layout-tree-anim.dark.png",
+          "lightPng": "images/rag-loader-parser-layout-tree-anim.light.png",
           "darkSha256": "e6d60de53b02a17e198414b0189faa93ffa462034fea65d7f596ac30ace16324",
-          "lightSha256": "787199c21f1cba1869d828f038346c70ff409ead151b0639f5d3fc80be3c7b11"
+          "lightSha256": "787199c21f1cba1869d828f038346c70ff409ead151b0639f5d3fc80be3c7b11",
+          "darkSvg": "images/rag-loader-parser-layout-tree-anim.dark.svg",
+          "lightSvg": "images/rag-loader-parser-layout-tree-anim.light.svg",
+          "darkSvgSha256": "844a305f75fa7705773d6638fed332cea46c5c64ba63b2cb6da3b3482a96f227",
+          "lightSvgSha256": "f807b6c7463e5f1cfb6f790a24aeceb840b7f38b7fcee4e40f21340a62bf94ee"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-routing",
@@ -2135,14 +2145,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-failure-debugging-reverse-chain-v2.aj.mjs",
-          "sourceSha256": "29439f3abcd28e8a147504d13b1bfe906c8f6067afbada2c38d6542e51ef13d5",
-          "darkPng": "images/rag-failure-debugging-reverse-chain-v2.dark.png",
-          "lightPng": "images/rag-failure-debugging-reverse-chain-v2.light.png",
+          "source": "images/diagram-sources/rag-failure-debugging-reverse-chain-anim.aj.mjs",
+          "sourceSha256": "8bfa3063699ea2b48e10ea4c96e32b22c82bf5525f1d13163128a80164532665",
+          "darkPng": "images/rag-failure-debugging-reverse-chain-anim.dark.png",
+          "lightPng": "images/rag-failure-debugging-reverse-chain-anim.light.png",
           "darkSha256": "ccb276162679e10cc5ac894380744d0e456bd19ad690151361ad66bd11ea21c4",
-          "lightSha256": "fa3b038e9495925112e4d94e2488eb6b66765b15d3b6414955f294ce359fe137"
+          "lightSha256": "fa3b038e9495925112e4d94e2488eb6b66765b15d3b6414955f294ce359fe137",
+          "darkSvg": "images/rag-failure-debugging-reverse-chain-anim.dark.svg",
+          "lightSvg": "images/rag-failure-debugging-reverse-chain-anim.light.svg",
+          "darkSvgSha256": "95ea6f73c50218093de5590228e4ecc57b2f572412a82d55e866cba8beddfa76",
+          "lightSvgSha256": "5db17a8d34baec61457144ff7861bb1a281416a1329a6182e02e21af39fec19e"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-code-retrieval",
@@ -3400,14 +3415,19 @@
       "resumeExistingDiagramMigration": false,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-cache-layered-keys-v2.aj.mjs",
-          "sourceSha256": "dfca99a83d51b5671388d47afeb77a827ed4de32878887f44426b6c81647eb95",
-          "darkPng": "images/agent-cache-layered-keys-v2.dark.png",
-          "lightPng": "images/agent-cache-layered-keys-v2.light.png",
+          "source": "images/diagram-sources/agent-cache-layered-keys-anim.aj.mjs",
+          "sourceSha256": "a7f90b6a1dbd24257ccdbe636176d14246a820ec24b82c586ffdc256fa73f1ee",
+          "darkPng": "images/agent-cache-layered-keys-anim.dark.png",
+          "lightPng": "images/agent-cache-layered-keys-anim.light.png",
           "darkSha256": "94c48e25c55618a0d6c98808ddf41770cfbabf6b66f9b7307ab556a91aa1d9a2",
-          "lightSha256": "9ce06293e83fd19d3f58bb81dff113252a5b94f01935fdfca46666dda66f41bd"
+          "lightSha256": "9ce06293e83fd19d3f58bb81dff113252a5b94f01935fdfca46666dda66f41bd",
+          "darkSvg": "images/agent-cache-layered-keys-anim.dark.svg",
+          "lightSvg": "images/agent-cache-layered-keys-anim.light.svg",
+          "darkSvgSha256": "f1c701e3aa1537e27a0abe983027f24e447edd1cb7a5b2445676b88766e97356",
+          "lightSvgSha256": "6e1458c774e29fffdd6f6d0a24e4a4b91c47e33d13b5729d69482a02171181d4"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-concurrency",
@@ -3494,14 +3514,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-secrets-management-runtime-lifecycle-v2.aj.mjs",
-          "sourceSha256": "bfb3ff7125e40f8ade6c9b301ca22ec1397c28969fe49c12f786c9ea026f2cf3",
-          "darkPng": "images/agent-secrets-management-runtime-lifecycle-v2.dark.png",
-          "lightPng": "images/agent-secrets-management-runtime-lifecycle-v2.light.png",
+          "source": "images/diagram-sources/agent-secrets-management-runtime-lifecycle-anim.aj.mjs",
+          "sourceSha256": "de6f3cf642fa67e1065a990b3688850c268da9914932cc749a3d83d5980120db",
+          "darkPng": "images/agent-secrets-management-runtime-lifecycle-anim.dark.png",
+          "lightPng": "images/agent-secrets-management-runtime-lifecycle-anim.light.png",
           "darkSha256": "45f60414bc67522cac7290eafc0b14b6f824a60834b14e156a8507a553a05f9d",
-          "lightSha256": "48d5b98a7271640d39533075fb3b42d43c543e0398b5afc45a306a03cb1ddf93"
+          "lightSha256": "48d5b98a7271640d39533075fb3b42d43c543e0398b5afc45a306a03cb1ddf93",
+          "darkSvg": "images/agent-secrets-management-runtime-lifecycle-anim.dark.svg",
+          "lightSvg": "images/agent-secrets-management-runtime-lifecycle-anim.light.svg",
+          "darkSvgSha256": "90630e966e7db6f7f16f42f3d274028191f2c7a04e84da8003c66bfac5b2c9f6",
+          "lightSvgSha256": "669a02966722a5fd69678f507ce27617bd4a7d0ccf8e6ea58f2ecc2d80d9ed53"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "ai-observability",
@@ -3716,14 +3741,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-guardrails-five-boundaries-v2.aj.mjs",
-          "sourceSha256": "0e133cf49687a7bff3019d2a112d3707e30a2345968b27b86df232730cce2d0d",
-          "darkPng": "images/agent-guardrails-five-boundaries-v2.dark.png",
-          "lightPng": "images/agent-guardrails-five-boundaries-v2.light.png",
+          "source": "images/diagram-sources/agent-guardrails-five-boundaries-anim.aj.mjs",
+          "sourceSha256": "c85d426dbe050bd91c4b9fcfe14c815a6f29db7e922cdd2a65f5fb257f3b7b48",
+          "darkPng": "images/agent-guardrails-five-boundaries-anim.dark.png",
+          "lightPng": "images/agent-guardrails-five-boundaries-anim.light.png",
           "darkSha256": "46740cf22e7549f74f45b08b1ae5e09f1178b8b1a1055f927b92abb59bc7e9e8",
-          "lightSha256": "eb711ab781cb4817106407d95b6c4f964c02dd6e5f8124aa7e30a2cf9cac48d5"
+          "lightSha256": "eb711ab781cb4817106407d95b6c4f964c02dd6e5f8124aa7e30a2cf9cac48d5",
+          "darkSvg": "images/agent-guardrails-five-boundaries-anim.dark.svg",
+          "lightSvg": "images/agent-guardrails-five-boundaries-anim.light.svg",
+          "darkSvgSha256": "3a57648fb63043b6657e2c7ca709e55deb06304165e06ed139861b7c29b22a5d",
+          "lightSvgSha256": "b044f1bb6324052a9ed878576bdc810a7409ca9d467112621fc7f7d7c42e55e1"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-canary-release",
@@ -5194,14 +5224,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/object-storage-presigned-upload-v2.aj.mjs",
-          "sourceSha256": "b95be83fa4f74df2e97ea0ac61411896ba2efe3881c1ae0d150e0ba50e998852",
-          "darkPng": "images/object-storage-presigned-upload-v2.dark.png",
-          "lightPng": "images/object-storage-presigned-upload-v2.light.png",
+          "source": "images/diagram-sources/object-storage-presigned-upload-anim.aj.mjs",
+          "sourceSha256": "e9cdf8c6e4ab721949ea0b59ea7d9afa9994b2cb05a86decf1252f705d56a9d9",
+          "darkPng": "images/object-storage-presigned-upload-anim.dark.png",
+          "lightPng": "images/object-storage-presigned-upload-anim.light.png",
           "darkSha256": "49b241868c4d7832d44cbf3ebbf3ff53d3aef4cb10ee8415ece55bbefcb84ba7",
-          "lightSha256": "bada2b196a6c4ff82ad8b707b541c62ad777aa0a1488f19ffdc1d8d6a734fc4e"
+          "lightSha256": "bada2b196a6c4ff82ad8b707b541c62ad777aa0a1488f19ffdc1d8d6a734fc4e",
+          "darkSvg": "images/object-storage-presigned-upload-anim.dark.svg",
+          "lightSvg": "images/object-storage-presigned-upload-anim.light.svg",
+          "darkSvgSha256": "7ba48182026ca6dec1800cc78a1691da5584d99f421fc4897e6790db1623ed29",
+          "lightSvgSha256": "bc0c89e85ad1a4a6331e438aea2c140322be606545502d42ff25260fdc4f4f95"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "database-migration",
