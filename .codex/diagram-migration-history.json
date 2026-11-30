@@ -6166,7 +6166,7 @@
       "label": "ClickHouse 与列式分析",
       "articlePath": "knowledge/data/sql/clickhouse-intro.md",
       "baselineArticleSha256": "977c05fb28203dae6dccc7a9cf16bcc732fecd0f35411a46ead96d3019ed7f50",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/clickhouse-mergetree-column-parts-v1.webp",
@@ -6174,17 +6174,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch20",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/clickhouse-mergetree-column-parts-v2.aj.mjs",
+          "sourceSha256": "5b34390e0922fa228624bf7d20854b7cd01b72764913c5ac4152df2945f6aa98",
+          "darkPng": "images/clickhouse-mergetree-column-parts-v2.dark.png",
+          "lightPng": "images/clickhouse-mergetree-column-parts-v2.light.png",
+          "darkSha256": "cc35e81fe2ecf1858c2dcf82751ceed250a52622652ae0ce57b819788c444457",
+          "lightSha256": "e818a8bcde83ca3e973b1c1ea633d5fda00a1154fa3b1a9dfb753905904b208a"
+        }
+      ]
     },
     {
       "key": "recommendation-profile-graph-recall",
       "label": "推荐系统中的动态画像与图召回",
       "articlePath": "knowledge/data/storage/recommendation-profile-graph-recall.md",
       "baselineArticleSha256": "4ee853f460bcae1a2f77ff0554863cdfa6d85fb6ec2894da8b8472f108693a89",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/recommendation-profile-graph-recall-pipelines-v1.png",
@@ -6192,10 +6202,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch20",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/recommendation-profile-graph-recall-pipelines-v2.aj.mjs",
+          "sourceSha256": "51811a1a8a4b39303d1a0c3322b802b420934279d0480a8157f3aa95600ec5dd",
+          "darkPng": "images/recommendation-profile-graph-recall-pipelines-v2.dark.png",
+          "lightPng": "images/recommendation-profile-graph-recall-pipelines-v2.light.png",
+          "darkSha256": "07760d7fd58fbe2e9f3f7d354d6f49f72c48d28391b458c401ccc83d8acb992b",
+          "lightSha256": "2de4d74370ce1d3c4942238f4f41e4b918c4f93f7a76b3181ee87c9227fdd8bf"
+        }
+      ]
     },
     {
       "key": "etl-design",
@@ -6286,7 +6306,7 @@
       "label": "数据任务编排、依赖与重试",
       "articlePath": "knowledge/data/pipeline/data-orchestration.md",
       "baselineArticleSha256": "4dac5e1fe5c45d239bc54cd4930981088269d99c7a5799ecb5366b6fc2f8f62a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-orchestration-dag-retry-backfill-v1.webp",
@@ -6294,17 +6314,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch20",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-orchestration-dag-retry-backfill-v2.aj.mjs",
+          "sourceSha256": "72465c2049ee21b02ac01f90a8a644fd5a547b8f5362a83a62ee417a2fa2b6d8",
+          "darkPng": "images/data-orchestration-dag-retry-backfill-v2.dark.png",
+          "lightPng": "images/data-orchestration-dag-retry-backfill-v2.light.png",
+          "darkSha256": "698fc82f0af8cf59f295188a0113939ebe7eeccdca046424612c662e6ba0a0ef",
+          "lightSha256": "14a683cca0fdf899fc8265e08356c3f47d4ba432a7ab7eb095189744660d3b26"
+        }
+      ]
     },
     {
       "key": "data-observability",
       "label": "数据新鲜度、完整性与管道可观测",
       "articlePath": "knowledge/data/pipeline/data-observability.md",
       "baselineArticleSha256": "1bd07e5757c5a8a3e1ae1c74e72137655109e1991c00dd069ee6ee4b44dcc4aa",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/data-observability-quality-signals-v1.webp",
@@ -6312,17 +6342,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch20",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/data-observability-quality-signals-v2.aj.mjs",
+          "sourceSha256": "7c097d158fe9aa89fbc59caab85a4899ff7ecf37e9111356823388718b9d6a4f",
+          "darkPng": "images/data-observability-quality-signals-v2.dark.png",
+          "lightPng": "images/data-observability-quality-signals-v2.light.png",
+          "darkSha256": "27fef8cdf3b4346076ec15935b2640998636e1f9549937cf9a4c0be0467c0afa",
+          "lightSha256": "41b5001771ba0ed09ea4e9ddc769a0fc7985cb71cec96e67f61c7b810dfe623d"
+        }
+      ]
     },
     {
       "key": "embedding-pipeline",
       "label": "Embedding 管道自动化",
       "articlePath": "knowledge/data/pipeline/embedding-pipeline.md",
       "baselineArticleSha256": "204308cfde0430be50f7db328d3534ed5aad6ed5f99f2d98bd5c8dfd93fccb7c",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/embedding-pipeline-versioned-index-publish-v1.webp",
@@ -6330,17 +6370,27 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch20",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/embedding-pipeline-versioned-index-publish-v2.aj.mjs",
+          "sourceSha256": "a7d7017733beaebfdab6b0124adfaea35aea88bd4bd9aa5d4750cc5977c94245",
+          "darkPng": "images/embedding-pipeline-versioned-index-publish-v2.dark.png",
+          "lightPng": "images/embedding-pipeline-versioned-index-publish-v2.light.png",
+          "darkSha256": "72b0c89a786353d60776b8aaf32eebf6511b5b83b8b4d24c5fcaaa7c53ee9663",
+          "lightSha256": "cbe23ce085aaa76a773026346e12b188fa1ef46793c2766de880aa6ce4a0ab8f"
+        }
+      ]
     },
     {
       "key": "dvc-basics",
       "label": "数据集与数据版本管理",
       "articlePath": "knowledge/data/pipeline/dvc-basics.md",
       "baselineArticleSha256": "d00de1936188620afb2e453eb7a005fd23d6fa4b168278587c94588867a2c6c8",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/dvc-data-version-pipeline-dag-v1.webp",
@@ -6348,10 +6398,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch20",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/dvc-data-version-pipeline-dag-v2.aj.mjs",
+          "sourceSha256": "f197037023cd3f6eb0fbbf0814780be7809aff09b64bd590623b499a806c4bdd",
+          "darkPng": "images/dvc-data-version-pipeline-dag-v2.dark.png",
+          "lightPng": "images/dvc-data-version-pipeline-dag-v2.light.png",
+          "darkSha256": "a1a8d994a97ab5262b35ee399cab7e2fb73bad4464488b796bef2a0ebb943814",
+          "lightSha256": "f6af1c820ff5923950e6736dd0d7520bbe4cc700d26d660c8495ad72d031636b"
+        }
+      ]
     },
     {
       "key": "data-lineage",
@@ -6442,7 +6502,7 @@
       "label": "Matplotlib / Seaborn 数据可视化",
       "articlePath": "knowledge/data/analysis/matplotlib-seaborn.md",
       "baselineArticleSha256": "e167606278b61c6e089307ae99513e517d71c09ed60a73fadbcd8e1966afb577",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/matplotlib-seaborn-layered-grammar-v1.webp",
@@ -6450,10 +6510,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch20",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/matplotlib-seaborn-layered-grammar-v2.aj.mjs",
+          "sourceSha256": "60b9633e4c6a908399d5306d97d2cba27c688db4dd3022a9d8a090e4f62389d9",
+          "darkPng": "images/matplotlib-seaborn-layered-grammar-v2.dark.png",
+          "lightPng": "images/matplotlib-seaborn-layered-grammar-v2.light.png",
+          "darkSha256": "ec02f17f3aa6f25ab16d1cde3ede70a95aa93114e4e957f6077384001310960a",
+          "lightSha256": "2394229c402f78c2427ac1de56caeaa5c10cd319f032c57cfedd2928476ffc19"
+        }
+      ]
     },
     {
       "key": "python-data-report",

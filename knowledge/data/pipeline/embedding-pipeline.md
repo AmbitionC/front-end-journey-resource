@@ -1,5 +1,5 @@
-![文档变更事件→解析/规范化→版本化 chunk→批量 embedding→质量校验→shadow vector index→原子切换 alias；每条向量携带 document/chunk/model/version，失败可回滚旧索引](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-pipeline-versioned-index-publish-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是文档版本、解析、chunking、模型版本、批处理、去重、索引发布和回滚做成可重放管道。*
+![Embedding 管线和索引发布。上排：文档变更事件触发；解析与规范化，用内容哈希去重；版本化切块，记录文档、切块和版本；批量 embedding，记录模型版本。下排从右往左：质量校验，检查维度、空向量并抽样检索；写入影子索引，新索引和线上索引并行构建；原子切换别名；线上检索读新索引。每条向量都带 document_id、chunk_id、模型和版本元数据；旧索引保留，出问题把别名切回即可回滚。更换 embedding 模型必须全量重建索引，新旧模型的向量不能混在一起比较](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-pipeline-versioned-index-publish-v2.dark.png)
+*图：文档变更经解析、版本化切块和批量 embedding，校验后写入影子索引，再原子切换别名上线；旧索引保留，切回即可回滚。*
 
 ---
 

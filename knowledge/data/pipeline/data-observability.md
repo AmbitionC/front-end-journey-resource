@@ -1,6 +1,6 @@
 数据管线“任务成功”只说明程序没有以失败状态退出，不代表数据正确。数据可观测性要把运行信号与数据质量连接起来：新数据是否按时、数量是否异常、schema 是否漂移、字段是否有效、影响了哪些下游，以及谁负责恢复。
 
-![数据可观测性把 freshness、volume、schema、quality、lineage 与告警处置连接成闭环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-observability-quality-signals-v1.webp)
+![数据可观测性的闭环。五类信号：新鲜度，数据是不是按时到；数据量，行数是否突然变化；Schema，字段有没有增删改；质量规则，空值、范围、唯一性；血缘，上下游是谁。信号先映射到数据产品的 SLO，判断对下游的影响；然后告警，有明确 owner，按影响定优先级；再处置，隔离坏数据、发布门禁、回填；最后复盘并补充规则。另外两点：运行遥测和数据事实要分开看，任务成功不等于数据正确；Expectations 是可执行的契约，不通过就挡在发布之前](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-observability-quality-signals-v2.dark.png)
 *图：技术信号需要映射到数据产品 SLO 和下游影响，告警才有优先级与可执行 owner。*
 
 ## 五类问题面
