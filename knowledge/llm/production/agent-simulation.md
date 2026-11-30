@@ -2,7 +2,8 @@ Agent 场景测试若只准备一句用户输入和几个 Mock 返回值，通�
 
 [NIST 的 AI TEVV 工作](https://www.nist.gov/ai-test-evaluation-validation-and-verification-tevv)强调使用任务、挑战问题、测试床和有意义的数据集，并说明测量方法的局限。模拟器正是一类测试床：它能扩大覆盖和控制故障，但它产生的是“在模型化环境中的证据”，不是现实世界的自动替代品。
 
-![用户模拟器与环境模拟器围绕被测 Agent 独立运行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-simulation-dual-loop-actions-observations-temporary-v2.png)
+![模拟测试的双循环。被测 Agent 在中间，左边是用户模拟器：按显式角色策略和随机种子行动，只知道角色允许知道的信息，看不到工具结果、系统 Prompt 和隐藏答案，输出消息、当前信念、是否继续和停止原因。右边是环境模拟器：用规则做状态转移，输入状态、动作、虚拟时钟和注入的故障，输出新状态和与生产接口同形的观察。Agent 只能收到同形观察、只能发正式工具动作，不能走测试捷径。场景由初始状态、角色、目标、可用能力、故障时间表和停止规则组成。停止条件是确定的：目标满足、不可恢复失败、用户放弃、最大轮数、成本或工具预算、虚拟截止时间。每个 episode 报告目标满足、真实状态是否正确、工具轨迹、安全不变量、轮数、成本和停止原因，不能只看模拟用户说满意](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-simulation-dual-loop-actions-observations-temporary-v3.dark.png)
+*图：被测 Agent 只收到和生产同形的观察、只能发正式工具动作；停止规则是确定的，不靠模型自己说停。*
 
 图中两条循环必须分开。用户模拟器拥有目标、角色、观察、决策与消息；环境模拟器拥有世界状态、规则、工具效果、时钟与失败。若把两者合成一个“全知模拟 LLM”，它可能偷偷读取 Agent 内部状态、替工具修正错误，最终让测试结果过度乐观。
 

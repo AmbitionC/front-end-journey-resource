@@ -3550,7 +3550,7 @@
       "label": "用户模拟器与环境模拟测试",
       "articlePath": "knowledge/llm/production/agent-simulation.md",
       "baselineArticleSha256": "405d7aa8f35897d7bfe9245353b5f1eaf331dd269d80bc28b03ec8d81207c26d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-simulation-dual-loop-actions-observations-temporary-v2.png",
@@ -3558,21 +3558,31 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": "archify",
-      "diagramType": "sequence",
-      "batchId": null,
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch5",
       "publishedEvidence": null,
       "priority": 1,
       "reason": "Resume the existing temporary-diagram replacement; preserve actions/observations direction and separate simulated user/environment roles.",
       "plannedWave": "first-10",
-      "resumeExistingDiagramMigration": true
+      "resumeExistingDiagramMigration": true,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-simulation-dual-loop-actions-observations-temporary-v3.aj.mjs",
+          "sourceSha256": "248b3a3a4117b41d77ba0da912bfdcb5ce19fc6a3a4d794277f05efa4944012c",
+          "darkPng": "images/agent-simulation-dual-loop-actions-observations-temporary-v3.dark.png",
+          "lightPng": "images/agent-simulation-dual-loop-actions-observations-temporary-v3.light.png",
+          "darkSha256": "9cb1df8000ca919b5af66932cd78757a7dd32a8bb122e804d0d3c57cd4c49659",
+          "lightSha256": "380aff1ba48b93c98f168499bb9689b45b5fb88b5a2a111c2cc9d35bda023b77"
+        }
+      ]
     },
     {
       "key": "agent-supply-chain",
       "label": "模型、工具、MCP 与依赖供应链安全",
       "articlePath": "knowledge/llm/production/agent-supply-chain.md",
       "baselineArticleSha256": "f7856e4b9eeb943c82adaf5e997a5f1c1d1cb05bf15b1d78e2fa9599e8a98b59",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-supply-chain-provenance-map-v1.webp",
@@ -3580,10 +3590,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch5",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-supply-chain-provenance-map-v2.aj.mjs",
+          "sourceSha256": "5c853955c8aab833708f9cfa452b6ef6116c24a70d31b79f63ed2be5687a3eb1",
+          "darkPng": "images/agent-supply-chain-provenance-map-v2.dark.png",
+          "lightPng": "images/agent-supply-chain-provenance-map-v2.light.png",
+          "darkSha256": "403dbe5d0a9f4b06abe0cd10e9ecb75e55686c0bc856c43f8f481f9886cb43eb",
+          "lightSha256": "2c8b7f46fc1e5815296d1034c5fd6031ef3514c6f1a1196329b8a0f993bf66a7"
+        }
+      ]
     },
     {
       "key": "agent-deployment",
@@ -3618,7 +3638,7 @@
       "label": "Prompt、工具与模型升级回归测试",
       "articlePath": "knowledge/llm/production/agent-prompt-regression.md",
       "baselineArticleSha256": "0b769b71ab6860240258a020defa4beb35e9e4412292ef4ad51e66caf282b23a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-prompt-regression-change-matrix-v1.webp",
@@ -3626,10 +3646,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch5",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-prompt-regression-change-matrix-v2.aj.mjs",
+          "sourceSha256": "dbd2055c9d8d718af7064868a07b80bca1f3cf9b4171960ef74849322090f73a",
+          "darkPng": "images/agent-prompt-regression-change-matrix-v2.dark.png",
+          "lightPng": "images/agent-prompt-regression-change-matrix-v2.light.png",
+          "darkSha256": "e4ec3839748c50b7743f5d111957d7d5b2c677e65b46de7f2cf5c81c369394e3",
+          "lightSha256": "f5f8047de56970f8b0cc173e44851d11349e809110c0851e81227f462cca2563"
+        }
+      ]
     },
     {
       "key": "agent-api-gateway",
@@ -3855,7 +3885,7 @@
       "label": "记忆污染与持久化攻击",
       "articlePath": "knowledge/llm/production/agent-memory-poisoning.md",
       "baselineArticleSha256": "b50693cb1ae8cff19f19c64ce8c012ff9f869d9a4dba28cb20df4431a566bb02",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-memory-poisoning-memory-trust-lifecycle-v1.webp",
@@ -3863,10 +3893,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch5",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-memory-poisoning-memory-trust-lifecycle-v2.aj.mjs",
+          "sourceSha256": "64af70fe4294b57823cd7936ac9f11f3d734e00d9c665f4bfc3918a17bf767ba",
+          "darkPng": "images/agent-memory-poisoning-memory-trust-lifecycle-v2.dark.png",
+          "lightPng": "images/agent-memory-poisoning-memory-trust-lifecycle-v2.light.png",
+          "darkSha256": "579905235906fa19ccc8d88f9b28c38cd1df965a8f3cb140fd7683666244bbc1",
+          "lightSha256": "64b0900b5abcb58a81e2d4ac12efb261e5c9e0b1a78fb0ee5475a2f1c876e54d"
+        }
+      ]
     },
     {
       "key": "agent-data-exfiltration",
@@ -4241,7 +4281,7 @@
       "label": "分页、过滤、排序与游标设计",
       "articlePath": "knowledge/backend/api/api-pagination-filtering.md",
       "baselineArticleSha256": "afaa70cf5444c290578592879615f61495a5c5bf2f7ff122573a0cbdd0d95e9f",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/api-pagination-filtering-cursor-order-v1.webp",
@@ -4249,10 +4289,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch5",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/api-pagination-filtering-cursor-order-v2.aj.mjs",
+          "sourceSha256": "6c72a8d2135b680c62c5fd74a645e400e24928fc207ad99b7114af77a0ee0dca",
+          "darkPng": "images/api-pagination-filtering-cursor-order-v2.dark.png",
+          "lightPng": "images/api-pagination-filtering-cursor-order-v2.light.png",
+          "darkSha256": "ff540c9a4de4dfc95df746c0cb4abfb7fbc630e62aae8599d172bfc4f0119f25",
+          "lightSha256": "6f52785a7e20af04959a3926cd3d966c2f91e2c2ee4c3778c409d97596473acf"
+        }
+      ]
     },
     {
       "key": "api-idempotency",
@@ -4568,7 +4618,7 @@
       "label": "数据库 Migration、回滚与兼容发布",
       "articlePath": "knowledge/backend/storage/database-migration.md",
       "baselineArticleSha256": "3aa79bac4b517efeb4a59114a1cd0ff460a962dc1acc26d270f74743e20d8a8e",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/database-migration-expand-contract-release-v1.webp",
@@ -4576,10 +4626,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch5",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/database-migration-expand-contract-release-v2.aj.mjs",
+          "sourceSha256": "d8e1814c018c8df2edcf4a5988a724c50c181be78e3c0e2aa94021f51d159f71",
+          "darkPng": "images/database-migration-expand-contract-release-v2.dark.png",
+          "lightPng": "images/database-migration-expand-contract-release-v2.light.png",
+          "darkSha256": "e1ee4a00d0c181e7bfd8aa8bade9d696b8c5eec79830e6197ff0506217c25c4b",
+          "lightSha256": "89f0f25904dd792bcc1af667c6b2ed7de40c39da3e6d3d8f00738ed6ac2a50d8"
+        }
+      ]
     },
     {
       "key": "postgresql-transaction",
@@ -4735,7 +4795,7 @@
       "label": "OAuth 2.0 授权流程",
       "articlePath": "knowledge/backend/auth/oauth2.md",
       "baselineArticleSha256": "303b0e0a18d254ee1b6065cb1fbff23295952b50a5fe777afd92a3fff216fa1e",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/oauth2-authorization-code-pkce-flow-v1.webp",
@@ -4743,10 +4803,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch5",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/oauth2-authorization-code-pkce-flow-v2.aj.mjs",
+          "sourceSha256": "a525b7de8dad75951d488161ed8f8fcc289ca96b17ee4b991e670c2b045fc177",
+          "darkPng": "images/oauth2-authorization-code-pkce-flow-v2.dark.png",
+          "lightPng": "images/oauth2-authorization-code-pkce-flow-v2.light.png",
+          "darkSha256": "b9024bca694d04c563434edbc2be0feb6cff9af28dfe60ffa21b7012dde85f70",
+          "lightSha256": "af1e282f18562432fdbd3361171caa898e2d516d87e5a66124a54659d59e38d5"
+        }
+      ]
     },
     {
       "key": "docker-basics",

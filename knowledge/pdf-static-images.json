@@ -3580,7 +3580,7 @@
       "id": "oauth2:mermaid:33",
       "kind": "mermaid",
       "articlePath": "knowledge/backend/auth/oauth2.md",
-      "articleSha256": "2db0c42eab97939a8441475691e91ca68649f4bf5f7e9c03f19a3316739d9f90",
+      "articleSha256": "86c295c2f71abbf7d048d88d5e23fe4fd80769b145308130622883a05a75ac15",
       "line": 33,
       "sourceText": "sequenceDiagram\n    participant User\n    participant Client as Client（Agent 前端/后端）\n    participant AuthServer as Authorization Server\n    participant ResourceServer as Resource Server（如 GitHub API）\n\n    User->>Client: 点击\"授权 Agent 访问 GitHub\"\n    Client->>AuthServer: 重定向到授权页<br/>（client_id, redirect_uri, scope, state, code_challenge）\n    User->>AuthServer: 同意授权\n    AuthServer->>Client: 重定向回 redirect_uri，携带 code\n    Client->>AuthServer: POST /token<br/>（code + client_secret 或 code_verifier）\n    AuthServer-->>Client: 返回 access_token + refresh_token + expires_in\n    Client->>ResourceServer: 请求数据（Authorization: Bearer access_token）\n    ResourceServer-->>Client: 返回用户数据\n",
       "sourceSha256": "976a215f0a22ea4c60abbc735bd40c90b223c12c789673e2ac18c01228d023ff",

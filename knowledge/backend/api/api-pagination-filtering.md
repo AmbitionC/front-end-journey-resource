@@ -2,7 +2,7 @@
 
 [Relay Cursor Connections Specification](https://relay.dev/graphql/connections.htm)把 cursor 定义为客户端应视为不透明的位置标识，并要求正向与反向分页保持一致的边顺序。即使 REST API 不使用 GraphQL，也可以借用“不透明 cursor + 稳定连接顺序”的契约。
 
-![规范化过滤与排序产生 created_at、id 的稳定全序，不透明 cursor 绑定最后元组和查询指纹，数据库用 keyset predicate 读取下一页](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-pagination-filtering-cursor-order-v1.webp)
+![Cursor 分页的全过程。服务端先规范化过滤和排序：字段与操作符走允许列表，租户条件来自身份上下文，排序补上唯一的 id 作为 tie-breaker，得到 created_at、id 的稳定全序。第一页取 limit + 1 条，返回 limit 条，用最后一条的 created_at 和 id 生成不透明 cursor，cursor 里还绑定查询指纹（过滤、排序、租户）和版本并签名。下一页用 keyset 条件 (created_at, id) < (上一页最后的值) 读取，而不是 OFFSET。服务端校验签名、指纹和租户，换了过滤条件或租户的 cursor 直接拒绝。翻页期间新插入、排在 cursor 之前的记录不会塞进后续页造成重复，用户刷新第一页时才看到](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-pagination-filtering-cursor-order-v2.dark.png)
 *图：并发新增记录出现在 cursor 边界之前，不会被错误塞进后续页造成重复。*
 
 ## 先规范过滤与排序

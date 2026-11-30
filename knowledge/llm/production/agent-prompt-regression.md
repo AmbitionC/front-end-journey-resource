@@ -2,9 +2,10 @@ Agent 升级很少只改 Prompt：模型、工具描述与 Schema、权限策略
 
 [NIST AI TEVV](https://www.nist.gov/ai-test-evaluation-validation-and-verification-tevv)强调明确任务、测试床、数据集和测量方法，并理解不同情境下指标的局限。回归矩阵把这些条件版本化，使每次升级都能回答“在相同证据上发生了什么变化”。
 
-![Prompt、模型、工具、策略与数据变化轴的回归矩阵](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-prompt-regression-change-matrix-v1.webp)
+![Agent 回归测试的变化矩阵。五个变化轴：Prompt、模型（不可变版本、参数、路由、降级链，别名更新也算发布）、工具（名称、描述、Schema、错误语义）、策略（权限、审批、过滤、预算）、数据（索引、文档版本、记忆，用快照）。每个候选生成版本清单。测试集分四层：稳定基线、边界案例、安全案例、工具案例。排查时先单轴替换、其他固定；发布候选还要跑完整组合，因为轴之间有交互。基线和候选用同一个 Harness：同样的任务顺序、夹具、工具替身、超时、预算、缓存、重试、评分器和运行次数，交错运行避免时间段混杂。断言不只看最终文本，还看状态后置条件、工具选择与参数、授权、引用、延迟、成本和安全规则。差异报告给出绝对值、变化、样本量和不确定性，多次运行看分布](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-prompt-regression-change-matrix-v2.dark.png)
+*图：先单轴排查再跑完整组合；基线和候选必须在同一个 Harness 下比较。*
 
-图右侧的 Baseline 与 Candidate 进入 Same Harness，得到 Delta Report。若两侧的执行器、评分器、缓存或工具权限不同，差异报告就不是候选效应。
+基线（Baseline）与候选（Candidate）进入同一个 Harness，得到差异报告（Delta Report）。若两侧的执行器、评分器、缓存或工具权限不同，差异报告就不是候选效应。
 
 ## 五个主要变化轴
 
