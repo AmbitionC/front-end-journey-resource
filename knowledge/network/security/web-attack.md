@@ -1,6 +1,6 @@
 Web 攻击的共同根因，是不可信数据跨过边界后被某个解释器当成代码、路径、查询结构或授权意图。安全设计应先画数据流和信任边界，再把控制放在正确的解释器入口。
 
-![不可信输入分别进入 HTML、SQL、请求授权与浏览器脚本边界，经过编码、参数化、CSRF 校验和 CSP 纵深防御](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/web-security-xss-csrf-csp-boundaries-v1.webp)
+![Web 安全按最终解释器分边界。不可信输入进入四种 sink，各有对应防线：进入 HTML 输出会造成 XSS，防线是按上下文编码，优先用 textContent，富文本用持续维护的 sanitizer；进入 SQL 查询会造成 SQL 注入，防线是参数化查询，表名和排序字段这类不能参数化的走固定 allowlist；状态变更请求会被 CSRF 利用浏览器自动带 Cookie 跨站发出，防线是验证请求意图：CSRF token、SameSite Cookie、校验 Origin；注入的脚本被执行时，CSP 只允许带正确 nonce 或 hash 的脚本运行，是纵深防御。CSP 只是最后一道，不能替代编码和 CSRF 校验；XSS 还能以同源脚本身份绕过 CSRF token](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/web-security-xss-csrf-csp-boundaries-v2.dark.png)
 *图：XSS 控制输出上下文，CSRF 验证请求意图；CSP 位于脚本执行层作为纵深防线，不能替代前两者。*
 
 ---

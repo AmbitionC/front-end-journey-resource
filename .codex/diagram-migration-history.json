@@ -4488,7 +4488,7 @@
       "label": "NestJS 模块化服务架构",
       "articlePath": "knowledge/backend/framework/nestjs-architecture.md",
       "baselineArticleSha256": "4479098fdc3d226c8d0a478a5feb3314974bdfdff998defcb406c16dd8fb1b83",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/nestjs-module-di-request-pipeline-v1.webp",
@@ -4496,10 +4496,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch11",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/nestjs-module-di-request-pipeline-v2.aj.mjs",
+          "sourceSha256": "268aa8edee076c393eeed8161edcdcc78d9db6005425000362432def4418781b",
+          "darkPng": "images/nestjs-module-di-request-pipeline-v2.dark.png",
+          "lightPng": "images/nestjs-module-di-request-pipeline-v2.light.png",
+          "darkSha256": "122125f551264bf178c78099b11c4324d8b334a8d3e0b9b53c1cef3d1d55ab0c",
+          "lightSha256": "6bccf0a595f2f72f2d42b3e259e063d68117ba2bbdac52ac758692235d23c2cd"
+        }
+      ]
     },
     {
       "key": "fastapi-basics",
@@ -4677,7 +4687,7 @@
       "label": "gRPC、Protobuf 与服务通信",
       "articlePath": "knowledge/backend/api/grpc-basics.md",
       "baselineArticleSha256": "14efdf430b10d81f25d9992c18aa5f00503e8ae8516a622a667ac65f9b6404ab",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/grpc-basics-protobuf-call-path-v1.webp",
@@ -4685,10 +4695,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch11",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/grpc-basics-protobuf-call-path-v2.aj.mjs",
+          "sourceSha256": "d3c6a3a3623c30bb7c6126166d422c190e68bca6437a66ad6b033e8cf7bd830a",
+          "darkPng": "images/grpc-basics-protobuf-call-path-v2.dark.png",
+          "lightPng": "images/grpc-basics-protobuf-call-path-v2.light.png",
+          "darkSha256": "155c6656a6658e344e2801c6794f8c06f2c4064c519eff34ec407713b89a3b69",
+          "lightSha256": "c848d6147c721e1aef1a3a3cf8e3164110d9c02391c39f28323bdf0d7112a760"
+        }
+      ]
     },
     {
       "key": "sse-server",
@@ -4986,7 +5006,7 @@
       "label": "PostgreSQL 事务、MVCC 与锁",
       "articlePath": "knowledge/backend/storage/postgresql-transaction.md",
       "baselineArticleSha256": "b07029368499c80169681d8acddd00e83ee4e1bcd5db8892a087697fa578396e",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/postgresql-transaction-mvcc-lock-lifecycle-v1.webp",
@@ -4994,10 +5014,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch11",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/postgresql-transaction-mvcc-lock-lifecycle-v2.aj.mjs",
+          "sourceSha256": "db6aad193eccc568f88caf1f1b6fd7194b0ee2056421eb5f2e6ee540477e4a82",
+          "darkPng": "images/postgresql-transaction-mvcc-lock-lifecycle-v2.dark.png",
+          "lightPng": "images/postgresql-transaction-mvcc-lock-lifecycle-v2.light.png",
+          "darkSha256": "612e45209b1a8cc0ef66822b4b4ac9c09e529866860474bd067a6b333a8f0238",
+          "lightSha256": "ad72b249c0d7753e6c244479470c2e89f9b4e09ac14b4ca53e6bc4c4115365c2"
+        }
+      ]
     },
     {
       "key": "db-sharding",
@@ -5620,7 +5650,7 @@
       "label": "ANN 与 HNSW 向量检索算法",
       "articlePath": "knowledge/data/vector/ann-hnsw.md",
       "baselineArticleSha256": "5297b4c7d13204245816e8a40c9e6862ff8dd5e4bf79f4b6af5dd906bde55360",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/hnsw-layered-graph-search-v1.webp",
@@ -5628,10 +5658,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch11",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/hnsw-layered-graph-search-v2.aj.mjs",
+          "sourceSha256": "9f108fae45471261e7be56004c0b9b6eae82c4fe5aff46738ed33874ae00a4b6",
+          "darkPng": "images/hnsw-layered-graph-search-v2.dark.png",
+          "lightPng": "images/hnsw-layered-graph-search-v2.light.png",
+          "darkSha256": "94996a7e50ed85362d7404bc128d96eea65248d2b7a6c9f2b6cae3266d320582",
+          "lightSha256": "60897dc87eea474b6aab5251fd3dc4cc070060f254bba00bb1fea6f47e2cbe52"
+        }
+      ]
     },
     {
       "key": "sql-index-optimize",
@@ -6253,7 +6293,7 @@
       "label": "内存、虚拟内存与分页",
       "articlePath": "knowledge/cs/os/os-virtual-memory.md",
       "baselineArticleSha256": "8656f6f0b0eddc19977ecf180746f87adf1d61e0d834119dac47bb634fcd335d",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/virtual-memory-page-table-fault-v1.webp",
@@ -6261,10 +6301,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch11",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/virtual-memory-page-table-fault-v2.aj.mjs",
+          "sourceSha256": "ba6b844455f50f38daec8593959833647a07a851b2f8d5f47c22d78be7dbe728",
+          "darkPng": "images/virtual-memory-page-table-fault-v2.dark.png",
+          "lightPng": "images/virtual-memory-page-table-fault-v2.light.png",
+          "darkSha256": "e58b1edd23406a59115e275c597fee54eca8ff2664126d44861c832d1ba3385a",
+          "lightSha256": "d7735ccefed80bafa0d6c6e61b89c58c7a4e731841c3ba2789a57ea8bb6ad974"
+        }
+      ]
     },
     {
       "key": "os-user-kernel-mode",
@@ -6819,7 +6869,7 @@
       "label": "XSS、CSRF、CSP 与 Web 安全基础",
       "articlePath": "knowledge/network/security/web-attack.md",
       "baselineArticleSha256": "4c96680fbab573d92754d6e7c0785c4f8c572f186ba2950179a739a5867f9e92",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/web-security-xss-csrf-csp-boundaries-v1.webp",
@@ -6827,10 +6877,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch11",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/web-security-xss-csrf-csp-boundaries-v2.aj.mjs",
+          "sourceSha256": "a823525383bef6995e7b5532f34abbe315e5fd666302cbf24ae2d96377fdb628",
+          "darkPng": "images/web-security-xss-csrf-csp-boundaries-v2.dark.png",
+          "lightPng": "images/web-security-xss-csrf-csp-boundaries-v2.light.png",
+          "darkSha256": "a3c82492bd563514a903845a1cfa9bee1b99d952c5d51c866ec2b7a2fdb8dd06",
+          "lightSha256": "97d3db96e72b2cd4e4760756f3c6a86fff2fa6d8f5fc6310ccc66958314b4596"
+        }
+      ]
     },
     {
       "key": "web-semantic-accessibility",
@@ -7131,7 +7191,7 @@
       "label": "流式文本、光标、取消与继续生成",
       "articlePath": "knowledge/frontend/agent-ui/agent-streaming-ui.md",
       "baselineArticleSha256": "269664772d10d3348a2b4aeee0219758d7ea0b39f302ad331c5398dfe7b19e8a",
-      "status": "queued",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-streaming-ui-event-reducer-v1.webp",
@@ -7139,10 +7199,20 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-heat-60pct-batch11",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-streaming-ui-event-reducer-v2.aj.mjs",
+          "sourceSha256": "28dc73930c5ad9c95bad85d7a4d4a55bd2395de15a167122dd6932a81407105c",
+          "darkPng": "images/agent-streaming-ui-event-reducer-v2.dark.png",
+          "lightPng": "images/agent-streaming-ui-event-reducer-v2.light.png",
+          "darkSha256": "7742d0f3d5b18b061b81150acc76a9745e9357b12f6ac2bbcb298f7b8a9617cf",
+          "lightSha256": "4d253db8dd43d23eec0199c6231150e042270ff5d0d99192d06ce8f765225db2"
+        }
+      ]
     },
     {
       "key": "agent-citation-ui",

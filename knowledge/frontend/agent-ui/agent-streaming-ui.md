@@ -1,6 +1,6 @@
 流式 UI 接收的不是“不断变长的字符串”，而是一条可能断开、重复、乱序并包含文本、引用、工具和状态的事件流。正确做法是把字节解码、协议解析、幂等 reducer 和渲染调度分层，再为取消、重连和继续生成定义服务端语义。
 
-![Agent 流式 UI 从字节 Chunk、事件解析、序号校验到幂等 Reducer 和渲染状态](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-streaming-ui-event-reducer-v1.webp)
+![Agent 流式 UI 从网络字节到渲染的管线。网络 chunk 的边界可能切断 UTF-8 字符或 JSON；先解码分帧拼出完整事件；每个 typed event 带 runId、eventId、seq、type 和 payload；序号校验时重复的忽略，出现缺口就暂停并请求补发；幂等的 Reducer 用纯函数把 state 和 event 变成新状态；渲染按动画帧或 30 到 60 毫秒批处理，不跟每个 token 同步。断线后客户端带着 lastAppliedSeq 请求 after=17 这样的重放，超出保留窗口时服务端返回 snapshot 和 nextSeq。传输层和逻辑事件分开：chunk 不等于 token 也不等于事件。取消有三层：关闭 UI、abort fetch、取消服务端 run，是三件事。去重靠 eventId 和 seq，相同的词可以合法出现两次，不能拿文本去重](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-streaming-ui-event-reducer-v2.dark.png)
 *图：网络 chunk 不等于 token 或事件；runId、eventId 与 seq 让重连和重复投递可对账。*
 
 ## Transport 与逻辑事件分开

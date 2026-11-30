@@ -1,5 +1,5 @@
-![HNSW 三层图：查询从稀疏顶层 entry point 贪心下降，在底层以 efSearch 维护候选队列并返回 top-k；旁边标出 M、efConstruction、efSearch 对内存、构建、召回和延迟的影响](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/hnsw-layered-graph-search-v1.webp)
-*图：沿图中的节点与箭头阅读，重点是解释多层小世界图的构建、贪心搜索、ef/M 参数和 recall-memory-latency 权衡。*
+![HNSW 分层图搜索。像跳表一样分层：第 2 层节点最少、边最长，第 1 层更密，第 0 层包含全部向量。查询从顶层的入口点出发，每层贪心地走到离查询最近的点，然后下到下一层继续；到第 0 层后维护大小为 efSearch 的候选集扩展搜索，返回 top-K。右侧三个参数：M 是每个点的邻居数，越大召回越高、内存越大；efConstruction 是建图时的候选集大小，越大图质量越好、建索引越慢；efSearch 是查询时的候选集大小，必须不小于 K，越大召回越高、延迟越高。M 和 efConstruction 在建索引时定死，efSearch 查询时可以随时调](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/hnsw-layered-graph-search-v2.dark.png)
+*图：查询从顶层入口贪心下降，每层走到最近点再下一层；到第 0 层用 efSearch 大小的候选集扩展，返回 top-K。*
 
 ---
 
