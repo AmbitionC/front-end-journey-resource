@@ -286,6 +286,23 @@
             "updatedAt": "2026-11-30"
           },
           {
+            "label": "分布式训练：数据、张量与流水线并行",
+            "key": "distributed-training-parallelism",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "tags": [
+              "面试知识"
+            ],
+            "updatedAt": "2026-12-01",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "同步训练先定位同一通信组的慢阶段，再关联rank、Pod、节点和GPU；通信等待最久者未必是根因。用硬件遥测和调度映射交叉验证数据、计算与通信假设，控制采集开销、标签基数和数据缺失。"
+            },
+            "interviewCount": 4,
+            "heat": 4,
+            "currRank": 3
+          },
+          {
             "key": "diffusion-basics",
             "label": "Diffusion 基础：加噪训练与去噪采样",
             "filePath": "llm/basics",
@@ -303,23 +320,6 @@
             "heat": 3,
             "currRank": 3,
             "updatedAt": "2026-10-31"
-          },
-          {
-            "label": "分布式训练：数据、张量与流水线并行",
-            "key": "distributed-training-parallelism",
-            "isLeaf": true,
-            "filePath": "llm/basics",
-            "tags": [
-              "面试知识"
-            ],
-            "updatedAt": "2026-11-15",
-            "interviewBaseHeat": 0,
-            "quickRead": {
-              "text": "数据并行切样本并同步梯度，张量并行切层内算子，流水线并行切模型阶段；通信、显存与气泡共同决定组合方式。"
-            },
-            "interviewCount": 3,
-            "heat": 3,
-            "currRank": 3
           },
           {
             "label": "在线策略蒸馏（On-Policy Distillation）",
@@ -1537,14 +1537,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 17,
+            "heat": 18,
             "currRank": 5,
-            "updatedAt": "2026-07-16",
+            "updatedAt": "2026-12-01",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "Agent 沙箱把不可信代码与宿主资源隔离，限制文件、网络、系统调用、权限和运行预算。模型只能提出执行请求，宿主侧负责校验与终止；不能继承宿主密钥或无限能力。隔离机制仍有自身边界，共享内核不构成绝对安全保证。"
+              "text": "把未知命令交给虚拟机可增加隔离边界，但不自动保证与本机一致。需明确程序与argv、shell、cwd/路径映射、允许环境、标准流/TTY、退出状态与取消契约；命令路由和shell重定向是两层语义。排障从最小复现逐层比较，并把修复加入差分回归，不能为兼容而回落到宿主执行。"
             },
-            "interviewCount": 7,
+            "interviewCount": 8,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1712,14 +1712,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 12,
+            "heat": 13,
             "currRank": 5,
             "updatedAt": "2026-08-23",
             "interviewBaseHeat": 7,
             "quickRead": {
               "text": "检查点保存执行状态与位置，以稳定会话或任务身份恢复运行。重放外部操作仍可能重复效果，需幂等与结果对账；状态持久化不等于跨系统事务完成。"
             },
-            "interviewCount": 5,
+            "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -2457,6 +2457,21 @@
             }
           },
           {
+            "label": "沙箱逃逸风险与纵深防御",
+            "key": "agent-sandbox-escape",
+            "isLeaf": true,
+            "filePath": "llm/production",
+            "contentStatus": "published",
+            "heat": 7,
+            "currRank": 4,
+            "updatedAt": "2026-12-01",
+            "quickRead": {
+              "text": "DaemonSet只负责把节点代理部署到符合条件的节点，安装是否成功还需目标CRI与实际负载验收；先说明已有运行时的自举前提，再用幂等安装、状态上报和有界重试收敛。节点管理权限与不可信任务隔离，确需特权时收紧可信控制面并缩短暴露时间。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 1
+          },
+          {
             "label": "不可抵赖审计日志与合规留痕",
             "key": "agent-audit-log",
             "isLeaf": true,
@@ -2522,16 +2537,6 @@
           {
             "label": "网络出口、域名白名单与数据边界",
             "key": "agent-network-egress",
-            "isLeaf": true,
-            "filePath": "llm/production",
-            "contentStatus": "published",
-            "heat": 6,
-            "currRank": 4,
-            "updatedAt": "2026-07-17"
-          },
-          {
-            "label": "沙箱逃逸风险与纵深防御",
-            "key": "agent-sandbox-escape",
             "isLeaf": true,
             "filePath": "llm/production",
             "contentStatus": "published",
@@ -3779,14 +3784,14 @@
             "isLeaf": true,
             "filePath": "backend/devops",
             "contentStatus": "published",
-            "heat": 14,
+            "heat": 15,
             "currRank": 5,
-            "updatedAt": "2026-11-26",
+            "updatedAt": "2026-12-01",
             "interviewBaseHeat": 1,
-            "interviewCount": 13,
+            "interviewCount": 14,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
-              "text": "排障从用户可见故障、时间线和请求标识入手，交叉核对日志、指标、追踪及资源信号；退出码与 OOM 标记只是线索。Go 链路还需核对 SDK 初始化、库插桩覆盖、业务 Span、context 传递和导出，不能把加了日志当成全链路可观测。"
+              "text": "工作流结果通知与平台告警承担不同责任；先区分尝试、重试和终态，再统计失败、延迟、积压与采集健康。告警归属率先定义窗口和分母，降噪还要核对漏报、误路由与接手时长。"
             }
           },
           {

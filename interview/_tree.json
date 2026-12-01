@@ -5055,6 +5055,23 @@
             "updatedAt": "2026-10-31",
             "contentFormat": "short-qa-v2",
             "role": "平台研发工程师"
+          },
+          {
+            "label": "MiniMax 平台研发二面：可观测性、节点权限与训练排障",
+            "key": "minimax-ai-2",
+            "isLeaf": true,
+            "filePath": "minimax/ai",
+            "department": "其他",
+            "role": "AI Infra 平台研发",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "AI Infra",
+              "可观测性",
+              "沙箱",
+              "分布式训练"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-01"
           }
         ]
       }

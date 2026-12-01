@@ -42,6 +42,36 @@ DDP 主要同步梯度，不自动替应用把数据正确分给各 rank；采�
 
 三者可以组合，组合后各并行组的含义与通信范围必须明确。测量相同模型、序列、批次、精度与硬件下的有效吞吐、峰值内存、通信时间和收敛，不给脱离任务的通用最优方案。
 
+## 千卡任务变慢：先找慢阶段，再关联到设备
+
+同步训练中，某个参与者迟迟没有准备好梯度，可能让同一通信组中的其他参与者等待；[DDP 设计说明](https://docs.pytorch.org/docs/stable/notes/ddp.html)描述了梯度桶就绪、异步 all-reduce 与等待完成的关系。但整体慢不能直接推断为坏 GPU：数据读取、CPU 争抢、样本长度不均、通信链路、检查点写入和阶段切分都可能成为瓶颈。下面是场景题的备考设计，不是某个真实集群的实施结果。
+
+先建立任务、rank、并行组、Pod/进程、节点、GPU UUID（使用 MIG 时还有实例身份）的映射，并记录重启与重新调度后的生效时间。rank 是进程身份，不是永久 GPU 编号；张量并行、数据并行和流水线不同阶段也不应混成一个平均值比较。
+
+在相同配置和可比较的迭代窗口中，分解数据等待、前向、反向、通信与优化器更新，比较组内各 rank 的耗时分布和相对偏离，先缩小到持续异常的阶段与节点。GPU 默认异步执行，CPU 侧函数返回时间不一定是 GPU 完成时间；精细测量使用对应设备计时或有界 profiler，避免为每次测量插入全局同步，反过来改变性能。设备事件计时也需等待事件完成，见 [PyTorch CUDA 异步执行与计时](https://docs.pytorch.org/docs/stable/notes/cuda.html#asynchronous-execution)。PyTorch Profiler 支持 CPU/CUDA 活动与周期性采集，记录 shape、stack 等选项还会增加开销，应先对疑似 rank 和同组对照采短窗口。[PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html)
+
+| 观察到的信号 | 下一步验证 | 不能直接得出的结论 |
+| --- | --- | --- |
+| 某 rank 数据等待长、GPU 空闲 | 数据分片、存储延迟、CPU 与预处理队列 | GPU 一定损坏 |
+| 多个 rank 的通信阶段都很长 | 对齐同一通信组的就绪时刻，再查网络与互联 | 等待最长的 rank 就是源头 |
+| 某设备相同计算持续更慢 | 核对工作量、频率、温度、功耗限制与硬件错误 | 一次低利用率就是硬件故障 |
+| 某流水线阶段持续积压 | 阶段工作量、激活传输、微批次与调度 | 任意 rank 都应该耗时相同 |
+
+例如同组其他 rank 先进入 collective，另一个 rank 因读取数据迟到，等待方的通信计时反而可能更长。因此应找“谁最晚准备好、前一阶段在做什么”，而不是按通信耗时排第一名就换卡。疑似网络瓶颈再结合 NIC/RDMA、PCIe/NVLink 等可用信号；硬件隔离与替换应由获准运维在保存证据和可恢复检查点后处理，跨节点对照实验仍要控制数据与配置。
+
+### 硬件采集架构怎样支持定位
+
+训练埋点负责回答“哪个 rank 的哪一步慢”，节点采集负责回答“当时资源与设备发生了什么”，调度元数据把两类信号关联起来。GPU 遥测可用 DCGM Exporter 暴露 Prometheus 格式指标；它支持 systemd、容器或 Kubernetes DaemonSet 部署，Kubernetes 映射可从 kubelet pod-resources socket 获取 Pod、namespace、container 信息。它不会自动知道训练框架的 rank 和并行组，这部分映射仍需训练启动器或调度系统提供。[NVIDIA DCGM Exporter](https://docs.nvidia.com/datacenter/dcgm/latest/gpu-telemetry/dcgm-exporter.html)
+
+![训练进程上报阶段耗时，GPU节点的DCGM及主机采集器提供设备与资源信号，分片采集存储与调度映射共同支持按rank到GPU的关联诊断；硬件遥测不直接等于慢节点根因](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-training-parallelism-straggler-telemetry-v1.dark.png)
+*图：训练耗时、硬件遥测和调度映射缺一不可；查询关联不会自动给出根因。*
+
+每个选中的 GPU 节点部署受限的采集器，按硬件和驱动实际支持情况选择利用率、显存、温度、功耗、频率、设备错误与互联信号，并补 CPU、内存、磁盘和网络观测；不是所有 GPU、驱动和 MIG 模式都提供相同字段。[DCGM Exporter 指标说明](https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html)列出字段、实体身份与支持边界。上线前验证版本兼容、所需设备/挂载与权限、字段含义和不可用值，再灰度评估采集开销，不能无条件部署最高权限或把缺失值填成健康的零。
+
+大规模场景可按集群或节点分片抓取和存储，设定采集频率、保留期、时钟与时间窗口约定；全量保留轻量趋势，详细 profile 按需采集。受控标签保留定位必要的节点和 GPU 身份，短命任务/rank 映射控制保留期限，step ID、原始异常与大段 trace 不作为无限增长的指标标签。NVIDIA 的部署文档也要求限制 workload label 的范围，避免时间序列膨胀。监控采集器存活、抓取失败、数据新鲜度及队列/存储背压；看板数据缺失不等于设备正常。
+
+先用历史片段或受控故障验证“数据加载慢、计算慢、通信慢、遥测断链”能否区分，再衡量定位耗时、误报和训练额外开销；原场景没有给出实际数值，不能承诺固定秒数定位或某个通用采集周期。
+
 ## 练一练
 
 ### 高频考点题 1：三种并行各拆什么
@@ -80,12 +110,18 @@ DDP 主要同步梯度，不自动替应用把数据正确分给各 rank；采�
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [MiniMax 平台研发二面：可观测性、节点权限与训练排障](../../../interview/minimax/ai/minimax-ai-2.md)
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
 - [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [华为后训练与强化学习实习一面：分类模型、训练并行与排序](../../../interview/huawei/ai/huawei-ai-4.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+- [PyTorch：Profiler、CPU/CUDA活动与采集开销](https://docs.pytorch.org/docs/stable/profiler.html)
+- [NVIDIA：DCGM Exporter部署、采集与工作负载映射](https://docs.nvidia.com/datacenter/dcgm/latest/gpu-telemetry/dcgm-exporter.html)
+- [NVIDIA：DCGM Exporter指标与实体支持边界](https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html)
+- [PyTorch：CUDA异步执行与设备计时](https://docs.pytorch.org/docs/stable/notes/cuda.html#asynchronous-execution)
 
 - [PyTorch：Distributed Overview](https://docs.pytorch.org/tutorials/beginner/dist_overview.html)
 - [PyTorch：Tensor Parallelism](https://docs.pytorch.org/tutorials/intermediate/TP_tutorial.html)

@@ -273,6 +273,33 @@ groups:
           summary: "工具调用错误率 > 10%"
 ```
 
+## 工作流告警：从关键词转向有业务口径的指标
+
+“任务失败已经通知业务方，为什么还要监控？”要先区分两种责任：任务结果通知回答某次执行的结果，运维告警回答是否存在需要负责人处置的持续异常，例如终态失败率升高、积压超限或长时间没有成功运行。通知已发出，不证明通知已送达、平台整体健康或故障已经有人负责。[Prometheus 告警实践](https://prometheus.io/docs/practices/alerting/)建议关注用户可见症状，并让告警指向可操作的诊断入口。
+
+下面是通用设计思路，不能据此还原某位作者实习中的实际改造原因或收益。日志关键词规则可能在缺少业务埋点时快速上线，但自由文本变化、重试中间态、同一异常的多行堆栈和采集遗漏都会影响口径；结构化日志也能生成可靠指标，关键是稳定的事件协议，而不是简单宣称“日志不可靠、指标一定可靠”。
+
+先定义什么是一条工作流、一次尝试和最终失败，再选择指标：
+
+| 观察对象 | 教学示例 | 口径与用途 |
+| --- | --- | --- |
+| 终态 | `workflow_completed_total{workflow_type,outcome}` | 每次逻辑执行只在最终结束时计一次；成功、失败、取消如何分类须约定 |
+| 执行尝试 | `workflow_attempts_total{workflow_type,result,error_class}` | 记录每次尝试和重试；不能直接当终态失败率 |
+| 耗时与进度 | 完成耗时直方图、运行中数量、队列最老任务年龄 | 分开等待与执行；终态计数发现不了永久卡住的任务 |
+| 观测链路 | 抓取成功、数据新鲜度、采集/通知失败 | 区分“没有失败”与“根本没有采到数据” |
+
+`workflow_type`、`outcome`、`error_class` 使用受控集合；run ID、完整报错、用户 ID 放日志或 Trace。每个标签组合都创建时间序列，需测量基数与保留成本，见 [Prometheus 插桩指南](https://prometheus.io/docs/practices/instrumentation/#do-not-overuse-labels)。进程可能在报告前退出，重试也可能重复报告；单次逻辑执行的精确计数需要终态存储、事件去重或对账，不能仅靠本地 Counter 承诺恰好一次。
+
+例如第一次尝试超时、第二次成功，应有两次尝试和一次成功终态，不能产生一条最终失败。候选失败原因包括输入或权限校验、依赖超时、资源不足、Worker 退出以及状态持久化错误；这只是排查分类，实际失败必须由对应状态、日志与依赖证据确认。迁移时用同一批执行对照旧规则、终态记录和新指标，检查漏计、重复、取消、重试恢复、卡住及采集断链，再决定告警窗口和阈值。
+
+## 告警归属率与降噪：先定义分母，再看通知量
+
+“告警归属率”不是跨团队统一的标准指标。面试中先澄清它指规则是否有 owner、告警能否正确路由，还是事件是否被正确团队接手。一种可审计的**自定义口径**是：在固定窗口中，去重后的应处置事件里，按约定时限由正确责任团队确认接手的事件数，除以全部应处置事件数。无 owner、错误路由、无人接手的事件仍留在分母；零事件时报告不适用，不能写成 100%。仅配置了 owner 标签，也不等于正确接手或问题已经解决。
+
+归属依赖服务/工作流目录、有效值班表和升级路径。告警应附影响、环境、规则、诊断链接与运行手册；按受控的服务、团队、严重级别路由，无匹配项进入明确兜底队列。归属率之外，同时观察误路由、接手时长、可操作比例及事故漏报，避免通过删掉难归属的告警美化数字。
+
+降噪先减少没有处置价值的规则，再减少同一事故的重复通知：按用户影响与持续窗口触发，将已自动恢复的中间错误留作统计；同类事件分组，已知上游故障触发时抑制对应下游通知，维护静默设置范围和到期时间。[Alertmanager 官方文档](https://prometheus.io/docs/alerting/latest/alertmanager/)区分去重、分组、路由、抑制与静默：它们主要改变通知行为，不代表故障已消失。每次规则调整都回放历史事件并观察漏报与接手情况，不能只以通知总量下降证明效果。
+
 ## 用 grep 统计日志：匹配行数与错误事件数不同
 
 对一个已确定的普通文本日志文件，若问题是“包含小写字面量 `error` 的行有多少”，可以直接写：
@@ -499,6 +526,7 @@ RED 方法指的是哪三个指标？
 - [阿里云 Agent Infra 一面：SGX、吞吐与日志写入](../../../interview/alibaba/ai/alibaba-ai-8.md)
 - [字节 Managed Agent 校招一面：评测、运行链路与后端基础](../../../interview/bytedance/base/bytedance-base-26.md)
 - [VAST 后端一面：可观测性、AI Coding 与节点调度](../../../interview/vast/ai/vast-ai-1.md)
+- [MiniMax 平台研发二面：可观测性、节点权限与训练排障](../../../interview/minimax/ai/minimax-ai-2.md)
 - [字节 Agent 暑期实习一面：摘要、工具预算与链表](../../../interview/bytedance/base/bytedance-base-27.md)
 - [字节飞书 AI 应用一面：Runtime、评测与后端基础](../../../interview/bytedance/base/bytedance-base-24.md)
 - [拼多多提前批一面：Agent 超时、消息可靠性与线上排障](../../../interview/pinduoduo/ai/pinduoduo-ai-2.md)
@@ -511,6 +539,10 @@ RED 方法指的是哪三个指标？
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+- [Prometheus：告警实践与监控系统自身监控](https://prometheus.io/docs/practices/alerting/)
+- [Prometheus：插桩、标签基数与指标类型](https://prometheus.io/docs/practices/instrumentation/)
+- [Alertmanager：分组、路由、抑制与静默](https://prometheus.io/docs/alerting/latest/alertmanager/)
 
 - [GNU grep：选项、匹配行计数与退出状态](https://www.gnu.org/software/grep/manual/grep.html)
 - [Docker CLI: logs and bounded output](https://docs.docker.com/reference/cli/docker/container/logs/)

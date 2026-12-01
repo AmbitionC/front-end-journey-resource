@@ -25,6 +25,27 @@
 
 [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)中的 Restricted 配置提供了一组可落地的基线：限制特权提升、要求非 root、使用受限 seccomp 配置并控制 capabilities。它是基线而非完整方案，具体字段仍需随集群版本验证。
 
+## 节点安装代理：可靠安装与高权限边界分开回答
+
+节点守护代理中的 agent 通常指系统服务，不一定包含大模型。它与不可信沙箱任务的角色相反：前者可能需要修改宿主运行时，后者应被限制在沙箱内。需要明确两者的身份、部署范围和管理接口，不能因为“都在 Pod 里”就共用权限或执行通道。
+
+[DaemonSet 文档](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)说明控制器让全部或部分符合条件的节点运行 Pod；这不证明 Pod 内的安装步骤成功。还要先问自举条件：[Kubernetes 运行时文档](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)要求节点先有可用运行时才能运行 Pod。因此，“靠 DaemonSet 安装 CRI”需要说明是用已有运行时安装另一套运行时、升级插件，还是为特定执行池准备组件。完全没有可用运行时的新节点，不能指望该节点上的普通 DaemonSet Pod 自行完成首次引导。
+
+安装可靠性应表达为可验证的收敛，而不是“一定成功”。下面是一种通用设计，并不代表任何面试者项目已经这样实现：
+
+| 阶段 | 应保留的证据与失败出口 |
+|---|---|
+| 安装前检查 | 操作系统、CPU 架构、磁盘、依赖、现有版本和配置是否符合要求；不支持的节点明确失败 |
+| 下载与变更 | 固定版本并验证来源和摘要；按节点加锁、检查已有状态；配置先写临时文件并校验，保留旧版本用于受控回退 |
+| 安装后验收 | 检查服务与目标 CRI 接口，验证 kubelet 与运行时配置相容；在隔离测试条件下确认实际创建、运行及清理测试负载 |
+| 控制面收敛 | 上报 node、目标版本、阶段、attempt 和原因；只对暂时故障有界重试，永久失败停止扩散并进入人工处理 |
+
+Pod 的 `Running`、脚本退出码为 0、DaemonSet 副本数齐全，分别只是部分信号；最终成功条件应针对“目标运行时可用”。先少量节点灰度，确认在存量负载和节点重启后仍可用，再扩大范围。替换正在承载业务的运行时尤其需要维护窗口和故障回退，不能无条件重启全量节点。
+
+DaemonSet 不会自动把容器变成特权容器。是否需要宿主路径、设备、namespace 或 capability，由实际安装动作决定。先拆出短时安装器与低权限常驻巡检，尽量让高权限通道只接受固定、可验证的操作。若确需 `privileged: true`，应把它作为受信任节点管理组件的例外，限制发布者、服务账号、节点范围、接口输入和存活时间；不向不可信命令开放。普通沙箱继续使用前述 Restricted 基线。
+
+[Kubernetes 内核安全约束文档](https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/#privileged-containers)指出，特权容器会覆盖 seccomp、AppArmor 等多种加固设置并获得全部 Linux capabilities。因此不能同时声称“安装器完全特权”与“依靠容器内 seccomp 牢牢限制它”。常驻高权限服务还会扩大攻击窗口：被替换的安装包、未经授权的本地 RPC、可写 hostPath、运行时 socket 或过宽集群凭据，都可能成为宿主控制入口。需在可信控制面、包来源、管理接口与宿主审计处分别设防，并演练撤权、隔离与重建。
+
 ## 内核与宿主隔离
 
 seccomp 通过允许列表减少进程可调用的系统调用，但它不是完整沙箱。[Kubernetes 安全检查清单](https://kubernetes.io/docs/concepts/security/security-checklist/)同时强调工作负载隔离、最小权限、网络策略、密钥保护和持续更新。工程上应把 seccomp、AppArmor 或 SELinux、用户命名空间、只读文件系统和 cgroup 限额组合起来。
@@ -101,8 +122,17 @@ seccomp 通过允许列表减少进程可调用的系统调用，但它不是完
 
 **答案：D。** 沙箱不接触长期密钥，也不能读取宿主 socket、设备或敏感挂载。
 
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [MiniMax 平台研发二面：可观测性、节点权限与训练排障](../../../interview/minimax/ai/minimax-ai-2.md)
+<!-- interview-source-history:end -->
+
 ## 参考资料
 
 - [NIST SP 800-190：Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final)
 - [Kubernetes：Security Checklist](https://kubernetes.io/docs/concepts/security/security-checklist/)
 - [Kubernetes：Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
+- [Kubernetes：DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)
+- [Kubernetes：Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
+- [Kubernetes：Linux kernel security constraints](https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/)
