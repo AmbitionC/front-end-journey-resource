@@ -2582,6 +2582,20 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "OpenAI 研究加速报告：Agent 能独立干完一半的 2~4 小时任务，但强弱像锯齿",
+            "key": "frontier-openai-research-acceleration-jagged",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-01",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "OpenAI 用内部数据衡量 AI 给自家研究提了多少速：研究员人均每天的 Agent 工作日从 0.5 涨到 5.7，人要干 2 到 4 小时的研究任务，Agent 独立完成的估计成功率从 23% 涨到 46%；但监控训练能到 79%，写推理代码只有 25%，出想法和搭环境还离不开人。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-jagged-overview-v1.dark.png"
+          },
+          {
             "label": "AI 安全评测：拒绝得越多就越安全吗？Anthropic 说不一定",
             "key": "frontier-anthropic-safety-evals",
             "isLeaf": true,
