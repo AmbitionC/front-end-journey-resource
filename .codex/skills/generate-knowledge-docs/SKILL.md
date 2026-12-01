@@ -5,7 +5,7 @@ description: Research knowledge topics from supplied titles and create, audit, o
 
 # Generate Knowledge Documents
 
-Turn one or many titles into accurate, teachable Markdown documents. Research before drafting, build concepts in dependency order, and use editable diagrams only where a visual materially improves understanding. For Agent Journey, use Archify for process/sequence/state/data-flow diagrams and Excalidraw for architecture/component/boundary diagrams; this routing also applies to historical refreshes.
+Turn one or many titles into accurate, teachable Markdown documents. Research before drafting, build concepts in dependency order, and use editable diagrams only where a visual materially improves understanding. For Agent Journey, every new or redrawn diagram uses the `aj-diagrams` kit (`.claude/skills/aj-diagrams/SKILL.md`): one `.aj.mjs` source, dark + light PNG matching the site theme. Do not produce new Archify or Excalidraw static images (owner decision 2026-11-19, reaffirmed 2026-12-01 after new articles kept shipping old-style images).
 
 ## Inputs
 
@@ -137,7 +137,7 @@ For each illustration, write a specification containing:
 - diagram type and chosen renderer, editable source filename, visual style, aspect ratio, and accessibility alt text;
 - factual constraints the image must not violate.
 
-Follow [references/diagram-integration.md](references/diagram-integration.md) for tool selection, editable source, rendering, and publication. For Agent Journey, process/sequence/state/data-flow diagrams use **Archify**; architecture/component/deployment/trust-boundary diagrams use **Excalidraw**. Split a mixed view when one diagram would obscure either meaning. Do not use image2, image2.5, or another raster image model as a diagram fallback. If the selected renderer is unavailable, keep a clearly marked `DIAGRAM_PENDING` draft and report the exact missing capability.
+Follow [references/diagram-integration.md](references/diagram-integration.md) for tool selection, editable source, rendering, and publication. For Agent Journey, **all** diagrams (process, sequence, state, data flow, architecture, boundaries, data structures, charts) use **aj-diagrams**: write `images/diagram-sources/<key>-<concept>-v<N>.aj.mjs`, run `npm run diagram -- <source> --preview <png>`, look at the preview, and reference `<name>.dark.png` in the article. Archify/Excalidraw are only for maintaining existing interactive embeds. Split a mixed view when one diagram would obscure either meaning. Do not use image2, image2.5, or another raster image model as a diagram fallback. If the selected renderer is unavailable, keep a clearly marked `DIAGRAM_PENDING` draft and report the exact missing capability.
 
 ### 5. Draft progressively
 
@@ -216,7 +216,7 @@ When the selected diagram renderer or publication path is unavailable, keep this
 <!-- DIAGRAM_PENDING
 purpose: 这张图要帮助读者理解什么
 diagram_type: workflow | sequence | architecture
-renderer: archify | excalidraw
+renderer: aj-diagrams
 source_path: 已保存或计划保存的可编辑源文件
 alt: 无障碍替代文本
 blocked_on: 缺失的渲染能力或发布配置

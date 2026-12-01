@@ -4,7 +4,8 @@
 
 Spring Boot 支持文件、环境变量、系统属性和命令行等来源。Boot 3.5 文档按可覆盖顺序列出来源，后列出的来源通常覆盖前面的同名值；实际应用还可通过扩展插入属性源。[Externalized Configuration](https://docs.spring.io/spring-boot/3.5/reference/features/external-config.html)是此处默认顺序的依据。
 
-![配置中心发布带版本快照，应用验证后替换配置，业务读取一致快照；监听漏事件由版本对账补齐，失败时保留最后有效值](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/spring-external-config-archify-v1.png)
+![动态配置的应用流程：配置中心发布带单调版本的完整快照，应用收到通知后拉取完整版本、解析并校验，通过就原子替换当前快照，业务每次请求只读一份快照；校验失败保留最后有效版本；定时对账发现漏掉的版本时重新拉取全量](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/spring-external-config-snapshot-v1.dark.png)
+*图：右边一列是成功路径，红色是校验失败时保留旧版本，左下的对账负责补漏掉的通知。*
 
 ## 自建属性源怎样获得优先级
 

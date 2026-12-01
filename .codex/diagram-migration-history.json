@@ -8981,6 +8981,306 @@
         }
       ],
       "animated": true
+    },
+    {
+      "key": "java-thread-pool",
+      "articlePath": "knowledge/backend/java/java-thread-pool.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-thread-pool-archify-v1.png",
+          "sha256": "d49f3426b87450f6c55371fcf971872d90ae980fb68208ea48024a89213e0f4f",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-thread-pool-admission-v1.aj.mjs",
+          "sourceSha256": "f9236a5c9eaae1abbb7b898c9e5d8dc943bfbcea0d7f6e3150157dd9b12531bd",
+          "darkPng": "images/java-thread-pool-admission-v1.dark.png",
+          "lightPng": "images/java-thread-pool-admission-v1.light.png",
+          "darkSha256": "60c6fed0fab43c038b6e32f864c327e4024394a2444aa32e2c38e28bf498f772",
+          "lightSha256": "66dbf34cbd52d98ccad239eddd986a3b5a254b4a6a47b094fce7b6929c109376"
+        }
+      ]
+    },
+    {
+      "key": "java-thread-pool",
+      "articlePath": "knowledge/backend/java/java-thread-pool.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-thread-pool-retirement-v2.png",
+          "sha256": "32ee23dc4cedd9bd055856f95a6da45871b637881181e8a6974a742093c6726e",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-thread-pool-shutdown-v1.aj.mjs",
+          "sourceSha256": "5550f872fab3e22916914aad27b58e8bd74e732ba698eb382c943d84beae1845",
+          "darkPng": "images/java-thread-pool-shutdown-v1.dark.png",
+          "lightPng": "images/java-thread-pool-shutdown-v1.light.png",
+          "darkSha256": "8ec186b38e65136a56632042aed3078cce3235f030184a0c38d9b9026c1c639a",
+          "lightSha256": "535980ae607b7d3f8fb7024ed19e442feac2aa6953462c5e8f85f2749ccd7ea1"
+        }
+      ]
+    },
+    {
+      "key": "java-aqs-reentrant-lock",
+      "articlePath": "knowledge/backend/java/java-aqs-reentrant-lock.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-aqs-reentrant-lock-acquire-archify-v2.png",
+          "sha256": "20c26775719c657f2236c0fc73c1a197b170140c8fb2c4f7b7c14dccf1834b2a",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-aqs-reentrant-lock-acquire-v1.aj.mjs",
+          "sourceSha256": "b3e6ad2bca07fac3b43a3a65e94a5c8f34d92e383228c6a7f44fb806b5e1f8b7",
+          "darkPng": "images/java-aqs-reentrant-lock-acquire-v1.dark.png",
+          "lightPng": "images/java-aqs-reentrant-lock-acquire-v1.light.png",
+          "darkSha256": "e3d51eb1423e45a5b3a917e46d758673562326803b60a6fc6afd0b3c3ff0e13a",
+          "lightSha256": "90e134c70395e91e691214396e4a6be28f55cdcfed871cde016d8965012f1044"
+        }
+      ]
+    },
+    {
+      "key": "java-aqs-reentrant-lock",
+      "articlePath": "knowledge/backend/java/java-aqs-reentrant-lock.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-aqs-reentrant-lock-release-archify-v2.png",
+          "sha256": "d195b7af3ad1cfb2e6b13a9364d19b611e232059f3c82517b0da984e565e7f6a",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-aqs-reentrant-lock-release-v1.aj.mjs",
+          "sourceSha256": "c3ecc9ba3fbaa1e5618b2f214a573d8080d56e41dd6e40f4c3928e9f7d7d1ef5",
+          "darkPng": "images/java-aqs-reentrant-lock-release-v1.dark.png",
+          "lightPng": "images/java-aqs-reentrant-lock-release-v1.light.png",
+          "darkSha256": "6ba6c5e0c0e7299e442a5a880e88fb6049a840397f6cd005c245561e48363ded",
+          "lightSha256": "f47cb15602be554545b63063bbbb38c3013838fe18f03bfd6f0929bcf52538c6"
+        }
+      ]
+    },
+    {
+      "key": "java-thread-local",
+      "articlePath": "knowledge/backend/java/java-thread-local.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-thread-local-archify-v1.png",
+          "sha256": "42726b7ea82f1b610c3a3694e0b55def7a1fc49e961a051394704ebd2336cfe8",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-thread-local-map-v1.aj.mjs",
+          "sourceSha256": "7ff9cd9a24fd7531295a0a42eb48dbaf6be7fbcfb300df921b31383a2b567e14",
+          "darkPng": "images/java-thread-local-map-v1.dark.png",
+          "lightPng": "images/java-thread-local-map-v1.light.png",
+          "darkSha256": "f972c8c34b5f55cae012a699bc7123b4c714d98081c945cd78d50f8319b95cff",
+          "lightSha256": "179b8a77d7982563f05eba8d7dfd5783d0afce6f4f53783047c71790d8651238"
+        }
+      ]
+    },
+    {
+      "key": "java-runtime-memory",
+      "articlePath": "knowledge/backend/java/java-runtime-memory.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-runtime-memory-archify-v1.png",
+          "sha256": "8d5490be4b1bcefe6b80c5e2c10f45cfa9e26ea3f63a6b28dec03c8663343107",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-runtime-memory-areas-v1.aj.mjs",
+          "sourceSha256": "dc6fc64624c31081fcf09f17d9a62e32e47aa296ab273c6a4f8b6a185867b239",
+          "darkPng": "images/java-runtime-memory-areas-v1.dark.png",
+          "lightPng": "images/java-runtime-memory-areas-v1.light.png",
+          "darkSha256": "c665fd106eed14a7b88e9f84eab47e78035470772576a8286589d1a460f7b511",
+          "lightSha256": "121d44d17b894a88c8da423a4f022f0e38d07baf996072a4ef4512f1141628be"
+        }
+      ]
+    },
+    {
+      "key": "java-collections",
+      "articlePath": "knowledge/backend/java/java-collections.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-collections-selection-archify-v2.png",
+          "sha256": "7247d4411fa96d528f63286f419496a8fb897fdc748b608cf6b6f8765d6a6b7c",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-collections-choose-v1.aj.mjs",
+          "sourceSha256": "f21a63303983c2f09eeaf8a9590fd2cc829c23276bd25d9a0552ef57bbe06c25",
+          "darkPng": "images/java-collections-choose-v1.dark.png",
+          "lightPng": "images/java-collections-choose-v1.light.png",
+          "darkSha256": "e3a0cc52a3f119547971f896885d195173758016169370f710c9262fe9453976",
+          "lightSha256": "42c5570cf385aa4f4bbe0bd56c5785ef5871795cff0391e6f5ba26ee83735d7c"
+        }
+      ]
+    },
+    {
+      "key": "java-nio-reactor",
+      "articlePath": "knowledge/backend/java/java-nio-reactor.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-nio-reactor-archify-v1.png",
+          "sha256": "44f49d840bc32565bca2d696162dda9a4453662798069b318cf7a751269045c3",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-nio-reactor-loop-v1.aj.mjs",
+          "sourceSha256": "6863c9bcfaabeab816e6f3c226ca239532633ea38b51e3cff6f6d8fb97a0f7d8",
+          "darkPng": "images/java-nio-reactor-loop-v1.dark.png",
+          "lightPng": "images/java-nio-reactor-loop-v1.light.png",
+          "darkSha256": "734062f14bbce5c9af759c6ac28abcfc4c18945db8cbc5b5f01974f9c78fe1ad",
+          "lightSha256": "39dd8bf62d59ca4929212d92dacec2873c55e491dbc3ef1251329856fcb8f373"
+        }
+      ]
+    },
+    {
+      "key": "java-dynamic-proxy",
+      "articlePath": "knowledge/backend/java/java-dynamic-proxy.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-dynamic-proxy-paths-v1.png",
+          "sha256": "cb5670f9060be51e75650c707849e55e1e8b61655eb61ce83eed1672a721cff4",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-dynamic-proxy-intercept-v1.aj.mjs",
+          "sourceSha256": "a60c1f31c874885f6995d8bde1d457e6631ccf7ead2ae96f25aad755b445fabe",
+          "darkPng": "images/java-dynamic-proxy-intercept-v1.dark.png",
+          "lightPng": "images/java-dynamic-proxy-intercept-v1.light.png",
+          "darkSha256": "a06fd294d4237f7cf420dd65915a0b57a71b8c305ea783895bd50cbc7da5f0cf",
+          "lightSha256": "fd3f2b6c3b53665d478dc2e21c90f34cdba0847571650d1cd76513ae85d026ec"
+        }
+      ]
+    },
+    {
+      "key": "spring-container",
+      "articlePath": "knowledge/backend/java/spring-container.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/spring-container-archify-v1.png",
+          "sha256": "14c19856f759c2c5c9685a52d239bcde5891671143ca07d967df6774b22c3314",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/spring-container-context-v1.aj.mjs",
+          "sourceSha256": "26a5ee7d9bd6667d3dcd0915ced9979f48378ec4e06422fbc8aa061204389e2d",
+          "darkPng": "images/spring-container-context-v1.dark.png",
+          "lightPng": "images/spring-container-context-v1.light.png",
+          "darkSha256": "6ec945248aa9ca2090c3ae5bc7e6364ad37bc2f7486e0cc2df27c83d2e52a313",
+          "lightSha256": "3142be76d43fe5ce20263ca5ac4baa76943c06210609179d73c9fc3ff421b53d"
+        }
+      ]
+    },
+    {
+      "key": "spring-container",
+      "articlePath": "knowledge/backend/java/spring-container.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/spring-container-cache-preload-archify-v2.png",
+          "sha256": "cebc3d6f351ef57ad26956789141266f27108831c583f12b8067ef824d4e3e3d",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/spring-container-startup-order-v1.aj.mjs",
+          "sourceSha256": "f43b7843d301eaabbcad0248566f437b48ccde9cd2b71ea3be9e1a00d8ff4d20",
+          "darkPng": "images/spring-container-startup-order-v1.dark.png",
+          "lightPng": "images/spring-container-startup-order-v1.light.png",
+          "darkSha256": "126018150dcbf13073d5467d8a8b5eaf7d6202269ce9d25f6ce42d0a715c099f",
+          "lightSha256": "eed13d6594e4629d64b125f9944143f5afb6da72e8eaa0bd642bd94950367637"
+        }
+      ]
+    },
+    {
+      "key": "spring-external-config",
+      "articlePath": "knowledge/backend/java/spring-external-config.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/spring-external-config-archify-v1.png",
+          "sha256": "748468cdfc90a561fbacfa28e68dc78478582a9f27892516faa38f420831b66a",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/spring-external-config-snapshot-v1.aj.mjs",
+          "sourceSha256": "be562313f86686768a828e21eb6078931057bd3474c5c07f96b443351c2311d6",
+          "darkPng": "images/spring-external-config-snapshot-v1.dark.png",
+          "lightPng": "images/spring-external-config-snapshot-v1.light.png",
+          "darkSha256": "34f852362fbf6c96080d23a6cfc3fc0989affb1a4c92c69126820750f42c8d73",
+          "lightSha256": "d44f85cef6e508d45fd73d6b00c42925f73a7b2ef5ba6e4f886f06332e3cef51"
+        }
+      ]
     }
   ],
   "verificationCompletedOn": "2026-10-30"
