@@ -201,7 +201,8 @@ RabbitMQ 的 TTL 限制消息存活期，死信交换机路由过期、拒收等
 
 下图只展开“开始与取消”的竞争，省略到期扫描、领取和续租状态。注意运行中的取消请求与已经确认停止是两个事实，完成结果不能被后来的请求擦除。
 
-![尚未执行的延迟任务通过条件更新由开始或取消的一方胜出；运行中取消先记录请求，确认安全停止才转为已取消，否则保留已完成事实](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/async-job-queue-delay-cancellation-archify-v1.png)
+![延迟任务的开始与取消：待执行时 Worker 领取和用户取消用同一个条件更新抢，只有一方成功；已经运行时取消只记录停止请求，Worker 在安全点停下并确认后才算已取消，若来不及已经做完则保留已完成，不被取消覆盖](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/async-job-queue-cancel-states-v1.dark.png)
+*图：上排是正常路径；左边的取消只在任务还没开始时生效，运行中的取消要等 Worker 确认停下，来不及就保留已完成。*
 
 如果已进入 `running`，接口只能按合同请求停止，并返回“请求已记录”“停止处理中”或“已完成”等真实状态。Worker 在安全点停止新工作；外部调用已经发出时还要查询或对账，不能把中断线程、关闭连接或删除记录当成撤销副作用。租约过期可能让另一个 Worker 接管，所以条件领取只限制当前所有权，不单独保证外部效果恰好一次；稳定操作 ID 与下游幂等合同仍然必需。
 

@@ -17,7 +17,7 @@ Kafka 把事件写成可保留、可重读的分区日志，生产者负责写�
 
 下面选择“处理成功后手动提交 offset”的路径，先看数据流，再分析中途崩溃的含义。
 
-![事件从生产者写入分区日志，被消费者拉取并完成业务持久化后，再提交下一条读取位置到消费组进度存储；业务提交和进度提交是两步](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/kafka-core-offset-flow-v1.png)
+![Kafka 手动提交 offset 的流程：生产者把事件追加到分区日志末尾；消费组已提交位置为 5，消费者拉取 5、写入业务库成功后再提交 6；如果在写库成功和提交之间崩溃，重启后仍从 5 读，第 5 条会被处理两次，所以业务写入要幂等](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/kafka-core-commit-window-v1.dark.png)
 *图：只展示正常流程，省略副本与生产确认。处理成功后才提交进度，仍有两步之间崩溃而重复处理的窗口，不表示跨系统原子完成。*
 
 普通消费组通过协调者把提交位置写入内部主题 `__consumer_offsets`，不是把业务结果也存进这份进度记录。[消费进度存储](https://kafka.apache.org/44/implementation/distribution/#consumer-offset-tracking)。

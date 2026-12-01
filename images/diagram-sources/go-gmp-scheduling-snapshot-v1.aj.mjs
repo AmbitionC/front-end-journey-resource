@@ -1,0 +1,31 @@
+export const meta = {
+  name: 'go-gmp-scheduling-snapshot-v1',
+  article: 'knowledge/backend/runtime/go-gmp-scheduling.md',
+  alt: 'GOMAXPROCS=2 时的 GMP 快照：M1、M2 两个系统线程各持有一个 P 运行 goroutine，每个 P 有本地运行队列，另有全局运行队列；M3 阻塞在系统调用里，已经交出 P；等待 channel 或网络的 G 不在任何运行队列里，就绪后才入队；空闲的 P 可以从别的 P 偷任务',
+};
+export default (k) => k.figure({
+  h: 600,
+  title: 'Go 调度 GMP：线程拿到 P 才能跑 goroutine',
+  subtitle: '假设 GOMAXPROCS=2 的一个瞬间；P 不是 CPU 核，也不和某个 M 永久绑定',
+  body: [
+    k.box({ x: 40, y: 140, w: 170, h: 72, title: 'M1', sub: '系统线程', tone: 'muted' }),
+    k.box({ x: 250, y: 140, w: 190, h: 72, title: 'P1', sub: '正在跑 G1', tone: 'accent' }),
+    k.arrow({ points: [[210, 176], [250, 176]] }),
+    k.text({ x: 500, y: 134, text: 'P1 本地队列', size: 'label', tone: 'muted' }),
+    k.cells({ x: 500, y: 152, values: ['G3', 'G4', 'G5'], cw: 64, ch: 48, indices: false, mark: { 0: 'info', 1: 'info', 2: 'info' } }),
+    k.arrow({ points: [[440, 176], [500, 176]] }),
+    k.box({ x: 40, y: 270, w: 170, h: 72, title: 'M2', sub: '系统线程', tone: 'muted' }),
+    k.box({ x: 250, y: 270, w: 190, h: 72, title: 'P2', sub: '正在跑 G2', tone: 'accent' }),
+    k.arrow({ points: [[210, 306], [250, 306]] }),
+    k.text({ x: 500, y: 264, text: 'P2 本地队列（空）', size: 'label', tone: 'muted' }),
+    k.cells({ x: 500, y: 282, values: ['', '', ''], cw: 64, ch: 48, indices: false }),
+    k.arrow({ points: [[440, 306], [500, 306]] }),
+    k.arrow({ points: [[660, 200], [660, 282]], dashed: true, tone: 'info', label: 'P2 空了去偷', labelAt: [672, 246], labelAnchor: 'start' }),
+    k.text({ x: 500, y: 392, text: '全局运行队列', size: 'label', tone: 'muted' }),
+    k.cells({ x: 500, y: 410, values: ['G6', 'G7'], cw: 64, ch: 48, indices: false, mark: { 0: 'info', 1: 'info' } }),
+    k.box({ x: 40, y: 400, w: 400, h: 72, title: 'M3：阻塞在系统调用里（G8）', sub: '进系统调用前交出了 P，不占调度名额', tone: 'warn' }),
+    k.box({ x: 700, y: 400, w: 220, h: 72, title: 'G9 在等待', sub: 'channel / 网络', tone: 'muted', dashed: true }),
+    k.arrow({ points: [[810, 400], [810, 200], [692, 200]], dashed: true, label: '就绪后入队', labelAt: [822, 300], labelAnchor: 'start' }),
+    k.note({ x: 40, y: 512, w: 880, h: 52, lead: '能同时跑 Go 代码的线程数 = P 的个数：', text: '线程卡在系统调用时把 P 让给别的线程。' }),
+  ].join(''),
+});

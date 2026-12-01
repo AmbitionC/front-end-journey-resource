@@ -9281,6 +9281,456 @@
           "lightSha256": "d44f85cef6e508d45fd73d6b00c42925f73a7b2ef5ba6e4f886f06332e3cef51"
         }
       ]
+    },
+    {
+      "key": "consistent-hashing",
+      "articlePath": "knowledge/backend/database/consistent-hashing.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/consistent-hashing-routing-v1.png",
+          "sha256": "610b55c24f279dc5d7909ccbc92b406b39a403ec3f184ae1e22cd32d0a415af7",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/consistent-hashing-ring-v1.aj.mjs",
+          "sourceSha256": "eb6b5ade5826d84900f9050a1b7fc3689b4b51350233d8750342c32e1ee2bab1",
+          "darkPng": "images/consistent-hashing-ring-v1.dark.png",
+          "lightPng": "images/consistent-hashing-ring-v1.light.png",
+          "darkSha256": "ae2851184a41d7e1077584a156b876b5549401a2cb695c7f3f8d1df67819c3bb",
+          "lightSha256": "c5a354b659ee62cd0ba042eb6aec2af5003b745eb8d47b26dc6478e1d5fa4a95"
+        }
+      ]
+    },
+    {
+      "key": "database-performance-diagnosis",
+      "articlePath": "knowledge/backend/database/database-performance-diagnosis.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/database-performance-diagnosis-loop-archify-v1.png",
+          "sha256": "7145961db63b0a6c2876a4e08f6653ce6a7986138b08568a653b016f6f20a6c2",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/database-performance-diagnosis-loop-v1.aj.mjs",
+          "sourceSha256": "dc7206f329a492fe88f53408568fe23418d3f691ee29c818970a122e141b1749",
+          "darkPng": "images/database-performance-diagnosis-loop-v1.dark.png",
+          "lightPng": "images/database-performance-diagnosis-loop-v1.light.png",
+          "darkSha256": "75977c106b83af8a184dbffa045cb98c34e0c21dcd5a1b37a1304439456455d6",
+          "lightSha256": "fb97ae357b2ff66be6c14f3f3fd6ea5fbf6e081e9c40df79841a9a1fc20a125b"
+        }
+      ]
+    },
+    {
+      "key": "nginx-proxy",
+      "articlePath": "knowledge/backend/devops/nginx-proxy.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/nginx-proxy-sse-sequence-v2.png",
+          "sha256": "63a7494eaa077619c9575585b632d4ec16939671df24f6f78fee2e52ebad86c3",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/nginx-proxy-sse-flow-v1.aj.mjs",
+          "sourceSha256": "3366e28a21f0a87da5a86b28179db84cc699399207d6afd41c98d06eb3089a49",
+          "darkPng": "images/nginx-proxy-sse-flow-v1.dark.png",
+          "lightPng": "images/nginx-proxy-sse-flow-v1.light.png",
+          "darkSha256": "de7f951c3a3aa1ea0003bb0a2e2c7e54bc3b0c815e9e7efa30d2f1374df93850",
+          "lightSha256": "a9897f670a1a3f3000f919fcb5553146c6d6bc7f85fed2b3d0998d654855e4e1"
+        }
+      ]
+    },
+    {
+      "key": "kafka-core",
+      "articlePath": "knowledge/backend/api/kafka-core.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/kafka-core-offset-flow-v1.png",
+          "sha256": "353526b33af99607da58f0e93561705c27f21c6927239bbca6e0817e05b543a7",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/kafka-core-commit-window-v1.aj.mjs",
+          "sourceSha256": "806c6f2ab94eda1f9a332fa36bb6cada323002d558423cc380d2ed34d1389f81",
+          "darkPng": "images/kafka-core-commit-window-v1.dark.png",
+          "lightPng": "images/kafka-core-commit-window-v1.light.png",
+          "darkSha256": "e22bbac8177f775e0d8bb16bdc7cdadf91a309ff39d69ab6c9288c14df81b8b0",
+          "lightSha256": "ab88068d0f3648e5a84057e108b9a918a1182ab1c95431c99855bd2365b4059e"
+        }
+      ]
+    },
+    {
+      "key": "async-job-queue",
+      "articlePath": "knowledge/backend/api/async-job-queue.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/async-job-queue-delay-cancellation-archify-v1.png",
+          "sha256": "70029b68a189aa5826a4bebf9ed04c650135a6307b71697f853b6e2ba83c775e",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/async-job-queue-cancel-states-v1.aj.mjs",
+          "sourceSha256": "f655453e91873201c1522d139e1f4ff5c410ca45b552030cbe4a007f034f309a",
+          "darkPng": "images/async-job-queue-cancel-states-v1.dark.png",
+          "lightPng": "images/async-job-queue-cancel-states-v1.light.png",
+          "darkSha256": "5c2647db1c1fd2468747473f3260658f7632da9f83853a5a834299adabcc32e5",
+          "lightSha256": "6e5a6787eae769830a79d8394141590af8af8c8b200cb4b6faa6ac24a852b949"
+        }
+      ]
+    },
+    {
+      "key": "chain-of-responsibility-validation",
+      "articlePath": "knowledge/backend/framework/chain-of-responsibility-validation.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/chain-of-responsibility-validation-gates-archify-v1.png",
+          "sha256": "bc2e2e4599bcd6f207829a2c46a73a0c001fd04612e63740ac9bd53968619bec",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/chain-of-responsibility-validation-gates-v1.aj.mjs",
+          "sourceSha256": "9805f452b948b193d0675c8cbe2b3d83f5086693455e03f3045dae93f1556f84",
+          "darkPng": "images/chain-of-responsibility-validation-gates-v1.dark.png",
+          "lightPng": "images/chain-of-responsibility-validation-gates-v1.light.png",
+          "darkSha256": "8decfab0d4da75f166f6ce7ea735bc25c29341ecf0570b82a0ed52ee0fed2350",
+          "lightSha256": "4af152d1ec130364b47ec199570fe39900142743e3d67a5da4de68a58915fffc"
+        }
+      ]
+    },
+    {
+      "key": "go-gmp-scheduling",
+      "articlePath": "knowledge/backend/runtime/go-gmp-scheduling.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/go-gmp-scheduling-resources-v1.png",
+          "sha256": "0bf6a11d633c84920635158d62d52db51fa9150297942c68e109fef94c64335b",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/go-gmp-scheduling-snapshot-v1.aj.mjs",
+          "sourceSha256": "7a5587f57786a86c41ec97a933fd7b147d93a5175f568955814da02225bb2aea",
+          "darkPng": "images/go-gmp-scheduling-snapshot-v1.dark.png",
+          "lightPng": "images/go-gmp-scheduling-snapshot-v1.light.png",
+          "darkSha256": "bbcc8ccd5babf00d3e8344affa59b68146cd44ca4c5ab235f6ab0ee651a4d765",
+          "lightSha256": "2ae4ba0896bda64c234a7ac3da895069fb174a1ed7e3fe7dbfbf3bf6407866ca"
+        }
+      ]
+    },
+    {
+      "key": "control-data-plane",
+      "articlePath": "knowledge/backend/framework/control-data-plane.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/control-data-plane-boundaries-v1.png",
+          "sha256": "03f681776ae59341bdaf78fe36d62db1586540c3283c6f48e295e2b4cdd8e7b3",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/control-data-plane-split-v1.aj.mjs",
+          "sourceSha256": "0717b8c605ab476c04a41d66f14a83d5354de2ba45f76e456748b142b934329b",
+          "darkPng": "images/control-data-plane-split-v1.dark.png",
+          "lightPng": "images/control-data-plane-split-v1.light.png",
+          "darkSha256": "6992c938da3b3d903b824dd4c9ebe93829dd6bdc0696956c343edcb0f661b953",
+          "lightSha256": "ca92c939f7d4416cd0f5be2d9f9fda4217f31c6cc11b05ce23aeecce7d82a002"
+        }
+      ]
+    },
+    {
+      "key": "ddd-domain-modeling",
+      "articlePath": "knowledge/backend/framework/ddd-domain-modeling.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/ddd-domain-modeling-workflow-v1.png",
+          "sha256": "e2bb08ab2ebe1062eb317857b73d8601938284a8229d5c783d8b794f893ea718",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/ddd-domain-modeling-loop-v1.aj.mjs",
+          "sourceSha256": "4b6d205ccf33b541b45628e451c7a1d830185d7b97218f89e63c3ca6c159644c",
+          "darkPng": "images/ddd-domain-modeling-loop-v1.dark.png",
+          "lightPng": "images/ddd-domain-modeling-loop-v1.light.png",
+          "darkSha256": "b39276623886ee88bc98bdcd12a02c427f37c4683549c85e2b48cd56e7140340",
+          "lightSha256": "fac84d4180d8c77b3434e923599fa33caf33c00b9ec975dac4b0d48f71bd9e4a"
+        }
+      ]
+    },
+    {
+      "key": "decorator-pattern",
+      "articlePath": "knowledge/backend/framework/decorator-pattern.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/decorator-pattern-composition-v1.png",
+          "sha256": "3f5b2a89e6d6eb96c448f930551727d9b71cb2b07243650ba579676481ae7143",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/decorator-pattern-chain-v1.aj.mjs",
+          "sourceSha256": "313e80ad78eb0d73a9579b404247286d9be13af88da6e5b634312dc8a9c7f261",
+          "darkPng": "images/decorator-pattern-chain-v1.dark.png",
+          "lightPng": "images/decorator-pattern-chain-v1.light.png",
+          "darkSha256": "20d949fc2d1219592d8ef9e6d0514b2eba32ac3b5541ce26ec6fe4ed1bf64481",
+          "lightSha256": "1cb8b1dec2b6d997b1a1066fb3052744fd89696187a3d7790e0cb3024d7fd46f"
+        }
+      ]
+    },
+    {
+      "key": "distributed-id",
+      "articlePath": "knowledge/backend/storage/distributed-id.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/distributed-id-strategy-boundary-v1.svg",
+          "sha256": "7cb15fd3cd875d4c8e840329c77c92f452f7e6517ffb65055df84bc6606f2d81",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/distributed-id-strategy-compare-v1.aj.mjs",
+          "sourceSha256": "49becc73a6737398170af8d1b2f2bafe44ef6868fe7581c809dc2d8cf371e18b",
+          "darkPng": "images/distributed-id-strategy-compare-v1.dark.png",
+          "lightPng": "images/distributed-id-strategy-compare-v1.light.png",
+          "darkSha256": "450927b65242635a325ac784d9b8d198a0fbe37f9cb51dc5fb6ceead0f7f7e9b",
+          "lightSha256": "d7018e279318440a506dbc97355b34c425c9e83af1ab849501ac920ee922c6d8"
+        }
+      ]
+    },
+    {
+      "key": "distributed-saga-consistency",
+      "articlePath": "knowledge/backend/storage/distributed-saga-consistency.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/distributed-saga-consistency-recovery-v1.png",
+          "sha256": "c9bbf28a7d96e16ccb446e2e73aad960abd89dd47964ab3231643cd80f6fba66",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/distributed-saga-recovery-v1.aj.mjs",
+          "sourceSha256": "1214d905a8cb5ed6a8ae016f7c64579b29961d2b250d5d92b8a340feb70abfac",
+          "darkPng": "images/distributed-saga-recovery-v1.dark.png",
+          "lightPng": "images/distributed-saga-recovery-v1.light.png",
+          "darkSha256": "d821179556638fe11b1d29729249c89aacc23ebb1442564ffb12eb05f26fba40",
+          "lightSha256": "1c21b209233ed0d5abec9d63717c0e9cced14889e120992e5be95bcbcf454cb3"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-trie",
+      "articlePath": "knowledge/cs/algorithm/algorithm-trie.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-trie-ac-structure-20261115.png",
+          "sha256": "0724baffc80e900cf7588ae2cfd7897e3c5dc2726178d1353e04521adc7f59e9",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-trie-ac-fail-v1.aj.mjs",
+          "sourceSha256": "6e6d113b3879879dfc071bc75917ce1c88aa5113e307e1bb202027b3640508a1",
+          "darkPng": "images/algorithm-trie-ac-fail-v1.dark.png",
+          "lightPng": "images/algorithm-trie-ac-fail-v1.light.png",
+          "darkSha256": "45e667c05f98c42f74b5ea1fdec8181a8ae25625ff64f273c275ed147930a597",
+          "lightSha256": "950a6c24205249c44e6fd9d969bfd0469612e30606cab5c94d0855635c1d14a8"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-interval-scheduling",
+      "articlePath": "knowledge/cs/algorithm/algorithm-interval-scheduling.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-interval-scheduling-v1.svg",
+          "sha256": "09d3ffde3757c4432394452ac8a4a774f8cba65f305a9589e6dd625daf7ab47c",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-interval-scheduling-two-goals-v1.aj.mjs",
+          "sourceSha256": "8da2ec708a58ee32fed4ac0eed7669b23d79e61b60d1fd9818df98be2cae8126",
+          "darkPng": "images/algorithm-interval-scheduling-two-goals-v1.dark.png",
+          "lightPng": "images/algorithm-interval-scheduling-two-goals-v1.light.png",
+          "darkSha256": "1a14e6666dce7c3909f4c661a10846d9a607deb43cc8fca794c10dcb45a453b6",
+          "lightSha256": "4e4c88d57e4d64faeccd42b8c7cffcb9aeac3865ffa27463c348751b9382cda4"
+        }
+      ]
+    },
+    {
+      "key": "garbage-collection",
+      "articlePath": "knowledge/cs/os/garbage-collection.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/garbage-collection-archify-v1.png",
+          "sha256": "1834ae6fa349e153ae12fa6f627e4decbe6b7c5977488cbe78c1bfbff4661e92",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/garbage-collection-reachability-v1.aj.mjs",
+          "sourceSha256": "de06ef6d74611a364d40099dd0f5b3ae052277f0f1d29b0686c459de707612dc",
+          "darkPng": "images/garbage-collection-reachability-v1.dark.png",
+          "lightPng": "images/garbage-collection-reachability-v1.light.png",
+          "darkSha256": "e13130a05a3fcb2461a85877a83d369642a8bd7790ec7545415cec1f0e47d402",
+          "lightSha256": "bca585c7487e53ab358ade1433db8a34ecd9759494e9438050b964168a681ae3"
+        }
+      ]
+    },
+    {
+      "key": "linux-io-multiplexing",
+      "articlePath": "knowledge/cs/os/linux-io-multiplexing.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/linux-io-multiplexing-et-read-v2.png",
+          "sha256": "2e33f7515820d4d690de01ffc289ad193332e919f320538dff81904bfcec362b",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/linux-io-multiplexing-et-loop-v1.aj.mjs",
+          "sourceSha256": "db4b02f5351a3d4b02a7be3e2fd2a1aad6e5a03b6cea66130a2489a9f9292b08",
+          "darkPng": "images/linux-io-multiplexing-et-loop-v1.dark.png",
+          "lightPng": "images/linux-io-multiplexing-et-loop-v1.light.png",
+          "darkSha256": "406d49142a20b90f1e9226cf96a242421e5a1a504db68a5739655a83070774b6",
+          "lightSha256": "e2125af05cf07486eb6d287fd0c2c0266165d147c118fd82d1b8db25e6749874"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-array",
+      "articlePath": "knowledge/data-structure/algorithm/algorithm-array.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-array-quickselect-rank-v1.png",
+          "sha256": "9659df5a68c29d88491ae2d76c05ac2e502cfb066e0202acf46843690cc0557b",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-array-quickselect-steps-v1.aj.mjs",
+          "sourceSha256": "b9266b67be0375b4fa98d16abcfe6a6191ad81c6e5f9c52e7165be8eeac9784c",
+          "darkPng": "images/algorithm-array-quickselect-steps-v1.dark.png",
+          "lightPng": "images/algorithm-array-quickselect-steps-v1.light.png",
+          "darkSha256": "4314c69ae150e630916ac73c5f41a1b4255c6a134c7684180d7ae7d995cf58fb",
+          "lightSha256": "783afc61451765214eae3710bce18a9b12a30554c00a953e0b89dd1abd9dce35"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-hash",
+      "articlePath": "knowledge/data-structure/algorithm/algorithm-hash.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-hash-jdk7-resize-cycle-20261114.png",
+          "sha256": "23f22b4c386f16bd8b9f7364619c4b936a75ab4777cf48ffe00ee793bd67d221",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-hash-jdk7-cycle-v1.aj.mjs",
+          "sourceSha256": "b446681b11be3935d62077e0c17a017b38d70fe69a287c2f04e6562818314e64",
+          "darkPng": "images/algorithm-hash-jdk7-cycle-v1.dark.png",
+          "lightPng": "images/algorithm-hash-jdk7-cycle-v1.light.png",
+          "darkSha256": "ca73fd8b53ee4a93eb304ded7cc5c4ae01e7e85e9eebd27efa15a355393d8d9f",
+          "lightSha256": "f910a1dd57fe33e40d373845ae3839eb2d9a425d1b8a2926e20f33e328f7f857"
+        }
+      ]
     }
   ],
   "verificationCompletedOn": "2026-10-30"

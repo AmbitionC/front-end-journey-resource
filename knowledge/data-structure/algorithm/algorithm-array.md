@@ -137,7 +137,8 @@ console.log(quickSelect(arr, k)); // 5
 
 Partition 把枢轴放到它在当前区间的正确秩上；如果目标秩在左侧，只继续左侧，右侧同理，命中则返回。这与完整快排递归处理两侧不同：只要一个顺序统计量，通常不需要得到完整有序数组。常见快速排序在适当随机模型下平均 O(n log n)，连续极端划分最坏 O(n²)，不能把平均复杂度当任意输入保证。[Princeton 的选择算法说明](https://algs4.cs.princeton.edu/25applications/)给出这种缩小目标区间的方法。
 
-![划分当前区间后比较枢轴秩与目标秩，只保留含目标的一侧，命中则返回](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-array-quickselect-rank-v1.png)
+![Quickselect 在 [7,2,9,4,5] 中找下标 3 的元素（第 4 小）：第一次以末元素 5 为枢轴划分得到 [2,4,5,7,9]，枢轴秩 2 小于目标 3，只留右边；第二次在 [7,9] 以 9 为枢轴，秩 4 大于目标，只留左边；剩下下标 3 的 7 即答案](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-array-quickselect-steps-v1.dark.png)
+*图：每次划分后比较枢轴下标和目标下标，灰掉的一侧不再访问；两次划分后区间只剩下标 3。*
 
 在键互异等适当随机输入模型下，或采用正确处理重复键的随机化选择版本时，Quickselect 的期望时间为 O(n)；连续选到极端枢轴时，工作量可能是 n+(n−1)+…，最坏 O(n²)。上面的代码固定取末元素作枢轴，且把相等值送到同一侧，不能对任意输入承诺线性；有序或大量重复值都需检查退化。随机化或三向划分可缓解部分退化，但不自动给出所有情况下的最坏线性保证。最坏平方可由上述连续极端划分的工作量求和直接推出；这里不把随机条件下的平均结论当作每次运行的保证。
 

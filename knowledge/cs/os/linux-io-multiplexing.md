@@ -46,8 +46,8 @@ ET 也不是“一个连接一生只通知一次”：后续事件仍可能到�
   其他错误：记录并按连接生命周期处理
 ```
 
-![非阻塞 ET 读取按返回值继续保存解析字节和读取、暂空时等待新事件，或转入EOF与不可恢复错误的生命周期处理](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/linux-io-multiplexing-et-read-v2.png)
-*图：先看 n>0 后继续读取的回路，再看 EAGAIN 后才回到等待的路径；若每轮预算先用完，仍需保存应用 ready 状态继续调度。本图只描述读取主路径，省略 EINTR 分支；EINTR 应按取消策略重试或退出。EOF 表示读取方向结束，不要求立即关闭整条连接，仍须按协议处理待写数据与连接生命周期。*
+![非阻塞 fd 在边缘触发 ET 模式下的读取主路径：epoll_wait 报可读后循环 read，返回大于 0 就保存并解析字节然后继续读，返回 EAGAIN 说明本轮读空才回去等待新事件，返回 0 是对端关闭写方向的 EOF，其他错误按连接生命周期处理](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/linux-io-multiplexing-et-loop-v1.dark.png)
+*图：n>0 回到 read 继续读，只有 EAGAIN 才回到 epoll_wait；EOF 只表示读方向结束，省略的 EINTR 应按取消策略重试或退出。*
 
 “读到 EAGAIN”需要兼顾公平性。若某个连接不断产出数据，单次无限排空可能饿死其他连接。可以设置每轮处理预算，把尚未排空的连接保留在应用自己的 ready 队列中轮转，继续尝试；没有确认排空时不能把它遗忘后只等新的 ET 通知。手册明确讨论了这种 starvation 与应用 ready list 的解决思路。
 

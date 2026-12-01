@@ -187,7 +187,7 @@ HTTP 上游复用还要满足协议与 Connection 头条件。官方文档注明
 
 ### 请求流架构
 
-![客户端经 HTTPS 请求 /v1/chat，Nginx 终止 TLS 并将请求转给选定 Agent 实例；实例持续输出 SSE 事件，代理陆续转发，应用完成后结束本次 HTTP 响应。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/nginx-proxy-sse-sequence-v2.png)
+![SSE 经 Nginx 反向代理的时序：客户端用 HTTPS 请求 /v1/chat，Nginx 终止 TLS 后转给选定的 Agent 实例；实例一条条输出 SSE 事件，关闭响应缓冲的 Nginx 收到就转发，应用完成后结束这次 HTTP 响应，连接本身可能继续复用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/nginx-proxy-sse-flow-v1.dark.png)
 *图：示例为 SSE 响应。关闭响应缓冲有助降低积攒延迟，仍可能有应用、网络和客户端缓冲；本次 HTTP 响应结束不表示 TCP 连接关闭。*
 
 ### SSE (Server-Sent Events) 流式响应

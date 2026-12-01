@@ -4,7 +4,8 @@
 
 以教学模型网关为例，配置模型路由、额度与部署策略属于管理责任；接收请求、执行授权、选择后端并转发结果属于请求路径。把频繁请求和低频配置分开，有助于分别扩缩容、设置权限与故障恢复。但一个实际组件可能同时包含两种职责，不能只按服务名字判断。
 
-![控制平面维护版本化策略并下发给数据平面，数据平面按已生效策略处理请求并上报状态；失联时遵循显式缓存与拒绝策略](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/control-data-plane-boundaries-v1.png)
+![以模型网关为例的控制平面与数据平面：控制平面接收管理操作，维护带版本的路由、额度和部署策略并下发；数据平面按已生效的策略版本处理每个请求，鉴权、选后端、转发，并把生效版本和健康状态上报；与控制平面失联时按显式规则使用缓存的最后有效版本或拒绝](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/control-data-plane-split-v1.dark.png)
+*图：上下两层的交互只有中间两条线：策略往下发，生效状态往上报。*
 
 ## 用 Kubernetes 校准概念
 

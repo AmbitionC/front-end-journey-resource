@@ -10,7 +10,7 @@
 
 例如，接口变慢同时连接数上升，可能是慢事务占住连接，也可能是应用连接泄漏，不能直接提高连接上限。先定位时间花在哪里，再决定改变哪一层。下图表达的是工作顺序；回退是否可行必须在实施前验证。
 
-![从请求率、延迟与错误基线出发，分类定位并形成证据假设，通过责任、窗口和回退评审后灰度实施，同口径复测并继续定位的数据库性能诊断闭环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/database-performance-diagnosis-loop-archify-v1.png)
+![数据库性能诊断闭环：先建立请求率、延迟和错误基线，分类定位时间花在哪一层，形成证据、动作和预期的假设，经负责人、窗口和回退方案评审后灰度实施，再用同一口径复测；达标就固化新基线，未达标按验证过的方案回退并回到定位](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/database-performance-diagnosis-loop-v1.dark.png)
 *图：先建立“证据—动作—预期”的因果假设，再改系统；达标后固化基线，未达标按已验证方案回退并继续排查。*
 
 ## 至少六个方向，怎样从证据走到动作

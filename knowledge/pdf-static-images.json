@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "expectedCount": 121,
+  "expectedCount": 119,
   "entries": [
     {
       "id": "context-engineering:mermaid:45",
@@ -3504,79 +3504,6 @@
       ]
     },
     {
-      "id": "distributed-id:svg:3",
-      "kind": "svg",
-      "articlePath": "knowledge/backend/storage/distributed-id.md",
-      "articleSha256": "0795ce50ed772016ead947b2df9517deb5bf09c5c823b6ec04c5de9e84c8f5e1",
-      "line": 3,
-      "sourceText": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-id-strategy-boundary-v1.svg",
-      "sourceSha256": "c784f25de4a2acfb1686e86fed9f9300eabd5dde3cb02d217835349042126e24",
-      "url": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-id-strategy-boundary-v1.svg",
-      "vectorPath": "images/distributed-id-strategy-boundary-v1.svg",
-      "vectorSha256": "7cb15fd3cd875d4c8e840329c77c92f452f7e6517ffb65055df84bc6606f2d81",
-      "alt": "UUID、Snowflake 与号段策略按唯一性、顺序性、中心依赖和时钟风险划分边界；生成后的 ID 仍需在数据库唯一约束下落库",
-      "cacheKey": "6435c321ab0ff56bc84166972b945c534638c5f50b73fec6c64938b2ea612d8c",
-      "renderer": {
-        "mermaid": "11.15.0",
-        "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
-        "puppeteer": "24.43.1",
-        "scale": 2,
-        "fontFamily": "PingFang SC, Arial, sans-serif",
-        "fonts": [
-          {
-            "name": "PingFang.ttc",
-            "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
-          },
-          {
-            "name": "Arial.ttf",
-            "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
-          },
-          {
-            "name": "Arial Unicode.ttf",
-            "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
-          }
-        ],
-        "browser": "Chrome/148.0.7778.97"
-      },
-      "outputPath": "images/pdf-distributed-id-svg-6435c321ab0f.png",
-      "outputSha256": "08b938b1c12e2d7081ce291ae33945fe5343ad63564607ec1aca6dd2500cd6fc",
-      "width": 2480,
-      "height": 1380,
-      "renderedVectorSha256": "161274e1299ece5b9ff88062b252253cf2e2c292b5713398b30c100fc2498bef",
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "sourceVectorSha256": "161274e1299ece5b9ff88062b252253cf2e2c292b5713398b30c100fc2498bef",
-          "rect": [
-            0,
-            0,
-            1000,
-            650
-          ],
-          "outputPath": "images/pdf-distributed-id-svg-6435c321ab0f-detail-1-1.png",
-          "outputSha256": "6a260c3d525146f8099bfad5dd7741fac1a6841a6f54cde1b6738acfe14b816d",
-          "width": 2000,
-          "height": 1300
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "sourceVectorSha256": "161274e1299ece5b9ff88062b252253cf2e2c292b5713398b30c100fc2498bef",
-          "rect": [
-            900,
-            0,
-            300,
-            650
-          ],
-          "outputPath": "images/pdf-distributed-id-svg-6435c321ab0f-detail-1-2.png",
-          "outputSha256": "1918a26d04318a423e42f076a9f281349511284007f5009060f427d8ad3238a5",
-          "width": 600,
-          "height": 1300
-        }
-      ]
-    },
-    {
       "id": "oauth2:mermaid:33",
       "kind": "mermaid",
       "articlePath": "knowledge/backend/auth/oauth2.md",
@@ -6109,79 +6036,6 @@
       "width": 1448,
       "height": 350,
       "renderedVectorSha256": "d91be6ebf00cc75c07635702be5ae3bd750a12573fef9ecec2be4444110db819"
-    },
-    {
-      "id": "algorithm-interval-scheduling:svg:3",
-      "kind": "svg",
-      "articlePath": "knowledge/cs/algorithm/algorithm-interval-scheduling.md",
-      "articleSha256": "7b49c61ded0e3623de8b3fc9d85307271d702f2fd256f6a89fd57a2abc29041f",
-      "line": 3,
-      "sourceText": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-interval-scheduling-v1.svg",
-      "sourceSha256": "3fa760f98a927fa3ed1eea0251122369c1427d50887d28e8f0313013421dd63a",
-      "url": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-interval-scheduling-v1.svg",
-      "vectorPath": "images/algorithm-interval-scheduling-v1.svg",
-      "vectorSha256": "09d3ffde3757c4432394452ac8a4a774f8cba65f305a9589e6dd625daf7ab47c",
-      "alt": "区间调度图展示按结束时间选择最多兼容会议，以及通过开始结束事件和最小堆计算峰值重叠数得到最少会议室",
-      "cacheKey": "bd800f951513075bd941f3be62c9dce477cd13e152a11f11a8e9c9c981faba42",
-      "renderer": {
-        "mermaid": "11.15.0",
-        "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
-        "puppeteer": "24.43.1",
-        "scale": 2,
-        "fontFamily": "PingFang SC, Arial, sans-serif",
-        "fonts": [
-          {
-            "name": "PingFang.ttc",
-            "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
-          },
-          {
-            "name": "Arial.ttf",
-            "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
-          },
-          {
-            "name": "Arial Unicode.ttf",
-            "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
-          }
-        ],
-        "browser": "Chrome/148.0.7778.97"
-      },
-      "outputPath": "images/pdf-algorithm-interval-scheduling-svg-bd800f951513.png",
-      "outputSha256": "3ce6315e923c462aabf7413da6c921a45fd8ff0cb214a8bcbfc09f8f37f918f5",
-      "width": 2480,
-      "height": 1380,
-      "renderedVectorSha256": "28a229a28b2eb7169648b87f9481c33f13c498210a2c3b96535609840fd6b814",
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "sourceVectorSha256": "28a229a28b2eb7169648b87f9481c33f13c498210a2c3b96535609840fd6b814",
-          "rect": [
-            0,
-            0,
-            1000,
-            650
-          ],
-          "outputPath": "images/pdf-algorithm-interval-scheduling-svg-bd800f951513-detail-1-1.png",
-          "outputSha256": "1c73a3943155ee9eee59bc9f27c97d03ac66eb28f9dbd878630a690b86ea172e",
-          "width": 2000,
-          "height": 1300
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "sourceVectorSha256": "28a229a28b2eb7169648b87f9481c33f13c498210a2c3b96535609840fd6b814",
-          "rect": [
-            900,
-            0,
-            300,
-            650
-          ],
-          "outputPath": "images/pdf-algorithm-interval-scheduling-svg-bd800f951513-detail-1-2.png",
-          "outputSha256": "abdd08c892703b1b03b8a60492cab0fe0afccebec5ea0f9eae678c66b63691be",
-          "width": 600,
-          "height": 1300
-        }
-      ]
     },
     {
       "id": "frontend-performance-diagnostics:svg:3",
