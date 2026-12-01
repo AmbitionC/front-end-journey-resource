@@ -91,7 +91,8 @@ WHERE NOT EXISTS (
 
 ### LEFT JOIN 的保留范围示意
 
-![LEFT JOIN 保留左侧匹配和未匹配来源行；A 为左侧独有区域、B 为匹配区域、C 为右侧独有区域。此图不表示输出重复次数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pdf-sql-core-mermaid-f6236f43fad9.png)
+![orders LEFT JOIN customers 的保留范围：A 是只在 orders 里的订单（customer_id 为 NULL 或找不到客户），保留并把 c.name 补 NULL；B 是两表匹配的订单，保留；C 是只在 customers 里、没有订单的客户，不输出；图不表示每行输出的重复次数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-left-join-scope-v1.dark.png)
+*图：A、B 两块被 LEFT JOIN 保留，C 不输出；图只表示保留范围，不表示输出重复次数。*
 
 A：仅在 orders 中（customer_id 为 NULL 或无对应客户），c.name 补 NULL；B：两表匹配的订单；C：仅在 customers 中、没有对应订单的客户，不单独输出。
 

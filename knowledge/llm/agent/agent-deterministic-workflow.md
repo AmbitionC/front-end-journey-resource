@@ -26,7 +26,7 @@ Agent 节点只接收候选、限制、可用证据和输出 schema，返回 `ch
 
 [LangGraph 的 workflows and agents 文档](https://docs.langchain.com/oss/python/langgraph/workflows-agents)区分预先确定路径的 workflow 与动态决定过程的 agent，并展示 routing、parallelization、orchestrator-worker 等模式。具体库接口会演进，但“确定控制边界、在边界内使用模型判断”是可移植设计。
 
-![Workflow、Supervisor 与 Agent Teams 的选择边界：三种编排拓扑最终都进入统一质量与副作用门禁](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-orchestration-choice-boundary-v1.svg)
+![三种编排拓扑：Workflow 由代码固定步骤顺序，Supervisor 由主 Agent 动态派发给子 Agent 并收回结果，Agent Teams 由多个 Agent 互相通信协作；三者最后都要经过统一的输出校验、审批、副作用提交和评测门禁，自治程度越高，通信、状态一致性、评测和成本一起增加](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-orchestration-choice-v1.dark.png)
 *图：实线是代码固定路径，虚线是模型动态选择；自治程度提高时，通信、状态一致性、评测和成本也同步增加。*
 
 ## Workflow、Supervisor/Subagents 与 Agent Teams 怎样选

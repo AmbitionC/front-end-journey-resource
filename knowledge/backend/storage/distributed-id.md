@@ -1,6 +1,6 @@
 分布式 ID 的难点不在于“生成一个数字”，而在于把唯一性、时间顺序、吞吐量、索引局部性、跨区域部署和故障恢复放进同一份契约。先写清业务是否真的需要有序的 64 位整数，再选择 UUID、Snowflake 或号段（segment）这类不同边界的方案。
 
-![UUID、Snowflake 与号段策略按唯一性、顺序性、中心依赖和时钟风险划分边界；生成后的 ID 仍需在数据库唯一约束下落库](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-id-strategy-boundary-v1.svg)
+![三种分布式 ID 方案对比：UUID 靠随机空间保证唯一、无序、不依赖中心，代价是索引写入分散；Snowflake 由时间戳、机器号和序列组成，单机内大致按时间递增，需要分配机器号并防时钟回拨；号段由发号库批量发一段，段内递增、跨实例不保证顺序，依赖发号库并可能跳号。生成后仍要靠数据库唯一约束兜底](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-id-strategy-compare-v1.dark.png)
 *图：选择 ID 方案是在排序能力、协调成本与故障模式之间取舍；号段列的递增只指段内顺序，不承诺跨实例的全局发号顺序；唯一索引仍是最终防线。*
 
 ## 概览：先定义 ID 契约

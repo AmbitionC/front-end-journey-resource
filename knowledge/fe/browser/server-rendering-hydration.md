@@ -1,8 +1,8 @@
 服务端渲染（SSR）先在服务器生成页面 HTML；hydration 则让客户端组件逻辑接管已有 HTML，使页面具备应用定义的交互。前者回答首批内容怎样送到浏览器，后者回答这些内容怎样与状态、事件和后续更新结合。看到文字与能够完成交互，是两个不同的检查点。
 
 
-![服务端先生成 HTML，浏览器解析已有 DOM，客户端代码与一致初始数据通过 hydration 关联组件逻辑。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/server-rendering-hydration-archify-v1.png)
-*图：使用 Archify v2.16.0 绘制。HTML 展示与组件交互的接管是不同阶段，箭头表示依赖关系，不要求全部 HTML 传输完成后才执行客户端脚本。*
+![SSR 与 hydration 的分工：服务器取数据、把组件渲染成 HTML 并附上初始数据；浏览器解析 HTML 后就能显示内容，再下载执行客户端代码，用同一份初始数据接管已有 DOM、绑定事件后才可交互；两边初始数据不一致会导致不匹配](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/server-rendering-hydration-flow-v1.dark.png)
+*图：解析 HTML 后就能看到内容，hydration 接管后才能点；箭头表示依赖，不要求 HTML 全部传完才执行客户端脚本。*
 
 ## HTML、DOM 与组件逻辑的分工
 

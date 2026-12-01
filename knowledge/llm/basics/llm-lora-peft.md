@@ -22,7 +22,7 @@ $$
 
 这里 $r$ 是所选秩，$\alpha/r$ 是经典 LoRA 的缩放形式；具体变体和实现可能采用不同约定。训练时固定 $W_0$，更新 $A$、$B$。低秩限制作用于**权重增量**，不是把基座整个矩阵替换为低秩矩阵。
 
-![输入分别经过冻结的原权重与可训练的A、B低秩分支，再将缩放后的增量与原输出相加](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-lora-peft-low-rank-branch-excalidraw-v1.png)
+![LoRA 单个线性层的结构：输入 x 一路经过冻结的原权重 W0，另一路经过可训练的低秩矩阵 A（r×d）和 B（d×r），乘以缩放 α/r 后与原输出相加得到 y；以 4096 维、r=8 为例，完整权重约 1678 万参数，两个低秩矩阵共 65536 个，约 0.39%](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-lora-branch-v1.dark.png)
 *图：这是单个线性层的参数结构，不表示完整 Transformer、梯度传播或优化器。*
 
 一个教学计算：若输入与输出维数均为 4096，完整权重有 $4096^2=16,777,216$ 个参数；取 $r=8$，两个增量矩阵共有 $8(4096+4096)=65,536$ 个参数，约为前者的 0.39%。这个比例只比较该层的参数数量，不能推出整机训练显存也缩小相同比例。

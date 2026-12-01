@@ -32,7 +32,7 @@ TinyBERT 仍属于 Transformer 编码器模型，使用较小学生网络承接 
 
 图中比较的是三个编码器怎样连接同一分类任务，不表示必须同时上线三个模型。
 
-![FastText 用词与 n-gram 向量平均，TextCNN 用局部卷积与最大池化，TinyBERT 用蒸馏后的 Transformer；三者接任务分类头，多标签在输出端独立 Sigmoid](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/text-classification-model-selection-encoders-20261115.png)
+![同一段文本可以接三种候选编码器：FastText 把词与 n-gram 向量求平均，TextCNN 用局部卷积加最大池化，TinyBERT 用蒸馏后的小 Transformer；三者都接任务分类头，单标签用 Softmax，多标签每类独立 Sigmoid；BERT 教师只在训练时参与蒸馏，推理一般只跑学生](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/text-classification-encoders-v1.dark.png)
 *图：教师参与 TinyBERT 的训练蒸馏；推理一般只需学生。三路表示是候选选型方案。*
 
 ## 多标签为什么常用 Sigmoid

@@ -1,0 +1,32 @@
+export const meta = {
+  name: 'llm-lora-branch-v1',
+  article: 'knowledge/llm/basics/llm-lora-peft.md',
+  alt: 'LoRA 单个线性层的结构：输入 x 一路经过冻结的原权重 W0，另一路经过可训练的低秩矩阵 A（r×d）和 B（d×r），乘以缩放 α/r 后与原输出相加得到 y；以 4096 维、r=8 为例，完整权重约 1678 万参数，两个低秩矩阵共 65536 个，约 0.39%',
+};
+export default (k) => k.figure({
+  h: 600,
+  title: 'LoRA：冻结原权重，只训练旁边的低秩增量',
+  subtitle: 'y = W₀x + (α/r)·BAx；单个线性层示意，不代表完整 Transformer 或优化器',
+  body: [
+    k.box({ x: 60, y: 250, w: 100, h: 64, title: 'x', tone: 'muted' }),
+    k.arrow({ points: [[160, 282], [210, 282]], head: false }),
+    k.arrow({ points: [[210, 186], [210, 366]], head: false }),
+    k.arrow({ points: [[210, 186], [260, 186]] }),
+    k.arrow({ points: [[210, 366], [260, 366]] }),
+    k.box({ x: 260, y: 150, w: 450, h: 72, title: '原权重 W₀（冻结）', sub: 'd × d，不更新', tone: 'muted', dashed: true }),
+    k.box({ x: 260, y: 330, w: 130, h: 72, title: 'A', sub: 'r × d', tone: 'accent' }),
+    k.box({ x: 430, y: 330, w: 130, h: 72, title: 'B', sub: 'd × r', tone: 'accent' }),
+    k.box({ x: 600, y: 330, w: 110, h: 72, title: '× α/r', tone: 'warn' }),
+    k.arrow({ points: [[390, 366], [430, 366]], tone: 'accent' }),
+    k.arrow({ points: [[560, 366], [600, 366]], tone: 'accent' }),
+    k.arrow({ points: [[710, 186], [790, 186], [790, 268]] }),
+    k.arrow({ points: [[710, 366], [790, 366], [790, 296]], tone: 'accent' }),
+    k.sum({ x: 790, y: 282 }),
+    k.arrow({ points: [[804, 282], [840, 282]] }),
+    k.box({ x: 840, y: 250, w: 70, h: 64, title: 'y', tone: 'ok' }),
+    k.text({ x: 485, y: 432, text: '只训练 A、B：低秩限制的是权重增量 ΔW = (α/r)·BA', size: 'label', tone: 'accent', anchor: 'middle' }),
+    k.box({ x: 60, y: 462, w: 400, h: 64, title: '完整权重 4096²', sub: '16,777,216 个参数', tone: 'muted' }),
+    k.box({ x: 500, y: 462, w: 400, h: 64, title: 'r = 8：8 ×（4096 + 4096）', sub: '65,536 个参数，约 0.39%', tone: 'ok' }),
+    k.text({ x: 480, y: 566, text: '这只是该层参数量之比，不能推出整机训练显存也缩小同样比例', size: 'label', tone: 'muted', anchor: 'middle' }),
+  ].join(''),
+});

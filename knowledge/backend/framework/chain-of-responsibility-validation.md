@@ -14,7 +14,7 @@
 
 设计自己的链时，至少要说清处理器能否终止、是否允许跳过后续规则、能否重复调用下一步、是否有前后置逻辑，以及错误由谁转成稳定结果。本文的校验管线采用“第一条失败即停止；全部通过才继续”的语义。
 
-![只读输入校验和业务规则通过后，进入事务内重新核对并幂等写入，任一失败返回明确错误](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/chain-of-responsibility-validation-gates-archify-v1.png)
+![校验责任链：请求依次经过只读的格式校验和业务规则校验，再进入事务内重新核对并幂等写入，全部通过才成功；任一环节失败立即停止并返回明确错误](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/chain-of-responsibility-validation-gates-v1.dark.png)
 *图：链中通过只代表本次校验成立，权威写入仍须处理状态变化与并发。*
 
 ## 一个最小的校验管线

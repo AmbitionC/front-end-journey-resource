@@ -44,7 +44,7 @@ $$
 
 下面给出一种可选的“交叉表示 + 多任务共享”组合。输入先产生 cross 与 deep 表示，组合后的 $z$ 供专家和各任务门控读取；LightGBM 仍是独立比较基线，不是该网络必须经过的一层。
 
-![输入表示进入 Cross 与 Deep 两路并拼接为 z，共享专家提供候选表示，每个任务用自己的门控混合专家并经过点击或转化任务头](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/recommendation-ranking-models-cross-mmoe-20261115.png)
+![交叉表示加多任务共享的排序模型：输入特征分别进入 Cross 和 Deep 两路，拼接成 z；z 送给三个共享专家，点击和转化两个任务各用自己的门控按 z 给专家加权混合，再进入各自的任务头；LightGBM 是独立对照基线，不是网络中的一层](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/recommendation-cross-mmoe-v1.dark.png)
 *图：表示学习与任务共享是可分开的设计维度；图示是教学方案，不代表任何具体公司的项目实现。*
 
 ## 从树模型比较到交叉与多任务模型

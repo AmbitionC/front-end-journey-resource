@@ -1,0 +1,31 @@
+export const meta = {
+  name: 'diffusion-train-sample-v1',
+  article: 'knowledge/llm/basics/diffusion-basics.md',
+  alt: '扩散模型的训练与采样：训练时从真实样本 x₀ 出发，随机取时间步 t 并加入噪声得到 x_t，模型预测噪声，与真实噪声的平方误差作为损失反向更新参数；采样时从纯噪声 x_T 开始，参数固定的模型预测噪声、调度器更新得到更干净的样本，循环到 t 为 0 输出结果',
+};
+export default (k) => k.figure({
+  h: 570,
+  title: '扩散模型：训练学预测噪声，采样一步步去噪',
+  subtitle: '常见的预测噪声写法；实际可能有条件输入、其他参数化或损失权重',
+  body: [
+    k.panel({ x: 40, y: 112, w: 880, h: 176, label: '训练：每次抽一个监督任务' }),
+    k.box({ x: 60, y: 152, w: 140, h: 72, title: '真实样本 x₀', tone: 'muted' }),
+    k.box({ x: 240, y: 152, w: 180, h: 72, title: '加噪得 x_t', sub: '随机取 t，加入 ε', tone: 'info' }),
+    k.box({ x: 460, y: 152, w: 190, h: 72, title: '模型 ε_θ(x_t, t)', sub: '预测加了什么噪声', tone: 'accent' }),
+    k.box({ x: 690, y: 152, w: 210, h: 72, title: '损失 ‖ε − ε_θ‖²', tone: 'warn' }),
+    k.arrow({ points: [[200, 188], [240, 188]] }),
+    k.arrow({ points: [[420, 188], [460, 188]] }),
+    k.arrow({ points: [[650, 188], [690, 188]] }),
+    k.arrow({ points: [[795, 224], [795, 268], [555, 268], [555, 224]], tone: 'warn', dashed: true, label: '反向传播，更新参数', labelAt: [675, 258] }),
+    k.panel({ x: 40, y: 310, w: 880, h: 176, label: '采样：模型参数固定' }),
+    k.box({ x: 60, y: 350, w: 150, h: 72, title: '纯噪声 x_T', tone: 'muted' }),
+    k.box({ x: 250, y: 350, w: 200, h: 72, title: '模型预测噪声', sub: '不再训练', tone: 'accent' }),
+    k.box({ x: 490, y: 350, w: 200, h: 72, title: '调度器更新', sub: '得到更干净的样本', tone: 'info' }),
+    k.box({ x: 750, y: 350, w: 150, h: 72, title: '输出 x₀', tone: 'ok' }),
+    k.arrow({ points: [[210, 386], [250, 386]] }),
+    k.arrow({ points: [[450, 386], [490, 386]] }),
+    k.arrow({ points: [[690, 386], [750, 386]], tone: 'ok', label: 't = 0', labelAt: [720, 376] }),
+    k.arrow({ points: [[590, 422], [590, 468], [350, 468], [350, 422]], dashed: true, label: 't 还没到 0：继续下一步', labelAt: [470, 458] }),
+    k.note({ x: 40, y: 506, w: 880, h: 44, lead: '采样循环不是重新训练：', text: '每一步只做预测和调度更新。' }),
+  ].join(''),
+});

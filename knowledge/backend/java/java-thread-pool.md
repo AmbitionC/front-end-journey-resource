@@ -12,8 +12,8 @@ corePoolSize 是核心线程数，maximumPoolSize 是最大线程数；keepAlive
 
 下图把提交、工作线程、等待队列和拒绝分开。注意 CallerRuns 最后的执行位置仍是提交线程，并没有凭空多出一个工作线程。
 
-![任务提交到线程池后按核心线程、队列与最大线程数接纳；无法接纳时进入拒绝处理器，CallerRuns在未关闭时占用提交线程](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-thread-pool-archify-v1.png)
-*图：达到核心数后优先排队；队列饱和才尝试扩容。拒绝策略是失败协议的一部分。*
+![ThreadPoolExecutor 接纳任务的三道判断：线程数小于核心数就新建核心线程；否则队列能放下就入队；队列满且线程数小于最大数才新建非核心线程；都不行或池已关闭进入拒绝处理器，CallerRuns 让提交线程自己执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-thread-pool-admission-v1.dark.png)
+*图：从上往下三道判断，只有队列放满了才会扩到 max；全都接不住才走拒绝策略。*
 
 教学推演：设 core=1、max=2、队列容量=1，并假设此前接纳的任务一直阻塞、没有线程退出。依次提交 A、B、C、D，A 启动核心线程，B 排队，C 因队列满而由第二个线程执行，D 才触发拒绝。这个条件化例子说明为什么 max=2 不代表前两项必然同时执行；真实完成顺序仍由任务与调度决定。
 
@@ -80,8 +80,8 @@ JDK 21 的 `ThreadPoolExecutor` 可以运行时修改核心数、最大数和空
 
 `shutdown()` 发起有序关闭：不再接纳新提交，已提交任务继续处理；它本身不等待结束。`awaitTermination` 在关闭请求之后有界等待，返回 `true` 才说明已终止；超时返回 `false`，等待线程也可能被中断。`isShutdown()` 为真不能替代 `isTerminated()`。[JDK 21：关闭与终止等待](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html#shutdown())
 
-![旧池有序关闭后继续处理已接纳任务；shutdownNow 只尝试中断，必须确认任务实际结束才能认为池已终止](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-thread-pool-retirement-v2.png)
-*图：JDK 21 API 可观察行为的教学简图，省略内部实现状态。等待超时是一次观察结果，不会把强制停止请求改回有序排空。*
+![线程池关闭：shutdown 后拒绝新任务、继续处理已接纳任务；shutdownNow 尝试中断运行中任务并返回队列中未开始的任务；两条路都要等任务实际结束，awaitTermination 返回 true 才算已终止](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-thread-pool-shutdown-v1.dark.png)
+*图：shutdown 和 shutdownNow 都只是发起关闭，看右边的「已终止」要等任务真正结束。*
 
 业务若决定调用 `shutdownNow()`，它会尝试中断正在执行的任务，并返回从队列移出的、尚未开始执行的任务；它仍不等待正在运行的任务结束。任务不响应中断时可能始终无法终止，因此不能写成“强制杀掉所有线程”。返回的任务、已经开始但结果未知的任务，以及仍在等待的调用方，需要按失败、取消或对账协议分别处理；把任务拿出来重新提交，也不能绕过副作用核验。[JDK 21：shutdownNow 的尽力而为边界](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html#shutdownNow())
 

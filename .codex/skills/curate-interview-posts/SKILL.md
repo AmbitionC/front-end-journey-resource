@@ -45,7 +45,7 @@ description: Turn raw collected interview experiences (牛客/nowcoder 面经) f
    - 每次改动后把受影响父节点下 `knowledge/_tree.json` 兄弟叶子**按 `heat` 降序稳定重排**，使目录树热点→冷门（网站索引默认已按热度排序、无需改前端）。
    - 面经贴↔知识点互链。
 6. **记录与出队**：来源、原文和逐题映射只保存在仓库外的私有历史与审核证据中；规范 URL、A/B 证据、实际正文 `normalizedBodySha256`、独立过程 `processUnitId`、公开 key 和知识 key 均需与冻结原文对应。所有草稿变更完成后，独立审核冻结全部公开正文、目录、速读、图片及图片补同步清单，审核回执的 SHA-256 由审核方在私账外交付。执行 `npm run validate:release -- /absolute/private/history.json /absolute/private/review.json <review-sha256>`，不得从账本中的 approved 字段推断通过。详情见 [最终版本发布审核](references/release-review.md)。变更任何冻结输入都须重新审核；正式热度同步须零差异，否则重新冻结独审。未证实关键词的原题组保持明确待补，不猜题、不计热度。同过程不同轮次的独立页面例外须有已审证据；补充既有流程优先复用稳定 key。只有 PR 合并、该最终 SHA 同步与发布端核验成功后才把私有状态记为 `published` 并清理本批成功消费的本地候选，失败与待补项保留。
-7. **图片与格式复核**：逐题确认问题突出、下方仅一段回答思路，详细教材留在关联知识点。知识点新图遵循 generate-knowledge-docs 的 Archify / Excalidraw 路由；若知识点确需使用采集到的图，按 [references/fe-journey-integration.md](references/fe-journey-integration.md) 放到 `images/` 由同步流程发布，不外链 `_inbox/assets`。本格式适用于新加工面经，不因 Skill 更新批量改写历史面经。
+7. **图片与格式复核**：逐题确认问题突出、下方仅一段回答思路，详细教材留在关联知识点。知识点新图一律用 aj-diagrams（`.claude/skills/aj-diagrams/SKILL.md`），不再出 Archify / Excalidraw 静态图；若知识点确需使用采集到的图，按 [references/fe-journey-integration.md](references/fe-journey-integration.md) 放到 `images/` 由同步流程发布，不外链 `_inbox/assets`。本格式适用于新加工面经，不因 Skill 更新批量改写历史面经。
 
 ## 发布
 

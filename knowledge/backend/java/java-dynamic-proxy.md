@@ -4,7 +4,8 @@
 
 客户端必须拿到代理对象，调用才有机会经过拦截器。若客户端直接持有目标对象，或者目标内部通过 `this` 调用自身方法，典型的 Spring 代理式 AOP 不会因此再经过外部代理。这是调用路径问题，不是添加了注解就自动消失。[Spring 代理机制](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)明确解释了 self-invocation 的边界；织入式 AOP 是另一种机制。
 
-![接口代理实现接口并把调用交给处理器，子类代理通过覆写可覆写方法拦截目标行为；final与this自调用分别有边界](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-dynamic-proxy-paths-v1.png)
+![两种动态代理的调用路径：JDK 代理实现接口，把调用交给 InvocationHandler 再决定是否调目标；CGLIB 生成子类覆写方法，交给拦截器再调父类实现。final 或 private 方法、目标内部 this 自调用、客户端直接持有目标对象都不会经过代理](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-dynamic-proxy-intercept-v1.dark.png)
+*图：两种代理只是生成方式不同，拦截都发生在代理对象上；最下面一排是调用根本没打到代理的情况。*
 
 ## JDK 动态代理为什么围绕接口
 

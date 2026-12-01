@@ -58,8 +58,8 @@ Trie 只快速找到 prefix 对应子树。推荐顺序可能综合历史频次�
 
 **输出也必须沿后缀关系传播或查询。** 模式集 `{he, she, hers}` 扫描 `ushers`：读到 `she` 时同时命中 `she` 与后缀 `he`；下一字符 r 无法从 she 直接前进，沿 fail 到 he 后消费这个 r 到 her，再读 s 命中 hers。若只报告当前状态的终止标记，就会漏掉 he；若只报告最长匹配，也会改变“返回全部匹配”的任务合同。
 
-![模式 he、she、hers 的 Trie 结构，he、she、hers 是终止词，紫色虚线表示 she 的 fail 指向 he，提醒输出包含后缀词](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-trie-ac-structure-20261115.png)
-*图：只展开 she→he 这一条失败链接，其余状态的 fail 省略。实线是 Trie 子边，紫色虚线不消费字符；完整自动机还须构建其余失败链接并维护输出。*
+![模式 he、she、hers 构成的 Trie：根下分 h 和 s 两支，he、she、hers 是终止状态；she 的失败指针指向 he。扫描 ushers 时，到 she 同时输出 she 和后缀 he，读 r 时 she 无路可走，沿失败指针到 he 再走到 her，最后读 s 到 hers 输出](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-trie-ac-fail-v1.dark.png)
+*图：左边只画出 she→he 这一条失败链接（虚线，不消费字符）；右边逐字符扫描 ushers，读到 she 时沿 fail 把 he 一起输出。*
 
 若文本长度为 n、报告的匹配数为 z，在固定字母表及常数时间转移等通常假设下，扫描可达到 O(n+z)；不能忽略输出量。构建空间和时间还取决于模式总长度、字母表、稠密转移表还是稀疏边，以及怎样保存输出链；复制每个状态的全部输出可能占用额外空间，不应无条件说所有实现都只需线性空间。
 

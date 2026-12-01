@@ -8,7 +8,8 @@
 
 将固定哈希范围首尾相连。把节点 Token 排序，对键计算哈希，找到不小于它的第一个 Token；超过最大 Token 时回到最小 Token。这里选择顺时针后继规则作为教学合同；实际系统的区间端点约定要保持一致。
 
-![键先计算哈希，在有序Token中查找后继并映射到物理节点；节点变化只重分配相应区间，复制和一致性另有协议](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/consistent-hashing-routing-v1.png)
+![一致性哈希环示例：环为 0 到 100，节点 A、B、C 的 Token 为 10、40、80，键顺时针找第一个不小于自身哈希的 Token，25 归 B，90 绕回 A；新增 D=30 后只有原属 B 的区间 10 到 30 改归 D，键 25 迁到 D，35 仍归 B](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/consistent-hashing-ring-v1.dark.png)
+*图：左右两个环只差一个 D；右边高亮的那段弧就是新增节点后唯一要搬的区间。*
 
 假设教学环为 `[0,100)`，A、B、C 的 Token 分别为 10、40、80。哈希为 25 的键归 B，90 的键绕回 A。新增 D=30 后，仅原先由 B 持有的 `(10,30]` 改归 D；25 迁到 D，35 仍归 B。数字只解释规则，不代表某数据库的真实 Token 范围。
 

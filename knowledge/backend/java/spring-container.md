@@ -4,7 +4,8 @@ Spring 容器把“对象如何创建、依赖如何装配、生命周期由谁�
 
 Bean 定义是创建配方，实例是运行中的对象。同一类型可以有多个定义，作用域决定定义如何对应实例。因此 Spring singleton 表示每容器、每定义的一份实例，并非进程里某个类绝对只有一个对象。[Spring 6.2 Bean Scopes](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html)说明 singleton 与 prototype 等作用域。
 
-![配置形成 Bean 定义，ApplicationContext 提供工厂访问与应用级服务，Bean 实例和事件监听分别按容器合同工作](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/spring-container-archify-v1.png)
+![Spring 容器：配置类、组件扫描和 XML 先变成 Bean 定义（创建配方），ApplicationContext 在 BeanFactory 的取 Bean 与依赖注入之上再提供事件、资源、国际化和 Environment；按作用域从定义得到实例，singleton 是每个容器每个定义一份](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/spring-container-context-v1.dark.png)
+*图：从左到右是定义的来路，下面一排是作用域决定的实例数量。*
 
 ## 接口关系怎样读
 
@@ -61,8 +62,8 @@ prototype 的完整销毁责任不由容器自动接管，使用方必须释放�
 
 下图按常规 singleton 的正常启动路径说明回调位置，最后一段仅在使用 Boot 时适用。一次预热选择合适的扩展点即可，不应把相同查询挂到图中的每个节点。
 
-![容器先对 Bean 构造注入、本地初始化和后处理，常规单例预实例化完成后进入刷新事件阶段；若使用 Boot，Runner 成功返回后才发布就绪事件和可接流量状态](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/spring-container-cache-preload-archify-v2.png)
-*图：这些是容器、Bean 回调和 Boot 的职责角色与正常先后。回调按需求选择，Boot 分支有明确前提；不能把异步任务已提交当成预热完成。*
+![常规 singleton 的启动顺序：每个 Bean 先构造并注入依赖、再执行 PostConstruct 等本地初始化、再经 BeanPostProcessor 后处理；全部常规单例创建完后回调 SmartInitializingSingleton，再发布 ContextRefreshedEvent；使用 Spring Boot 时随后发布 ApplicationStartedEvent、执行 Runner，Runner 成功返回后才发布 ApplicationReadyEvent 并进入可接流量状态](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/spring-container-startup-order-v1.dark.png)
+*图：三排分别是每个 Bean 的回调、全部单例之后的回调和 Boot 独有的阶段；一次预热只挑其中一个点。*
 
 在 [Spring Boot 3.5.16 的启动合同](https://github.com/spring-projects/spring-boot/blob/v3.5.16/spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/spring-application.adoc)中，ApplicationStartedEvent 位于上下文刷新后、Runner 前；ApplicationReadyEvent 在 Runner 执行后，随后发布 ACCEPTING_TRAFFIC 就绪状态。必需缓存可选择 Runner 中有界等待并传播失败。仍须让实际流量入口遵守 readiness：不能仅因端口已经监听就断言业务准备完成，也不能把所有缓存都认定为必须阻塞启动。
 

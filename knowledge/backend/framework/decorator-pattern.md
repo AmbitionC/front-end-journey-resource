@@ -10,7 +10,7 @@
 
 共同接口描述客户端需要的操作；具体组件提供基础实现；包装器也满足该接口并持有同接口对象；客户端面向共同接口工作。下图展示具体对象之间的持有关系，箭头表示调用入口或内部委托，不表示类继承。
 
-![客户端通过TextReader接口调用PrefixReader，PrefixReader持有并委托给UpperReader，UpperReader再持有并委托给TextSource；三个对象都提供read方法](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/decorator-pattern-composition-v1.png)
+![装饰器的对象组合：客户端只认 TextReader 接口，调用 PrefixReader.read，它委托内层 UpperReader，UpperReader 再委托 TextSource；TextSource 返回 hello，经 UpperReader 变成 HELLO，再经 PrefixReader 变成 > HELLO 返回客户端](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/decorator-pattern-chain-v1.dark.png)
 *图：两层包装器各持有一个 `inner: TextReader`。客户端使用同一接口，额外行为来自对象组合；这是教学设计，不是某个面试项目的真实结构。*
 
 ## 一个可推演的小例子

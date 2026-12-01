@@ -75,7 +75,7 @@ The renderer supports GitHub-flavored Markdown, raw HTML, KaTeX math, fenced cod
 
 For batch work, prefer the Git source-of-truth flow over calling the manager's per-image endpoint:
 
-1. Read the installed Archify or Excalidraw skill, author its editable source, run its actual renderer, and inspect the result. Save the source beside the article or in an existing diagram-source directory; see [diagram-integration.md](diagram-integration.md).
+1. Read `.claude/skills/aj-diagrams/SKILL.md`, write `images/diagram-sources/<name>.aj.mjs`, run `npm run diagram -- <source> --preview <png>` (lint must pass), and look at the preview. Reference `<name>.dark.png` in Markdown; see [diagram-integration.md](diagram-integration.md).
 2. Save the accepted static export under repository root `images/`. Use a reviewed PNG as the default Markdown/PDF asset and preserve the editable source; an optional SVG can also be retained. Referenced SVG or iframe content additionally requires an approved PNG fallback in `knowledge/pdf-static-images.json`. Keep the source, export and required fallback in the same change.
 3. Use a collision-resistant readable filename, normally `{article-key}-{concept-slug}.png`. When replacing an already-published image, use a new object name such as `{article-key}-{concept-slug}-v2.png` and update Markdown in the same change; do not rely on overwriting a cached OSS/CDN key.
 4. Reference the final OSS URL in Markdown:
@@ -115,7 +115,7 @@ Use this exact workflow for routine knowledge creates and updates:
 
 1. Inspect `knowledge/_tree.json` on the current `master` branch and resolve the leaf by exact `key` or title.
 2. Update `knowledge/{filePath}/{key}.md`. Preserve the existing leaf and path for an update; add one matching leaf only for a new article.
-3. Draw high-value teaching diagrams with the selected Archify/Excalidraw skill. Preserve editable sources, inspect the static exports, add accepted bytes under `images/`, and reference their final OSS object URLs from Markdown. Use a new filename when replacing a published asset. Existing interactive Archify embeds may use their established HTML/SVG flow; adding an embed is not proof its frontend assets were deployed.
+3. Draw high-value teaching diagrams with aj-diagrams (not Archify/Excalidraw). Preserve editable sources, inspect the previews, add the dark and light PNGs under `images/`, and reference their final OSS object URLs from Markdown. Use a new filename when replacing a published asset. Existing interactive Archify embeds may use their established HTML/SVG flow; adding an embed is not proof its frontend assets were deployed.
 4. Keep the article, image assets, and manifest change in one branch so readers never observe a half-published revision.
 5. For article creation or substantive prose processing, update `.codex/knowledge-update-history.json` in the same branch with stable keys, paths, action, batch/date, and `status: "pending"`; do not duplicate an existing key record. For image-only replacement, preserve that article-processing record and update `.codex/diagram-migration-history.json` with the actual diagram state and evidence instead.
 6. Run `npm run validate:tree`, check image references, and review the scoped diff for unrelated files and secrets.

@@ -38,8 +38,8 @@ Precision 与 Recall 必须在同一数据分布和阈值上解释。PR 曲线�
 
 图中将“训练”和“验证决策”分开：验证数据可以参与方案选择，但测试集不能成为反复试阈值的反馈源。模型或数据方案因测试结果而重新设计后，需要重新定义独立验收协议。
 
-![定义标签和切分后，仅在训练集拟合，在验证集选方案，冻结后独立测试并通过验收上线监控](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/imbalanced-classification-evaluation-dataflow-v2.png)
-*图：按 1→5 阅读主流程。训练拟合、验证选择与冻结后的独立验收彼此分开；采样、标准化及特征选择不能先在全量数据上拟合，再切出一个看似独立的测试集。*
+![不平衡分类从标签到验收的五步：先定义标签、实体与时间切分，只在训练集拟合预处理和模型，在验证集比较方案和选阈值并可以反复，冻结方案后在测试集独立验收，通过后上线监控；测试集结果不能回流去调参，改了方案要重新定验收协议](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/imbalanced-classification-dataflow-v1.dark.png)
+*图：按 ①→⑤ 阅读主流程。训练拟合、验证选择与冻结后的独立验收彼此分开；采样、标准化及特征选择不能先在全量数据上拟合，再切出一个看似独立的测试集。*
 
 把标准化、缺失值处理或特征选择放在训练折内拟合，验证和测试只应用已经学到的转换。交叉验证时，每一折也要维持这条边界。scikit-learn 的 Pipeline 能帮助组织拟合与变换，但不能自动修复错误标签、时间穿越或实体泄漏。[scikit-learn：数据泄漏与预处理](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)
 

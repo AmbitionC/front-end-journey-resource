@@ -169,8 +169,8 @@ JavaScript 的 Map 支持任意值作为 key，并提供明确的 `has`、`size`
 
 假设旧链为 `A → B → null`，两个节点扩容后仍落在同一新桶。T1 保存 `e=A, next=B` 后暂停；T2 先完成头插迁移，使节点链接变为 `B → A → null`。T1 恢复后，仍从保存的 B 继续，但读取到的 B.next 已被 T2 改为 A；在它自己的新桶中先插 A、再插 B、再处理回到的 A，最后把 A.next 指向 B，于是形成 `A ↔ B`。查找一个映射到该桶、却不存在的 key 时，遍历可能无法结束。是否恰好触发取决于实际交错与桶分布，并非并发写入必然成环。
 
-![T1 保存 A 的后继后暂停，T2 反转共享链接，T1 继续迁移并最终把 A 和 B 连接成环；这是 JDK7 头插迁移的教学交错](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-hash-jdk7-resize-cycle-20261114.png)
-*图：两个线程操作同一批节点，各有自己的新桶数组；图示为依据旧版源码构造的可能交错，不是生产追踪或 JDK 17 的扩容实现。*
+![JDK7 HashMap 头插扩容的成环交错：旧链 A→B；T1 记下 e=A、next=B 后暂停；T2 完成迁移，链被头插反转成 B→A；T1 恢复后先插 A，再处理 B，读到的 B.next 已是 A，于是又去处理 A，把 A.next 指向 B，最终 A 和 B 互相指向形成环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-hash-jdk7-cycle-v1.dark.png)
+*图：两个线程各有新桶数组，却在搬同一批节点；这是依据旧版源码构造的可能交错，不是 JDK 8 之后的扩容实现。*
 
 前一节的 JDK 8 链表拆分保留组内顺序，不能把上述头插反转机制原样套到 8 或 17。机制改变也不赋予 HashMap 并发安全：共享结构性更新仍须外部同步，或改用满足操作合同的并发容器。线程安全协议与扩容算法要分别说明，不能以“新版不会按这条旧路径成环”推出“新版可放心并发写”。
 

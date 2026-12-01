@@ -8981,6 +8981,1281 @@
         }
       ],
       "animated": true
+    },
+    {
+      "key": "java-thread-pool",
+      "articlePath": "knowledge/backend/java/java-thread-pool.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-thread-pool-archify-v1.png",
+          "sha256": "d49f3426b87450f6c55371fcf971872d90ae980fb68208ea48024a89213e0f4f",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-thread-pool-admission-v1.aj.mjs",
+          "sourceSha256": "f9236a5c9eaae1abbb7b898c9e5d8dc943bfbcea0d7f6e3150157dd9b12531bd",
+          "darkPng": "images/java-thread-pool-admission-v1.dark.png",
+          "lightPng": "images/java-thread-pool-admission-v1.light.png",
+          "darkSha256": "60c6fed0fab43c038b6e32f864c327e4024394a2444aa32e2c38e28bf498f772",
+          "lightSha256": "66dbf34cbd52d98ccad239eddd986a3b5a254b4a6a47b094fce7b6929c109376"
+        }
+      ]
+    },
+    {
+      "key": "java-thread-pool",
+      "articlePath": "knowledge/backend/java/java-thread-pool.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-thread-pool-retirement-v2.png",
+          "sha256": "32ee23dc4cedd9bd055856f95a6da45871b637881181e8a6974a742093c6726e",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-thread-pool-shutdown-v1.aj.mjs",
+          "sourceSha256": "5550f872fab3e22916914aad27b58e8bd74e732ba698eb382c943d84beae1845",
+          "darkPng": "images/java-thread-pool-shutdown-v1.dark.png",
+          "lightPng": "images/java-thread-pool-shutdown-v1.light.png",
+          "darkSha256": "8ec186b38e65136a56632042aed3078cce3235f030184a0c38d9b9026c1c639a",
+          "lightSha256": "535980ae607b7d3f8fb7024ed19e442feac2aa6953462c5e8f85f2749ccd7ea1"
+        }
+      ]
+    },
+    {
+      "key": "java-aqs-reentrant-lock",
+      "articlePath": "knowledge/backend/java/java-aqs-reentrant-lock.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-aqs-reentrant-lock-acquire-archify-v2.png",
+          "sha256": "20c26775719c657f2236c0fc73c1a197b170140c8fb2c4f7b7c14dccf1834b2a",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-aqs-reentrant-lock-acquire-v1.aj.mjs",
+          "sourceSha256": "b3e6ad2bca07fac3b43a3a65e94a5c8f34d92e383228c6a7f44fb806b5e1f8b7",
+          "darkPng": "images/java-aqs-reentrant-lock-acquire-v1.dark.png",
+          "lightPng": "images/java-aqs-reentrant-lock-acquire-v1.light.png",
+          "darkSha256": "e3d51eb1423e45a5b3a917e46d758673562326803b60a6fc6afd0b3c3ff0e13a",
+          "lightSha256": "90e134c70395e91e691214396e4a6be28f55cdcfed871cde016d8965012f1044"
+        }
+      ]
+    },
+    {
+      "key": "java-aqs-reentrant-lock",
+      "articlePath": "knowledge/backend/java/java-aqs-reentrant-lock.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-aqs-reentrant-lock-release-archify-v2.png",
+          "sha256": "d195b7af3ad1cfb2e6b13a9364d19b611e232059f3c82517b0da984e565e7f6a",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-aqs-reentrant-lock-release-v1.aj.mjs",
+          "sourceSha256": "c3ecc9ba3fbaa1e5618b2f214a573d8080d56e41dd6e40f4c3928e9f7d7d1ef5",
+          "darkPng": "images/java-aqs-reentrant-lock-release-v1.dark.png",
+          "lightPng": "images/java-aqs-reentrant-lock-release-v1.light.png",
+          "darkSha256": "6ba6c5e0c0e7299e442a5a880e88fb6049a840397f6cd005c245561e48363ded",
+          "lightSha256": "f47cb15602be554545b63063bbbb38c3013838fe18f03bfd6f0929bcf52538c6"
+        }
+      ]
+    },
+    {
+      "key": "java-thread-local",
+      "articlePath": "knowledge/backend/java/java-thread-local.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-thread-local-archify-v1.png",
+          "sha256": "42726b7ea82f1b610c3a3694e0b55def7a1fc49e961a051394704ebd2336cfe8",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-thread-local-map-v1.aj.mjs",
+          "sourceSha256": "7ff9cd9a24fd7531295a0a42eb48dbaf6be7fbcfb300df921b31383a2b567e14",
+          "darkPng": "images/java-thread-local-map-v1.dark.png",
+          "lightPng": "images/java-thread-local-map-v1.light.png",
+          "darkSha256": "f972c8c34b5f55cae012a699bc7123b4c714d98081c945cd78d50f8319b95cff",
+          "lightSha256": "179b8a77d7982563f05eba8d7dfd5783d0afce6f4f53783047c71790d8651238"
+        }
+      ]
+    },
+    {
+      "key": "java-runtime-memory",
+      "articlePath": "knowledge/backend/java/java-runtime-memory.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-runtime-memory-archify-v1.png",
+          "sha256": "8d5490be4b1bcefe6b80c5e2c10f45cfa9e26ea3f63a6b28dec03c8663343107",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-runtime-memory-areas-v1.aj.mjs",
+          "sourceSha256": "dc6fc64624c31081fcf09f17d9a62e32e47aa296ab273c6a4f8b6a185867b239",
+          "darkPng": "images/java-runtime-memory-areas-v1.dark.png",
+          "lightPng": "images/java-runtime-memory-areas-v1.light.png",
+          "darkSha256": "c665fd106eed14a7b88e9f84eab47e78035470772576a8286589d1a460f7b511",
+          "lightSha256": "121d44d17b894a88c8da423a4f022f0e38d07baf996072a4ef4512f1141628be"
+        }
+      ]
+    },
+    {
+      "key": "java-collections",
+      "articlePath": "knowledge/backend/java/java-collections.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-collections-selection-archify-v2.png",
+          "sha256": "7247d4411fa96d528f63286f419496a8fb897fdc748b608cf6b6f8765d6a6b7c",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-collections-choose-v1.aj.mjs",
+          "sourceSha256": "f21a63303983c2f09eeaf8a9590fd2cc829c23276bd25d9a0552ef57bbe06c25",
+          "darkPng": "images/java-collections-choose-v1.dark.png",
+          "lightPng": "images/java-collections-choose-v1.light.png",
+          "darkSha256": "e3a0cc52a3f119547971f896885d195173758016169370f710c9262fe9453976",
+          "lightSha256": "42c5570cf385aa4f4bbe0bd56c5785ef5871795cff0391e6f5ba26ee83735d7c"
+        }
+      ]
+    },
+    {
+      "key": "java-nio-reactor",
+      "articlePath": "knowledge/backend/java/java-nio-reactor.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-nio-reactor-archify-v1.png",
+          "sha256": "44f49d840bc32565bca2d696162dda9a4453662798069b318cf7a751269045c3",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-nio-reactor-loop-v1.aj.mjs",
+          "sourceSha256": "6863c9bcfaabeab816e6f3c226ca239532633ea38b51e3cff6f6d8fb97a0f7d8",
+          "darkPng": "images/java-nio-reactor-loop-v1.dark.png",
+          "lightPng": "images/java-nio-reactor-loop-v1.light.png",
+          "darkSha256": "734062f14bbce5c9af759c6ac28abcfc4c18945db8cbc5b5f01974f9c78fe1ad",
+          "lightSha256": "39dd8bf62d59ca4929212d92dacec2873c55e491dbc3ef1251329856fcb8f373"
+        }
+      ]
+    },
+    {
+      "key": "java-dynamic-proxy",
+      "articlePath": "knowledge/backend/java/java-dynamic-proxy.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/java-dynamic-proxy-paths-v1.png",
+          "sha256": "cb5670f9060be51e75650c707849e55e1e8b61655eb61ce83eed1672a721cff4",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-dynamic-proxy-intercept-v1.aj.mjs",
+          "sourceSha256": "a60c1f31c874885f6995d8bde1d457e6631ccf7ead2ae96f25aad755b445fabe",
+          "darkPng": "images/java-dynamic-proxy-intercept-v1.dark.png",
+          "lightPng": "images/java-dynamic-proxy-intercept-v1.light.png",
+          "darkSha256": "a06fd294d4237f7cf420dd65915a0b57a71b8c305ea783895bd50cbc7da5f0cf",
+          "lightSha256": "fd3f2b6c3b53665d478dc2e21c90f34cdba0847571650d1cd76513ae85d026ec"
+        }
+      ]
+    },
+    {
+      "key": "spring-container",
+      "articlePath": "knowledge/backend/java/spring-container.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/spring-container-archify-v1.png",
+          "sha256": "14c19856f759c2c5c9685a52d239bcde5891671143ca07d967df6774b22c3314",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/spring-container-context-v1.aj.mjs",
+          "sourceSha256": "26a5ee7d9bd6667d3dcd0915ced9979f48378ec4e06422fbc8aa061204389e2d",
+          "darkPng": "images/spring-container-context-v1.dark.png",
+          "lightPng": "images/spring-container-context-v1.light.png",
+          "darkSha256": "6ec945248aa9ca2090c3ae5bc7e6364ad37bc2f7486e0cc2df27c83d2e52a313",
+          "lightSha256": "3142be76d43fe5ce20263ca5ac4baa76943c06210609179d73c9fc3ff421b53d"
+        }
+      ]
+    },
+    {
+      "key": "spring-container",
+      "articlePath": "knowledge/backend/java/spring-container.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/spring-container-cache-preload-archify-v2.png",
+          "sha256": "cebc3d6f351ef57ad26956789141266f27108831c583f12b8067ef824d4e3e3d",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/spring-container-startup-order-v1.aj.mjs",
+          "sourceSha256": "f43b7843d301eaabbcad0248566f437b48ccde9cd2b71ea3be9e1a00d8ff4d20",
+          "darkPng": "images/spring-container-startup-order-v1.dark.png",
+          "lightPng": "images/spring-container-startup-order-v1.light.png",
+          "darkSha256": "126018150dcbf13073d5467d8a8b5eaf7d6202269ce9d25f6ce42d0a715c099f",
+          "lightSha256": "eed13d6594e4629d64b125f9944143f5afb6da72e8eaa0bd642bd94950367637"
+        }
+      ]
+    },
+    {
+      "key": "spring-external-config",
+      "articlePath": "knowledge/backend/java/spring-external-config.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/spring-external-config-archify-v1.png",
+          "sha256": "748468cdfc90a561fbacfa28e68dc78478582a9f27892516faa38f420831b66a",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/spring-external-config-snapshot-v1.aj.mjs",
+          "sourceSha256": "be562313f86686768a828e21eb6078931057bd3474c5c07f96b443351c2311d6",
+          "darkPng": "images/spring-external-config-snapshot-v1.dark.png",
+          "lightPng": "images/spring-external-config-snapshot-v1.light.png",
+          "darkSha256": "34f852362fbf6c96080d23a6cfc3fc0989affb1a4c92c69126820750f42c8d73",
+          "lightSha256": "d44f85cef6e508d45fd73d6b00c42925f73a7b2ef5ba6e4f886f06332e3cef51"
+        }
+      ]
+    },
+    {
+      "key": "consistent-hashing",
+      "articlePath": "knowledge/backend/database/consistent-hashing.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/consistent-hashing-routing-v1.png",
+          "sha256": "610b55c24f279dc5d7909ccbc92b406b39a403ec3f184ae1e22cd32d0a415af7",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/consistent-hashing-ring-v1.aj.mjs",
+          "sourceSha256": "eb6b5ade5826d84900f9050a1b7fc3689b4b51350233d8750342c32e1ee2bab1",
+          "darkPng": "images/consistent-hashing-ring-v1.dark.png",
+          "lightPng": "images/consistent-hashing-ring-v1.light.png",
+          "darkSha256": "ae2851184a41d7e1077584a156b876b5549401a2cb695c7f3f8d1df67819c3bb",
+          "lightSha256": "c5a354b659ee62cd0ba042eb6aec2af5003b745eb8d47b26dc6478e1d5fa4a95"
+        }
+      ]
+    },
+    {
+      "key": "database-performance-diagnosis",
+      "articlePath": "knowledge/backend/database/database-performance-diagnosis.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/database-performance-diagnosis-loop-archify-v1.png",
+          "sha256": "7145961db63b0a6c2876a4e08f6653ce6a7986138b08568a653b016f6f20a6c2",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/database-performance-diagnosis-loop-v1.aj.mjs",
+          "sourceSha256": "dc7206f329a492fe88f53408568fe23418d3f691ee29c818970a122e141b1749",
+          "darkPng": "images/database-performance-diagnosis-loop-v1.dark.png",
+          "lightPng": "images/database-performance-diagnosis-loop-v1.light.png",
+          "darkSha256": "75977c106b83af8a184dbffa045cb98c34e0c21dcd5a1b37a1304439456455d6",
+          "lightSha256": "fb97ae357b2ff66be6c14f3f3fd6ea5fbf6e081e9c40df79841a9a1fc20a125b"
+        }
+      ]
+    },
+    {
+      "key": "nginx-proxy",
+      "articlePath": "knowledge/backend/devops/nginx-proxy.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/nginx-proxy-sse-sequence-v2.png",
+          "sha256": "63a7494eaa077619c9575585b632d4ec16939671df24f6f78fee2e52ebad86c3",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/nginx-proxy-sse-flow-v1.aj.mjs",
+          "sourceSha256": "3366e28a21f0a87da5a86b28179db84cc699399207d6afd41c98d06eb3089a49",
+          "darkPng": "images/nginx-proxy-sse-flow-v1.dark.png",
+          "lightPng": "images/nginx-proxy-sse-flow-v1.light.png",
+          "darkSha256": "de7f951c3a3aa1ea0003bb0a2e2c7e54bc3b0c815e9e7efa30d2f1374df93850",
+          "lightSha256": "a9897f670a1a3f3000f919fcb5553146c6d6bc7f85fed2b3d0998d654855e4e1"
+        }
+      ]
+    },
+    {
+      "key": "kafka-core",
+      "articlePath": "knowledge/backend/api/kafka-core.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/kafka-core-offset-flow-v1.png",
+          "sha256": "353526b33af99607da58f0e93561705c27f21c6927239bbca6e0817e05b543a7",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/kafka-core-commit-window-v1.aj.mjs",
+          "sourceSha256": "806c6f2ab94eda1f9a332fa36bb6cada323002d558423cc380d2ed34d1389f81",
+          "darkPng": "images/kafka-core-commit-window-v1.dark.png",
+          "lightPng": "images/kafka-core-commit-window-v1.light.png",
+          "darkSha256": "e22bbac8177f775e0d8bb16bdc7cdadf91a309ff39d69ab6c9288c14df81b8b0",
+          "lightSha256": "ab88068d0f3648e5a84057e108b9a918a1182ab1c95431c99855bd2365b4059e"
+        }
+      ]
+    },
+    {
+      "key": "async-job-queue",
+      "articlePath": "knowledge/backend/api/async-job-queue.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/async-job-queue-delay-cancellation-archify-v1.png",
+          "sha256": "70029b68a189aa5826a4bebf9ed04c650135a6307b71697f853b6e2ba83c775e",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/async-job-queue-cancel-states-v1.aj.mjs",
+          "sourceSha256": "f655453e91873201c1522d139e1f4ff5c410ca45b552030cbe4a007f034f309a",
+          "darkPng": "images/async-job-queue-cancel-states-v1.dark.png",
+          "lightPng": "images/async-job-queue-cancel-states-v1.light.png",
+          "darkSha256": "5c2647db1c1fd2468747473f3260658f7632da9f83853a5a834299adabcc32e5",
+          "lightSha256": "6e5a6787eae769830a79d8394141590af8af8c8b200cb4b6faa6ac24a852b949"
+        }
+      ]
+    },
+    {
+      "key": "chain-of-responsibility-validation",
+      "articlePath": "knowledge/backend/framework/chain-of-responsibility-validation.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/chain-of-responsibility-validation-gates-archify-v1.png",
+          "sha256": "bc2e2e4599bcd6f207829a2c46a73a0c001fd04612e63740ac9bd53968619bec",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/chain-of-responsibility-validation-gates-v1.aj.mjs",
+          "sourceSha256": "9805f452b948b193d0675c8cbe2b3d83f5086693455e03f3045dae93f1556f84",
+          "darkPng": "images/chain-of-responsibility-validation-gates-v1.dark.png",
+          "lightPng": "images/chain-of-responsibility-validation-gates-v1.light.png",
+          "darkSha256": "8decfab0d4da75f166f6ce7ea735bc25c29341ecf0570b82a0ed52ee0fed2350",
+          "lightSha256": "4af152d1ec130364b47ec199570fe39900142743e3d67a5da4de68a58915fffc"
+        }
+      ]
+    },
+    {
+      "key": "go-gmp-scheduling",
+      "articlePath": "knowledge/backend/runtime/go-gmp-scheduling.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/go-gmp-scheduling-resources-v1.png",
+          "sha256": "0bf6a11d633c84920635158d62d52db51fa9150297942c68e109fef94c64335b",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/go-gmp-scheduling-snapshot-v1.aj.mjs",
+          "sourceSha256": "7a5587f57786a86c41ec97a933fd7b147d93a5175f568955814da02225bb2aea",
+          "darkPng": "images/go-gmp-scheduling-snapshot-v1.dark.png",
+          "lightPng": "images/go-gmp-scheduling-snapshot-v1.light.png",
+          "darkSha256": "bbcc8ccd5babf00d3e8344affa59b68146cd44ca4c5ab235f6ab0ee651a4d765",
+          "lightSha256": "2ae4ba0896bda64c234a7ac3da895069fb174a1ed7e3fe7dbfbf3bf6407866ca"
+        }
+      ]
+    },
+    {
+      "key": "control-data-plane",
+      "articlePath": "knowledge/backend/framework/control-data-plane.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/control-data-plane-boundaries-v1.png",
+          "sha256": "03f681776ae59341bdaf78fe36d62db1586540c3283c6f48e295e2b4cdd8e7b3",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/control-data-plane-split-v1.aj.mjs",
+          "sourceSha256": "0717b8c605ab476c04a41d66f14a83d5354de2ba45f76e456748b142b934329b",
+          "darkPng": "images/control-data-plane-split-v1.dark.png",
+          "lightPng": "images/control-data-plane-split-v1.light.png",
+          "darkSha256": "6992c938da3b3d903b824dd4c9ebe93829dd6bdc0696956c343edcb0f661b953",
+          "lightSha256": "ca92c939f7d4416cd0f5be2d9f9fda4217f31c6cc11b05ce23aeecce7d82a002"
+        }
+      ]
+    },
+    {
+      "key": "ddd-domain-modeling",
+      "articlePath": "knowledge/backend/framework/ddd-domain-modeling.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/ddd-domain-modeling-workflow-v1.png",
+          "sha256": "e2bb08ab2ebe1062eb317857b73d8601938284a8229d5c783d8b794f893ea718",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/ddd-domain-modeling-loop-v1.aj.mjs",
+          "sourceSha256": "4b6d205ccf33b541b45628e451c7a1d830185d7b97218f89e63c3ca6c159644c",
+          "darkPng": "images/ddd-domain-modeling-loop-v1.dark.png",
+          "lightPng": "images/ddd-domain-modeling-loop-v1.light.png",
+          "darkSha256": "b39276623886ee88bc98bdcd12a02c427f37c4683549c85e2b48cd56e7140340",
+          "lightSha256": "fac84d4180d8c77b3434e923599fa33caf33c00b9ec975dac4b0d48f71bd9e4a"
+        }
+      ]
+    },
+    {
+      "key": "decorator-pattern",
+      "articlePath": "knowledge/backend/framework/decorator-pattern.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/decorator-pattern-composition-v1.png",
+          "sha256": "3f5b2a89e6d6eb96c448f930551727d9b71cb2b07243650ba579676481ae7143",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/decorator-pattern-chain-v1.aj.mjs",
+          "sourceSha256": "313e80ad78eb0d73a9579b404247286d9be13af88da6e5b634312dc8a9c7f261",
+          "darkPng": "images/decorator-pattern-chain-v1.dark.png",
+          "lightPng": "images/decorator-pattern-chain-v1.light.png",
+          "darkSha256": "20d949fc2d1219592d8ef9e6d0514b2eba32ac3b5541ce26ec6fe4ed1bf64481",
+          "lightSha256": "1cb8b1dec2b6d997b1a1066fb3052744fd89696187a3d7790e0cb3024d7fd46f"
+        }
+      ]
+    },
+    {
+      "key": "distributed-id",
+      "articlePath": "knowledge/backend/storage/distributed-id.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/distributed-id-strategy-boundary-v1.svg",
+          "sha256": "7cb15fd3cd875d4c8e840329c77c92f452f7e6517ffb65055df84bc6606f2d81",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/distributed-id-strategy-compare-v1.aj.mjs",
+          "sourceSha256": "49becc73a6737398170af8d1b2f2bafe44ef6868fe7581c809dc2d8cf371e18b",
+          "darkPng": "images/distributed-id-strategy-compare-v1.dark.png",
+          "lightPng": "images/distributed-id-strategy-compare-v1.light.png",
+          "darkSha256": "450927b65242635a325ac784d9b8d198a0fbe37f9cb51dc5fb6ceead0f7f7e9b",
+          "lightSha256": "d7018e279318440a506dbc97355b34c425c9e83af1ab849501ac920ee922c6d8"
+        }
+      ]
+    },
+    {
+      "key": "distributed-saga-consistency",
+      "articlePath": "knowledge/backend/storage/distributed-saga-consistency.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/distributed-saga-consistency-recovery-v1.png",
+          "sha256": "c9bbf28a7d96e16ccb446e2e73aad960abd89dd47964ab3231643cd80f6fba66",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b2-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/distributed-saga-recovery-v1.aj.mjs",
+          "sourceSha256": "1214d905a8cb5ed6a8ae016f7c64579b29961d2b250d5d92b8a340feb70abfac",
+          "darkPng": "images/distributed-saga-recovery-v1.dark.png",
+          "lightPng": "images/distributed-saga-recovery-v1.light.png",
+          "darkSha256": "d821179556638fe11b1d29729249c89aacc23ebb1442564ffb12eb05f26fba40",
+          "lightSha256": "1c21b209233ed0d5abec9d63717c0e9cced14889e120992e5be95bcbcf454cb3"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-trie",
+      "articlePath": "knowledge/cs/algorithm/algorithm-trie.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-trie-ac-structure-20261115.png",
+          "sha256": "0724baffc80e900cf7588ae2cfd7897e3c5dc2726178d1353e04521adc7f59e9",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-trie-ac-fail-v1.aj.mjs",
+          "sourceSha256": "6e6d113b3879879dfc071bc75917ce1c88aa5113e307e1bb202027b3640508a1",
+          "darkPng": "images/algorithm-trie-ac-fail-v1.dark.png",
+          "lightPng": "images/algorithm-trie-ac-fail-v1.light.png",
+          "darkSha256": "45e667c05f98c42f74b5ea1fdec8181a8ae25625ff64f273c275ed147930a597",
+          "lightSha256": "950a6c24205249c44e6fd9d969bfd0469612e30606cab5c94d0855635c1d14a8"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-interval-scheduling",
+      "articlePath": "knowledge/cs/algorithm/algorithm-interval-scheduling.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-interval-scheduling-v1.svg",
+          "sha256": "09d3ffde3757c4432394452ac8a4a774f8cba65f305a9589e6dd625daf7ab47c",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-interval-scheduling-two-goals-v1.aj.mjs",
+          "sourceSha256": "8da2ec708a58ee32fed4ac0eed7669b23d79e61b60d1fd9818df98be2cae8126",
+          "darkPng": "images/algorithm-interval-scheduling-two-goals-v1.dark.png",
+          "lightPng": "images/algorithm-interval-scheduling-two-goals-v1.light.png",
+          "darkSha256": "1a14e6666dce7c3909f4c661a10846d9a607deb43cc8fca794c10dcb45a453b6",
+          "lightSha256": "4e4c88d57e4d64faeccd42b8c7cffcb9aeac3865ffa27463c348751b9382cda4"
+        }
+      ]
+    },
+    {
+      "key": "garbage-collection",
+      "articlePath": "knowledge/cs/os/garbage-collection.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/garbage-collection-archify-v1.png",
+          "sha256": "1834ae6fa349e153ae12fa6f627e4decbe6b7c5977488cbe78c1bfbff4661e92",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/garbage-collection-reachability-v1.aj.mjs",
+          "sourceSha256": "de06ef6d74611a364d40099dd0f5b3ae052277f0f1d29b0686c459de707612dc",
+          "darkPng": "images/garbage-collection-reachability-v1.dark.png",
+          "lightPng": "images/garbage-collection-reachability-v1.light.png",
+          "darkSha256": "e13130a05a3fcb2461a85877a83d369642a8bd7790ec7545415cec1f0e47d402",
+          "lightSha256": "bca585c7487e53ab358ade1433db8a34ecd9759494e9438050b964168a681ae3"
+        }
+      ]
+    },
+    {
+      "key": "linux-io-multiplexing",
+      "articlePath": "knowledge/cs/os/linux-io-multiplexing.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/linux-io-multiplexing-et-read-v2.png",
+          "sha256": "2e33f7515820d4d690de01ffc289ad193332e919f320538dff81904bfcec362b",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/linux-io-multiplexing-et-loop-v1.aj.mjs",
+          "sourceSha256": "db4b02f5351a3d4b02a7be3e2fd2a1aad6e5a03b6cea66130a2489a9f9292b08",
+          "darkPng": "images/linux-io-multiplexing-et-loop-v1.dark.png",
+          "lightPng": "images/linux-io-multiplexing-et-loop-v1.light.png",
+          "darkSha256": "406d49142a20b90f1e9226cf96a242421e5a1a504db68a5739655a83070774b6",
+          "lightSha256": "e2125af05cf07486eb6d287fd0c2c0266165d147c118fd82d1b8db25e6749874"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-array",
+      "articlePath": "knowledge/data-structure/algorithm/algorithm-array.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-array-quickselect-rank-v1.png",
+          "sha256": "9659df5a68c29d88491ae2d76c05ac2e502cfb066e0202acf46843690cc0557b",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-array-quickselect-steps-v1.aj.mjs",
+          "sourceSha256": "b9266b67be0375b4fa98d16abcfe6a6191ad81c6e5f9c52e7165be8eeac9784c",
+          "darkPng": "images/algorithm-array-quickselect-steps-v1.dark.png",
+          "lightPng": "images/algorithm-array-quickselect-steps-v1.light.png",
+          "darkSha256": "4314c69ae150e630916ac73c5f41a1b4255c6a134c7684180d7ae7d995cf58fb",
+          "lightSha256": "783afc61451765214eae3710bce18a9b12a30554c00a953e0b89dd1abd9dce35"
+        }
+      ]
+    },
+    {
+      "key": "algorithm-hash",
+      "articlePath": "knowledge/data-structure/algorithm/algorithm-hash.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/algorithm-hash-jdk7-resize-cycle-20261114.png",
+          "sha256": "23f22b4c386f16bd8b9f7364619c4b936a75ab4777cf48ffe00ee793bd67d221",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b3-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/algorithm-hash-jdk7-cycle-v1.aj.mjs",
+          "sourceSha256": "b446681b11be3935d62077e0c17a017b38d70fe69a287c2f04e6562818314e64",
+          "darkPng": "images/algorithm-hash-jdk7-cycle-v1.dark.png",
+          "lightPng": "images/algorithm-hash-jdk7-cycle-v1.light.png",
+          "darkSha256": "ca73fd8b53ee4a93eb304ded7cc5c4ae01e7e85e9eebd27efa15a355393d8d9f",
+          "lightSha256": "f910a1dd57fe33e40d373845ae3839eb2d9a425d1b8a2926e20f33e328f7f857"
+        }
+      ]
+    },
+    {
+      "key": "browser-navigation-rendering",
+      "articlePath": "knowledge/fe/browser/browser-navigation-rendering.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/browser-navigation-rendering-archify-v1.png",
+          "sha256": "7042bbe486135e1b55ce6790670b0d1cbdd28b15830e22cb071f6b63348af054",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/browser-navigation-rendering-pipeline-v1.aj.mjs",
+          "sourceSha256": "5fa477f36ae7d4c91f530c41487284e38cacbd7f6d43fabaf2ad0e58a7c90bcf",
+          "darkPng": "images/browser-navigation-rendering-pipeline-v1.dark.png",
+          "lightPng": "images/browser-navigation-rendering-pipeline-v1.light.png",
+          "darkSha256": "a7954dddf2c587864a849c81b3aeaa53702dc87483bde2b5af757bb967cf916b",
+          "lightSha256": "0a801e8aa279fadd3939b7f0a4bfd69fcfac357f2a25a5ebd5b06cd257a54581"
+        }
+      ]
+    },
+    {
+      "key": "server-rendering-hydration",
+      "articlePath": "knowledge/fe/browser/server-rendering-hydration.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/server-rendering-hydration-archify-v1.png",
+          "sha256": "df01019dd614715a0b8f42ac0c48089be9987dbfe723db3ceb987cc32fda8c74",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/server-rendering-hydration-flow-v1.aj.mjs",
+          "sourceSha256": "2ead7f8435f00c4e98b3e03a1f503ae476734ba5c67dc430516e6a89507ee7c8",
+          "darkPng": "images/server-rendering-hydration-flow-v1.dark.png",
+          "lightPng": "images/server-rendering-hydration-flow-v1.light.png",
+          "darkSha256": "0608a483afd978bfa30898cbd34722f1987ae8dee112737beb63ee14b33972e5",
+          "lightSha256": "8cc0c22d8d7edd2ee4783eb1271d960a2eb11553ade183e16462286716b751cf"
+        }
+      ]
+    },
+    {
+      "key": "browser-worker-tasks",
+      "articlePath": "knowledge/fe/browser/browser-worker-tasks.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/browser-worker-tasks-archify-v1.png",
+          "sha256": "65352a720557e8dc083f550f37f2ee865e57ae62c2a84195e74c9174a3524d09",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/browser-worker-tasks-latest-id-v1.aj.mjs",
+          "sourceSha256": "d63422b4df71ac4363c5ff61d1f306afd72b5df28d5a13ca8dad6cc7534609f9",
+          "darkPng": "images/browser-worker-tasks-latest-id-v1.dark.png",
+          "lightPng": "images/browser-worker-tasks-latest-id-v1.light.png",
+          "darkSha256": "b22e0161f1a3cc7a611f13da8192834809bcf10b29498cb425aa8b2e4fb7a932",
+          "lightSha256": "90bcf31d4b9662ce7e7f9e429b8d8ec36f4eaa1d223b81b3278b328ebd4d6848"
+        }
+      ]
+    },
+    {
+      "key": "frontend-performance-diagnostics",
+      "articlePath": "knowledge/frontend/engineering/frontend-performance-diagnostics.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/frontend-performance-diagnostics-v1.svg",
+          "sha256": "89b05dd89251a8a5e1d603d37cf52dcee2601aaadd992ac406d7ee10935e4261",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/frontend-performance-diagnostics-loop-v1.aj.mjs",
+          "sourceSha256": "f6c3d72ba30732be1cedc4678d09ef68436e1f7e0c265945a511102ea97ccd68",
+          "darkPng": "images/frontend-performance-diagnostics-loop-v1.dark.png",
+          "lightPng": "images/frontend-performance-diagnostics-loop-v1.light.png",
+          "darkSha256": "dee7983e4405b1f094b4336684006be7567ac206de7ce5ff605a4f371ef6ccf1",
+          "lightSha256": "ee7c0a255ec5732767a1f2f4331d56b4205ba761f03c89c6cad689a45b90a2a6"
+        }
+      ]
+    },
+    {
+      "key": "agent-intent-clarification",
+      "articlePath": "knowledge/llm/agent/agent-intent-clarification.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/agent-intent-clarification-routing-v1.svg",
+          "sha256": "26fb1ed3398f2a8b07d760a5a959d0b21b268d4bc1a9a41931303e93bfb54b45",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-intent-clarification-gate-v1.aj.mjs",
+          "sourceSha256": "4afd023e003e66097c4408463cf52b3b292d68e4a826303688f2d08884b22a2b",
+          "darkPng": "images/agent-intent-clarification-gate-v1.dark.png",
+          "lightPng": "images/agent-intent-clarification-gate-v1.light.png",
+          "darkSha256": "cd4c4ea9641d2ff40594bf26298d20918bdd99a3938208b3b8ff20a3c3edf54a",
+          "lightSha256": "c9a7bd8bc4562ab8076686ac65791ddf27bb31d0cb38e49cf430170e4ee7e5e7"
+        }
+      ]
+    },
+    {
+      "key": "agent-memory-architecture",
+      "articlePath": "knowledge/llm/agent/agent-memory-architecture.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/agent-memory-write-recall-policy-v2.svg",
+          "sha256": "a71864f1643640429443d1b059dc556d1648f41ba88f4d1bed0302cdf0bd9daf",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-memory-write-gate-v1.aj.mjs",
+          "sourceSha256": "8011089015456ccd89da5e792ba193a3c5056a3e15dea343a7b0ddd6c2cad6f5",
+          "darkPng": "images/agent-memory-write-gate-v1.dark.png",
+          "lightPng": "images/agent-memory-write-gate-v1.light.png",
+          "darkSha256": "467d1d03510f1515752b2750c7cda8c94883a42c8606b47e0b15fca2de940ef6",
+          "lightSha256": "f281509242a7c05d7261616f9e9bf14e80a0874700fc008056bda26cabe56b94"
+        }
+      ]
+    },
+    {
+      "key": "agent-deterministic-workflow",
+      "articlePath": "knowledge/llm/agent/agent-deterministic-workflow.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/agent-orchestration-choice-boundary-v1.svg",
+          "sha256": "5852383bd432277896a8c6dae7c4e53c1407471006fd019b73e7e4de845f82d9",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-orchestration-choice-v1.aj.mjs",
+          "sourceSha256": "726adf8de98701e3ac94c25e54364444e99164039f75dab32040e2c1e01e382b",
+          "darkPng": "images/agent-orchestration-choice-v1.dark.png",
+          "lightPng": "images/agent-orchestration-choice-v1.light.png",
+          "darkSha256": "50d32fa005b79d3c704c61e36b8e6dcd13331857182f79ed196ed5671f17c220",
+          "lightSha256": "08dfd9bc884c94e2de9879a83e5599ae91b052dc88aed24eb01852b7f6e33842"
+        }
+      ]
+    },
+    {
+      "key": "agent-ontology-modeling",
+      "articlePath": "knowledge/llm/agent/agent-ontology-modeling.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/agent-ontology-modeling-boundaries-v1.png",
+          "sha256": "4103c4c95d6c4d71c4cc59c3fd53082d45d155e7ff4ab70c8818c31a783d2eff",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-ontology-layers-v1.aj.mjs",
+          "sourceSha256": "ff685384889c31dce4ec90ae7f053909ac72eff56ce40a873feb0399e785ae28",
+          "darkPng": "images/agent-ontology-layers-v1.dark.png",
+          "lightPng": "images/agent-ontology-layers-v1.light.png",
+          "darkSha256": "57d7949000d8365e5bb88a656bc439da7c16b8e998e8dce789f63ab0ab9eab04",
+          "lightSha256": "9a769db455a97e2f90053b6b92753f3cd116234538a03379fdaf293613038e8f"
+        }
+      ]
+    },
+    {
+      "key": "agent-subagents",
+      "articlePath": "knowledge/llm/agent/agent-subagents.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/deep-agent-delegation-archify-v1.png",
+          "sha256": "479ee112a906515a5b5dfef7076e64832e07d17c0105595ecfdd91c3a8758a71",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/deep-agent-delegation-v1.aj.mjs",
+          "sourceSha256": "1385aeab2d6be53ed8265e0c993aa3d24a954a14fd6f0b31b53872da2d5d35c0",
+          "darkPng": "images/deep-agent-delegation-v1.dark.png",
+          "lightPng": "images/deep-agent-delegation-v1.light.png",
+          "darkSha256": "cdc37f4f9f6cc89b0f543c3d798aaddc91d09ce50afad2e6573acd08df8b1851",
+          "lightSha256": "a794aa8157631568d868961d2f26479da84b0d8951f2c9476ae415194b9952da"
+        }
+      ]
+    },
+    {
+      "key": "llm-open-source-deployment",
+      "articlePath": "knowledge/llm/basics/llm-open-source-deployment.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/llm-open-source-deployment-pd-request-v1.png",
+          "sha256": "a7e7afe344ba5e0ec0172f55e48ae3d1588600f254a1b7267cbf645729f0f9d2",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-pd-request-lifecycle-v1.aj.mjs",
+          "sourceSha256": "a831627f14206af55cc3c85f7ad57a25ff286f2f45afc9f2f544d48672ea866e",
+          "darkPng": "images/llm-pd-request-lifecycle-v1.dark.png",
+          "lightPng": "images/llm-pd-request-lifecycle-v1.light.png",
+          "darkSha256": "c0649431b58ccf253f1b828b34725fdfda5e494913582365e92df74a3171b691",
+          "lightSha256": "a4c17012b4964ed0bc5a9bc9632674af492b81958ba8dc6e85c1fef2c31298cb"
+        }
+      ]
+    },
+    {
+      "key": "llm-token-context",
+      "articlePath": "knowledge/llm/basics/llm-token-context.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/prefill-decode-split-archify-v1.png",
+          "sha256": "0e1d31bea97b70edb6ad11162440e9eb414abd3908ccf2e3d1cebbc428ad6f4f",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-prefill-decode-split-v1.aj.mjs",
+          "sourceSha256": "22b9bb5d49a4482038b9d8a8f2a32a4867f7ec1ee9f959878e25fd0e82ecd35b",
+          "darkPng": "images/llm-prefill-decode-split-v1.dark.png",
+          "lightPng": "images/llm-prefill-decode-split-v1.light.png",
+          "darkSha256": "b7606ae7ea0ac22e2e63e04562e43b178bfcf1ad33ed83962cfef11f071a1bef",
+          "lightSha256": "3741713c322d5bb4ae2fe547801e284937dd23dc23ac6284b03542c4309ceac6"
+        }
+      ]
+    },
+    {
+      "key": "llm-lora-peft",
+      "articlePath": "knowledge/llm/basics/llm-lora-peft.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/llm-lora-peft-low-rank-branch-excalidraw-v1.png",
+          "sha256": "89509c192b380a258df9b100c7317541612090c0f21f6278bcf0c73b23393d44",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-lora-branch-v1.aj.mjs",
+          "sourceSha256": "21f5114779567dbf7322c5c471c4d72d117849e71c7ca6f84a586e29621eb91f",
+          "darkPng": "images/llm-lora-branch-v1.dark.png",
+          "lightPng": "images/llm-lora-branch-v1.light.png",
+          "darkSha256": "01b81f51fe4e5b6572936795cad5eab37cc4bdf177fb6c5afc3d5d62e104e4d0",
+          "lightSha256": "7f4f84c3673e5fc3757fd4f1f20f58302ce6fc8d4a6ef16672e45ffbc206d5e8"
+        }
+      ]
+    },
+    {
+      "key": "distributed-training-parallelism",
+      "articlePath": "knowledge/llm/basics/distributed-training-parallelism.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/distributed-training-parallelism-splits-v1.png",
+          "sha256": "1361c11b55dc2174874c4e5789ef1d576570d5f2f9a99f6dc8e6f97a9788e1db",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/distributed-training-parallelism-v1.aj.mjs",
+          "sourceSha256": "d35dc529a6741dddc32f55c49bd502bf770917f8d3cdc4b6fa13ae58b1f5dde9",
+          "darkPng": "images/distributed-training-parallelism-v1.dark.png",
+          "lightPng": "images/distributed-training-parallelism-v1.light.png",
+          "darkSha256": "ad4b982c20949aebbce5985afafe85c63c98cb655ab53667fe3cc8020a9c0607",
+          "lightSha256": "874097b0533da3d2cdaab97d6eb731132c5a7bbd51967a1153ed552acfa174de"
+        }
+      ]
+    },
+    {
+      "key": "diffusion-basics",
+      "articlePath": "knowledge/llm/basics/diffusion-basics.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/diffusion-basics-train-sample-archify-v1.png",
+          "sha256": "8f1591b19f35a40177828f7e8fae799a4219279e5f970477d25a55a819e784bc",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/diffusion-train-sample-v1.aj.mjs",
+          "sourceSha256": "4ddce90a022c00b27933440decd4dc14cb9e16b8fe9b5d1cf761d98cada095ff",
+          "darkPng": "images/diffusion-train-sample-v1.dark.png",
+          "lightPng": "images/diffusion-train-sample-v1.light.png",
+          "darkSha256": "6ee4d6c8807b02ccdc8f9c1b936c937abb124d380e602312485ca80807ee374e",
+          "lightSha256": "794d0f3ea4ace63837ac3f49a14c7bd2c505ec339c69dcc0a70e950b93d48a99"
+        }
+      ]
+    },
+    {
+      "key": "sql-core",
+      "articlePath": "knowledge/data/sql/sql-core.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/pdf-sql-core-mermaid-f6236f43fad9.png",
+          "sha256": "9ee079f175967382bab75030a8b21573e225431ccb2df354f11ae77e0ad1bb94",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/sql-left-join-scope-v1.aj.mjs",
+          "sourceSha256": "454009324484a2b1ca37368b6326a9293239f4524fc694effd47944fe7853689",
+          "darkPng": "images/sql-left-join-scope-v1.dark.png",
+          "lightPng": "images/sql-left-join-scope-v1.light.png",
+          "darkSha256": "b839685af42f78968ea8030edee3fd5be2b884f17991ee1e28fb425965161327",
+          "lightSha256": "c94a4e7091acdc6e1078fbd9cad86f27d9ce1c3478e2a8ece261a83d85a46ad0"
+        }
+      ]
+    },
+    {
+      "key": "bounded-data-processing",
+      "articlePath": "knowledge/data/processing/bounded-data-processing.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/bounded-data-processing-backpressure-v1.png",
+          "sha256": "bdffbb2517283116fd35aa8f843dec1da73f16f033bf9b9fe11ceb9db087ce49",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/bounded-data-processing-pipeline-v1.aj.mjs",
+          "sourceSha256": "45fe5fcd42063aa47335d564d7ffdec1cbeefde7ee2394e4eb69a48920ac00d5",
+          "darkPng": "images/bounded-data-processing-pipeline-v1.dark.png",
+          "lightPng": "images/bounded-data-processing-pipeline-v1.light.png",
+          "darkSha256": "b07233152501ac1cd9139e942a91426b01ff0ec2e2a823793bba7feacb128a73",
+          "lightSha256": "3035413a2dd4b1b286f6f3b31a007052595d9a2e3027d86d297a6e95687e667c"
+        }
+      ]
+    },
+    {
+      "key": "python-model-serving-workers",
+      "articlePath": "knowledge/data/python/python-model-serving-workers.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/python-model-serving-workers-residency-v1.png",
+          "sha256": "85f30c57084492777297d68f3a5c033de0ceecab4a4b253e94686a647b53364b",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/python-model-serving-queue-v1.aj.mjs",
+          "sourceSha256": "360aa0954ee1906a4b3db1e50308d30972c9621fdd832938397e3ab6d61c7841",
+          "darkPng": "images/python-model-serving-queue-v1.dark.png",
+          "lightPng": "images/python-model-serving-queue-v1.light.png",
+          "darkSha256": "3e884b00fdb3fd122138ae89b904c3665b0e7097d6231bcec7ae23eefe9e60dd",
+          "lightSha256": "8e5101a90c4ebd1ba40f0fb490c3eac588c4a43f0931111c809f24da2bcd475b"
+        }
+      ]
+    },
+    {
+      "key": "text-classification-model-selection",
+      "articlePath": "knowledge/data/analysis/text-classification-model-selection.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/text-classification-model-selection-encoders-20261115.png",
+          "sha256": "41a97ed859eba6dddd369a3df262becb9df2e4fd23283f52cbc5340975959f08",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/text-classification-encoders-v1.aj.mjs",
+          "sourceSha256": "2a8f66a07db2f268506ca66a662d5e8eef8025a2ca610f5f757a5991b28e32cd",
+          "darkPng": "images/text-classification-encoders-v1.dark.png",
+          "lightPng": "images/text-classification-encoders-v1.light.png",
+          "darkSha256": "610b5fd8767acbf6c258481300e59390ab5513d7fa8adf6965be42cda05ad3ef",
+          "lightSha256": "8cdd8fed49eef6f74f6afb1d7d1f28af3cc47ada2bfd321961528946e03a5d8c"
+        }
+      ]
+    },
+    {
+      "key": "imbalanced-classification-evaluation",
+      "articlePath": "knowledge/data/analysis/imbalanced-classification-evaluation.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/imbalanced-classification-evaluation-dataflow-v2.png",
+          "sha256": "f807af3007c046c12b28ba408ddba3ac51ee6fe92a9cf09a6bd142edce92a218",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/imbalanced-classification-dataflow-v1.aj.mjs",
+          "sourceSha256": "446590033348b6135b931787bffe25fd5251be584538d31c04bf6f665f2701e8",
+          "darkPng": "images/imbalanced-classification-dataflow-v1.dark.png",
+          "lightPng": "images/imbalanced-classification-dataflow-v1.light.png",
+          "darkSha256": "5c6e8486e615ae36bea845f588e9cf1d618f32711e6b07894f347a7c11d8b2f4",
+          "lightSha256": "959aea12036c4e0c831e54d86f07d3b41e69c142ea7e7963090c33a60e8f6feb"
+        }
+      ]
+    },
+    {
+      "key": "recommendation-ranking-models",
+      "articlePath": "knowledge/data/analysis/recommendation-ranking-models.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/recommendation-ranking-models-cross-mmoe-20261115.png",
+          "sha256": "aeb089eda0664e26531b0a71f5a9bec6bdaebce91f4f954380d374dffb3adfe8",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/recommendation-cross-mmoe-v1.aj.mjs",
+          "sourceSha256": "cb3b7fca649917d05691bd62892c913653b8219f9151148a3333d9fa2fb85f5c",
+          "darkPng": "images/recommendation-cross-mmoe-v1.dark.png",
+          "lightPng": "images/recommendation-cross-mmoe-v1.light.png",
+          "darkSha256": "d9c4cd6a14a3fa5778113e489bae2940344b973d8e75835cb488bb33bbce7294",
+          "lightSha256": "27a0b170c89c0b731f5bd19c6b24df1c1f34682b4b2f7c5cb9e07e84216e0f8f"
+        }
+      ]
+    },
+    {
+      "key": "agent-learning-roadmap",
+      "articlePath": "knowledge/career/agent-learning-roadmap.md",
+      "status": "rendered",
+      "legacyAssets": [
+        {
+          "path": "images/pdf-agent-learning-roadmap-mermaid-bc885a73a4f0.png",
+          "sha256": "ef83d6aebebbf0321b593afb3d1f14b67e74cb301e80ab7210309ed6d6264aba",
+          "provenance": "untracked_static_diagram"
+        }
+      ],
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-untracked-b4-2026-12-01",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-learning-roadmap-timeline-v1.aj.mjs",
+          "sourceSha256": "77edede078126ef2d4e01f0bfd452b0f3239815a34e75632a78441483cd84a01",
+          "darkPng": "images/agent-learning-roadmap-timeline-v1.dark.png",
+          "lightPng": "images/agent-learning-roadmap-timeline-v1.light.png",
+          "darkSha256": "d8fc9a5790bbad9f2dfe4cc5254a71b8a6fdcf2793227639f4d07ec466d83899",
+          "lightSha256": "0dea5c439396e824bdccc34bb063f7814d5d7796074fde24b581ba93eba1e560"
+        }
+      ]
     }
   ],
   "verificationCompletedOn": "2026-10-30"

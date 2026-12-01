@@ -1,6 +1,6 @@
 用户的一句话往往同时缺少目标、对象、约束或授权范围。意图澄清不是把问题“问得更长”，而是先判断当前信息能否支撑一个可验证、可撤销且安全的下一步；不能时，用最小问题把不确定性降到可行动的程度。
 
-![意图树将用户输入拆为目标、对象、约束和授权；高置信度路径直接执行，低置信度或高风险路径进入澄清与确认，再进入路由和评估](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-intent-clarification-routing-v1.svg)
+![意图澄清的判断：把用户输入拆成目标、对象、约束、授权四个槽位；信息够、可撤销且低风险就直接执行，缺关键槽位或解释有分歧就问一个最小问题后重新填槽，有副作用或超出授权就先让用户确认，最后进入路由、执行与评估](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-intent-clarification-gate-v1.dark.png)
 *图：置信度只决定“是否值得继续问”，风险与授权范围共同决定“是否允许执行”。*
 
 ## 概览：先决定能不能行动

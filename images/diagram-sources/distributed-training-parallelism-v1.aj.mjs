@@ -1,0 +1,37 @@
+export const meta = {
+  name: 'distributed-training-parallelism-v1',
+  article: 'knowledge/llm/basics/distributed-training-parallelism.md',
+  alt: '三种并行拆的东西不同：数据并行让每张卡持有完整模型、处理不同样本，再同步梯度；张量并行把同一层的矩阵拆到多张卡，同一批输入各算一半，每层都要通信合并；流水线并行按层把模型切成阶段，微批次的激活在阶段之间传递，前后阶段互相等待会产生气泡',
+};
+const P = [40, 336, 632];
+export default (k) => k.figure({
+  h: 600,
+  title: '分布式训练：先问把什么拆开',
+  subtitle: '两张卡为例；实际常把三种组合使用，并配合分片优化器状态',
+  body: [
+    k.panel({ x: P[0], y: 112, w: 288, h: 330, label: '数据并行：拆样本' }),
+    k.box({ x: 60, y: 150, w: 118, h: 100, title: 'GPU 0', sub: '完整模型\n样本 1–4', tone: 'info' }),
+    k.box({ x: 190, y: 150, w: 118, h: 100, title: 'GPU 1', sub: '完整模型\n样本 5–8', tone: 'info' }),
+    k.arrow({ points: [[119, 250], [119, 300]] }),
+    k.arrow({ points: [[249, 250], [249, 300]] }),
+    k.box({ x: 60, y: 300, w: 248, h: 72, title: '同步梯度', sub: 'all-reduce', tone: 'accent' }),
+    k.text({ x: 184, y: 410, text: '扩吞吐；单卡要放得下', size: 'label', tone: 'muted', anchor: 'middle' }),
+    k.panel({ x: P[1], y: 112, w: 288, h: 330, label: '张量并行：拆层内矩阵' }),
+    k.box({ x: 356, y: 150, w: 248, h: 48, title: '同一批输入 x', tone: 'muted' }),
+    k.arrow({ points: [[415, 198], [415, 228]] }),
+    k.arrow({ points: [[545, 198], [545, 228]] }),
+    k.box({ x: 356, y: 228, w: 118, h: 72, title: 'W 左半', sub: 'GPU 0', tone: 'info' }),
+    k.box({ x: 486, y: 228, w: 118, h: 72, title: 'W 右半', sub: 'GPU 1', tone: 'info' }),
+    k.arrow({ points: [[415, 300], [415, 330]] }),
+    k.arrow({ points: [[545, 300], [545, 330]] }),
+    k.box({ x: 356, y: 330, w: 248, h: 48, title: '合并输出', tone: 'accent' }),
+    k.text({ x: 480, y: 410, text: '每层都通信，要高速互联', size: 'label', tone: 'muted', anchor: 'middle' }),
+    k.panel({ x: P[2], y: 112, w: 288, h: 330, label: '流水线并行：拆模型阶段' }),
+    k.box({ x: 652, y: 150, w: 248, h: 64, title: 'GPU 0：层 1–12', tone: 'info' }),
+    k.arrow({ points: [[776, 214], [776, 250]], label: '微批激活', labelAt: [788, 236], labelAnchor: 'start' }),
+    k.box({ x: 652, y: 250, w: 248, h: 64, title: 'GPU 1：层 13–24', tone: 'info' }),
+    k.box({ x: 652, y: 340, w: 248, h: 48, title: '前后阶段互等：气泡', tone: 'warn' }),
+    k.text({ x: 776, y: 420, text: '降单卡占用，靠微批填气泡', size: 'label', tone: 'muted', anchor: 'middle' }),
+    k.note({ x: 40, y: 476, w: 880, h: 64, lead: '先量再选：', text: '参数、梯度、优化器状态和激活各占多少、峰值在哪，再决定扩吞吐还是降单卡占用。' }),
+  ].join(''),
+});

@@ -1,7 +1,7 @@
 区间调度把“时间冲突”抽象为一组区间 `[start, end)`：有时要选出最多互不重叠的会议，有时要计算同时进行的最少会议室。两题都从排序开始，却有不同目标函数；把它们混成一个贪心规则是面试中最常见的失分点。
 
-![区间调度图展示按结束时间选择最多兼容会议，以及通过开始结束事件和最小堆计算峰值重叠数得到最少会议室](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-interval-scheduling-v1.svg)
-*图：最多参加会议关注“给下一场留下最早空档”；最少会议室关注“任一时刻的最大并发”。*
+![同一组会议 [1,4) [2,5) [4,7) [6,9) [8,10) 上的两个问题：最多参加几场按结束时间贪心，选出 [1,4) [4,7) [8,10) 共 3 场；最少几间会议室看任一时刻的最大并发，每段时间的并发数最大为 2，所以需要 2 间](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-interval-scheduling-two-goals-v1.dark.png)
+*图：同一组会议，左边按结束时间挑出最多 3 场；右边逐段数并发，最大 2 就是最少会议室数。*
 
 ## 概览：先把题目翻译成目标
 

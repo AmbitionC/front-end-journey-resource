@@ -1,0 +1,31 @@
+export const meta = {
+  name: 'browser-navigation-rendering-pipeline-v1',
+  article: 'knowledge/fe/browser/browser-navigation-rendering.md',
+  alt: '浏览器初次渲染的责任链：先判断导航与缓存，再解析名称、建立或复用连接、取得 HTTP 响应；随后解析 HTML 与 CSS 得到 DOM 和 CSSOM，计算样式、布局、绘制并合成上屏；同步脚本可能暂停解析并修改 DOM，后续更新可以只触发其中一部分阶段',
+};
+export default (k) => k.figure({
+  h: 640,
+  title: '一次导航：先拿到字节，再把结构变成像素',
+  subtitle: '初次渲染的主要依赖；真实浏览器里加载、解析和脚本执行会交错进行',
+  body: [
+    k.panel({ x: 40, y: 112, w: 880, h: 136, label: '取得资源' }),
+    k.box({ x: 60, y: 148, w: 250, h: 80, title: '导航与缓存判断', sub: '新文档？缓存可用？', tone: 'info' }),
+    k.box({ x: 355, y: 148, w: 250, h: 80, title: '名称与连接', sub: 'DNS、TCP/TLS 或复用', tone: 'info' }),
+    k.box({ x: 650, y: 148, w: 250, h: 80, title: '请求与响应', sub: '状态码、头部、HTML 字节', tone: 'info' }),
+    k.arrow({ points: [[310, 188], [355, 188]] }),
+    k.arrow({ points: [[605, 188], [650, 188]] }),
+    k.arrow({ points: [[775, 228], [775, 276], [155, 276], [155, 312]] }),
+    k.panel({ x: 40, y: 290, w: 880, h: 136, label: '变成像素' }),
+    k.box({ x: 60, y: 326, w: 190, h: 80, title: '解析', sub: 'DOM 与 CSSOM', tone: 'accent' }),
+    k.box({ x: 280, y: 326, w: 190, h: 80, title: '样式计算', sub: '每个元素的最终样式', tone: 'accent' }),
+    k.box({ x: 500, y: 326, w: 190, h: 80, title: '布局', sub: '位置与尺寸', tone: 'accent' }),
+    k.box({ x: 720, y: 326, w: 180, h: 80, title: '绘制与合成', sub: '分层、栅格、上屏', tone: 'accent' }),
+    k.arrow({ points: [[250, 366], [280, 366]] }),
+    k.arrow({ points: [[470, 366], [500, 366]] }),
+    k.arrow({ points: [[690, 366], [720, 366]] }),
+    k.box({ x: 60, y: 456, w: 380, h: 64, title: '同步脚本', sub: '可能暂停解析，也能改 DOM 和样式', tone: 'warn' }),
+    k.arrow({ points: [[155, 456], [155, 406]], tone: 'warn', dashed: true }),
+    k.box({ x: 480, y: 456, w: 420, h: 64, title: '后续更新只走一段', sub: '改尺寸要重新布局；改颜色只需重绘', tone: 'muted' }),
+    k.note({ x: 40, y: 556, w: 880, h: 52, lead: '回答时按责任分段：', text: '资源怎么来、结构怎么建、像素怎么出，不要背成固定串行时间表。' }),
+  ].join(''),
+});

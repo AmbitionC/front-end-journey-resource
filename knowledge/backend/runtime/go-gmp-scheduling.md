@@ -14,8 +14,8 @@ M 执行用户 Go 代码时需要持有 P。某一时刻 P 的数量对应 `GOMA
 
 下图是假设 `GOMAXPROCS=2` 的教学快照。M1、M2 各持一个 P 执行 G；另一 M3 处在阻塞系统调用中，图示状态下它已经不持有 P。就绪 G 可能在本地或全局运行队列中，等待的 G 则尚不能直接作为就绪任务执行。
 
-![两个 P 分别配合两个操作系统线程执行 goroutine，本地与全局队列保存就绪任务，另一个阻塞系统调用中的线程不持有 P](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/go-gmp-scheduling-resources-v1.png)
-*图：Excalidraw 架构快照。两个 P 是教学设定，虚线表示可能的工作获取与唤醒关系；唤醒入队位置仅作示意，实际可涉及本地或全局队列。P 不是固定 CPU 核，也没有永久绑定的 M。*
+![GOMAXPROCS=2 时的 GMP 快照：M1、M2 两个系统线程各持有一个 P 运行 goroutine，每个 P 有本地运行队列，另有全局运行队列；M3 阻塞在系统调用里，已经交出 P；等待 channel 或网络的 G 不在任何运行队列里，就绪后才入队；空闲的 P 可以从别的 P 偷任务](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/go-gmp-scheduling-snapshot-v1.dark.png)
+*图：两个 P 是教学设定，虚线表示可能的工作窃取与唤醒入队；唤醒入队位置仅作示意，实际可涉及本地或全局队列。*
 
 P 让本地调度状态分散管理，减少所有任务都争用一个中心队列的需要。负载不均时，空闲执行资源可以尝试获取其他队列中的工作；这不意味着每一次任务创建或调度都必经同一条固定顺序。[Go 调度器源码说明](https://go.dev/src/runtime/proc.go)
 

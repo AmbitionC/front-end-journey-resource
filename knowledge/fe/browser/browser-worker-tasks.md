@@ -8,8 +8,8 @@ Web Worker 把计算移到另一个执行环境，让页面主线程有机会处
 
 下图中的 ID 决定“结果属于谁”，分片决定“取消消息何时能被处理”；二者互不替代。
 
-![主线程递增taskId并发送消息，Worker分片计算并返回带ID的结果，主线程只提交仍对应最新ID的结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/browser-worker-tasks-archify-v1.png)
-*图：旧结果可被忽略，但旧计算是否停止仍取决于协作取消和事件循环。*
+![主线程先发任务 A（id 1）再发任务 B（id 2），latestId 变为 2；Worker 分片计算，片与片之间才能处理取消消息；B 先完成，回复 id 2 等于 latestId 被提交，A 迟到的 id 1 不等于 2 被丢弃](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/browser-worker-tasks-latest-id-v1.dark.png)
+*图：迟到的旧结果被 ID 检查挡住，但旧计算是否停下，仍取决于分片之间能否收到取消消息。*
 
 ## 最新结果不能靠完成顺序
 

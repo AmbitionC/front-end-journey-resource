@@ -86,7 +86,7 @@ Prefill 处理整段输入并生成后续推理需要的 KV Cache；Decode 利�
 
 分离也增加了缓存握手、槽位安排与传输成本。模型版本、KV 布局、并行配置和传输后端必须兼容；网络慢或输入短时，这些成本可能抵消调度收益。不能仅因“用了 PD”就宣称吞吐提高。
 
-![请求网关分别派发预填充和解码请求，P 与 D 完成握手并传递 KV，D 在缓存就绪后返回输出](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-open-source-deployment-pd-request-v1.png)
+![一次正常 PD 分离请求的逻辑阶段：调用方把请求发给网关，网关分别派发预填充给 P 节点、派发解码给 D 节点并预留 KV 槽位；P 与 D 握手后 P 把算好的 KV Cache 传给 D，D 在缓存就绪后逐 token 输出给网关，网关流式返回调用方](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-pd-request-lifecycle-v1.dark.png)
 *图：一次正常 PD 请求的逻辑阶段。具体的 D 节点选择、KV 槽位预留与并行时机依运行时版本和策略；此图不是某个面试项目的实际架构还原。*
 
 以 SGLang 的网关/Router 为例，入口按模型与请求属性找到可用实例组，再结合负载、前缀亲和、会话约束和准入上限选择实例。PD 模式关联 P、D 两侧的请求，P 侧计算得到 KV，D 侧在必要缓存可用后继续解码；网关处理元数据与输出，向调用方返回结果。[网关说明](https://github.com/sgl-project/sglang/blob/main/sgl-model-gateway/README.md)与[路由生命周期](https://github.com/sgl-project/sglang/blob/main/sgl-router/ARCHITECTURE.md)给出了这些阶段，具体命令、策略和兼容能力应锁定部署版本再核对。

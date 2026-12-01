@@ -10,7 +10,8 @@
 
 对象生命周期、方法执行与类加载使用不同结构。JVMS 21 定义共享的堆、方法区，以及线程私有的 PC 和 JVM 栈等逻辑区域，具体布局由实现决定。[JVMS §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5)没有规定所有实现必须采用同一种物理分区。
 
-![对象分配由共享堆承载，类加载与执行需要类结构和线程栈；本地资源另有边界，异常应按区域定位](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-runtime-memory-archify-v1.png)
+![JVM 运行时数据区：所有线程共享堆和方法区，每个线程私有程序计数器、JVM 栈和可选的本地方法栈；直接内存等本地资源不在堆里。每个区域出问题时看的证据不同](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-runtime-memory-areas-v1.dark.png)
+*图：左边所有线程共享，右边每个线程一份，底部是堆外；先判断问题落在哪一块，再去拿对应的证据。*
 
 | 区域或资源 | 主要用途 | 定位起点 |
 |---|---|---|

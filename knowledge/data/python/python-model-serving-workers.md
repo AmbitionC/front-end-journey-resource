@@ -24,8 +24,8 @@ PyTorch 对加速器多进程还有明确约束：CUDA 子进程不能按普通 
 
 下图只展示第二种教学方案。两个 API 进程没有各自加载 GPU 模型，模型服务持有一份示意权重；若再部署一个独立模型服务副本，通常还要另计其资源。队列把接入并发和设备执行并发分开，但会增加排队、序列化、取消传播及故障恢复的责任。
 
-![两个 API worker 经有界队列调用一个模型服务，模型服务管理 GPU 权重与临时内存，Web 并发和设备并发分别受限](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-model-serving-workers-residency-v1.png)
-*图：Excalidraw 架构示意。箭头表示请求关系，只有模型服务负责此图中的设备模型；队列并不保证显存共享或吞吐提升。*
+![两个 API worker 只接收和校验请求，不加载模型，经有界队列交给一个模型服务；模型服务持有一份 GPU 权重和临时显存并负责批处理；Web 并发和设备并发因此分开受限，但要另外设计排队容量、满载行为、请求期限和客户端断开时的取消](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-model-serving-queue-v1.dark.png)
+*图：只有模型服务持有设备上的模型；队列把 Web 并发和设备并发分开，但并不保证显存共享或吞吐提升。*
 
 有界队列需要约定容量、满载行为和请求期限。客户端断开后，排队任务是否撤销，已经开始的推理能否停止，都要单独设计。异步任务与持久化交付的区别见[异步任务队列](../../backend/api/async-job-queue.md)；这里的队列图不表示已经实现可靠消息投递。
 

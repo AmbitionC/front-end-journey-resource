@@ -97,7 +97,8 @@ Subagent 设计的重点是边界，而不是数量：以窄合同传入最小�
 
 [Deep Agents 官方概览](https://docs.langchain.com/oss/python/deepagents/overview)把它描述为基于 LangChain 组件与 LangGraph 运行时的 agent harness，提供文件上下文、子代理和可配置能力。当前文档说明从 v0.7 起任务规划为可选能力，不能把旧版默认计划工具当所有版本固定合同。这里解释机制，不声称候选人使用过某个版本。
 
-![子代理委派与结果归并](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deep-agent-delegation-archify-v1.png)
+![子代理委派与结果归并：主 Agent 保留目标与任务所有权，把限定子任务、必要材料和最小工具交给两个子代理；子代理在各自上下文里执行，长材料和产物写入约定了路径、所有者和版本的共享文件；主 Agent 按产物引用核验并归并后交付用户](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deep-agent-delegation-v1.dark.png)
+*图：主 Agent 委派子任务但保留所有权；子代理在各自上下文里干活，产物经约定好的共享文件交回，由主 Agent 核验归并。*
 
 委派时主代理保留目标与任务所有权，把限定子任务、必要材料与工具交给子代理；子代理在自己的上下文中执行并返回可核验产物。文件可用于卸载长材料，但要明确路径权限、文件版本与产物引用，不能把共同文件系统误认为自动共享完整对话。计划列表跟踪目标与进度，不是授权机制。
 

@@ -8,7 +8,8 @@
 
 教学流程先预留库存，再授权支付，最后确认订单。若支付确定失败，可以释放库存；若调用超时，先查询稳定操作 ID 的结果，不能既重复扣款又重复补偿。补偿是一个新的业务动作，可能不是原操作的数学逆，也不抹除已经被外部观察到的事实。[Microsoft Saga 模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)说明了本地事务、补偿、不可逆转折与可重试步骤。
 
-![预留库存后尝试支付，成功则确认订单；确定失败后释放预留，结果未知先对账，补偿失败保留恢复任务](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-saga-consistency-recovery-v1.png)
+![下单 Saga 的恢复路径：先预留库存，再授权支付，成功就确认订单；支付确定失败就释放库存；超时或结果未知先用稳定操作 ID 查询，实际成功则确认订单、实际失败再释放库存；补偿本身失败时持久化恢复任务继续重试](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-saga-recovery-v1.dark.png)
+*图：中间那步「查询支付结果」是关键：超时不能直接当失败去补偿，否则可能扣了款又释放了库存。*
 
 实际系统必须区分确定成功、确定失败与结果未知。释放库存、退款或通知都可能再次失败，因此持久化流程状态、尝试记录和待恢复任务，而不是仅在内存里写一个 catch。幂等键、去重与状态机约束防止重复提交和乱序消息越过合法状态。
 
