@@ -45,6 +45,32 @@ Linux namespace 可以让进程看到不同的进程树、挂载点、网络、�
 
 每个 job 使用唯一 ID、镜像摘要、策略版本和资源账本。沙箱重用虽能降低启动成本，却会带来租户数据残留、后台进程和缓存污染；默认一次一环境，高吞吐场景也需经过可信清理和隔离证明后才允许池化。
 
+## 把命令转交虚拟机，怎样保持执行语义
+
+把命令路由到虚拟机，通常是为了让未知代码与开发机文件、凭据和内核之间多一道隔离边界，同时便于按任务回收环境。虚拟机也需要限制共享目录、网络与管理接口；允许它任意访问宿主目录，仍会削弱隔离。这里讨论通用执行协议，不假设某个开源项目采用了特定虚拟化技术。
+
+“在沙箱里与本机执行一样”应先限定为：在声明支持的操作系统、工具链、输入和权限范围内，满足约定的可观察行为。不同内核、CPU 架构、网络服务和时钟下，不能保证任意命令逐字节等价；被安全策略拒绝的访问也不能为了兼容而悄悄回落到宿主执行。
+
+执行端至少要约定以下字段，并把用于复现的非敏感摘要写入 job 记录：
+
+| 契约 | 容易发生的差异 |
+|---|---|
+| 程序与参数 | 可执行文件版本、argv 边界、空格与引号被二次解析 |
+| Shell 模式 | 是直接启动程序，还是指定 shell 解释命令；shell 类型、启动文件与管道语义是否一致 |
+| 文件与目录 | cwd、路径映射、符号链接、大小写、输入快照、写回文件范围及权限 |
+| 环境 | 明确允许的环境变量、PATH、locale、时区、依赖锁定版本；不继承宿主全部环境 |
+| 标准流与终止 | stdin、stdout、stderr 的传输方式、是否 TTY、编码、退出码、信号、超时与取消确认 |
+
+[Node.js 子进程文档](https://nodejs.org/api/child_process.html)提供了一个具体例子：`spawn` 默认不启用 shell，而 `exec` 会通过 shell 解释命令；`cwd`、`env` 与 `stdio` 是独立选项。因此不能把整条 shell 字符串当成一个可执行文件名，也不能把已经拆好的 argv 无条件拼回 shell 字符串。前者会丢失管道和重定向含义，后者会改变参数边界并引入命令注入风险。
+
+还要区分**命令路由到虚拟机**与 **shell 的输出重定向**。例如 `tool > out.log 2>&1` 中，若 shell 在宿主启动，即使 `tool` 最终通过代理在虚拟机运行，`out.log` 仍可能由宿主 shell 打开。若产品承诺重定向文件也在沙箱内，就应让整个受支持的 shell 表达式在沙箱 shell 中解释，或设计等价的受限协议并明确不支持的语法。不要依赖字符串替换猜测路径；文件打开、输入传输和产物导出应有明确的执行端归属。
+
+### 先做最小复现，再做差分回归
+
+出现命令转发异常时，先保存 job、镜像摘要、工具版本、模式、cwd、允许环境的摘要、argv 或命令原文、退出状态与标准流，避免日志泄露凭据。用无敏感数据的最小命令复现，逐层比较调用方编码、传输解码、沙箱进程启动、路径映射和结果回传。只看到“远端执行失败”无法判断是程序错误、协议丢字段还是输出截断。
+
+差分测试应在受控本地基线和沙箱中使用相同输入，比较退出状态、stdout/stderr、产物内容及允许的副作用，预先说明可归一化的时间戳等字段。覆盖带空格和中文的参数、空输入、相对路径、管道与文件重定向、非零退出、stderr、大输出、超时和取消；TTY 与非 TTY 分开测。安全拒绝用例要断言“拒绝且无宿主副作用”。修复后把最小用例加入回归集，不能为了让结果一致而取消边界检查。
+
 ## 常见错误
 
 - 只启动 Docker 就宣称安全，没有丢 capability、网络和宿主挂载；
@@ -105,6 +131,7 @@ Linux namespace 可以让进程看到不同的进程树、挂载点、网络、�
 
 <!-- interview-source-history:start -->
 - [快手 AI 全栈一二面：Harness、沙箱与需求交付](../../../interview/kuaishou/ai/kuaishou-ai-8.md)
+- [MiniMax 平台研发二面：可观测性、节点权限与训练排障](../../../interview/minimax/ai/minimax-ai-2.md)
 - [快手 AI 应用一面：沙箱中的 Skill、工具调用与记忆压缩](../../../interview/kuaishou/ai/kuaishou-ai-12.md)
 - [字节 Agent Infra 校招：运行时、MySQL 与 LRU](../../../interview/bytedance/base/bytedance-base-25.md)
 - [字节 Agent 开发实习一面：自进化与评测](../../../interview/bytedance/base/bytedance-base-8.md)
@@ -118,3 +145,4 @@ Linux namespace 可以让进程看到不同的进程树、挂载点、网络、�
 - [Linux man-pages — namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)
 - [Linux Kernel — Seccomp BPF](https://www.kernel.org/doc/html/latest/userspace-api/seccomp_filter.html)
 - [Wasmtime — Security](https://docs.wasmtime.dev/security.html)
+- [Node.js — Child process](https://nodejs.org/api/child_process.html)

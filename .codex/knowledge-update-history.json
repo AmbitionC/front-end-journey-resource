@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "records": [
     {
       "key": "transformer-arch",
@@ -1991,19 +1991,29 @@
       "key": "agent-sandbox",
       "label": "代码执行、浏览器与文件操作沙箱",
       "filePath": "llm/agent",
+      "action": "update",
+      "batch": "daily-content-20261201-b05",
+      "recordedAt": "2026-12-01",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-10-28",
-      "batch": "agentjourney-thirty-20261028",
-      "reason": "Remove the obsolete non-counting duplicate navigation after canonical historical sandbox count restoration; technical teaching content and historical source grades/statuses remain unchanged. Pending is not an online claim.",
+      "reason": "既有agent-sandbox覆盖威胁模型、能力与生命周期，最贴近命令在隔离环境运行；缺远端执行语义契约和命令路由/文件重定向区别，因此追加教学章节。escape主题偏逃逸防御而非执行契约，docker-basics偏打包。未声称原作者贡献或cube sandbox实现细节。",
       "previousRecord": {
         "key": "agent-sandbox",
         "label": "代码执行、浏览器与文件操作沙箱",
         "filePath": "llm/agent",
         "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-08-29",
-        "batch": "nowcoder-agent-market-20260829032320626-7f773caa"
+        "recordedAt": "2026-10-28",
+        "batch": "agentjourney-thirty-20261028",
+        "reason": "Remove the obsolete non-counting duplicate navigation after canonical historical sandbox count restoration; technical teaching content and historical source grades/statuses remain unchanged. Pending is not an online claim.",
+        "previousRecord": {
+          "key": "agent-sandbox",
+          "label": "代码执行、浏览器与文件操作沙箱",
+          "filePath": "llm/agent",
+          "status": "pending",
+          "action": "updated",
+          "recordedAt": "2026-08-29",
+          "batch": "nowcoder-agent-market-20260829032320626-7f773caa"
+        }
       }
     },
     {
@@ -3167,10 +3177,20 @@
       "key": "agent-sandbox-escape",
       "label": "沙箱逃逸风险与纵深防御",
       "filePath": "llm/production",
-      "status": "published",
-      "action": "created",
-      "recordedAt": "2026-07-17",
-      "batch": "agent-platform-backend-next-20-2026-07-17"
+      "action": "update",
+      "batch": "daily-content-20261201-b05",
+      "recordedAt": "2026-12-01",
+      "status": "pending",
+      "reason": "全文检索后，docker-basics侧重镜像构建与容器入门，无法准确承载常驻宿主安装代理的权限与攻击面；已有escape主题直接覆盖宿主socket、特权、可信控制面与逃逸防御，故复用该稳定key并补安装自举/可验收收敛/特权例外，不新建重复主题。节点agent是系统守护进程，未推定LLM能力。",
+      "previousRecord": {
+        "key": "agent-sandbox-escape",
+        "label": "沙箱逃逸风险与纵深防御",
+        "filePath": "llm/production",
+        "status": "published",
+        "action": "created",
+        "recordedAt": "2026-07-17",
+        "batch": "agent-platform-backend-next-20-2026-07-17"
+      }
     },
     {
       "key": "agent-audit-log",
@@ -5633,55 +5653,55 @@
       "label": "日志、指标、Tracing 与告警",
       "filePath": "backend/devops",
       "action": "update",
-      "batch": "daily-content-20261126-b02",
-      "recordedAt": "2026-11-26",
+      "batch": "daily-content-20261201-b05",
+      "recordedAt": "2026-12-01",
       "status": "pending",
-      "reason": "Source-grounded log-analysis task: input contract, event windows, request denominators and aggregate validation. Final independent release and same-SHA synchronization pending.",
+      "reason": "现有日志/指标/Tracing/告警主题准确命中，RED埋点、关键词计数与结构化排障已有强内容，但未覆盖工作流尝试与终态分离、计数对账、告警归属分母。仅新增这两个教学角度。agent-logs侧重日志信封，incident-response侧重事故处置，ai-observability侧重模型调用与评估，不新建重复主题。",
       "previousRecord": {
         "key": "logging-monitoring",
         "label": "日志、指标、Tracing 与告警",
         "filePath": "backend/devops",
+        "action": "update",
+        "batch": "daily-content-20261126-b02",
+        "recordedAt": "2026-11-26",
         "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-11-18",
-        "batch": "daily-content-20261118-b01",
-        "reason": "Source-grounded actual processing; awaiting reviewed publication.",
+        "reason": "Source-grounded log-analysis task: input contract, event windows, request denominators and aggregate validation. Final independent release and same-SHA synchronization pending.",
         "previousRecord": {
           "key": "logging-monitoring",
           "label": "日志、指标、Tracing 与告警",
           "filePath": "backend/devops",
           "status": "pending",
           "action": "updated",
-          "recordedAt": "2026-11-06",
-          "batch": "daily-content-20261106-second-publication",
-          "reason": "Bounded source-driven teaching additions actually completed; final independent review and exact-SHA online acceptance remain pending.",
+          "recordedAt": "2026-11-18",
+          "batch": "daily-content-20261118-b01",
+          "reason": "Source-grounded actual processing; awaiting reviewed publication.",
           "previousRecord": {
             "key": "logging-monitoring",
             "label": "日志、指标、Tracing 与告警",
             "filePath": "backend/devops",
             "status": "pending",
             "action": "updated",
-            "recordedAt": "2026-11-04",
-            "batch": "daily-content-20261104",
-            "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+            "recordedAt": "2026-11-06",
+            "batch": "daily-content-20261106-second-publication",
+            "reason": "Bounded source-driven teaching additions actually completed; final independent review and exact-SHA online acceptance remain pending.",
             "previousRecord": {
               "key": "logging-monitoring",
               "label": "日志、指标、Tracing 与告警",
               "filePath": "backend/devops",
               "status": "pending",
               "action": "updated",
-              "recordedAt": "2026-10-29",
-              "batch": "agentjourney-next-thirty-20261029",
-              "reason": "Actual source-question processing; final independent review and online release are pending.",
+              "recordedAt": "2026-11-04",
+              "batch": "daily-content-20261104",
+              "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
               "previousRecord": {
                 "key": "logging-monitoring",
                 "label": "日志、指标、Tracing 与告警",
                 "filePath": "backend/devops",
                 "status": "pending",
                 "action": "updated",
-                "recordedAt": "2026-10-28",
-                "batch": "agentjourney-thirty-20261028",
-                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                "recordedAt": "2026-10-29",
+                "batch": "agentjourney-next-thirty-20261029",
+                "reason": "Actual source-question processing; final independent review and online release are pending.",
                 "previousRecord": {
                   "key": "logging-monitoring",
                   "label": "日志、指标、Tracing 与告警",
@@ -5689,11 +5709,21 @@
                   "status": "pending",
                   "action": "updated",
                   "recordedAt": "2026-10-28",
-                  "batch": "historical-source-bindings-20261028",
-                  "previousPublication": {
+                  "batch": "agentjourney-thirty-20261028",
+                  "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                  "previousRecord": {
+                    "key": "logging-monitoring",
+                    "label": "日志、指标、Tracing 与告警",
+                    "filePath": "backend/devops",
                     "status": "pending",
-                    "batch": "complete-remaining-91-2026-07-18",
-                    "recordedAt": "2026-07-18"
+                    "action": "updated",
+                    "recordedAt": "2026-10-28",
+                    "batch": "historical-source-bindings-20261028",
+                    "previousPublication": {
+                      "status": "pending",
+                      "batch": "complete-remaining-91-2026-07-18",
+                      "recordedAt": "2026-07-18"
+                    }
                   }
                 }
               }
@@ -7790,19 +7820,29 @@
       "key": "distributed-training-parallelism",
       "label": "分布式训练：数据、张量与流水线并行",
       "filePath": "llm/basics",
+      "action": "update",
+      "batch": "daily-content-20261201-b05",
+      "recordedAt": "2026-12-01",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-15",
-      "batch": "daily-content-20261115-reviewed-cohorts",
-      "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
+      "reason": "已存在准确主题并保留DP/TP/PP和DDP桶/通信顺序强内容；缺少慢rank定位与硬件采集架构，补场景章而不新建重复topic。训练全流程仅概览训练生命周期；ai-observability面向模型服务调用，不能代替训练rank诊断。",
       "previousRecord": {
         "key": "distributed-training-parallelism",
         "label": "分布式训练：数据、张量与流水线并行",
         "filePath": "llm/basics",
-        "action": "create",
-        "batch": "nowcoder-263d20b6-ddba-4c4c-8601-ae97167ad2b5",
-        "date": "2026-11-12",
-        "status": "pending"
+        "status": "pending",
+        "action": "updated",
+        "recordedAt": "2026-11-15",
+        "batch": "daily-content-20261115-reviewed-cohorts",
+        "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
+        "previousRecord": {
+          "key": "distributed-training-parallelism",
+          "label": "分布式训练：数据、张量与流水线并行",
+          "filePath": "llm/basics",
+          "action": "create",
+          "batch": "nowcoder-263d20b6-ddba-4c4c-8601-ae97167ad2b5",
+          "date": "2026-11-12",
+          "status": "pending"
+        }
       }
     },
     {
