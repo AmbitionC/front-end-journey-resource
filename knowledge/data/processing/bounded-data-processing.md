@@ -4,7 +4,8 @@
 
 一个批处理的峰值可以从读取缓冲、当前块、转换临时对象、在途任务和待写结果逐项估算。按条数限块不一定足够：单条记录也可能很大，因此还应有字节与记录大小边界。格式解析器可能需要缓冲完整对象，压缩文件与跨块聚合也会改变工作集，必须核对实际格式与实现。
 
-![读取一个有界块后进行受限并发转换，结果进入有界写出队列；下游变慢时背压上游，落盘成功才推进检查点](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/bounded-data-processing-backpressure-v1.png)
+![有界数据处理链路：按条数和字节上限读取一个块，受限并发地转换，结果进入有界写出队列，再写出落盘，落盘成功才推进检查点；下游变慢时背压一路传回读取端；内存峰值要把读缓冲、当前块、在途任务临时对象和队列中待写结果逐项相加](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/bounded-data-processing-pipeline-v1.dark.png)
+*图：读取、在途转换和写出队列各有上界，下游慢了就背压回读取端；落盘成功才推进检查点。*
 
 ## 先限制在途，再讨论并发
 

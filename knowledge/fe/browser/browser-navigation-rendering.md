@@ -1,8 +1,8 @@
 浏览器把一次导航转成页面显示，需要解决三个不同问题：怎样取得资源、怎样把资源解析成页面结构、怎样把结构转换成像素。可以用这条责任链组织回答，但不能背成每次都发生、严格串行的一张固定时间表。
 
 
-![导航与缓存判断，经资源获取、解析、样式计算、布局和绘制，到合成与呈现。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/browser-navigation-rendering-archify-v1.png)
-*图：使用 Archify v2.16.0 绘制。这是初始渲染主要依赖的简图；实际资源加载、解析和脚本执行会交错，后续更新也可只触发部分阶段。*
+![浏览器初次渲染的责任链：先判断导航与缓存，再解析名称、建立或复用连接、取得 HTTP 响应；随后解析 HTML 与 CSS 得到 DOM 和 CSSOM，计算样式、布局、绘制并合成上屏；同步脚本可能暂停解析并修改 DOM，后续更新可以只触发其中一部分阶段](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/browser-navigation-rendering-pipeline-v1.dark.png)
+*图：上半段解决资源怎么来，下半段解决像素怎么出；这是初次渲染的主要依赖，实际加载、解析和脚本执行会交错，后续更新也可以只触发其中几段。*
 
 ## 导航、资源和页面状态
 

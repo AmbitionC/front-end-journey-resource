@@ -130,7 +130,8 @@ Prefill 一次性处理整段输入，计算量大、可以充分并行；Decode
 
 所以一些大规模推理系统把两个阶段拆到不同的机器上，Prefill 算完后把 KV Cache 传给 Decode 集群。Kimi 背后的 [Mooncake](https://arxiv.org/abs/2407.00079) 是代表，它以 KV Cache 为中心设计整个服务，还把缓存放到 CPU 内存和 SSD 上扩大容量、提高复用。代价是多了一段 KV 传输，值不值得要在实际负载下比较首 Token 延迟、逐 Token 延迟和吞吐。
 
-![PD 分离与 KV 交接](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prefill-decode-split-archify-v1.png)
+![PD 分离与 KV 交接：Prefill 集群一次并行处理整段输入，计算密集，决定首 Token 延迟；算好的 KV Cache 交给缓存池，可放在 CPU 内存和 SSD 上复用前缀；Decode 集群每步生成一个 Token 并反复读取 KV，受显存带宽限制，决定逐 Token 延迟；两者混在同一批 GPU 上时，长输入的 Prefill 会卡住正在输出的请求](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-prefill-decode-split-v1.dark.png)
+*图：Prefill 决定首 Token 延迟，Decode 决定逐 Token 延迟，中间多出一段 KV 交接；分开部署是为了避免长输入卡住正在输出的请求。*
 
 ## 小结
 

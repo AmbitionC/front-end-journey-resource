@@ -4,7 +4,8 @@
 
 训练不仅保存参数，还需要梯度、优化器状态与激活；不同精度、优化器和实现的占用不同。模型参数放得下，不证明目标批次和序列长度的训练过程也放得下。先量各类状态与峰值，再决定扩吞吐还是降低单设备占用。[PyTorch 分布式概览](https://docs.pytorch.org/tutorials/beginner/dist_overview.html)分别介绍复制与分片训练原语。
 
-![数据并行的设备各持完整模型处理不同样本，张量并行拆分同一层的矩阵，流水线并行按阶段传递微批次激活](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-training-parallelism-splits-v1.png)
+![三种并行拆的东西不同：数据并行让每张卡持有完整模型、处理不同样本，再同步梯度；张量并行把同一层的矩阵拆到多张卡，同一批输入各算一半，每层都要通信合并；流水线并行按层把模型切成阶段，微批次的激活在阶段之间传递，前后阶段互相等待会产生气泡](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/distributed-training-parallelism-v1.dark.png)
+*图：三栏分别拆样本、拆层内矩阵、拆模型阶段；通信发生的位置不同，对显存和互联的要求也不同。*
 
 ## 数据并行：同一模型处理不同样本
 

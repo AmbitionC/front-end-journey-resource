@@ -1,7 +1,7 @@
 “页面卡”不是一个可修复的根因。它可能是输入被主线程长任务阻塞、一次渲染触发了昂贵的 style/layout/paint、网络让关键资源晚到，或 React 把无关组件重复渲染。性能诊断的起点应是可复现交互和测量基线，而不是先加 `memo` 或删动画。
 
-![前端性能诊断从用户交互和现场指标进入 Performance trace，沿主线程长任务、渲染管线、网络与 React 渲染四条证据路径定位，并以回归指标验证修复](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontend-performance-diagnostics-v1.svg)
-*图：trace 用来缩小嫌疑范围；修复需要回到相同场景和相同指标验证，而不是只看一次开发机感受。*
+![前端性能诊断从可复现场景和现场指标进入 Performance trace 并记录基线，沿主线程长任务、渲染管线、网络与关键资源、React 重复渲染四条证据路径定位，针对证据修复后在相同场景和指标下回归验证，未达标回到 trace 继续定位](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontend-performance-diagnostics-loop-v1.dark.png)
+*图：trace 用来缩小嫌疑范围；修复需要回到相同场景和相同指标验证，未达标就回到 trace 继续找。*
 
 ## 概览：把“卡顿”变成可检验假设
 

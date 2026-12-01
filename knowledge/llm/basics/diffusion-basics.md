@@ -24,7 +24,7 @@ $$
 
 这里写的是一个常见目标；实际训练可能有条件输入、不同预测参数化、权重或其他损失。不能把它当成所有扩散模型都必须照抄的唯一公式。
 
-![训练从真实样本构造带噪输入并学习预测噪声，采样从随机噪声开始用固定模型和调度器循环生成](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/diffusion-basics-train-sample-archify-v1.png)
+![扩散模型的训练与采样：训练时从真实样本 x₀ 出发，随机取时间步 t 并加入噪声得到 x_t，模型预测噪声，与真实噪声的平方误差作为损失反向更新参数；采样时从纯噪声 x_T 开始，参数固定的模型预测噪声、调度器更新得到更干净的样本，循环到 t 为 0 输出结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/diffusion-train-sample-v1.dark.png)
 *图：训练抽取监督任务，采样走生成日程；采样循环不是每一步重新训练模型。*
 
 ## 采样：模型预测与调度器更新分工

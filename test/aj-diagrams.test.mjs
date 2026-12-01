@@ -36,3 +36,28 @@ test('面板一律最先画，不会盖住先写的箭头', () => {
   const panelAt = svg.indexOf('data-panel="1"'), arrowAt = svg.indexOf('marker-end');
   assert.ok(panelAt > 0 && arrowAt > 0 && panelAt < arrowAt, '面板矩形应排在箭头之前');
 });
+
+// 2026-12-01：Archify / Excalidraw / 旧 SVG / mermaid 导出图曾因不在迁移台账里被漏掉。
+// 知识库正文里引用资源仓 images 的图，一律得是 aj-diagrams 产物，并且源码在仓库里。
+test('知识库配图全部来自 aj-diagrams（有源码、引用深色版）', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.md') ? [join(dir, e.name)] : []);
+  const bad = [];
+  for (const file of walk('knowledge')) {
+    let fenced = false;
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+      if (fenced) return;
+      for (const m of line.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
+        const url = m[1];
+        if (!url.startsWith(`${OSS}/images/`)) continue;
+        const name = url.slice(`${OSS}/images/`.length);
+        const base = name.replace(/\.dark\.png$/, '');
+        if (base === name || !existsSync(`images/diagram-sources/${base}.aj.mjs`)) bad.push(`${file}:${i + 1} ${name}`);
+      }
+    });
+  }
+  assert.deepEqual(bad, [], `这些图不是 aj-diagrams 产物，按 .claude/skills/aj-diagrams 重画：\n${bad.join('\n')}`);
+});

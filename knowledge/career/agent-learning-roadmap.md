@@ -14,17 +14,8 @@
 [CS Curricula 2023](https://csed.acm.org/final-report/) 将软件、系统、数据、AI 与安全列为相互关联的基础知识域；学习路线应先补任务所需依赖，而不是从某个流行框架倒推全部能力。
 
 
-![四阶段学习节奏样例：打地基3周、Agent核心4周、进阶4周、工程化6周；横轴为从第0周开始的相对周数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pdf-agent-learning-roadmap-mermaid-bc885a73a4f0.png)
-
-*图：总览保留完整阶段关系；下面两张详图沿同一相对周数轴阅读，保留重叠区域。详图边缘的文字或条带裁切不代表阶段起止，请结合总览与相邻详图阅读。*
-
-**详图 1/2：左侧窗口**
-
-![四阶段学习节奏局部1：放大阅读阶段名称、条带与相对周数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pdf-agent-learning-roadmap-mermaid-bc885a73a4f0-detail-1-1.png)
-
-**详图 2/2：右侧窗口**
-
-![四阶段学习节奏局部2：放大阅读阶段名称、条带与相对周数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/pdf-agent-learning-roadmap-mermaid-bc885a73a4f0-detail-1-2.png)
+![四阶段学习节奏样例，横轴是从第 0 周开始的相对周数：打地基第 0 到 3 周，Agent 核心第 3 到 7 周，进阶与生态第 7 到 11 周，工程化与实战第 11 到 17 周；按每阶段上限排，合计 12 到 17 周只是练习节奏，不保证结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-learning-roadmap-timeline-v1.dark.png)
+*图：横轴是从第 0 周开始的相对周数，按每阶段上限排；正文的阶段区间更宽，实际节奏取决于已有基础和每周投入。*
 
 ---
 

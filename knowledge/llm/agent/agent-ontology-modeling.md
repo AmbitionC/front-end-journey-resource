@@ -16,7 +16,8 @@ OWL 的开放世界假设意味着某事实未记录不等于事实为假。不�
 
 已有接口可以作为执行适配器，但直接暴露接口往往遗漏对象语义、合法状态、权限来源和未知结果。工具设计应缩窄意图并让执行端检查条件。结构正确的 JSON 不自动拥有执行权，详见[工具契约](agent-tool-design.md)。
 
-![领域语义模型描述对象和关系，Action合同描述操作约束，MCP适配提供发现调用，执行系统独立验证权限与业务状态](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-ontology-modeling-boundaries-v1.png)
+![本体建模的四层边界：领域语义模型描述对象、关系和术语，不提供实际写入与权限；Action 合同声明输入、前置条件、权限、副作用、幂等和错误，不代表执行时的真实状态；MCP 适配负责发现与调用，不保证业务正确与授权；执行系统独立校验权限与业务状态后才真正写入](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-ontology-layers-v1.dark.png)
+*图：左列每层回答一个问题，右列是它不能自动提供的东西；权限和业务状态最终由执行系统独立校验。*
 
 ## 与 MCP、普通接口有什么关系
 

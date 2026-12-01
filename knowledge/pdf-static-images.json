@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "expectedCount": 119,
+  "expectedCount": 115,
   "entries": [
     {
       "id": "context-engineering:mermaid:45",
@@ -386,67 +386,6 @@
           "outputSha256": "3dbab800390b7c4d99acc6dda1c616d48453147337c901ef92779c4543821d84",
           "width": 580,
           "height": 1182
-        }
-      ]
-    },
-    {
-      "id": "agent-memory-architecture:svg:14",
-      "kind": "svg",
-      "articlePath": "knowledge/llm/agent/agent-memory-architecture.md",
-      "articleSha256": "6e8f75dcb7db41423296d7c17d5be0acb415fab2c9037d8baf1f6110792a32f7",
-      "line": 14,
-      "sourceText": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-memory-write-recall-policy-v2.svg",
-      "sourceSha256": "008387af2e11b87e53b1c4cf3f58110f5493f6bd5685da63b02b3ffe2a553626",
-      "url": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-memory-write-recall-policy-v2.svg",
-      "vectorPath": "images/agent-memory-write-recall-policy-v2.svg",
-      "vectorSha256": "a71864f1643640429443d1b059dc556d1648f41ba88f4d1bed0302cdf0bd9daf",
-      "alt": "Agent 记忆写入与召回策略：请求和运行上下文经过写入门进入事实、证据或检查点存储；冲突和低置信内容进入隔离区，不自动流向回答或动作",
-      "cacheKey": "82aa86f87456f1e0f36eaa0ce834b39dcfb053a35d9d76659bb67221bb7b88f4",
-      "renderer": {
-        "puppeteer": "24.43.1",
-        "browser": "Chrome/156.0.8078.49",
-        "scale": 2,
-        "fontFamily": "PingFang SC, Arial, sans-serif",
-        "actualFontChecks": {
-          "pingFang": true,
-          "arial": true
-        }
-      },
-      "outputPath": "images/pdf-agent-memory-architecture-svg-82aa86f87456.png",
-      "outputSha256": "d99ba86d38f69e70ed087e12db6c7522b79886c9d9ff8f33c8d8fcb931cdac32",
-      "width": 2400,
-      "height": 1360,
-      "renderedVectorSha256": "635cfb931d9583a2c96834eba88135ac6bda3603b296bf66deaea4a941ce8932",
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "sourceVectorSha256": "635cfb931d9583a2c96834eba88135ac6bda3603b296bf66deaea4a941ce8932",
-          "rect": [
-            0,
-            0,
-            1000,
-            680
-          ],
-          "outputPath": "images/pdf-agent-memory-architecture-svg-82aa86f87456-detail-1-1.png",
-          "outputSha256": "af4a46bdbe16a655bf252041ca1b7ca80b52b263f862a2ec003a6a9f3b9ce561",
-          "width": 2000,
-          "height": 1360
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "sourceVectorSha256": "635cfb931d9583a2c96834eba88135ac6bda3603b296bf66deaea4a941ce8932",
-          "rect": [
-            900,
-            0,
-            300,
-            680
-          ],
-          "outputPath": "images/pdf-agent-memory-architecture-svg-82aa86f87456-detail-1-2.png",
-          "outputSha256": "2871dc21d28d7ba77f85cae58ad4d964f17200b7fec6717c3ac06b925f143724",
-          "width": 600,
-          "height": 1360
         }
       ]
     },
@@ -958,79 +897,6 @@
           "outputSha256": "a1c9fc9aa08cd179fc3c6aa81a9c3ddd0ea01b45860abdd3c71cdd786bb9640d",
           "width": 400,
           "height": 1160
-        }
-      ]
-    },
-    {
-      "id": "agent-deterministic-workflow:svg:29",
-      "kind": "svg",
-      "articlePath": "knowledge/llm/agent/agent-deterministic-workflow.md",
-      "articleSha256": "a3fa36e4a79022e9c2267c4228a2c1ce70929a6b9a4fc91c429493aaf5002ed4",
-      "line": 29,
-      "sourceText": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-orchestration-choice-boundary-v1.svg",
-      "sourceSha256": "14c008fca27f891ee00adb517dc1d2fd6687be89b2a12e5b45469df52e3dfb17",
-      "url": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-orchestration-choice-boundary-v1.svg",
-      "vectorPath": "images/agent-orchestration-choice-boundary-v1.svg",
-      "vectorSha256": "5852383bd432277896a8c6dae7c4e53c1407471006fd019b73e7e4de845f82d9",
-      "alt": "Workflow、Supervisor 与 Agent Teams 的选择边界：三种编排拓扑最终都进入统一质量与副作用门禁",
-      "cacheKey": "9935103447a17537d5ed3c5e4593dbc64c3b29370d5554cfa600e3991955ad84",
-      "renderer": {
-        "mermaid": "11.15.0",
-        "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
-        "puppeteer": "24.43.1",
-        "scale": 2,
-        "fontFamily": "PingFang SC, Arial, sans-serif",
-        "fonts": [
-          {
-            "name": "PingFang.ttc",
-            "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
-          },
-          {
-            "name": "Arial.ttf",
-            "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
-          },
-          {
-            "name": "Arial Unicode.ttf",
-            "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
-          }
-        ],
-        "browser": "Chrome/148.0.7778.97"
-      },
-      "outputPath": "images/pdf-agent-deterministic-workflow-svg-9935103447a1.png",
-      "outputSha256": "2a40c712886a2477e75fb266e3d669f9aae5da77d8938eddc3da9b4a859d18e4",
-      "width": 2480,
-      "height": 1480,
-      "renderedVectorSha256": "1f99b9371d044575e36f90804958b2edcafee6ec761a9d9a6cbdca98e0179dec",
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "sourceVectorSha256": "1f99b9371d044575e36f90804958b2edcafee6ec761a9d9a6cbdca98e0179dec",
-          "rect": [
-            0,
-            0,
-            1000,
-            700
-          ],
-          "outputPath": "images/pdf-agent-deterministic-workflow-svg-9935103447a1-detail-1-1.png",
-          "outputSha256": "b76c5ca60ee9f07c3df819272928049b662de72685618dc3030ecbd69a7657cd",
-          "width": 2000,
-          "height": 1400
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "sourceVectorSha256": "1f99b9371d044575e36f90804958b2edcafee6ec761a9d9a6cbdca98e0179dec",
-          "rect": [
-            900,
-            0,
-            300,
-            700
-          ],
-          "outputPath": "images/pdf-agent-deterministic-workflow-svg-9935103447a1-detail-1-2.png",
-          "outputSha256": "cf4f899a18c5db11cc85bf6210b31d5c1ee23a103dc30e025d985ccb75b3681d",
-          "width": 600,
-          "height": 1400
         }
       ]
     },
@@ -1834,79 +1700,6 @@
           "outputSha256": "4521efdc2789fd440d5ae15390fe27db77349890df41348ba42e067d786e73b3",
           "width": 400,
           "height": 1160
-        }
-      ]
-    },
-    {
-      "id": "agent-intent-clarification:svg:3",
-      "kind": "svg",
-      "articlePath": "knowledge/llm/agent/agent-intent-clarification.md",
-      "articleSha256": "5992796f8c8126e0ff96003ecab21d83fa9b499cef82ae84d1fd7a49d169084c",
-      "line": 3,
-      "sourceText": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-intent-clarification-routing-v1.svg",
-      "sourceSha256": "2e4c72f856edda568ae70ef90db7f8de9dc9914d0cce067d5dc2bae890ea882d",
-      "url": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-intent-clarification-routing-v1.svg",
-      "vectorPath": "images/agent-intent-clarification-routing-v1.svg",
-      "vectorSha256": "26fb1ed3398f2a8b07d760a5a959d0b21b268d4bc1a9a41931303e93bfb54b45",
-      "alt": "意图树将用户输入拆为目标、对象、约束和授权；高置信度路径直接执行，低置信度或高风险路径进入澄清与确认，再进入路由和评估",
-      "cacheKey": "fd6b00c1d07640c53ce947afbd17fe946b40162ce8a99132e8c1b505d737d5e5",
-      "renderer": {
-        "mermaid": "11.15.0",
-        "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
-        "puppeteer": "24.43.1",
-        "scale": 2,
-        "fontFamily": "PingFang SC, Arial, sans-serif",
-        "fonts": [
-          {
-            "name": "PingFang.ttc",
-            "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
-          },
-          {
-            "name": "Arial.ttf",
-            "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
-          },
-          {
-            "name": "Arial Unicode.ttf",
-            "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
-          }
-        ],
-        "browser": "Chrome/148.0.7778.97"
-      },
-      "outputPath": "images/pdf-agent-intent-clarification-svg-fd6b00c1d076.png",
-      "outputSha256": "e99d9c71affa7e0b047b3f9675cc3a609dff1391ad4dff2caffe01ae3c9be8ae",
-      "width": 2480,
-      "height": 1380,
-      "renderedVectorSha256": "e3af68b9c9e54e9b90e91f451bc8beeef89ef897a6f332c900c2e4bf3dac3d3e",
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "sourceVectorSha256": "e3af68b9c9e54e9b90e91f451bc8beeef89ef897a6f332c900c2e4bf3dac3d3e",
-          "rect": [
-            0,
-            0,
-            1000,
-            650
-          ],
-          "outputPath": "images/pdf-agent-intent-clarification-svg-fd6b00c1d076-detail-1-1.png",
-          "outputSha256": "38cbf5c480ebed5f7d3c7e961bf62faa35ce01eed15d9ee03151f5a092332211",
-          "width": 2000,
-          "height": 1300
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "sourceVectorSha256": "e3af68b9c9e54e9b90e91f451bc8beeef89ef897a6f332c900c2e4bf3dac3d3e",
-          "rect": [
-            900,
-            0,
-            300,
-            650
-          ],
-          "outputPath": "images/pdf-agent-intent-clarification-svg-fd6b00c1d076-detail-1-2.png",
-          "outputSha256": "4a86cd2237206225a53c5c77a1ca6ce0f85bc9e08141d30d4e02e1bf24ded0ad",
-          "width": 600,
-          "height": 1300
         }
       ]
     },
@@ -6036,79 +5829,6 @@
       "width": 1448,
       "height": 350,
       "renderedVectorSha256": "d91be6ebf00cc75c07635702be5ae3bd750a12573fef9ecec2be4444110db819"
-    },
-    {
-      "id": "frontend-performance-diagnostics:svg:3",
-      "kind": "svg",
-      "articlePath": "knowledge/frontend/engineering/frontend-performance-diagnostics.md",
-      "articleSha256": "2a7b085fe01c43a0ae58d7c9677859f96ad74758d845872c3e7488e8d4e1eaf1",
-      "line": 3,
-      "sourceText": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontend-performance-diagnostics-v1.svg",
-      "sourceSha256": "40b3564c6a48606ee06f64dc56b0582968bd6d64b2d8c8e0aff8e35bc38ebcdf",
-      "url": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontend-performance-diagnostics-v1.svg",
-      "vectorPath": "images/frontend-performance-diagnostics-v1.svg",
-      "vectorSha256": "89b05dd89251a8a5e1d603d37cf52dcee2601aaadd992ac406d7ee10935e4261",
-      "alt": "前端性能诊断从用户交互和现场指标进入 Performance trace，沿主线程长任务、渲染管线、网络与 React 渲染四条证据路径定位，并以回归指标验证修复",
-      "cacheKey": "3c26eb15d3af3e9999c14f6d2642663965be19109dc326adf30013e7c8c1252b",
-      "renderer": {
-        "mermaid": "11.15.0",
-        "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
-        "puppeteer": "24.43.1",
-        "scale": 2,
-        "fontFamily": "PingFang SC, Arial, sans-serif",
-        "fonts": [
-          {
-            "name": "PingFang.ttc",
-            "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
-          },
-          {
-            "name": "Arial.ttf",
-            "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
-          },
-          {
-            "name": "Arial Unicode.ttf",
-            "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
-          }
-        ],
-        "browser": "Chrome/148.0.7778.97"
-      },
-      "outputPath": "images/pdf-frontend-performance-diagnostics-svg-3c26eb15d3af.png",
-      "outputSha256": "169614ea29e7aab2d4b57a0847c5247dc6c6da305262e21c2936a3016dfcec97",
-      "width": 2480,
-      "height": 1380,
-      "renderedVectorSha256": "e7041b5334aca0446fd8e22bdb011827ac5398d24beabca9d4908375081535e7",
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "sourceVectorSha256": "e7041b5334aca0446fd8e22bdb011827ac5398d24beabca9d4908375081535e7",
-          "rect": [
-            0,
-            0,
-            1000,
-            650
-          ],
-          "outputPath": "images/pdf-frontend-performance-diagnostics-svg-3c26eb15d3af-detail-1-1.png",
-          "outputSha256": "a81355fb198fd716de81e73d091e489fb126979461e4e0762837bb9c2e8840ce",
-          "width": 2000,
-          "height": 1300
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "sourceVectorSha256": "e7041b5334aca0446fd8e22bdb011827ac5398d24beabca9d4908375081535e7",
-          "rect": [
-            900,
-            0,
-            300,
-            650
-          ],
-          "outputPath": "images/pdf-frontend-performance-diagnostics-svg-3c26eb15d3af-detail-1-2.png",
-          "outputSha256": "a4557a295094cdf4218c53e3c757ca5db3bc08a39db3c05e59fcea2dcc5dc086",
-          "width": 600,
-          "height": 1300
-        }
-      ]
     },
     {
       "id": "agent-role-landscape:mermaid:32",
