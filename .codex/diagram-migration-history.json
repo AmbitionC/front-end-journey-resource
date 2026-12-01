@@ -425,9 +425,19 @@
       ],
       "renderer": "aj-diagrams",
       "diagramType": "themed-svg",
-      "batchId": "aj-diagrams-legacy-batch1",
+      "batchId": "nowcoder-pr180-sampling-normalization",
       "publishedEvidence": null,
       "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-inference-params-sampling-v5.aj.mjs",
+          "sourceSha256": "f5bf9d45e837fbd1694fdb20996b0640de12691a19d9898616468cc690acfde8",
+          "darkPng": "images/llm-inference-params-sampling-v5.dark.png",
+          "lightPng": "images/llm-inference-params-sampling-v5.light.png",
+          "darkSha256": "a70cf6d9a0869c1f4e5c50e0f2b8de4c7682edaac3901ad0a9f6f9f6a9ddfaf0",
+          "lightSha256": "b392324f8bd7a2bcbe7c32e7023ced12fc0bf034297db04d90c4c936dc614ea9"
+        }
+      ],
+      "previousReplacementAssets": [
         {
           "source": "images/diagram-sources/llm-inference-params-sampling-v4.aj.mjs",
           "sourceSha256": "d3b5943b28121efb37ccdd7c71e5c67072944e90fa23ba9ceb0e2613a48c9510",
@@ -436,7 +446,8 @@
           "darkSha256": "9ace15be63a999a8b52b1e6260ab72771777e6b11c1438d03e47aacd5be78c66",
           "lightSha256": "2bb7b50754019e18ebb9a41abc4bc8a739017ad142311bb6cc7c50fe1648d63d"
         }
-      ]
+      ],
+      "correction": "Normalize the seven-candidate probability example to one while preserving the Top-P 0.8 minimal prefix of four."
     },
     {
       "key": "llm-tokenizer",
