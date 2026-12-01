@@ -39,8 +39,8 @@ console.log({
 
 `response.output` 是由不同类型条目组成的数组，可能包含文本消息、推理项和工具调用；`output_text` 是 SDK 提供的文本聚合便捷属性。不要假设所有结果都在 `output[0].content[0]`。
 
-![服务端通过 OpenAI SDK 调用 Responses API，处理模型输出或工具调用，并通过事件流接收增量结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/openai-sdk-responses-lifecycle-v3.webp)
-*图：密钥只在业务服务中；模型提出工具调用，业务服务校验并执行，再把工具结果交还模型。*
+![OpenAI SDK 调用 Responses API 的完整循环。业务服务持有密钥，先校验输入和权限，再通过 OpenAI SDK（设超时和有限重试）调用 Responses API。返回的 output 是多种条目组成的数组：文本消息用 output_text 聚合读取，不要假设在 output[0]；如果是 function_call，由业务服务解析并校验参数后执行真实函数，再用同一个 call_id 把 function_call_output 交回模型继续。设置 stream: true 时，服务按事件 type 处理增量，客户端断开就用 AbortController 取消上游。每次调用都记录 request ID、usage 和错误码，便于排查和对账](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/openai-sdk-responses-lifecycle-v4.dark.png)
+*图：密钥只在业务服务中；模型提出工具调用，业务服务校验并执行，再把工具结果交还模型，流式事件一路回到前端。*
 
 ## 指令与多轮状态
 

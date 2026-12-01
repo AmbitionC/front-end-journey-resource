@@ -13,7 +13,7 @@ Prompt 的一次改字，可能同时改变准确率、格式、延迟、Token �
 
 因此日志中的 `prompt_version` 最好指向一个不可变清单，而不是只指向某个文本文件。OpenAI 的 Prompt 指南也建议把 Prompt 构造器集中管理，并在变更前加入代表性 fixtures、测试和评测，再通过发布系统或功能开关分阶段上线。[OpenAI 文本生成指南](https://developers.openai.com/api/docs/guides/text)
 
-![提示包先经过离线评测，再进入稳定分流的灰度或 A/B 实验，由指标与护栏决定发布或回滚](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-versioning-experiment-v3.webp)
+![Prompt 版本发布流程。一个版本是一份不可变清单，锁定指令模板、模型快照与参数、工具与 Schema、检索配置、输出结构和后处理。先离线评测：用代表性数据集和可重复的评分器，核心质量不低于基线、安全和格式用例全过、成本延迟不越线才晋级。再上线做稳定分流的 A/B 或灰度：按用户或账号固定分配到 A 或 B，只改变目标变量。按事先定好的主要指标、质量护栏、系统护栏和停止规则判断：达标就逐步扩大到全量，触发停止条件就回滚到上一版。只有把模板、模型、工具和输出结构一起锁定，A/B 结果才知道比较的是什么](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-versioning-experiment-v4.dark.png)
 *图：只有把模板、模型、工具和输出结构一起锁定，A/B 结果才知道究竟比较了什么。*
 
 ## 用不可变清单描述一个版本

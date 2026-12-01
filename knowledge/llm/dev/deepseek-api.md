@@ -4,7 +4,8 @@
 
 DeepSeek 同时提供 OpenAI 与 Anthropic 风格的兼容入口。这里的“兼容”主要指请求结构和 SDK 使用方式相近，并不意味着模型名称、扩展参数、错误行为和能力边界完全相同。迁移时必须重新检查这些差异。
 
-![DeepSeek API 的请求、思考与工具闭环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deepseek-api-thinking-tools-v3.webp)
+![DeepSeek API 的请求、思考与工具闭环。业务服务在服务端保存密钥，通过 OpenAI 或 Anthropic 风格的兼容入口请求，请求发往哪里由 baseURL 决定，但模型名、扩展参数和错误行为仍要核对。模型可以用非思考模式或思考模式；思考模式会返回 reasoning_content 和 content 两部分，content 才是给用户的最终回答，部分采样参数会被忽略。如果模型发起工具调用，业务服务校验参数后执行工具，再把工具结果交回；思考模式下继续会话时，必须回传上一条 assistant 消息里的 reasoning_content，否则可能得到 400。模型名用环境变量配置，上线前核对官方模型与计费页](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deepseek-api-thinking-tools-v4.dark.png)
+*图：思考模式返回推理文本和最终回答两部分，只把 content 展示给用户；继续会话时要回传上一条 reasoning_content。*
 
 截至 2026 年 7 月，官方文档列出的主力模型是 `deepseek-v4-flash` 与 `deepseek-v4-pro`。历史别名 `deepseek-chat`、`deepseek-reasoner` 已进入弃用窗口，不应继续写进新项目。模型和价格会变，生产代码应通过环境变量配置，并在上线前核对官方模型与计费页。
 

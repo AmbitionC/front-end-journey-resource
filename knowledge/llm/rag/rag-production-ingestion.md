@@ -72,8 +72,8 @@ Embedding 按 token 预算组成有界批次，记录每项 chunk ID、内容哈
 
 只记录“索引更新时间”无法解释为什么一次升级改变了召回。manifest 使线上答案、离线评测和事故回放指向同一套构建输入。
 
-![版本化摄取流程：UPSERT 经校验、解析与分块生成索引；DELETE 写持久删除标记并清理派生产物。候选构建经门禁后切换并核实路由，回滚、删除标记与权限撤回均受当前查询过滤约束](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-production-ingestion-versioned-pipeline-v2.png)
-*图：DELETE 分支不经过解析、分块或 embedding。删除标记与现行权限独立约束查询，不能等待重建或通过回滚恢复已撤销访问；路由切换还需核实实际指向。*
+![版本化摄取流程。来源先登记 ID、版本和权限，再按变更类型分两条路：UPSERT 依次做取数校验、解析与分块、生成索引表示；DELETE 不经过解析和 embedding，先写持久删除标记，再按范围清理派生产物。两条路都汇入候选构建版本，经过完整性、版本、权限和质量门禁后切换路由，并核实路由实际指向。切换失败按合同回滚到已验证构建版本。无论用哪个版本，查询时都要再按删除标记和现行权限过滤，权限撤回直接作用在这一层，最后才得到可服务的有版本证据](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-production-ingestion-versioned-pipeline-v3.dark.png)
+*图：DELETE 分支不经过解析、分块或 embedding；不管用哪个构建版本，查询时都要按删除标记和现行权限再过滤一次，回滚也不能恢复已撤销的访问。*
 
 ## 增量更新不是只做 upsert
 

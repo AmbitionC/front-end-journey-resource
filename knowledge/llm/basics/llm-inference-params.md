@@ -10,7 +10,7 @@ $$
 
 随后，解码器可以取最大概率项（greedy），也可以从过滤和归一化后的分布中随机采样。这个过程会在每个生成位置重复。
 
-![Logits 经 Temperature 缩放，再选择 Top-K 或 Top-P 过滤并采样下一个 Token](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-inference-params-sampling-v3.webp)
+![生成每个 Token 时的采样流程：模型先给每个候选一个原始分数 logits，除以 Temperature 缩放，经 Softmax 变成概率分布，再可选地用 Top-K 或 Top-P 去掉长尾，对保留项重新归一化后按分布采样，或用 greedy 直接取最大。下方三个小图：Temperature 低时分布更尖锐、高时更平坦；Top-K 固定保留概率最高的 K 个；Top-P 按概率从高到低累加，保留累计达到 p 的最小集合，候选数随分布变化。参数支持和执行顺序以各家模型 API 为准](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-inference-params-sampling-v4.dark.png)
 *图：Temperature 改变分布形状；Top-K 固定候选数量，Top-P 按累计概率动态确定候选集合。具体支持和执行顺序以模型 API 为准。*
 
 ## 贪心搜索与束搜索：怎样选择整段序列

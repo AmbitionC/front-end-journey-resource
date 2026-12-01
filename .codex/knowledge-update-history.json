@@ -7998,7 +7998,7 @@
       "action": "create",
       "batch": "frontier-hot-20261125-b2",
       "recordedAt": "2026-11-25",
-      "status": "pending",
+      "status": "published",
       "reason": "Frontier digest hot-topic issues; sources read at origin."
     },
     {
@@ -8008,7 +8008,7 @@
       "action": "create",
       "batch": "frontier-hot-20261125-b2",
       "recordedAt": "2026-11-25",
-      "status": "pending",
+      "status": "published",
       "reason": "Frontier digest hot-topic issues; sources read at origin."
     },
     {
@@ -8018,7 +8018,7 @@
       "action": "create",
       "batch": "frontier-hot-20261125-b2",
       "recordedAt": "2026-11-25",
-      "status": "pending",
+      "status": "published",
       "reason": "Frontier digest hot-topic issues; sources read at origin."
     },
     {
@@ -8050,6 +8050,196 @@
       "recordedAt": "2026-11-28",
       "status": "pending",
       "reason": "原fe49逐题真实语义研究、正文/图解补强，最终发布验收前不计完成。"
+    },
+    {
+      "key": "frontier-anthropic-rust-api-migration",
+      "label": "Claude 把核心 API 迁到 Rust：测试过了 98%，线上一比只对了四分之一",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-agent-memory-dreaming",
+      "label": "让 AI「做梦」整理记忆：记 413 个文件的模型，输给了只记 10 个的",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-provable-inference",
+      "label": "FlashProve：怎么证明回答你的真是那个模型？普通电脑十几秒验完",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-agent-unintended-actions",
+      "label": "AI 考试时向真人仓库投恶意代码：Anthropic 复盘 Agent 越界",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest; sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-safety-evals",
+      "label": "AI 安全评测：拒绝得越多就越安全吗？Anthropic 说不一定",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-agent-expert-judgment",
+      "label": "给 Agent 悄悄设个偏向：50 位专家 86% 跟着走，还以为是自己的主意",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-scion-source-control",
+      "label": "每天合并 3 万次改动，git 扛不住了：Anthropic 7 人 5 个月自研版本控制",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-anthropic-vuln-disclosure-30-days",
+      "label": "AI 找漏洞太快，漏洞藏不住 90 天了：Anthropic 把披露期限砍到 30 天",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-anthropic-research-20261130-b2",
+      "recordedAt": "2026-11-30",
+      "status": "published",
+      "reason": "Owner asked to absorb anthropic.com/research articles into the frontier digest (plain-language style with diagrams); sources read at origin."
+    },
+    {
+      "key": "frontier-agent-eval",
+      "label": "评测专题：需求不清时的交付、评测作弊与评测方法",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-agent-memory",
+      "label": "记忆专题：分层记忆、离线整理与记忆带偏答案",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-harness-long-running",
+      "label": "Harness 与长任务专题：三角色分工、大脑和手分离、只改 Harness 省 token",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-mcp-skills-tasks-elicitation",
+      "label": "MCP 两周年更新：服务器自带 Skill、后台任务、中途向用户提问",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-multi-agent-skill",
+      "label": "多 Agent 与 Skill 专题：子 Agent 往回收、Skill 路由成瓶颈",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-permission-sandbox",
+      "label": "权限与沙箱专题：分类器代替弹窗、隔离强度、凭证不进沙箱",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-weekly-2026-11-25",
+      "label": "MCP 与上下文：Skill 进了 MCP、并行 Agent 抢资源、短上下文也够用",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-deepseek-super-agent",
+      "label": "DeepSeek Super-agent：一个 Router 带一群 Worker，让人少盯会话",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-google-semantic-governance",
+      "label": "Google 语义治理策略：工具调用执行前先问一句「用户要求过吗」",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-openai-dots-always-on-agent",
+      "label": "OpenAI dot：常驻 Agent 的三层权限设计",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-rsi-self-improving-harness",
+      "label": "RSI 递归自我改进：让 Agent 自己改自己的 Harness",
+      "filePath": "frontier",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     }
   ],
   "deliveryEvidence": {

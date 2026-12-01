@@ -183,12 +183,16 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-open-source-deployment-stack-v3.aj.mjs",
-          "sourceSha256": "cdacc045ae473258373adaa11d766f96b8187c11a67510f5bf7d67a147d3a697",
-          "darkPng": "images/llm-open-source-deployment-stack-v3.dark.png",
-          "lightPng": "images/llm-open-source-deployment-stack-v3.light.png",
+          "source": "images/diagram-sources/llm-open-source-deployment-stack-anim.aj.mjs",
+          "sourceSha256": "77c8ef86d328ae0cfafd35da664b81c3eaadf80f9b194ed2334ebabba213a3e2",
+          "darkPng": "images/llm-open-source-deployment-stack-anim.dark.png",
+          "lightPng": "images/llm-open-source-deployment-stack-anim.light.png",
           "darkSha256": "a46af43236890fa11b079056a921f25c39f036f1c7879f96a034f9447d9c05f7",
-          "lightSha256": "9a375900972e6eaca77672df9519bde28f0958dd0120cee588b7b3b2e8fc78b2"
+          "lightSha256": "9a375900972e6eaca77672df9519bde28f0958dd0120cee588b7b3b2e8fc78b2",
+          "darkSvg": "images/llm-open-source-deployment-stack-anim.dark.svg",
+          "lightSvg": "images/llm-open-source-deployment-stack-anim.light.svg",
+          "darkSvgSha256": "d7b68b48ea5f4a02a84b2b3eee8c4b4782b6f6776b9f099b911badaa25af1145",
+          "lightSvgSha256": "30048f143322129d7907bfefd500f49672d9952981b233379d55bdc4283785bd"
         }
       ],
       "followUps": [
@@ -196,7 +200,8 @@
           "batchId": "aj-diagrams-pr131-followups",
           "note": "按 #131 独立审核的非阻塞意见修图，换新版本名，不覆盖已发布图片"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "transformer-arch",
@@ -296,14 +301,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-long-context-working-context-v2.aj.mjs",
-          "sourceSha256": "c63c23b30b64efdb090a80c296bebea3a5a5094e4d580ceb66e94591d7f83661",
-          "darkPng": "images/llm-long-context-working-context-v2.dark.png",
-          "lightPng": "images/llm-long-context-working-context-v2.light.png",
+          "source": "images/diagram-sources/llm-long-context-working-context-anim.aj.mjs",
+          "sourceSha256": "a3f3355a206371f5cff3c9b24caf730ae2034ef0a9926ec5753fe9b956f67872",
+          "darkPng": "images/llm-long-context-working-context-anim.dark.png",
+          "lightPng": "images/llm-long-context-working-context-anim.light.png",
           "darkSha256": "3ccbbe575c9094ee365a2fd4a8c514bf07ac21321831a0c70eee6a7c10cfee55",
-          "lightSha256": "2da562cff82c5a7d0eed81f71ddfc8d18bad931e7fdff31131cc9f525639bddb"
+          "lightSha256": "2da562cff82c5a7d0eed81f71ddfc8d18bad931e7fdff31131cc9f525639bddb",
+          "darkSvg": "images/llm-long-context-working-context-anim.dark.svg",
+          "lightSvg": "images/llm-long-context-working-context-anim.light.svg",
+          "darkSvgSha256": "03d2d7f6ac9476f52d976cdf893a8241411477ab749ac7ae4a86ca40eb92927b",
+          "lightSvgSha256": "11fc05e75367971f2d461405907e38a86f9f81cc49d23f2d97c9f6219ae7dae2"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-alignment",
@@ -324,12 +334,16 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-alignment-four-layers-v3.aj.mjs",
-          "sourceSha256": "8b4c9b09f6250c8f4e24b8f71d3c1b73b1f66ae12996817e1bc1b02ea09992ea",
-          "darkPng": "images/llm-alignment-four-layers-v3.dark.png",
-          "lightPng": "images/llm-alignment-four-layers-v3.light.png",
+          "source": "images/diagram-sources/llm-alignment-four-layers-anim.aj.mjs",
+          "sourceSha256": "527e58747f56cf026a08287b6569f752d4512c5fd12a4b3365ef765704019fdf",
+          "darkPng": "images/llm-alignment-four-layers-anim.dark.png",
+          "lightPng": "images/llm-alignment-four-layers-anim.light.png",
           "darkSha256": "9abc2852bac531a9cad458ca95f1eaf7a3d24e1dae6aba4b719d14557b930ff5",
-          "lightSha256": "219ce5c47646e116c3592f89ea4f77214a81286c93c6e7ef56e0a7ce106d1dca"
+          "lightSha256": "219ce5c47646e116c3592f89ea4f77214a81286c93c6e7ef56e0a7ce106d1dca",
+          "darkSvg": "images/llm-alignment-four-layers-anim.dark.svg",
+          "lightSvg": "images/llm-alignment-four-layers-anim.light.svg",
+          "darkSvgSha256": "446bd3be9ad7777e4427b0bc0c4d1a5ba1ef9cd327cc1b19ae429858f2fbd5f2",
+          "lightSvgSha256": "d270d9a061530c61a8151ed32b51a26165b3624d3b499877d6b9857d0c9abee5"
         }
       ],
       "followUps": [
@@ -337,7 +351,8 @@
           "batchId": "aj-diagrams-pr131-followups",
           "note": "按 #131 独立审核的非阻塞意见修图，换新版本名，不覆盖已发布图片"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-multimodal-basics",
@@ -400,7 +415,7 @@
       "label": "LLM 推理参数：Temperature / Top-P / Top-K",
       "articlePath": "knowledge/llm/basics/llm-inference-params.md",
       "baselineArticleSha256": "74e3b978d08ee584f1da8a82868fef13ffb1de097b8a289e67ff621ffb799991",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-inference-params-sampling-v3.webp",
@@ -408,10 +423,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-inference-params-sampling-v4.aj.mjs",
+          "sourceSha256": "d3b5943b28121efb37ccdd7c71e5c67072944e90fa23ba9ceb0e2613a48c9510",
+          "darkPng": "images/llm-inference-params-sampling-v4.dark.png",
+          "lightPng": "images/llm-inference-params-sampling-v4.light.png",
+          "darkSha256": "9ace15be63a999a8b52b1e6260ab72771777e6b11c1438d03e47aacd5be78c66",
+          "lightSha256": "2bb7b50754019e18ebb9a41abc4bc8a739017ad142311bb6cc7c50fe1648d63d"
+        }
+      ]
     },
     {
       "key": "llm-tokenizer",
@@ -474,7 +499,7 @@
       "label": "主流模型能力与适用场景对比",
       "articlePath": "knowledge/llm/basics/llm-model-compare.md",
       "baselineArticleSha256": "50ae33b4d02d3ac369cf0ebe8aa73d10e6cc0d299736847c4397ac2fd35adbdb",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/llm-model-compare-selection-v3.webp",
@@ -482,10 +507,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-model-compare-selection-v4.aj.mjs",
+          "sourceSha256": "436707e3810f9ece687ca296bf0d0b078b67548f2be4fdcd20566824c28195cf",
+          "darkPng": "images/llm-model-compare-selection-v4.dark.png",
+          "lightPng": "images/llm-model-compare-selection-v4.light.png",
+          "darkSha256": "ffd2819c69345626e12d3c055218ea463ec046cc83fdcb6a357665834573d520",
+          "lightSha256": "d2c0a1859ad2aca8367336ae7318fcc27e000ac77cdf50af56e9948b3bcfc3b9"
+        }
+      ]
     },
     {
       "key": "llm-quantization",
@@ -756,21 +791,26 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/prompt-basics-contract-v4.aj.mjs",
-          "sourceSha256": "648a9b8fa428e659d67a0747468cb2e24a421c70cc9f3df9ec88b81e0501da0f",
-          "darkPng": "images/prompt-basics-contract-v4.dark.png",
-          "lightPng": "images/prompt-basics-contract-v4.light.png",
+          "source": "images/diagram-sources/prompt-basics-contract-anim.aj.mjs",
+          "sourceSha256": "ed600b44a0c8f3e0697fe46ac5a46998abbda99fac09ee4b3d97976d65ad8acb",
+          "darkPng": "images/prompt-basics-contract-anim.dark.png",
+          "lightPng": "images/prompt-basics-contract-anim.light.png",
           "darkSha256": "2ccf27e5e68637ad6e1e5288bdda65118cbb4d391adf582953401533405a08b1",
-          "lightSha256": "ced2ecf2d91db88171ce0a1a9c648900a33da838b5181f36c4651532d1546039"
+          "lightSha256": "ced2ecf2d91db88171ce0a1a9c648900a33da838b5181f36c4651532d1546039",
+          "darkSvg": "images/prompt-basics-contract-anim.dark.svg",
+          "lightSvg": "images/prompt-basics-contract-anim.light.svg",
+          "darkSvgSha256": "202b25a7a2c48daa0f38a852d36c0969c6a463befc8e3a6ad1292dadb59f10d4",
+          "lightSvgSha256": "69a0cf2b35be7f5bbf508b3b39f0d67df9455deb82c77d6849f90cd60e752db8"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "prompt-system",
       "label": "System Prompt 设计模式",
       "articlePath": "knowledge/llm/prompt/prompt-system.md",
       "baselineArticleSha256": "282b6570f9bfb7a58081f8a536ba46372113160b4540b4bcbfc86e9be9689b20",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-system-boundaries-v3.webp",
@@ -778,10 +818,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-system-boundaries-v4.aj.mjs",
+          "sourceSha256": "259b85a89b20da89710e563e12d695958e1fa16472cfeb2199bb19f6d090e025",
+          "darkPng": "images/prompt-system-boundaries-v4.dark.png",
+          "lightPng": "images/prompt-system-boundaries-v4.light.png",
+          "darkSha256": "4a97e6bd60b080be5939429abcf0736999fa918e149379ef6cdf037f9f5440e1",
+          "lightSha256": "3d4bfdeb084b42d7c2d39dad9def2620be1c828cef4c5de95f2650e886dc2d07"
+        }
+      ]
     },
     {
       "key": "prompt-template-design",
@@ -855,7 +905,7 @@
       "label": "Few-Shot 与 Zero-Shot 提示",
       "articlePath": "knowledge/llm/prompt/prompt-few-shot.md",
       "baselineArticleSha256": "19f5f69352383661335d9267676568d50425cb718bd58ce95eebcd05e96cdb24",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-few-shot-strategies-v3.webp",
@@ -863,17 +913,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-few-shot-strategies-v4.aj.mjs",
+          "sourceSha256": "65c46864ede9087bdf646fc51818c04e670897092f77df889443e4cca9dca84c",
+          "darkPng": "images/prompt-few-shot-strategies-v4.dark.png",
+          "lightPng": "images/prompt-few-shot-strategies-v4.light.png",
+          "darkSha256": "f2ed20340ae984b587de94f40a4d099b1e8786b8308d15885ffaff9820ffc4b7",
+          "lightSha256": "06dfcb45ec2d3ee49f2a92d814b7fa07602463cb1e4558ad33ce72be303f1665"
+        }
+      ]
     },
     {
       "key": "prompt-cot",
       "label": "推理提示策略与适用边界",
       "articlePath": "knowledge/llm/prompt/prompt-cot.md",
       "baselineArticleSha256": "38f4db088132214394ead57d22972789d0cd95afdeccff7e849f37343b88fd75",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-cot-verification-v3.webp",
@@ -881,17 +941,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-cot-verification-v4.aj.mjs",
+          "sourceSha256": "d68ff1fa00edb4b80146d9b2d97d22669b486231e43d0b628d6b57f4deda5f97",
+          "darkPng": "images/prompt-cot-verification-v4.dark.png",
+          "lightPng": "images/prompt-cot-verification-v4.light.png",
+          "darkSha256": "91e7c46a3118237e0dc071367f95f694280659e9c52e6af27df3a907807b3478",
+          "lightSha256": "aae1478e2d311ebba65cda3261d8b72be6c66ebec0ba3c028b6106c5465f05e1"
+        }
+      ]
     },
     {
       "key": "prompt-versioning",
       "label": "Prompt 版本管理与 A/B 测试",
       "articlePath": "knowledge/llm/prompt/prompt-versioning.md",
       "baselineArticleSha256": "5d1f50084cfec9d84075e3cfe9c866369e792310f111e4ce9e404e4a143cb14e",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/prompt-versioning-experiment-v3.webp",
@@ -899,10 +969,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch1",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/prompt-versioning-experiment-v4.aj.mjs",
+          "sourceSha256": "2a0e0de0bb9820ea5f1ced65802a484da34aa7202ac49dfb5f77311b6dac72d1",
+          "darkPng": "images/prompt-versioning-experiment-v4.dark.png",
+          "lightPng": "images/prompt-versioning-experiment-v4.light.png",
+          "darkSha256": "110a8e09633a6bbc824f12d9ad386775bd997279e756ef3c297b279a77808c80",
+          "lightSha256": "f4e94ce697ceccb790a25f3330a1161a3e9e0714a92d2da06b66adf1c0b85eb8"
+        }
+      ]
     },
     {
       "key": "prompt-role-boundaries",
@@ -1138,14 +1218,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/aigc-frontend-gate-six-scenarios-v4.aj.mjs",
-          "sourceSha256": "facbd376e231176be9352be755a4ce97b6ea74d3ff5a016c1f95fd75c079864e",
-          "darkPng": "images/aigc-frontend-gate-six-scenarios-v4.dark.png",
-          "lightPng": "images/aigc-frontend-gate-six-scenarios-v4.light.png",
+          "source": "images/diagram-sources/aigc-frontend-gate-six-scenarios-anim.aj.mjs",
+          "sourceSha256": "7ce561b90da38ffcc63656d78649ae195eaf918d3268adee02b4e29445580057",
+          "darkPng": "images/aigc-frontend-gate-six-scenarios-anim.dark.png",
+          "lightPng": "images/aigc-frontend-gate-six-scenarios-anim.light.png",
           "darkSha256": "daf221adfe1d4b78305fc7e245b49acbf3fffb0b16df275d8ce733185ab51d73",
-          "lightSha256": "bd81e160e0e9375184f6ed381d800927b71eb4d17610ddf6094ffd83fd398512"
+          "lightSha256": "bd81e160e0e9375184f6ed381d800927b71eb4d17610ddf6094ffd83fd398512",
+          "darkSvg": "images/aigc-frontend-gate-six-scenarios-anim.dark.svg",
+          "lightSvg": "images/aigc-frontend-gate-six-scenarios-anim.light.svg",
+          "darkSvgSha256": "12f1ccf92fba241b5aca1b0e25cddd460a8494e00abaa88502e6e30776204eeb",
+          "lightSvgSha256": "2fedddeec41faba29b5c69672d49f765aecb18d74bbc0ba731ef896ed8b874da"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "llm-stream-cancel-resume",
@@ -1391,7 +1476,7 @@
       "label": "OpenAI SDK 核心使用",
       "articlePath": "knowledge/llm/dev/openai-sdk.md",
       "baselineArticleSha256": "ab632ce012ef263a6ad2aa8b683936ad877851b4bab8c75a122df5ec0f9a7241",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/openai-sdk-responses-lifecycle-v3.webp",
@@ -1399,17 +1484,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/openai-sdk-responses-lifecycle-v4.aj.mjs",
+          "sourceSha256": "a6f3596847fba94ac55b9b83da057ebd74f298187e9685aa858f7db791c214d0",
+          "darkPng": "images/openai-sdk-responses-lifecycle-v4.dark.png",
+          "lightPng": "images/openai-sdk-responses-lifecycle-v4.light.png",
+          "darkSha256": "fe7c1d7691a9f92b86b5ff426ef2e5da16a55b2052edfae6a1e5df5f7601f8ab",
+          "lightSha256": "f6446aa6df3ff1effc6d97d18624f9fdaf7f8684822355634a8fe2b1c7bf6d8d"
+        }
+      ]
     },
     {
       "key": "aigc-application",
       "label": "将大模型集成到 Web 应用",
       "articlePath": "knowledge/llm/dev/aigc-application.md",
       "baselineArticleSha256": "1638f7dcfc2e8e40a20fae4fe33f0a20be1436ec7b1c89d2717869ba4621482a",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/aigc-application-bff-stream-v3.webp",
@@ -1417,10 +1512,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/aigc-application-bff-stream-v4.aj.mjs",
+          "sourceSha256": "1b8cc083954ae96b7f6c567e99853ab4154710234f166f005f23136764655d11",
+          "darkPng": "images/aigc-application-bff-stream-v4.dark.png",
+          "lightPng": "images/aigc-application-bff-stream-v4.light.png",
+          "darkSha256": "a1dc198959a46bac9f7c10f1affaf466369f7ae3647ba1204c57e07a6bf38e0c",
+          "lightSha256": "d169d3f12742bd9b78fa2d10fd5c6058adf6d246eeedc0440749fcce90bc7518"
+        }
+      ]
     },
     {
       "key": "llm-multimodal-api",
@@ -1623,7 +1728,7 @@
       "label": "Anthropic Claude SDK 核心使用",
       "articlePath": "knowledge/llm/dev/claude-sdk.md",
       "baselineArticleSha256": "50e491b4ca7ac674460a48ed280b3084948276f78c60caab053d00a541f58129",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/claude-sdk-messages-tools-v3.webp",
@@ -1631,17 +1736,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/claude-sdk-messages-tools-v4.aj.mjs",
+          "sourceSha256": "fe47363dfaa4fbf1dcd2ff85935bde596a4d16883ee63a816f636faca8bd4bb0",
+          "darkPng": "images/claude-sdk-messages-tools-v4.dark.png",
+          "lightPng": "images/claude-sdk-messages-tools-v4.light.png",
+          "darkSha256": "1ce96e78be74ff581e28192d87dd422d40f40e4e053645e7051fd25d0ccf471b",
+          "lightSha256": "4ad6ce2f3bd3f764169293f0f5fb24df26f35a6b7b73e036b1e29f5feea29750"
+        }
+      ]
     },
     {
       "key": "qwen-dashscope",
       "label": "通义千问 DashScope API 接入",
       "articlePath": "knowledge/llm/dev/qwen-dashscope.md",
       "baselineArticleSha256": "0c05d10db2f336bb563f8cad7a5a55f735ae0c1d6b765fd17e77f87d76a502f6",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/qwen-dashscope-integration-v3.webp",
@@ -1649,17 +1764,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/qwen-dashscope-integration-v4.aj.mjs",
+          "sourceSha256": "10752139cea6401eab7b4fb303f35cf351adf7c07033ffb7ee41661c4af2a3dd",
+          "darkPng": "images/qwen-dashscope-integration-v4.dark.png",
+          "lightPng": "images/qwen-dashscope-integration-v4.light.png",
+          "darkSha256": "34ca36f04c5b81e73d96d84b276c48d06b12533237f7f4e8ec32a5cd59450ce1",
+          "lightSha256": "009825fbee28239ab3be31a348d2641e5875ee449966876f2c9f2324de85f8a3"
+        }
+      ]
     },
     {
       "key": "deepseek-api",
       "label": "DeepSeek API 接入实践",
       "articlePath": "knowledge/llm/dev/deepseek-api.md",
       "baselineArticleSha256": "0b100c74db64194b712f833ee5ec2b5e34ff7ed2a7b4e246cdf9b6433469e0f4",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/deepseek-api-thinking-tools-v3.webp",
@@ -1667,10 +1792,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch2",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/deepseek-api-thinking-tools-v4.aj.mjs",
+          "sourceSha256": "d457d234fbbe28aa070e3367421feccc3847d09d99b9b71a253b17093ebc18f7",
+          "darkPng": "images/deepseek-api-thinking-tools-v4.dark.png",
+          "lightPng": "images/deepseek-api-thinking-tools-v4.light.png",
+          "darkSha256": "3606fe42eb7d66150d7feba1d4d9d771522370df66991f8f27f0828517d0e01e",
+          "lightSha256": "a0656544dbba35a34f3c4aef6e0babf32223671ec25e38c1e64b4feb70986905"
+        }
+      ]
     },
     {
       "key": "rag-pipeline",
@@ -1823,14 +1958,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-citation-claim-evidence-ledger-v2.aj.mjs",
-          "sourceSha256": "3afc15c173010133ac012c1384436ac02f2278130a425aae50af87c5316239a7",
-          "darkPng": "images/rag-citation-claim-evidence-ledger-v2.dark.png",
-          "lightPng": "images/rag-citation-claim-evidence-ledger-v2.light.png",
+          "source": "images/diagram-sources/rag-citation-claim-evidence-ledger-anim.aj.mjs",
+          "sourceSha256": "c66494ca0ad9ac0d367297e331cda103bc8f60c5b06d4657b9e5069841926094",
+          "darkPng": "images/rag-citation-claim-evidence-ledger-anim.dark.png",
+          "lightPng": "images/rag-citation-claim-evidence-ledger-anim.light.png",
           "darkSha256": "4d9d40e643706bd860b8c6d91a5b58d07e541ea31c74b8994f8cd003322b891d",
-          "lightSha256": "1d7694704f5fec046f7b8efbe3f90d7044f688f362a00e2e632fee301e5f1363"
+          "lightSha256": "1d7694704f5fec046f7b8efbe3f90d7044f688f362a00e2e632fee301e5f1363",
+          "darkSvg": "images/rag-citation-claim-evidence-ledger-anim.dark.svg",
+          "lightSvg": "images/rag-citation-claim-evidence-ledger-anim.light.svg",
+          "darkSvgSha256": "af62db218b817c16cdb10f323e02da579eca352f333ce81aa8f141d6207e360b",
+          "lightSvgSha256": "10ef411368e7ba0b01005e14f9491a473ce7159890193aa5bd9c338699cab6bb"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "embedding-basics",
@@ -1851,14 +1991,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/embedding-similarity-metrics-v5.aj.mjs",
-          "sourceSha256": "831961bddf4efe450d17a2e263057193a652416689172c81cff0a8b52bebd030",
-          "darkPng": "images/embedding-similarity-metrics-v5.dark.png",
-          "lightPng": "images/embedding-similarity-metrics-v5.light.png",
+          "source": "images/diagram-sources/embedding-similarity-metrics-anim.aj.mjs",
+          "sourceSha256": "61fadfc69decd8eb7a9281118fc5f386241eaaee22e6a9d719765effc7d2eb94",
+          "darkPng": "images/embedding-similarity-metrics-anim.dark.png",
+          "lightPng": "images/embedding-similarity-metrics-anim.light.png",
           "darkSha256": "10243dbe1fdaaf7e87bbd50b8cfc8f83456d9cc6ffae7842961e430b8f277d05",
-          "lightSha256": "283bfdd1c64c7a4d408573e57f6e4b72682e11e8186f1cfd41f5ec37621991b7"
+          "lightSha256": "283bfdd1c64c7a4d408573e57f6e4b72682e11e8186f1cfd41f5ec37621991b7",
+          "darkSvg": "images/embedding-similarity-metrics-anim.dark.svg",
+          "lightSvg": "images/embedding-similarity-metrics-anim.light.svg",
+          "darkSvgSha256": "fa413dbeb1b2e399145a4d96a4a01b4a175c1a5d3c6d8db493125027a3ca7d26",
+          "lightSvgSha256": "44a9b1ef53dfcaaf5ec4e23e6d1c6cf035778977bc586a409c5cd4b1ad089a57"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-cache",
@@ -1912,14 +2057,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/vector-db-selection-start-poc-v5.aj.mjs",
-          "sourceSha256": "4248fb4bbb24ad8ed3a3f4b80ab8402c1f2724c6d2905769d865d031abba0460",
-          "darkPng": "images/vector-db-selection-start-poc-v5.dark.png",
-          "lightPng": "images/vector-db-selection-start-poc-v5.light.png",
+          "source": "images/diagram-sources/vector-db-selection-start-poc-anim.aj.mjs",
+          "sourceSha256": "0c05735ebc0ba6d3c803fa635bf58be5ed199cda7f6ec7df79dc034c147342ab",
+          "darkPng": "images/vector-db-selection-start-poc-anim.dark.png",
+          "lightPng": "images/vector-db-selection-start-poc-anim.light.png",
           "darkSha256": "11f3292eaf3cf246621e589e2c4577ae7275cb21bd70dec19f0de3e9ed60b970",
-          "lightSha256": "88cea1df2f1aec19a084c8c7b22f55274f5593170c260f06a7da0adeee20a860"
+          "lightSha256": "88cea1df2f1aec19a084c8c7b22f55274f5593170c260f06a7da0adeee20a860",
+          "darkSvg": "images/vector-db-selection-start-poc-anim.dark.svg",
+          "lightSvg": "images/vector-db-selection-start-poc-anim.light.svg",
+          "darkSvgSha256": "6c7d8d2861668b86fe69ce79c4a2fe6b647049f39fb6a63adcf0ca968e19f938",
+          "lightSvgSha256": "674185becfb594d763fb83865b3e748161c8dcd1218a03cf254a0a37bc85644b"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-loader-parser",
@@ -2006,14 +2156,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-image-retrieval-derived-channels-v2.aj.mjs",
-          "sourceSha256": "9d1f37aa99fdc46d60b6249ae6c8c1b030bb543ed65c28496a3761ee5e37198b",
-          "darkPng": "images/rag-image-retrieval-derived-channels-v2.dark.png",
-          "lightPng": "images/rag-image-retrieval-derived-channels-v2.light.png",
+          "source": "images/diagram-sources/rag-image-retrieval-derived-channels-anim.aj.mjs",
+          "sourceSha256": "c5f37d5172dbeb4e5912bea3ba8826dcca9bff6b4043d81af3f38c50e04f6fc9",
+          "darkPng": "images/rag-image-retrieval-derived-channels-anim.dark.png",
+          "lightPng": "images/rag-image-retrieval-derived-channels-anim.light.png",
           "darkSha256": "da98929b28b92505571257b40085645faee319c12aebed3e65dd1428e08c7847",
-          "lightSha256": "aed60d1774eabacc654872dcaf6f8c28812442fb18918723aa1f2ba6c85dcc3a"
+          "lightSha256": "aed60d1774eabacc654872dcaf6f8c28812442fb18918723aa1f2ba6c85dcc3a",
+          "darkSvg": "images/rag-image-retrieval-derived-channels-anim.dark.svg",
+          "lightSvg": "images/rag-image-retrieval-derived-channels-anim.light.svg",
+          "darkSvgSha256": "2861f889c1809a0080245a34d0dc19bd0d3c038e0ae554e64931c53d7a89958f",
+          "lightSvgSha256": "d48f6de73a7e9f98662b4f5f4814f50dfb7f39f3dd03fe25889d656661e30e29"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-query-rewrite",
@@ -2100,14 +2255,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/rag-testing-layers-golden-gate-v2.aj.mjs",
-          "sourceSha256": "53035127c8bd4e40cb6676dc5a93c1ca806967824b19bd641301fed4d66fbdb1",
-          "darkPng": "images/rag-testing-layers-golden-gate-v2.dark.png",
-          "lightPng": "images/rag-testing-layers-golden-gate-v2.light.png",
+          "source": "images/diagram-sources/rag-testing-layers-golden-gate-anim.aj.mjs",
+          "sourceSha256": "401b82707a3c7a4f6ec8e349e83749b00330beb44a817b3654dba0d0f019afc4",
+          "darkPng": "images/rag-testing-layers-golden-gate-anim.dark.png",
+          "lightPng": "images/rag-testing-layers-golden-gate-anim.light.png",
           "darkSha256": "9dad5f3138b8fe469bf6f76f2c0d42f7c0695884f48635e076078880d2adb268",
-          "lightSha256": "651c404342e39dbcfa3ba0e78ec7e977e2d794de2ab270bfb3123eeeeb00f247"
+          "lightSha256": "651c404342e39dbcfa3ba0e78ec7e977e2d794de2ab270bfb3123eeeeb00f247",
+          "darkSvg": "images/rag-testing-layers-golden-gate-anim.dark.svg",
+          "lightSvg": "images/rag-testing-layers-golden-gate-anim.light.svg",
+          "darkSvgSha256": "d0afee8eea43e12a1e9d0116831d02b56824539fc7b7a7b1fcc447fab1290ec3",
+          "lightSvgSha256": "cfcc72b7dd2d79db04401fe398d6202ab2bc567d7735d68956fbc9b5ee5de13b"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "rag-table-retrieval",
@@ -2142,7 +2302,7 @@
       "label": "生产级文档解析、索引与增量更新",
       "articlePath": "knowledge/llm/rag/rag-production-ingestion.md",
       "baselineArticleSha256": "fa0161ac6bf673cb14a56b5757744efd0305d97efd70fc575723403f064a74eb",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/rag-production-ingestion-versioned-pipeline-v2.png",
@@ -2150,10 +2310,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/rag-production-ingestion-versioned-pipeline-v3.aj.mjs",
+          "sourceSha256": "71846359206c0fbe3e0192b300a617545ecda5a34ac9094e32273316ca712d10",
+          "darkPng": "images/rag-production-ingestion-versioned-pipeline-v3.dark.png",
+          "lightPng": "images/rag-production-ingestion-versioned-pipeline-v3.light.png",
+          "darkSha256": "2eda21a84b8adf23e36b5f8020ee3334a3e7b2379cdb89bc9b8993772d5beb21",
+          "lightSha256": "67733580d7d95480e2ff8ca24ddb834970418c543544c2e21dbe96b98efdb925"
+        }
+      ]
     },
     {
       "key": "rag-failure-debugging",
@@ -2500,14 +2670,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/mcp-a2a-protocol-boundaries-v2.aj.mjs",
-          "sourceSha256": "3e438f06754d255f1e2a0aff4ab38031f2b9b28cac98bfc8f98e9f73b8e61702",
-          "darkPng": "images/mcp-a2a-protocol-boundaries-v2.dark.png",
-          "lightPng": "images/mcp-a2a-protocol-boundaries-v2.light.png",
+          "source": "images/diagram-sources/mcp-a2a-protocol-boundaries-anim.aj.mjs",
+          "sourceSha256": "0fc8ed48c3590f46db9094d85d10aa718b7c45b323034baf51b159138f65bd88",
+          "darkPng": "images/mcp-a2a-protocol-boundaries-anim.dark.png",
+          "lightPng": "images/mcp-a2a-protocol-boundaries-anim.light.png",
           "darkSha256": "b0a23b6bc648c2a13a53461e46773bc6a9173ee54cefdeb077315d58f95b0778",
-          "lightSha256": "47cd94e8d465cc3ef6f1d1c063fe32ca53f997c16c9dca01d63961dc02eec452"
+          "lightSha256": "47cd94e8d465cc3ef6f1d1c063fe32ca53f997c16c9dca01d63961dc02eec452",
+          "darkSvg": "images/mcp-a2a-protocol-boundaries-anim.dark.svg",
+          "lightSvg": "images/mcp-a2a-protocol-boundaries-anim.light.svg",
+          "darkSvgSha256": "5a381cf2a9a4bc2607f781a1e26fe1c456ea9b93d94ddf973c9ace2a63f1782c",
+          "lightSvgSha256": "b0e9f267438043f85414d42c8aceb087e0a9981682e2101b99ddf22cf9c81510"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "multi-agent",
@@ -2528,14 +2703,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/multi-agent-orchestrator-worker-tradeoffs-v2.aj.mjs",
-          "sourceSha256": "b33384982f1e7cddc549d7bb417e642492232f0ed44b82c07cd93b216bceeeae",
-          "darkPng": "images/multi-agent-orchestrator-worker-tradeoffs-v2.dark.png",
-          "lightPng": "images/multi-agent-orchestrator-worker-tradeoffs-v2.light.png",
+          "source": "images/diagram-sources/multi-agent-orchestrator-worker-tradeoffs-anim.aj.mjs",
+          "sourceSha256": "28c0675d4198d21c25038d5fe733f0e031ebed610dee9889c78cb1bf9e373518",
+          "darkPng": "images/multi-agent-orchestrator-worker-tradeoffs-anim.dark.png",
+          "lightPng": "images/multi-agent-orchestrator-worker-tradeoffs-anim.light.png",
           "darkSha256": "db0c523919920cd97c17060b023ea3a519d4cc0a57c47b5a7c8018882d908205",
-          "lightSha256": "e7487cf4430c161f709c7c7d5e1e9419739ea115464a48cc052a254f4f3887b2"
+          "lightSha256": "e7487cf4430c161f709c7c7d5e1e9419739ea115464a48cc052a254f4f3887b2",
+          "darkSvg": "images/multi-agent-orchestrator-worker-tradeoffs-anim.dark.svg",
+          "lightSvg": "images/multi-agent-orchestrator-worker-tradeoffs-anim.light.svg",
+          "darkSvgSha256": "8837eec527150189199835f5daa4ae452f85f4de90f684bf63aaa8eb06bc6e5b",
+          "lightSvgSha256": "34a5dfe51a508424e522a53bad5794ae8f89a256769a2719c3f041e69e358094"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "build-agent-framework",
@@ -2556,14 +2736,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/build-agent-framework-runtime-boundaries-v2.aj.mjs",
-          "sourceSha256": "298d8aa7f1995dd51619de7d44dcbec62c41418b4156603d87fbeca882dc5dc1",
-          "darkPng": "images/build-agent-framework-runtime-boundaries-v2.dark.png",
-          "lightPng": "images/build-agent-framework-runtime-boundaries-v2.light.png",
+          "source": "images/diagram-sources/build-agent-framework-runtime-boundaries-anim.aj.mjs",
+          "sourceSha256": "eb2c061ca3f5d78cc826bf6bf9b1fccf836a766dc32b04635772e42499e6c3ca",
+          "darkPng": "images/build-agent-framework-runtime-boundaries-anim.dark.png",
+          "lightPng": "images/build-agent-framework-runtime-boundaries-anim.light.png",
           "darkSha256": "26b8d32de0ce6c0774fcc167d6356b4fc4a8f3f173ad3bab18995baaee4ece94",
-          "lightSha256": "4007359dc4725f3061df78bab48388c2abb9a467220f8d3b2c006e077994ba34"
+          "lightSha256": "4007359dc4725f3061df78bab48388c2abb9a467220f8d3b2c006e077994ba34",
+          "darkSvg": "images/build-agent-framework-runtime-boundaries-anim.dark.svg",
+          "lightSvg": "images/build-agent-framework-runtime-boundaries-anim.light.svg",
+          "darkSvgSha256": "289fe9759777f08678141f1d76a53910fe3e808fb8d926923953f67cafdafd8d",
+          "lightSvgSha256": "a391df08a7d26b8885b8f796ddf8372a04e11fa98fb06ac007ee3b68b25a4ab2"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-react",
@@ -2650,14 +2835,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-sandbox-capability-boundary-v2.aj.mjs",
-          "sourceSha256": "aa20afc67851dd0e7ca6b171b2507b18b4afe99c05def00dfdb948b0eb04c6e0",
-          "darkPng": "images/agent-sandbox-capability-boundary-v2.dark.png",
-          "lightPng": "images/agent-sandbox-capability-boundary-v2.light.png",
+          "source": "images/diagram-sources/agent-sandbox-capability-boundary-anim.aj.mjs",
+          "sourceSha256": "865f3d75d9a585389035975d5f35f9c7c1b5b17ede8699a8940df17b2d09c864",
+          "darkPng": "images/agent-sandbox-capability-boundary-anim.dark.png",
+          "lightPng": "images/agent-sandbox-capability-boundary-anim.light.png",
           "darkSha256": "b27536fe02415bd7724092df87c5fc248140ebd9f7ef13aca7c86a325cb04149",
-          "lightSha256": "328b44e0d41daa289ffb19a8f5a18389f3bea84fe993cdacf91ae54b1565aad6"
+          "lightSha256": "328b44e0d41daa289ffb19a8f5a18389f3bea84fe993cdacf91ae54b1565aad6",
+          "darkSvg": "images/agent-sandbox-capability-boundary-anim.dark.svg",
+          "lightSvg": "images/agent-sandbox-capability-boundary-anim.light.svg",
+          "darkSvgSha256": "e1ecec5ca70378970ae8853064bf70b728483c91711b36e8a9b1749dfd9c9ec4",
+          "lightSvgSha256": "bc538fa3be5ad9e0c9ee813dc6beb4425081c5f28b59fd3ab8ece61b127792e6"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-tool-design",
@@ -2678,14 +2868,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-tool-design-contract-v2.aj.mjs",
-          "sourceSha256": "07746ce9afd2ee91d2dcde82377bd7412502524a7b501b602295becb8c71953e",
-          "darkPng": "images/agent-tool-design-contract-v2.dark.png",
-          "lightPng": "images/agent-tool-design-contract-v2.light.png",
+          "source": "images/diagram-sources/agent-tool-design-contract-anim.aj.mjs",
+          "sourceSha256": "e0541253a19c0ce8fcdcbda07a30ba2879dbc72555e075c4d6a73ee6427d8656",
+          "darkPng": "images/agent-tool-design-contract-anim.dark.png",
+          "lightPng": "images/agent-tool-design-contract-anim.light.png",
           "darkSha256": "8eb119cc4d3c9262809472a8b7561bd7e27b5f47d05460ae8a75c4e318d6e69a",
-          "lightSha256": "e33273e938e594358dbf6b2235b5de13296e0e2baeb22f2c0a845e9cc1965aaa"
+          "lightSha256": "e33273e938e594358dbf6b2235b5de13296e0e2baeb22f2c0a845e9cc1965aaa",
+          "darkSvg": "images/agent-tool-design-contract-anim.dark.svg",
+          "lightSvg": "images/agent-tool-design-contract-anim.light.svg",
+          "darkSvgSha256": "58b50dac80cc11ce16875c15a7d5c8248c97ef0b7b10d099bccf1924cfe31c3c",
+          "lightSvgSha256": "e9ca681a0a6d1d974b211b6b5690a410e2c001ef92e03366637d18bfe09173ca"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-multi-agent-messaging",
@@ -2805,14 +3000,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-subagent-contract-envelope-v2.aj.mjs",
-          "sourceSha256": "38e69486c4a4bf4d029ba2d785d0516082407b306686928c916ffbd6fdc3fcd4",
-          "darkPng": "images/agent-subagent-contract-envelope-v2.dark.png",
-          "lightPng": "images/agent-subagent-contract-envelope-v2.light.png",
+          "source": "images/diagram-sources/agent-subagent-contract-envelope-anim.aj.mjs",
+          "sourceSha256": "3cb567ec358ed9f0f77cf5f412b44ef9dbcc501d299dc4e2c1eaa226f0bfc93d",
+          "darkPng": "images/agent-subagent-contract-envelope-anim.dark.png",
+          "lightPng": "images/agent-subagent-contract-envelope-anim.light.png",
           "darkSha256": "474d46039ff6d35cf6f59afdba7c016a7316a7cbbe97f2d8750db1b88d6bd5f6",
-          "lightSha256": "382fd94de535ceb372276522e94c8ec4e82ac79fd49a0768ae48325414831254"
+          "lightSha256": "382fd94de535ceb372276522e94c8ec4e82ac79fd49a0768ae48325414831254",
+          "darkSvg": "images/agent-subagent-contract-envelope-anim.dark.svg",
+          "lightSvg": "images/agent-subagent-contract-envelope-anim.light.svg",
+          "darkSvgSha256": "4f1f03876d9e08c76349333ec4a24c010bbb0a22e474e9e22236fd3260988ecf",
+          "lightSvgSha256": "9c16995a7d766991d863639ac6b27f51f50615f2616c93ebe1f080f467a97a05"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-event-driven",
@@ -2866,14 +3066,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-memory-forgetting-four-actions-v3.aj.mjs",
-          "sourceSha256": "608779b9f72f3c88bf4816fc1b33fa6e629a13ad53fbfd7e7413a9e9c1221eed",
-          "darkPng": "images/agent-memory-forgetting-four-actions-v3.dark.png",
-          "lightPng": "images/agent-memory-forgetting-four-actions-v3.light.png",
+          "source": "images/diagram-sources/agent-memory-forgetting-four-actions-anim.aj.mjs",
+          "sourceSha256": "282494884cc1b3aa6bd243647f74ab2c5fceb93d96a642356d3500719659109f",
+          "darkPng": "images/agent-memory-forgetting-four-actions-anim.dark.png",
+          "lightPng": "images/agent-memory-forgetting-four-actions-anim.light.png",
           "darkSha256": "1047aad9ab2f6c3a9b98659ae3c0a17dd56103b4def549dc6f51cc38b0de6e3a",
-          "lightSha256": "e067e242433dbc350f3c884403111d1ea38fda9f867576c07a94abe2bb460ffe"
+          "lightSha256": "e067e242433dbc350f3c884403111d1ea38fda9f867576c07a94abe2bb460ffe",
+          "darkSvg": "images/agent-memory-forgetting-four-actions-anim.dark.svg",
+          "lightSvg": "images/agent-memory-forgetting-four-actions-anim.light.svg",
+          "darkSvgSha256": "931347be75f692f666e014518d407629eb4ae94509aa53cefbcf26ecbba20505",
+          "lightSvgSha256": "90e6acbfac0850e3066d260634c909b0d9dc193512b3e165f4f7ba50c727a136"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-workflow-state",
@@ -2931,16 +3136,12 @@
       "resumeExistingDiagramMigration": false,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-parallel-tools-fanout-join-anim.aj.mjs",
-          "sourceSha256": "f6b8bcf159b8a2e909a91d221ffc5ff5bd92c7de760062f1113d77ae65d8147c",
-          "darkPng": "images/agent-parallel-tools-fanout-join-anim.dark.png",
-          "lightPng": "images/agent-parallel-tools-fanout-join-anim.light.png",
-          "darkSha256": "2a3079e9f563fe7e4f1b4aa04fd858ceedffb2393986ae91e5a20ce6fa0047d3",
-          "lightSha256": "277f76cc56c6209d8ed7d10c24667471d85fafd05b1998e9189368ed7e4756d1",
-          "darkSvg": "images/agent-parallel-tools-fanout-join-anim.dark.svg",
-          "lightSvg": "images/agent-parallel-tools-fanout-join-anim.light.svg",
-          "darkSvgSha256": "6d36d5a9f357c81a1e5a6bbe03fa0b3ba37df48376dfedaab2cddcb4303e66ed",
-          "lightSvgSha256": "3babaed6bfeda55fd0fb9852ef6bcdd5223ee943d4004b4bc5b2d0f943931e5a"
+          "source": "images/diagram-sources/agent-parallel-tools-fanout-join-anim-v2.aj.mjs",
+          "sourceSha256": "98898e6284ca6e4a4da0de86b63b3137f50ed4098a78d6898d8d3c58791d6038",
+          "darkPng": "images/agent-parallel-tools-fanout-join-anim-v2.dark.png",
+          "lightPng": "images/agent-parallel-tools-fanout-join-anim-v2.light.png",
+          "darkSha256": "6663295f337314fc3b7eca1872737316987f4de470d87fe4bab4bc95d1f4eac4",
+          "lightSha256": "e2e91435ab2e06e6e46668a4b88c76283dcafa838212305b3f3145b311879974"
         }
       ],
       "followUps": [
@@ -3012,7 +3213,7 @@
       "label": "实现第一个 Thought-Action-Observation Agent",
       "articlePath": "knowledge/llm/agent/agent-first-demo.md",
       "baselineArticleSha256": "76e2b540ca66e524f880caa652d0577ce893115d673a48e553f3c88780503b6e",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-first-demo-loop-v2.png",
@@ -3020,17 +3221,27 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-first-demo-loop-v3.aj.mjs",
+          "sourceSha256": "9c807aa3d8bf55ca3b22f37bfe8070337acf4578f95728132270a41ae68d5f18",
+          "darkPng": "images/agent-first-demo-loop-v3.dark.png",
+          "lightPng": "images/agent-first-demo-loop-v3.light.png",
+          "darkSha256": "89c4856beab0c4c7acc2fc90e5536d8ad061f9943542cb66ca2d1d97a98bce3c",
+          "lightSha256": "55ac8e17dea51fdc619759da6bb9db8a6690384b2616de99b90621b8bb87a0c7"
+        }
+      ]
     },
     {
       "key": "agent-history",
       "label": "智能体发展史",
       "articlePath": "knowledge/llm/agent/agent-history.md",
       "baselineArticleSha256": "ada69eae1eb828c5d6bed4b0c0b580e9b9508208a653bad9c05a6cebca0eeace",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/agent-history-timeline-v2.png",
@@ -3038,10 +3249,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-history-timeline-v3.aj.mjs",
+          "sourceSha256": "4f56ff5b4140bcd2bff79999d52f1dc15a5331f62832fed6c493d569038ad035",
+          "darkPng": "images/agent-history-timeline-v3.dark.png",
+          "lightPng": "images/agent-history-timeline-v3.light.png",
+          "darkSha256": "48dda0bfc604433456f7089010c9b2c89e15a4ae13f0c4e27517718e2fde02c1",
+          "lightSha256": "8413c1d16c7d7972ba27b574592e01c84131d10d0403ae2d67086e6efa8ce29e"
+        }
+      ]
     },
     {
       "key": "agent-deep-research",
@@ -3373,12 +3594,16 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-benchmark-contract-report-v3.aj.mjs",
-          "sourceSha256": "91b38d14204b87f9e33119d2225107b5625b8ae31ba2074ae3100a72cd476fe5",
-          "darkPng": "images/agent-benchmark-contract-report-v3.dark.png",
-          "lightPng": "images/agent-benchmark-contract-report-v3.light.png",
+          "source": "images/diagram-sources/agent-benchmark-contract-report-anim.aj.mjs",
+          "sourceSha256": "df3803609cd66d107ca2cdc4d43efad5be877b41420d9df173f6bc6ead8463bf",
+          "darkPng": "images/agent-benchmark-contract-report-anim.dark.png",
+          "lightPng": "images/agent-benchmark-contract-report-anim.light.png",
           "darkSha256": "5d5f9eaf937953e22e2a6fbb1bb5a9e01c990a1b50bd32cc8caf0222ed1a9043",
-          "lightSha256": "c23ae31743d3ff714bb63a022e59d0a443da6aa878815cb036233483a01843e6"
+          "lightSha256": "c23ae31743d3ff714bb63a022e59d0a443da6aa878815cb036233483a01843e6",
+          "darkSvg": "images/agent-benchmark-contract-report-anim.dark.svg",
+          "lightSvg": "images/agent-benchmark-contract-report-anim.light.svg",
+          "darkSvgSha256": "7def9be01a6b183f6b137a448f8bc12db2ff269f203ed460efdc3c421d2c5a03",
+          "lightSvgSha256": "a374ad2ccad10bcf784d16962ce6e1356afcedd58901eda06f5b6a0c6e65fda5"
         }
       ],
       "followUps": [
@@ -3386,7 +3611,8 @@
           "batchId": "aj-diagrams-pr131-followups",
           "note": "按 #131 独立审核的非阻塞意见修图，换新版本名，不覆盖已发布图片"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-feedback-loop",
@@ -3714,14 +3940,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/llm-cost-levers-v2.aj.mjs",
-          "sourceSha256": "834ea3dbe7872bfd9ce9f77941edd60072f130ff60dd1dace00930314affc25f",
-          "darkPng": "images/llm-cost-levers-v2.dark.png",
-          "lightPng": "images/llm-cost-levers-v2.light.png",
+          "source": "images/diagram-sources/llm-cost-levers-anim.aj.mjs",
+          "sourceSha256": "7edea7004454853579a7918259e1e6d672d863c0d70097f6356a3861e62ed09f",
+          "darkPng": "images/llm-cost-levers-anim.dark.png",
+          "lightPng": "images/llm-cost-levers-anim.light.png",
           "darkSha256": "6ca2a3eee836a73e7fd5b463a807fc09a2d26022a7555001839bca25380a8a85",
-          "lightSha256": "2f2fffe60bfa5d2f24a16bb958bc5d6f74e4c185834d17a1b5ce0e1e236306c6"
+          "lightSha256": "2f2fffe60bfa5d2f24a16bb958bc5d6f74e4c185834d17a1b5ce0e1e236306c6",
+          "darkSvg": "images/llm-cost-levers-anim.dark.svg",
+          "lightSvg": "images/llm-cost-levers-anim.light.svg",
+          "darkSvgSha256": "47e8db632b6eae39cf66cedc3b12c03a05fb61d6465e712f4204c1d73e39e77b",
+          "lightSvgSha256": "777436f1f7d17b19b93da6ebfead8abc984931e528da9cb37ff4500d0908d3ad"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-timeout-budget",
@@ -3864,14 +4095,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-test-pyramid-layer-routing-v2.aj.mjs",
-          "sourceSha256": "d80cddd4afadba8f4f83021dbfe44cacd04a0364d98da50a213153a4783438b7",
-          "darkPng": "images/agent-test-pyramid-layer-routing-v2.dark.png",
-          "lightPng": "images/agent-test-pyramid-layer-routing-v2.light.png",
+          "source": "images/diagram-sources/agent-test-pyramid-layer-routing-anim.aj.mjs",
+          "sourceSha256": "19fbc2cd56f06e01de583fe8b3213bf9208cc84f9460b7e0fd37ae5f0a1f0c68",
+          "darkPng": "images/agent-test-pyramid-layer-routing-anim.dark.png",
+          "lightPng": "images/agent-test-pyramid-layer-routing-anim.light.png",
           "darkSha256": "d276a8411b720da134f5c4cbb6b19adb0e11327acb085b1e66d8b5c6125fcfe3",
-          "lightSha256": "e1cbd7b3ae6b359c304d86d4b79b24296c26364388c81dfbfb3f2e2b3987be21"
+          "lightSha256": "e1cbd7b3ae6b359c304d86d4b79b24296c26364388c81dfbfb3f2e2b3987be21",
+          "darkSvg": "images/agent-test-pyramid-layer-routing-anim.dark.svg",
+          "lightSvg": "images/agent-test-pyramid-layer-routing-anim.light.svg",
+          "darkSvgSha256": "891471f854c0a130af4c6f21a5aca3bf69c960998df71d55f63f879e9387b892",
+          "lightSvgSha256": "a3a25608333b5e724ce15292eada14085d369b98e6853b0805040a3fb65b6c4c"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-model-fallback",
@@ -4139,14 +4375,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-metrics-five-layers-v2.aj.mjs",
-          "sourceSha256": "2bbebf77988fc9b8cc9dfe321e03efefd9d54706247bac0fe87e926d4f13215e",
-          "darkPng": "images/agent-metrics-five-layers-v2.dark.png",
-          "lightPng": "images/agent-metrics-five-layers-v2.light.png",
+          "source": "images/diagram-sources/agent-metrics-five-layers-anim.aj.mjs",
+          "sourceSha256": "9dd411549e7399402383b4a9cb6fec5bbb1b03a7f8c45a49ac01011431f88295",
+          "darkPng": "images/agent-metrics-five-layers-anim.dark.png",
+          "lightPng": "images/agent-metrics-five-layers-anim.light.png",
           "darkSha256": "27b6d49b292ced423d709f63d3a9a9ee56f376da42a8d194dcd8c3c4ef7a0f7b",
-          "lightSha256": "251f498c08695395a0236936062fd8eeeba5d5183b50e656440fcb49c62b7c75"
+          "lightSha256": "251f498c08695395a0236936062fd8eeeba5d5183b50e656440fcb49c62b7c75",
+          "darkSvg": "images/agent-metrics-five-layers-anim.dark.svg",
+          "lightSvg": "images/agent-metrics-five-layers-anim.light.svg",
+          "darkSvgSha256": "0068bee6886480613fd5b73fc3121d4fe73df3077a985be742f2a1c77b4db90f",
+          "lightSvgSha256": "b053ab7573a54f3f2b2b38cd7261a23e4dda857ac6bff682ed88b56db61d9a84"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "ai-rate-limiting",
@@ -5245,14 +5486,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/redis-data-types-order-uniqueness-v2.aj.mjs",
-          "sourceSha256": "a5b2fabd6b5a31e9d7bf38b0f10edf21762daee272de2bbecf499aa3614acc1d",
-          "darkPng": "images/redis-data-types-order-uniqueness-v2.dark.png",
-          "lightPng": "images/redis-data-types-order-uniqueness-v2.light.png",
+          "source": "images/diagram-sources/redis-data-types-order-uniqueness-anim.aj.mjs",
+          "sourceSha256": "7f6bb7a4bd67dc04d2c6317c93f68b4c3b0ed26e213c5d6db1d4c1aed2e66106",
+          "darkPng": "images/redis-data-types-order-uniqueness-anim.dark.png",
+          "lightPng": "images/redis-data-types-order-uniqueness-anim.light.png",
           "darkSha256": "a185137917313d2decdb3030ac4dde10682b32b2924a7bc43b98af97070eb94a",
-          "lightSha256": "f1d18de7d064b6f299636d009c1207ead2046fe7221b6ab70bf2d701720d694c"
+          "lightSha256": "f1d18de7d064b6f299636d009c1207ead2046fe7221b6ab70bf2d701720d694c",
+          "darkSvg": "images/redis-data-types-order-uniqueness-anim.dark.svg",
+          "lightSvg": "images/redis-data-types-order-uniqueness-anim.light.svg",
+          "darkSvgSha256": "3e7568a125ec56ec6a54ddff40517036172a423bb9add236f1d5e2198dce8346",
+          "lightSvgSha256": "4dbbb01a568e6a7397315ca33f9849e763d4ac861e2991083a9f88e30431d6a5"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "object-storage",
@@ -5348,7 +5594,7 @@
       "label": "分库分表、读写分离与扩展",
       "articlePath": "knowledge/backend/database/db-sharding.md",
       "baselineArticleSha256": "6b51343dc520562681e382583cb8b8be48bbcf32d6cb8b3fa1d518db9e601bbf",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/database-sharding-routing-replication-v1.webp",
@@ -5356,10 +5602,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/database-sharding-routing-replication-v2.aj.mjs",
+          "sourceSha256": "f21d3edf1854d6cd38f3faa51b68709ee306e59ebccd3dc83f2b3659506aa287",
+          "darkPng": "images/database-sharding-routing-replication-v2.dark.png",
+          "lightPng": "images/database-sharding-routing-replication-v2.light.png",
+          "darkSha256": "f52bc9120e179a9b7969d3bf1caeb77695454347be2de994fdb6469a3d1a37e8",
+          "lightSha256": "6ada162b55f767cecfd0b8812ce08b9700833efba37a91d89f48fb804e293fc6"
+        }
+      ]
     },
     {
       "key": "typeorm-entity",
@@ -5924,7 +6180,7 @@
       "label": "Jupyter Notebook 工程实践",
       "articlePath": "knowledge/data/analysis/jupyter-practices.md",
       "baselineArticleSha256": "c1ff06f9126322f3140571a370d03878ee76cb0eb66bd3a9b1b3967cc8b4c4a7",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/jupyter-reproducible-notebook-pipeline-v1.webp",
@@ -5932,10 +6188,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/jupyter-reproducible-notebook-pipeline-v2.aj.mjs",
+          "sourceSha256": "7302ad12fa839d2eb66d64b5c7d98e08c19a64cf73a78ba11dcc53074a027928",
+          "darkPng": "images/jupyter-reproducible-notebook-pipeline-v2.dark.png",
+          "lightPng": "images/jupyter-reproducible-notebook-pipeline-v2.light.png",
+          "darkSha256": "4f11e26297e4b3948099a113e0343ac3548c571b16c5937d04b2e54b49c93244",
+          "lightSha256": "308b815f496a16943c000387cc7e573a279c29263b875ab0c2b14a74928d199e"
+        }
+      ]
     },
     {
       "key": "data-schema-evolution",
@@ -6838,14 +7104,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/http-message-semantics-framing-v2.aj.mjs",
-          "sourceSha256": "131423beb44af045a338b5b1278e1f74eb22bfa465119fe1ca3663c3f665a045",
-          "darkPng": "images/http-message-semantics-framing-v2.dark.png",
-          "lightPng": "images/http-message-semantics-framing-v2.light.png",
+          "source": "images/diagram-sources/http-message-semantics-framing-anim.aj.mjs",
+          "sourceSha256": "5955c8774591337182e1257255adc453745e39b8578d185ffd4dca7ec6f90d61",
+          "darkPng": "images/http-message-semantics-framing-anim.dark.png",
+          "lightPng": "images/http-message-semantics-framing-anim.light.png",
           "darkSha256": "eeb513e4c28ac883341409556145b9e6e085996fec9d8398dac17c6b8dbe8f84",
-          "lightSha256": "cf57ad8c83aeaf5c1491546c31ebefd57591e0ec86046f93b4bd70d32bed5ffa"
+          "lightSha256": "cf57ad8c83aeaf5c1491546c31ebefd57591e0ec86046f93b4bd70d32bed5ffa",
+          "darkSvg": "images/http-message-semantics-framing-anim.dark.svg",
+          "lightSvg": "images/http-message-semantics-framing-anim.light.svg",
+          "darkSvgSha256": "3c6d8af701eecbbf31db3be2eb5e0d7a9b46fc34e3a68f240b3d5eb0b348e34a",
+          "lightSvgSha256": "7868011ab4dc86bec9fcd1219a4863498049f26b9a18da6357d328920129cc48"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "tcp-udp",
@@ -6977,14 +7248,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/process-thread-coroutine-boundaries-v3.aj.mjs",
-          "sourceSha256": "5bc957c00e009ca85580b5bb4106abfd214278d561c2cd31964b21a1c90cc979",
-          "darkPng": "images/process-thread-coroutine-boundaries-v3.dark.png",
-          "lightPng": "images/process-thread-coroutine-boundaries-v3.light.png",
+          "source": "images/diagram-sources/process-thread-coroutine-boundaries-anim.aj.mjs",
+          "sourceSha256": "21f2014345b3082a976aa8ada440d2b010d5ef86fc3779020e29f29b2f7349aa",
+          "darkPng": "images/process-thread-coroutine-boundaries-anim.dark.png",
+          "lightPng": "images/process-thread-coroutine-boundaries-anim.light.png",
           "darkSha256": "e084c9ef20e87707cd1e0d575454e0f7ecee2dd92017f4f81fa5f382cb9c24be",
-          "lightSha256": "b90bda71a5dcb58a2bba4e0dc745d349483eba6d6f3dfa924a3926770bb4165b"
+          "lightSha256": "b90bda71a5dcb58a2bba4e0dc745d349483eba6d6f3dfa924a3926770bb4165b",
+          "darkSvg": "images/process-thread-coroutine-boundaries-anim.dark.svg",
+          "lightSvg": "images/process-thread-coroutine-boundaries-anim.light.svg",
+          "darkSvgSha256": "eba4ee00db5b812a10d8dca546c73f7cffd8e56a5b629de0afbd22a1e1b7bebc",
+          "lightSvgSha256": "2399c23f166dfe74e3a28d821e461b63c7172d43d086d1acb0ba6422d8cd9a9a"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "os-thread-sync",
@@ -7310,14 +7586,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/algorithm-complexity-growth-v1.aj.mjs",
-          "sourceSha256": "f2c8c2b95e6a27e2572ff0be2aa926a9669145c7df06a5df55369d3ea76afdb3",
-          "darkPng": "images/algorithm-complexity-growth-v1.dark.png",
-          "lightPng": "images/algorithm-complexity-growth-v1.light.png",
+          "source": "images/diagram-sources/algorithm-complexity-growth-anim.aj.mjs",
+          "sourceSha256": "cdedf1343f855eac3c2d605f965d12c5bb53e6d29a4ca7b5def039dcad28cf23",
+          "darkPng": "images/algorithm-complexity-growth-anim.dark.png",
+          "lightPng": "images/algorithm-complexity-growth-anim.light.png",
           "darkSha256": "9e0b9af87ce1a707e492825251bf844ac3a46e15f4cf3db96322ed68c1f8f7e5",
-          "lightSha256": "9b99bce99252bd2542ac020f62e418d069831ef4269b1e9aff97871abcdea79c"
+          "lightSha256": "9b99bce99252bd2542ac020f62e418d069831ef4269b1e9aff97871abcdea79c",
+          "darkSvg": "images/algorithm-complexity-growth-anim.dark.svg",
+          "lightSvg": "images/algorithm-complexity-growth-anim.light.svg",
+          "darkSvgSha256": "512a16fce83aa2172ea7b9217d2247f12905b0a03876025f40dc8aed3d49a116",
+          "lightSvgSha256": "ef90979b4752772b422b627ded8f22fc0e6e8809dbef37cc130870a5c8d55052"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "algorithm-array",
@@ -7456,7 +7737,7 @@
       "label": "字符串、匹配与文本处理",
       "articlePath": "knowledge/data-structure/algorithm/algorithm-string.md",
       "baselineArticleSha256": "169d80df783772b99e48c7558c9ca7a13613c5fd32b3c32adac4239eb1f2653d",
-      "status": "provenance_pending",
+      "status": "rendered",
       "legacyAssets": [
         {
           "path": "images/string-kmp-prefix-fallback-v1.webp",
@@ -7464,10 +7745,20 @@
           "provenance": "legacy_raster_provenance_pending"
         }
       ],
-      "renderer": null,
-      "diagramType": null,
-      "batchId": null,
-      "publishedEvidence": null
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-legacy-batch3",
+      "publishedEvidence": null,
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/string-kmp-prefix-fallback-v2.aj.mjs",
+          "sourceSha256": "dc94348852ccdc9985d005aeeb6ce371abd40dc0af2cd41223e7455a4e401384",
+          "darkPng": "images/string-kmp-prefix-fallback-v2.dark.png",
+          "lightPng": "images/string-kmp-prefix-fallback-v2.light.png",
+          "darkSha256": "5c95cd7c218a04af28782e4fcf27b8dc612862f77144482e3eb71ff8093a0302",
+          "lightSha256": "936342fd014e2190fb34d52a9a6df20a6abe23a805b5ba174b7b05d2566cecb9"
+        }
+      ]
     },
     {
       "key": "algorithm-trie",
@@ -7605,14 +7896,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/browser-state-where-to-store-v2.aj.mjs",
-          "sourceSha256": "c6c3c289cf2af65f4e2bb7b016479138b57b092973d996e9567d1793e22cedb9",
-          "darkPng": "images/browser-state-where-to-store-v2.dark.png",
-          "lightPng": "images/browser-state-where-to-store-v2.light.png",
+          "source": "images/diagram-sources/browser-state-where-to-store-anim.aj.mjs",
+          "sourceSha256": "6701e08e116ca75d0773d7edaf61932a23d0b492b14a845b68431d54be21cf97",
+          "darkPng": "images/browser-state-where-to-store-anim.dark.png",
+          "lightPng": "images/browser-state-where-to-store-anim.light.png",
           "darkSha256": "ec665e9184863e4acd72bd27e3f4b6c72b3f3ccdc3ca868e2f48d7eaaf1a9adc",
-          "lightSha256": "19b1d6dc95ff09714e4d96588213aad609f606207f6b8167f8120e36d8dd37ee"
+          "lightSha256": "19b1d6dc95ff09714e4d96588213aad609f606207f6b8167f8120e36d8dd37ee",
+          "darkSvg": "images/browser-state-where-to-store-anim.dark.svg",
+          "lightSvg": "images/browser-state-where-to-store-anim.light.svg",
+          "darkSvgSha256": "3db280e08006b389aa8b6395ad3042feb9528cc89b4bc2dad829233235c83e2a",
+          "lightSvgSha256": "fe33704d4fdac7cceaf2d1f6be8be2485fb8d9bd3de83d22a9e7d424837271b7"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "promise",
@@ -7674,14 +7970,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/responsive-layout-container-breakpoint-v2.aj.mjs",
-          "sourceSha256": "529272eb80e3fbdae692082388de968aa49d98d77e4e37d2ece581be27a7338e",
-          "darkPng": "images/responsive-layout-container-breakpoint-v2.dark.png",
-          "lightPng": "images/responsive-layout-container-breakpoint-v2.light.png",
+          "source": "images/diagram-sources/responsive-layout-container-breakpoint-anim.aj.mjs",
+          "sourceSha256": "859bcd7f2802bea9745613e725a4ebd9e0ccaa4e7a8c7d5a845e290f9390687a",
+          "darkPng": "images/responsive-layout-container-breakpoint-anim.dark.png",
+          "lightPng": "images/responsive-layout-container-breakpoint-anim.light.png",
           "darkSha256": "69bb3d22ac62879146b2d7ac2b32593c9896ca9aaee16869d27c1441a974b5a5",
-          "lightSha256": "cb23edf0d7e52354f416c2b33cc6a8896fc8998ed59ef2c5284874e4b37f2b9c"
+          "lightSha256": "cb23edf0d7e52354f416c2b33cc6a8896fc8998ed59ef2c5284874e4b37f2b9c",
+          "darkSvg": "images/responsive-layout-container-breakpoint-anim.dark.svg",
+          "lightSvg": "images/responsive-layout-container-breakpoint-anim.light.svg",
+          "darkSvgSha256": "e13f9d230d75add43d08519d9693ce4aed72c7da8bd3112e7d1080fb35bc1bdb",
+          "lightSvgSha256": "49c027ddfa51ba4495a7f763864b98fab0a7365041240ed3c3b79f6077f33d31"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "web-attack",
@@ -7786,14 +8087,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/typescript-structural-narrowing-model-v2.aj.mjs",
-          "sourceSha256": "35bbd206ac4797fb50b979715dcc2409a5c1d572c323ce081c55ebfb3316af19",
-          "darkPng": "images/typescript-structural-narrowing-model-v2.dark.png",
-          "lightPng": "images/typescript-structural-narrowing-model-v2.light.png",
+          "source": "images/diagram-sources/typescript-structural-narrowing-model-anim.aj.mjs",
+          "sourceSha256": "50f3dbc45dccc70493ae71895651f4fbce56a472a68aa5c4cd78d84f3e7821ed",
+          "darkPng": "images/typescript-structural-narrowing-model-anim.dark.png",
+          "lightPng": "images/typescript-structural-narrowing-model-anim.light.png",
           "darkSha256": "d12fea67e6b74b9b552b7bea2f4284a341258b2ca6abeabfbbd1c1cf4907623e",
-          "lightSha256": "db7a80419f71627cd5dea1ece209c71fd5889dab857095564c292206cd4a658e"
+          "lightSha256": "db7a80419f71627cd5dea1ece209c71fd5889dab857095564c292206cd4a658e",
+          "darkSvg": "images/typescript-structural-narrowing-model-anim.dark.svg",
+          "lightSvg": "images/typescript-structural-narrowing-model-anim.light.svg",
+          "darkSvgSha256": "c65e9b08bca21e3e7c90f3ea65f899ee6599b530e247f89dc042c054328fb28a",
+          "lightSvgSha256": "9d86dfce7243be5c8bfdcbc8bb272eab4dfbb9cf9572dc9890d134fc2c493856"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "react-hooks",
@@ -7847,14 +8153,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/ts-generics-type-relationship-v2.aj.mjs",
-          "sourceSha256": "0f920eefadf8944fe55d052cdbfea8cd6061597bbc89af6425e6553a1a921d5f",
-          "darkPng": "images/ts-generics-type-relationship-v2.dark.png",
-          "lightPng": "images/ts-generics-type-relationship-v2.light.png",
+          "source": "images/diagram-sources/ts-generics-type-relationship-anim.aj.mjs",
+          "sourceSha256": "a6d86d60618fcfcc0888e5bd87fdcb9294cd6b5e050e0b01cdc8e2ba98eabc4c",
+          "darkPng": "images/ts-generics-type-relationship-anim.dark.png",
+          "lightPng": "images/ts-generics-type-relationship-anim.light.png",
           "darkSha256": "d2bc8f9ea1222fac3f01d73a786a7bd225f84f0bf11e1e0b44b22514ed4ea4da",
-          "lightSha256": "7bbe60e19679f31bfd0610af8d27e7efde306bed0b79efffdc81dafc4f2f4adc"
+          "lightSha256": "7bbe60e19679f31bfd0610af8d27e7efde306bed0b79efffdc81dafc4f2f4adc",
+          "darkSvg": "images/ts-generics-type-relationship-anim.dark.svg",
+          "lightSvg": "images/ts-generics-type-relationship-anim.light.svg",
+          "darkSvgSha256": "59fa8ac2a3d80343f6c6224951fb702238eaae2908665285e9a760314e0a68c2",
+          "lightSvgSha256": "6f7ccfc1d2c375f9550cd8ee38a06f2d42958620fb81d8a16781e8ac16a54fbb"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "useCallback-useMemo",
@@ -7908,14 +8219,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/frontend-state-ownership-v2.aj.mjs",
-          "sourceSha256": "323a323cd77d2902d44e1d40d311a4dfc3d17f8e9bd1928c1858029048af9590",
-          "darkPng": "images/frontend-state-ownership-v2.dark.png",
-          "lightPng": "images/frontend-state-ownership-v2.light.png",
+          "source": "images/diagram-sources/frontend-state-ownership-anim.aj.mjs",
+          "sourceSha256": "0d5027288c8e71dc540ace9358174fd25ca11eaa4b082a7a50b2a03e8314719a",
+          "darkPng": "images/frontend-state-ownership-anim.dark.png",
+          "lightPng": "images/frontend-state-ownership-anim.light.png",
           "darkSha256": "4249a1e93634d9b8f7c6e5a13d86e18c365d3b1677253cbd64f586c3c3e0de83",
-          "lightSha256": "86a60f4fd975badf375011aa741b26557ab366d04819f0a0e3dc16f20383ba22"
+          "lightSha256": "86a60f4fd975badf375011aa741b26557ab366d04819f0a0e3dc16f20383ba22",
+          "darkSvg": "images/frontend-state-ownership-anim.dark.svg",
+          "lightSvg": "images/frontend-state-ownership-anim.light.svg",
+          "darkSvgSha256": "d54d2d018d802643b57b3ce6da4154da752df808acddb98f3b5e4805b2ca5fe6",
+          "lightSvgSha256": "2457e4a3af2893777c560ba5ae95738a2d0b095aa3b2222b14ba5d343f1d875d"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "vite-testing",
@@ -8031,14 +8347,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-chat-ui-message-model-v2.aj.mjs",
-          "sourceSha256": "dc9076adf11877e2de8b80d7411cbfa0aa318594616152532ad1b1df99a916cf",
-          "darkPng": "images/agent-chat-ui-message-model-v2.dark.png",
-          "lightPng": "images/agent-chat-ui-message-model-v2.light.png",
+          "source": "images/diagram-sources/agent-chat-ui-message-model-anim.aj.mjs",
+          "sourceSha256": "1d32572761aa24a6b293276d4651ff06f34e8ce483b8173ea2bc4f5b9f7c5291",
+          "darkPng": "images/agent-chat-ui-message-model-anim.dark.png",
+          "lightPng": "images/agent-chat-ui-message-model-anim.light.png",
           "darkSha256": "daf3f1f679a547d1aa0660bf26adeca2a16afc7846fe2069de8fc15cc799426e",
-          "lightSha256": "797c8c694453feffd57d29e8b089b11a8e01337003b2bd942d74828de8e18969"
+          "lightSha256": "797c8c694453feffd57d29e8b089b11a8e01337003b2bd942d74828de8e18969",
+          "darkSvg": "images/agent-chat-ui-message-model-anim.dark.svg",
+          "lightSvg": "images/agent-chat-ui-message-model-anim.light.svg",
+          "darkSvgSha256": "55ad59007f097441e4567f5b7f0adf29fab708edb0113a1b2c773db94fba2586",
+          "lightSvgSha256": "c39d80da10998f855e1023b631d84153ea9c2760e45934c74f2709ef02b62a4f"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-streaming-ui",
@@ -8199,14 +8520,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-resume-interview-evidence-funnel-v2.aj.mjs",
-          "sourceSha256": "09e09ba23a9b6e2cbde8f0a4f21ed33e917b16990f4bcbae481878c0c0f997b5",
-          "darkPng": "images/agent-resume-interview-evidence-funnel-v2.dark.png",
-          "lightPng": "images/agent-resume-interview-evidence-funnel-v2.light.png",
+          "source": "images/diagram-sources/agent-resume-interview-evidence-funnel-anim.aj.mjs",
+          "sourceSha256": "0712f6567dcd9c1cf81d8d59fe6188c86996e4fca837540d11c9717f739fd095",
+          "darkPng": "images/agent-resume-interview-evidence-funnel-anim.dark.png",
+          "lightPng": "images/agent-resume-interview-evidence-funnel-anim.light.png",
           "darkSha256": "1631548468f2709fc277692a80e00fdd934a5903c2c9cbcbbbfbb4b1dc7dd9b0",
-          "lightSha256": "8cc39ce71f3597fbb9582cdfb171dbc71372b318a115d0cc8915d5b0b92f4e7a"
+          "lightSha256": "8cc39ce71f3597fbb9582cdfb171dbc71372b318a115d0cc8915d5b0b92f4e7a",
+          "darkSvg": "images/agent-resume-interview-evidence-funnel-anim.dark.svg",
+          "lightSvg": "images/agent-resume-interview-evidence-funnel-anim.light.svg",
+          "darkSvgSha256": "8475d93167bb4eaaeb61f831750ca249f6bcb910e231c35d422b4c634e316e66",
+          "lightSvgSha256": "e1c61dc9bfe7a87587b05bc782cc2d07d8c95a70620edc618b8dbff40981f7df"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-project-portfolio",
@@ -8227,14 +8553,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-portfolio-evidence-stack-v2.aj.mjs",
-          "sourceSha256": "2d668e4d025aeee57e37156ee98331bcb9461174e673922ded22eeff8baeb29a",
-          "darkPng": "images/agent-portfolio-evidence-stack-v2.dark.png",
-          "lightPng": "images/agent-portfolio-evidence-stack-v2.light.png",
+          "source": "images/diagram-sources/agent-portfolio-evidence-stack-anim.aj.mjs",
+          "sourceSha256": "f51c2c15bfae235f8a58e39194cf8d4990b1ee7f18c2ba9f2e411bc19aa5c827",
+          "darkPng": "images/agent-portfolio-evidence-stack-anim.dark.png",
+          "lightPng": "images/agent-portfolio-evidence-stack-anim.light.png",
           "darkSha256": "8e74a7072c3e2afe25e9ccb8cb78a973c11c667884c999cd4b846c26fad447da",
-          "lightSha256": "9e50db3fa06c38cfb0638c6868cfd4bca2ceb1b7c268c0aa1bbbef19b990444f"
+          "lightSha256": "9e50db3fa06c38cfb0638c6868cfd4bca2ceb1b7c268c0aa1bbbef19b990444f",
+          "darkSvg": "images/agent-portfolio-evidence-stack-anim.dark.svg",
+          "lightSvg": "images/agent-portfolio-evidence-stack-anim.light.svg",
+          "darkSvgSha256": "4d91fc504fc56bfe0bca40a27883309cb2d9668cbafa996aa69833e9147ab18b",
+          "lightSvgSha256": "de001ae43e7325a32b06d2d34e211f404a78ab60e4a91c7ec3ed2c4b54e62bd3"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-project-requirements",
@@ -8255,14 +8586,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-project-requirements-value-risk-scope-v2.aj.mjs",
-          "sourceSha256": "a4980da55a6949a61e5e151492bfe768ad48dec8036f53239b17406170196c5d",
-          "darkPng": "images/agent-project-requirements-value-risk-scope-v2.dark.png",
-          "lightPng": "images/agent-project-requirements-value-risk-scope-v2.light.png",
+          "source": "images/diagram-sources/agent-project-requirements-value-risk-scope-anim.aj.mjs",
+          "sourceSha256": "e067521e47b0b06a881d397a721c02363eedf9755f138c376da57d9fb6e944ab",
+          "darkPng": "images/agent-project-requirements-value-risk-scope-anim.dark.png",
+          "lightPng": "images/agent-project-requirements-value-risk-scope-anim.light.png",
           "darkSha256": "076aa60aa07f08650db57eadf331bc90ba6a0f0aca2988815df6155a62eb90f2",
-          "lightSha256": "5d1fa3e764b294fe9aa48e4690c01b8385907ab3701bfc35ff3a2265e7574a10"
+          "lightSha256": "5d1fa3e764b294fe9aa48e4690c01b8385907ab3701bfc35ff3a2265e7574a10",
+          "darkSvg": "images/agent-project-requirements-value-risk-scope-anim.dark.svg",
+          "lightSvg": "images/agent-project-requirements-value-risk-scope-anim.light.svg",
+          "darkSvgSha256": "f54c5ad876c15bdbd1f8af2423552ac4714fc54816374c1f0be770690bcccfa3",
+          "lightSvgSha256": "97efea3f31dd1490640615393025ca56034058b28d76e875e8fece4131fe0adb"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-role-landscape",
@@ -8283,14 +8619,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-engineer-role-landscape-v2.aj.mjs",
-          "sourceSha256": "499f8ea02a0e3a48628d4488832cc9ed7e3f209c4b8cf7cbb2f3887bbe1542da",
-          "darkPng": "images/agent-engineer-role-landscape-v2.dark.png",
-          "lightPng": "images/agent-engineer-role-landscape-v2.light.png",
+          "source": "images/diagram-sources/agent-engineer-role-landscape-anim.aj.mjs",
+          "sourceSha256": "b9a7e4916fafda2f6098da9c71df8964ce04e3940128ef964de4251d5862286f",
+          "darkPng": "images/agent-engineer-role-landscape-anim.dark.png",
+          "lightPng": "images/agent-engineer-role-landscape-anim.light.png",
           "darkSha256": "c07b13a8f3e99260e164639529ffbeccae537690f8c9ab62838e940ff8ae54c4",
-          "lightSha256": "05ffe815087827ec3d039fbf88daeaa0263a82e8d29eeaddae9a6b48da0e4bd4"
+          "lightSha256": "05ffe815087827ec3d039fbf88daeaa0263a82e8d29eeaddae9a6b48da0e4bd4",
+          "darkSvg": "images/agent-engineer-role-landscape-anim.dark.svg",
+          "lightSvg": "images/agent-engineer-role-landscape-anim.light.svg",
+          "darkSvgSha256": "6228e1e19f8c7f0f3479d10ed6cbf578941b963da42ee7dc7212337bfc58edf5",
+          "lightSvgSha256": "65c17e5ba2229fd79ce0af169da112c1b5cad8989acf55bf3a7930d1e91503d3"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-project-evaluation",
@@ -8305,9 +8646,9 @@
           "provenance": "legacy_generation_supported"
         }
       ],
-      "renderer": "archify",
-      "diagramType": "workflow",
-      "batchId": "agent-project-evaluation-gates-20261106",
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-eval-anim",
       "publishedEvidence": null,
       "rendererVersion": "3.2.0",
       "editableSources": [
@@ -8329,7 +8670,22 @@
         }
       ],
       "replacementReason": "Any failed quality, safety, business-outcome or value gate must hold expansion; only all-pass reaches rollout. Print export trims unused lane background without changing semantic nodes or paths.",
-      "reviewStatus": "independent_review_pending"
+      "reviewStatus": "independent_review_pending",
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-project-evaluation-gates-anim.aj.mjs",
+          "sourceSha256": "f80bb400a94ea84ce7f3f0e0bf80cc7dd48260aa34ccafc11347c2588510b590",
+          "darkPng": "images/agent-project-evaluation-gates-anim.dark.png",
+          "lightPng": "images/agent-project-evaluation-gates-anim.light.png",
+          "darkSha256": "b0ebfbf2b2e82efd3a824d055b52b08dd0f7c220affd89351d3d5f102fdd0cbb",
+          "lightSha256": "1c4624a4c5c0b913e718a6ad1231cc1f54f479853544cf425c49217ed9a1ab3a",
+          "darkSvg": "images/agent-project-evaluation-gates-anim.dark.svg",
+          "lightSvg": "images/agent-project-evaluation-gates-anim.light.svg",
+          "darkSvgSha256": "0a0ccd68874da957724477ac21aabfea3c9b4792baa34b65a254baca48f7b43d",
+          "lightSvgSha256": "e9aa56603ae4fa7afee50575523bd85a4d306264a3c1f231549c7ab993dd530e"
+        }
+      ],
+      "animated": true
     },
     {
       "key": "agent-skill-map",
@@ -8350,14 +8706,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-engineer-skill-map-layers-v2.aj.mjs",
-          "sourceSha256": "616a6640ebefadcc6f68b32c5fbe5263bc172f7ff4cb95f995e37a931683158d",
-          "darkPng": "images/agent-engineer-skill-map-layers-v2.dark.png",
-          "lightPng": "images/agent-engineer-skill-map-layers-v2.light.png",
+          "source": "images/diagram-sources/agent-engineer-skill-map-layers-anim.aj.mjs",
+          "sourceSha256": "ec9a2deba5b13bdcc386c56df8855398e69221eb72327d26d1e7a3446561f025",
+          "darkPng": "images/agent-engineer-skill-map-layers-anim.dark.png",
+          "lightPng": "images/agent-engineer-skill-map-layers-anim.light.png",
           "darkSha256": "a96815380358fdc821a676bec02613505cd4f90de37927a5e675009c777429a4",
-          "lightSha256": "31ef652fe579a9ac723b63f2e855109e0b35399db504fe076543cfa6dd4a96d5"
+          "lightSha256": "31ef652fe579a9ac723b63f2e855109e0b35399db504fe076543cfa6dd4a96d5",
+          "darkSvg": "images/agent-engineer-skill-map-layers-anim.dark.svg",
+          "lightSvg": "images/agent-engineer-skill-map-layers-anim.light.svg",
+          "darkSvgSha256": "910c9153057f650bc875d73f474836353bd0357b834651e96e11428f9532482a",
+          "lightSvgSha256": "cf6d56c20c1007683570a5a04aeb33e418a4d5ac5ddd752520b8fa8b95ddaa39"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-learning-roadmap",
@@ -8378,14 +8739,19 @@
       "publishedEvidence": null,
       "replacementAssets": [
         {
-          "source": "images/diagram-sources/agent-learning-dependency-stages-v2.aj.mjs",
-          "sourceSha256": "7f54e80a2b60d6b75cb08e307e51d2a48682a305d6d6a120effe38b4047f164b",
-          "darkPng": "images/agent-learning-dependency-stages-v2.dark.png",
-          "lightPng": "images/agent-learning-dependency-stages-v2.light.png",
+          "source": "images/diagram-sources/agent-learning-dependency-stages-anim.aj.mjs",
+          "sourceSha256": "3c98436a3c7ee0d9e9cb38130351e00618dcab3c696521f173d3bbad447d5aee",
+          "darkPng": "images/agent-learning-dependency-stages-anim.dark.png",
+          "lightPng": "images/agent-learning-dependency-stages-anim.light.png",
           "darkSha256": "d0261a66df1a0abb5cf8d1b9ec4c8b001d7c5ef231dae6ae35df513658f027ad",
-          "lightSha256": "426f4300915e1b6012e846c4634f762c85e8137249cef370c4331635845eed88"
+          "lightSha256": "426f4300915e1b6012e846c4634f762c85e8137249cef370c4331635845eed88",
+          "darkSvg": "images/agent-learning-dependency-stages-anim.dark.svg",
+          "lightSvg": "images/agent-learning-dependency-stages-anim.light.svg",
+          "darkSvgSha256": "6a6c6dec34255561295e9b0f626d9dc8cc58d0980d5cf6eec8187307218e0d95",
+          "lightSvgSha256": "f9dbc364cce052d1d20dc2f6bd4200145ca60ea20c4009cc1c870489082f44af"
         }
-      ]
+      ],
+      "animated": true
     },
     {
       "key": "agent-open-source-contribution",
@@ -8484,9 +8850,9 @@
           "provenance": "existing_archify_static_export_source_not_found_in_current_tree"
         }
       ],
-      "renderer": "archify",
-      "diagramType": "sequence",
-      "batchId": null,
+      "renderer": "aj-diagrams",
+      "diagramType": "themed-svg",
+      "batchId": "aj-diagrams-eval-anim",
       "publishedEvidence": null,
       "rendererVersion": "3.2.0",
       "repairId": "agent-eval-framework-readability-20261106",
@@ -8588,7 +8954,22 @@
         "historicalEvidenceBinding": "Prior diagram-fix reports and old source hashes are retained as historical bindings to the archived original SVG bytes. Current normalized SVG bytes are bound by this new proof.",
         "archifyJsonUnchanged": true,
         "reviewedPngUnchanged": true
-      }
+      },
+      "replacementAssets": [
+        {
+          "source": "images/diagram-sources/agent-eval-framework-run-evidence-grading-anim.aj.mjs",
+          "sourceSha256": "9aadd098d6ca0a1cb533486d795951b1708d1e46d2ff39f5f55926a79aa5a4d7",
+          "darkPng": "images/agent-eval-framework-run-evidence-grading-anim.dark.png",
+          "lightPng": "images/agent-eval-framework-run-evidence-grading-anim.light.png",
+          "darkSha256": "915b743df75b9e9358641f0f666f50a0d653cda034b3cdf6fb1a8eafd1500110",
+          "lightSha256": "2d924d27c8450c81e3bcbc1cc3c5a8c9a778d3e7a0af18b00c75dde72026b109",
+          "darkSvg": "images/agent-eval-framework-run-evidence-grading-anim.dark.svg",
+          "lightSvg": "images/agent-eval-framework-run-evidence-grading-anim.light.svg",
+          "darkSvgSha256": "4a26204d73d4681726cd55ba6481ed0be36dbd9416034b2e8a726a37da73d1a5",
+          "lightSvgSha256": "cb264adc4deb0822416d40c543e1f43dd2e54e6b6dad46389d31658c3e687567"
+        }
+      ],
+      "animated": true
     }
   ],
   "verificationCompletedOn": "2026-10-30"
