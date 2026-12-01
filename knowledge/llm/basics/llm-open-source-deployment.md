@@ -44,6 +44,21 @@
 
 二者不是严格替代关系。选择时看目标硬件、支持的架构与量化格式、批处理、前缀缓存、并行策略、监控、升级成本，而不是只比较单请求 tokens/s。
 
+## vLLM 为什么能提高服务吞吐
+
+应把“同一请求生成得更快”和“同时接住更多请求”分开。[vLLM 官方功能说明](https://docs.vllm.ai/en/stable/)列出了分页 KV 管理、连续批处理、分块 Prefill、前缀缓存、优化内核和图执行等能力；并非每个模型、硬件或版本都能同时使用。
+
+| 优化位置 | 具体改变 | 应验证的边界 |
+| --- | --- | --- |
+| KV 分配 | PagedAttention 用逻辑块到物理块的映射按需分配，减少最大长度预留和碎片浪费 | 不减少每个 Token 的 K/V 元素；尾块仍有空槽 |
+| 请求调度 | 连续批处理在迭代间让完成的请求退出、等待的请求加入，减少整批等待最长请求的空转 | 提高利用率不代表每个请求延迟都下降 |
+| 长输入处理 | 分块 Prefill 把长输入拆成有预算的处理片段，缓解对 Decode 的干扰 | 块大小和调度预算影响首 Token 与逐 Token 延迟 |
+| 重复前缀 | 复用已命中前缀的 KV，跳过对应 Prefill | 不缓存答案；不直接缩短新 Token 的 Decode 过程 |
+| 执行与并行 | 适配的注意力/矩阵算子、图执行与张量等并行减少执行开销或扩展容量 | 图捕获、量化和并行通信都有适用条件与成本 |
+
+例如同批请求 A 已结束、B 还需生成很久，连续批处理可把空出的预算交给 C，无须等 B 整段结束。这解释的是调度收益；KV 分块的地址映射见 [Token 与 KV Cache](./llm-token-context.md) 中的现有图例。[原始 PagedAttention 论文](https://arxiv.org/abs/2309.06180)中的吞吐提升属于其指定模型、硬件和对照实验，不能当成任意部署的固定倍数。
+
+测试时固定版本、模型、硬件、输入/输出长度分布及并发，比较吞吐、排队、TTFT、逐 Token 时延和峰值显存。只有单请求时，批处理收益可能很小；缓存不命中时，也不能把速度变化归因于 Prefix Cache。
 ## 先算三本内存账
 
 1. **权重**：近似为参数量乘每参数字节数，再加量化 scale、元数据和运行时开销；
@@ -161,6 +176,7 @@ Prefill 处理整段输入并生成后续推理需要的 KV Cache；Decode 利�
 <!-- interview-source-history:start -->
 - [字节 AI 应用开发一、二面：规划、结构化输出与部署取舍](../../../interview/bytedance/base/bytedance-base-65.md)
 - [字节 Agent 实习：推理、微调与工具编排](../../../interview/bytedance/base/bytedance-base-51.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [腾讯混元 AI 后台开发暑期实习一面：数据安全、OpenClaw 与并发手写](../../../interview/tencent/ai/tencent-ai-27.md)
 - [腾讯混元后台开发二面：推理调度、队列与缓存故障](../../../interview/tencent/ai/tencent-ai-30.md)
 - [字节 Agent：AI Coding、技能设计与模型工程](../../../interview/bytedance/base/bytedance-base-49.md)

@@ -14,6 +14,23 @@ Transformer 的自注意力本身没有天然顺序，需要位置编码告诉�
 
 把训练长度之外的位置“外推”到更远并非免费：位置分布变了，局部模式、远距离依赖和数值尺度都可能偏离训练阶段。不同模型会采用频率缩放、继续预训练或专门长上下文数据等方案，不能仅凭“使用 RoPE”推断外推质量。
 
+## 扩展长上下文：模型侧与系统侧各解决什么
+
+需要把“让更长序列保持质量”和“让它算得动”分开处理，常见手段可以组合：
+
+| 手段 | 主要解决的问题 | 必须保留的边界 |
+| --- | --- | --- |
+| 位置插值、RoPE 频率缩放，例如 YaRN | 调整长序列的位置表示，缓解超出训练位置分布的问题 | 缩放不保证任意长度可靠，须验证短文能力与长距离任务 |
+| 长序列继续预训练与任务数据 | 让模型实际学习长距离依赖与证据利用 | 只改最大长度配置不能替代训练和评测 |
+| 滑动窗口、分块或其他稀疏注意力 | 减少直接交互的 Token 对，控制长序列成本 | 改变可见范围，须验证跨窗口信息能否传递 |
+| FlashAttention 类内核 | 分块并减少显存数据搬运，降低精确注意力的中间显存 | 全量注意力的两两交互计算仍有平方项 |
+| GQA/MQA、KV 量化与缓存管理 | 降低 KV 容量、带宽或分配浪费，提高可运行长度与并发 | 各自影响不同成本，不能都叫“把上下文变长”；质量和吞吐须实测 |
+| 检索、摘要与分层记忆 | 让任务保留更少而相关的信息，扩大可处理材料范围 | 它们不改变模型原生窗口；压缩可能丢证据 |
+
+[Transformers 的 RoPE 工具文档](https://huggingface.co/docs/transformers/main/en/internal/rope_utils)区分线性、dynamic、YaRN 等缩放方式及不同层的配置；[FlashAttention 作者仓库](https://github.com/Dao-AILab/flash-attention)则把其核心定义为 IO-aware 的精确注意力。前者处理位置分布，后者优化执行，不能互相替代。缓存、滑动窗口和 GQA 的预算细节见[Token、窗口与 KV Cache](./llm-token-context.md)。
+
+例如把一个短上下文模型的配置改成更大数值，只能改变部分实现限制，不能证明它已经获得相应长度的能力。合理的扩展应同时固定位置方案、长序列训练数据、注意力/缓存实现，再用下文的长度、位置与干扰矩阵验收；不同模型采用的组合不同。
+
 ## 成本不只来自输入 token
 
 标准全注意力在序列长度增加时需要计算更多 token 对之间的关系；生成阶段还要保存历史 token 的 Key/Value。粗略看，单层 KV Cache 与 `序列长度 × KV 头数 × 每头维度 × 2 × 字节数` 成正比，再乘层数和并发请求数。
@@ -121,6 +138,7 @@ Lost in the Middle 实验揭示的现象是？
 <!-- interview-source-history:start -->
 - [字节 Agent 暑期一面：优化证据、指令偏差与长上下文](../../../interview/bytedance/base/bytedance-base-59.md)
 - [腾讯云智二面：Spring、Java 内存模型与 IO 多路复用](../../../interview/tencent/ai/tencent-ai-32.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [华为 AI 应用三面：工程项目与 AI 编程](../../../interview/huawei/ai/huawei-ai-5.md)
 - [字节后端与 Agent 开发一面：Java、数据库治理与系统设计](../../../interview/bytedance/base/bytedance-base-82.md)
 <!-- interview-source-history:end -->
@@ -130,3 +148,5 @@ Lost in the Middle 实验揭示的现象是？
 - [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 - [LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding](https://arxiv.org/abs/2308.14508)
+- [Hugging Face Transformers：RoPE 缩放类型与分层配置](https://huggingface.co/docs/transformers/main/en/internal/rope_utils)
+- [FlashAttention 作者实现：精确注意力与 IO 优化](https://github.com/Dao-AILab/flash-attention)

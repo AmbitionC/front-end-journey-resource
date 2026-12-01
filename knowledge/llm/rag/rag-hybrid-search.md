@@ -29,6 +29,8 @@
 
 分词、大小写归一、同义词和字段权重都会影响结果。中文语料还要关注分词粒度：把一个专有名词切碎，可能比算法选择本身造成更大损失。
 
+BM25 的词频收益会饱和，并按文档长度校正，不能把同一个词重复更多次就视为同比例更相关。[Elasticsearch 的 BM25 配置说明](https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity#bm25)分别用 `k1` 控制词频饱和、`b` 控制长度归一化程度；参数、分词与字段权重应在业务查询集上一起验证，不能照抄成通用最优值。
+
 ### 为什么叫倒排：把“文档到词”反过来
 
 正向阅读从文档出发找它有哪些词；倒排索引从词出发找包含它的文档。假设分析器输出 `d1 → [向量, 检索]`、`d2 → [关键词, 检索]`，倒排表就是 `向量 → [d1]`、`关键词 → [d2]`、`检索 → [d1, d2]`。查询“检索”时直接读该词的文档列表，无须先逐篇扫描全文；多个词可以按查询语义对列表求交、求并，再打分。这是教学示例，不预设具体中文分词结果。[Elasticsearch 的 doc values 说明](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values)用词项找文档与文档找字段值的访问方向解释了这种区别。
@@ -112,6 +114,8 @@ RRF 的优点是稳定、少调参、容易建立基线；局限是它主要利�
 ~~~
 
 重排器不能找回从未进入候选集的文档。因此调优时要先看召回，再看排名：如果正确文档不在 top 100，继续换重排器意义不大。
+
+以 Cross-Encoder 为例，它把查询与每个候选共同输入模型，利用 token 间交互输出相关性信号；双塔则可提前计算文档向量，用于快速召回。这是重排通常只处理小候选池的原因。[Sentence Transformers 的两阶段检索说明](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)展示了这一机制。实际接入要核对输入截断，按稳定候选 ID 对齐批量分数，再去重并按上下文预算选证据；分数不能直接当作事实正确概率。固定候选池比较 nDCG/MRR，再检查答案、引用、延迟与成本，详细边界见[重排专题](./rag-reranking.md)。
 
 ## 六、查询路由与动态权重
 
@@ -208,6 +212,7 @@ BM25 分数可能是十几分，向量相似度在 0 到 1 附近。直接把两
 - [蚂蚁智能体与大模型应用一面：幻觉、Skill 与 RAG](../../../interview/antfin/ai/antfin-ai-5.md)
 - [腾讯 WXG 一面：转人工 Agent、Skill 与检索边界](../../../interview/tencent/ai/tencent-ai-16.md)
 - [拼多多 Agent 复活赛一面：检索权限、上下文与流式协议](../../../interview/pinduoduo/ai/pinduoduo-ai-3.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [腾讯实习二面：Text2SQL、RAG 检索与 Agent 设计](../../../interview/tencent/base/tencent-base-40.md)
 - [腾讯后端一面：Embedding、召回指标与融合排序](../../../interview/tencent/ai/tencent-ai-24.md)
 - [字节 Agent 后端实习一面：LangGraph、评测集与混合检索](../../../interview/bytedance/base/bytedance-base-22.md)
@@ -231,3 +236,5 @@ BM25 分数可能是十几分，向量相似度在 0 到 1 附近。直接把两
 - [Elasticsearch Reference：Reciprocal rank fusion](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 - [Stanford IR：Evaluation Measures in Information Retrieval](https://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-1-per.pdf)
 - [Lewis et al.：Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- [Sentence Transformers：Retrieve & Re-Rank，查询与候选联合评分](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)（2026-11-30 核验）。
+- [Elasticsearch：BM25 的词频饱和与长度归一化](https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity#bm25)（2026-11-30 核验）。

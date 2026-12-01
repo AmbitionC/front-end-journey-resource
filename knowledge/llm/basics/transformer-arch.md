@@ -85,6 +85,8 @@ $$
 
 除以 \(\sqrt{d_k}\) 是为了控制点积数值的尺度，避免维度增大后 Softmax 过早进入极端饱和区域。
 
+更具体地，在各维近似独立、均值为 0、方差为 1 的简化假设下，点积 \(q^\top k=\sum_{i=1}^{d_k}q_i k_i\) 的方差约为 \(d_k\)，标准差约为 \(\sqrt{d_k}\)。除以它后，分数的方差回到约 1，减轻 Softmax 饱和和梯度变小的问题。这是原始论文给出的尺度分析，不意味着真实训练中的 Q、K 永远满足这些统计假设，也不负责实现因果掩码。
+
 ### Causal Mask：为什么模型不能偷看答案
 
 Decoder-only 模型训练的是“根据前缀预测下一个 Token”。第 \(i\) 个位置只能读取 \(j\le i\) 的位置，因此掩码 \(M\) 通常定义为：
@@ -159,6 +161,41 @@ RoPE 不是简单地给 Token Embedding 再加一个位置向量。它根据位�
 
 - **RoPE 不等于无限上下文。** 模型能否可靠处理更长序列，还受训练长度、缩放策略、数据分布和推理实现影响。
 - **使用 RoPE 不保证任意长度外推。** YaRN、NTK-aware scaling 等方法是在既有位置机制上继续处理长上下文退化问题。
+
+### 绝对位置、相对位置分别编码什么
+
+绝对位置机制把位置编号 \(m\) 本身编码进表示，典型方式是学习位置向量表，或用正弦、余弦函数生成向量后加到 Token 表示上。学习表通常只有已配置位置的条目；正弦函数虽然可计算更远位置，也不保证模型见到未训练过的位置组合时仍然可靠。
+
+相对位置机制强调两个位置的距离或方向。例如，相对位置向量会进入注意力打分或值聚合；[T5 实现](https://github.com/huggingface/transformers/blob/main/src/transformers/models/t5/modeling_t5.py)使用按距离分桶的注意力偏置；[ALiBi 的作者实现](https://github.com/ofirpress/attention_with_linear_biases)则按距离和各头固定斜率给注意力得分加线性偏置。RoPE 走另一条路线：按绝对位置分别旋转 Q、K，使二者点积里的位置因子取决于相对位移。这些方式都提供顺序信息，但作用位置、参数形式与外推边界不同，不能只按名称判断谁在所有任务中更好。
+
+### RoPE 的二维旋转结构
+
+把每个头的旋转维度分成二维对子。对其中一对 \((q_{2i},q_{2i+1})\)，位置 \(m\) 的变换为：
+
+$$
+R(m\theta_i)=
+\begin{pmatrix}
+\cos(m\theta_i)&-\sin(m\theta_i)\\
+\sin(m\theta_i)&\cos(m\theta_i)
+\end{pmatrix},\qquad
+\widetilde q_m=R_mq_m,\quad \widetilde k_n=R_nk_n
+$$
+
+这里 \(R_m\) 是把各二维旋转拼成的分块对角矩阵；基础形式常取 \(\theta_i=b^{-2i/d}\)，\(d\) 为旋转维度、\(b\) 为频率基数。关键恒等式是：
+
+$$
+\widetilde q_m^\top\widetilde k_n
+=q_m^\top R_m^\top R_n k_n
+=q_m^\top R_{n-m}k_n
+$$
+
+例如同一对子在位置 3、5 分别旋转 \(3\theta_i\)、\(5\theta_i\)，点积中的相对旋转就是 \(2\theta_i\)；两位置同时平移到 7、9，该位置因子不变。内容向量仍来自上下文，不能据此说最终注意力只取决于距离。[RoFormer 作者仓库](https://github.com/ZhuiyiTechnology/roformer)给出了对 Q、K 成对交换、变号并乘正余弦的实现。
+
+因此，“兼具绝对与相对位置”指**计算时使用各自的绝对位置，点积时呈现相对位移结构**，不是把两套独立位置编码简单相加。相较有限长度的学习位置表，RoPE 无须给每个新位置增加表项，也便于随新 Token 计算旋转；这些是结构优势，性能优势仍需同条件评测。
+
+### “理论上无限外推”应怎样理解
+
+只能说旋转公式在数学上可对任意整数位置定义，不能说它证明模型可无限长度推理。超过训练长度后，未见过的相位组合和相对距离可能导致质量下降，有限精度、注意力成本与 KV Cache 又限制实际可运行长度。正弦绝对位置编码同样能计算任意位置，所以“公式没有表长上限”不是 RoPE 独有的性能保证。位置插值、频率缩放和长序列继续训练是在处理这些问题，详见[长上下文](./llm-long-context.md)。
 
 ## FFN：每个位置独立进行非线性变换
 
@@ -349,6 +386,7 @@ Transformer 训练时能并行处理整段序列，但生成时还是一个 toke
 - [阿里大模型算法校招：Attention、后训练与 Agent 评测](../../../interview/alibaba/ai/alibaba-ai-24.md)
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
 - [饿了么 AIGC 实习一面：Attention、训练与扩散模型](../../../interview/alibaba/ai/alibaba-ai-23.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [字节 Agent 后端一面：进程线程、Transformer 与训练](../../../interview/bytedance/base/bytedance-base-31.md)
 - [腾讯游戏安全后台一面：进程、Agent 与请求路由](../../../interview/tencent/ai/tencent-ai-34.md)
 - [淘天 AI 应用研发实习：后端基础、Transformer 与训练](../../../interview/alibaba/ai/alibaba-ai-32.md)
@@ -358,6 +396,9 @@ Transformer 训练时能并行处理整段序列，但生成时还是一个 toke
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)
+- [RoFormer 作者实现：绝对位置旋转与相对位置点积](https://github.com/ZhuiyiTechnology/roformer)
+- [ALiBi 作者实现：按距离为注意力得分增加线性偏置](https://github.com/ofirpress/attention_with_linear_biases)
+- [Hugging Face Transformers：T5 相对位置分桶与注意力偏置实现](https://github.com/huggingface/transformers/blob/main/src/transformers/models/t5/modeling_t5.py)
 - [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245)
 - [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)
 - [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467)

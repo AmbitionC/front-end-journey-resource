@@ -4899,6 +4899,31 @@
             "role": "后台开发"
           }
         ]
+      },
+      {
+        "key": "tencent-music-department-qq-music",
+        "label": "QQ音乐",
+        "nodeType": "department",
+        "children": [
+          {
+            "label": "腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试",
+            "key": "tme-ai-2",
+            "isLeaf": true,
+            "filePath": "tencent-music/ai",
+            "department": "QQ音乐",
+            "role": "技术研究—自然语言处理",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "大模型",
+              "NLP",
+              "RAG",
+              "多模态",
+              "算法"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-11-30"
+          }
+        ]
       }
     ]
   },

@@ -95,6 +95,35 @@ MRR 关注第一个相关结果的位置，适合“找到一个正确入口即�
 
 RAGAS 的原始论文将 RAG 拆为检索上下文质量、生成忠实度和答案质量等维度，目的正是避免把不同故障混成一个分数。[RAGAS 论文](https://aclanthology.org/2024.eacl-demo.16/)
 
+### 微调与 RAG：哪些指标共用，哪些需要分开
+
+微调改变模型参数，RAG 改变运行时证据；二者都要在固定任务上验证正确性、格式、稳健性、延迟和成本。SFT 的训练/验证 loss 用来观察优化与过拟合，不能替代生成结果验收：分类任务看逐类 Precision/Recall/F1，抽取看字段或实体正确性，代码任务看可执行测试，开放问答看事实、约束和人工校准的语义评分。具体协议可继续读[模型对齐中的 SFT 评估](../basics/llm-alignment.md)。RAG 另外单测证据 Recall@K、MRR/nDCG、上下文忠实度、引用支持与知识新鲜度，才能区分模型问题和检索问题。
+
+### ROUGE 怎样计算，能证明什么
+
+ROUGE 衡量生成文本与参考文本的重合。[Lin 的原始论文](https://aclanthology.org/W04-1013/)提出该评价体系；下面明确采用**单个参考、固定分词和 F1** 的口径，与 [Google Research 的实现](https://github.com/google-research/google-research/blob/master/rouge/rouge_scorer.py)对应，不把不同 ROUGE 变体混成一个数。
+
+设参考为 $R$、生成文本为 $C$，$\operatorname{count}_X(g)$ 是 n-gram $g$ 在 $X$ 中的次数。匹配数按重复次数截断：
+
+$$
+M_n=\sum_g\min(\operatorname{count}_R(g),\operatorname{count}_C(g)),\quad
+P_n=\frac{M_n}{\sum_g\operatorname{count}_C(g)},\quad
+R_n=\frac{M_n}{\sum_g\operatorname{count}_R(g)},\quad
+F_1=\frac{2P_nR_n}{P_n+R_n}.
+$$
+
+ROUGE-1 用 unigram，ROUGE-2 用连续 bigram。对这里的 ROUGE-L，取最长公共子序列长度 $L$，它保留顺序但不要求连续：$P_L=L/|C|$、$R_L=L/|R|$，再取同样的 F1。分母为空或没有匹配时，按所选实现约定返回零；ROUGE-Lsum 使用句子级 union-LCS，不能直接当作这里整段序列的 ROUGE-L。
+
+例如参考 token 为 `a b c d`、生成为 `a b e`：
+
+| 指标 | 匹配数与分母 | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- |
+| ROUGE-1 | 匹配 a、b；生成 3 个、参考 4 个 | 2/3 | 1/2 | 4/7 ≈ 0.5714 |
+| ROUGE-2 | 仅 a b；生成 2 个、参考 3 个 bigram | 1/2 | 1/3 | 2/5 = 0.4 |
+| ROUGE-L | LCS 为 a b，长度 2 | 2/3 | 1/2 | 4/7 ≈ 0.5714 |
+
+中文要明确按字还是按词，固定标点、大小写、分句及库版本；Google 默认 tokenizer 的英数字规则会过滤中文，直接套默认值可能得到无意义的零分，需使用适合语料的 tokenizer。多参考如何合并、逐样本平均还是汇总计数也必须写清。高重合不能证明事实正确：把“可以”改成“不可以”可能只差一个 token，却反转结论；正确同义改写又可能低分。因此 ROUGE 只作覆盖线索，仍须检查事实、限定条件、证据和任务成功。
+
 ### LLM Judge 能做什么，不能做什么
 
 LLM Judge 适合按量表评估语义质量、事实覆盖和引用支持，但它仍是概率模型，会受到提示词、顺序、模型版本和回答风格影响。
@@ -243,6 +272,7 @@ RAG 评估是一套诊断系统，而不是排行榜。先用检索指标判断�
 - [快手 AI 应用实习面试：模型服务、RAG 与分类评估](../../../interview/kuaishou/ai/kuaishou-ai-15.md)
 - [小红书 AI 后端一面：执行模式、Memory、意图与 RAG](../../../interview/redbook/ai/redbook-ai-8.md)
 - [京东后端一面：会话存储与 RAG 评测](../../../interview/jd/ai/jd-ai-2.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [腾讯后端一面：Embedding、召回指标与融合排序](../../../interview/tencent/ai/tencent-ai-24.md)
 - [字节 Agent 后端实习一面：LangGraph、评测集与混合检索](../../../interview/bytedance/base/bytedance-base-22.md)
 - [快手二面：事务快照、缓存与 Agent 项目复盘](../../../interview/kuaishou/ai/kuaishou-ai-23.md)
@@ -262,3 +292,5 @@ RAG 评估是一套诊断系统，而不是排行榜。先用检索指标判断�
 - [Lewis et al.：Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 - [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [NIST：Confidence intervals for a binomial proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- [Lin：ROUGE: A Package for Automatic Evaluation of Summaries](https://aclanthology.org/W04-1013/)
+- [Google Research：ROUGE n-gram/LCS 评分实现](https://github.com/google-research/google-research/blob/master/rouge/rouge_scorer.py)、[F1 与聚合](https://github.com/google-research/google-research/blob/master/rouge/scoring.py)、[默认 tokenizer](https://github.com/google-research/google-research/blob/master/rouge/tokenize.py)（2026-11-30 核验）。

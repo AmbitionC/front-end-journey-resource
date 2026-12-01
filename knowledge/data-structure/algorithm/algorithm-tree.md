@@ -64,6 +64,32 @@ function levelOrder(root) {
 
 
 
+## 二叉树右视图：每层保留最右侧的真实节点
+
+[LeetCode 199 的标准题面](https://leetcode.com/problems/binary-tree-right-side-view/description/)要求返回从右侧看到的节点值，顺序自上而下。它不是“一直沿着右孩子走”：右子树较浅时，更深的左子树节点仍可能可见。例如根的右孩子没有后代，但左孩子还有左孙子，最后一层依然需要记录这个孙子。这里采用标准无环二叉树的教学合同，空树返回空数组，不推断面试是否要求特定语言。
+
+已有层序遍历会按从左到右的次序处理同层节点，保留每层最后一个即可。每轮先固定这一层的长度，避免把刚入队的下一层混进来。以下每层另建队列，使辅助存储随最大层宽增长，也避免不断 `shift()` 或把所有历史队列元素留在同一数组中。
+
+```javascript
+function rightSideView(root) {
+  if (!root) return [];
+  const visible = [];
+  let level = [root];
+  while (level.length) {
+    visible.push(level[level.length - 1].val);
+    const next = [];
+    for (const node of level) {
+      if (node.left) next.push(node.left);
+      if (node.right) next.push(node.right);
+    }
+    level = next;
+  }
+  return visible;
+}
+```
+
+归纳来看，当前数组恰好包含这一层按从左到右排列的全部真实节点；依次追加各节点的左、右孩子，得到下一层的同一顺序。因此末项就是这一层的右侧可见节点，稀疏树也成立。时间 O(n)，辅助队列 O(w)，另有输出 O(h)；w 为最大层宽、h 为层数。也可用“根、右、左”的 DFS，只在第一次到达某层时记录，但递归栈受树高和运行时限制。核对空树、单边链、两侧同层节点及“左边比右边更深”的反例，不能只测试完整树。
+
 #### 3. 二叉搜索树（BST）的插入
 **问题**：实现一个二叉搜索树的插入操作。  
 **解法**：递归寻找插入位置。
@@ -415,12 +441,14 @@ function maximumIndependentSetSize(n, edges) {
 - [美团大模型应用实习一面：归一化、QLoRA 与推理](../../../interview/meituan/ai/meituan-ai-17.md)
 - [字节 Agent 实习：异步消息、上下文与容器隔离](../../../interview/bytedance/base/bytedance-base-41.md)
 - [百度大模型研发一面：Context、Harness 与 RAG](../../../interview/baidu/ai/baidu-ai-1.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [腾讯混元 AI 后台开发暑期实习一面：数据安全、OpenClaw 与并发手写](../../../interview/tencent/ai/tencent-ai-27.md)
 - [字节生活服务 AI 全栈二面：AI 作业、接口幂等与树题](../../../interview/bytedance/base/bytedance-base-64.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
 
+- [LeetCode 199：Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/description/)
 - [LeetCode 105：前序与中序构造二叉树的标准规格与唯一值条件](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/)
 - [Boost Graph Library breadth-first search](https://www.boost.org/doc/libs/latest/libs/graph/doc/breadth_first_search.html)
 - [Boost Graph Library depth-first search](https://www.boost.org/doc/libs/latest/libs/graph/doc/depth_first_search.html)

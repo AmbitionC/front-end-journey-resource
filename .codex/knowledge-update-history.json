@@ -8,26 +8,36 @@
       "label": "Transformer 架构原理",
       "filePath": "llm/basics",
       "action": "update",
-      "batch": "daily-content-20261128-b002-c89",
-      "recordedAt": "2026-11-28",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "reason": "补齐本批真实面试题暴露的知识角度；保留已有强内容；稿件未合并不计发布。",
+      "reason": "全库目录与正文语义检索准确命中原叶；原文已有完整架构/注意力/归一化与正确图。仅补原文未展开的方差尺度分析、绝对相对方法对比、二维旋转推导与无限外推前提纠正，保留原结构和全部强内容。",
       "previousRecord": {
         "key": "transformer-arch",
         "label": "Transformer 架构原理",
         "filePath": "llm/basics",
-        "status": "pending",
         "action": "update",
-        "recordedAt": "2026-11-20",
-        "batch": "daily-content-20261120-b03",
-        "reason": "Actual source-question processing; final independent review and same-SHA publication pending.",
+        "batch": "daily-content-20261128-b002-c89",
+        "recordedAt": "2026-11-28",
+        "status": "pending",
+        "reason": "补齐本批真实面试题暴露的知识角度；保留已有强内容；稿件未合并不计发布。",
         "previousRecord": {
           "key": "transformer-arch",
           "label": "Transformer 架构原理",
           "filePath": "llm/basics",
-          "status": "published",
-          "action": "updated",
-          "recordedAt": "2026-07-13"
+          "status": "pending",
+          "action": "update",
+          "recordedAt": "2026-11-20",
+          "batch": "daily-content-20261120-b03",
+          "reason": "Actual source-question processing; final independent review and same-SHA publication pending.",
+          "previousRecord": {
+            "key": "transformer-arch",
+            "label": "Transformer 架构原理",
+            "filePath": "llm/basics",
+            "status": "published",
+            "action": "updated",
+            "recordedAt": "2026-07-13"
+          }
         }
       }
     },
@@ -87,19 +97,29 @@
       "key": "llm-inference-params",
       "label": "LLM 推理参数：Temperature / Top-P / Top-K",
       "filePath": "llm/basics",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-plus-thirty-175-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
+      "reason": "既有正文覆盖温度和采样，缺少束搜索的候选前缀、序列打分与质量边界；新增比较与自选概率例子，移除未经本次核验的过时模型特定参数断言。",
       "previousRecord": {
         "key": "llm-inference-params",
         "label": "LLM 推理参数：Temperature / Top-P / Top-K",
         "filePath": "llm/basics",
-        "status": "published",
-        "action": "updated",
-        "recordedAt": "2026-07-13",
-        "batch": "llm-basics-after-transformer-2026-07-13"
+        "status": "pending",
+        "action": "audited",
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-plus-thirty-175-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "previousRecord": {
+          "key": "llm-inference-params",
+          "label": "LLM 推理参数：Temperature / Top-P / Top-K",
+          "filePath": "llm/basics",
+          "status": "published",
+          "action": "updated",
+          "recordedAt": "2026-07-13",
+          "batch": "llm-basics-after-transformer-2026-07-13"
+        }
       }
     },
     {
@@ -418,7 +438,7 @@
       "action": "update",
       "batch": "daily-content-20261129-b03-short",
       "recordedAt": "2026-11-29",
-      "status": "pending",
+      "status": "published",
       "reason": "原文已有固定token窗口、递归结构、表格与父子块及完整边界；新增固定记录数并不等于固定字符的前提与反例，补齐本题结构化数据为何选择固定分块的条件。长文档部分已有强内容，保留。",
       "previousRecord": {
         "key": "rag-chunking",
@@ -443,7 +463,8 @@
             "recordedAt": "2026-07-14"
           }
         }
-      }
+      },
+      "publishedByCommit": "e4de17c3d61b1b0fbe5041b0cf0e6e17b2cd0771"
     },
     {
       "key": "vector-db-selection",
@@ -471,7 +492,7 @@
       "action": "update",
       "batch": "daily-content-20261129-b03-short",
       "recordedAt": "2026-11-29",
-      "status": "pending",
+      "status": "published",
       "reason": "RAG流程文完整但未正面给出与小模型微调的条件比较；LoRA文区分SFT/参数化/RAG但重点在训练参数。把选择逻辑补在RAG总览，并保留LoRA作为邻近候选，不新增重复条目。",
       "previousRecord": {
         "key": "rag-pipeline",
@@ -546,26 +567,27 @@
             }
           }
         }
-      }
+      },
+      "publishedByCommit": "e4de17c3d61b1b0fbe5041b0cf0e6e17b2cd0771"
     },
     {
       "key": "rag-hybrid-search",
       "label": "Hybrid Search 混合检索",
       "filePath": "llm/rag",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-14",
-      "batch": "daily-content-20261114-reviewed-cohorts",
-      "reason": "Source-grounded actual semantic processing and primary-source teaching supplement; current release pending.",
+      "reason": "本题同时问关键词与重排，hybrid是能覆盖两段的主候选；reranking只覆盖后段，pipeline偏总览。最小补充BM25饱和/长度参数及Cross-Encoder联合评分、截断/ID对齐和详细专题链接，保留单一主绑定且不把关键词原问改成只有向量/RRF。",
       "previousRecord": {
         "key": "rag-hybrid-search",
         "label": "Hybrid Search 混合检索",
         "filePath": "llm/rag",
         "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-29",
-        "batch": "agentjourney-plus-thirty-175-20261029",
-        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "action": "updated",
+        "recordedAt": "2026-11-14",
+        "batch": "daily-content-20261114-reviewed-cohorts",
+        "reason": "Source-grounded actual semantic processing and primary-source teaching supplement; current release pending.",
         "previousRecord": {
           "key": "rag-hybrid-search",
           "label": "Hybrid Search 混合检索",
@@ -573,7 +595,7 @@
           "status": "pending",
           "action": "audited",
           "recordedAt": "2026-10-29",
-          "batch": "agentjourney-next-thirty-20261029",
+          "batch": "agentjourney-plus-thirty-175-20261029",
           "reason": "Actual source-question processing; final independent review and online release are pending.",
           "previousRecord": {
             "key": "rag-hybrid-search",
@@ -581,9 +603,9 @@
             "filePath": "llm/rag",
             "status": "pending",
             "action": "audited",
-            "recordedAt": "2026-10-28",
-            "batch": "agentjourney-thirty-20261028",
-            "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+            "recordedAt": "2026-10-29",
+            "batch": "agentjourney-next-thirty-20261029",
+            "reason": "Actual source-question processing; final independent review and online release are pending.",
             "previousRecord": {
               "key": "rag-hybrid-search",
               "label": "Hybrid Search 混合检索",
@@ -591,21 +613,31 @@
               "status": "pending",
               "action": "audited",
               "recordedAt": "2026-10-28",
-              "batch": "historical-source-bindings-20261028",
-              "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
+              "batch": "agentjourney-thirty-20261028",
+              "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
               "previousRecord": {
                 "key": "rag-hybrid-search",
                 "label": "Hybrid Search 混合检索",
                 "filePath": "llm/rag",
                 "status": "pending",
-                "action": "updated",
-                "recordedAt": "2026-09-01",
-                "batch": "nowcoder-partial-archive-2026-09-01"
-              },
-              "previousPublication": {
-                "status": "pending",
-                "batch": "title-baidu-three-quality-20261015",
-                "recordedAt": "2026-10-15"
+                "action": "audited",
+                "recordedAt": "2026-10-28",
+                "batch": "historical-source-bindings-20261028",
+                "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
+                "previousRecord": {
+                  "key": "rag-hybrid-search",
+                  "label": "Hybrid Search 混合检索",
+                  "filePath": "llm/rag",
+                  "status": "pending",
+                  "action": "updated",
+                  "recordedAt": "2026-09-01",
+                  "batch": "nowcoder-partial-archive-2026-09-01"
+                },
+                "previousPublication": {
+                  "status": "pending",
+                  "batch": "title-baidu-three-quality-20261015",
+                  "recordedAt": "2026-10-15"
+                }
               }
             }
           }
@@ -616,20 +648,20 @@
       "key": "rag-evaluation",
       "label": "RAG 评估与优化",
       "filePath": "llm/rag",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-17",
-      "batch": "daily-content-20261117-b04",
-      "reason": "Source-grounded actual processing; awaiting reviewed publication.",
+      "reason": "主候选已解释检索/生成/任务与统计评估，但缺微调对照及ROUGE实际计算。最小新增两节：loss与任务指标区分、n-gram截断计数、LCS、F1、手算例和中文默认分词陷阱。alignment支撑SFT验收，testing是工程回归；无需新造ROUGE专题。",
       "previousRecord": {
         "key": "rag-evaluation",
         "label": "RAG 评估与优化",
         "filePath": "llm/rag",
         "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-29",
-        "batch": "agentjourney-plus-thirty-175-20261029",
-        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "action": "updated",
+        "recordedAt": "2026-11-17",
+        "batch": "daily-content-20261117-b04",
+        "reason": "Source-grounded actual processing; awaiting reviewed publication.",
         "previousRecord": {
           "key": "rag-evaluation",
           "label": "RAG 评估与优化",
@@ -637,7 +669,7 @@
           "status": "pending",
           "action": "audited",
           "recordedAt": "2026-10-29",
-          "batch": "agentjourney-next-thirty-20261029",
+          "batch": "agentjourney-plus-thirty-175-20261029",
           "reason": "Actual source-question processing; final independent review and online release are pending.",
           "previousRecord": {
             "key": "rag-evaluation",
@@ -645,17 +677,27 @@
             "filePath": "llm/rag",
             "status": "pending",
             "action": "audited",
-            "recordedAt": "2026-10-28",
-            "batch": "agentjourney-thirty-20261028",
-            "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+            "recordedAt": "2026-10-29",
+            "batch": "agentjourney-next-thirty-20261029",
+            "reason": "Actual source-question processing; final independent review and online release are pending.",
             "previousRecord": {
               "key": "rag-evaluation",
               "label": "RAG 评估与优化",
               "filePath": "llm/rag",
-              "status": "published",
-              "action": "updated",
-              "recordedAt": "2026-07-14",
-              "batch": "rag-evaluation-and-agent-foundations-2026-07-14"
+              "status": "pending",
+              "action": "audited",
+              "recordedAt": "2026-10-28",
+              "batch": "agentjourney-thirty-20261028",
+              "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+              "previousRecord": {
+                "key": "rag-evaluation",
+                "label": "RAG 评估与优化",
+                "filePath": "llm/rag",
+                "status": "published",
+                "action": "updated",
+                "recordedAt": "2026-07-14",
+                "batch": "rag-evaluation-and-agent-foundations-2026-07-14"
+              }
             }
           }
         }
@@ -771,19 +813,29 @@
       "key": "llm-multimodal-basics",
       "label": "多模态模型基础：文本 / 图像 / 音频",
       "filePath": "llm/basics",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-28",
-      "batch": "agentjourney-thirty-20261028",
-      "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+      "reason": "既有编码融合基础可保留，但 CLIP 对比目标及文生图如何解码不够具体；补双向对比、潜空间扩散/离散图像 Token 两例并链接已有扩散图，防止臆造未指定架构。",
       "previousRecord": {
         "key": "llm-multimodal-basics",
         "label": "多模态模型基础：文本 / 图像 / 音频",
         "filePath": "llm/basics",
-        "status": "published",
-        "action": "created",
-        "recordedAt": "2026-07-14",
-        "batch": "llm-foundations-next-10-2026-07-14"
+        "status": "pending",
+        "action": "audited",
+        "recordedAt": "2026-10-28",
+        "batch": "agentjourney-thirty-20261028",
+        "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+        "previousRecord": {
+          "key": "llm-multimodal-basics",
+          "label": "多模态模型基础：文本 / 图像 / 音频",
+          "filePath": "llm/basics",
+          "status": "published",
+          "action": "created",
+          "recordedAt": "2026-07-14",
+          "batch": "llm-foundations-next-10-2026-07-14"
+        }
       }
     },
     {
@@ -856,28 +908,38 @@
       "key": "llm-pretraining",
       "label": "预训练目标、数据与 Scaling",
       "filePath": "llm/basics",
-      "status": "published",
-      "action": "created",
-      "recordedAt": "2026-07-14",
-      "batch": "llm-foundations-next-10-2026-07-14"
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "命中既有预训练叶；原文强在预训练目标、数据和Scaling，但预训练/SFT同为交叉熵以及监督掩码区别不充分。只补一个对比小节，并交叉链接已有训练全流程，避免复制整篇后训练内容。",
+      "previousRecord": {
+        "key": "llm-pretraining",
+        "label": "预训练目标、数据与 Scaling",
+        "filePath": "llm/basics",
+        "status": "published",
+        "action": "created",
+        "recordedAt": "2026-07-14",
+        "batch": "llm-foundations-next-10-2026-07-14"
+      }
     },
     {
       "key": "llm-alignment",
       "label": "模型对齐：SFT、偏好数据与安全",
       "filePath": "llm/basics",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-16",
-      "batch": "daily-content-20261116-reviewed-cohorts",
-      "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
+      "reason": "现文有对齐六维评估和具体多标签训练，但缺集中解释SFT如何超越简单相似度的任务矩阵。补充分类/抽取/代码工具/问答可核验判据、受证据约束评分、微调前后基线与独立切分、人工校准及能力回退，不编造原作者指标。",
       "previousRecord": {
         "key": "llm-alignment",
         "label": "模型对齐：SFT、偏好数据与安全",
         "filePath": "llm/basics",
         "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-11-15",
-        "batch": "daily-content-20261115-reviewed-cohorts",
+        "recordedAt": "2026-11-16",
+        "batch": "daily-content-20261116-reviewed-cohorts",
         "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
         "previousRecord": {
           "key": "llm-alignment",
@@ -885,21 +947,31 @@
           "filePath": "llm/basics",
           "status": "pending",
           "action": "updated",
-          "recordedAt": "2026-11-04",
-          "batch": "daily-content-20261104",
-          "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+          "recordedAt": "2026-11-15",
+          "batch": "daily-content-20261115-reviewed-cohorts",
+          "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
           "previousRecord": {
             "key": "llm-alignment",
             "label": "模型对齐：SFT、偏好数据与安全",
             "filePath": "llm/basics",
             "status": "pending",
-            "action": "audited",
-            "recordedAt": "2026-10-28",
-            "batch": "historical-source-bindings-20261028",
-            "previousPublication": {
-              "status": "published",
-              "batch": "llm-foundations-next-10-2026-07-14",
-              "recordedAt": "2026-07-14"
+            "action": "updated",
+            "recordedAt": "2026-11-04",
+            "batch": "daily-content-20261104",
+            "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+            "previousRecord": {
+              "key": "llm-alignment",
+              "label": "模型对齐：SFT、偏好数据与安全",
+              "filePath": "llm/basics",
+              "status": "pending",
+              "action": "audited",
+              "recordedAt": "2026-10-28",
+              "batch": "historical-source-bindings-20261028",
+              "previousPublication": {
+                "status": "published",
+                "batch": "llm-foundations-next-10-2026-07-14",
+                "recordedAt": "2026-07-14"
+              }
             }
           }
         }
@@ -957,10 +1029,20 @@
       "key": "llm-moe",
       "label": "MoE 混合专家模型原理",
       "filePath": "llm/basics",
-      "status": "published",
-      "action": "created",
-      "recordedAt": "2026-07-14",
-      "batch": "llm-foundations-next-10-2026-07-14"
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "原MoE叶已准确覆盖通用容量、负载、通信，不应另造DeepSeek主题；仅补版本限定的V3路由。亲看历史图发现标Top-2却有Token连3专家，故本次以实际aj-diagrams渲染的准确版本替换引用，保留旧文件便于回滚。",
+      "previousRecord": {
+        "key": "llm-moe",
+        "label": "MoE 混合专家模型原理",
+        "filePath": "llm/basics",
+        "status": "published",
+        "action": "created",
+        "recordedAt": "2026-07-14",
+        "batch": "llm-foundations-next-10-2026-07-14"
+      }
     },
     {
       "key": "llm-reasoning-models",
@@ -985,45 +1067,65 @@
       "key": "llm-long-context",
       "label": "长上下文、注意力稀释与有效利用",
       "filePath": "llm/basics",
-      "status": "published",
-      "action": "created",
-      "recordedAt": "2026-07-15",
-      "batch": "long-context-prompt-next-10-2026-07-15"
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "既有长上下文叶已覆盖有效上下文、位置效应、工作上下文装配与评测图；仅补模型侧与系统侧解决方案对照，避免另起重复的长上下文叶或改写原有实践。",
+      "previousRecord": {
+        "key": "llm-long-context",
+        "label": "长上下文、注意力稀释与有效利用",
+        "filePath": "llm/basics",
+        "status": "published",
+        "action": "created",
+        "recordedAt": "2026-07-15",
+        "batch": "long-context-prompt-next-10-2026-07-15"
+      }
     },
     {
       "key": "llm-open-source-deployment",
       "label": "开源模型选型、推理与本地部署",
       "filePath": "llm/basics",
-      "status": "published",
-      "action": "updated",
-      "recordedAt": "2026-11-06",
-      "batch": "daily-content-20261106",
-      "reason": "Actual PR74 exact-SHA synchronization, formal PDF, database/body readback and production consumer acceptance completed.",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "既有内容覆盖部署栈和 PD，但只列出连续批处理/KV 能力，缺少题目要求的 vLLM 加速机制；新增有源对比表及调度例子，保留其余正文和图。",
       "previousRecord": {
         "key": "llm-open-source-deployment",
         "label": "开源模型选型、推理与本地部署",
         "filePath": "llm/basics",
-        "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "agentjourney-thirty-20261028",
-        "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+        "status": "published",
+        "action": "updated",
+        "recordedAt": "2026-11-06",
+        "batch": "daily-content-20261106",
+        "reason": "Actual PR74 exact-SHA synchronization, formal PDF, database/body readback and production consumer acceptance completed.",
         "previousRecord": {
           "key": "llm-open-source-deployment",
           "label": "开源模型选型、推理与本地部署",
           "filePath": "llm/basics",
-          "status": "published",
-          "action": "updated",
-          "recordedAt": "2026-10-04",
-          "batch": "next-twenty-source-increments-20261004",
-          "publishedAt": "2026-10-05T09:27:13Z",
-          "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-          "publishedBySyncRun": 37289136872
-        }
-      },
-      "publishedByCommit": "2b0f25335fec61de41d99f1cae4e29bc498b3743",
-      "publishedByPr": 74,
-      "publishedAt": "2026-11-06T08:36:18.082Z"
+          "status": "pending",
+          "action": "audited",
+          "recordedAt": "2026-10-28",
+          "batch": "agentjourney-thirty-20261028",
+          "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+          "previousRecord": {
+            "key": "llm-open-source-deployment",
+            "label": "开源模型选型、推理与本地部署",
+            "filePath": "llm/basics",
+            "status": "published",
+            "action": "updated",
+            "recordedAt": "2026-10-04",
+            "batch": "next-twenty-source-increments-20261004",
+            "publishedAt": "2026-10-05T09:27:13Z",
+            "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+            "publishedBySyncRun": 37289136872
+          }
+        },
+        "publishedByCommit": "2b0f25335fec61de41d99f1cae4e29bc498b3743",
+        "publishedByPr": 74,
+        "publishedAt": "2026-11-06T08:36:18.082Z"
+      }
     },
     {
       "key": "prompt-testing-debugging",
@@ -1137,10 +1239,20 @@
       "key": "prompt-cache-design",
       "label": "Prompt Cache 与稳定前缀设计",
       "filePath": "llm/prompt",
-      "status": "published",
-      "action": "created",
-      "recordedAt": "2026-07-15",
-      "batch": "long-context-prompt-next-10-2026-07-15"
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "既有设计强但缺 DeepSeek 托管 API 默认开启、usage 命中和自托管引擎区别；补充当前核验日期、持久化单元及版本边界。",
+      "previousRecord": {
+        "key": "prompt-cache-design",
+        "label": "Prompt Cache 与稳定前缀设计",
+        "filePath": "llm/prompt",
+        "status": "published",
+        "action": "created",
+        "recordedAt": "2026-07-15",
+        "batch": "long-context-prompt-next-10-2026-07-15"
+      }
     },
     {
       "key": "llm-api-basics",
@@ -1480,28 +1592,38 @@
       "key": "rag-production-ingestion",
       "label": "生产级文档解析、索引与增量更新",
       "filePath": "llm/rag",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-04",
-      "batch": "daily-content-20261104",
-      "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+      "reason": "主候选已覆盖幂等事件、版本化构建、增量删除和索引门禁，但缺400万文字场景的token/批次/容量估算。chunking和embedding分别支撑边界与编码器兼容；新增一个有边界的预算小节，所有模型与窗口参数均为方法/示例，不冒充作者实际选型。",
       "previousRecord": {
         "key": "rag-production-ingestion",
         "label": "生产级文档解析、索引与增量更新",
         "filePath": "llm/rag",
         "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-10-29",
-        "batch": "agentjourney-next-thirty-20261029",
-        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "recordedAt": "2026-11-04",
+        "batch": "daily-content-20261104",
+        "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
         "previousRecord": {
           "key": "rag-production-ingestion",
           "label": "生产级文档解析、索引与增量更新",
           "filePath": "llm/rag",
-          "status": "published",
-          "action": "created",
-          "recordedAt": "2026-07-15",
-          "batch": "rag-production-agent-next-20-2026-07-15"
+          "status": "pending",
+          "action": "updated",
+          "recordedAt": "2026-10-29",
+          "batch": "agentjourney-next-thirty-20261029",
+          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "previousRecord": {
+            "key": "rag-production-ingestion",
+            "label": "生产级文档解析、索引与增量更新",
+            "filePath": "llm/rag",
+            "status": "published",
+            "action": "created",
+            "recordedAt": "2026-07-15",
+            "batch": "rag-production-agent-next-20-2026-07-15"
+          }
         }
       }
     },
@@ -1509,14 +1631,24 @@
       "key": "rag-loader-parser",
       "label": "文档 Loader、Parser 与版面解析",
       "filePath": "llm/rag",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-10-28",
-      "batch": "historical-source-bindings-20261028",
-      "previousPublication": {
-        "status": "published",
-        "batch": "rag-production-agent-next-20-2026-07-15",
-        "recordedAt": "2026-07-15"
+      "reason": "主候选已有版面树、行列/表头、原图资产和OCR不确定性，但未集中回答丢失后的处置。最小补充对照原页定位、区域重识别、关键字段复核与不可读时隔离；不让模型补造不可见内容。其他候选讨论下游切块/发布，非本题主机制。",
+      "previousRecord": {
+        "key": "rag-loader-parser",
+        "label": "文档 Loader、Parser 与版面解析",
+        "filePath": "llm/rag",
+        "status": "pending",
+        "action": "updated",
+        "recordedAt": "2026-10-28",
+        "batch": "historical-source-bindings-20261028",
+        "previousPublication": {
+          "status": "published",
+          "batch": "rag-production-agent-next-20-2026-07-15",
+          "recordedAt": "2026-07-15"
+        }
       }
     },
     {
@@ -1526,7 +1658,7 @@
       "action": "update",
       "batch": "daily-content-20261129-b03-short",
       "recordedAt": "2026-11-29",
-      "status": "pending",
+      "status": "published",
       "reason": "既有表格检索文章已经完整回答结构化检索、Schema、语义层与SQL/Row/Text路由，语义直接命中，另建Text2SQL会重复。元数据过滤文回答授权筛选而非Schema/取值；SQL核心文讲查询语义，注入文讲安全，均不足以主绑定这四题。保留既有文章，新增表数/行数/取值复杂度选型、行与列取值成本比较、模型未知边界和核实过的框架路线。",
       "previousRecord": {
         "key": "rag-table-retrieval",
@@ -1541,7 +1673,8 @@
           "batch": "nowcoder-partial-archive-2026-09-01",
           "recordedAt": "2026-09-01"
         }
-      }
+      },
+      "publishedByCommit": "e4de17c3d61b1b0fbe5041b0cf0e6e17b2cd0771"
     },
     {
       "key": "rag-image-retrieval",
@@ -3855,31 +3988,41 @@
       "key": "algorithm-sorting",
       "label": "排序算法、稳定性与外部排序",
       "filePath": "cs/algorithm",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-next-thirty-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
+      "reason": "既有排序文已直接讨论快速排序的选型与复杂度，但手写示例只有插入排序。复用稳定key，保留既有强文，补原地三向快速排序的教学合同、不变量、完整实现、复杂度与一次具体划分图；不把教学合同补成现场条件。",
       "previousRecord": {
         "key": "algorithm-sorting",
         "label": "排序算法、稳定性与外部排序",
         "filePath": "cs/algorithm",
         "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-10-19",
-        "batch": "interview-halfday-b-20261019",
-        "reason": "Bounded teaching fix for selected B interview questions; no publication claimed.",
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-next-thirty-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
         "previousRecord": {
           "key": "algorithm-sorting",
           "label": "排序算法、稳定性与外部排序",
           "filePath": "cs/algorithm",
-          "status": "published",
+          "status": "pending",
           "action": "updated",
-          "recordedAt": "2026-10-04",
-          "batch": "next-twenty-source-increments-20261004",
-          "publishedAt": "2026-10-05T09:27:13Z",
-          "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-          "publishedBySyncRun": 37289136872
+          "recordedAt": "2026-10-19",
+          "batch": "interview-halfday-b-20261019",
+          "reason": "Bounded teaching fix for selected B interview questions; no publication claimed.",
+          "previousRecord": {
+            "key": "algorithm-sorting",
+            "label": "排序算法、稳定性与外部排序",
+            "filePath": "cs/algorithm",
+            "status": "published",
+            "action": "updated",
+            "recordedAt": "2026-10-04",
+            "batch": "next-twenty-source-increments-20261004",
+            "publishedAt": "2026-10-05T09:27:13Z",
+            "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+            "publishedBySyncRun": 37289136872
+          }
         }
       }
     },
@@ -4544,7 +4687,7 @@
       "action": "update",
       "batch": "daily-content-20261129-b03-short",
       "recordedAt": "2026-11-29",
-      "status": "pending",
+      "status": "published",
       "reason": "现文覆盖协议结构、能力原语、传输、CLI包装和验收，但用户配置Agent与自定义服务的完整衔接较分散。新增产品无关接入步骤并明确2025与2026协议版本边界；不虚构某个产品字段。保留现有图，新增文字不改变其限定版本。",
       "previousRecord": {
         "key": "mcp-protocol",
@@ -4599,7 +4742,8 @@
             }
           }
         }
-      }
+      },
+      "publishedByCommit": "e4de17c3d61b1b0fbe5041b0cf0e6e17b2cd0771"
     },
     {
       "key": "multi-agent",
@@ -5770,10 +5914,20 @@
       "key": "embedding-models",
       "label": "Embedding 模型评估与选型",
       "filePath": "data/vector",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-07-18",
-      "batch": "complete-remaining-91-2026-07-18"
+      "reason": "既有向量基础可保留，但缺具体 BGE 结构且将家族前缀/CLS 规则概括过宽；补入官方配置实例、BGE-M3/Reranker 区分，纠正相关绝对化句子。",
+      "previousRecord": {
+        "key": "embedding-models",
+        "label": "Embedding 模型评估与选型",
+        "filePath": "data/vector",
+        "status": "pending",
+        "action": "updated",
+        "recordedAt": "2026-07-18",
+        "batch": "complete-remaining-91-2026-07-18"
+      }
     },
     {
       "key": "etl-design",
@@ -6242,36 +6396,46 @@
       "key": "algorithm-tree",
       "label": "树、图与遍历",
       "filePath": "data-structure/algorithm",
+      "action": "update",
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-04",
-      "batch": "daily-content-20261104",
-      "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+      "reason": "既有树文直接覆盖层序/BFS和DFS，但未讲右视图。沿用稳定key及已核验BFS/DFS图，新增每层末项不变量、稀疏树反例与完整逐层队列实现，保留其他树题。",
       "previousRecord": {
         "key": "algorithm-tree",
         "label": "树、图与遍历",
         "filePath": "data-structure/algorithm",
         "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "historical-source-bindings-20261028",
-        "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
+        "action": "updated",
+        "recordedAt": "2026-11-04",
+        "batch": "daily-content-20261104",
+        "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
         "previousRecord": {
           "key": "algorithm-tree",
           "label": "树、图与遍历",
           "filePath": "data-structure/algorithm",
-          "status": "published",
-          "action": "updated",
-          "recordedAt": "2026-10-04",
-          "batch": "next-twenty-source-increments-20261004",
-          "publishedAt": "2026-10-05T09:27:13Z",
-          "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-          "publishedBySyncRun": 37289136872
-        },
-        "previousPublication": {
           "status": "pending",
-          "batch": "interview-seven-coherent-local-20261020",
-          "recordedAt": "2026-10-20"
+          "action": "audited",
+          "recordedAt": "2026-10-28",
+          "batch": "historical-source-bindings-20261028",
+          "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
+          "previousRecord": {
+            "key": "algorithm-tree",
+            "label": "树、图与遍历",
+            "filePath": "data-structure/algorithm",
+            "status": "published",
+            "action": "updated",
+            "recordedAt": "2026-10-04",
+            "batch": "next-twenty-source-increments-20261004",
+            "publishedAt": "2026-10-05T09:27:13Z",
+            "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+            "publishedBySyncRun": 37289136872
+          },
+          "previousPublication": {
+            "status": "pending",
+            "batch": "interview-seven-coherent-local-20261020",
+            "recordedAt": "2026-10-20"
+          }
         }
       }
     },
@@ -7249,15 +7413,25 @@
       "key": "llm-lora-peft",
       "label": "LoRA 与参数高效微调：目标、增量与资源",
       "filePath": "llm/basics",
-      "status": "pending",
       "action": "update",
-      "recordedAt": "2026-11-28",
-      "batch": "daily-content-20261128-b002-c89",
-      "reason": "补齐本批真实面试题暴露的知识角度；保留已有强内容；稿件未合并不计发布。",
-      "publication": {
-        "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
-        "pullRequest": 70,
-        "syncRunId": 41111246573
+      "batch": "daily-content-20261130-original-tme",
+      "recordedAt": "2026-11-30",
+      "status": "pending",
+      "reason": "既有LoRA叶完整覆盖机制与正确低秩分支图；增加本题1万维、r100的逐项计算及“两层”歧义边界，其他内容不重写。",
+      "previousRecord": {
+        "key": "llm-lora-peft",
+        "label": "LoRA 与参数高效微调：目标、增量与资源",
+        "filePath": "llm/basics",
+        "status": "pending",
+        "action": "update",
+        "recordedAt": "2026-11-28",
+        "batch": "daily-content-20261128-b002-c89",
+        "reason": "补齐本批真实面试题暴露的知识角度；保留已有强内容；稿件未合并不计发布。",
+        "publication": {
+          "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
+          "pullRequest": 70,
+          "syncRunId": 41111246573
+        }
       }
     },
     {

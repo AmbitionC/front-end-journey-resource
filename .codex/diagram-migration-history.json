@@ -425,9 +425,19 @@
       ],
       "renderer": "aj-diagrams",
       "diagramType": "themed-svg",
-      "batchId": "aj-diagrams-legacy-batch1",
+      "batchId": "nowcoder-pr180-sampling-normalization",
       "publishedEvidence": null,
       "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-inference-params-sampling-v5.aj.mjs",
+          "sourceSha256": "f5bf9d45e837fbd1694fdb20996b0640de12691a19d9898616468cc690acfde8",
+          "darkPng": "images/llm-inference-params-sampling-v5.dark.png",
+          "lightPng": "images/llm-inference-params-sampling-v5.light.png",
+          "darkSha256": "a70cf6d9a0869c1f4e5c50e0f2b8de4c7682edaac3901ad0a9f6f9f6a9ddfaf0",
+          "lightSha256": "b392324f8bd7a2bcbe7c32e7023ced12fc0bf034297db04d90c4c936dc614ea9"
+        }
+      ],
+      "previousReplacementAssets": [
         {
           "source": "images/diagram-sources/llm-inference-params-sampling-v4.aj.mjs",
           "sourceSha256": "d3b5943b28121efb37ccdd7c71e5c67072944e90fa23ba9ceb0e2613a48c9510",
@@ -436,7 +446,8 @@
           "darkSha256": "9ace15be63a999a8b52b1e6260ab72771777e6b11c1438d03e47aacd5be78c66",
           "lightSha256": "2bb7b50754019e18ebb9a41abc4bc8a739017ad142311bb6cc7c50fe1648d63d"
         }
-      ]
+      ],
+      "correction": "Normalize the seven-candidate probability example to one while preserving the Top-P 0.8 minimal prefix of four."
     },
     {
       "key": "llm-tokenizer",
@@ -565,9 +576,33 @@
       ],
       "renderer": "aj-diagrams",
       "diagramType": "themed-svg",
-      "batchId": "aj-diagrams-heat-60pct-batch6",
+      "batchId": "daily-content-20261130-original-tme",
       "publishedEvidence": null,
       "replacementAssets": [
+        {
+          "source": "images/diagram-sources/llm-moe-routing-experts-v3.aj.mjs",
+          "sourceSha256": "6b49b8ca0103a45517aa187adb01bf6d52307b345678543098d43ffc217014ce",
+          "darkPng": "images/llm-moe-routing-experts-v3.dark.png",
+          "lightPng": "images/llm-moe-routing-experts-v3.light.png",
+          "darkSha256": "9918679954989920c7c84092b3353fef6c1085ab83340d8b1bafebd64ff64023",
+          "lightSha256": "188490d1c06a4c3ff21586d5e4140be0fffde98f44f9aa843bb93b93e10edcc5"
+        },
+        {
+          "path": "images/diagram-sources/llm-moe-v3-router-v2.aj.mjs",
+          "sha256": "30dbbeb84315ffe1a8a6812803dc8606b290ea858da13f3f6ca29ae6abead0a1"
+        },
+        {
+          "path": "images/llm-moe-v3-router-v2.dark.png",
+          "sha256": "a09191d50ea41a5dc503a2f39fccca4aa28dec100e4d5d0e4845eb7d21536fdc"
+        },
+        {
+          "path": "images/llm-moe-v3-router-v2.light.png",
+          "sha256": "b7ab0caeeaf2808ed17eff8e62b173377a3c63a85fcad02ebb43e071b83c2d0f"
+        }
+      ],
+      "reviewStatus": "independent_release_review_pending",
+      "reason": "修正通用MoE图/正文容量溢出与padding混淆；保留Switch式跳过专家计算/残差和重路由实现边界，以及独立DeepSeek-V3评分选择机制图；旧图保留。",
+      "retainedPreviousAssets": [
         {
           "source": "images/diagram-sources/llm-moe-routing-experts-v2.aj.mjs",
           "sourceSha256": "0f9fa9f5aaec5aca7d477e84fc3923f67db20cd7515ba20ce28169ec9382f49a",

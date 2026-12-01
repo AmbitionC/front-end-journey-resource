@@ -80,6 +80,12 @@ Word 的段落、样式、页眉脚注与嵌入对象，Excel 的 sheet、单元
 
 脚注需要双向链接：正文引用标记指向脚注，脚注也记录被哪些段落引用。否则分块后，限定条件会与主句分离。页眉页脚可用跨页重复频率识别，但应保留被排除记录，便于发现误删。
 
+### 发现图片或表格信息丢失后怎么办
+
+先把解析元素与原页渲染对照：检查可见图表是否有对应元素、表头与单元格是否错位、单位和负号是否保留、图片区域与说明是否关联。元素数量只是告警信号；一张表被识别出来，也可能漏掉决定答案的列。定位到缺失页或区域后，保留原件及裁剪图，尝试适合该版面的表格识别、区域 OCR 或视觉模型，并对关键字段人工复核。[Unstructured 的 PDF 解析说明](https://docs.unstructured.io/open-source/core-functionality/partitioning#partition_pdf)区分文本、OCR 与高分辨率版面策略，并提供表格结构和图像区域的提取路径；具体参数依所用版本核对。
+
+视觉模型生成的描述仍是派生观测，必须能回指原图。若原件清晰，可重新识别并核验；若原件本身缺页或不可辨认，就请求清晰版本、标记缺失范围并隔离受影响证据，回答时说明证据不足。不能让模型按常识补出看不见的数值、表格行或图片内容，再把它当作恢复成功。修复后重新解析、分块和索引相关来源，并用原来失败的问题回归。
+
 ## 质量门禁与失败分类
 
 解析成功不能只看“进程退出码为 0”。可以计算：
@@ -164,10 +170,11 @@ Loader 和 Parser 的分工是？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [字节全栈一面：RAG、Java 与线程池](../../../interview/bytedance/base/bytedance-base-37.md)
+- [字节财经保险 AI 全栈实习一面：项目设计、AI Coding 与 Diff](../../../interview/bytedance/base/bytedance-base-34.md)
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [字节 Agent 后端实习一面：LangGraph、评测集与混合检索](../../../interview/bytedance/base/bytedance-base-22.md)
 - [字节 Agent 二面：RAG 分块、查询改写与随机采样](../../../interview/bytedance/base/bytedance-base-28.md)
-- [字节财经保险 AI 全栈实习一面：项目设计、AI Coding 与 Diff](../../../interview/bytedance/base/bytedance-base-34.md)
-- [字节全栈一面：RAG、Java 与线程池](../../../interview/bytedance/base/bytedance-base-37.md)
 <!-- interview-source-history:end -->
 
 ## 相关机制阅读（不计专题频次）

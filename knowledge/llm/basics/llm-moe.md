@@ -16,7 +16,7 @@ $$
 
 ## token 如何被路由
 
-![MoE 层的路由。稠密 Transformer 里每个 token 都经过同一个 FFN；MoE 层有多个专家，路由器（一个小线性层）对每个 token 算出专家 logits，softmax 后选 top-1 或 top-2，把 token 发给选中的少数专家，再按门控分数加权合并输出。所以总参数大、但每个 token 只激活一小部分参数。专家分工是训练中学出来的，不是人工规定的数学专家或代码专家。负载均衡很关键：大多数 token 涌向少数专家会让热门专家超出容量、其他专家学不到数据、设备等最慢的分片，训练时用每专家容量上限和负载均衡损失约束，超出容量的 token 被丢弃、重路由或填充。专家分布在不同 GPU 上，token 要先 all-to-all 通信再传回，瓶颈可能从计算变成通信。评估时要和相同推理预算的稠密模型比，而不是和相同总参数比](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-moe-routing-experts-v2.dark.png)
+![MoE 层的路由。稠密 Transformer 里每个 token 都经过同一个 FFN；MoE 层有多个专家，路由器（一个小线性层）对每个 token 算出专家 logits，softmax 后选 top-1 或 top-2，把 token 发给选中的少数专家，再按门控分数加权合并输出。所以总参数大、但每个 token 只激活一小部分参数。专家分工是训练中学出来的，不是人工规定的数学专家或代码专家。负载均衡很关键：大多数 token 涌向少数专家会让热门专家超出容量、其他专家学不到数据、设备等最慢的分片，训练时用每专家容量上限和负载均衡损失约束，超出容量时可跳过专家计算或重路由。专家分布在不同 GPU 上，token 要先 all-to-all 通信再传回，瓶颈可能从计算变成通信。评估时要和相同推理预算的稠密模型比，而不是和相同总参数比](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-moe-routing-experts-v3.dark.png)
 *图：路由器按 token 计算门控分数，选择少数专家并加权合并；负载均衡与跨设备通信决定实际效率。*
 
 路由器通常是一个小型线性层。对每个 token 计算专家 logits，softmax 后选 top-1 或 top-2。专家并非由人手工规定“数学专家”“代码专家”；即使分析中能观察到某些分工，它们也可能按语法、位置、语言或更抽象模式专业化。
@@ -27,7 +27,7 @@ $$
 
 如果大多数 token 都涌向少数专家，会出现三个问题：热门专家超出容量、其他专家学不到数据、设备等待最慢分片。
 
-训练系统通常设置每个专家的 capacity，并加入 load-balancing loss。容量不足时可以丢弃、重路由或填充 token；每种策略都会影响质量和吞吐。辅助损失过强又可能迫使路由平均化，牺牲有价值的专业分工。
+训练系统通常设置每个专家的 capacity，并加入 load-balancing loss。超过容量时，具体处理取决于路由实现：[Switch Transformer 第 2.2 节](https://www.jmlr.org/papers/volume23/21-0998/21-0998.pdf)跳过溢出 token 的专家计算，并让其表示沿残差连接传递；该论文附录 B 还讨论了尝试重路由的变体。固定形状缓冲中的 padding 用来补齐未占满的槽位，不能解决容量溢出。容量、路由策略与辅助损失都影响质量和吞吐；辅助损失过强又可能迫使路由平均化，牺牲有价值的专业分工。
 
 路由还可能在训练早期不稳定。噪声、路由器精度、初始化和 batch 构成都可能造成 expert collapse，因此需要同时观察每个专家的 token 数、丢弃率、路由熵和分域质量。
 
@@ -42,6 +42,25 @@ $$
 [DeepSeekMoE](https://arxiv.org/abs/2401.06066) 将专家切分得更细，并引入始终激活的 shared experts，让通用知识与路由专家承担不同角色。[Mixtral 8x7B](https://arxiv.org/abs/2401.04088) 在每个 token 上选择 8 个 FFN 专家中的 2 个，展示了开放权重稀疏模型在多任务和长上下文上的实践。
 
 这些数字不能直接横向比较：专家大小、共享参数、注意力层、激活数、训练 token 和推理实现都不同。选型时应比较目标任务质量、首 token 延迟、每 token 延迟、吞吐、显存和集群拓扑，而不是只比总参数。
+
+## DeepSeek 的路由细节：先限定版本
+
+“DeepSeek MoE”不是一份永不变化的配置。早期 DeepSeekMoE 强调细粒度专家与共享专家隔离；DeepSeek-V2、V3 的路由及负载均衡又有差异。未给版本的问题应先说明边界，下面以 **DeepSeek-V3 原始 671B 配置**及其官方参考推理实现为例，不把这些常数推广到所有 DeepSeek 版本。
+
+![DeepSeek-V3原始671B参考配置：Token经线性层和sigmoid得原始分数s；选择路径用s加偏置先保留8组中的4组再选8个专家；权重路径按选中索引从原始s取值并归一化乘2.5；8个专家的加权输出再与共享专家输出相加](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-moe-v3-router-v2.dark.png)
+*图：沿两条路径读：偏置影响所选索引，输出权重取自未加偏置的分数；共享专家另行对同一输入计算。*
+
+[官方 `config_671B.json`](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/inference/configs/config_671B.json)指定 MoE 层有 256 个路由专家、1 个共享专家，每个 Token 激活 8 个路由专家；另有前 3 层采用稠密 FFN。共享专家对所有 Token 计算，不占这 8 个路由名额。路由过程可以按[官方 `Gate` 与 `MoE` 实现](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/inference/model.py)逐步理解：
+
+1. 对 Token 隐藏状态做线性投影，V3 该配置用 sigmoid 得到每个专家的原始亲和分数 $s_i$。
+2. 在**选择路径**上加专家偏置，按 $s_i+b_i$ 比较候选。这一偏置用于调整被选机会，与最后乘到专家输出上的权重分开。
+3. 该配置把路由专家分为 8 组，先保留 4 组；参考实现以各组校正分数最高的两项之和给组打分，再屏蔽未保留的组。随后从可选专家中选全局 top-8。分组限制是控制路由范围的机制，不能凭组编号直接推断实际 GPU 拓扑。
+4. 选定索引后，回到**未加偏置的原始分数**取出这 8 个 $s_i$，归一化，再乘配置中的 `route_scale=2.5`，形成路由输出权重。不能把 $s_i+b_i$ 直接当作输出权重。
+5. 将被选专家的加权输出求和，再加共享专家的输出，得到该 MoE 子层结果。
+
+若用 $S$ 表示最终选中的专家集合，这段权重逻辑可写成 $w_i=2.5\,s_i/\sum_{j\in S}s_j$，$i\in S$。这是对上述配置参考实现的概括，不是所有 MoE 的统一门控公式。
+
+[DeepSeek-V3 官方说明](https://github.com/deepseek-ai/DeepSeek-V3)将其主要负载均衡方案称为 auxiliary-loss-free。应把这个名称限定在相应均衡机制上，不能推成“所有训练目标里完全没有辅助项”，更不能从参考**推理**代码反推出完整训练损失或训练基础设施。回答版本不明的题目时，先讲共享/路由专家、稀疏选择、均衡与通信，再明确自己展开的是哪个版本，避免把 V2 的路由与 V3 的 sigmoid、偏置选择机制混用。
 
 ## 怎样评估一个 MoE 系统
 
@@ -98,8 +117,17 @@ MoE 用路由器为每个 token 激活少数专家，把“模型容量”与“
 
 **答案：A。** token 要先发到所选专家所在设备，再把输出传回，瓶颈可能从计算转到通信、负载不均和小批量内核效率。注意力层仍在（B），总权重仍占显存（C），专家分工由优化产生，通常难以解释（D）。
 
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
+<!-- interview-source-history:end -->
+
 ## 参考资料
 
 - [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://jmlr.org/papers/v23/21-0998.html)
 - [DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models](https://arxiv.org/abs/2401.06066)
 - [Mixtral of Experts](https://arxiv.org/abs/2401.04088)
+- [DeepSeek-V3：官方模型说明](https://github.com/deepseek-ai/DeepSeek-V3)
+- [DeepSeek-V3：671B 参考配置](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/inference/configs/config_671B.json)
+- [DeepSeek-V3：Gate 与 MoE 参考推理实现](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/inference/model.py)

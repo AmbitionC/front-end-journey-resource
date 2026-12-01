@@ -5065,7 +5065,7 @@
       "id": "embedding-models:mermaid:15",
       "kind": "mermaid",
       "articlePath": "knowledge/data/vector/embedding-models.md",
-      "articleSha256": "e566aac4cce97905f35cdd5d018701ac31365ea7e4f24c78458f04c4fff7cd86",
+      "articleSha256": "5c6171d15603ad1e8f0e304c75068cdc7a83bff833ee031199f3dba6820879ac",
       "line": 15,
       "sourceText": "flowchart TD\n    subgraph 文档入库阶段\n        A[原始文档] --> B[文本分块 Chunking]\n        B --> C[Embedding 模型]\n        C --> D[向量数据库存储]\n    end\n\n    subgraph 查询阶段\n        E[用户提问 Query] --> F[Embedding 模型]\n        F --> G[ANN 检索]\n        D --> G\n        G --> H[Top-K 文档片段]\n        H --> I[LLM 生成回答]\n    end\n\n    style 文档入库阶段 fill:#f0f4ff,stroke:#4a6cf7\n    style 查询阶段 fill:#f0fff4,stroke:#2d9b5a\n",
       "sourceSha256": "1d33749bdf83c4ccda42de5fe17f16ca9d435dddb98667170dd316a73bdbb1fc",
