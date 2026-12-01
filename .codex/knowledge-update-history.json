@@ -8138,7 +8138,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8148,7 +8148,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8158,7 +8158,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8168,7 +8168,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8178,7 +8178,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8188,7 +8188,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8198,7 +8198,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8208,7 +8208,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8218,7 +8218,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8228,7 +8228,7 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
@@ -8238,8 +8238,18 @@
       "action": "update",
       "batch": "frontier-covers-20261130",
       "recordedAt": "2026-11-30",
-      "status": "pending",
+      "status": "published",
       "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
+    },
+    {
+      "key": "frontier-openai-research-acceleration-jagged",
+      "label": "OpenAI 研究加速报告：Agent 能独立干完一半的 2~4 小时任务，但强弱像锯齿",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261201",
+      "recordedAt": "2026-12-01",
+      "status": "pending",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
   ],
   "deliveryEvidence": {
