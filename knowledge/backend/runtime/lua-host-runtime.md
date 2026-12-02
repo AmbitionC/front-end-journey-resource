@@ -1,5 +1,19 @@
 Lua 脚本包裹很长的业务逻辑，风险取决于实际工作量、数据规模与宿主执行方式。几十行有界计算可能很快，几行无界循环也可能长期占用执行线程。分析时先确认“Lua 在哪里运行”，再讨论它会阻塞谁、怎样限制资源，以及出错后如何恢复。
 
+## 先确认在哪里使用脚本，再谈用途
+
+Lua 是可嵌入的语言。一般接入方式是由宿主创建运行状态、加载并调用脚本，把允许使用的原生能力注册给它，再处理返回值和错误；宿主提供什么 API，脚本才具备什么能力。规则计算、扩展逻辑或服务端条件更新是不同用途，不能仅凭“用了 Lua”就推断项目一定用了 Redis。[Lua 5.4 手册的语言与 C API](https://www.lua.org/manual/5.4/manual.html#1)说明了这一分工；它不是下面 Redis 运行时的版本声明。
+
+**如果宿主确实是 Redis**，可把“读一个值、检查条件、必要时更新”放进一次有界脚本，减少往返并避免其他客户端在检查与更新之间插入。下面用“仅当锁仍属于本次获取者时才删除”的教学例子说明调用，不表示来源项目采用了锁或这份实现：
+
+```sh
+redis-cli EVAL 'if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) else return 0 end' 1 lock:demo owner-token
+```
+
+`1` 表示紧随其后的一个参数是 key，脚本通过 `KEYS[1]` 访问；`owner-token` 是普通参数，通过 `ARGV[1]` 访问。脚本中用到的 key 应由调用方显式传入，Cluster 下还要核对同槽要求。返回 1 表示这次删除了匹配的键，返回 0 表示未删除；令牌须按每次获取生成，不能在真实系统照抄固定字符串。它只保护释放动作，不阻止租约到期的旧持有者继续做外部写入。
+
+常用调用可先 `SCRIPT LOAD` 取得脚本摘要，再用 `EVALSHA` 加相同的 key/参数调用。脚本缓存可能在重启、故障切换或清理后缺失，客户端须按合同处理 `NOSCRIPT` 并重新加载；请求超时与 `NOSCRIPT` 不同，超时不能证明业务未执行。[Redis 官方脚本入门](https://redis.io/docs/latest/develop/programmability/eval-intro/)说明参数化、原子执行与缓存边界。限流检查、比较更新等场景同样应先限定输入与运行量；原子执行不等于出错自动回滚，细节见下文。
+
 ## 先把“长”分成不同成本
 
 代码长度影响阅读、维护与加载，不能直接充当运行时间的指标。教学中可以按下面四类成本定位：
@@ -99,6 +113,7 @@ Lua 协程是怎样调度的？
 <!-- interview-source-history:start -->
 - [快手 AI 应用服务端秋招三面：分布式 Agent、通信与 Lua](../../../interview/kuaishou/ai/kuaishou-ai-6.md)
 - [阿里 Java 研发一面：Agent 协作、Kafka 与 Redis](../../../interview/alibaba/ai/alibaba-ai-33.md)
+- [美团大模型应用一面：检索、对话记忆与 Redis](../../../interview/meituan/ai/meituan-ai-18.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

@@ -3848,19 +3848,29 @@
       "label": "栈、队列与任务调度",
       "filePath": "cs/algorithm",
       "action": "update",
-      "batch": "daily-content-20261129-b01-long55",
-      "recordedAt": "2026-11-29",
+      "batch": "daily-content-20261202-b01",
+      "recordedAt": "2026-12-02",
       "status": "pending",
-      "reason": "全文有栈、括号匹配与最长有效括号，却没有表达式分词/运算符元数/优先级/AST/短路求值；沿已有解析应用最小增加一节与一张已验图，不另造语义重复页。",
+      "reason": "原稳定栈队列页仅概述单调队列，缺少窗口合同与完整可验证实现。本批补充教材接口、下标过期和淘汰证明、重复值语义、O(k)环形存储、独立穷举验证与第二大边界；保留原全部正文和图，不新建同义页。",
       "previousRecord": {
         "key": "algorithm-stack-queue",
         "label": "栈、队列与任务调度",
         "filePath": "cs/algorithm",
-        "status": "pending",
         "action": "update",
-        "recordedAt": "2026-11-28",
-        "batch": "daily-content-20261128-b002-c89",
-        "reason": "补齐本批真实面试题暴露的知识角度；保留已有强内容；稿件未合并不计发布。"
+        "batch": "daily-content-20261129-b01-long55",
+        "recordedAt": "2026-11-29",
+        "status": "pending",
+        "reason": "全文有栈、括号匹配与最长有效括号，却没有表达式分词/运算符元数/优先级/AST/短路求值；沿已有解析应用最小增加一节与一张已验图，不另造语义重复页。",
+        "previousRecord": {
+          "key": "algorithm-stack-queue",
+          "label": "栈、队列与任务调度",
+          "filePath": "cs/algorithm",
+          "status": "pending",
+          "action": "update",
+          "recordedAt": "2026-11-28",
+          "batch": "daily-content-20261128-b002-c89",
+          "reason": "补齐本批真实面试题暴露的知识角度；保留已有强内容；稿件未合并不计发布。"
+        }
       }
     },
     {
@@ -5329,91 +5339,101 @@
       "label": "Redis 缓存策略与一致性",
       "filePath": "backend/database",
       "action": "update",
-      "batch": "daily-content-20261129-b01-short",
-      "recordedAt": "2026-11-29",
+      "batch": "daily-content-20261202-b01",
+      "recordedAt": "2026-12-02",
       "status": "pending",
-      "reason": "真实短源第5组提出MySQL与Redis比较，补齐模型、访问、事务和恢复职责边界。",
+      "reason": "现有redis-cache的MySQL/Redis职责比较足够q9；database-performance-diagnosis偏整体库诊断，只有缓冲池链接，二者均未直接解释q10“都命中内存为何仍可能不同”。在redis-cache相邻比较段新增Buffer Pool/工作量/刷页与同合同测量短节，保留原缓存强内容。",
       "previousRecord": {
         "key": "redis-cache",
         "label": "Redis 缓存策略与一致性",
         "filePath": "backend/database",
         "action": "update",
-        "batch": "daily-content-20261128-b002-fe49",
-        "recordedAt": "2026-11-28",
+        "batch": "daily-content-20261129-b01-short",
+        "recordedAt": "2026-11-29",
         "status": "pending",
-        "reason": "原fe49逐题真实语义研究、正文/图解补强，最终发布验收前不计完成。",
+        "reason": "真实短源第5组提出MySQL与Redis比较，补齐模型、访问、事务和恢复职责边界。",
         "previousRecord": {
           "key": "redis-cache",
           "label": "Redis 缓存策略与一致性",
           "filePath": "backend/database",
+          "action": "update",
+          "batch": "daily-content-20261128-b002-fe49",
+          "recordedAt": "2026-11-28",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-10-31",
-          "batch": "nowcoder-next-twenty-20261031",
-          "reason": "New interview knowledge processing; publication pending.",
+          "reason": "原fe49逐题真实语义研究、正文/图解补强，最终发布验收前不计完成。",
           "previousRecord": {
             "key": "redis-cache",
             "label": "Redis 缓存策略与一致性",
             "filePath": "backend/database",
-            "status": "published",
+            "status": "pending",
             "action": "updated",
             "recordedAt": "2026-10-31",
-            "batch": "nowcoder-available-20261031",
-            "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+            "batch": "nowcoder-next-twenty-20261031",
+            "reason": "New interview knowledge processing; publication pending.",
             "previousRecord": {
               "key": "redis-cache",
               "label": "Redis 缓存策略与一致性",
               "filePath": "backend/database",
-              "status": "pending",
-              "action": "audited",
-              "recordedAt": "2026-10-29",
-              "batch": "agentjourney-next-thirty-20261029",
-              "reason": "Actual source-question processing; final independent review and online release are pending.",
+              "status": "published",
+              "action": "updated",
+              "recordedAt": "2026-10-31",
+              "batch": "nowcoder-available-20261031",
+              "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
               "previousRecord": {
                 "key": "redis-cache",
                 "label": "Redis 缓存策略与一致性",
                 "filePath": "backend/database",
                 "status": "pending",
                 "action": "audited",
-                "recordedAt": "2026-10-28",
-                "batch": "agentjourney-thirty-20261028",
-                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                "recordedAt": "2026-10-29",
+                "batch": "agentjourney-next-thirty-20261029",
+                "reason": "Actual source-question processing; final independent review and online release are pending.",
                 "previousRecord": {
                   "key": "redis-cache",
                   "label": "Redis 缓存策略与一致性",
                   "filePath": "backend/database",
                   "status": "pending",
-                  "action": "updated",
+                  "action": "audited",
                   "recordedAt": "2026-10-28",
-                  "batch": "historical-source-bindings-20261028",
+                  "batch": "agentjourney-thirty-20261028",
+                  "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
                   "previousRecord": {
                     "key": "redis-cache",
                     "label": "Redis 缓存策略与一致性",
                     "filePath": "backend/database",
                     "status": "pending",
                     "action": "updated",
-                    "recordedAt": "2026-07-18",
-                    "batch": "complete-remaining-91-2026-07-18"
-                  },
-                  "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
-                  "publication": {
-                    "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
-                    "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
-                    "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
-                    "syncConclusion": "success"
-                  },
-                  "previousPublication": {
-                    "status": "published",
-                    "batch": "nowcoder-byte-campus-pilot-10-20261002",
-                    "recordedAt": "2026-10-02"
+                    "recordedAt": "2026-10-28",
+                    "batch": "historical-source-bindings-20261028",
+                    "previousRecord": {
+                      "key": "redis-cache",
+                      "label": "Redis 缓存策略与一致性",
+                      "filePath": "backend/database",
+                      "status": "pending",
+                      "action": "updated",
+                      "recordedAt": "2026-07-18",
+                      "batch": "complete-remaining-91-2026-07-18"
+                    },
+                    "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
+                    "publication": {
+                      "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
+                      "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
+                      "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
+                      "syncConclusion": "success"
+                    },
+                    "previousPublication": {
+                      "status": "published",
+                      "batch": "nowcoder-byte-campus-pilot-10-20261002",
+                      "recordedAt": "2026-10-02"
+                    }
                   }
                 }
+              },
+              "publication": {
+                "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
+                "pullRequest": 70,
+                "syncRunId": 41111246573
               }
-            },
-            "publication": {
-              "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
-              "pullRequest": 70,
-              "syncRunId": 41111246573
             }
           }
         }
@@ -5588,10 +5608,20 @@
       "key": "docker-basics",
       "label": "Docker 容器化基础",
       "filePath": "backend/devops",
+      "action": "update",
+      "batch": "daily-content-20261202-b01",
+      "recordedAt": "2026-12-02",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-07-18",
-      "batch": "complete-remaining-91-2026-07-18"
+      "reason": "基础主题语义命中，无需新 key。审读发现存量正文和图把同一容器重启误写为可写层丢失、Dockerfile任意指令等同文件层，多阶段示例又复制开发依赖且builder未启用pnpm；依官方文档最小修正相关段落/示例并重绘有错图，移除未经支持的固定性能/大小数字。",
+      "previousRecord": {
+        "key": "docker-basics",
+        "label": "Docker 容器化基础",
+        "filePath": "backend/devops",
+        "status": "pending",
+        "action": "updated",
+        "recordedAt": "2026-07-18",
+        "batch": "complete-remaining-91-2026-07-18"
+      }
     },
     {
       "key": "cicd-pipeline",
@@ -7423,11 +7453,21 @@
       "key": "lua-host-runtime",
       "label": "Lua 脚本与宿主运行边界",
       "filePath": "backend/runtime",
+      "action": "update",
+      "batch": "daily-content-20261202-b01",
+      "recordedAt": "2026-12-02",
       "status": "pending",
-      "action": "created",
-      "recordedAt": "2026-10-28",
-      "batch": "agentjourney-thirty-20261028",
-      "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim."
+      "reason": "现有lua-host-runtime准确区分宿主、执行与恢复，主要解答长脚本治理，但缺少入门加载调用/参数与具体场景；redis-data-structure只是场景提及，不能替代Lua专题。在现文前增一小节说明通用宿主接入，再明确条件Redis EVAL教学例、KEYS/ARGV、缓存与边界；不声称作者实际采用Redis。",
+      "previousRecord": {
+        "key": "lua-host-runtime",
+        "label": "Lua 脚本与宿主运行边界",
+        "filePath": "backend/runtime",
+        "status": "pending",
+        "action": "created",
+        "recordedAt": "2026-10-28",
+        "batch": "agentjourney-thirty-20261028",
+        "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim."
+      }
     },
     {
       "key": "recommendation-profile-graph-recall",

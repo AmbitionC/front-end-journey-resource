@@ -101,6 +101,7 @@ Agent 系统设计面试拿到「设计企业客服 Agent」，前五分钟最�
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [腾讯 WXG Agent 一面：项目演示、单调队列与消息一致性](../../interview/tencent/ai/tencent-ai-35.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

@@ -103,6 +103,51 @@ dequeue():
 
 选择抽象时先看顺序语义：需要撤销/回溯用栈，层序或公平到达用队列，动态最高优先级用堆，窗口两端操作用 deque。
 
+## 固定窗口最大值：下标负责过期，单调性负责淘汰
+
+给定数值数组和固定窗口长度 k，要输出每个连续窗口的最大值。下面是编辑整理的教学接口，不是原面经未记录的现场代码：仅接收有限数值数组，以及满足 `1 ≤ k ≤ n` 的整数；空数组或非法 k 拒绝，不修改输入。最大值相等时只保留较新的下标，因为它不小于旧值且更晚离开窗口。
+
+双端队列保存候选的**下标**，从队头到队尾下标递增、对应值严格递减。处理位置 i 时，先从头移除 `index ≤ i-k` 的过期候选；再从尾移除值不大于当前值的候选；最后插入 i。形成完整窗口后，队头对应的值就是答案。[CP-Algorithms 的单调最小队列](https://cp-algorithms.com/data_structures/stack_queue_modification.html)说明了候选淘汰、用下标判断离队和固定窗口的线性算法；这里把大小比较反向用于最大值。
+
+![数组 3 1 2 4、窗口长度 3；原候选下标和值为 0:3 和 2:2，窗口右移时先让 0:3 过期，再由新值 4 淘汰 2:2，最后保留 3:4 并输出 4](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/algorithm-stack-queue-window-max-v1.dark.png)
+*图：箭头表示处理顺序；队列只保留可能成为以后窗口最大值的候选，不保存窗口里的全部元素。*
+
+为什么从尾部淘汰安全？若旧下标 j 的值不大于新下标 i 的值，在 i 仍属于窗口的未来阶段，j 既不会比 i 大，也不会比 i 更晚过期。因此 j 不能单独贡献一个更大的最大值，可以移除；队头的过期检查则保证留下的候选仍在当前窗口内。
+
+```javascript
+function slidingWindowMax(nums, k) {
+  if (!Array.isArray(nums) ||
+      !Number.isInteger(k) || k < 1 || k > nums.length) {
+    throw new RangeError('finite-number array and 1 <= k <= length required');
+  }
+  for (const value of nums) {
+    if (!Number.isFinite(value)) throw new RangeError('finite numbers required');
+  }
+  const deque = new Array(k); // 环形数组保存下标，避免 shift() 搬移元素。
+  let head = 0, size = 0;
+  const result = [];
+  for (let i = 0; i < nums.length; i++) {
+    while (size && deque[head] <= i - k) {
+      head = (head + 1) % k;
+      size--;
+    }
+    while (size && nums[deque[(head + size - 1) % k]] <= nums[i]) size--;
+    deque[(head + size) % k] = i;
+    size++;
+    if (i >= k - 1) result.push(nums[deque[head]]);
+  }
+  return result;
+}
+
+console.log(slidingWindowMax([1, 3, -1, -3, 5, 3, 6, 7], 3));
+// [3, 3, 5, 5, 6, 7]
+console.log(slidingWindowMax([2, 2, 1], 2)); // [2, 2]
+```
+
+每个下标只入队一次，最多从队头或队尾出队一次，合计时间 O(n)，辅助队列空间 O(k)，另有 O(n-k+1) 的输出；某一步仍可能移除多个候选，不能把摊还复杂度说成每步最坏 O(1)。环形数组使队列物理容量固定为 k，避免只增加 head 的普通数组把已过期槽位一直保留到 O(n)。
+
+验证重点包括 `k=1`、`k=n`、全相等、严格递增/递减和负数，并与每个窗口直接扫描的参考实现对照。若追问“第二大”，必须另问重复值是否分别占名次、是否仍为同一个滑动窗口，以及不足两个不同值时如何返回；只求最大值的候选队列丢掉了其他值，不能把队列第二项直接当第二大。例如窗口 `[4,3,5]` 的候选只剩 5，原来的 4 仍是按出现次数计的第二大。
+
 ## 生产队列多出的语义
 
 [RabbitMQ Queues](https://www.rabbitmq.com/docs/queues)展示消息队列还涉及持久性、消费者、确认和顺序。真实系统必须定义：容量满时阻塞、拒绝还是丢弃；消费者失败后消息何时重投；ack 前崩溃怎样处理；多个消费者是否还保证全局顺序。
@@ -162,6 +207,7 @@ dequeue():
 - [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
 - [阿里云 Agent Infra 一面：SGX、吞吐与日志写入](../../../interview/alibaba/ai/alibaba-ai-8.md)
 - [美团大模型应用实习一面：归一化、QLoRA 与推理](../../../interview/meituan/ai/meituan-ai-17.md)
+- [腾讯 WXG Agent 一面：项目演示、单调队列与消息一致性](../../../interview/tencent/ai/tencent-ai-35.md)
 - [淘天 AI 应用研发实习：后端基础、Transformer 与训练](../../../interview/alibaba/ai/alibaba-ai-32.md)
 <!-- interview-source-history:end -->
 
