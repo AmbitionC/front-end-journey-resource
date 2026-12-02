@@ -45,7 +45,7 @@ owner 2026-12-01 要求：前沿速递每天定时更新一篇，选题从各大
 
 学 PaperAgent 公众号的写法，目标是没做过 Agent 的读者也看得懂：
 
-- **标题**：按 frontier-writing skill 第一节起标题（写 5 个候选、逐条打勾、读者子代理试读）。`_tree.json` 的 label 写成「眉题：大标题」。
+- **标题**：按 frontier-writing skill 第一节起标题（写 5 个候选、逐条打勾、读者子代理试读）。`_tree.json` 的 label 只写短标题，另加 `subtitle` 字段写一句话副标题。
 - **开头**：先讲一个场景或问题，两三段；然后
   - `> **一句话看懂**：……`（写成引用，页面上会显示成提示卡片）
   - `**本文导读**` 加一个编号列表，列出各小节。
@@ -79,7 +79,7 @@ owner 2026-12-01 要求：前沿速递每天定时更新一篇，选题从各大
 ## 三、发布
 
 1. 文件放 `knowledge/frontier/<key>.md`，key 用 `frontier-<厂商>-<主题>`。
-2. `knowledge/_tree.json` 的 `frontier-weekly` 下**最前面**加叶子：label、key、isLeaf、`filePath: "frontier"`、`contentStatus: "published"`、`heat: 0`、`updatedAt`（当天）、`interviewBaseHeat: 0`、`quickRead.text`（一段话摘要）、`cover`。用 indent=2 写回。
+2. `knowledge/_tree.json` 的 `frontier-weekly` 下**最前面**加叶子：label、subtitle、key、isLeaf、`filePath: "frontier"`、`contentStatus: "published"`、`heat: 0`、`updatedAt`（当天）、`interviewBaseHeat: 0`、`quickRead.text`（一段话摘要）、`cover`。用 indent=2 写回。
 3. `.codex/knowledge-update-history.json` 加一条记录（action create，batch `frontier-daily-YYYYMMDD`）。
 4. 自检：`npm run validate:tree`、`npm test`；用 Playwright 出一张阅读页整页预览图，自己看一遍排版和图。
 5. **提交时只 add 明确的路径，绝不 `git add -A`**：`npm test` 会在 `dist/materials/` 生成会员 PDF，仓库是公开的。

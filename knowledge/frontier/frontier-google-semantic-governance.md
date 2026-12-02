@@ -103,7 +103,7 @@ Google 的两篇博客分别是 [Check what your AI agents do before they do it]
 
 **对应知识点**：[Prompt Injection 与间接注入防御](https://www.agent-journey.cn/knowledge?activeKey=prompt-injection-defense)、[沙箱逃逸风险与纵深防御](https://www.agent-journey.cn/knowledge?activeKey=agent-sandbox-escape)、[Human-in-the-loop 审批与人工接管](https://www.agent-journey.cn/knowledge?activeKey=agent-human-in-loop)
 
-想对照 Anthropic 的做法，可以看 [Agent 权限与沙箱：Claude Code 不再每步弹窗问你，靠的是一个分类器](https://www.agent-journey.cn/knowledge?activeKey=frontier-permission-sandbox) 里的 Claude Code auto mode。两家都让一个独立的审查方在动作执行前把关；不同的是，Claude Code 的分类器不看工具返回的内容，Google 的裁判会看，但被要求只当数据。
+想对照 Anthropic 的做法，可以看 [Claude Code 为什么不再每步弹窗？](https://www.agent-journey.cn/knowledge?activeKey=frontier-permission-sandbox) 里的 Claude Code auto mode。两家都让一个独立的审查方在动作执行前把关；不同的是，Claude Code 的分类器不看工具返回的内容，Google 的裁判会看，但被要求只当数据。
 
 ## 练一练
 
