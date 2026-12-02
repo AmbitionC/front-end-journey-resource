@@ -2587,6 +2587,20 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "OpenAI 性能工厂：Codex 三个月自动排查 1700 多次变慢，七成根因判对",
+            "key": "frontier-openai-performance-factory",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-02",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "OpenAI 把 ChatGPT 变慢的排查交给一串分工明确的 Codex Agent：告警自动开任务，一个 Agent 找根因，另一个 Agent 专门推翻它，修复写好后由工程师审核上线。三个多月跑了 1700 多次排查、找到 600 多个根因，抽查 100 条根因判断七成准确；现在最慢的一环反而是等人审核。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-perf-factory-arch-v1.dark.png"
+          },
+          {
             "label": "OpenAI 研究加速报告：Agent 能独立干完一半的 2~4 小时任务，但强弱像锯齿",
             "key": "frontier-openai-research-acceleration-jagged",
             "isLeaf": true,
