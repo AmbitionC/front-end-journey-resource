@@ -35,4 +35,3 @@
 
 <details data-knowledge-key="async-job-queue"><summary>（12）项目里使用 MQ 时，如何保证消息端到端的 exactly-once？</summary></details>
 <p>先界定“一次”的业务效果和涉及哪些系统。常见可行边界是可靠发布配合 outbox，允许至少一次重投；消费者把稳定事件 ID 的去重记录和业务变更放进同一数据库事务，持久提交后才 ACK。提交后 ACK 丢失会重投，但不能重复改变业务。外部付款、邮件等仍依赖对方幂等、查询或对账，单靠 MQ 确认不保证端到端恰好一次。原文没有披露所用 Broker，不能代作者指定产品方案。</p>
-

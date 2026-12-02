@@ -32,4 +32,3 @@
 
 <details data-knowledge-key="lua-host-runtime"><summary>（11）Lua 脚本是怎么使用的？使用的场景是什么？</summary></details>
 <p>原文未说明脚本宿主和实际场景，不能直接认定作者使用 Redis。一般由宿主加载并调用脚本、传入参数、暴露允许的 API，再处理结果和错误，可用于规则计算或扩展逻辑。如果确实是 Redis，可用 EVAL 或 SCRIPT LOAD 加 EVALSHA，通过 KEYS 与 ARGV 传键和参数，将短的条件检查及更新放在同一次原子执行中，例如限流或比较后删除锁。必须限制运行量；原子执行不代表报错回滚、跨系统事务或超时后可盲目重试。</p>
-
