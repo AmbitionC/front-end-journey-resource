@@ -107,7 +107,7 @@ Elicitation 同样对 Pro、Max、Ultra 套餐正式可用。它不是扩展，�
 - Anthropic 在公告里说，这些能力属于开放的 MCP 规范及其扩展，支持它们的服务器在任何兼容的客户端里都能用，不限于 Claude。
 - MCP 官方博客的[两周年文章](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)给了规模和计划：SDK 累计下载刚过 50 亿次，其中超过 45 亿次来自最近一年，下一版规范计划在 2027 年 3 月发布。Anthropic 公告另称，SDK 月下载超过 7 亿次，Claude 可用的 MCP 连接器超过 1 万个。
 
-之前 Skills 扩展刚定稿时的介绍见 [MCP 与上下文：Skill 进了 MCP、并行 Agent 抢资源、短上下文也够用](https://www.agent-journey.cn/knowledge?activeKey=frontier-weekly-2026-11-25)。
+之前 Skills 扩展刚定稿时的介绍见 [11 月 25 日速递：几个 Agent 挤在一个环境里干活，44.5% 的情况会把别人的活搞挂](https://www.agent-journey.cn/knowledge?activeKey=frontier-weekly-2026-11-25)。
 
 ## 练一练
 
