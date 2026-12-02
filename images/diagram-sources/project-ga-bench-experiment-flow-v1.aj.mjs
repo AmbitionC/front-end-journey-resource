@@ -1,0 +1,35 @@
+export const meta = {
+  name: "project-ga-bench-experiment-flow-v1",
+  article: "project/general-agent/ga-bench.md",
+  alt: "实验台的流程：一个实验文件定义问题、任务集、基线和若干只改一处的版本；每个版本用各自的装配参数构建 Agent，把同一批任务各跑若干遍；逐条任务归成全过、全不过、不稳定三种状态后和基线对比，按固定规则得到变好、变差、有得有失或看不出差别的结论",
+};
+
+export default (k) => k.figure({
+  h: 500,
+  title: "对照实验：只改一处，同一批任务，逐条比较",
+  subtitle: "结论由写死的规则给出",
+  body: [
+    k.box({ x: 40, y: 180, w: 160, h: 80, title: "实验文件", sub: "问题、任务、版本" }),
+    k.arrow({ points: [[200, 220], [222, 220], [222, 160], [246, 160]] }),
+    k.arrow({ points: [[222, 220], [222, 280], [246, 280]] }),
+    k.box({ x: 250, y: 130, w: 180, h: 60, title: "基线", sub: "默认装配" }),
+    k.box({ x: 250, y: 250, w: 180, h: 60, title: "对照版本", sub: "只改一处", strong: true }),
+    k.arrow({ points: [[430, 160], [456, 160], [456, 220], [476, 220]] }),
+    k.arrow({ points: [[430, 280], [456, 280], [456, 220]], head: false }),
+    k.box({ x: 480, y: 180, w: 180, h: 80, title: "同一批任务", sub: "每条各跑 N 遍" }),
+    k.arrow({ points: [[660, 220], [696, 220]] }),
+    k.box({ x: 700, y: 180, w: 220, h: 80, title: "每条任务归一种状态", sub: "全过 / 全不过 / 不稳定", titleSize: "label" }),
+    k.arrow({ points: [[810, 260], [810, 330]], head: false }),
+    k.text({ x: 796, y: 302, text: "和基线逐条比", size: "note", tone: "sec", anchor: "end" }),
+    k.box({ x: 40, y: 384, w: 210, h: 60, title: "不稳定的任务", sub: "不参与结论，单独列出", dashed: true, titleSize: "label" }),
+    k.arrow({ points: [[810, 330], [150, 330], [150, 380]], dashed: true }),
+    k.arrow({ points: [[355, 330], [355, 380]] }),
+    k.arrow({ points: [[505, 330], [505, 380]] }),
+    k.arrow({ points: [[655, 330], [655, 380]] }),
+    k.arrow({ points: [[810, 330], [810, 380]] }),
+    k.box({ x: 290, y: 384, w: 130, h: 60, title: "变好", sub: "全不过 → 全过", tone: "ok" }),
+    k.box({ x: 440, y: 384, w: 130, h: 60, title: "变差", sub: "全过 → 全不过", tone: "bad" }),
+    k.box({ x: 590, y: 384, w: 130, h: 60, title: "有得有失", sub: "两个方向都有", tone: "warn" }),
+    k.box({ x: 740, y: 384, w: 180, h: 60, title: "看不出差别", sub: "转去比轮数和 token" }),
+  ].join(""),
+});
