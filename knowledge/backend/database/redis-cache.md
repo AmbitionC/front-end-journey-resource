@@ -22,6 +22,16 @@ MySQL 的关系模型与 InnoDB 的事务、磁盘索引由[MySQL 8.4 产品说�
 
 口述时可按“数据模型 → 查询与约束 → 事务语义 → 持久化与恢复 → 业务职责”展开，避免只回答“Redis 更快”。延迟取决于命令、SQL、索引、数据量、网络与部署，本文没有运行两者的性能对照实验。下文进一步讨论两者协作时的缓存一致性窗口。
 
+## Buffer Pool 已经在内存中，Redis 为什么仍可能更快
+
+Buffer Pool 是 **InnoDB 缓存数据页与索引页的内存区域**，不是另一个独立数据库。热页命中时可以直接从内存访问；未命中则可能需要读入页。因此不能用“MySQL 每次读磁盘，Redis 每次读内存”解释两者的差距。[MySQL 8.4 Buffer Pool](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-buffer-pool.html)明确说明了缓存对象与页管理方式。
+
+即使都命中内存，比较的工作也可能不同：Redis 的简单 `GET` 按 key 获取已准备好的值；一条 SQL 仍须完成对应的语句执行、索引访问、可见性判断及必要的关联或聚合。把聚合结果提前算好放到 Redis，省掉的是重复计算，并非证明 Redis 的所有操作都比 InnoDB 快。反过来，大值传输、复杂命令、排队或跨地域访问，也可能使 Redis 请求很慢。这里是依据访问路径作出的工程分析，没有运行性能对照实验。
+
+写入也不能只看“改了内存”：InnoDB 修改过的页需要按刷页机制写回，事务耐久性还涉及日志与实际提交配置；Redis 的确认与恢复同样取决于持久化和复制合同。Buffer Pool 命中不表示一次业务读写完全没有其他 I/O。[InnoDB 刷页](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-buffer-pool-flushing.html)。
+
+面试中应先对齐同一业务结果、新鲜度与耐久要求，再比较 SQL/命令、索引、值大小、冷热工作集、网络和并发下的延迟分位数。没有这些条件，不能回答“Redis 必然快很多”；若问整体瓶颈如何定位，再读[数据库性能诊断](database-performance-diagnosis.md)。
+
 ## 贯穿案例：Redis 删除了，为什么 L1 还会读旧值
 
 租户 A 的订单 `o17` 在 DB 为 v1，Redis 和两个进程的 L1 都缓存 v1。写请求提交 DB v2，再删除 Redis；若进程 2 的 L1 未失效，它仍会返回 v1。两级缓存意味着两套生命周期，删除 L2 不能自然通知所有 L1。
@@ -419,6 +429,7 @@ Redis 里的 key 已删除，进程内 L1 缓存却还是旧值。原因可能�
 - [快手 Agent 开发实习一面：MySQL、Kafka 与 RAG](../../../interview/kuaishou/ai/kuaishou-ai-21.md)
 - [快手 AI 应用实习面试：模型服务、RAG 与分类评估](../../../interview/kuaishou/ai/kuaishou-ai-15.md)
 - [字节 Agent Infra 校招：运行时、MySQL 与 LRU](../../../interview/bytedance/base/bytedance-base-25.md)
+- [腾讯 WXG Agent 一面：项目演示、单调队列与消息一致性](../../../interview/tencent/ai/tencent-ai-35.md)
 - [拼多多提前批一面：Agent 超时、消息可靠性与线上排障](../../../interview/pinduoduo/ai/pinduoduo-ai-2.md)
 - [蚂蚁财富技术部一面：协作式 Agent、交付门禁与后端基础](../../../interview/antfin/ai/antfin-ai-4.md)
 - [美团本地核心一面：缓存一致性、库存故障与 Agent 记忆](../../../interview/meituan/ai/meituan-ai-4.md)
@@ -447,6 +458,8 @@ Redis 滚动文档，核验于 2026-10-02。本文配置、客户端片段与协
 
 - [MySQL 8.4：关系模型与 SQL](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/what-is-mysql.html)（MySQL/Redis 比较段核验于 2026-11-29）
 - [MySQL 8.4：InnoDB 事务、约束与持久页](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-introduction.html)（2026-11-29 核验）
+- [MySQL 8.4：Buffer Pool 缓存数据与索引页](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-buffer-pool.html)（2026-12-02 核验）
+- [MySQL 8.4：Buffer Pool 刷页](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-buffer-pool-flushing.html)（2026-12-02 核验）
 - [Redis：数据类型与访问语义](https://redis.io/docs/latest/develop/data-types/)（比较段核验于 2026-11-29）
 - [Redis：MULTI/EXEC 与无运行期回滚边界](https://redis.io/docs/latest/develop/using-commands/transactions/)（2026-11-29 核验）
 - [Redis client-side caching](https://redis.io/docs/latest/develop/reference/client-side-caching/)

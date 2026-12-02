@@ -1385,6 +1385,24 @@
             ],
             "updatedAt": "2026-10-31",
             "contentFormat": "short-qa-v2"
+          },
+          {
+            "label": "腾讯 WXG Agent 一面：项目演示、单调队列与消息一致性",
+            "key": "tencent-ai-35",
+            "isLeaf": true,
+            "filePath": "tencent/ai",
+            "department": "WXG",
+            "role": "Agent 开发工程师",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "Agent",
+              "项目演示",
+              "单调队列",
+              "Docker",
+              "消息队列"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-02"
           }
         ]
       },
@@ -4561,6 +4579,24 @@
             "department": "其他",
             "role": "后端开发",
             "updatedAt": "2026-11-28"
+          },
+          {
+            "label": "美团大模型应用一面：检索、对话记忆与 Redis",
+            "key": "meituan-ai-18",
+            "isLeaf": true,
+            "filePath": "meituan/ai",
+            "department": "其他",
+            "role": "大模型应用开发",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "大模型应用",
+              "RAG",
+              "Function Calling",
+              "记忆",
+              "Redis"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-02"
           }
         ]
       },
