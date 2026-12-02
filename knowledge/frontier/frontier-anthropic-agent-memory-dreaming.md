@@ -106,7 +106,7 @@ Anthropic 给 AI Agent 也设计了一个类似的过程，名字就叫**做梦*
 
 **相关知识点**：[Agent 记忆系统架构设计](https://www.agent-journey.cn/knowledge?activeKey=agent-memory-architecture)、[会话摘要、压缩与记忆提炼](https://www.agent-journey.cn/knowledge?activeKey=agent-memory-summarization)、[遗忘策略、冲突处理与记忆更新](https://www.agent-journey.cn/knowledge?activeKey=agent-memory-forgetting)、[上下文工程（Context Engineering）](https://www.agent-journey.cn/knowledge?activeKey=context-engineering)
 
-之前的记忆专题见 [Agent 记忆专题：给模型补上了对的记忆，答题准确率反而从 96% 掉到 77%](https://www.agent-journey.cn/frontier/frontier-agent-memory)。
+之前的记忆专题见 [记忆是对的，答案却错了？](https://www.agent-journey.cn/frontier/frontier-agent-memory)。
 
 ## 练一练
 

@@ -101,7 +101,7 @@
 
 **相关知识点**：[Coding Agent 的架构与执行循环](https://www.agent-journey.cn/knowledge?activeKey=agent-coding)、[Agent 评测原理：任务、轨迹与环境结果](https://www.agent-journey.cn/knowledge?activeKey=agent-eval-framework)、[Agent Benchmark 的设计与解读](https://www.agent-journey.cn/knowledge?activeKey=agent-benchmark)、[Human-in-the-loop 审批与人工接管](https://www.agent-journey.cn/knowledge?activeKey=agent-human-in-loop)
 
-之前的 RSI 专题见 [Agent 自我改进：不重新训练模型，Agent 也能自己越变越强？](https://www.agent-journey.cn/frontier/frontier-rsi-self-improving-harness)。
+之前的 RSI 专题见 [Agent 能自己把自己变强吗？](https://www.agent-journey.cn/frontier/frontier-rsi-self-improving-harness)。
 
 ## 练一练
 
