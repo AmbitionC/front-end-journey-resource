@@ -77,7 +77,7 @@ dot 主动研究已接入应用里的信息时，文档写明所用的工具不�
 | 运行环境 | 自己的云端电脑，本地访问默认关闭 | 文章的设计是循环在云端、执行环境留在原地；原型以操作者的系统用户身份、完全访问权限运行 |
 | 对人的打扰 | 结果回到对话，动作按规则决定问不问 | 只在人必须行动或能用上结果时才说话 |
 
-两家都把「主动」和「有影响的动作」分开处理，主动这一步默认都比较保守。区别在于一个是面向普通用户的产品，一个是开源的工程原型。DeepSeek 那期见 [DeepSeek Super-agent：一个 Router 带一群 Worker，让人少盯会话](https://www.agent-journey.cn/knowledge?activeKey=frontier-deepseek-super-agent)。
+两家都把「主动」和「有影响的动作」分开处理，主动这一步默认都比较保守。区别在于一个是面向普通用户的产品，一个是开源的工程原型。DeepSeek 那期见 [同时开 5 个 Agent，你盯得过来吗？](https://www.agent-journey.cn/knowledge?activeKey=frontier-deepseek-super-agent)。
 
 ## 目前还不清楚的
 

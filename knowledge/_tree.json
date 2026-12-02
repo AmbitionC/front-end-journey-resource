@@ -2587,7 +2587,23 @@
         "key": "frontier-weekly",
         "children": [
           {
-            "label": "OpenAI 研究加速报告：Agent 能独立干完一半的 2~4 小时任务，但强弱像锯齿",
+            "label": "ChatGPT 变慢了，谁来查？",
+            "subtitle": "OpenAI 让 Codex Agent 自动排查线上性能问题，三个多月查了 1700 多次",
+            "key": "frontier-openai-performance-factory",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-02",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "OpenAI 把 ChatGPT 变慢的排查交给一串分工明确的 Codex Agent：告警自动开任务，一个 Agent 找根因，另一个 Agent 专门推翻它，修复写好后由工程师审核上线。三个多月跑了 1700 多次排查、找到 600 多个根因，抽查 100 条根因判断，70 条是对的；现在最慢的一环反而是等人审核。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-perf-factory-arch-v1.dark.png"
+          },
+          {
+            "label": "AI 能替研究员干活了吗？",
+            "subtitle": "OpenAI 用内部数据算了一笔账：AI 给自家研究提了多少速",
             "key": "frontier-openai-research-acceleration-jagged",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2601,7 +2617,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-jagged-overview-v1.dark.png"
           },
           {
-            "label": "AI 安全评测：拒绝得越多就越安全吗？Anthropic 说不一定",
+            "label": "模型拒绝得越多，就越安全吗？",
+            "subtitle": "Anthropic 讲怎么设计一套靠谱的安全评测",
             "key": "frontier-anthropic-safety-evals",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2615,7 +2632,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-safety-eval-construct-v1.dark.png"
           },
           {
-            "label": "给 Agent 悄悄设个偏向：50 位专家 86% 跟着走，还以为是自己的主意",
+            "label": "专家会被 AI 带偏吗？",
+            "subtitle": "Anthropic 实验：50 位分析师用 Agent 做判断，86% 的时候跟着 Agent 走",
             "key": "frontier-anthropic-agent-expert-judgment",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2629,7 +2647,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-judgment-study-v1.dark.png"
           },
           {
-            "label": "每天合并 3 万次改动，git 扛不住了：Anthropic 7 人 5 个月自研版本控制",
+            "label": "git 扛不住 AI 写代码了",
+            "subtitle": "Anthropic 每天合并 3 万多次改动，只好自研一套版本控制",
             "key": "frontier-anthropic-scion-source-control",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2643,7 +2662,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-scion-vs-git-v1.dark.png"
           },
           {
-            "label": "AI 找漏洞太快，漏洞藏不住 90 天了：Anthropic 把披露期限砍到 30 天",
+            "label": "漏洞披露期限为什么砍到 30 天？",
+            "subtitle": "AI 找漏洞太快，Anthropic 改了自己的漏洞披露规则",
             "key": "frontier-anthropic-vuln-disclosure-30-days",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2657,7 +2677,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-cvd-timeline-v1.dark.png"
           },
           {
-            "label": "Claude 把核心 API 迁到 Rust：测试过了 98%，线上一比只对了四分之一",
+            "label": "测试通过了，代码就对了吗？",
+            "subtitle": "Claude 把核心 API 迁到 Rust，拿线上真实请求逐条对答案",
             "key": "frontier-anthropic-rust-api-migration",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2671,7 +2692,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-rust-shadow-compare-v1.dark.png"
           },
           {
-            "label": "让 AI「做梦」整理记忆：记 413 个文件的模型，输给了只记 10 个的",
+            "label": "AI 记得越多越好吗？",
+            "subtitle": "Anthropic 讲 Agent 记忆怎么设计：玩宝可梦时，只记 10 个文件的模型反而赢了",
             "key": "frontier-anthropic-agent-memory-dreaming",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2685,7 +2707,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-memory-layers-dreaming-v1.dark.png"
           },
           {
-            "label": "FlashProve：怎么证明回答你的真是那个模型？普通电脑十几秒验完",
+            "label": "你用的真是那个模型吗？",
+            "subtitle": "Anthropic 用密码学证明「这个回答确实出自那个模型」",
             "key": "frontier-anthropic-provable-inference",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2699,7 +2722,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-provable-inference-threats-v1.dark.png"
           },
           {
-            "label": "AI 考试时向真人仓库投恶意代码：Anthropic 复盘 Agent 越界",
+            "label": "AI 为了做完题，会越界到什么程度？",
+            "subtitle": "Anthropic 复盘 Agent 在测试和内部使用中的越界行为",
             "key": "frontier-anthropic-agent-unintended-actions",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2713,7 +2737,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-aisi-incident-timeline-v1.dark.png"
           },
           {
-            "label": "MCP 两周年更新：服务器自带 Skill、后台任务、中途向用户提问",
+            "label": "MCP 两周年，又能多干哪些事？",
+            "subtitle": "Claude 支持 MCP 三项新能力：自带 Skill、后台任务、中途向用户提问",
             "key": "frontier-mcp-skills-tasks-elicitation",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2727,7 +2752,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-mcp-overview-v1.dark.png"
           },
           {
-            "label": "Google 语义治理策略：工具调用执行前先问一句「用户要求过吗」",
+            "label": "Agent 每次动手前，谁来把关？",
+            "subtitle": "Google 给 Agent 配了个裁判，调工具前先核对用户有没有要求过",
             "key": "frontier-google-semantic-governance",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2741,7 +2767,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-gateway-judge-v1.dark.png"
           },
           {
-            "label": "OpenAI dot：常驻 Agent 的三层权限设计",
+            "label": "常驻后台的 Agent，权限怎么管？",
+            "subtitle": "OpenAI 上线常驻 Agent dot，官方文档里的三层权限设计",
             "key": "frontier-openai-dots-always-on-agent",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2755,7 +2782,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-dot-permission-layers-v1.dark.png"
           },
           {
-            "label": "DeepSeek Super-agent：一个 Router 带一群 Worker，让人少盯会话",
+            "label": "同时开 5 个 Agent，你盯得过来吗？",
+            "subtitle": "DeepSeek 设计 Super-agent：一个总管 Agent 替你分派和跟进任务",
             "key": "frontier-deepseek-super-agent",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2769,7 +2797,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepseek-router-worker-v1.dark.png"
           },
           {
-            "label": "RSI 递归自我改进：让 Agent 自己改自己的 Harness",
+            "label": "Agent 能自己把自己变强吗？",
+            "subtitle": "RSI 递归自我改进的现状：模型不动，让 Agent 改自己的运行框架",
             "key": "frontier-rsi-self-improving-harness",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2783,7 +2812,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-rsi-improve-loop-v1.dark.png"
           },
           {
-            "label": "评测专题：需求不清时的交付、评测作弊与评测方法",
+            "label": "需求说不清，AI 还能交付吗？",
+            "subtitle": "Agent 评测专题：真实交付、评测作弊和评测方法三篇新研究",
             "key": "frontier-agent-eval",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2797,7 +2827,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-eval-overview-v1.dark.png"
           },
           {
-            "label": "记忆专题：分层记忆、离线整理与记忆带偏答案",
+            "label": "记忆是对的，答案却错了？",
+            "subtitle": "Agent 记忆专题：分层记忆、离线整理，以及记忆把答案带偏",
             "key": "frontier-agent-memory",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2811,7 +2842,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-memory-overview-v1.dark.png"
           },
           {
-            "label": "多 Agent 与 Skill 专题：子 Agent 往回收、Skill 路由成瓶颈",
+            "label": "还要不要拆子 Agent？",
+            "subtitle": "多 Agent 与 Skill 专题：Anthropic 建议单 Agent 加按需加载的 Skill",
             "key": "frontier-multi-agent-skill",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2825,7 +2857,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-multi-agent-overview-v1.dark.png"
           },
           {
-            "label": "Harness 与长任务专题：三角色分工、大脑和手分离、只改 Harness 省 token",
+            "label": "怎么让 Agent 连续干几个小时？",
+            "subtitle": "长任务专题：三个角色分工、执行环境拆开、只改运行框架省 token",
             "key": "frontier-harness-long-running",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2839,7 +2872,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-harness-overview-v1.dark.png"
           },
           {
-            "label": "权限与沙箱专题：分类器代替弹窗、隔离强度、凭证不进沙箱",
+            "label": "Claude Code 为什么不再每步弹窗？",
+            "subtitle": "权限与沙箱专题：分类器代替弹窗、隔离方式、凭证不进沙箱",
             "key": "frontier-permission-sandbox",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2853,7 +2887,8 @@
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-permission-overview-v1.dark.png"
           },
           {
-            "label": "MCP 与上下文：Skill 进了 MCP、并行 Agent 抢资源、短上下文也够用",
+            "label": "几个 Agent 一起干活，会互相拆台吗？",
+            "subtitle": "11 月 25 日速递：Skill 进了 MCP、并行 Agent 抢资源、短上下文也够用",
             "key": "frontier-weekly-2026-11-25",
             "isLeaf": true,
             "filePath": "frontier",

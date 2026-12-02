@@ -8328,6 +8328,16 @@
       "action": "create",
       "batch": "frontier-daily-20261201",
       "recordedAt": "2026-12-01",
+      "status": "published",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+    },
+    {
+      "key": "frontier-openai-performance-factory",
+      "label": "OpenAI 性能工厂：Codex 三个月自动排查 1700 多次变慢，七成根因判对",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261202",
+      "recordedAt": "2026-12-02",
       "status": "pending",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
