@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "模型说它忘了，其实只是藏起来了",
+            "subtitle": "微软研究院实验：模型「忘掉」的内容，换个问法七八成还能问出来",
+            "key": "frontier-msr-unlearning-adversarial",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-03",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "微软研究院和马萨诸塞大学用统一的测法比较六种机器遗忘方法：NPO、SimNPO、AltPO 在标准测试里遗忘分 0.919 到 0.999，几乎满分；可一个攻击模型换着 8 种问法提问，四种微调方法被攻破的比例仍有 72.8% 到 84.3%，只比没做遗忘的原模型（87.5%）低 3 到 15 个百分点。冒充权威、伪造指令最有效，换语言几乎没用。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-msr-unlearning-gap-v1.dark.png"
+          },
+          {
             "label": "ChatGPT 变慢了，谁来查？",
             "subtitle": "OpenAI 让 Codex Agent 自动排查线上性能问题，三个多月查了 1700 多次",
             "key": "frontier-openai-performance-factory",
