@@ -4,7 +4,7 @@
     "key": "project-general-agent",
     "children": [
       {
-        "label": "背景、目标与预期结果",
+        "label": "这个项目做什么、做成什么样",
         "key": "ga-overview",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -16,7 +16,7 @@
         }
       },
       {
-        "label": "系统架构：五层部件与三条设计约束",
+        "label": "整体怎么搭：五个部分和三条规矩",
         "key": "ga-architecture",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -28,7 +28,7 @@
         }
       },
       {
-        "label": "执行循环：调模型、派工具、判断何时停",
+        "label": "主循环：问模型、替它干活、知道什么时候停",
         "key": "ga-loop",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -40,7 +40,7 @@
         }
       },
       {
-        "label": "工具系统：注册表与六个基础工具",
+        "label": "工具：把读文件、改文件、跑命令交给模型用",
         "key": "ga-tools",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -52,7 +52,7 @@
         }
       },
       {
-        "label": "权限闸门：放行、询问还是拒绝",
+        "label": "安全检查：这个动作放行、先问人还是拒绝",
         "key": "ga-permission",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -64,7 +64,7 @@
         }
       },
       {
-        "label": "上下文管理：三道防线",
+        "label": "对话太长怎么办：截短、清理、写摘要",
         "key": "ga-context",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -76,7 +76,7 @@
         }
       },
       {
-        "label": "记忆：项目说明、长期记忆与会话恢复",
+        "label": "记忆：关掉再打开，它还记得什么",
         "key": "ga-memory",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -88,7 +88,7 @@
         }
       },
       {
-        "label": "子任务调度：独立上下文与并行",
+        "label": "派小任务：各干各的，只交回结论",
         "key": "ga-subagent",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -100,7 +100,7 @@
         }
       },
       {
-        "label": "研究模式：主管、研究员与带引用的报告",
+        "label": "研究模式：一个主管带几个研究员，写出带引用的报告",
         "key": "ga-research",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -112,7 +112,7 @@
         }
       },
       {
-        "label": "扩展：MCP 与技能",
+        "label": "接上别人的工具和现成的做法：MCP 与技能",
         "key": "ga-extension",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -124,7 +124,7 @@
         }
       },
       {
-        "label": "计划模式、斜杠命令与钩子",
+        "label": "先看方案再动手、常用指令、必须守的规矩",
         "key": "ga-workflow",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -136,7 +136,7 @@
         }
       },
       {
-        "label": "扩展接口：一个文件定制出另一个 Agent",
+        "label": "写一个文件，把它改造成另一个助手",
         "key": "ga-customize",
         "isLeaf": true,
         "filePath": "general-agent",
@@ -202,7 +202,7 @@
         }
       },
       {
-        "label": "RSI 是什么：从 Gödel Machine 到让 Agent 改自己的外壳",
+        "label": "RSI 是什么：让 Agent 自己改自己，到底在改什么",
         "key": "ee-rsi",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -214,7 +214,7 @@
         }
       },
       {
-        "label": "这一层怎么搭：评测链路与改进链路",
+        "label": "自我改进怎么搭：一条线负责考，一条线负责改",
         "key": "ee-architecture",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -226,7 +226,7 @@
         }
       },
       {
-        "label": "任务集：从真实失败里建题，分成三套",
+        "label": "出题：从真实失败里出题，分成练习、考试、防退步三份",
         "key": "ee-taskset",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -238,7 +238,7 @@
         }
       },
       {
-        "label": "评分器：代码判定、模型裁判与人工抽检",
+        "label": "判分：程序判、模型判、人抽查",
         "key": "ee-graders",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -250,7 +250,7 @@
         }
       },
       {
-        "label": "可靠性与成本：一个通过率说明不了什么",
+        "label": "稳定性和花费：一个通过率说明不了什么",
         "key": "ee-reliability",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -262,7 +262,7 @@
         }
       },
       {
-        "label": "审计评分器：注入已知错误",
+        "label": "检查判分程序：故意交假答案，看它判得对不对",
         "key": "ee-audit",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -274,7 +274,7 @@
         }
       },
       {
-        "label": "第一级进化：反思式改写提示词（GEPA）",
+        "label": "第一级：读失败记录，改写提示词（GEPA）",
         "key": "ee-prompt-evolve",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -286,7 +286,7 @@
         }
       },
       {
-        "label": "第二级进化：增量维护经验手册（ACE）",
+        "label": "第二级：一条一条攒经验手册（ACE）",
         "key": "ee-playbook",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -298,7 +298,7 @@
         }
       },
       {
-        "label": "第三级进化：配置与工具（Self-Harness）",
+        "label": "第三级：调配置和工具说明（Self-Harness）",
         "key": "ee-harness-config",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -310,7 +310,7 @@
         }
       },
       {
-        "label": "第四级进化：让 Agent 改自己的代码（Meta-Harness）",
+        "label": "第四级：让它改自己的代码（Meta-Harness）",
         "key": "ee-harness-code",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -322,7 +322,7 @@
         }
       },
       {
-        "label": "进化的副作用与准入闸门",
+        "label": "改坏了怎么办：副作用和上线前的把关",
         "key": "ee-side-effects",
         "isLeaf": true,
         "filePath": "eval-evolve",
