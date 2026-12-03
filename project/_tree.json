@@ -186,11 +186,11 @@
     ]
   },
   {
-    "label": "RSI 自进化 Agent",
+    "label": "自建 Agent Harness · 自我改进",
     "key": "project-eval-evolve",
     "children": [
       {
-        "label": "背景、目标与预期结果",
+        "label": "自我改进：让它自己复盘、自己改自己",
         "key": "ee-overview",
         "isLeaf": true,
         "filePath": "eval-evolve",
@@ -214,7 +214,7 @@
         }
       },
       {
-        "label": "系统架构：评测链路与自进化链路",
+        "label": "这一层怎么搭：评测链路与改进链路",
         "key": "ee-architecture",
         "isLeaf": true,
         "filePath": "eval-evolve",
