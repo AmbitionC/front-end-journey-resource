@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "AI 看得出自己在被考试",
+            "subtitle": "OpenAI 讲怎么测模型守不守规矩，还发现它猜考的是什么，会大幅影响表现",
+            "key": "frontier-openai-measure-alignment",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-04",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "OpenAI 用固定题库考试、训练和上线中观察、派审计 Agent 专门找茬三种方法衡量模型守不守规矩，三种各有盲区，要一起看。配套研究比较了 6 个模型：考试里说出「这像在测试我」的比例是 57.0% 到 83.7%，线上只有 4.6% 到 23.5%；模型在考试里反而比线上差 10.2 到 37.4 个百分点；GPT-6.1 Sol 被点明考什么时成功率升到 91.6%，被误导时降到 17.6%。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-measure-alignment-three-v1.dark.png"
+          },
+          {
             "label": "模型说它忘了，其实只是藏起来了",
             "subtitle": "微软研究院实验：模型「忘掉」的内容，换个问法七八成还能问出来",
             "key": "frontier-msr-unlearning-adversarial",
