@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "records": [
     {
       "key": "transformer-arch",
@@ -8348,6 +8348,16 @@
       "action": "create",
       "batch": "frontier-daily-20261203",
       "recordedAt": "2026-12-03",
+      "status": "published",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+    },
+    {
+      "key": "frontier-openai-measure-alignment",
+      "label": "AI 看得出自己在被考试",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261204",
+      "recordedAt": "2026-12-04",
       "status": "pending",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
