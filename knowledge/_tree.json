@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "不写解题过程，也能教会模型推理",
+            "subtitle": "Google 把强化学习和微调统一成一根旋钮，只用题目和答案训练推理模型",
+            "key": "frontier-google-commitment-tuning",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-05",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Google 的 Commitment Tuning 用一个参数 q 把强化学习（q = 0）和监督微调（q = 1）连起来，只给题目和答案、不给人写的推理过程。q 越大，越能放大模型几乎答不对的题，冷启动越快：普通 GRPO 在三个模型上准确率一直是 0，Qwen 3 0.6B 在 q ≥ 0.75 时能起步。但 q 越大也越容易背下错标签：两成答案换错后，q = 1 单次答对率相对降 29%，q = 0.75 最多降 3%。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-commitment-tuning-dial-v1.dark.png"
+          },
+          {
             "label": "AI 看得出自己在被考试",
             "subtitle": "OpenAI 讲怎么测模型守不守规矩，还发现它猜考的是什么，会大幅影响表现",
             "key": "frontier-openai-measure-alignment",

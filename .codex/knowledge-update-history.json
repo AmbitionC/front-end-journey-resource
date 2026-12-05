@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "records": [
     {
       "key": "transformer-arch",
@@ -8358,6 +8358,16 @@
       "action": "create",
       "batch": "frontier-daily-20261204",
       "recordedAt": "2026-12-04",
+      "status": "published",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+    },
+    {
+      "key": "frontier-google-commitment-tuning",
+      "label": "不写解题过程，也能教会模型推理",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261205",
+      "recordedAt": "2026-12-05",
       "status": "pending",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
