@@ -16,7 +16,7 @@
 
 ## 一轮迭代
 
-![GEPA 一轮迭代：从候选池按胜出任务数加权抽一个父候选，在一小批进化集任务上运行并收集轨迹和评分理由，反思模型诊断问题并改写提示词，新候选在同一小批任务上和父候选比；更好就到完整筛选集上评分并加入候选池，不好就丢弃并记录这次尝试](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/project-ee-prompt-evolve-gepa-round-v1.dark.png)
+![GEPA 一轮迭代：从候选池按胜出任务数加权抽一个父候选，在一小批训练集任务上运行并收集轨迹和评分理由，反思模型诊断问题并改写提示词，新候选在同一小批任务上和父候选比；更好就到完整筛选集上评分并加入候选池，不好就丢弃并记录这次尝试](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/project-ee-prompt-evolve-gepa-round-v2.dark.png)
 
 *图：沿箭头走一圈是一轮迭代。「比父候选好吗」这一步在小批任务上判，只有过了的才进完整评分。*
 
@@ -66,7 +66,7 @@ def select_parent(pool: list[Candidate], scores: dict[str, dict[str, float]], rn
    写成通用的指导，不要提及具体任务里的文件名或数值。
 ```
 
-最后一句是防止过拟合的第一道防线。反思模型很容易把“在 cart.py 里记得保留两位小数”写进提示词，这在进化集上涨分，在别处毫无用处。
+最后一句是防止过拟合的第一道防线。反思模型很容易把“在 cart.py 里记得保留两位小数”写进提示词，这在训练集上涨分，在别处毫无用处。
 
 给反思模型的例子里要同时包含成功和失败的运行。只看失败会让它不断加限制，最后把本来能做对的任务也改坏。
 
@@ -83,9 +83,9 @@ GEPA 能否起作用，很大程度上取决于交给反思模型的文字有多
 
 评分器一章要求每个评分结果都带 `reason`，就是为这里准备的。
 
-## 接入准入闸门
+## 接入准入检查
 
-GEPA 内部的筛选用的是进化集。它产出的最优候选仍然只是候选，要经过准入闸门：
+GEPA 内部的筛选用的是训练集。它产出的最优候选仍然只是候选，要经过准入检查：
 
 ```python
 async def evolve_prompt(current: AgentVersion, rounds: int) -> AgentVersion:
@@ -102,7 +102,7 @@ async def evolve_prompt(current: AgentVersion, rounds: int) -> AgentVersion:
             rejected.append(summary(child))
     best = max(pool, key=lambda c: mean(scores[c.id].values()))
     candidate = current.with_prompt(best.text, note=best.diagnosis)
-    return await gate.admit(candidate, baseline=current)   # 验收集和回归集
+    return await gate.admit(candidate, baseline=current)   # 验证集和回归集
 ```
 
 小批的大小、轮数是可以调的。本项目的起步值是每批 4 条、6 到 10 轮，按你的预算调整。
@@ -115,21 +115,21 @@ async def evolve_prompt(current: AgentVersion, rounds: int) -> AgentVersion:
 
 - 提示词进化最擅长修的是“没讲清楚”的问题，例如没有要求验证、没有说明何时该提问。
 - 它修不了能力问题和工具问题。反思模型诊断出“失败与提示词无关”的任务，留给后面的级别。
-- 提示词会越改越长。每次合入时记录长度，长度明显增长而提升有限时，让反思模型做一次只精简不加内容的改写，再过一次闸门。
+- 提示词会越改越长。每次合入时记录长度，长度明显增长而提升有限时，让反思模型做一次只精简不加内容的改写，再过一次准入检查。
 - 在几十条任务上，提升可能落在波动范围内。按可靠性一章的办法判断，不要只报一个涨了的数。
 
 ## 自己动手时的检查点
 
 1. 实现反思式改写，跑通一轮：读轨迹、诊断、改写、小批验证。
 2. 实现按任务保留候选的候选池，观察池里是否出现各有所长的候选。
-3. 让最优候选过准入闸门，记录验收集和回归集上的变化。
+3. 让最优候选过准入检查，记录验证集和回归集上的变化。
 4. 检查合入的提示词里有没有出现具体任务的文件名或数值。
 
 ## 面试常见追问
 
 - **自动提示词优化怎么做的？** 反思式改写、保留一组候选、先小批后完整三点。
 - **和直接让模型改提示词有什么不同？** 有轨迹和评分理由作依据，有候选池避免单线爬坡，有独立的验收。
-- **怎么防止过拟合到评测集？** 反思提示词要求写通用指导、进化集和验收集分开、人工复核合入的修改。
+- **怎么防止过拟合到评测集？** 反思提示词要求写通用指导、训练集和验证集分开、人工复核合入的修改。
 - **GEPA 和强化学习比有什么优势？** 论文的主张是利用文字反馈可以用少得多的运行次数取得提升。讲清楚这是论文在它的基准上的结论。
 
 延伸阅读：[GEPA 论文](https://arxiv.org/abs/2507.19457)、[官方实现 gepa-ai/gepa](https://github.com/gepa-ai/gepa)、知识库的 [Prompt、工具与模型升级回归测试](../../knowledge/llm/production/agent-prompt-regression.md)。

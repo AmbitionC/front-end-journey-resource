@@ -51,7 +51,7 @@ class SubagentScheduler:
             loop = AgentLoop(
                 system=prompts.subagent(toolset),
                 tools=registry.subset(toolset),
-                permission=self.permission,      # 与主任务共用同一个闸门
+                permission=self.permission,      # 与主任务共用同一个权限校验
                 max_turns=30,
             )
             return await loop.run(task)
@@ -62,7 +62,7 @@ class SubagentScheduler:
 1. **限制嵌套深度。** 默认子任务不能再派子任务。否则一个判断失误就会变成指数级的调用。
 2. **限制并行数。** 用信号量控制同时运行的子任务数量，默认 3 个。并行数受模型接口的限流和你的预算约束。
 3. **限制工具集。** 探索类的子任务只给只读工具。它不能改文件，自然也不需要弹确认。
-4. **共用权限闸门。** 子任务的每次工具调用同样要过闸门，没有例外。这是架构一章的第二条约束。
+4. **共用权限校验。** 子任务的每次工具调用同样要过权限校验，没有例外。这是架构一章的第二条约束。
 
 ## 并行
 
@@ -118,7 +118,7 @@ results = await asyncio.gather(
 
 - **为什么要用子任务？** 上下文隔离和并行两点，用具体数字说明主任务窗口省了多少。
 - **子任务失败了怎么办？** 错误作为结果返回，主任务决定重试或降级；并行时互不影响。
-- **怎么控制成本？** 嵌套深度、并行数、每个子任务的轮次上限三个闸。
+- **怎么控制成本？** 嵌套深度、并行数、每个子任务的轮次上限，三个上限。
 - **什么时候不该用多智能体？** 任务小、步骤间强依赖、需要共享大量上下文时。
 
 延伸阅读：[Subagent 子智能体设计](../../knowledge/llm/agent/agent-subagents.md)、[任务委派、职责与结果合并](../../knowledge/llm/agent/agent-delegation.md)、[多智能体协作与适用边界](../../knowledge/llm/agent/multi-agent.md)。

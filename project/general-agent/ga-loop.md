@@ -56,7 +56,7 @@ async def execute_batch(calls: list[ToolCall]) -> list[Message]:
     return [tool_message(c.id, r) for c, r in zip(calls, results)]
 ```
 
-`guarded_execute` 里依次做三件事：过权限闸门、带超时地执行、把异常转成文字。
+`guarded_execute` 里依次做三件事：过权限校验、带超时地执行、把异常转成文字。
 
 ## 工具出错不是程序出错
 
@@ -84,7 +84,7 @@ class Event:
     data: dict
 ```
 
-终端界面、研究进度页和无界面模式各自订阅这些事件。这就是架构图里三种入口能共用一个内核的原因。
+终端界面、研究进度页和无头模式各自订阅这些事件。这就是架构图里三种入口能共用一个内核的原因。
 
 ## 可回放的会话记录
 

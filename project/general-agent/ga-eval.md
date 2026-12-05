@@ -4,7 +4,7 @@
 
 ## 评测由什么组成
 
-![评测的组成：任务集交给运行器，以无界面模式逐条运行，产出改动后的仓库或研究报告以及会话记录形式的轨迹；评分器读产物和轨迹，得到包含通过率、轮次、用量和花费的结果表，再和上一次的结果对比](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/project-ga-eval-pipeline-v1.dark.png)
+![评测的组成：任务集交给运行器，以无头模式逐条运行，产出改动后的仓库或研究报告以及会话记录形式的轨迹；评分器读产物和轨迹，得到包含通过率、轮次、用量和花费的结果表，再和上一次的结果对比](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/project-ga-eval-pipeline-v2.dark.png)
 
 *评分器同时看产物和轨迹：产物回答做对没有，轨迹回答是怎么做的。*
 
@@ -92,7 +92,7 @@ async def run_task(task: Task, config: AgentConfig) -> Result:
     )
 ```
 
-运行器用的是权限一章的无界面模式：需要询问的操作一律视为拒绝，任务自带一份显式的放行规则。
+运行器用的是权限一章的无头模式：需要询问的操作一律视为拒绝，任务自带一份显式的放行规则。
 
 ## 同一条任务要跑多次
 
