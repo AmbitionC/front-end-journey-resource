@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "一个数字，能给 AI 限速吗？",
+            "subtitle": "Anthropic 公开自家的训练曲线，讲为什么光靠一个数给 AI 限速不靠谱",
+            "key": "frontier-anthropic-pacing-loss",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-06",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "OpenAI 提议用预训练损失给前沿 AI 设共同上限，Anthropic 首席科学家 Jared Kaplan 晒出自家曲线回应：损失是好的研究工具，但拿来限速有三个毛病。它看不见强化学习带来的提升，GPT-4.5 损失比 o3 低，能力分却是 137 对 149；它很容易被做难看；只限预训练还会把各家逼去多做强化学习。他建议同时看综合能力、模型能否躲过监控、AI 给研发提了多少速，并由独立评估方核查。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-pacing-loss-blindspot-v1.dark.png"
+          },
+          {
             "label": "不写解题过程，也能教会模型推理",
             "subtitle": "Google 把强化学习和微调统一成一根旋钮，只用题目和答案训练推理模型",
             "key": "frontier-google-commitment-tuning",
