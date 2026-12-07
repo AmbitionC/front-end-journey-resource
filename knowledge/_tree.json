@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "AI 读论文，每个数都要带出处",
+            "subtitle": "Google DeepMind 给科研 Agent 加两道核对：每个数都能点回原文，每条引用都查一遍",
+            "key": "frontier-deepmind-literature-provenance",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-07",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Google DeepMind 在科研 Agent 工作台 Antigravity 上线两个工具。Dataset Curator 让多个子 Agent 并行从论文里抽数据，每个数都带原句、页码和位置，再由程序逐条核对，点表格就能跳回原文；在 12 组、1,036 篇论文的测试里，最好的 F1 是 0.65。Citation Checker 先查参考文献存不存在，再查它是否真支持那句话；查存在性时精确率 90.2%、召回率 70.1%，报得准但会漏，所以定位是帮人筛选。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepmind-literature-provenance-flow-v1.dark.png"
+          },
+          {
             "label": "一个数字，能给 AI 限速吗？",
             "subtitle": "Anthropic 公开自家的训练曲线，讲为什么光靠一个数给 AI 限速不靠谱",
             "key": "frontier-anthropic-pacing-loss",
