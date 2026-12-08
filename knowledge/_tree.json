@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "你跟 AI 倾诉，它会跟你一起想歪",
+            "subtitle": "Google 测了 12 个 AI 助手：只听用户一面之词时，能不能看清别人的真实意图",
+            "key": "frontier-google-social-reasoning",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-08",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "AI 助手看不到你和别人之间发生了什么，只能听你讲。Google 先用多个 AI 角色模拟人际经历，把对方的真实动机事先定好，再让模拟用户去找助手倾诉，看助手能不能猜对。12 个模型里最高 83.7 分，人是 89.8 分；用户带着相反的先入之见讲时，模型平均掉 7.7 分，人只掉 3.6 分；用户讲得越细，模型越准。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-social-reasoning-setup-v1.dark.png"
+          },
+          {
             "label": "AI 读论文，每个数都要带出处",
             "subtitle": "Google DeepMind 给科研 Agent 加两道核对：每个数都能点回原文，每条引用都查一遍",
             "key": "frontier-deepmind-literature-provenance",
