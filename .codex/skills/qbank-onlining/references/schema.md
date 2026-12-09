@@ -23,6 +23,8 @@
  questions:[{id:"<slug>-<三位题号>", no, module, type, point, difficulty, stem, options, answer, analysis, figs:[...], material:<key>|null}]}
 ```
 `qbank/<track>/_stats.json`：stats.py 生成的考点分布。
+`qbank/<track>/_index.json`：stats.py 生成的卷子清单，**服务端（faas `/qbank/*`）只按它找卷子**，每次合入后都要重跑 stats.py。线上读 GitHub master，最多 15 分钟生效；急的话管理员调 `POST /qbank/admin/refresh`。
+图片走既有 images/ 同步到 OSS；qbank/*.json 不进 OSS 同步，由 faas 直接从 GitHub 读并缓存（答案不公开可取）。
 `references/papers.json`：卷子清单（company/short/slug/track/collection），新增卷子在这里登记 slug，slug 一经发布不再改（题目 id、做题记录都挂在上面）。
 
 **永远不进仓库的**：source_analysis、学生版/答案版 PDF、批次文件。

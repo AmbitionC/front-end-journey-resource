@@ -75,7 +75,11 @@ def stream(path, keep_figures):
             out.append(it)
         for y, x, k, v in out:
             if k == "figrect":
-                pno_, r = v; r = pymupdf.Rect(r) + (-6, -4, 6, 18)  # 带上图下的 A/B/C/D 标签
+                pno_, r = v; base = pymupdf.Rect(r); r = base + (-6, -4, 6, 18)  # 带上图下的 A/B/C/D 标签
+                # 但不能把下一行的选项文字（「A. A  B. B」）切进来半截
+                for ty, tx, tk, tv in out:
+                    if tk == "text" and base.y1 - 2 < ty < r.y1 and re.match(r"^[A-H][\.．、]", tv):
+                        r.y1 = ty - 1
                 pg = doc[pno_]
                 for xr in wm:
                     try: pg.delete_image(xr)
@@ -87,9 +91,11 @@ def stream(path, keep_figures):
             else: yield ("text", v)
 
 def split_options(raw):
-    parts = re.split(r"(?:(?<=\s)|^)([A-H])[\.．、]\s*", raw)
+    # 卷面选项多用「A.」「A．」；只有整题都没有这种写法时才认「A、」——否则「A. C、B」里的「C、」会被当成选项
+    sep = r"[\.．]" if re.search(r"(?:(?<=\s)|^)[A-D][\.．]", raw) else r"[\.．、]"
+    parts = re.split(r"(?:(?<=\s)|^)([A-H])" + sep + r"\s*", raw)
     stem = parts[0]; opts = {}
-    for i in range(1, len(parts) - 1, 2): opts[parts[i]] = re.sub(r"\s+", " ", parts[i + 1]).strip()
+    for i in range(1, len(parts) - 1, 2): opts[parts[i]] = re.sub(r"(?<=[\u4e00-\u9fff，、；：])\s+(?=[\u4e00-\u9fff，。、；：])", "", re.sub(r"\s+", " ", parts[i + 1])).strip()  # 中文折行处不留空格
     return stem, opts
 
 SUB = re.compile(r"^(完形填空|阅读理解|Text\s*\d+|Passage\s*\w+|Part\s*\w+|Section\s*\w+|Directions.*|翻译|写作|单项选择|词汇|语法)$", re.I)
@@ -126,6 +132,7 @@ def parse_student(path):
         if mat is not None and mat.get("collecting"): mat["text"] += "\n" + v
         elif cur is not None and not has_all_options(cur["raw"]): cur["raw"] += "\n" + v
         elif cur is not None and re.match(r"^[A-H][\.．、]", v) : cur["raw"] += "\n" + v
+        elif cur is not None and not buf and cur["raw"] and len(cur["raw"].split("\n")[-1].rstrip()) >= 36 and cur["raw"].rstrip()[-1:] not in "。！？；）)": cur["raw"] += v.strip()  # 最后一个选项折行
         else: buf.append(v)
     for m_ in mats:
         m_.pop("collecting", None)
@@ -159,7 +166,8 @@ def tidy(s):
 qs, mats = parse_student(STU)
 for q in qs:
     q["stem"] = tidy(q["stem"])
-for m_ in mats: m_["text"] = tidy(m_["text"]); ans = parse_answers(ANS)
+for m_ in mats: m_["text"] = tidy(m_["text"])
+ans = parse_answers(ANS)
 seen = collections.Counter()
 for q in qs:
     lst = ans.get(q["no"], []); idx = seen[q["no"]]; seen[q["no"]] += 1

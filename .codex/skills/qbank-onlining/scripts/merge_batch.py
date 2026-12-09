@@ -2,7 +2,8 @@
 用法: python3 -I merge_batch.py <papers.json> <转换输出根目录> <批次目录> <批次名> <resource 仓根>
 前提：<名>.check.json 无硬错误；<名>.verdict.json（Claude 复核结论）存在，形如
   {"reviewer": "claude", "rejected": {"id": "原因"}, "fixed": {"id": {"analysis": "...", "point": "..."}}}
-rejected 的题不合入（下批重做）；fixed 的字段覆盖 Codex 输出。原解析 source_analysis 永不进仓库。
+rejected 的题不合入（下批重做）；fixed 的字段覆盖 Codex 输出。
+fixed 里也可以带 stem / options：只用于对照原卷修正转换错误（公式、分数、根号丢失等），答案永远不改。原解析 source_analysis 永不进仓库。
 """
 import json, os, sys, shutil, datetime
 papers_f, root, bdir, name, repo = sys.argv[1:6]
@@ -33,7 +34,7 @@ for it in inp["items"]:
         mk = it["material"]["key"]; m = raw["materials"][q["material"]]
         pub["materials"].setdefault(mk, {"text": m["text"], "figs": [img(f) for f in m["figs"]]})
     pub["questions"].append({"id": i, "no": q["no"], "module": r["module"], "type": r["type"], "point": r["point"],
-        "difficulty": r["difficulty"], "stem": q["stem"], "options": q["options"], "answer": q["answer"],
+        "difficulty": r["difficulty"], "stem": r.get("stem", q["stem"]), "options": r.get("options", q["options"]), "answer": q["answer"],
         "analysis": r["analysis"], "figs": [img(f) for f in q.get("figs", [])], "material": mk})
     n += 1
 pub["questions"].sort(key=lambda x: x["no"]); pub["count"] = len(pub["questions"])
