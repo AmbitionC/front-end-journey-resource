@@ -1,0 +1,2221 @@
+{
+ "slug": "csair",
+ "track": "soe",
+ "company": "中国南方航空集团有限公司",
+ "short": "南方航空",
+ "title": "南方航空笔试题",
+ "sourceLabel": "来源：汇编卷",
+ "materials": {
+  "csair-m0": {
+   "text": "一、根据以下资料，回答46~50题。\n2018 年全年，W 市居民人均可支配收入46920 元，比上年增长8.7%。按常住地分，城镇居民和农村居民人均可支配收入分别为56097元和27478元，增长8.2%和9.2%。全市居民人均消费支出31213元，比上年增长9.0%，其中，城镇居民和农村居民人均消费支出分别为36709 元和19568 元，增长9.0%和7.7%。城乡居民恩格尔系数分别为29.8%和35.7%。\n年末W市居民人均住房建筑面积45.8平方米，其中城镇居民人均住房建筑面积43.9平方米，农村居民人均住房建筑面积49.8 平方米。年末每百户城镇居民家用汽车拥有量58.4 辆，每百户农村居民家用汽车拥有量34.1辆。\n2018 年年末W 市公路总里程14613 公里，其中高速公路365 公里，一级公路552 公里，二、三级公路1919公里。年末实有公共汽（电）车营运车辆3812辆，年载客量3.73亿人次。\n年末机动车保有量244.1 万辆，比上年末增长4.6%；其中汽车保有量218.5 万辆，增长10.1%；私人汽车保有量201.6 万辆，增长10.0%。全年公路和水路完成货物周转量431.7 亿吨公里，比上年增长8.9%；旅客周转量95.6亿人公里，下降6.9%。铁路客运量2658.2万人次，增长8.2%；货运量530.1万吨，增长13.3%。\n航空旅客吞吐量1121.9万人次，增长20.8%；货邮吞吐量8.0万吨，增长6.2%。港口货物吞吐量8239万吨，下降7.7%。",
+   "figs": []
+  },
+  "csair-m1": {
+   "text": "二、根据以下资料，回答51~55题。\n图1  12011~2020 年全球医药研发外包市场规模",
+   "figs": [
+    "images/qbank/csair/7b01da84f22e.png",
+    "images/qbank/csair/fbb72f3f859e.png"
+   ]
+  },
+  "csair-m2": {
+   "text": "三、根据以下资料，回答56~60题。\n2019年1~8月份，全国规模以上工业企业实现利润总额40163.5亿元，同比下降1.7%，降幅与1~7月份持平。1~8 月份，规模以上工业企业中，国有控股企业实现利润总额12141.5 亿元，同比下降8.6%；股份制企业实现利润总额29581.1亿元，同比持平；外商及港澳台商投资企业实现利润总额9789.6亿元，下降5.8%；\n私营企业实现利润总额11303.4亿元，增长6.5%。1~8月份，规模以上工业企业实现营业收入68.39万亿元，同比增长4.7%；发生营业成本57.71万亿元，增长5.0%。\n1~8 月份，在41 个工业大类行业中，28 个行业利润总额同比增加，13 个行业减少。主要行业利润情况如下：电气机械和器材制造业利润总额同比增长15.8%，专用设备制造业增长13.3%，电力、热力生产和供应业增长12.4%，非金属矿物制品业增长11.1%，有色金属冶炼和压延加工业增长9.7%，石油和天然气开采业增长7.3%，通用设备制造业增长4.3%，农副食品加工业增长2.5%，石油、煤炭及其他燃料加工业下降53.1%，黑色金属冶炼和压延加工业下降31.3%，汽车制造业下降19.0%，化学原料和化学制品制造业下降13.1%，煤炭开采和洗选业下降4.3%，纺织业下降3.4%，计算机、通信和其他电子设备制造业下降2.7%。\n表  2019 年1~8 月份规模以上工业企业主要财务指标营业收入  营业成本  利润总额分组  1~8月亿  同比增  1~8月亿  同比增  1~8月  同比增元  长%  元  长%  亿元  长%总计  683898.9  4.7  577137.1  5.0  40163.5  -1.7其中：采矿业  29832.6  4.8  21487.7  6.2  3807.4  2.1制造业  603401.7  4.5  511070.8  4.8  33045.0  -3.2电力、热力、燃气及水生产和50664.6  7.4  44578.6  6.4  3311.1  11.0供应业其中：国有控股企业  187344.4  3.3  153041.3  4.3  12141.5  -8.6股份制企业  512359.6  6.2  431820.4  6.5  29581.1  0.0外商及港澳台商投资企业  150224.1  0.0  126536.8  0.3  9789.6  -5.8私营企业  226796.0  7.6  196983.9  7.4  11303.4  6.5",
+   "figs": []
+  },
+  "csair-m3": {
+   "text": "Today we live in a world where GPS systems, digital maps, and other navigation apps are available on our smart phone __76__ of us just walk straight into the woods without a phone. But phones __77__ on batteries, and batteries can die faster than we realize. __78__ you get lost without a phone or a compass, and you __79__ can`t find north, a few tricks to help you navigate __80__ to civilization, one of which is to follow the land. When you find yourself well __81__ a trail, but not in a completely __82__ area, you have to answer two questions: Which __83__ is downhill, in this particular area? And where is the nearest water source? Humans overwhelmingly live in valleys, and on supplies of fresh water. __84__, if you head downhill, and follow any H2O you find, you should __85__ see signs of people. If you`ve explored the area before, keep an eye out for familiar sights-you may be __86__ how quickly identifying a distinctive rock or tree can restore your bearings. Another __87__: Climb high and look for signs of human habitation. __88__, even in dense forest, you should able to __89__ gaps in the tree line due to roads, train tracks, and other paths people carve __90__ the woods. Head toward these __91__ to find a way out. At night, scan the horizon for __92__ light sources, such as fires and streetlights, then walk toward the glow of light pollution. __93__, assuming you`re lost in an area humans tend to frequent, look for the __94__ we leave on the landscape. Trail blazes, tire tracks, and other features can __95__ you to civilization.",
+   "figs": []
+  },
+  "csair-m4": {
+   "text": "Stefan Krasowski had a dream to visit every country on Earth before he turned 40. That took him to wondrous places, from the crystal blue crater lakes of Djibouti and the ancient Roman ruins of Tunisia to the foothills of the Himalayas in Bhutan. And thanks to his considerable stockpile of credit cards, he was able to complete that dream and visit the one that eluded him — Syria. The moment his tourist visa was granted, after a two-year wait, he reached for his credit card. Krasowski is part of a growing subculture of people for whom earning points has become a kind of sport. And that’s why Krasowski founded a group called Reach for The Miles in New York, a meetup of travel hackers and deal optimizers who trade tips for gaming the points system. “I’ve taken out over 46 credit cards in five years and earned 2.6 million miles just in sign-up bonuses.” said Janice Lintz, a travel blogger. She’s a regular at Reach for The Miles and, like Krasowski, she’s determined to visit every country in the world. She’s at 135. Earlier this month, she had just gotten back from Easter Island. The trip was great, but what Lintz really wanted to talk about was all the points she earned by flying there. “So I’m not sure where I came out, but I think I may have been paid to go to Easter Island.” Lintz said. The tales of credit card gamesmanship can verge on the extreme. There’s the guy who opened a credit card and immediately bought $3,000 worth of online gift cards, just to qualify for the sign-up bonus. Another filed his garage with blenders to take advantage of a promotion offering extra points on appliances. One father even tried to enroll his newborn in a frequent flyer program only to be told the minimum age to start earning miles is 2 years old. And they’re not alone. According to the Consumer Financial Protection Bureau, nearly 90% of all money spent on credit cards last year went on rewards cards. And as points and miles have become more popular, savvy consumers find inventive ways to maximize miles and points. Meanwhile, card issuers have been pushing rewards in an effort to entice customers to borrow and spend more. For points aficionados like Lintz, it’s just one more way to beat the credit card companies at their own game. “I even make money paying my taxes.” she said. Points can open the door to extraordinary experiences for those with time and discipline. However, one survey found that nearly 60% of reward cards holders don’t pay off their balances each month. That statistic troubles personal finance experts, because credit card interest rates are at a 25-year high. Ron Strobel, a certified financial planner, said clients visit him all the time, excited about all the points they’re getting with new credit cards. “They’ll even pull that card out, and they show it to me, you know, like they’re bragging about it.” Strobel said. “They’re so focused on the reward aspect of it that a lot of times I think they just look past the potential downside.” Many of those same clients just rack up debt, fueled by that little hit of dopamine they get each time they earn point.",
+   "figs": []
+  },
+  "csair-m5": {
+   "text": "President Arling has put his long awaited economic restructuring program before the Congress. It provides a coordinated program of investment credits, research grants, education reforms, and tax changes designed to make American industry more competitive. This is necessary to reverse the economic slide into unemployment, lack of growth, and trade deficits that have plagued the economy for the past six years. The most liberal wing of the President’s party has called for stronger and more direct action. They want an incomes policy to check inflation while federal financing helps rebuild industry behind a wall of protective tariffs. The Republicans, however, decry even the modest, graduated tax increases in the President’s program. They want tax cuts and more open market. They say if federal money has to be injected into the economy, let it through defence spending. Both these alternatives ignore the unique nature of the economic problem before us. It is not simply a matter of markets or financing. The new technology allows vastly increased production for those able to master it. But it also threatens those who fail to adopt it with permanent second-class citizenship in the world economy. If an industry cannot lever itself up to the leading stage of technological advances, then it will not be able to compete effectively. If it cannot do this, no amount of government protectionism or access to foreign markets can keep it profitable for long. Without the profits and experience of technological excellence to reinvest, that industry can only fall still further behind its foreign competitors. So the crux is the technology and that is where the President’s program focused. The danger is not that a plan will not be passed, it is that the ideologues of right and left will distort the bill with amendments that will blur its focus on technology. The economic restructuring plan should be passed intact. If we fail to restructure our economy now, we may not get a second chance.",
+   "figs": []
+  },
+  "csair-m6": {
+   "text": "Psychologists take opposing views of how external rewards, from warm praise to old cash, affect motivation and creativity. Behaviorists, who study the relation between actions and, argue that rewards can improve performance at work and school. Some other researchers who study various aspects of mental life, maintain those rewards often destroy creativity by encouraging dependence on approval and gifts from others. The latter view has gained many supporters, especially among educators. But the careful use of small monetary rewards sparks in grade-school children suggesting that properly presented inducements indeed aid inventiveness, according to a study in the June Journal Personality and Social Psychology. “If they know they’re working for a reward and can focus on a relatively challenging task, they show the most creativity,” says Robert Esenberger of the University of Delaware in Newark. “But it’s easy to kill creativity by giving rewards for poor performance or creating too much anticipation for rewards.” A teacher who continually draws attention to rewards or who hands out high grades for ordinary achievement ends up with uninspired students, Esenberger holds. As an example of the latter point, he notes growing efforts at major universities to tighten grading standards and restore falling grades. In earlier grades, the use of so-called token economics, in which students handle challenging problems and receive performance-based points toward valued rewards, shows promise in raising effort and creativity, the Delaware psychologist claims.",
+   "figs": []
+  },
+  "csair-m7": {
+   "text": "According to our research, Best Buy in China was perceived as being too expensive, with many of their product priced higher than in local market. Why buy a Sony DVD player or Nokia phone at Best Buy when you can pay less for the extra same product at a local store? Consumers will only be willing to pay more, like at the Apple stores, if they are buying something they cannot get elsewhere. While scales of economy have allowed big chain stores in America to offer cheaper prices than niche players, local retailers in China are able to undercut prices because they pay less in salaries, benefits, rent and electricity. Rampant privacy in China also means local computers shops are willing to install counterfeit Microsoft software in products, which makes it more appealing for customers. Apart from failing to differentiate its product lines, Best Buy also made the mistake of focusing on building large flagship stores, like in the U.S, rather than smaller, conveniently located retail outlets. China may have one of the highest car adoption rates in the world, but its perennial traffic congestion and lack of parking mean consumers often prefer to shop closer to their homes. A government ban on free shopping bags have also resulted in consumers shopping more often, but buying less each time, further fueling the popularity of neighborhood stores.",
+   "figs": []
+  }
+ },
+ "questions": [
+  {
+   "id": "csair-001",
+   "no": 1,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "公权的属性，决定了它必须严守（   ），既不可缺位，更不可越位，这早已是法治社会基本的常识。\n公权的（   ），看似损害的是部分人的利益，实则在一个权力运行缺乏章法的社会，任何人都可能成为受害者。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "界线失范",
+    "B": "界限滥用",
+    "C": "边界缺失",
+    "D": "规范放任"
+   },
+   "answer": "B",
+   "analysis": "两处空缺要同时符合权力受到约束的语境。前一句强调行使权力应有一定范围，用“界限”能与缺位、越位形成照应。后一句说不受约束的权力可能伤及任何人，“滥用”直接体现越出适当范围、任意行使权力的含义。A的“失范”侧重偏离规范，整组搭配不如B贴切；C的“缺失”偏向权力没有发挥作用，D也没有突出行使范围。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-002",
+   "no": 2,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "语境与搭配",
+   "difficulty": 2,
+   "stem": "现行的房地产税结构是“轻保有、重流通”，基本对遏制房价上涨起不到作用。房产税从流通环节改为保有环节征收，将会使投机者持有房子的（   ）大大上升，从而有助于减少投机行为，（   ）合理的住房消费，使房价回归理性。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "风险带动",
+    "B": "成本建立",
+    "C": "代价引导",
+    "D": "利润促进"
+   },
+   "answer": "C",
+   "analysis": "本题可从政策预期产生的效果判断词语。持有房产需要缴税，会增加持续占有房屋的付出，因此第一空应体现负担加重，“利润”与这一方向相反。第二空说明政策把住房消费导向合理状态，“引导”兼有方向和调节之意，与“代价”组成的C最符合语境。B的“建立”与消费搭配生硬，A的“带动”也未突出消费方向的调整。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-003",
+   "no": 3,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "以车房主导的经济增长带来了城市的空前繁荣，却在更深层面损伤了城市的竞争力，（   ）了民生发展的应有空间，造成了GDP和经济、社会发展的（   ）。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "蚕食脱节",
+    "B": "侵占停滞",
+    "C": "压缩背离",
+    "D": "排挤矛盾"
+   },
+   "answer": "C",
+   "analysis": "突破口是表面繁荣与实际发展之间的反差。车房经济扩张，使民生能够利用的发展空间变小，“压缩”直接表现这种挤占；GDP上升却没有带来相应的社会改善，“背离”体现两者方向不一致。B的“停滞”不能概括这种关系，D的“排挤”与空间搭配不自然。A虽可表示逐渐侵蚀，但“脱节”侧重联系断开，整组词不如C切合文意。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-004",
+   "no": 4,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 2,
+   "stem": "我们现在在市面上能够看到不少丛书，刚推出时十本八本，很有气势，但往往（   ），不要说延续百年，连十年都做不到。所以洛布丛书真正惊人的不在它的数量，而是（   ）的精神和滴水穿石的力量。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "半途而废历久弥新",
+    "B": "虎头蛇尾坚持不懈",
+    "C": "狗尾续貂持之以恒",
+    "D": "功亏一篑锲而不舍"
+   },
+   "answer": "B",
+   "analysis": "这道题要抓住出版丛书时开头声势大、后来难以持续的对照。“虎头蛇尾”恰能概括起初热闹而后劲不足；第二空则赞许长期接续出版的韧劲，“坚持不懈”与后面的持久力量相呼应。C讨论续作质量，D要求接近完成却未成功，都偏离重点。A的“历久弥新”着重经历时间后仍有新意，没有突出持续投入的行动。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-005",
+   "no": 5,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 2,
+   "stem": "尽管百姓对“贵族月饼”（   ），但令人遗憾的是，月饼的过度包装并没有适可而止，反而是（   ），最严重时竟有独霸天下之势。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "爱不释手得寸进尺",
+    "B": "爱恨交加愈演愈烈",
+    "C": "深恶痛绝大行其道",
+    "D": "不屑一顾得陇望蜀"
+   },
+   "answer": "C",
+   "analysis": "本题的感情色彩和递进关系是判断依据。带引号的“贵族月饼”以及遗憾的语气，表明百姓对奢华包装持否定态度，“深恶痛绝”能够表达强烈反感。后文又说这种现象愈加蔓延，几乎占据整个市场，“大行其道”符合广泛流行的含义。A、B带有喜爱意味，D的“得陇望蜀”主要形容贪心不足，均不如C贴切。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-006",
+   "no": 6,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "近期，英国《自然》杂志网站刊登了一项研究报告，研究人员调查了超过9.5 万人的基因数据，结果发现，大约每2000 个人中就有一个人16 号染色体的某个位置多了一个拷贝，这个变异会让男性超瘦的风险是正常人的23倍，女性超瘦的风险是正常人的5倍。这里超瘦的定义是体重指数（BMI）低于18.5，已属于瘦得不健康。这是第一个被鉴定出来和瘦有关的基因，位于第16号染色体上名16p11.2的一个区域中。这个部位对突变很敏感，大部分复制似乎发生在细胞分裂成为胚胎的过程中，而非是从父母那里遗传了错误的基因。\n对这段文字理解正确的一项是（   ）。",
+   "options": {
+    "A": "男性瘦的风险要远远大于女性，这种瘦是由染色体的变异引起的",
+    "B": "研究发现，16号染色体某个位置多了一个拷贝的概率大约为千分之零点五",
+    "C": "和瘦有关的基因位于16号染色体上，其对突变很敏感",
+    "D": "超瘦是由基因突变引起的，而非父母遗传"
+   },
+   "answer": "B",
+   "analysis": "细节判断应核对数字，并区分研究对象和适用范围。材料给出的发生频率是约每2000人有1人，换算为1÷2000＝0.0005＝0.5‰，与B一致。A把特定变异携带者的超瘦风险推广为一般男女的瘦风险；C把染色体局部区域的特性直接归到基因上，对象不够准确；D忽略“大部分”的范围，把部分复制的来源说成了所有超瘦的原因。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-007",
+   "no": 7,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 1,
+   "stem": "翻译上的标准，一直以来就很多，有的讲直译，有的讲意译；有的求信，有的求雅；有的提倡归化，有的提倡异化——但无论是哪一种，一位负责的译者，都首先必须考虑他的译文要为其受众所能够接受、愿意接受。如果翻译过来的东西，大家读不懂，那是白忙了一场，如果大家不愿读，也等于做了无用功。翻译从本质上讲是一种文化的传播，既然是传播，就得重视受众，这是再简单不过的道理。\n这段文字意在说明（   ）。",
+   "options": {
+    "A": "翻译标准具有多元性",
+    "B": "译者应有自己的职业追求",
+    "C": "翻译需先考虑受众接受度",
+    "D": "翻译的本质是文化传播"
+   },
+   "answer": "C",
+   "analysis": "主旨可从转折后的要求入手。开头列举多种翻译标准，只是为讨论作铺垫；随后强调，无论采用何种标准，都应让读者读得懂并愿意读。结尾再从文化传播的性质解释为何要重视受众，前后都指向接受程度。A停留在背景介绍，B过于笼统，D只是支撑理由，C才概括了作者着重提出的要求。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-008",
+   "no": 8,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "微博的出现，是互联网技术的进步，它在促进社会信息公开、提高透明度上发挥着积极作用。继论坛、博客之后，微博使信息发布的门槛进一步降低，信息生成和传播的即时性进一步加强，使得“人人拿着麦克风，人人都可被关注，随时随地可发布”成为现实。这有助于快速传播信息，使社会运行更加公开透明，从而促进整个社会更加公平公正、和谐有序。\n文中划线部分的“这”是指（   ）。",
+   "options": {
+    "A": "微博的出现",
+    "B": "互联网技术的进步",
+    "C": "信息发布门槛的进一步降低",
+    "D": "信息生成和传播的即时性进一步加强"
+   },
+   "answer": "A",
+   "analysis": "代词指代要结合前文的完整事件判断。前面围绕微博展开，分别说明发布更容易、传播更及时以及公众参与更方便，后面的“这”承接这些变化，并继续说明其社会作用。因此它概括的是微博出现所带来的整体影响。B把范围扩大到整个互联网技术，C、D各自只涵盖一个方面，A与全文的核心话题最一致。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-009",
+   "no": 9,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "人类文明的未来取决于今天我们如何使用科学，但决定科学如何使用的，往往不是科学家，而是政客，是公众。为了做出正确的决定，一个负责任的公民应该具备一定的科学知识，他们不必成为专家，但至少要了解这个世界正面临的一些基本问题，比如寻找新的能源和食物，环境变化、基因技术的危险。这样，他们才能通过投票保证政府做出明智的决定，保证科学的发展是可持续的，有利于人类的，并且不伤害环境。\n这段文字旨在说明（   ）。",
+   "options": {
+    "A": "人类文明的未来取决于公众的选择",
+    "B": "应提高公众的科学素养以确保未来发展",
+    "C": "世界问题的解决有赖于科学的合理使用",
+    "D": "科学的发展应以不伤害环境为前提"
+   },
+   "answer": "B",
+   "analysis": "文段的论证链条是科学的用途影响未来，公众参与决定用途，而科学知识有助于公众作出合理选择。因此作者提出的实际要求，是提高公众理解科学问题的能力，再通过公共决策促进可持续发展。B同时包含这一做法及其目的。A只概括选择的重要性，C强调科学使用，D只涉及环境要求，都没有抓住公民应具备科学素养这一落点。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-010",
+   "no": 10,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "东方人有东方人的身体和肠胃，在拥抱现代生活方式的同时接受西方快餐，或许会给亚洲人带来意想不到的健康威胁。从90年代开始，美国明尼苏达大学与新加坡国立大学合作，对6万多名新加坡华裔的健康状况进行了长达10 余年的跟踪调查。结果指出，虽然调查对象中较为年轻的人群受教育水平较高，收入更高，更多从事健身运动、较少吸烟，但由于这些人更多食用汉堡薯条等西式快餐，与保持传统东方饮食习惯的人相比，死于心血管病的风险反而要高出许多。\n文段意在说明的是（   ）。",
+   "options": {
+    "A": "东方人过多食用西方快餐，会加大心血管病的风险",
+    "B": "汉堡薯条等西式快餐对心血管健康有害，应减少食用",
+    "C": "东方人的身体和肠胃条件决定了中式食物更适合食用",
+    "D": "饮食习惯具有相当稳定性，随意改变会给健康带来威胁"
+   },
+   "answer": "A",
+   "analysis": "本题采用先提出判断、再用调查支撑的结构。开头把健康风险限定在东方人接受西式快餐这一情境，后面以新加坡华裔的长期观察，说明多吃这类食品与更高的心血管病死亡风险相关。A保留了人群、饮食行为和风险三个关键信息。B没有体现特定人群，C加入了中式食物更合适的判断，D则泛化为任意改变饮食习惯。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-011",
+   "no": 11,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "希特勒之所以只能产生于德国，而不可能产生于英法两国，原因在于英法在经济崛起期历经思想启蒙和精神洗礼的进程，现代文明、民主、自由、公平的思想早已深深地扎根于这两个民族人们的心灵深处。而德国的情形就完全不同了。当英、法、荷兰等国正在经历思想启蒙时，德意志民族依然是在“神圣罗马帝国”的黑暗统治之下，专制主义体制犹如一张大网，将德意志任何灿烂思想的火种扼杀在萌芽状态之中。那个时代的德国人，就其灵性而言，充满了高度的理性和逻辑精神；但就其思想文明程度而言，却又处于极度的愚昧之中。\n这段文字意在表明（   ）。",
+   "options": {
+    "A": "德国和英法两国的文明进程有着显著差异",
+    "B": "英法两国的思想文明程度远远高于德国",
+    "C": "德国思想文明发展与理性、逻辑精神发展极不同步",
+    "D": "思想启蒙和精神洗礼的缺失导致德国产生纳粹主义"
+   },
+   "answer": "D",
+   "analysis": "这段话的核心是解释纳粹主义为何在德国出现。作者先比较德国与英法的思想发展环境，再说明专制压制了启蒙，使德国人的理性能力与现代文明观念未能同步成长。D把缺少启蒙这一原因与纳粹主义产生这一结果连在一起，覆盖了整段的论证目的。A、B只说国家差别，C只概括德国自身的不同步现象，均没有完整呈现因果关系。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-012",
+   "no": 12,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "如果你的血型是AB 型，赶快改变不健康的饮食和生活习惯，加强锻炼吧。根据哈佛公共卫生学院营养学系研究小组最新公布的统计数据，在四种血型的人中，AB 型血的人患心脏病的风险最高。同风险最低的O 型血相比，AB 型血人患心脏病的风险平均高出32%。B 型血和A 型血也要相应高出11%和5%。此外，此项研究还发现，A 型血的人体内可能形成动脉栓塞的低密度脂蛋白胆固醇浓度较高，而AB 型血的人更容易出现炎性反应。而在O 型血人的血液里，有益于血液流动和预防栓塞的成分则比例较高。\n对这段文字理解正确的是（   ）。",
+   "options": {
+    "A": "AB型血人患心脏病的风险比O型血人高出32%",
+    "B": "AB型血的人体内低密度脂蛋白胆固醇浓度最高",
+    "C": "A型血与B型血相比，前者患心脏病的风险更高",
+    "D": "健康的饮食和生活习惯有助于降低患心脏病的风险"
+   },
+   "answer": "D",
+   "analysis": "这道题需区分统计结论的限定与作者给出的建议。开头劝AB型血人调整不良饮食及生活方式、加强运动，可据此推知D符合文段意图。A省去了“平均”这一限定，若要求精确对应题面，其表达不够严谨；B把A型血的胆固醇特征移给AB型，且添加最高之意；C也颠倒了两类血型的风险顺序，因为相对O型，B型增加11%，A型增加5%。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-013",
+   "no": 13,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句填空/衔接",
+   "difficulty": 1,
+   "stem": "叶圣陶、郑振铎等都是江浙人，有着江浙知识分子特有的理性和宽容。他们像朱自清一样，都是新文学的热心鼓吹者，写得一手漂亮的白话散文。他们接受过五四新文化的洗礼，________________，无论对中西之学，都取平和的一视同仁的态度。\n填入横线处最恰当的一句是（   ）。",
+   "options": {
+    "A": "传统文化的根基也很深",
+    "B": "大概都不曾出洋留学",
+    "C": "都有一般自由知识分子那种精英气",
+    "D": "与土地的关系比较密切"
+   },
+   "answer": "A",
+   "analysis": "补句应解释他们为何能够平等对待中西文化。横线前说这些人经历了新文化运动，横线后则同时提到中学和西学，所缺内容应补充另一面的文化基础。A说明其传统文化积累深厚，与前文的新文化经历共同支撑后面的平和态度。是否留学、是否有精英气或是否接近土地，都不能直接补足这一层关系。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-014",
+   "no": 14,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "高校生源争夺战的闹剧说明，生源不足的问题变得越来越严重。虽然高考改革的呼声一浪高过一浪，但是，现行体制下那些取得高分的考生，依然被认为是中国最优秀的一批学生，不论是国内高校，还是国外名校，对他们都极力拉拢。这也从另一个角度说明，中国的基础教育对学生智力的训练仍然是很有价值的，而教育制度真正的危机在高等院校，如果中国的大学依旧无法从根本上改变自己的教育理念，增加大学的魅力，那么在可以预见的未来，生源的危机总有一天会变成大学的生存危机。\n这段文字意在强调（   ）。",
+   "options": {
+    "A": "高校生源争夺战折射我国高等院校生存危机",
+    "B": "中国的高等院校需从根本上改变教育理念以应对生源危机",
+    "C": "中国教育制度真正的危机在高等院校",
+    "D": "高考改革不能解决高校生源不足问题"
+   },
+   "answer": "B",
+   "analysis": "主旨落在结尾针对高校提出的改进方向。文段由争抢生源的现象切入，再指出问题更深地关系到大学自身的教育理念，并以将来可能出现的生存危机强化改革的必要性。B准确呈现了应采取的措施。A把未来风险表述成已经出现的危机，C只指出问题所在而没有包含对策，D也不是文段集中论证的内容。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-015",
+   "no": 15,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "标题与态度",
+   "difficulty": 2,
+   "stem": "在九大行星中，冥王星的轨道最偏，它的体积和质量也是最小的，而且它接受到的太阳光和热量最少，表面最冷，最黑暗。诸多的与众不同，引起天文学家对其身份的疑虑。有人认为，把冥王星和隐藏在太阳系边缘的众多冰冻团划为同一类更为适宜。但前不久国际天文学家联合会投票表明，天文学界丝毫不想因此给冥王星降级。\n请为上段文字起一个标题，最合适的一项是（   ）。",
+   "options": {
+    "A": "冥王星之谜",
+    "B": "冥王星是行星",
+    "C": "冥王星与众不同",
+    "D": "冥王星不能降级"
+   },
+   "answer": "D",
+   "analysis": "标题应概括争论焦点，并体现文段最后的立场。前半部分列举冥王星与其他行星的差异，由此引出是否调整其身份的争议；转折后用投票结果说明文中所述天文学界不愿降级。D围绕身份调整给出明确结论，最能覆盖行文重点。A太宽泛，C只说差异，B虽涉及身份，却未凸显降级与否这一争论。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-016",
+   "no": 16,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多级数列",
+   "difficulty": 2,
+   "stem": "2，3，5，9，16，27，（   ）",
+   "options": {
+    "A": "41",
+    "B": "43",
+    "C": "45",
+    "D": "47"
+   },
+   "answer": "B",
+   "analysis": "本题可以通过连续作差发现层次规律。第一层差值为1、2、4、7、11，继续比较这些差值，得到1、2、3、4，第二层每次增加1。因此第二层接下来应为5，第一层的下一项便是11＋5＝16，原数列待填项为27＋16＝43。43对应B，关键是先还原下一次增量，再回到原数列。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-017",
+   "no": 17,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 2,
+   "stem": "16，12，20，26，（   ），49",
+   "options": {
+    "A": "36",
+    "B": "37",
+    "C": "38",
+    "D": "40"
+   },
+   "answer": "A",
+   "analysis": "这组数可尝试用相邻两项共同生成下一项。检验可得，16的一半加12等于20，12的一半加20等于26，符合“隔一项的前数取半，再加相邻前数”的递推关系。因此待填数为20÷2＋26＝36。再用后面的49核验：26÷2＋36＝49，前后都吻合，所填36对应A。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-018",
+   "no": 18,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 3,
+   "stem": "1，2，3/2，5/6，11/30，（   ）",
+   "options": {
+    "A": "17/90",
+    "B": "23/180",
+    "C": "37/240",
+    "D": "41/330"
+   },
+   "answer": "D",
+   "analysis": "把每一项都写成分数观察：1＝1/1，2＝2/1，后面依次是3/2、5/6、11/30。规律是：下一项的分子＝上一项分子＋分母，下一项的分母＝上一项分子×分母。验证：1/1→(1＋1)/(1×1)＝2/1；2/1→(2＋1)/(2×1)＝3/2；3/2→5/6；5/6→11/30，全部吻合。所以下一项为(11＋30)/(11×30)＝41/330。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-019",
+   "no": 19,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多级数列",
+   "difficulty": 1,
+   "stem": "2，6，12，20，30，（   ）",
+   "options": {
+    "A": "36",
+    "B": "40",
+    "C": "42",
+    "D": "48"
+   },
+   "answer": "C",
+   "analysis": "本题的突破口是相邻项增加的幅度。依次相减，得到4、6、8、10，增量本身构成每次增加2的等差序列，所以下一次应增加12。由此待填项为30＋12＝42，对应C。也可交叉检查：这些数分别等于1×2、2×3、3×4、4×5、5×6，下一项自然是6×7＝42。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-020",
+   "no": 20,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 1,
+   "stem": "-1，3，-3，5，-5，7，（   ）",
+   "options": {
+    "A": "7",
+    "B": "8",
+    "C": "-7",
+    "D": "-8"
+   },
+   "answer": "C",
+   "analysis": "正负号交替出现时，可以把奇数位与偶数位分别考察。奇数位为−1、−3、−5，沿这一支线每次减2；偶数位为3、5、7，沿另一支线每次加2。空缺位于第七项，应接在奇数位的−5之后，因此得到−5−2＝−7。该数既满足奇数位的变化，也保持了全列正负交替的特征。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-021",
+   "no": 21,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "某企业原有职工110 人，其中技术人员是非技术人员的10 倍，今年招聘后，两类人员的人数之比未变，且现有职工中技术人员比非技术人员多153人。问今年新招非技术人员多少人？（   ）",
+   "options": {
+    "A": "7",
+    "B": "8",
+    "C": "9",
+    "D": "10"
+   },
+   "answer": "A",
+   "analysis": "本题可把两类人数按固定比例分成份数。技术人员与非技术人员之比为10∶1，原来总共11份，所以非技术人员有110÷11＝10人。招聘后比例不变，两类人数相差9份，而实际差153人，因此现在非技术人员有153÷9＝17人。前后相减，新增人数是17−10＝7人，对应A。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-022",
+   "no": 22,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "几何问题",
+   "difficulty": 2,
+   "stem": "老王围着边长为50米的正六边形的草地跑步，他从某个角点出发，跑了500米之后，距离出发点多少米？（   ）",
+   "options": {
+    "A": "50√2",
+    "B": "50√3",
+    "C": "25(√2+1)",
+    "D": "50(√3−1)"
+   },
+   "answer": "B",
+   "analysis": "本题先确定终点，再求两顶点间的直线距离。六边形一周长6×50＝300米，跑500米相当于跑完一圈后再经过四条边，终点与起点沿较短方向相隔两条边。这两条边各长50米，夹角为正六边形内角120°，由余弦定理，距离²＝50²＋50²−2×50×50×cos120°＝7500，距离＝50√3米。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-023",
+   "no": 23,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 2,
+   "stem": "某种商品原价25 元，每半天可销售20 个。现知道每降价1 元，半天的销量即增加5 个。某日上午将该商品打八折，下午在上午价格的基础上再打八折出售，问其全天销售额为多少元？（   ）",
+   "options": {
+    "A": "1760",
+    "B": "1940",
+    "C": "2160",
+    "D": "2560"
+   },
+   "answer": "B",
+   "analysis": "销售额要按两个半天各自的售价和销量计算。上午单价为25×0.8＝20元，相对原价少5元，销量为20＋5×5＝45个。下午在20元上继续打折，单价降至16元，比原价少9元，因此销量为20＋9×5＝65个。全天收入为45×20＋65×16＝900＋1040＝1940元。第二次折扣的基准是上午价格。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-024",
+   "no": 24,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 2,
+   "stem": "袋子里有6 个红球和4 个白球，随机取出3 个球，问取出的球中红球不超过一个的概率最接近以下哪个？（   ）",
+   "options": {
+    "A": "0.1",
+    "B": "0.2",
+    "C": "0.3",
+    "D": "0.4"
+   },
+   "answer": "C",
+   "analysis": "求“不超过一个”应把没有红球和恰有一个红球两种情形相加。不放回地从10个球取3个，总组合数为C(10,3)＝120。全白的组合数为C(4,3)＝4；一红两白的组合数为C(6,1)×C(4,2)＝36。因此概率为(4＋36)÷120＝1/3，约0.333，与0.3最接近。两种情形互不重叠，可以直接相加。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-025",
+   "no": 25,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "某商店10月1日开业后，每天的营业额均以100元的速度上涨，已知该月15日这一天的营业额为5000元，问该商店10月份的总营业额为多少元？（   ）",
+   "options": {
+    "A": "163100",
+    "B": "158100",
+    "C": "155000",
+    "D": "150000"
+   },
+   "answer": "B",
+   "analysis": "每日金额按固定差额增加，可以用等差求和。10月有31天，首日比15日早14天，营业额为5000−14×100＝3600元；31日比15日晚16天，营业额为5000＋16×100＝6600元。于是整月营业额为(3600＋6600)×31÷2＝158100元。注意首末两天都要计入，不能把全月按30天处理。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-026",
+   "no": 26,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "两桶完全一样的化学试剂，分别用掉总量的25%和60%后，剩下的两桶分别重80 千克和48.5 千克。\n问桶的重量为多少千克？（   ）",
+   "options": {
+    "A": "10",
+    "B": "12.5",
+    "C": "15",
+    "D": "17.5"
+   },
+   "answer": "B",
+   "analysis": "空桶质量相同，可先相减消去桶重。设每桶最初装有试剂x千克、空桶重b千克，则0.75x＋b＝80，0.40x＋b＝48.5。两式相减得0.35x＝31.5，所以x＝90。代回第一式，b＝80−0.75×90＝12.5千克。百分比减少的是试剂，计算时不能连空桶质量一起按比例扣减。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-027",
+   "no": 27,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 2,
+   "stem": "甲仓库有100 吨的货物要运送到乙仓库，装载或者卸载每吨货物需要耗时6 分钟，货车到达乙仓库后，需要花15分钟进行称重，而汽车每次往返需要2小时。问使用一辆载重15吨的货车可以比载重12吨的货车少用多少时间？（   ）",
+   "options": {
+    "A": "3小时20分钟",
+    "B": "3小时40分钟",
+    "C": "4小时",
+    "D": "4小时30分钟"
+   },
+   "answer": "D",
+   "analysis": "比较总耗时，应先扣除两种方案中相同的装卸时间。100吨货物用15吨车需7批，用12吨车需9批，后者多跑2批；无论怎样分批，总装卸吨数都相同。每增加一批会多一次往返和一次称重，合计120＋15＝135分钟。因此节省时间为2×135＝270分钟，即4小时30分钟。即使最后一趟不返回，两方案的这一扣减也相同。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-028",
+   "no": 28,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 3,
+   "stem": "某商品上周一开始销售，售价为100元/件，商家规定：如日销售量超过100件，则第二天每件提价10%销售；如日销售量不超过50 件，则第二天每件降价10%销售；其他情况价格不变。最终发现，上周该商品共销售了400件。问上周日该商品的价格最高可能是多少元？（   ）",
+   "options": {
+    "A": "99",
+    "B": "100",
+    "C": "110",
+    "D": "121"
+   },
+   "answer": "C",
+   "analysis": "周日价格只由前六天销量决定，关键是限制涨价与降价的次数。涨价对应的日销量至少101件，不变价对应至少51件，降价对应的最低销量可取0。设前六天有r次涨价、d次降价，则最低销量为101r＋51(6−r−d)。若r≥d＋2，必有d≤2，最低销量便至少为406−d≥404，超过全周400件，故r≤d＋1。周日售价为100×1.1^r×0.9^d≤110×0.99^d≤110元。取周一卖101件、周二至周六各51件、周日44件，合计400件，周日恰售110元，所以上限可达到。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-029",
+   "no": 29,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 2,
+   "stem": "上午8点，甲、乙两车同时从A站出发开往1000千米外的B站。甲车初始速度为40千米/时，且在行驶过程中均匀加速，1 小时后速度为42 千米/时；乙车初始速度为50 千米/时，且在行驶过程中均匀减速，1小时后速度为48千米/时。问中午12点前，两车最大距离为多少千米？（   ）",
+   "options": {
+    "A": "8",
+    "B": "12.5",
+    "C": "16",
+    "D": "25"
+   },
+   "answer": "B",
+   "analysis": "车距何时最大，可看两车速度差何时变号。设出发后经过t小时，甲速为40＋2t，乙速为50−2t，乙相对甲的速度为10−4t。该差在t＝2.5时为0，此前车距增加，此后车距缩小。两车在这2.5小时的平均速度分别为42.5和47.5千米/时，因此最大车距为(47.5−42.5)×2.5＝12.5千米。该时刻为10时30分，处于题设范围内。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-030",
+   "no": 30,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 2,
+   "stem": "某个社区老年协会的会员都在象棋、围棋、太极拳、交谊舞和乐器五个兴趣班中报名了至少一项。如果要在老年协会中随机抽取会员进行调查，至少要调查多少个样本才能保证样本中有4 名会员报的兴趣班完全相同？（   ）",
+   "options": {
+    "A": "93",
+    "B": "94",
+    "C": "96",
+    "D": "97"
+   },
+   "answer": "B",
+   "analysis": "本题用抽屉原理，将每一种完整报班组合看成一个类别。五个兴趣班各有报与不报两种选择，但不允许全部不报，因此共有2^5−1＝31类。要避免出现四人同类，每类最多只能安排3名受访者，总计可有31×3＝93人仍未达到要求。再调查1人就必有某类达到4人，所以最少需要94个样本。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-031",
+   "no": 31,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "分组分类",
+   "difficulty": 1,
+   "stem": "把下面的六个图形分成两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是（   ）。",
+   "options": {
+    "A": "①③④，②⑤⑥",
+    "B": "①②⑥，③④⑤",
+    "C": "①④⑤，②③⑥",
+    "D": "①④⑥，②③⑤"
+   },
+   "answer": "D",
+   "analysis": "本题按圆圈相对主体图形的位置归类。可辨认的规律是，一类的圆圈处在图形内部，另一类的圆圈处在图形外部，两类的内外关系不同。第一个、第四个和第六个图形具有前一种特征，其余三个具有后一种特征。按这一标准分成两组，组内特征一致，所得组合与D对应。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/csair/6d264581d539.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "csair-032",
+   "no": 32,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "数量规律",
+   "difficulty": 1,
+   "stem": "请从所给的四个选项中，选择最合适的一个填在问号处，使之呈现一定的规律性。（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "A",
+   "analysis": "本题数直线条数。依次看题干图形：十字由2条直线组成，「工」字3条，第三个图形（一横一竖加两条斜线）4条，「正」字5条，条数逐个加1，问号处应为6条直线。选项中正六边形恰由6条线段组成，其余选项条数不符。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/csair/feb5959075f1.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "csair-033",
+   "no": 33,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 3,
+   "stem": "从所给的四个选项中，选择最合适的一个。（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "D",
+   "analysis": "本题应把黑点与菱形分开，分别跟踪各自的位置。黑点在左侧两列每轮下移一格，在右侧两列每轮上移一格；菱形则按所在行移动，第二行向右一格，第四行向左一格。把这些移动同时作用于前一幅图，再合并各元素的位置，即可预测下一幅。按上述规则继续推进，所得排列对应D，不能只验证其中一种元素。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/csair/248ef887160a.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "csair-034",
+   "no": 34,
+   "module": "判断推理",
+   "type": "类比推理",
+   "point": "逻辑关系",
+   "difficulty": 2,
+   "stem": "烽火台：电报：手机",
+   "options": {
+    "A": "茶壶：水杯：饮水机",
+    "B": "沙漏：机械钟：电子表",
+    "C": "毛笔：铅笔：钢笔",
+    "D": "汽车：火车：渡船"
+   },
+   "answer": "B",
+   "analysis": "本题同时比较工具的共同用途和时代演进关系。题干三项都服务于信息传递，并依照通常的技术发展顺序排列。B中的三项都用于计时，也表现为由早期工具到机械装置、再到电子装置的演进。A虽与饮水有关，却没有对应的技术接替关系；C、D也不能在类别和顺序两个方面同时匹配。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-035",
+   "no": 35,
+   "module": "判断推理",
+   "type": "类比推理",
+   "point": "逻辑关系",
+   "difficulty": 1,
+   "stem": "空气：氧气",
+   "options": {
+    "A": "音乐：图片",
+    "B": "海水：氯化钠",
+    "C": "溶液：音质",
+    "D": "电磁炉：做饭"
+   },
+   "answer": "B",
+   "analysis": "本题考查整体与组成成分的关系。氧气是空气所含的气体成分之一，并不能与空气整体画等号。B中氯化钠是海水所含的物质之一，同样形成整体在前、成分在后的对应。A没有这种组成关系，D体现器具与用途，均不匹配。C现有文字也无法构成清晰的同类关系，B的结构最明确。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-036",
+   "no": 36,
+   "module": "判断推理",
+   "type": "类比推理",
+   "point": "逻辑关系",
+   "difficulty": 1,
+   "stem": "内疚：错误",
+   "options": {
+    "A": "绿色：健康",
+    "B": "死亡：危险",
+    "C": "惊吓：恐惧",
+    "D": "快乐：成功"
+   },
+   "answer": "D",
+   "analysis": "本题要同时核对因果方向和前项的性质。犯错可能使人产生内疚，题干把情绪结果放在前面，把引发情绪的事情放在后面。D中成功可能带来快乐，顺序和情绪属性都相合。B虽然也有原因与后果，但死亡并非情绪体验；C更接近由惊吓引发恐惧，方向与题干不一致；A也不属于事件引发心理感受的关系。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-037",
+   "no": 37,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 2,
+   "stem": "负强化，是指当有机体自发作出某种反应之后，随即排除或避免了某种讨厌刺激或不愉快情境，从而使此类反应在以后的类似情境中发生的概率增加，这种操作即为负强化。\n根据以上定义，下列情境可以用负强化进行解释的是（   ）。",
+   "options": {
+    "A": "小高买了一张2元的彩票，第二天兑奖，中了2000元，以后他几乎天天买彩票",
+    "B": "小周买了200元的彩票，第二天兑奖，一分钱没中，以后他再也不买彩票了",
+    "C": "一位小女孩从来不跟其他小朋友玩，但她喜欢得到老师的表扬，老师决定只有当她和另一个小朋友玩时，才表扬她",
+    "D": "老张正在戒烟，他的妻子和他约定：只要他哪天不抽烟，当天就不用他做家务，一个月后老张成功戒烟了"
+   },
+   "answer": "D",
+   "analysis": "判断负强化，要同时看到撤去令人不快的刺激和鼓励某种行为重复发生。D把不抽烟与免做家务挂钩，以减少一项负担来提高不抽烟的可能性，符合这一机制。A借助中奖带来的收益，C借助表扬，都是增加令人愉快的刺激；B写的是未中奖后减少买彩票，行为变化方向也不相符。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-038",
+   "no": 38,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 2,
+   "stem": "外显记忆，是指过去经验对当前活动的一种有意识的影响。\n根据上述定义，下列属于外显记忆的是（   ）。",
+   "options": {
+    "A": "王小姐回到家才发现手机忘在了办公室",
+    "B": "小明没有骑过三轮车，但一上车就会了",
+    "C": "在练球的时候，小张回忆起上周教练教的方法，很容易就进了球",
+    "D": "刘先生多年没有游泳，但仍能轻松救起落水儿童"
+   },
+   "answer": "C",
+   "analysis": "本题关注是否有意识地提取过去的经验，并让它作用于当前活动。C写明小张先回想起教练上周教的方法，再用这个方法练球进球，「有意识回忆」和「影响当前活动」两点都具备。A只是事后发现手机忘带，没有用过去经验指导当前活动；B是从没骑过三轮车，谈不上过去经验；D是多年前学会的游泳技能自然发挥作用，属于不需要有意回忆的内隐记忆。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-039",
+   "no": 39,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 1,
+   "stem": "他手正犯又称间接实行犯，是指利用他人作为工具作案，其与被利用者不存在共同犯罪。\n根据上述定义，下列不属于他手正犯的是（   ）。",
+   "options": {
+    "A": "李医生欲杀害病人王，将毒针交给不知情的护士刘，刘给王注射后，致王死亡",
+    "B": "越与赵协商趁火打劫，但越仅在望风",
+    "C": "张让15岁的钱某入室盗窃财物，钱某盗得财物一万元",
+    "D": "华某利用邮政工作人员将炸药邮寄给仇敌英某"
+   },
+   "answer": "B",
+   "analysis": "这道题应抓住利用者与执行者之间不存在共同犯罪这一限制，并注意要求选出不属于的情形。B写明双方事先协商实施行为，一人实施、一人望风，是有共同意思并相互分工的情境，违背定义中的限制。不能因为某人只负责望风，就把他视为不知情的工具。因此B可以直接排除在该定义之外。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-040",
+   "no": 40,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "真假推理",
+   "difficulty": 2,
+   "stem": "甲、乙、丙、丁是同班同学。甲说：“我班同学考试都及格了。”乙说：“丁考试没及格。”丙说：\n“我班有人考试没及格。”丁说：“乙考试也没及格。”已知只有一人说假话。请判断下列哪项是真的？",
+   "options": {
+    "A": "说假话的是甲，乙考试没及格",
+    "B": "说假话的是乙，丙考试没及格",
+    "C": "说假话的是丙，丁考试没及格",
+    "D": "说假话的是丁，乙考试没及格"
+   },
+   "answer": "A",
+   "analysis": "先找不能同时为真或同时为假的两句话。甲称全班及格，丙称存在不及格者，二者构成矛盾，必有一句是假话。既然总共只允许一句假话，乙和丁就都必须说真话，由此可知丁未及格、乙也未及格。于是丙的存在判断成立，甲的全称判断不成立，唯一说假话者是甲，且乙没有及格，与A相符。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-041",
+   "no": 41,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "如果要安排所有专家参加座谈会，必须定在周六或周日。由于某些专家周日另有安排，所以，要保证所有专家都来参加座谈会，座谈会就必须在周六举行。\n以下哪项中的推理形式与上文中的最相似？（   ）",
+   "options": {
+    "A": "如果演员在演唱会上发挥得好，必须在演唱前喝菊花茶和冰糖水。由于某些演员在演唱前没喝冰糖水，所以，这些演员在演唱会上肯定发挥不好",
+    "B": "如果运动员在大赛前有胆怯心理，比赛中即使不受伤，也不会取得好成绩。由于教练能想办法使运动员克服胆怯心理，所以他们有时能带伤取得好成绩",
+    "C": "要让想参观的人都能看上展览，就必须延长每日的开放时间或者延长展出的日期。由于每日的开放时间已经足够长了，所以，要保证想参观的人都能看上展览，就必须延长展出日期",
+    "D": "若要增加电影院的门票收入，必须提高票价或者增加观众的座位。由于增加座位不是即刻能做到的，而提高票价又会失去很多观众，所以，电影院的收入可能会减少"
+   },
+   "answer": "C",
+   "analysis": "本题比较推理形式。题干结构是：要实现P，必须Q或R；R不行，所以要实现P必须Q。C与之一致：要让所有人看上展览，必须延长每日开放时间或延长展期；每日开放时间已不能再延长，所以必须延长展期。A由「没喝冰糖水」推出「发挥不好」，是由否定必要条件得出否定结论；B讨论的是克服胆怯后的结果，结构不同；D虽然也列了两个办法，但两个办法都被否定后得出「收入可能减少」，与题干「排除一个、必须选另一个」不同。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-042",
+   "no": 42,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 1,
+   "stem": "张教授是学术道德和学术诚信委员会委员，所以网上批评他学术不端行为的帖子不可能是真的。\n以下哪项如果为真，上述推断才是必然可靠的？（   ）",
+   "options": {
+    "A": "该委员会的委员在入选之前都经过严格审查",
+    "B": "网络上的言论是不可靠的，且批评的帖子没有署真名",
+    "C": "该委员会的委员从来没有人被指责有学术不端行为",
+    "D": "凡是学术道德和学术诚信委员会的委员都不会有学术不端行为"
+   },
+   "answer": "D",
+   "analysis": "要让结论必然成立，必须补上身份与行为之间的确定联系。现有信息只说明张教授具有委员身份，尚不能保证他从未出现学术不端。D提供“委员→没有学术不端”的普遍规则，与张教授的身份结合，便可推出相应否定结论。审查严格不等于绝无问题，网络言论也不能一概视为虚假，未被指责更不能证明行为不存在。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-043",
+   "no": 43,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "有些想从事行政管理工作的大学生报考了公务员，所有艺术专业的大学生都不想从事行政管理工作。\n据此，可以推出（   ）。",
+   "options": {
+    "A": "有些艺术专业的大学生没有报考公务员",
+    "B": "有些艺术专业的大学生报考了公务员",
+    "C": "所有艺术专业的大学生都没有报考公务员",
+    "D": "有些报考了公务员的不是艺术专业的大学生"
+   },
+   "answer": "D",
+   "analysis": "可以把两个前提通过从业意愿连接。第一句保证至少有一名报考者想做行政管理工作；第二句给出“艺术专业→不想做行政管理”，其逆否形式为“想做行政管理→非艺术专业”。把这条规则应用到前述报考者，就得到至少有一名报考者不是艺术专业，正好对应D。其他艺术专业学生报考与否，题面并没有给出确定信息。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-044",
+   "no": 44,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "分析推理",
+   "difficulty": 2,
+   "stem": "路边有四种不同的树排成一行，已知：松树与柏树相邻，杨树与柏树不相邻，杨树与梧桐树不相邻。\n由此可以推出，与梧桐树相邻的是（   ）。",
+   "options": {
+    "A": "松树",
+    "B": "柏树",
+    "C": "可能是杨树",
+    "D": "可能是松树"
+   },
+   "answer": "B",
+   "analysis": "本题从邻接限制最多的杨树入手。杨树不能挨着柏树，也不能挨着梧桐，所以它唯一可能的邻居是松树，且必须位于一端。松树还需与柏树相邻，因此从这一端开始的次序只能是杨树、松树、柏树、梧桐树，反向排列也一样。两种方向下，梧桐都处在另一端，其邻居均为柏树，故可确定B。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-045",
+   "no": 45,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "某公司董事会决定扩容，准备在A、B、C、D、E 中选择两人进入。经过调查研究，确定了以下意见：\n（1）如果选择了A，那么就要选择E\n（2）B与C不能同时入选\n（3）如果选了D，那么就得选C\n（4）B是一定要选进董事会\n根据以上意见，哪两人该进入董事会？（   ）",
+   "options": {
+    "A": "C、B",
+    "B": "A、B",
+    "C": "B、E",
+    "D": "B、D"
+   },
+   "answer": "C",
+   "analysis": "本题从确定条件入手。由（4）B一定入选；结合（2）B与C不能同时入选，C不入选；由（3）「选D就得选C」，C不选则D也不选。剩下A和E竞争最后一个名额：若选A，由（1）还必须选E，人数变成三人，超过两人，所以A不选，最后一个名额只能给E。入选的是B和E，对应选项C。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-046",
+   "no": 46,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2018年，W市一、二、三级公路占公路总里程的比重约为（   ）。",
+   "options": {
+    "A": "13.1%",
+    "B": "16.9%",
+    "C": "19.4%",
+    "D": "22.6%"
+   },
+   "answer": "B",
+   "analysis": "本题求指定等级公路在全部公路中的占比。资料给出一级公路552公里，二、三级合计1919公里，所以所求部分量为552＋1919＝2471公里；整体量为14613公里。代入得到2471÷14613×100%≈16.91%，与B最接近。365公里高速公路没有列入本题要求的三个等级，不能额外加进分子。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m0"
+  },
+  {
+   "id": "csair-047",
+   "no": 47,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2018年，以下各项中增长最多的是（   ）。",
+   "options": {
+    "A": "W市城镇居民人均可支配收入",
+    "B": "W市城镇居民人均消费支出",
+    "C": "W市农村居民人均可支配收入",
+    "D": "W市农村居民人均消费支出"
+   },
+   "answer": "A",
+   "analysis": "比较增长最多，应算增加的金额而非只比百分比。按增长量＝本期数×增速÷(1＋增速)，利用资料中的金额和对应增速，A为56097×0.082÷1.082≈4251元，B为36709×0.09÷1.09≈3031元，C为27478×0.092÷1.092≈2315元，D为19568×0.077÷1.077≈1399元。四项的近似值相差数百元以上，取整不影响大小关系，A最大。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m0"
+  },
+  {
+   "id": "csair-048",
+   "no": 48,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "2017年，W市港口货物吞吐量约为（   ）万吨。",
+   "options": {
+    "A": "6998",
+    "B": "7650",
+    "C": "8329",
+    "D": "8926"
+   },
+   "answer": "D",
+   "analysis": "本题是由本年数据还原上一年数值。资料末尾给出2018年港口吞吐量为8239万吨，比上一年减少7.7%，所以本年相当于上年的92.3%。设2017年为x万吨，有0.923x＝8239，解得x＝8239÷0.923≈8926万吨，对应D。下降情形的基期量大于现期量，也可以用来检查计算方向是否正确。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m0"
+  },
+  {
+   "id": "csair-049",
+   "no": 49,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2018年，W市汽车保有量占机动车保有量的比重与上年同期相比约上升了（   ）。",
+   "options": {
+    "A": "2.4个百分点",
+    "B": "3.6个百分点",
+    "C": "4.5个百分点",
+    "D": "5.5个百分点"
+   },
+   "answer": "C",
+   "analysis": "比重上升多少个百分点，需把两年的占比相减。资料中2018年汽车为218.5万辆、机动车为244.1万辆，两者增速分别为10.1%和4.6%。本年占比为218.5÷244.1；上年占比为(218.5÷1.101)÷(244.1÷1.046)。相减并整理为(218.5÷244.1)×(0.101−0.046)÷1.101≈0.0447，即约4.47个百分点，最接近C。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m0"
+  },
+  {
+   "id": "csair-050",
+   "no": 50,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "根据材料，以下说法正确的是（   ）。",
+   "options": {
+    "A": "2018年，W市高速公路占公路总里程的比重超过两成",
+    "B": "2018年，W市公路和水路旅客周转量变化幅度高于港口货物吞吐量",
+    "C": "2018年，W市平均每辆公共汽（电）车营运车辆载客量约为10万人次",
+    "D": "2018年，W市每户城镇居民家用汽车拥有量低于农村居民的1.5倍"
+   },
+   "answer": "C",
+   "analysis": "综合判断要逐项核对指标与单位。A用高速公路365公里除以总里程14613公里，约为2.5%，未达20%；B比较变化幅度，应取下降率的绝对值，6.9%小于7.7%。C用全年载客量3.73亿人次除以3812辆，约为9.78万人次/辆，可近似为10万人次。D的城乡汽车拥有量都是每百户口径，倍数为58.4÷34.1≈1.71，大于1.5。因此只有C符合资料。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m0"
+  },
+  {
+   "id": "csair-051",
+   "no": 51,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "平均数与倍数",
+   "difficulty": 2,
+   "stem": "2016~2020年，全球医药研发外包市场规模约是2011~2015年的多少倍？（   ）",
+   "options": {
+    "A": "1.5",
+    "B": "1.7",
+    "C": "1.9",
+    "D": "2.1"
+   },
+   "answer": "B",
+   "analysis": "本题比较两个五年区间的累计规模，要先分别求和再相除。全球市场以亿美元计，后五年合计为389＋431＋479＋540＋605＝2444，前五年合计为236＋259＋286＋317＋351＝1449。两者之比为2444÷1449≈1.687，保留一位小数约为1.7倍，不能用两个区间的末年数值直接相比。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m1"
+  },
+  {
+   "id": "csair-052",
+   "no": 52,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 3,
+   "stem": "2016~2020 年中国临床前医药研发外包市场规模增速最快的一年，当年全球医药研发外包市场同比增长率在以下哪个范围内？（   ）",
+   "options": {
+    "A": "不到10%",
+    "B": "10%~11%之间",
+    "C": "11%~12%之间",
+    "D": "12%以上"
+   },
+   "answer": "B",
+   "analysis": "本题须先比较中国临床前市场的增速，再计算相应年份的全球增速。2015—2020年中国临床前规模依次为164、198、229、258、286、321亿元，故2016—2020年的增速约为20.7%、15.7%、12.7%、10.9%、12.2%，最快的是2016年。全球2015、2016年规模为351、389亿美元，对应增速为（389－351）÷351≈10.8%，落在10%至11%之间。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m1"
+  },
+  {
+   "id": "csair-053",
+   "no": 53,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2020年全年人民币平均汇率为1 美元兑6.8974元人民币，按此汇率计算，当年中国医药研发外包市场规模约占全球总规模的（   ）。",
+   "options": {
+    "A": "13%",
+    "B": "18%",
+    "C": "23%",
+    "D": "28%"
+   },
+   "answer": "C",
+   "analysis": "本题求中国市场在全球市场中的份额，计算前须统一货币单位。2020年中国临床试验、临床前两部分分别为629和321亿元，合计950亿元；全球规模为605亿美元。把汇率6.8974近似为6.9，全球折合人民币约605×6.9＝4174.5亿元，所求份额约950÷4174.5≈22.8%。汇率取近似值的误差很小，不影响选择23%。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m1"
+  },
+  {
+   "id": "csair-054",
+   "no": 54,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2020 年中国医药研发外包市场中，临床试验医药研发外包的比重约比2011 年增长了多少个百分点？\n（   ）",
+   "options": {
+    "A": "10",
+    "B": "15",
+    "C": "20",
+    "D": "25"
+   },
+   "answer": "A",
+   "analysis": "本题考查两期占比相差多少，应将两个百分数直接相减。2020年临床试验规模为629亿元，临床前为321亿元，因此当年临床试验份额为629÷（629＋321）≈66.2%。2011年对应份额约为56%，两期相差约66.2%－56%＝10.2个百分点，最接近10个百分点。注意这里求占比之差，不是占比的相对增幅。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m1"
+  },
+  {
+   "id": "csair-055",
+   "no": 55,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "关于2011~2020年全球及中国医药研发外包市场规模，能够从上述资料中推出的是（   ）。",
+   "options": {
+    "A": "中国临床试验和临床前市场规模差值最大的是2019年",
+    "B": "2013~2016年，中国临床前市场总规模超过600亿元",
+    "C": "2017年中国市场中，临床试验市场占比超过六成",
+    "D": "2012~2015年，全球市场同比增量逐年递增"
+   },
+   "answer": "D",
+   "analysis": "本题可用相邻年份相减，核实全球市场的年度增量。2011—2015年全球规模为236、259、286、317、351亿美元，因此2012—2015年的增量依次是23、27、31、34亿美元，确实逐年扩大，D成立。另有2019年中国两类市场之差519－286＝233亿元，小于2020年的629－321＝308亿元，A不成立；B所列四年之和为100＋128＋164＋198＝590亿元，也未超过600亿元。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m1"
+  },
+  {
+   "id": "csair-056",
+   "no": 56,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2019 年1~8 月，规模以上工业企业中私营企业实现利润总额同比增量与外商及港澳台商投资企业相差约（   ）亿元。",
+   "options": {
+    "A": "75",
+    "B": "120",
+    "C": "750",
+    "D": "1293"
+   },
+   "answer": "D",
+   "analysis": "本题比较两类企业利润的同比增量，要保留下降对应的负号。材料给出私营企业利润11303.4亿元、增速6.5%，增量为11303.4×6.5%÷1.065≈689.9亿元；外商及港澳台商投资企业利润9789.6亿元、降幅5.8%，增量为－9789.6×5.8%÷0.942≈－602.8亿元。两项相差689.9－（－602.8）≈1292.7亿元，约为1293亿元。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m2"
+  },
+  {
+   "id": "csair-057",
+   "no": 57,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "2019年1~8月，材料已知的工业大类行业中利润总额同比增长最快的是（   ）。",
+   "options": {
+    "A": "电气机械和器材制造业",
+    "B": "石油、煤炭及其他燃料加工业",
+    "C": "专用设备制造业",
+    "D": "黑色金属冶炼和压延加工业"
+   },
+   "answer": "A",
+   "analysis": "本题直接比较资料列出的同比增长率，无须计算利润绝对额。电气机械和器材制造业为15.8%，专用设备制造业为13.3%；另外两项分别下降53.1%和31.3%，增长率均为负数。15.8%高于13.3%，也高于所有负增长率，因此A对应行业增长最快。降幅数值大不代表增长快。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m2"
+  },
+  {
+   "id": "csair-058",
+   "no": 58,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2018年1~8月，全国规模以上工业企业实现营业收入利润率约为（   ）。",
+   "options": {
+    "A": "5.19%",
+    "B": "5.47%",
+    "C": "6.26%",
+    "D": "6.96%"
+   },
+   "answer": "C",
+   "analysis": "本题求上一年的利润与收入之比，需分别还原基期数据。表中2019年同期利润为40163.5亿元、同比下降1.7%，收入为683898.9亿元、同比增长4.7%。故2018年利润率＝（40163.5÷0.983）÷（683898.9÷1.047）＝40163.5÷683898.9×1.047÷0.983≈6.255%，与6.26%一致。不能直接用2019年的利润除以收入。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m2"
+  },
+  {
+   "id": "csair-059",
+   "no": 59,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "平均数与倍数",
+   "difficulty": 2,
+   "stem": "2018年1~8月，电力、热力、燃气及水生产和供应业月均营业成本约是多少亿元？（   ）",
+   "options": {
+    "A": "4527",
+    "B": "4137",
+    "C": "5237",
+    "D": "6297"
+   },
+   "answer": "C",
+   "analysis": "本题先还原2018年同期营业成本，再求八个月的平均值。表中该行业2019年1—8月成本为44578.6亿元，比上年同期增长6.4%，所以2018年同期成本为44578.6÷1.064亿元。月均值为44578.6÷1.064÷8＝44578.6÷8.512≈5237.1亿元，对应5237亿元。统计区间是八个月，不能按全年十二个月平均。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m2"
+  },
+  {
+   "id": "csair-060",
+   "no": 60,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "根据材料，关于规模以上工业企业以下说法正确的是（   ）。",
+   "options": {
+    "A": "2019年1~8月，私营企业营业收入利润率与去年同期相比有所上升",
+    "B": "2019年1~8月，外商及港澳台商投资企业实现营业利润率约为7.7%",
+    "C": "2018年8月，制造业营业成本约为487663亿元",
+    "D": "2019年1~8月，黑色金属冶炼和压延加工业利润总额同比降幅高出汽车制造业12.3个百分点"
+   },
+   "answer": "D",
+   "analysis": "本题结合增速、利润率及统计区间辨别表述。私营企业利润增速6.5%小于收入增速7.6%，利润与收入之比应下降，排除A。外商及港澳台商投资企业按利润总额与收入计算，为9789.6÷150224.1≈6.52%，不支持B。资料只有1—8月累计数据，无法求出8月单月成本，排除C。黑色金属行业和汽车行业的降幅相差31.3－19.0＝12.3个百分点，D成立。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m2"
+  },
+  {
+   "id": "csair-061",
+   "no": 61,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "Lonan Imports will work _______ with any distributor fulfilling a customer request.",
+   "options": {
+    "A": "directs",
+    "B": "directly",
+    "C": "directed",
+    "D": "directness"
+   },
+   "answer": "B",
+   "analysis": "本题从空格在句中的作用判断词性。will work 已构成谓语，空格用于说明合作的方式，需要副词 directly，表示直接开展合作。directs 是动词的第三人称单数形式，directed 是过去式或过去分词，directness 则表示直接这一性质，均不能承担这里的方式状语功能。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-062",
+   "no": 62,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "As a special _______, we will give current members one free month of membership when one of their friends purchase a one-year membership.",
+   "options": {
+    "A": "retail",
+    "B": "interest",
+    "C": "incentive",
+    "D": "appearance"
+   },
+   "answer": "C",
+   "analysis": "本题依据赠送会员时长的目的辨析名词。会员介绍朋友购买一年服务，自己便获赠一个月，这是一项用于鼓励推荐行为的奖励，incentive 正好表示激励措施。retail 指零售，interest 可指兴趣或利息，appearance 指外观或出现，都不能准确概括这种促销安排。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-063",
+   "no": 63,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "Today, Whichner Industries announce that it _______ opening an office in Kuala Lumpur to coordinate its oversea operations.",
+   "options": {
+    "A": "will be",
+    "B": "is being",
+    "C": "be",
+    "D": "been"
+   },
+   "answer": "A",
+   "analysis": "本题结合宣布设立新办公室的语境检查谓语结构。opening 前接 will be，组成将来进行时，可表达已经安排的未来行动。若接 is being，就会形成 is being opening，不能构成此处所需的主动谓语；be 和 been 单独放在 it 后也缺少必要的限定形式或助动词。因此只有A同时满足结构和语义要求。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-064",
+   "no": 64,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "Today Tenopy Tech announced its plans _______ with Shaffly Energy Systems to manufacture solar in Quite and Caracas.",
+   "options": {
+    "A": "will partner",
+    "B": "is partnered",
+    "C": "be partnering",
+    "D": "to partner"
+   },
+   "answer": "D",
+   "analysis": "本题要辨认名词 plans 后的修饰结构。主句已有 announced 作谓语，空格所在部分补充说明计划的具体内容，应使用不定式 to partner，意为计划与另一家公司合作。A、B都是限定谓语形式，不能直接接在 plans 后；C缺少能使结构成立的成分。这里的 plans 是名词，不能仅套用动词 plan 的用法解释。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-065",
+   "no": 65,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The Estes Museum explores the life and work of artist Mariella Estes and is located just _______ of Valparaiso, Child.",
+   "options": {
+    "A": "next",
+    "B": "beyond",
+    "C": "through",
+    "D": "outside"
+   },
+   "answer": "D",
+   "analysis": "本题根据空格后的 of 判断方位表达。outside of 可以引出某地的外部区域，just 进一步表示距离很近，合起来说明博物馆位于该城市外围。next 若表示邻近通常需要接 to，beyond 和 through 也不能与这里的 of 组成合适结构，因此D最符合现有句子。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-066",
+   "no": 66,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The lecture which lasted about three hours was so _______ that the audience couldn’t help yawning.",
+   "options": {
+    "A": "tedious",
+    "B": "bored",
+    "C": "clumsy",
+    "D": "tired"
+   },
+   "answer": "A",
+   "analysis": "本题用听众的反应反推演讲的特点。听众不断打哈欠，说明持续三小时的演讲令人厌烦，tedious 能描述这种冗长乏味的事物。bored 和 tired 主要表达感受者的无聊或疲倦，不能恰当地说明演讲本身的性质；clumsy 强调动作笨拙，与注意力难以维持无关。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-067",
+   "no": 67,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "A 20 percent increase in revenue makes this the _______ year yet for the Sorvine hotel.",
+   "options": {
+    "A": "more profitable",
+    "B": "most profitable",
+    "C": "profiting",
+    "D": "profitably"
+   },
+   "answer": "B",
+   "analysis": "本题的线索是 the 与表示截至目前的 yet，比较范围包含酒店以往各年，因而应使用最高级。most profitable 可修饰 year，表达迄今盈利情况最好的一年。more profitable 只是比较级，未体现整个范围内的最高程度；profiting 和副词 profitably 也不适合作这里的定语。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-068",
+   "no": 68,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "It is not so much the language _______ the cultural background that makes the book difficult to understand.",
+   "options": {
+    "A": "but",
+    "B": "nor",
+    "C": "as",
+    "D": "like"
+   },
+   "answer": "C",
+   "analysis": "本题识别 not so much A as B 这一比较结构，重点在于突出B而弱化A。前面已经出现 not so much，空格便应由 as 与之呼应。代入后强调文化背景才是理解困难的主要原因，语言因素相对次要。外围的 It is…that 是强调结构，并不改变空格处的固定用法。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-069",
+   "no": 69,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "Modern society produces tons of _______ unwanted useless, waste material every day.",
+   "options": {
+    "A": "previously",
+    "B": "recently",
+    "C": "apparently",
+    "D": "appropriately"
+   },
+   "answer": "C",
+   "analysis": "本题需根据废弃物的描述选择合适的副词。unwanted、useless 都在说明材料不再有用，apparently 可表达这些东西在外观或表面上显得无用，语义连贯。previously 突出过去，recently 突出近期，句中并无相应的时间对照；appropriately 表示恰当地，也不符合对废弃物状态的判断。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-071",
+   "no": 71,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The British government often says that furnishing children with _______ to the information superhighway is a top priority.",
+   "options": {
+    "A": "procedure",
+    "B": "protection",
+    "C": "allowance",
+    "D": "access"
+   },
+   "answer": "D",
+   "analysis": "本题考查 access to 与 furnish somebody with something 的结合。信息高速公路指网络信息环境，政府要为儿童提供的是使用、接入它的机会，因此 with 后应填 access。procedure 表示程序，protection 表示保护，allowance 表示津贴或许可额度，都不符合向儿童提供网络使用条件的含义。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-072",
+   "no": 72,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "How close parents are to their children _______ a strong influence on the character of the children.",
+   "options": {
+    "A": "have",
+    "B": "has",
+    "C": "having",
+    "D": "to have"
+   },
+   "answer": "B",
+   "analysis": "本题须先找出主语的完整范围。How close parents are to their children 整体是一个主语从句，表示亲子关系的亲密程度；不能把从句内部的 parents 当作主句主语。单个主语从句在此按单数处理，因此谓语用 has。having 和 to have 都不是能独立支撑这个主句的限定谓语形式。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-073",
+   "no": 73,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "He was such a _______ speaker that he held our attention every minute of the three-hour lecture.",
+   "options": {
+    "A": "specific",
+    "B": "dynamic",
+    "C": "heroic",
+    "D": "diplomatic"
+   },
+   "answer": "B",
+   "analysis": "本题利用结果从句描写演讲者的风格。听众在长达三小时的演讲中始终专注，说明演讲者富有活力且能感染听众，dynamic 最能体现这一点。specific 强调具体或特定，heroic 强调英雄气概，diplomatic 强调外交技巧或圆融，都不能直接解释持续吸引注意力的原因。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-074",
+   "no": 74,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "Once a picture is proved to be a forgery, it becomes quite _______.",
+   "options": {
+    "A": "invaluable",
+    "B": "priceless",
+    "C": "unworthy",
+    "D": "worthless"
+   },
+   "answer": "D",
+   "analysis": "本题抓住 forgery 所表示的伪作身份判断价值变化。作品一旦被证实是假货，其价值便会大幅丧失，worthless 表示没有价值，符合句意。invaluable 虽有否定形式的前缀，实际含义却是极其宝贵；priceless 也表示价值极高。unworthy 侧重不配或不值得尊重，与这里的经济价值判断不同。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-075",
+   "no": 75,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "You need to find reliable information to make _______ investment choices.",
+   "options": {
+    "A": "sensitive",
+    "B": "sure",
+    "C": "steady",
+    "D": "sound"
+   },
+   "answer": "D",
+   "analysis": "本题结合可靠信息对决策的作用辨析形容词。充分的信息能支持合理、审慎的投资判断，sound 修饰 choices 时表示有根据、稳妥。sensitive 侧重敏感，sure 侧重确信，steady 侧重稳定，均不如 sound 符合决策语境。不能套用 sound 在描写睡眠时表示酣畅的另一种含义。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "csair-076",
+   "no": 76,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "",
+   "options": {
+    "A": "Some",
+    "B": "Most",
+    "C": "Few",
+    "D": "All"
+   },
+   "answer": "C",
+   "analysis": "本题要把开篇的导航工具普及与随后出现的 without 联系起来。手机能提供定位和地图，人们通常会带它进入野外，因此不携带手机就直接进树林的人应当很少。few 带有数量很少的否定意味，最符合这种习惯；some、most、all 都不能准确表现对手机导航的普遍依赖。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-077",
+   "no": 77,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "put",
+    "B": "take",
+    "C": "run",
+    "D": "come"
+   },
+   "answer": "C",
+   "analysis": "本题由 batteries 判断手机运转所依赖的能源。run on 后接能源或燃料，可以说明设备靠什么维持工作，因此 phones run on batteries 表示手机依靠电池供电，也自然引出后文电池耗尽的风险。put on、take on、come on 虽各有常见用法，却不能在这里准确表达供能关系。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-078",
+   "no": 78,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "Since",
+    "B": "If",
+    "C": "Though",
+    "D": "Until"
+   },
+   "answer": "B",
+   "analysis": "本题判断后续导航建议适用于什么条件。文意是在没有手机或指南针、无法辨别方向时，可以采用下面介绍的办法，前半句是在设定情形，因此用 if 引导条件。since 偏向原因或时间起点，though 表示让步，until 表示时间界限，都不能准确连接这种条件与应对办法的关系。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-079",
+   "no": 79,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "",
+   "options": {
+    "A": "formally",
+    "B": "relatively",
+    "C": "gradually",
+    "D": "literally"
+   },
+   "answer": "D",
+   "analysis": "本题注意 find north 同时可能表示辨认方位或泛指找到方向。这里讨论的是野外迷路且缺少导航工具，确实无法判断北方，因此 literally 用来强调所说的就是字面上的方位困难。formally 表示正式地，relatively 表示相对地，gradually 表示逐渐地，都不能承担这种强调作用。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-080",
+   "no": 80,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "back",
+    "B": "next",
+    "C": "around",
+    "D": "away"
+   },
+   "answer": "A",
+   "analysis": "本题根据迷路者的行动目标选择方向副词。前文设定的是身处野外、找不到方位，导航技巧的目的便是让人重新回到有居民和社会设施的区域，所以应当表达返回，back 与后面的 to 相配。next 强调接下来，around 强调周围，away 强调离开，均不能准确说明这里的返回目标。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-081",
+   "no": 81,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "",
+   "options": {
+    "A": "onto",
+    "B": "off",
+    "C": "across",
+    "D": "alone"
+   },
+   "answer": "B",
+   "analysis": "本题需将 trail 与迷路的背景相联系。发现自己已经离开步道，才需要借助地势和水源重新判断去向，因此 off 最合适，well 在这里加强偏离程度。onto 表示移到某物上，across 表示横越，均不强调脱离路线；alone 也不能直接与后面的 a trail 构成所需的方位结构。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-082",
+   "no": 82,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "unattractive",
+    "B": "uncrowded",
+    "C": "unchanged",
+    "D": "unfamiliar"
+   },
+   "answer": "D",
+   "analysis": "本题抓住 but 所提示的语义转折。前半句说明人已远离步道，后半句则补充所在区域并非彻底陌生，unfamiliar 放在 not completely 后，恰好保留部分熟悉的可能。其他形容词分别涉及吸引力、人流多少或是否改变，不能与偏离路线形成这里所需的转折。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-083",
+   "no": 83,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "site",
+    "B": "point",
+    "C": "way",
+    "D": "place"
+   },
+   "answer": "C",
+   "analysis": "本题根据 downhill 确定空格应表示方向。迷路者首先要判断朝哪里走地势会降低，which way 可以直接询问哪个方向，与后文下坡寻找水源的建议相吻合。site 和 place 偏重具体地点，point 偏重点位，均不如 way 能自然表达行进方向。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-084",
+   "no": 84,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "So",
+    "B": "Yet",
+    "C": "Instead",
+    "D": "Besides"
+   },
+   "answer": "A",
+   "analysis": "本题梳理居住规律与行动建议之间的联系。前文指出人群多居于山谷并依赖淡水，于是可以推出往低处、沿水源寻找人烟的办法，so 正好引出这一推论。yet 表示转折，instead 表示替代，besides 表示补充，它们都不能体现前一个事实为后一个建议提供理由的关系。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-085",
+   "no": 85,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "immediately",
+    "B": "intentionally",
+    "C": "unexpectedly",
+    "D": "eventually"
+   },
+   "answer": "D",
+   "analysis": "本题根据寻找过程选择时间意义合适的副词。沿着下坡方向和水流持续前进，要经过一段路程才有望发现居民活动痕迹，eventually 表示最终达到这一结果。immediately 过分强调立刻，intentionally 强调有意为之，unexpectedly 强调出乎预料，均不符合按上述方法逐步寻找的语境。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-086",
+   "no": 86,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "",
+   "options": {
+    "A": "surprised",
+    "B": "annoyed",
+    "C": "frightened",
+    "D": "confused"
+   },
+   "answer": "A",
+   "analysis": "本题的线索是 how quickly 对恢复方向感速度的强调。辨认出熟悉而有特征的树木或岩石，可能比预想中更快地帮助定位，因此人的反应是惊讶，surprised 最合适。annoyed、frightened、confused 分别侧重恼怒、恐惧和困惑，难以解释发现熟悉标志后迅速找回方位的反应。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-087",
+   "no": 87,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "problem",
+    "B": "option",
+    "C": "view",
+    "D": "result"
+   },
+   "answer": "B",
+   "analysis": "本题由冒号后的具体行动判断概括词。爬到高处寻找住人迹象，是继沿地势、水源寻路之后的另一种可选办法，故 another 后用 option。problem 会把建议说成问题，view 偏向观点或景观，result 偏向结果，都不能恰当地概括后面提出的新方案。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-088",
+   "no": 88,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "",
+   "options": {
+    "A": "Above all",
+    "B": "In contrast",
+    "C": "On average",
+    "D": "For example"
+   },
+   "answer": "D",
+   "analysis": "本题判断一般建议与具体说明的衔接。前文提出登高观察人类居住迹象，后文进一步说明可以辨认道路造成的林木间隙，这是对观察办法的举例，for example 因而合适。above all 强调首要性，in contrast 需要对照，on average 需要平均量，都与这一说明关系不符。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-089",
+   "no": 89,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "bridge",
+    "B": "avoid",
+    "C": "spot",
+    "D": "separate"
+   },
+   "answer": "C",
+   "analysis": "本题根据登高观察的目的选择动词。道路和轨道可能使连续的树林出现空隙，人在高处应当能够辨认这些线索，spot 用作动词时正有发现、看出的意思。bridge 偏向跨越或弥合，avoid 表示避开，separate 表示分隔，都不能准确表达寻找并看到空隙的过程。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-090",
+   "no": 90,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "from",
+    "B": "through",
+    "C": "beyond",
+    "D": "under"
+   },
+   "answer": "B",
+   "analysis": "本题依据人工道路与树林的位置关系选介词。人们在森林内部开辟道路，道路从林中穿行，因此用 through 表示从内部穿过的路线。from 强调来源，beyond 强调超出范围，under 强调位于下方，都不能准确说明道路贯穿林区、造成林木间隙的情形。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-091",
+   "no": 91,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "",
+   "options": {
+    "A": "posts",
+    "B": "links",
+    "C": "shades",
+    "D": "breaks"
+   },
+   "answer": "D",
+   "analysis": "本题通过 these 追溯前文所指。刚刚提到道路等造成的树木空隙，breaks 可表示连续事物中的缺口，与前面的 gaps 对应，朝这些缺口走才可能接近道路。posts、links、shades 分别偏向柱杆、联系和阴影，均不是这里承接的观察对象。此处无需把空隙理解成道路交叉口。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-092",
+   "no": 92,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "artificial",
+    "B": "mysterious",
+    "C": "hidden",
+    "D": "limited"
+   },
+   "answer": "A",
+   "analysis": "本题利用后面列出的火光和街灯确定光源性质。全文目标是寻找有人活动的地点，这些灯火在语境中都可能由人产生，因此 artificial 能概括人工光源这一共同点。mysterious 强调神秘，hidden 强调隐蔽，limited 强调有限，均不能解释为何要朝这些光亮寻找人烟。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-093",
+   "no": 93,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "Finally",
+    "B": "Consequently",
+    "C": "Incidentally",
+    "D": "Generally"
+   },
+   "answer": "A",
+   "analysis": "本题需要看全文提出寻路建议的次序。前面已经讲了顺地势、观察熟悉景物和登高寻找灯火，接着再介绍辨认人为痕迹，是最后补充的一项办法，因此 finally 最自然。consequently 需要因果推导，incidentally 偏向顺便插话，generally 表示一般情况，都不如表示顺序收束的词贴切。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-094",
+   "no": 94,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "memories",
+    "B": "marks",
+    "C": "notes",
+    "D": "belongings"
+   },
+   "answer": "B",
+   "analysis": "本题由后文列举的路标和轮胎印概括空格含义。它们都是人们在环境中留下、可以被观察到的活动痕迹，marks 最能统摄这些例子。memories 属于记忆，notes 通常指笔记或便条，belongings 指随身物品，都不足以概括作为寻路依据的各类可见痕迹。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-095",
+   "no": 95,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "",
+   "options": {
+    "A": "restrict",
+    "B": "adopt",
+    "C": "lead",
+    "D": "expose"
+   },
+   "answer": "C",
+   "analysis": "本题兼顾寻路目的与动词结构。路标、车辙等能帮助迷路者找到通往居民区域的方向，lead somebody to 某地可表达把某人引向该处，语意完整。restrict 表示限制，adopt 表示采用或收养，expose 表示使暴露，都无法表示这些线索对返回有人居住地区的引导作用。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m3"
+  },
+  {
+   "id": "csair-096",
+   "no": 96,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "The tone of the report could best be described as _______________?",
+   "options": {
+    "A": "Ironic",
+    "B": "Objective",
+    "C": "Serious",
+    "D": "Sympathetic"
+   },
+   "answer": "B",
+   "analysis": "本题判断报道整体语气，关键是区分作者态度与受访者观点。文章既介绍利用信用卡奖励完成旅行的经历，也列出负债风险、调查数字及理财人士的担忧，正反两方面均有呈现。作者主要报道事实、转述他人看法，没有持续讽刺或表达同情，因此整体更接近客观陈述，而非突出某种强烈情绪。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m4"
+  },
+  {
+   "id": "csair-097",
+   "no": 97,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "According to the report which of the following statements is TRUE?（   ）",
+   "options": {
+    "A": "The rewards cards get almost half of the money spent on credit cards",
+    "B": "Customers are excited over getting more cash back from their purchase by using credit cards",
+    "C": "Card issuers are giving more rewards to promote more borrowing and spending",
+    "D": "Most credit card holders beat successfully the card companies by getting more rewards"
+   },
+   "answer": "C",
+   "analysis": "本题逐项核对报道中的事实与表述范围。文章明确说发卡方推广奖励，是为了吸引顾客增加借贷和消费，C与这一目的吻合。奖励卡对应的消费额比例接近90%，并非约一半，A错；顾客兴奋的重点是积分，不能直接改成返现，B错。少数积分爱好者声称能够从规则中获益，也不足以推出多数持卡人都胜过发卡公司，D扩大了范围。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m4"
+  },
+  {
+   "id": "csair-098",
+   "no": 98,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What has troubled personal finance experts?（   ）",
+   "options": {
+    "A": "Many reward cards holders cannot pay off their balances",
+    "B": "The potential disadvantages of credit cards have been neglected",
+    "C": "The interest rates of credit cards are at record high",
+    "D": "Most reward cards holders are unable to pay their taxes"
+   },
+   "answer": "A",
+   "analysis": "本题通过 That statistic 回指的调查结果确定担忧对象。文中说接近60%的奖励卡用户没有每月结清欠款，而利率已达到近25年的高位，滚存余额会增加利息负担。A最贴近这一统计；B是相关风险的概括，C将25年高位扩大为历史最高，D则混入缴税内容。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m4"
+  },
+  {
+   "id": "csair-099",
+   "no": 99,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What does Janice Lintz think of the credit card gamesmanship?（   ）",
+   "options": {
+    "A": "It is worthwhile",
+    "B": "It is irrational",
+    "C": "It will end up with credit card debts",
+    "D": "It has changed the way people spend money"
+   },
+   "answer": "A",
+   "analysis": "本题从人物的实际收益判断其态度。Lintz 热衷累积积分，还说自己连缴税时都能获益，说明她认为研究信用卡奖励规则能带来回报，值得投入。B的非理性评价和C的必然负债都不符合她的自我表述；D是在描述消费方式的变化，也未准确概括她对这种做法的价值判断。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m4"
+  },
+  {
+   "id": "csair-100",
+   "no": 100,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "How does Stefan Krasowski fulfill his dream of visiting every country?（   ）",
+   "options": {
+    "A": "He travels while taking part-time jobs in credit card companies",
+    "B": "He writes travel blogs to earn his traveling expenses",
+    "C": "He uses bonuses of using credit cards to exchange for miles",
+    "D": "He is sponsored by a travel group Reach For The Miles"
+   },
+   "answer": "C",
+   "analysis": "本题寻找主人公完成旅行目标的资金与权益来源。开篇将他的环球旅行经历与大量持有信用卡联系起来，随后介绍通过奖励规则积累积分、里程的做法，因此C所说的利用信用卡奖励兑换里程最吻合。文章没有说他在发卡公司兼职，也未说他靠博客收入旅行；他创办的是交流积分经验的群体，不能据此认定由该群体赞助旅行。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m4"
+  },
+  {
+   "id": "csair-101",
+   "no": 101,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "The focus of the President’s program is on _______________.",
+   "options": {
+    "A": "investment",
+    "B": "economy",
+    "C": "technology",
+    "D": "tax"
+   },
+   "answer": "C",
+   "analysis": "解题关键是找出计划最终落在哪个领域。文章先列举投资、科研资助和税制等措施，随后把能否掌握先进技术作为企业保持竞争力的条件，结尾又用 crux 点出核心所在。因此投资与税收只是实施手段，经济是调整对象，技术才是各项措施围绕的重点。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m5"
+  },
+  {
+   "id": "csair-102",
+   "no": 102,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is the requirement of the most liberal wing of the Democratic-party?（   ）",
+   "options": {
+    "A": "They want a more direct action",
+    "B": "They want an incomes policy to check inflation",
+    "C": "They want to rebuild industry",
+    "D": "They want a wall of protective tariffs"
+   },
+   "answer": "A",
+   "analysis": "这道题需要区分总体要求和具体配套措施。介绍党内自由派时，作者先说他们希望政府采取更强有力、更直接的行动，后面才展开收入政策、产业重建和保护性关税等做法。按概括层次选择，A 能统摄后续内容，B、C、D 则分别对应具体主张。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m5"
+  },
+  {
+   "id": "csair-103",
+   "no": 103,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What is the editor’s attitude?（   ）",
+   "options": {
+    "A": "support",
+    "B": "distaste",
+    "C": "Disapproval",
+    "D": "Compromise"
+   },
+   "answer": "A",
+   "analysis": "判断作者态度，可以抓住结尾的主张和劝告。作者明确要求经济重组方案保持完整并获得通过，又提醒如果错过眼下的调整机会，将来可能难以补救。这既是在肯定方案的方向，也是在催促推动实施，体现支持立场；没有表现出厌恶、反对或寻求折中。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m5"
+  },
+  {
+   "id": "csair-104",
+   "no": 104,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "The danger to the plan lies in _______________.",
+   "options": {
+    "A": "the two parties’ objection",
+    "B": "different idea of the two parties about the plan",
+    "C": "its passage",
+    "D": "distortion"
+   },
+   "answer": "D",
+   "analysis": "本题的突破口是 danger 后的转折结构。作者先排除“计划不能通过”这一担忧，接着指出左右两派可能加入修正条款，改变提案的方向，让技术创新这一重点变得模糊。因此真正的风险是方案被扭曲。A、B 只涉及分歧的背景，C 也没有概括这种实质风险。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m5"
+  },
+  {
+   "id": "csair-105",
+   "no": 105,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "The passage is _______________.",
+   "options": {
+    "A": "a review",
+    "B": "a preface",
+    "C": "an advertisement",
+    "D": "an editorial"
+   },
+   "answer": "D",
+   "analysis": "文体判断要把讨论对象、论证方式和写作目的结合起来。全文围绕一项公共经济政策，比较不同政治力量的主张，说明技术升级为何重要，最后鲜明地呼吁让方案完整通过。这种就公共事务表明立场并说服读者的写法，最符合社论。review 侧重评述作品，preface 是书的前言，advertisement 是推销广告，都不符合本文就公共政策表明立场的写法。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m5"
+  },
+  {
+   "id": "csair-106",
+   "no": 106,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "Psychologists are divided with regard to their attitudes toward _______________.",
+   "options": {
+    "A": "the choice between spiritual encouragement and monetary rewards",
+    "B": "the appropriate amount of external rewards",
+    "C": "the study of relationship between actions and",
+    "D": "the effects of external rewards on students’ performance"
+   },
+   "answer": "D",
+   "analysis": "本题要识别开头提出的争论主题。双方讨论的是奖励会怎样影响人的学习或工作：一方看重它对表现的促进作用，另一方担心接受奖励会形成对外界认可的依赖，进而损害创造性。分歧因此在奖励的效果，而不是精神与金钱奖励之间如何选择，也不是奖励金额多少。D 概括了这一讨论方向。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m6"
+  },
+  {
+   "id": "csair-107",
+   "no": 107,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is the view held by many educators concerning external rewards for students?（   ）",
+   "options": {
+    "A": "They approve of external rewards",
+    "B": "They don’t think external rewards",
+    "C": "They have doubts about external rewards",
+    "D": "They believe external rewards can motivate small children, but not college students"
+   },
+   "answer": "C",
+   "analysis": "这题的关键是确定 latter 所回指的观点。前文第二种看法认为，奖励可能让人依赖别人的认可和馈赠，从而妨碍创造性；紧接着文章说，这一看法尤其得到教育工作者支持。由此可知，他们对奖励的作用有顾虑，C 最符合。A 的赞成态度相反，D 所作的年龄区分没有依据，B 的句子则不完整。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m6"
+  },
+  {
+   "id": "csair-108",
+   "no": 108,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "According to the result of the study mentioned in the passage, what should educators do to stimulate motivation and creativity?（   ）",
+   "options": {
+    "A": "Give rewards for performances which deserve them",
+    "B": "Always promise rewards",
+    "C": "Assign tasks which are not very challenging",
+    "D": "Be more lenient to students when mistakes are made"
+   },
+   "answer": "A",
+   "analysis": "本题要从实验结论中提炼可行的激励方式。文中强调，任务应有一定挑战，奖励应与实际完成情况相匹配；给欠佳表现也发奖，或不断吊起获奖期待，反而容易削弱创造性。因此，教育者应把奖励给到值得肯定的表现上。B 会造成过度期待，C 降低了任务挑战，D 并非研究提出的做法。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m6"
+  },
+  {
+   "id": "csair-109",
+   "no": 109,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "It can be inferred from the passage that major universities are trying to tighten their grading standards because they believe _______________.",
+   "options": {
+    "A": "rewarding poor performance may kill the creativity of students’",
+    "B": "punishment is more effective than rewarding",
+    "C": "failing uninspired students helps improve their overall academic standards",
+    "D": "discouraging the students anticipation for easy rewards is matter of urgency"
+   },
+   "answer": "A",
+   "analysis": "本题需要把大学收紧评分标准的例子与它前面的观点连起来。文中先批评对普通成绩也给高分的做法会使学生缺乏创造力，随后将高校提高评分要求作为对应例证。推理链条是：成绩与奖励失去匹配→容易削弱创造性→应提高评分要求。A 符合这一逻辑；文章没有比较惩罚与奖励孰优，也未论证 C 的因果关系或 D 的紧迫性。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m6"
+  },
+  {
+   "id": "csair-110",
+   "no": 110,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following facts about “token economics” is not correct?（   ）",
+   "options": {
+    "A": "Students are assigned challenging tasks",
+    "B": "Rewards are given for good performances",
+    "C": "Students are evaluated according to the effort they put into the task",
+    "D": "With token economics, students’ creativity can be enhanced"
+   },
+   "answer": "C",
+   "analysis": "作答先看清题目要求找不符合材料的说法。代币奖励机制让学生完成有挑战的任务，依据实际表现获取积分，再兑换有吸引力的奖品，并有望提高投入程度与创造性。这里“评定和发奖的依据”是表现，“更加努力”则是可能产生的效果。C 把二者混为一谈；A、B、D 均能与文中说明对应。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m6"
+  },
+  {
+   "id": "csair-111",
+   "no": 111,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is the most likely content the speaker discussed before these three paragraph?（   ）",
+   "options": {
+    "A": "Overseas retailers’ struggle in the Chinese market",
+    "B": "Best Buy’s failure in China",
+    "C": "Chinese local retailers’ reason for success",
+    "D": "The development of retail industry in China"
+   },
+   "answer": "B",
+   "analysis": "预测前文内容，要看当前文字正在解释什么。材料依次讨论商品缺少价格优势、本地商家经营成本较低，以及大型门店与就近购物需求不匹配，都是在分析百思买经营受挫的原因。开头直接进入调查结果，也表明前文很可能已交代这一失败事件。B 最能衔接这些原因分析；A、D 范围过大，C 只涉及部分背景。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m7"
+  },
+  {
+   "id": "csair-112",
+   "no": 112,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What western retailers can do to stay competitive?（   ）",
+   "options": {
+    "A": "Better understand the evolving Chinese consumer preferences",
+    "B": "Localize their product selection",
+    "C": "Be aware of the importance of location choice",
+    "D": "All above"
+   },
+   "answer": "D",
+   "analysis": "本题要求把文中揭示的经营失误转化为改进方向。消费者不愿为相同商品多付钱，说明需要把握本地需求；商品缺乏差异，提示应调整选品；拥堵和停车困难使顾客偏爱附近商店，说明门店位置同样重要。三条线索分别支持 A、B、C，合起来对应包含上述各项的 D。\n故正确答案为 D。",
+   "figs": [],
+   "material": "csair-m7"
+  },
+  {
+   "id": "csair-113",
+   "no": 113,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What can be inferred from the third paragraph?（   ）",
+   "options": {
+    "A": "American do not like small, conveniently located retail outlets",
+    "B": "Shopping at the neighborhood stores are most of Chinese consumers’ shopping habit",
+    "C": "Large flagship stores are unpopular in China",
+    "D": "A government ban on free shopping bags has dampened Chinese buyers’ enthusiasm"
+   },
+   "answer": "B",
+   "analysis": "本题要从购物原因和行为之间建立联系。交通拥堵、停车不便，使消费者更愿意在住处附近采购；购物袋收费又促使人们提高购买频率、减少单次购买量，进一步增加了邻近门店的吸引力。因此 B 最接近文中表达的购物倾向。A 无法由中国市场的情况推出，C 的结论过于宽泛，D 也误把购物习惯的改变说成热情受挫。\n故正确答案为 B。",
+   "figs": [],
+   "material": "csair-m7"
+  },
+  {
+   "id": "csair-114",
+   "no": 114,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "The underlined part in the second paragraph means _______________.",
+   "options": {
+    "A": "Rife",
+    "B": "Illegal",
+    "C": "Condemnable",
+    "D": "Common"
+   },
+   "answer": "A",
+   "analysis": "语境猜词要先判断被修饰对象，再辨别近义词的色彩。结合后文商家安装假冒软件的例子，可推定本题考查 rampant，意指某种不良现象泛滥、猖獗。rife 同样强调坏事广泛存在，语义和感情色彩均相合；B、C 分别侧重违法性和应受谴责，D 只表示常见，弱化了贬义。\n故正确答案为 A。",
+   "figs": [],
+   "material": "csair-m7"
+  },
+  {
+   "id": "csair-115",
+   "no": 115,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following statement is not true?（   ）",
+   "options": {
+    "A": "In china, owing a car does not necessarily mean efficient travel",
+    "B": "Chinese market needs more regulations",
+    "C": "Western retailers cannot succeed in Chinese market",
+    "D": "To start a successful business, a better understanding of consumer preferences is important"
+   },
+   "answer": "C",
+   "analysis": "本题要选出超出文章依据的断言。材料指出交通拥堵和停车困难，可支持 A；提及假冒软件问题，可为 B 关于加强市场规范的判断提供线索；多处经营失误也说明了解消费者需求对成功经营的重要性，支持 D。作者分析的是特定企业遇挫的原因，不能据此断言所有西方零售商都不可能成功，C 的范围过大、语气过绝。\n故正确答案为 C。",
+   "figs": [],
+   "material": "csair-m7"
+  }
+ ],
+ "count": 114,
+ "updatedAt": "2026-12-09"
+}
