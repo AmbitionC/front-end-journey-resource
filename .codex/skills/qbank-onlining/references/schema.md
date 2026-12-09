@@ -36,8 +36,12 @@
   **不写每题的 AI 参考答案**。收法：
   ```
   {id, no, kind:"open", module, type, point, difficulty, stem, options:{}, answer:"", analysis:"",
-   genre:"申论"|"议论文"|"公文"|"英语写作"|"翻译", limit:<题干写的字数，没写为 null>, figs, material}
+   genre:"申论"|"议论文"|"公文"|"英语写作"|"翻译", limit:<题干写的字数，没写为 null>, figs, material,
+   reference:{text:<标准答案或范文原文>, source:<出处标题 + 链接>} | null}
   ```
+  owner 12/09 补充：**优先找标准答案**（汇编卷答案版、机构解析、网上公开范文，都要能标出处），
+  找到就填 `reference`；找不到填 null，由 faas 打分接口按通用维度打分并按需生成「AI 推荐答案」（缓存在后端，不写进这里）。
+  不要在转换阶段自己写推荐答案。
   `analysis` 只在原卷有解析时按原解析重写，没有就留空，不编。给定资料挂 `material`（同一套资料的几段要合成一个 material，
   别像早期转换那样把资料段落切成几道「题」——中储粮、华能、国机、兵器集团、三峡的资料分析段都有这个问题）。
   不带 `kind` 的题一律当单选/多选处理（faas `validPaper` / `pick` 按 kind=open 放宽）。
