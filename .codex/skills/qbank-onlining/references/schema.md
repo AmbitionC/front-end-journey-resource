@@ -1,0 +1,28 @@
+# 数据格式
+
+## 1. 转换结果（不进仓库，含原解析）
+`<转换根>/<company>/paper.json`（pdf2bank.py 输出）
+```
+{source, materials:[{from,to,text,figs:[png]}],
+ questions:[{no, section, stem, options:{A..}, answer, source_analysis, figs:[png], material:<materials 下标>|null, source:{paper,no}}],
+ problems:[[no, 原因]]}
+```
+`<转换根>/<company>/img/<md5前12位>.png`：已去水印的配图 / 图表（160 dpi）。
+
+## 2. 批次（不进仓库）
+- `<名>.in.json`：make_batches.py 生成，名字 `<slug>-NN`，约 50 题，一组资料不拆开。
+- `<名>.out.json`：Codex 写，格式见 codex-rewrite-prompt.md。
+- `<名>.check.json` / `<名>.review.md`：review_batch.py 写。
+- `<名>.verdict.json`：Claude 复核后写，`{"reviewer":"claude","rejected":{id:原因},"fixed":{id:{字段:新值}}}`。
+
+## 3. 发布文件（进 resource 仓）
+`qbank/<track>/<slug>.json`
+```
+{slug, track, company, short, title:"南方航空笔试题", sourceLabel:"来源：汇编卷", count, updatedAt,
+ materials:{<slug>-m<k>: {text, figs:[images/qbank/<slug>/x.png]}},
+ questions:[{id:"<slug>-<三位题号>", no, module, type, point, difficulty, stem, options, answer, analysis, figs:[...], material:<key>|null}]}
+```
+`qbank/<track>/_stats.json`：stats.py 生成的考点分布。
+`references/papers.json`：卷子清单（company/short/slug/track/collection），新增卷子在这里登记 slug，slug 一经发布不再改（题目 id、做题记录都挂在上面）。
+
+**永远不进仓库的**：source_analysis、学生版/答案版 PDF、批次文件。
