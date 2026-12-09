@@ -557,6 +557,66 @@ console.log(constructIDPermutation(''));     // [0]
 
 例如 `IDID` 的未用区间依次为 `[0,4] → [1,4] → [1,3] → [2,3] → [2,2]`。每步只取一个尚未使用的端点，保证无重复；当前端点与下一步任何可选值的关系又保证相邻不等式。时间 O(N)，除输出外空间 O(1)。若另加字典序最小等目标，需要重新设计和证明，不能把本解法的任意合法解冒称最优解。
 
+#### 17. 接雨水：一侧较矮的最大值决定水位
+
+输入是非负整数数组 `height`，每个柱子宽度为 1，求下雨后能接住的总水量。位置 i 上方的水面高度取决于两边的“挡板”：它等于 `min(左侧含自身的最大高度, 右侧含自身的最大高度)`，再减去 `height[i]` 就是这一格的水量。最直接的做法是预先算出前缀最大值和后缀最大值两个数组，时间 O(n)、空间 O(n)。
+
+双指针把额外空间降到 O(1)。左右指针从两端向中间走，分别维护已扫描部分的 `leftMax` 和 `rightMax`。关键判断是：当 `height[left] <= height[right]` 时，右侧至少有一根不矮于 `height[left]` 的柱子，所以左指针位置的水位只受 `leftMax` 限制，可以立即结算；反过来就结算右指针位置。每次只移动结算过的那一侧。
+
+```javascript
+function trapRainWater(height) {
+  let left = 0, right = height.length - 1;
+  let leftMax = 0, rightMax = 0, water = 0;
+  while (left < right) {
+    if (height[left] <= height[right]) {
+      leftMax = Math.max(leftMax, height[left]);
+      water += leftMax - height[left];
+      left++;
+    } else {
+      rightMax = Math.max(rightMax, height[right]);
+      water += rightMax - height[right];
+      right--;
+    }
+  }
+  return water;
+}
+
+console.log(trapRainWater([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1])); // 6
+console.log(trapRainWater([4, 2, 0, 3, 2, 5]));                   // 9
+console.log(trapRainWater([]));                                   // 0
+```
+
+| 处理 `[4,2,0,3,2,5]` | 比较 | 结算位置 | 当前侧最大值 | 本格水量 | 累计 |
+| --- | --- | --- | --- | --- | --- |
+| left=0，right=5 | 4 ≤ 5 | 左 0 | 4 | 0 | 0 |
+| left=1，right=5 | 2 ≤ 5 | 左 1 | 4 | 2 | 2 |
+| left=2，right=5 | 0 ≤ 5 | 左 2 | 4 | 4 | 6 |
+| left=3，right=5 | 3 ≤ 5 | 左 3 | 4 | 1 | 7 |
+| left=4，right=5 | 2 ≤ 5 | 左 4 | 4 | 2 | 9 |
+
+另一种写法是单调栈：栈里保存高度递减的下标，遇到更高的柱子时弹出栈顶作为“凹槽底”，与新的栈顶和当前柱子组成左右挡板，按 `宽度 × (较矮挡板 − 槽底)` 一层层累加。它按横向水层计算，双指针按每一列计算，两者结果相同、时间都是 O(n)；单调栈额外占 O(n) 空间，但同样的思路可以推广到“柱状图中最大矩形”等题。
+
+```javascript
+function trapByStack(height) {
+  const stack = [];
+  let water = 0;
+  for (let i = 0; i < height.length; i++) {
+    while (stack.length && height[i] > height[stack[stack.length - 1]]) {
+      const bottom = stack.pop();
+      if (!stack.length) break; // 左边没有挡板，这一层接不住水
+      const leftIndex = stack[stack.length - 1];
+      const width = i - leftIndex - 1;
+      const level = Math.min(height[leftIndex], height[i]) - height[bottom];
+      water += width * level;
+    }
+    stack.push(i);
+  }
+  return water;
+}
+```
+
+写完后可以用暴力解做对拍：对每个位置分别向左、向右扫描求最大值，O(n²) 但不易写错，随机生成小数组比较两种结果。二维版本（矩阵接雨水）不能直接套用左右双指针，需要从边界用最小堆向内扩展，见[堆、优先队列与 Top-K](../../cs/algorithm/algorithm-heap.md)。
+
 ## 练一练
 
 ### 高频考点题 1：数组去重
@@ -605,6 +665,7 @@ C++ 的 `vector` 和 Go 的 slice，先要确认的是什么？
 - [字节全栈二、三面：幂等、索引与字符串匹配](../../../interview/bytedance/base/bytedance-base-32.md)
 - [腾讯云 CSIG 后台一面：Skill 边界与有序查找](../../../interview/tencent/ai/tencent-ai-23.md)
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
+- [字节 Agent 开发社招一面：运行时、取消、Harness 与接雨水](../../../interview/bytedance/base/bytedance-base-87.md)
 - [百度后端一面：延迟诊断、工具恢复与滑动窗口](../../../interview/baidu/ai/baidu-ai-10.md)
 - [腾讯 CDG 金融科技二面：Agent 评估、协程与存储基础](../../../interview/tencent/ai/tencent-ai-29.md)
 - [腾讯后台开发暑期一面：Java 内存、并发与检索](../../../interview/tencent/ai/tencent-ai-31.md)

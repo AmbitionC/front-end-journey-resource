@@ -142,6 +142,7 @@ A/B 测试结束，报告里最该包含什么？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [字节 Agent 开发社招一面：运行时、取消、Harness 与接雨水](../../../interview/bytedance/base/bytedance-base-87.md)
 - [快手春招多轮面经：信号量、Top-K 与实验分流](../../../interview/kuaishou/ai/kuaishou-ai-13.md)
 - [拼多多 Agent 复活赛二面：变更发布、业务提效与权限](../../../interview/pinduoduo/ai/pinduoduo-ai-5.md)
 <!-- interview-source-history:end -->

@@ -1201,6 +1201,24 @@
             "department": "其他",
             "role": "后端开发实习",
             "updatedAt": "2026-11-28"
+          },
+          {
+            "label": "字节 Agent 开发社招一面：运行时、取消、Harness 与接雨水",
+            "key": "bytedance-base-87",
+            "isLeaf": true,
+            "filePath": "bytedance/base",
+            "department": "其他",
+            "role": "Agent 开发",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "Agent",
+              "Runtime",
+              "评测",
+              "分布式锁",
+              "算法"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-09"
           }
         ]
       },
@@ -4749,6 +4767,24 @@
             "department": "其他",
             "roleCategory": "AI 与 Agent 工程",
             "originalLabel": "华为 AI 应用三面：工程项目与 AI 编程"
+          },
+          {
+            "label": "华为 AI 应用一面：Agent 与幻觉治理、K-Median 与滑动窗口",
+            "key": "huawei-ai-6",
+            "isLeaf": true,
+            "filePath": "huawei/ai",
+            "department": "其他",
+            "role": "AI 应用开发",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "Agent",
+              "RAG",
+              "Java",
+              "聚类",
+              "算法"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-09"
           }
         ]
       },
@@ -5138,6 +5174,24 @@
             "updatedAt": "2026-10-31",
             "contentFormat": "short-qa-v2",
             "role": "后端开发"
+          },
+          {
+            "label": "滴滴 AI 应用与 Java 后端二面：硬编码规则、AI Coding 把关与并发安全",
+            "key": "didi-ai-2",
+            "isLeaf": true,
+            "filePath": "didi/ai",
+            "department": "其他",
+            "role": "AI 应用 / Java 后端",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "Agent",
+              "工作流",
+              "AI Coding",
+              "Java",
+              "分布式锁"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-09"
           }
         ]
       }
