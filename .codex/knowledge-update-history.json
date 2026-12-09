@@ -6326,63 +6326,73 @@
       "label": "数组、字符串与双指针",
       "filePath": "data-structure/algorithm",
       "action": "update",
-      "batch": "nowcoder-263d20b6-ddba-4c4c-8601-ae97167ad2b5",
-      "date": "2026-11-12",
+      "batch": "daily-content-20261209-c01",
+      "recordedAt": "2026-12-09",
       "status": "pending",
+      "reason": "字节 Agent 社招一面手撕接雨水；数组页已有双指针与窗口专题，但没有一维接雨水（二维版本在堆专题）。保留原正文，新增第 17 节：水位定义、双指针结算较矮一侧的正确性、单调栈分层解法和对拍验证，不另建同义页。",
       "previousRecord": {
         "key": "algorithm-array",
         "label": "数组、字符串与双指针",
         "filePath": "data-structure/algorithm",
-        "status": "published",
-        "action": "updated",
-        "recordedAt": "2026-11-06",
-        "batch": "daily-content-20261106",
-        "reason": "Actual PR74 exact-SHA synchronization, formal PDF, database/body readback and production consumer acceptance completed.",
+        "action": "update",
+        "batch": "nowcoder-263d20b6-ddba-4c4c-8601-ae97167ad2b5",
+        "date": "2026-11-12",
+        "status": "pending",
         "previousRecord": {
           "key": "algorithm-array",
           "label": "数组、字符串与双指针",
           "filePath": "data-structure/algorithm",
-          "status": "pending",
+          "status": "published",
           "action": "updated",
-          "recordedAt": "2026-11-04",
-          "batch": "daily-content-20261104",
-          "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+          "recordedAt": "2026-11-06",
+          "batch": "daily-content-20261106",
+          "reason": "Actual PR74 exact-SHA synchronization, formal PDF, database/body readback and production consumer acceptance completed.",
           "previousRecord": {
             "key": "algorithm-array",
             "label": "数组、字符串与双指针",
             "filePath": "data-structure/algorithm",
             "status": "pending",
             "action": "updated",
-            "recordedAt": "2026-10-31",
-            "batch": "nowcoder-next-twenty-20261031",
-            "reason": "New interview knowledge processing; publication pending.",
+            "recordedAt": "2026-11-04",
+            "batch": "daily-content-20261104",
+            "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
             "previousRecord": {
               "key": "algorithm-array",
               "label": "数组、字符串与双指针",
               "filePath": "data-structure/algorithm",
               "status": "pending",
               "action": "updated",
-              "recordedAt": "2026-10-29",
-              "batch": "agentjourney-next-thirty-20261029",
-              "reason": "Actual source-question processing; final independent review and online release are pending.",
+              "recordedAt": "2026-10-31",
+              "batch": "nowcoder-next-twenty-20261031",
+              "reason": "New interview knowledge processing; publication pending.",
               "previousRecord": {
                 "key": "algorithm-array",
                 "label": "数组、字符串与双指针",
                 "filePath": "data-structure/algorithm",
-                "status": "published",
+                "status": "pending",
                 "action": "updated",
-                "recordedAt": "2026-10-03",
-                "batch": "interview-content-local-20261003",
-                "publishedAt": "2026-10-05T09:27:13Z",
-                "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-                "publishedBySyncRun": 37289136872
+                "recordedAt": "2026-10-29",
+                "batch": "agentjourney-next-thirty-20261029",
+                "reason": "Actual source-question processing; final independent review and online release are pending.",
+                "previousRecord": {
+                  "key": "algorithm-array",
+                  "label": "数组、字符串与双指针",
+                  "filePath": "data-structure/algorithm",
+                  "status": "published",
+                  "action": "updated",
+                  "recordedAt": "2026-10-03",
+                  "batch": "interview-content-local-20261003",
+                  "publishedAt": "2026-10-05T09:27:13Z",
+                  "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+                  "publishedBySyncRun": 37289136872
+                }
               }
             }
-          }
-        },
-        "publishedByCommit": "2b0f25335fec61de41d99f1cae4e29bc498b3743",
-        "publishedByPr": 74,
-        "publishedAt": "2026-11-06T08:36:18.082Z"
+          },
+          "publishedByCommit": "2b0f25335fec61de41d99f1cae4e29bc498b3743",
+          "publishedByPr": 74,
+          "publishedAt": "2026-11-06T08:36:18.082Z"
+        }
       }
     },
     {
@@ -8410,6 +8420,16 @@
       "recordedAt": "2026-12-09",
       "status": "pending",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+    },
+    {
+      "key": "clustering-kmeans-kmedian",
+      "label": "K-Means 与 K-Median 聚类：分配、中心更新与边界",
+      "filePath": "cs/algorithm",
+      "action": "create",
+      "batch": "daily-content-20261209-c01",
+      "recordedAt": "2026-12-09",
+      "status": "pending",
+      "reason": "华为 AI 应用一面考 K-Median 聚类（前 K 个样本初始化、曼哈顿距离、中心更新与边界）。全库仅 embedding-basics 以一段概念示例提到 K-Means，没有讲距离与中心配套、逐维中位数和空簇/平局规则，语义检索无可复用知识点，故新建并自带练一练。"
     }
   ],
   "deliveryEvidence": {

@@ -121,6 +121,7 @@ people.sort(Comparator.nullsLast(byAgeThenName));
 <!-- interview-source-history:start -->
 - [美团后端一面：Agent 项目追问、Java 与系统基础](../../../interview/meituan/base/meituan-base-2.md)
 - [商盟支付 Java 开发实习一面：交易去重、并发与消息](../../../interview/shangmeng/ai/shangmeng-ai-1.md)
+- [华为 AI 应用一面：Agent 与幻觉治理、K-Median 与滑动窗口](../../../interview/huawei/ai/huawei-ai-6.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
