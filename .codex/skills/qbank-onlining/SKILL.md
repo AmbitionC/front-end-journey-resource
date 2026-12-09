@@ -36,6 +36,15 @@ python3 -I scripts/pdf2bank.py 学生版.pdf 答案版.pdf <公司全称> <转�
 - 新卷子先在 `references/papers.json` 登记 `slug`（英文简称，发布后不改）。
 - 只有答案版、没有学生版的卷（如烟草/石油/运营商 18 套）：题干在答案版里，需要另写解析器，不要硬套。扫描件（无文本层）暂不做。
 
+**表格版式（考公千题册）**：四栏「序号 | 年份 | 题目 | 解析」的册子 `pdf2bank.py` 转不出来，用：
+```bash
+python3 -I scripts/table2bank.py 答案版.pdf 题目版.pdf <书名> <转换根>/<书名>
+```
+- 输出同样是 `paper.json`，多了 `duplicates`（重复题，只留第一份）、`repairs`（自动补的残缺）、`dup_conflicts`（同题答案不一致，必须人工看）。分批及以后各步不变。
+- 目前只适配纯文字单选（逻辑填空）。图形推理、资料分析的题干或解析是图片，要另加裁图 / OCR，不要硬套。
+- 原卷的年份地区只留在 `source.exam`，**仅内部使用，不发布、不展示**；对外标「来源：千题册」，不叫真题。
+- `papers.json` 里用 `title` 指定卷名，不写则默认「XX笔试题」。
+
 ### 2. 分批
 ```bash
 python3 -I scripts/make_batches.py references/papers.json <转换根> <批次目录> --size 50 [--only csair]
