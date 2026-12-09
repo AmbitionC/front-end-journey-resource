@@ -161,7 +161,7 @@ def tidy(s):
         if out and len(out[-1]) >= 25 and out[-1][-1:] not in END and not re.match(r"^\s*([①-⑩]|\(?\d+\)|[一二三四五六七八九十]、)", l):
             out[-1] += ("" if re.search(r"[\u4e00-\u9fff，、]$", out[-1]) or re.match(r"^[\u4e00-\u9fff，。、]", l) else " ") + l.strip()
         else: out.append(l)
-    return "\n".join(out).strip()
+    return re.sub(r"\n\s*([。．，、；：！？])", r"\1", "\n".join(out)).strip()  # 单独折到下一行的句末标点接回去
 
 qs, mats = parse_student(STU)
 for q in qs:
