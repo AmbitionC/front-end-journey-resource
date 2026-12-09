@@ -152,6 +152,22 @@
             }
           },
           {
+            "label": "LLM 推理参数：Temperature / Top-P / Top-K",
+            "key": "llm-inference-params",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "contentStatus": "published",
+            "heat": 9,
+            "currRank": 5,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 6,
+            "interviewCount": 3,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "贪心每步只选最高概率 Token，束搜索保留多条候选前缀并按序列分数裁剪；有限束宽不保证全局最优，高模型概率也不保证真实质量。Temperature、Top-K、Top-P 控制选择分布，参数支持须按模型 API 核对。"
+            }
+          },
+          {
             "label": "主流模型能力与适用场景对比",
             "key": "llm-model-compare",
             "isLeaf": true,
@@ -180,22 +196,6 @@
             },
             "interviewBaseHeat": 6,
             "interviewCount": 2
-          },
-          {
-            "label": "LLM 推理参数：Temperature / Top-P / Top-K",
-            "key": "llm-inference-params",
-            "isLeaf": true,
-            "filePath": "llm/basics",
-            "contentStatus": "published",
-            "heat": 8,
-            "currRank": 5,
-            "updatedAt": "2026-11-30",
-            "interviewBaseHeat": 6,
-            "interviewCount": 2,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "贪心每步只选最高概率 Token，束搜索保留多条候选前缀并按序列分数裁剪；有限束宽不保证全局最优，高模型概率也不保证真实质量。Temperature、Top-K、Top-P 控制选择分布，参数支持须按模型 API 核对。"
-            }
           },
           {
             "label": "推理模型、思考预算与使用边界",
@@ -362,14 +362,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 24,
+            "heat": 25,
             "currRank": 5,
-            "updatedAt": "2026-10-14",
+            "updatedAt": "2026-12-09",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "上下文工程决定模型此刻能看到哪些指令、工具、历史、记忆和检索证据。按任务与预算选择内容，保留来源与权限，压缩后做回归；提供更多文本并不自动让回答更可靠。"
             },
-            "interviewCount": 18,
+            "interviewCount": 19,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -452,6 +452,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "Few-Shot 与 Zero-Shot 提示",
+            "key": "prompt-few-shot",
+            "isLeaf": true,
+            "filePath": "llm/prompt",
+            "contentStatus": "published",
+            "heat": 9,
+            "currRank": 5,
+            "updatedAt": "2026-07-14",
+            "quickRead": {
+              "text": "示例帮助表达目标格式与任务边界，质量和代表性比数量更关键。正反例需避免误导与照抄，比较零样例和少样例效果，同时考虑上下文成本和分布偏差。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 3,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "System Prompt 设计模式",
             "key": "prompt-system",
             "isLeaf": true,
@@ -462,22 +478,6 @@
             "updatedAt": "2026-07-14",
             "quickRead": {
               "text": "系统提示组织稳定身份与边界，业务规则、当前任务和外部材料分层。避免不可信材料变成高权限指令，记录组装入口与版本，并在固定任务上检查冲突和过度约束。"
-            },
-            "interviewBaseHeat": 6,
-            "interviewCount": 2,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "Few-Shot 与 Zero-Shot 提示",
-            "key": "prompt-few-shot",
-            "isLeaf": true,
-            "filePath": "llm/prompt",
-            "contentStatus": "published",
-            "heat": 8,
-            "currRank": 5,
-            "updatedAt": "2026-07-14",
-            "quickRead": {
-              "text": "示例帮助表达目标格式与任务边界，质量和代表性比数量更关键。正反例需避免误导与照抄，比较零样例和少样例效果，同时考虑上下文成本和分布偏差。"
             },
             "interviewBaseHeat": 6,
             "interviewCount": 2,
@@ -704,6 +704,21 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "用户反馈采集与质量闭环",
+            "key": "llm-user-feedback",
+            "isLeaf": true,
+            "filePath": "llm/dev",
+            "contentStatus": "published",
+            "heat": 8,
+            "currRank": 5,
+            "updatedAt": "2026-07-15",
+            "quickRead": {
+              "text": "反馈要关联任务与版本，分开显式评价、行为和业务结果，先核实归因再写成可验收需求。经过隐私处理、评测和受控发布验证改进，点赞点踩与用户更正都不能自动当正确标签。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 2
+          },
+          {
             "label": "对话状态、会话与历史管理",
             "key": "llm-conversation-state",
             "isLeaf": true,
@@ -758,21 +773,6 @@
             "updatedAt": "2026-07-14",
             "quickRead": {
               "text": "浏览器通过自有服务端访问模型与工具，由后端保管密钥、校验身份和预算。前端按流式状态更新消息，并处理取消、断线与重试；界面返回成功不能代替业务结果验证。"
-            },
-            "interviewBaseHeat": 6,
-            "interviewCount": 1
-          },
-          {
-            "label": "用户反馈采集与质量闭环",
-            "key": "llm-user-feedback",
-            "isLeaf": true,
-            "filePath": "llm/dev",
-            "contentStatus": "published",
-            "heat": 7,
-            "currRank": 4,
-            "updatedAt": "2026-07-15",
-            "quickRead": {
-              "text": "反馈要关联任务与版本，分开显式评价、行为和业务结果，先核实归因再写成可验收需求。经过隐私处理、评测和受控发布验证改进，点赞点踩与用户更正都不能自动当正确标签。"
             },
             "interviewBaseHeat": 6,
             "interviewCount": 1
@@ -1329,14 +1329,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 39,
+            "heat": 40,
             "currRank": 5,
             "updatedAt": "2026-11-14",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "Skill按需组织任务说明、资源和版本，工具执行仍由运行时校验。MCP解决能力接入，Skill可使用本地或MCP工具，两者可组合；自定义YAML注册表要区分官方格式，发现不等于执行，路径、输入和权限边界也不能被配置绕过。"
             },
-            "interviewCount": 38,
+            "interviewCount": 39,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1425,14 +1425,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 30,
+            "heat": 32,
             "currRank": 5,
-            "updatedAt": "2026-08-29",
+            "updatedAt": "2026-12-09",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "确定性步骤用显式节点和依赖表达，不确定决策放入受控 Agent 节点。状态、失败出口、恢复和人工接管需共同设计，步骤多不意味着必须采用多智能体。"
             },
-            "interviewCount": 24,
+            "interviewCount": 26,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1723,6 +1723,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "意图识别、澄清反问与对话路由",
+            "key": "agent-intent-clarification",
+            "isLeaf": true,
+            "filePath": "llm/agent",
+            "contentStatus": "published",
+            "heat": 13,
+            "currRank": 5,
+            "updatedAt": "2026-11-20",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "意图处理先确认目标、槽位、候选分歧与权限，再决定澄清和路由。边界明确的关键词规则可与模型组合，但匹配方式、版本、冲突及命中后正确性要分别验证，覆盖率不能代替准确率或真实项目统计。"
+            },
+            "interviewCount": 13,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "并行工具调用与依赖调度",
             "key": "agent-parallel-tools",
             "isLeaf": true,
@@ -1736,22 +1752,6 @@
             },
             "interviewBaseHeat": 6,
             "interviewCount": 5
-          },
-          {
-            "label": "意图识别、澄清反问与对话路由",
-            "key": "agent-intent-clarification",
-            "isLeaf": true,
-            "filePath": "llm/agent",
-            "contentStatus": "published",
-            "heat": 11,
-            "currRank": 5,
-            "updatedAt": "2026-11-20",
-            "interviewBaseHeat": 0,
-            "quickRead": {
-              "text": "意图处理先确认目标、槽位、候选分歧与权限，再决定澄清和路由。边界明确的关键词规则可与模型组合，但匹配方式、版本、冲突及命中后正确性要分别验证，覆盖率不能代替准确率或真实项目统计。"
-            },
-            "interviewCount": 11,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "用状态机建模 Agent 行为",
@@ -5629,14 +5629,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 32,
+            "heat": 33,
             "currRank": 5,
             "updatedAt": "2026-11-04",
             "quickRead": {
               "text": "用真实问题、个人职责、关键取舍和可核验产物介绍项目。评估需给任务、基线、样本与分母；展示脱敏的工具和状态轨迹，不把固定题数、工具数量或虚构收益当作能力证明。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 26,
+            "interviewCount": 27,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5661,14 +5661,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 25,
+            "heat": 26,
             "currRank": 5,
             "updatedAt": "2026-07-17",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "项目价值应在可比较任务和基线下衡量真实完成质量、风险、延迟、成本与使用负担。离线、shadow、canary和持续监控各自回答不同问题，不把演示成功或未校准总分当收益证明。"
             },
-            "interviewCount": 19,
+            "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5709,14 +5709,30 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 11,
+            "heat": 12,
             "currRank": 5,
             "updatedAt": "2026-07-18",
             "quickRead": {
               "text": "Agent 工程能力由模型基础、上下文、检索、工具与运行时、评测和工程交付相互支撑。学习应沿能力依赖补齐薄弱环节，用可观察的任务产出判断掌握程度；熟悉框架品牌或术语数量不能证明能处理失败、权限与上线约束。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 5,
+            "interviewCount": 6,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
+            "label": "Agent 系统设计面试与案例拆解",
+            "key": "agent-interview-system-design",
+            "isLeaf": true,
+            "filePath": "career",
+            "contentStatus": "published",
+            "heat": 9,
+            "currRank": 5,
+            "updatedAt": "2026-07-17",
+            "quickRead": {
+              "text": "系统设计先澄清用户、任务、输入输出与质量约束，再拆状态、工具、检索和执行边界。比较备选方案、失败恢复与容量，用证据说明取舍，开放问题不能靠堆框架名称回答。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 3,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5733,22 +5749,6 @@
             },
             "interviewCount": 2,
             "interviewBaseHeat": 6
-          },
-          {
-            "label": "Agent 系统设计面试与案例拆解",
-            "key": "agent-interview-system-design",
-            "isLeaf": true,
-            "filePath": "career",
-            "contentStatus": "published",
-            "heat": 8,
-            "currRank": 5,
-            "updatedAt": "2026-07-17",
-            "quickRead": {
-              "text": "系统设计先澄清用户、任务、输入输出与质量约束，再拆状态、工具、检索和执行边界。比较备选方案、失败恢复与容量，用证据说明取舍，开放问题不能靠堆框架名称回答。"
-            },
-            "interviewBaseHeat": 6,
-            "interviewCount": 2,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "将 Demo 做成可运行的线上项目",

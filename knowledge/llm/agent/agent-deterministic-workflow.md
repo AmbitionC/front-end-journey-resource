@@ -43,6 +43,8 @@ Agent 节点只接收候选、限制、可用证据和输出 schema，返回 `ch
 
 主 Agent + Subagent 强调树状责任和结果回收，Agent Teams 强调成员之间能直接协作；如果实际通信仍全部经过一个主节点，它在拓扑上仍更接近 Supervisor。面试回答应结合共享状态、失败归属、并发资源和评测方式，而不是只比较框架名称。
 
+面试也常把“固定流程（Workflow）、ReAct、多 Agent”三者放在一起问。最简单的区分方式是看**谁决定下一步**：固定流程由代码决定；[ReAct](agent-react.md) 是单个模型在一个循环里交替思考和调用工具，根据上一步的观察结果决定下一步；[多 Agent](multi-agent.md) 是多个这样的循环分工协作，各自持有独立上下文。ReAct 灵活，但步数、耗时和成本事先不可预知，必须有步数上限、预算和终止条件；多 Agent 能隔离上下文、并行探索，代价是通信和汇总会丢信息、出错时难以归因。常见做法是外层用固定流程保证主链路可控，把需要探索的节点交给单个 ReAct Agent，只有子任务确实可以独立并行时才拆成多个 Agent。
+
 ## Side Effect 放到 Activity
 
 数据库写入、HTTP 请求、发送邮件、模型调用和读取当前时间都属于非确定性或外部副作用，应放在 activity/task 中。工作流代码调度 activity，并把结果记录在历史；activity 自身可能因 worker 崩溃或确认丢失而重试，所以仍要幂等。
@@ -166,7 +168,9 @@ trace 将 workflow/run、decision、activity、approval 和 operation ID 关联�
 - [腾讯企业微信测开实习一面：工作流取舍与离线评测](../../../interview/tencent/ai/tencent-ai-26.md)
 - [华为 AI 应用三面：工程项目与 AI 编程](../../../interview/huawei/ai/huawei-ai-5.md)
 - [华为 AI 应用一面：Agent 与幻觉治理、K-Median 与滑动窗口](../../../interview/huawei/ai/huawei-ai-6.md)
+- [淘天 Agent 优化实习二面：意图识别项目深挖与购物 Agent 设计](../../../interview/alibaba/ai/alibaba-ai-38.md)
 - [美团 Keeta Agent 一面：客服流程、偏好数据与链表](../../../interview/meituan/ai/meituan-ai-1.md)
+- [字节 AI 应用开发暑期实习二面：Agent 架构、文件系统、Skills 与 Harness](../../../interview/bytedance/base/bytedance-base-88.md)
 - [58同城 Agent 开发一面：MCP、数据查询与后端基础](../../../interview/58tongcheng/ai/58tongcheng-ai-1.md)
 - [字节 Agent 与全栈：视频工作流、工具权限与 RAG](../../../interview/bytedance/base/bytedance-base-42.md)
 <!-- interview-source-history:end -->

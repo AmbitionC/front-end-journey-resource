@@ -2114,25 +2114,6 @@
       }
     },
     {
-      "key": "agent-deterministic-workflow",
-      "label": "确定性 Workflow 与 Agent 的组合",
-      "filePath": "llm/agent",
-      "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-plus-thirty-175-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
-      "previousRecord": {
-        "key": "agent-deterministic-workflow",
-        "label": "确定性 Workflow 与 Agent 的组合",
-        "filePath": "llm/agent",
-        "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-08-29",
-        "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
-      }
-    },
-    {
       "key": "agent-dynamic-workflow",
       "label": "动态工作流生成与执行",
       "filePath": "llm/agent",
@@ -4449,44 +4430,6 @@
       "action": "updated",
       "recordedAt": "2026-07-17",
       "batch": "complete-knowledge-next-50-2026-07-17"
-    },
-    {
-      "key": "context-engineering",
-      "label": "上下文工程（Context Engineering）",
-      "filePath": "llm/agent",
-      "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-28",
-      "batch": "agentjourney-thirty-20261028",
-      "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
-      "previousRecord": {
-        "key": "context-engineering",
-        "label": "上下文工程（Context Engineering）",
-        "filePath": "llm/agent",
-        "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "historical-source-bindings-20261028",
-        "reason": "对本批面经已绑定知识的技术错误做有一手来源支持的限定修正。",
-        "previousRecord": {
-          "key": "context-engineering",
-          "label": "上下文工程（Context Engineering）",
-          "filePath": "llm/agent",
-          "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-08-30",
-          "batch": "e2dba44a-025f-4188-b6da-efdf085842e1"
-        },
-        "publishedByPdfRun": 38614481957,
-        "previousPublication": {
-          "status": "published",
-          "batch": "title-verified6-quality-20261014",
-          "recordedAt": "2026-10-14",
-          "publishedAt": "2026-10-14T18:28:19Z",
-          "publishedByCommit": "afbce3dd82d0e693b14d20e2b3dd02a96c6731b3",
-          "publishedBySyncRun": 38614482119
-        }
-      }
     },
     {
       "key": "agent-react",
@@ -8449,6 +8392,83 @@
         "action": "updated",
         "recordedAt": "2026-07-18",
         "batch": "complete-remaining-91-2026-07-18"
+      }
+    },
+    {
+      "key": "agent-deterministic-workflow",
+      "label": "确定性 Workflow 与 Agent 的组合",
+      "filePath": "llm/agent",
+      "action": "update",
+      "batch": "daily-content-20261209-c10",
+      "recordedAt": "2026-12-09",
+      "status": "pending",
+      "reason": "字节 AI 应用开发实习二面问 Agent Flow、ReAct 与 Multi-Agent 三者差别。原文只比较 Workflow、Supervisor 与 Agent Teams，没有把单 Agent ReAct 放进同一框架；补充按“谁决定下一步”区分三者的段落及组合建议。",
+      "previousRecord": {
+        "key": "agent-deterministic-workflow",
+        "label": "确定性 Workflow 与 Agent 的组合",
+        "filePath": "llm/agent",
+        "status": "pending",
+        "action": "audited",
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-plus-thirty-175-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "previousRecord": {
+          "key": "agent-deterministic-workflow",
+          "label": "确定性 Workflow 与 Agent 的组合",
+          "filePath": "llm/agent",
+          "status": "pending",
+          "action": "updated",
+          "recordedAt": "2026-08-29",
+          "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
+        }
+      }
+    },
+    {
+      "key": "context-engineering",
+      "label": "上下文工程（Context Engineering）",
+      "filePath": "llm/agent",
+      "action": "update",
+      "batch": "daily-content-20261209-c10",
+      "recordedAt": "2026-12-09",
+      "status": "pending",
+      "reason": "字节 AI 应用开发实习二面问文件系统在 Agent 中的作用及相对传统 Agent 的优势。原文有结构化笔记与 JIT 上下文，但没有讲文件系统作为工作区的容量、持久、可审计、接口通用四点与代价；补充一节。",
+      "previousRecord": {
+        "key": "context-engineering",
+        "label": "上下文工程（Context Engineering）",
+        "filePath": "llm/agent",
+        "status": "pending",
+        "action": "audited",
+        "recordedAt": "2026-10-28",
+        "batch": "agentjourney-thirty-20261028",
+        "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+        "previousRecord": {
+          "key": "context-engineering",
+          "label": "上下文工程（Context Engineering）",
+          "filePath": "llm/agent",
+          "status": "pending",
+          "action": "audited",
+          "recordedAt": "2026-10-28",
+          "batch": "historical-source-bindings-20261028",
+          "reason": "对本批面经已绑定知识的技术错误做有一手来源支持的限定修正。",
+          "previousRecord": {
+            "key": "context-engineering",
+            "label": "上下文工程（Context Engineering）",
+            "filePath": "llm/agent",
+            "status": "pending",
+            "action": "updated",
+            "recordedAt": "2026-08-30",
+            "batch": "e2dba44a-025f-4188-b6da-efdf085842e1"
+          },
+          "publishedByPdfRun": 38614481957,
+          "previousPublication": {
+            "status": "published",
+            "batch": "title-verified6-quality-20261014",
+            "recordedAt": "2026-10-14",
+            "publishedAt": "2026-10-14T18:28:19Z",
+            "publishedByCommit": "afbce3dd82d0e693b14d20e2b3dd02a96c6731b3",
+            "publishedBySyncRun": 38614482119
+          }
+        }
       }
     }
   ],

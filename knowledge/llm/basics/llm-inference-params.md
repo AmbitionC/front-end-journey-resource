@@ -157,6 +157,7 @@ Temperature 控制分布尖锐程度，Top-K 用固定数量裁剪候选，Top-P
 <!-- interview-source-history:start -->
 - [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 - [小米汽车大模型算法一二面：奖励投机、采样与线上验证](../../../interview/xiaomi/ai/xiaomi-ai-1.md)
+- [字节 AI 应用开发暑期实习二面：Agent 架构、文件系统、Skills 与 Harness](../../../interview/bytedance/base/bytedance-base-88.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

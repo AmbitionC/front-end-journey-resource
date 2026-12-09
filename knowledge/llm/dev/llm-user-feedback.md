@@ -135,6 +135,7 @@ type FeedbackEvent = {
 
 <!-- interview-source-history:start -->
 - [阿里云 AI 产品一面：模型基础、需求优先级与产品定位](../../../interview/alibaba/ai/alibaba-ai-27.md)
+- [淘天 Agent 优化实习二面：意图识别项目深挖与购物 Agent 设计](../../../interview/alibaba/ai/alibaba-ai-38.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
