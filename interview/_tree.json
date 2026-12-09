@@ -4115,6 +4115,23 @@
             "roleCategory": "Agent 与 AI 应用",
             "role": "AI Agent开发",
             "contentFormat": "short-qa-v2"
+          },
+          {
+            "label": "大疆后端开发一面：用例生成 Agent 深挖、WebSocket 与上传架构",
+            "key": "dji-base-1",
+            "isLeaf": true,
+            "filePath": "dji/base",
+            "tags": [
+              "Agent",
+              "项目深挖",
+              "WebSocket",
+              "文件上传"
+            ],
+            "updatedAt": "2026-12-09",
+            "department": "其他",
+            "roleCategory": "Agent 与后端工程",
+            "role": "后端开发",
+            "contentFormat": "short-qa-v2"
           }
         ]
       }
@@ -5315,6 +5332,37 @@
             "department": "其他",
             "role": "服务端",
             "roleCategory": "后端与系统工程"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "Sunmi",
+    "label": "商米",
+    "nodeType": "company",
+    "children": [
+      {
+        "key": "sunmi-department-other",
+        "label": "其他",
+        "nodeType": "department",
+        "children": [
+          {
+            "key": "sunmi-base-1",
+            "label": "商米运维工程师校招一二面：K8s 架构、Pod 重启排查与 AI 运维",
+            "isLeaf": true,
+            "filePath": "sunmi/base",
+            "department": "其他",
+            "role": "运维工程师（校招）",
+            "roleCategory": "运维与云原生",
+            "tags": [
+              "Kubernetes",
+              "运维",
+              "排障",
+              "高可用"
+            ],
+            "updatedAt": "2026-12-09",
+            "contentFormat": "short-qa-v2"
           }
         ]
       }

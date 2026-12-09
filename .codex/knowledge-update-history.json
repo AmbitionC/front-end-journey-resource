@@ -5790,15 +5790,6 @@
       "batch": "complete-remaining-91-2026-07-18"
     },
     {
-      "key": "python-oop",
-      "label": "Python 数据模型与面向对象",
-      "filePath": "data/python",
-      "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-07-18",
-      "batch": "complete-remaining-91-2026-07-18"
-    },
-    {
       "key": "numpy-basics",
       "label": "NumPy 数值计算基础",
       "filePath": "data/processing",
@@ -8430,6 +8421,35 @@
       "recordedAt": "2026-12-09",
       "status": "pending",
       "reason": "华为 AI 应用一面考 K-Median 聚类（前 K 个样本初始化、曼哈顿距离、中心更新与边界）。全库仅 embedding-basics 以一段概念示例提到 K-Means，没有讲距离与中心配套、逐维中位数和空簇/平局规则，语义检索无可复用知识点，故新建并自带练一练。"
+    },
+    {
+      "key": "kubernetes-basics",
+      "label": "Kubernetes 基础：组件、Pod 生命周期、访问与排障",
+      "filePath": "backend/devops",
+      "action": "create",
+      "batch": "daily-content-20261209-c04",
+      "recordedAt": "2026-12-09",
+      "status": "pending",
+      "reason": "商米运维校招一面连续考 K8s 架构、Pod 创建流程、部署、外部访问、kubeconfig 多集群、RBAC、Calico 与 Flannel、Pod 周期性重启和域名反查 Ingress。全库只有 docker-basics、health-check、nginx-proxy 分别讲容器、探针和代理，没有讲 K8s 组件分工、调度、RBAC 和 CNI 的知识点，语义检索无可复用项，故新建并自带练一练。"
+    },
+    {
+      "key": "python-oop",
+      "label": "Python 数据模型与面向对象",
+      "filePath": "data/python",
+      "action": "update",
+      "batch": "daily-content-20261209-c04",
+      "recordedAt": "2026-12-09",
+      "status": "pending",
+      "reason": "商米运维一面问 list 与 tuple 的区别，作者把内存大小答反。原文只有可变性对比表，补充 list 预分配与元素数组分离导致更占内存的原因，并附 CPython 3.7 实测 getsizeof 数据。",
+      "previousRecord": {
+        "key": "python-oop",
+        "label": "Python 数据模型与面向对象",
+        "filePath": "data/python",
+        "status": "pending",
+        "action": "updated",
+        "recordedAt": "2026-07-18",
+        "batch": "complete-remaining-91-2026-07-18"
+      }
     }
   ],
   "deliveryEvidence": {

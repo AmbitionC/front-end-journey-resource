@@ -91,6 +91,12 @@ HTTP 服务定义最大请求时长和 drain deadline；后台 worker 让当前�
 
 **答案：A。** 同时让 readiness 失败，负载均衡器不再把新请求发过来。
 
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [商米运维工程师校招一二面：K8s 架构、Pod 重启排查与 AI 运维](../../../interview/sunmi/base/sunmi-base-1.md)
+<!-- interview-source-history:end -->
+
 ## 参考资料
 
 - [Kubernetes：Container probes](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes)

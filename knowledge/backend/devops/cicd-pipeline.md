@@ -317,6 +317,12 @@ CI 流水线里 lint 失败了，应该怎样？
 
 **答案：D。** 任何一步失败都阻断后续，才能保证进入生产的都通过了检查。
 
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [商米运维工程师校招一二面：K8s 架构、Pod 重启排查与 AI 运维](../../../interview/sunmi/base/sunmi-base-1.md)
+<!-- interview-source-history:end -->
+
 ## 参考资料
 
 - [SLSA Specification v1.2](https://slsa.dev/spec/v1.2/)

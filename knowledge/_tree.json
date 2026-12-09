@@ -72,6 +72,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "模型能力评估与选型",
+            "key": "llm-model-selection",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "contentStatus": "published",
+            "heat": 14,
+            "currRank": 5,
+            "updatedAt": "2026-11-17",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "用固定任务集比较模型质量、工具行为、时延与成本，再按业务约束选型。先建立可接受基线和失败分类，不能凭排行榜、单次体感或参数量决定所有场景。"
+            },
+            "interviewCount": 8,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "模型对齐：SFT、偏好数据与安全",
             "key": "llm-alignment",
             "isLeaf": true,
@@ -86,22 +102,6 @@
             "quickRead": {
               "text": "SFT 用示范教授行为，偏好学习塑造选择，安全还依赖运行时边界与独立评测。Agent 轨迹先核验版本、上下文和终态，再清洗、同源切分并按成功、失败与人工修正分流；工程故障优先修链路，失败动作不能直接当正确示范。"
             }
-          },
-          {
-            "label": "模型能力评估与选型",
-            "key": "llm-model-selection",
-            "isLeaf": true,
-            "filePath": "llm/basics",
-            "contentStatus": "published",
-            "heat": 13,
-            "currRank": 5,
-            "updatedAt": "2026-11-17",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "用固定任务集比较模型质量、工具行为、时延与成本，再按业务约束选型。先建立可接受基线和失败分类，不能凭排行榜、单次体感或参数量决定所有场景。"
-            },
-            "interviewCount": 7,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "RLHF、RLAIF 与 DPO 的差异",
@@ -1313,14 +1313,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 76,
+            "heat": 77,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "Plan与执行模式的区别是运行时允许产生的效果；规划阶段要限制Shell、MCP等间接写入，执行前复核计划版本和权限，Todo勾选不能代替完成证据。具体产品须核对实际版本和入口。"
             },
-            "interviewCount": 70,
+            "interviewCount": 71,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1957,14 +1957,14 @@
             "isLeaf": true,
             "filePath": "llm/production",
             "contentStatus": "published",
-            "heat": 21,
+            "heat": 22,
             "currRank": 5,
             "updatedAt": "2026-07-16",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "按资源与操作授予最小必要权限，宿主和工具共同落实，默认拒绝越界动作。描述、角色或技能不自动授予执行权，授权变化、审批范围与审计要有明确生命周期。"
             },
-            "interviewCount": 15,
+            "interviewCount": 16,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -2036,11 +2036,11 @@
             "isLeaf": true,
             "filePath": "llm/production",
             "contentStatus": "published",
-            "heat": 13,
+            "heat": 14,
             "currRank": 5,
             "updatedAt": "2026-07-16",
             "interviewBaseHeat": 6,
-            "interviewCount": 7,
+            "interviewCount": 8,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "线上反馈闭环不是收集点赞后直接改 prompt，而是把生产信号转换为可复现案例，进入版本化评估集，用离线和人工校准验证候选变更，再通过受控发布观察真实影响。每个箭头都有质量门，才能避免“修一个案例，退化一大片”。"
@@ -3487,11 +3487,11 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 11,
+            "heat": 12,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
-            "interviewCount": 5,
+            "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "WebSocket 提供双向消息通信；HTTP/1.1可用Upgrade建立，HTTP/2可用扩展CONNECT。适合持续双向交互，SSE更贴近单向文本事件。连接建立不代表消息已获授权或业务已完成，应用仍须处理鉴权、背压、心跳、重连游标与事件重放。"
@@ -3503,14 +3503,14 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 10,
+            "heat": 11,
             "currRank": 5,
             "updatedAt": "2026-11-06",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "幂等键将同一逻辑请求的重试绑定到一次执行和可重放结果。服务端按租户与操作划定作用域，用原子账本取得执行权，并核对请求指纹；同键不同请求应冲突。外部副作用超时时先确认结果，不能删除记录后盲重试，保留期也限定重试保证。 释放执行锁不等于删除幂等结果，租约和结果保留期要分别设计。"
             },
-            "interviewCount": 9,
+            "interviewCount": 10,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3519,11 +3519,11 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 8,
+            "heat": 9,
             "currRank": 5,
             "updatedAt": "2026-10-29",
             "interviewBaseHeat": 6,
-            "interviewCount": 2,
+            "interviewCount": 3,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "大文件上传不应让应用服务器先完整接收再转发对象存储。更可扩展的方式是：应用创建受限上传会话和 PENDING 元数据，客户端使用短时预签名直接上传各 part，对象存储记录校验信息，客户端提交完成请求后，应用验证完整性与内容，最后才把文件标记 READY。"
@@ -3924,11 +3924,11 @@
             "isLeaf": true,
             "filePath": "backend/devops",
             "contentStatus": "published",
-            "heat": 15,
+            "heat": 16,
             "currRank": 5,
             "updatedAt": "2026-12-01",
             "interviewBaseHeat": 1,
-            "interviewCount": 14,
+            "interviewCount": 15,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "工作流结果通知与平台告警承担不同责任；先区分尝试、重试和终态，再统计失败、延迟、积压与采集健康。告警归属率先定义窗口和分母，降噪还要核对漏报、误路由与接手时长。"
@@ -3999,6 +3999,21 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "CI/CD 流水线与安全发布",
+            "key": "cicd-pipeline",
+            "isLeaf": true,
+            "filePath": "backend/devops",
+            "contentStatus": "published",
+            "heat": 4,
+            "currRank": 3,
+            "updatedAt": "2026-07-18",
+            "interviewBaseHeat": 3,
+            "interviewCount": 1,
+            "quickRead": {
+              "text": "CI在每次提交时构建并测试，CD把通过检查的制品逐级发布。构建只做一次，同一个不可变制品经测试、安全扫描和签名后晋级到staging和生产；Agent服务还要把评测设为质量门，密钥不进仓库，发布出问题能快速回滚到上一个签名版本。"
+            }
+          },
+          {
             "label": "Docker Compose 多服务开发环境",
             "key": "docker-compose",
             "isLeaf": true,
@@ -4012,14 +4027,19 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
-            "label": "CI/CD 流水线与安全发布",
-            "key": "cicd-pipeline",
+            "label": "Nginx 反向代理与负载均衡",
+            "key": "nginx-proxy",
             "isLeaf": true,
             "filePath": "backend/devops",
             "contentStatus": "published",
             "heat": 3,
             "currRank": 3,
-            "updatedAt": "2026-07-18"
+            "updatedAt": "2026-11-17",
+            "quickRead": {
+              "text": "Nginx 按监听入口、虚拟主机与 URI 规则分派请求，再由 upstream 选择业务实例。流式代理须分别核对缓冲、读取间隔超时与协议升级；关闭响应缓冲不保证端到端完全无缓冲。"
+            },
+            "interviewBaseHeat": 1,
+            "interviewCount": 2
           },
           {
             "label": "数据库备份、恢复与演练",
@@ -4038,21 +4058,6 @@
             }
           },
           {
-            "label": "Nginx 反向代理与负载均衡",
-            "key": "nginx-proxy",
-            "isLeaf": true,
-            "filePath": "backend/devops",
-            "contentStatus": "published",
-            "heat": 2,
-            "currRank": 2,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "Nginx 按监听入口、虚拟主机与 URI 规则分派请求，再由 upstream 选择业务实例。流式代理须分别核对缓冲、读取间隔超时与协议升级；关闭响应缓冲不保证端到端完全无缓冲。"
-            },
-            "interviewBaseHeat": 1,
-            "interviewCount": 1
-          },
-          {
             "label": "SQL 注入与参数化查询",
             "key": "sql-injection",
             "isLeaf": true,
@@ -4064,6 +4069,36 @@
             "interviewBaseHeat": 1,
             "interviewCount": 1,
             "interviewCountBasis": "verified-public-posts"
+          },
+          {
+            "label": "健康检查、优雅启停与就绪探针",
+            "key": "health-check",
+            "isLeaf": true,
+            "filePath": "backend/ops",
+            "contentStatus": "published",
+            "heat": 2,
+            "currRank": 2,
+            "updatedAt": "2026-07-17",
+            "interviewBaseHeat": 1,
+            "interviewCount": 1,
+            "quickRead": {
+              "text": "startup探针保护慢启动，通过前不执行其他探针；readiness决定能否接流量，失败只摘流量不重启；liveness只处理进程卡死等无法自愈的本地故障，不应检查数据库等外部依赖。优雅关闭先让readiness失败并等负载均衡摘除，再处理完在途请求、关闭连接池后退出。"
+            }
+          },
+          {
+            "label": "Kubernetes 基础：组件、Pod 生命周期、访问与排障",
+            "key": "kubernetes-basics",
+            "isLeaf": true,
+            "filePath": "backend/devops",
+            "contentStatus": "published",
+            "interviewBaseHeat": 0,
+            "updatedAt": "2026-12-09",
+            "quickRead": {
+              "text": "K8s是声明式编排：apiserver存取期望状态，调度器选节点，kubelet启动容器，控制器持续纠偏。Pod要探针通过并加入Service后端才接流量；四层用Service、七层用Ingress且需控制器；kubeconfig定身份、RBAC只授允许。排查重启先分清容器重启与Pod替换，看退出原因与上次日志。"
+            },
+            "interviewCount": 1,
+            "heat": 1,
+            "currRank": 1
           },
           {
             "label": "密码哈希、Salt 与凭证存储",
@@ -4078,16 +4113,6 @@
           {
             "label": "配置、Secret 与环境隔离",
             "key": "secrets-config",
-            "isLeaf": true,
-            "filePath": "backend/ops",
-            "contentStatus": "published",
-            "heat": 1,
-            "currRank": 1,
-            "updatedAt": "2026-07-17"
-          },
-          {
-            "label": "健康检查、优雅启停与就绪探针",
-            "key": "health-check",
             "isLeaf": true,
             "filePath": "backend/ops",
             "contentStatus": "published",
@@ -4131,6 +4156,21 @@
             "updatedAt": "2026-07-18"
           },
           {
+            "label": "Python 数据模型与面向对象",
+            "key": "python-oop",
+            "isLeaf": true,
+            "filePath": "data/python",
+            "contentStatus": "published",
+            "heat": 2,
+            "currRank": 2,
+            "updatedAt": "2026-12-09",
+            "interviewBaseHeat": 1,
+            "interviewCount": 1,
+            "quickRead": {
+              "text": "Python数据模型决定对象行为：list可变且为追加预留空位，通常比同内容的tuple更占内存，tuple固定紧凑可作字典键。属性查找依次经过数据描述符、实例__dict__、类属性和__getattr__，多继承按C3线性化的MRO查找；dataclass和Protocol让数据结构与接口更清晰。"
+            }
+          },
+          {
             "label": "Python 环境与包管理",
             "key": "python-env",
             "isLeaf": true,
@@ -4143,16 +4183,6 @@
           {
             "label": "Python 类型注解与 Pydantic",
             "key": "python-typing",
-            "isLeaf": true,
-            "filePath": "data/python",
-            "contentStatus": "published",
-            "heat": 1,
-            "currRank": 1,
-            "updatedAt": "2026-07-18"
-          },
-          {
-            "label": "Python 数据模型与面向对象",
-            "key": "python-oop",
             "isLeaf": true,
             "filePath": "data/python",
             "contentStatus": "published",
@@ -4692,14 +4722,14 @@
             "isLeaf": true,
             "filePath": "network/tcpIp",
             "contentStatus": "published",
-            "heat": 23,
+            "heat": 24,
             "currRank": 5,
             "updatedAt": "2026-11-28",
             "interviewBaseHeat": 10,
             "quickRead": {
               "text": "从状态机理解建连与关闭：末ACK丢失时LAST-ACK端重传FIN，TIME-WAIT端再次ACK并重启2MSL。"
             },
-            "interviewCount": 13,
+            "interviewCount": 14,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5599,14 +5629,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 30,
+            "heat": 32,
             "currRank": 5,
             "updatedAt": "2026-11-04",
             "quickRead": {
               "text": "用真实问题、个人职责、关键取舍和可核验产物介绍项目。评估需给任务、基线、样本与分母；展示脱敏的工具和状态轨迹，不把固定题数、工具数量或虚构收益当作能力证明。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 24,
+            "interviewCount": 26,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5615,14 +5645,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 25,
+            "heat": 26,
             "currRank": 5,
             "updatedAt": "2026-11-04",
             "quickRead": {
               "text": "从具体用户流程、痛点、基线和风险收敛最小可验收产品。KANO 分析功能满足与满意的关系，四象限须先定义两轴，再结合成本、依赖与证据验证排序；员工反馈报告还需防小群体与自由文本重新识别。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 19,
+            "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5631,14 +5661,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 24,
+            "heat": 25,
             "currRank": 5,
             "updatedAt": "2026-07-17",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "项目价值应在可比较任务和基线下衡量真实完成质量、风险、延迟、成本与使用负担。离线、shadow、canary和持续监控各自回答不同问题，不把演示成功或未校准总分当收益证明。"
             },
-            "interviewCount": 18,
+            "interviewCount": 19,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5710,14 +5740,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 7,
-            "currRank": 4,
+            "heat": 8,
+            "currRank": 5,
             "updatedAt": "2026-07-17",
             "quickRead": {
               "text": "系统设计先澄清用户、任务、输入输出与质量约束，再拆状态、工具、检索和执行边界。比较备选方案、失败恢复与容量，用证据说明取舍，开放问题不能靠堆框架名称回答。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 1,
+            "interviewCount": 2,
             "interviewCountBasis": "verified-public-posts"
           },
           {

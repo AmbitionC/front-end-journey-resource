@@ -343,6 +343,7 @@ Nginx 反代后，后端 Express 拿到的 `req.ip` 总是 Nginx 的地址。应
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [商米运维工程师校招一二面：K8s 架构、Pod 重启排查与 AI 运维](../../../interview/sunmi/base/sunmi-base-1.md)
 - [淘天 AI 应用研发实习：后端基础、Transformer 与训练](../../../interview/alibaba/ai/alibaba-ai-32.md)
 <!-- interview-source-history:end -->
 
