@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "用上 AI 写代码，论文变多了吗？",
+            "subtitle": "Anthropic 抽签送 400 位社科学者 Claude Code，跟踪半年看科研有没有变快",
+            "key": "frontier-anthropic-social-science-rct",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-09",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 像做药物试验一样，从 960 位社科学者里抽签选出 400 人，免费用两个月 Claude Code，另外 560 人作对照。六个月后，实验组新开的实证项目多了 14%，但投出或挂出的论文只多 4%，统计上不显著，质量分也没变。AI 主要被用来清洗数据、写代码，而学者最常卡在找数据。早就在用的人论文多 27%，但那批人是自己选的，不能全算工具的功劳。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-social-science-rct-design-v1.dark.png"
+          },
+          {
             "label": "你跟 AI 倾诉，它会跟你一起想歪",
             "subtitle": "Google 测了 12 个 AI 助手：只听用户一面之词时，能不能看清别人的真实意图",
             "key": "frontier-google-social-reasoning",
