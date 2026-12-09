@@ -28,3 +28,18 @@
 `references/papers.json`：卷子清单（company/short/slug/track/collection），新增卷子在这里登记 slug，slug 一经发布不再改（题目 id、做题记录都挂在上面）。
 
 **永远不进仓库的**：source_analysis、学生版/答案版 PDF、批次文件。
+
+## 4. 非单选题型（2026-12-09 owner 定）
+- **判断题**（南方电网 Q71–80、国投 Q91–100 这类「（   ）」结尾、无选项、原解析以「T。/F。」开头或答案为 T/F 的）：
+  按单选收，`options:{"A":"正确","B":"错误"}`，`answer` T→A、F→B，`type:"判断题"`。解析照常重写。
+- **主观题**（申论、议论文、公文、英语写作、翻译）：owner 选「按通用评分标准打分」——DeepSeek 按该文体通用阅卷维度打分，
+  **不写每题的 AI 参考答案**。收法：
+  ```
+  {id, no, kind:"open", module, type, point, difficulty, stem, options:{}, answer:"", analysis:"",
+   genre:"申论"|"议论文"|"公文"|"英语写作"|"翻译", limit:<题干写的字数，没写为 null>, figs, material}
+  ```
+  `analysis` 只在原卷有解析时按原解析重写，没有就留空，不编。给定资料挂 `material`（同一套资料的几段要合成一个 material，
+  别像早期转换那样把资料段落切成几道「题」——中储粮、华能、国机、兵器集团、三峡的资料分析段都有这个问题）。
+  不带 `kind` 的题一律当单选/多选处理（faas `validPaper` / `pick` 按 kind=open 放宽）。
+- 选项是图片的图形推理 / 折纸题（工行、邮储、农行、建行、交行、华夏、人保、兵器集团约 22 道）仍是单选：
+  整块选项图裁成一张挂在 `figs`，`options` 写 `{"A":"A","B":"B","C":"C","D":"D"}`。
