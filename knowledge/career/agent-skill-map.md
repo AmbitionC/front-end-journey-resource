@@ -157,9 +157,10 @@ RAG 这一层主要解决什么问题？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
-- [字节 Agent 二面：RAG 分块、查询改写与随机采样](../../interview/bytedance/base/bytedance-base-28.md)
-- [字节财经保险 AI 全栈实习一面：项目设计、AI Coding 与 Diff](../../interview/bytedance/base/bytedance-base-34.md)
 - [字节全栈：多智能体导购、客户端与系统评测](../../interview/bytedance/base/bytedance-base-43.md)
 - [字节全栈实习：Session、权限与前端基础](../../interview/bytedance/base/bytedance-base-46.md)
+- [字节财经保险 AI 全栈实习一面：项目设计、AI Coding 与 Diff](../../interview/bytedance/base/bytedance-base-34.md)
+- [字节 Agent 二面：RAG 分块、查询改写与随机采样](../../interview/bytedance/base/bytedance-base-28.md)
 - [字节全栈与测试：JVM、并发与 SQL 排查](../../interview/bytedance/base/bytedance-base-56.md)
+- [淘天 Agent 优化实习二面：意图识别项目深挖与购物 Agent 设计](../../interview/alibaba/ai/alibaba-ai-38.md)
 <!-- interview-source-history:end -->

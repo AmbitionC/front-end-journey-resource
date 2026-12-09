@@ -247,6 +247,17 @@ created_at: 2025-01-19T15:30:00
 
 笔记的核心价值：**以极低的上下文开销（每次只加载相关的几条）维持持久状态**。一个跨数十次工具调用、多轮上下文重置的任务，可以靠几百个 token 的笔记摘要保持进度一致性。
 
+### 文件系统作为外部上下文
+
+很多 Coding Agent 和通用 Agent 都把文件系统当作工作区，原因可以归纳为四点：
+
+- **容量不受窗口限制**：大文件和冗长的工具输出可以写入文件，上下文里只保留路径和摘要，需要时再用列目录、搜索、读取指定行按需取回，这正是 JIT 上下文的做法。
+- **持久且跨会话**：上下文被压缩、会话重启或换成子代理时，计划、进度笔记和中间结果仍在文件里。
+- **可检查、可回退**：人能直接打开查看 Agent 写了什么，配合版本控制可以对比和回滚，比不透明的记忆存储更容易审计。
+- **接口通用**：读、写、搜索、执行脚本这一小组工具就能覆盖大量任务，不必为每种数据单独设计工具。
+
+代价也要说清：需要[沙箱](agent-sandbox.md)和权限边界，防止误删、误改或越界读取；多个 Agent 同时写同一文件会冲突；文件多了以后要有目录和命名约定；查找依赖 Agent 自己的搜索策略，语义相近但措辞不同的内容不如向量检索容易找到，所以两者经常组合使用。
+
 ### 子代理架构（Sub-agent Architectures）
 
 主代理（Orchestrator）负责高层规划，将具体探索任务分配给子代理（Sub-agents）。子代理在各自干净的上下文窗口中深挖，最后只向主代理回传凝练摘要（通常 1,000–2,000 tokens）：
@@ -404,6 +415,7 @@ def calculate_relevance(content: str, query: str) -> float:
 - [腾讯 AI Agent 应用开发一面：上下文、强化学习与系统基础](../../../interview/tencent/ai/tencent-ai-11.md)
 - [海康威视 AI Agent 开发一面：可靠工具与任务状态](../../../interview/hikvision/ai/hikvision-ai-1.md)
 - [华为 AI 应用一面：Agent 与幻觉治理、K-Median 与滑动窗口](../../../interview/huawei/ai/huawei-ai-6.md)
+- [字节 AI 应用开发暑期实习二面：Agent 架构、文件系统、Skills 与 Harness](../../../interview/bytedance/base/bytedance-base-88.md)
 - [Coding Agent 项目面试：工具、上下文与记忆治理](../../../interview/common/agent/common-agent-2.md)
 <!-- interview-source-history:end -->
 

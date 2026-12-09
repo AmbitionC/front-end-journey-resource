@@ -103,6 +103,7 @@ Agent 系统设计面试拿到「设计企业客服 Agent」，前五分钟最�
 <!-- interview-source-history:start -->
 - [腾讯 WXG Agent 一面：项目演示、单调队列与消息一致性](../../interview/tencent/ai/tencent-ai-35.md)
 - [大疆后端开发一面：用例生成 Agent 深挖、WebSocket 与上传架构](../../interview/dji/base/dji-base-1.md)
+- [淘天 Agent 优化实习二面：意图识别项目深挖与购物 Agent 设计](../../interview/alibaba/ai/alibaba-ai-38.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

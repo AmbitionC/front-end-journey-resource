@@ -1219,6 +1219,23 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-09"
+          },
+          {
+            "label": "字节 AI 应用开发暑期实习二面：Agent 架构、文件系统、Skills 与 Harness",
+            "key": "bytedance-base-88",
+            "isLeaf": true,
+            "filePath": "bytedance/base",
+            "department": "其他",
+            "role": "AI 应用开发暑期实习",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "Agent",
+              "ReAct",
+              "Skills",
+              "上下文工程"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-09"
           }
         ]
       },
@@ -2308,6 +2325,23 @@
             "department": "淘天",
             "role": "AI 应用研发",
             "updatedAt": "2026-11-17"
+          },
+          {
+            "label": "淘天 Agent 优化实习二面：意图识别项目深挖与购物 Agent 设计",
+            "key": "alibaba-ai-38",
+            "isLeaf": true,
+            "filePath": "alibaba/ai",
+            "tags": [
+              "意图识别",
+              "Prompt",
+              "Agent",
+              "系统设计"
+            ],
+            "contentFormat": "short-qa-v2",
+            "department": "淘天",
+            "role": "Agent 优化实习",
+            "roleCategory": "Agent 与 AI 应用",
+            "updatedAt": "2026-12-09"
           }
         ]
       },
