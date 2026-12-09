@@ -56,6 +56,8 @@ print(docs)  # ["doc1", "doc2"]
 - **`dict`**：工具注册表（tool registry）、元数据（metadata）存储、LLM 的消息结构 `{"role": "user", "content": "..."}`。
 - **`set`**：去重已访问 URL、快速判断 token 是否在词表中（`O(1)` vs list 的 `O(n)`）。
 
+**list 和 tuple 谁更占内存？** 元素相同时，list 通常更大。原因有两个：一是 list 的元素存放在单独申请的数组里，对象本身还要记录容量；tuple 创建后长度固定，元素指针直接跟在对象头后面，结构更紧凑。二是 list 为了让 `append` 均摊 O(1)，扩容时会多申请一些空位，`len` 小于实际容量。用 `sys.getsizeof` 可以观察到这一点：在 64 位 CPython 3.7 上，三个元素的 list 是 120 字节，tuple 是 80 字节；对一个空 list 连续 append，大小会按 104、136、200 这样阶梯式增长，而不是每加一个元素涨 8 字节。具体字节数随 Python 版本和平台变化，“可变带来额外开销”这个结论不变。注意 `getsizeof` 只统计容器本身，不包含元素对象。
+
 ```python
 # RAG 场景：用 dict 存储文档块与向量的映射
 chunk_store: dict[str, dict] = {
@@ -480,6 +482,12 @@ a = "hello" 之后执行 a += " world"，发生了什么？
 - D. MRO 中的下一个类
 
 **答案：D。** Python 用 C3 线性化确定 MRO，super() 沿这条链往下走，这是 Mixin 能正确协作的关键。
+
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [商米运维工程师校招一二面：K8s 架构、Pod 重启排查与 AI 运维](../../../interview/sunmi/base/sunmi-base-1.md)
+<!-- interview-source-history:end -->
 
 ## 参考资料
 
