@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "records": [
     {
       "key": "transformer-arch",
@@ -8398,6 +8398,16 @@
       "action": "create",
       "batch": "frontier-daily-20261208",
       "recordedAt": "2026-12-08",
+      "status": "published",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+    },
+    {
+      "key": "frontier-anthropic-social-science-rct",
+      "label": "用上 AI 写代码，论文变多了吗？",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261209",
+      "recordedAt": "2026-12-09",
       "status": "pending",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
