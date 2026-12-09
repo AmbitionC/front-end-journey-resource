@@ -6406,7 +6406,7 @@
   "literals": [
     {
       "articlePath": "knowledge/llm/agent/agent-skill-design.md",
-      "articleSha256": "8a267c0fb4acc9777ef6749bdafeb9883d1fe9ab7404a9a9b76b681def03dff8",
+      "articleSha256": "52001d88a98ff63c93638da606fdf5bb4e5eeeb072c6cf36fbb7abb3c3f169f5",
       "sourceText": ".agents/skills/<id>/"
     }
   ]
