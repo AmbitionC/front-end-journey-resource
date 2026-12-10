@@ -76,6 +76,8 @@ function quickSortInPlace(values) {
 
 验证空数组、单项、全相等、重复值、升序和逆序，与独立数值排序结果比较，并检查返回同一数组、元素多重集合未变；拒绝非法输入发生在第一次交换之前。教学实现不表示原作者现场代码或通过结果。
 
+大量重复值是否退化，要看分区如何处理等值元素。例如把所有等值元素都划到同一侧的二路实现，在全相等输入上可能连续得到 `0` 与 `n−1` 的分割，总工作为 `n+(n−1)+…`，达到 O(n²)。不能由此断言所有二路快排都如此；双向扫描在等值处停下可形成较均衡的分割。上面的三向实现则一次收拢整个等值区且不再递归它，全相等输入只需 O(n) 扫描。[Princeton：重复键与分区方法](https://algs4.cs.princeton.edu/23quicksort/)
+
 ## 稳定性为什么重要
 
 稳定排序保证比较 key 相等的元素保持输入相对顺序。先按姓名稳定排序，再按部门稳定排序，最终同部门内仍按姓名；若第二次不稳定，第一次顺序会被破坏。
@@ -89,6 +91,12 @@ function quickSortInPlace(values) {
 排序期间不修改 key。若比较昂贵，先 decorate：为每个元素计算一次 sort key，排序后 undecorate，这就是 Schwartzian transform 的思路。
 
 ## 部分排序与选择
+
+### 求中位数：完整排序与选秩的工作量不同
+
+先约定空数组如何处理，以及偶数长度取较小、较大中位数还是两个中间值的均值。若完整升序排序，奇数长度 n 取从 0 开始的下标 `floor(n/2)`；偶数取均值时使用下标 `n/2−1` 与 `n/2`，并按数值类型处理溢出与精度。例如 `[7,2,9,4]` 排成 `[2,4,7,9]`，取均值的中位数是 5.5。
+
+采用完整快速排序时，主要成本仍是平均 O(n log n)、最坏 O(n²)，最后读取中间项只需常数工作。若只要一个或两个中间秩，可用 Quickselect 只处理目标所在区间；正确随机化并处理重复键的版本期望 O(n)，连续极端划分仍可能 O(n²)，不能把选择算法的复杂度说成完整快排的复杂度。[Princeton：Median and order statistics](https://algs4.cs.princeton.edu/25applications/)解释了二者的区别；具体分区、原地修改及重复值边界见[数组中的 Quickselect](../../data-structure/algorithm/algorithm-array.md)。
 
 ### 自定义比较器：拼接后的最大数字
 
@@ -195,6 +203,7 @@ function maxSortedChunks(values) {
 <!-- interview-source-history:start -->
 - [阿里云 SRE 运维开发一面：部署、网络与最大拼接数](../../../interview/alibaba/ai/alibaba-ai-20.md)
 - [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
+- [字节音视频一面：一致性哈希、并发与 MySQL](../../../interview/bytedance/base/bytedance-base-89.md)
 - [字节 Agent 实习：生成质量、多智能体与缓存](../../../interview/bytedance/base/bytedance-base-52.md)
 - [网易云音乐全栈一面：JavaScript、排序与 RAG](../../../interview/netease/fullstack/netease-fullstack-2.md)
 - [58同城 Agent 开发一面：MCP、数据查询与后端基础](../../../interview/58tongcheng/ai/58tongcheng-ai-1.md)
@@ -203,6 +212,7 @@ function maxSortedChunks(values) {
 ## 参考资料
 
 - [Princeton Algorithms：Quicksort 与三向划分](https://algs4.cs.princeton.edu/23quicksort/)
+- [Princeton Algorithms：中位数与顺序统计量](https://algs4.cs.princeton.edu/25applications/)
 - [MIT OCW 6.006（2008）：Lecture Notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2008/resources/lecture-notes/)
 - [MIT OCW 6.006（2011）：Lecture Notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/)
 - [MDN — Array.sort 比较器与原地排序](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)

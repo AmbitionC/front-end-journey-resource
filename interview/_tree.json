@@ -1236,6 +1236,23 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-09"
+          },
+          {
+            "label": "字节音视频一面：一致性哈希、并发与 MySQL",
+            "key": "bytedance-base-89",
+            "isLeaf": true,
+            "filePath": "bytedance/base",
+            "department": "其他",
+            "role": "AI Agent 方向（标题自述）",
+            "roleCategory": "AI 与后台工程",
+            "tags": [
+              "一致性哈希",
+              "并发",
+              "MySQL",
+              "算法"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-10"
           }
         ]
       },
@@ -2539,6 +2556,22 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-11-27"
+          },
+          {
+            "label": "阿里 AI 开发一面：项目文件职责、长期记忆与评测",
+            "key": "alibaba-ai-39",
+            "isLeaf": true,
+            "filePath": "alibaba/ai",
+            "department": "其他",
+            "role": "AI 开发",
+            "roleCategory": "AI 与后台工程",
+            "tags": [
+              "长期记忆",
+              "Skill",
+              "评测"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-10"
           }
         ]
       },

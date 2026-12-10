@@ -1329,14 +1329,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 40,
+            "heat": 41,
             "currRank": 5,
             "updatedAt": "2026-11-14",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "Skill按需组织任务说明、资源和版本，工具执行仍由运行时校验。MCP解决能力接入，Skill可使用本地或MCP工具，两者可组合；自定义YAML注册表要区分官方格式，发现不等于执行，路径、输入和权限边界也不能被配置绕过。"
             },
-            "interviewCount": 39,
+            "interviewCount": 40,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1409,14 +1409,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 32,
+            "heat": 33,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "Agent记忆按用途管理当前状态、可恢复checkpoint、长期事实和证据，写入与检索都有来源和权限边界。LangGraph按super-step提交完整快照，并保存步内成功节点写入；挂checkpointer不会自动写入任意变量。Claude Code持久文件仅在加载后进入当前上下文，文件格式不等于通用记忆架构。"
             },
-            "interviewCount": 26,
+            "interviewCount": 27,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1505,14 +1505,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 20,
+            "heat": 21,
             "currRank": 5,
-            "updatedAt": "2026-10-28",
+            "updatedAt": "2026-12-10",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "会话摘要是带来源和覆盖范围的有损视图。冻结前缀、校验关键事实后再替换，同步保留未覆盖尾部；异步提交用原子版本检查拒绝旧摘要，回源与继续任务验证比压缩比例更重要。"
+              "text": "把摘要当带来源和版本的工作视图；长期记忆另按主体、范围、证据与更新规则提炼候选，校验通过后才保存。同步压缩先校验后替换，异步提交须防迟到覆盖。"
             },
-            "interviewCount": 14,
+            "interviewCount": 15,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3319,6 +3319,21 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "Java NIO 与 Reactor：就绪、缓冲与背压",
+            "key": "java-nio-reactor",
+            "isLeaf": true,
+            "filePath": "backend/java",
+            "updatedAt": "2026-12-10",
+            "quickRead": {
+              "text": "Selector 报告连接 I/O 就绪，不承诺完整消息；事件循环维护非阻塞读写、分帧和连接状态。耗时业务交有界执行器，结果回投所属循环，部分写与慢客户端需要缓冲上限，关闭后丢弃迟到结果。"
+            },
+            "interviewBaseHeat": 0,
+            "interviewCount": 2,
+            "heat": 2,
+            "currRank": 2,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "请求上下文与洋葱模型",
             "key": "koa-middleware",
             "isLeaf": true,
@@ -3327,21 +3342,6 @@
             "heat": 1,
             "currRank": 1,
             "updatedAt": "2026-07-18"
-          },
-          {
-            "label": "Java NIO 与 Reactor：就绪、缓冲与背压",
-            "key": "java-nio-reactor",
-            "isLeaf": true,
-            "filePath": "backend/java",
-            "updatedAt": "2026-10-04",
-            "quickRead": {
-              "text": "Selector 报告连接 I/O 就绪，不承诺完整消息；事件循环维护非阻塞读写、分帧和连接状态。耗时业务交有界执行器，结果回投所属循环，部分写与慢客户端需要缓冲上限，关闭后丢弃迟到结果。"
-            },
-            "interviewBaseHeat": 0,
-            "interviewCount": 1,
-            "heat": 1,
-            "currRank": 1,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "key": "python-model-serving-workers",
@@ -3550,14 +3550,14 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 6,
+            "heat": 7,
             "currRank": 4,
             "updatedAt": "2026-10-28",
             "quickRead": {
               "text": "RPC 描述调用远端服务的合同，gRPC 常以 Protobuf 定义接口并支持多种调用形式。它可基于 HTTP，二者不是互斥层级；兼容演进、deadline、重试与幂等需按实际操作设计。Java HttpClient 可同步或异步发 HTTP，RPC 是契约抽象，取消不保证远端动作未执行。"
             },
             "interviewBaseHeat": 3,
-            "interviewCount": 3,
+            "interviewCount": 4,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3680,14 +3680,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 35,
+            "heat": 36,
             "currRank": 5,
-            "updatedAt": "2026-11-29",
+            "updatedAt": "2026-12-10",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "InnoDB聚簇索引叶子保存记录，二级索引保存索引列和主键定位；覆盖索引也可能因MVCC可见性判断访问聚簇记录，优化要结合查询条件、索引范围与执行计划。"
             },
-            "interviewCount": 34,
+            "interviewCount": 35,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3696,14 +3696,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 22,
+            "heat": 23,
             "currRank": 5,
             "updatedAt": "2026-11-28",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "事务定义提交/回滚与隔离边界；MVCC用ReadView和undo选可见版本，锁协调冲突。日志生成、写入与持久化有别，启用binlog时需按配置协调prepare、binlog和引擎commit，不能编三类日志无条件落盘全序。"
             },
-            "interviewCount": 21,
+            "interviewCount": 22,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3856,6 +3856,23 @@
             "currRank": 2
           },
           {
+            "label": "一致性哈希：环、虚拟节点与迁移边界",
+            "key": "consistent-hashing",
+            "isLeaf": true,
+            "filePath": "backend/database",
+            "tags": [
+              "面试知识"
+            ],
+            "updatedAt": "2026-12-10",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "把Key与节点Token映射到同一环并寻找后继，节点变化只迁移受影响区间；虚拟节点分散负载，但不解决热点Key或一致性协议。"
+            },
+            "interviewCount": 2,
+            "heat": 2,
+            "currRank": 2
+          },
+          {
             "label": "ORM 实体、关系与查询边界",
             "key": "typeorm-entity",
             "isLeaf": true,
@@ -3880,23 +3897,6 @@
             "quickRead": {
               "text": "分布式 ID 先明确唯一范围和顺序合同：单节点递增、号段内递增、全局趋势有序与严格全局顺序各不相同。号段和序列缓存可能交错或留空洞，ID 大小不能直接证明业务提交先后；时钟、节点身份与故障恢复也须纳入设计。"
             }
-          },
-          {
-            "label": "一致性哈希：环、虚拟节点与迁移边界",
-            "key": "consistent-hashing",
-            "isLeaf": true,
-            "filePath": "backend/database",
-            "tags": [
-              "面试知识"
-            ],
-            "updatedAt": "2026-11-12",
-            "interviewBaseHeat": 0,
-            "quickRead": {
-              "text": "把Key与节点Token映射到同一环并寻找后继，节点变化只迁移受影响区间；虚拟节点分散负载，但不解决热点Key或一致性协议。"
-            },
-            "interviewCount": 1,
-            "heat": 1,
-            "currRank": 1
           },
           {
             "key": "database-performance-diagnosis",
@@ -4733,6 +4733,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "锁、信号量与并发同步",
+            "key": "os-thread-sync",
+            "isLeaf": true,
+            "filePath": "cs/os",
+            "contentStatus": "published",
+            "heat": 19,
+            "currRank": 5,
+            "updatedAt": "2026-12-10",
+            "interviewBaseHeat": 1,
+            "quickRead": {
+              "text": "同步先区分互斥、可见性、等待和公平。实例 synchronized 锁 this，静态同步锁声明类 Class 对象；HotSpot 锁状态、持有者与等待记录随 JDK 和锁模式变化，不能把线程ID固定塞进对象头。"
+            },
+            "interviewCount": 18,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "HTTP 请求、响应与报文结构",
             "key": "http-message",
             "isLeaf": true,
@@ -4749,35 +4765,19 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
-            "label": "锁、信号量与并发同步",
-            "key": "os-thread-sync",
-            "isLeaf": true,
-            "filePath": "cs/os",
-            "contentStatus": "published",
-            "heat": 18,
-            "currRank": 5,
-            "updatedAt": "2026-11-28",
-            "interviewBaseHeat": 1,
-            "quickRead": {
-              "text": "同步先区分互斥、可见性、等待和公平。实例 synchronized 锁 this，静态同步锁声明类 Class 对象；HotSpot 锁状态、持有者与等待记录随 JDK 和锁模式变化，不能把线程ID固定塞进对象头。"
-            },
-            "interviewCount": 17,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
             "label": "进程、线程与协程",
             "key": "os-process-thread",
             "isLeaf": true,
             "filePath": "cs/os",
             "contentStatus": "published",
-            "heat": 15,
+            "heat": 16,
             "currRank": 5,
-            "updatedAt": "2026-11-20",
+            "updatedAt": "2026-12-10",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "进程承载地址空间与资源，内核线程是系统调度的执行流，协程由语言运行时挂起与恢复。Linux/POSIX经典启动路径中fork创建子进程，exec替换映像且不改变PID；普通Python脚本与JVM业务代码在运行时所在进程内执行。C++20协程机制与调度器职责、等待和就绪积压仍需分别理解。"
             },
-            "interviewCount": 14,
+            "interviewCount": 15,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5016,6 +5016,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "排序算法、稳定性与外部排序",
+            "key": "algorithm-sorting",
+            "isLeaf": true,
+            "filePath": "cs/algorithm",
+            "contentStatus": "published",
+            "heat": 12,
+            "currRank": 5,
+            "updatedAt": "2026-12-10",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "排序先确认稳定性、内存和输入合同。三向快速排序维护小于、等于、待检与大于四区，右端换来的值必须再次检查；随机化控制期望成本，最坏复杂度与递归栈仍须说明。外部排序再考虑分块、归并和I/O。"
+            },
+            "interviewCount": 6,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "BFS、DFS、最短路与拓扑排序",
             "key": "algorithm-graph",
             "isLeaf": true,
@@ -5028,22 +5044,6 @@
               "text": "图算法先确定方向、权重与目标：BFS/DFS 处理遍历，最短路按边权选择，拓扑排序只属于 DAG。岛屿数量在约定四邻接后求陆地连通分量，发现时标记，每格处理一次。依赖批次冻结当前零入度集合，同批仍需资源协调；最小割集还要区分点/边、包含极小或全局最小代价。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 5,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "排序算法、稳定性与外部排序",
-            "key": "algorithm-sorting",
-            "isLeaf": true,
-            "filePath": "cs/algorithm",
-            "contentStatus": "published",
-            "heat": 11,
-            "currRank": 5,
-            "updatedAt": "2026-11-30",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "排序先确认稳定性、内存和输入合同。三向快速排序维护小于、等于、待检与大于四区，右端换来的值必须再次检查；随机化控制期望成本，最坏复杂度与递归栈仍须说明。外部排序再考虑分块、归并和I/O。"
-            },
             "interviewCount": 5,
             "interviewCountBasis": "verified-public-posts"
           },
@@ -5640,6 +5640,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "用业务指标证明 Agent 项目价值",
+            "key": "agent-project-evaluation",
+            "isLeaf": true,
+            "filePath": "career",
+            "contentStatus": "published",
+            "heat": 27,
+            "currRank": 5,
+            "updatedAt": "2026-07-17",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "项目价值应在可比较任务和基线下衡量真实完成质量、风险、延迟、成本与使用负担。离线、shadow、canary和持续监控各自回答不同问题，不把演示成功或未校准总分当收益证明。"
+            },
+            "interviewCount": 21,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "从真实需求定义 Agent 项目",
             "key": "agent-project-requirements",
             "isLeaf": true,
@@ -5652,22 +5668,6 @@
               "text": "从具体用户流程、痛点、基线和风险收敛最小可验收产品。KANO 分析功能满足与满意的关系，四象限须先定义两轴，再结合成本、依赖与证据验证排序；员工反馈报告还需防小群体与自由文本重新识别。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 20,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "用业务指标证明 Agent 项目价值",
-            "key": "agent-project-evaluation",
-            "isLeaf": true,
-            "filePath": "career",
-            "contentStatus": "published",
-            "heat": 26,
-            "currRank": 5,
-            "updatedAt": "2026-07-17",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "项目价值应在可比较任务和基线下衡量真实完成质量、风险、延迟、成本与使用负担。离线、shadow、canary和持续监控各自回答不同问题，不把演示成功或未校准总分当收益证明。"
-            },
             "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"
           },

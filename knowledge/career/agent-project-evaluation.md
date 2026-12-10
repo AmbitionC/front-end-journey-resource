@@ -106,6 +106,7 @@ Canary 让少量合格用户真实使用，限制工具和预算，设置自动�
 - [字节全栈二、三面：幂等、索引与字符串匹配](../../interview/bytedance/base/bytedance-base-32.md)
 - [淘天 AI 应用开发暑期实习二面：RAG 评测、工具与成本控制](../../interview/alibaba/ai/alibaba-ai-31.md)
 - [字节后端与 Agent 开发三面：领域建模、项目评测与基础](../../interview/bytedance/base/bytedance-base-80.md)
+- [阿里 AI 开发一面：项目文件职责、长期记忆与评测](../../interview/alibaba/ai/alibaba-ai-39.md)
 - [阿里国际 AI 应用研发一面：JDK 8、消息可靠性与 RAG](../../interview/alibaba/ai/alibaba-ai-25.md)
 - [优酷 AI 应用二面：业务数据、编排、上下文与评测](../../interview/alibaba/ai/alibaba-ai-37.md)
 - [字节后端与 Agent HR 面：能力复用、主动性与日常 AI 实践](../../interview/bytedance/base/bytedance-base-83.md)

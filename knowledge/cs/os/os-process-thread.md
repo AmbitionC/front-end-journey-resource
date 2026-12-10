@@ -135,6 +135,19 @@ sequenceDiagram
 
 “时间片”还要说清由谁执行。协作式 C++20 协程没有因为时间到了就自动在任意指令处挂起：长计算需要拆分并在合适位置交还执行权，或放到受控的工作线程；阻塞调用也会占住所在线程。结合队列长度、等待分布、CPU、内存和下游容量测量，再设置背压、超时与取消。Go 运行时的抢占、P 与工作窃取属于另一套具体实现，可另读 [Go GMP 调度](../../backend/runtime/go-gmp-scheduling.md)，不把作者提及 GMP 当成 C++ 标准协程的答案。
 
+### Go、Java、C++ 怎么在同一层次比较
+
+先比较执行单元，再比较运行时调度与同步；不能用一种语言的协程，对比另一种语言的整套并发库。
+
+| 范围 | 执行与调度边界 |
+|---|---|
+| Go goroutine | 运行时把 goroutine 复用到一组 OS 线程；更细的 G/M/P 关系见 [Go GMP 调度](../../backend/runtime/go-gmp-scheduling.md) |
+| Java 平台线程 | 按 Java 25 Thread API，通常与受 OS 调度的内核线程一对一映射；线程池则在这些执行资源上接纳、排队和调度任务 |
+| Java 虚拟线程 | Java 运行时调度的用户态线程，通常借助一组平台线程作 carrier；适合大量等待型任务，不会增加 CPU 核数或自动提供共享状态安全 |
+| C++ 线程与 C++20 协程 | `std::thread` 管理一个执行线程的表示与生命周期；标准协程另提供挂起/恢复机制，何时在哪恢复由相应库或执行器组织，不能默认有 Go 式调度器 |
+
+Go 的线程复用见 [Go FAQ](https://go.dev/doc/faq#goroutines)；Java 的平台/虚拟线程区分见 [Java 25 Thread](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html)；C++ 的线程对象合同见 [C++20 N4861 thread](https://timsong-cpp.github.io/cppwp/n4861/thread.thread.class)，协程边界则是前述 await 协议。它们共同要求明确任务何时完成、失败怎样传播、共享数据怎样同步；调度器本身不能替代这些协议。Java 的容量管理与内存同步分别继续阅读 [Java 线程池](../../backend/java/java-thread-pool.md)与[线程同步](os-thread-sync.md)，不要用线程池参数代替 happens-before 的解释。
+
 ## 五、三者对比
 
 | 维度 | 进程 | 线程 | 协程 |
@@ -205,14 +218,14 @@ sequenceDiagram
 
 ### 高频考点题 3：协程
 
-关于协程，下面说法正确的是？
+关于本文单线程 asyncio 事件循环中的 Task 切换，下面说法正确的是？
 
 - A. 由操作系统内核抢占式调度
 - B. 协程就是进程
 - C. 每个协程都有一套独立的虚拟地址空间
 - D. 通常用户态协作式切换
 
-**答案：D。** 协程切换不经过内核，但长时间不让出会阻塞同线程的其他协程。
+**答案：D。** 这里指同一事件循环内的任务切换；长时间不让出会阻塞其他 Task，不能推广为所有运行时都只采用协作调度。
 
 ## 出现于（热度来源）
 
@@ -223,6 +236,7 @@ sequenceDiagram
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
 - [字节后端与 Agent 开发三面：领域建模、项目评测与基础](../../../interview/bytedance/base/bytedance-base-80.md)
 - [字节 Agent 后端一面：进程线程、Transformer 与训练](../../../interview/bytedance/base/bytedance-base-31.md)
+- [字节音视频一面：一致性哈希、并发与 MySQL](../../../interview/bytedance/base/bytedance-base-89.md)
 - [腾讯 CDG 金融科技二面：Agent 评估、协程与存储基础](../../../interview/tencent/ai/tencent-ai-29.md)
 - [腾讯云智武汉多轮：运行时、索引、锁与消息消费](../../../interview/tencent/base/tencent-base-4.md)
 - [蚂蚁暑期面经：线程池、数据来源与多 Agent 评测](../../../interview/antfin/ai/antfin-ai-14.md)
@@ -251,3 +265,6 @@ sequenceDiagram
 
 - [Linux man-pages：posix_spawn 创建并执行子进程](https://man7.org/linux/man-pages/man3/posix_spawn.3.html)
 - [Linux man-pages：wait 与退出状态](https://man7.org/linux/man-pages/man2/wait.2.html)
+
+- [Java SE 25：平台线程与虚拟线程](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html)（2026-12-10 核验）
+- [C++20 N4861：thread 类与执行线程](https://timsong-cpp.github.io/cppwp/n4861/thread.thread.class)

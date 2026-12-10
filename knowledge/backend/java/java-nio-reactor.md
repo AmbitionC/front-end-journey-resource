@@ -37,6 +37,27 @@ Java NIO 的 Selector 通知的是“某个连接可以尝试 I/O”，不是“
 
 执行器满时需明确拒绝或暂停读取，不能把压力转成无界队列。取消或关闭发生后，迟到的业务结果也要按连接版本与状态丢弃。
 
+## Netty 如何把 Reactor 变成可用的网络框架
+
+下面按 **Netty 4.1 API** 解释，不把某个项目的线程数、底层 transport 或 handler 配置当成默认事实。前面的图已经给出连接、事件循环与业务卸载的关系，Netty 在此基础上管理连接生命周期、缓冲与处理链。
+
+| Netty 抽象 | 对应职责 |
+|---|---|
+| `Channel` | 表达网络 I/O 通道及其状态，包含关联的 EventLoop 和 Pipeline；不只代表已接受的 TCP 连接，也可表示监听通道等 |
+| `EventLoop` / `EventLoopGroup` | Channel 注册后，由所属 EventLoop 处理 I/O；一个 EventLoop 通常服务多个 Channel，Group 组织多个循环 |
+| `ChannelPipeline` / `ChannelHandler` | 每个 Channel 有自己的处理链，handler 负责解码、编码、业务与事件处理 |
+| `ChannelFuture` | 异步操作的完成通知，可观察成功、失败或取消；方法返回不等于写入已经完成 |
+
+这些对应来自 [Channel](https://netty.io/4.1/api/io/netty/channel/Channel.html)、[EventLoop](https://netty.io/4.1/api/io/netty/channel/EventLoop.html) 与 [ChannelPipeline](https://netty.io/4.1/api/io/netty/channel/ChannelPipeline.html) 的公开合同。常见 NIO 服务端用接收连接的一组循环与处理已接收连接的另一组循环，官方示例称为 boss/worker；它不是“每条连接一条线程”，也不意味着 worker 自动成为耗时业务池。[Netty 4.x 用户指南](https://netty.io/wiki/user-guide-for-4.x.html)
+
+沿一次请求看：transport 接收字节，入站 handler 按链的顺序解码、校验并交给业务；响应再经过出站 handler 编码并写出。入站向链尾传播，出站向链头传播，并跳过不处理该方向的 handler；从 `Channel` 发起与从某个 `ChannelHandlerContext` 发起操作的起点不同，不能只背“全部 handler 倒序”。收到一段 ByteBuf 也不保证完整消息，解码器仍需按协议处理半包、粘包与长度上限。[Pipeline 事件传播规则](https://netty.io/4.1/api/io/netty/channel/ChannelPipeline.html)
+
+默认 I/O 路径上的 handler 不能阻塞事件循环。可为耗时 handler 指定单独的 `EventExecutorGroup`，或按前文把任务交给有界业务执行器；线程切换后还要维护结果顺序、关闭与取消。`write` 先进入缓冲，`flush` 请求冲刷，`writeAndFlush` 合并两步；成功的写完成通知仍不是对端业务已处理的证明。应观察返回的 Future 失败，并在 `exceptionCaught` 中按协议记录、传播或关闭；引用计数 ByteBuf 则按消费或转交责任释放，不能吞异常后泄漏缓冲。[用户指南的缓冲与异常示例](https://netty.io/wiki/user-guide-for-4.x.html)
+
+写缓冲超过高水位时，`Channel.isWritable()` 可变为 false，下降到低水位以下后再恢复；这是压力信号，**不是拒绝继续 write 的硬容量上限**。应用需结合 `channelWritabilityChanged` 减慢生产、限制输出队列，必要时控制读取和入口接纳。信号不被消费，内存仍可能持续增长；水位估算还受消息大小估算器影响。[WriteBufferWaterMark](https://netty.io/4.1/api/io/netty/channel/WriteBufferWaterMark.html)、[Channel.isWritable](https://netty.io/4.1/api/io/netty/channel/Channel.html#isWritable())
+
+最后分清 API 与 transport：NIO transport 使用 Java NIO；Linux epoll、macOS/BSD kqueue 等原生 transport 有各自依赖、平台与 Channel/EventLoop 配置，不能把所有 Netty 部署都描述成直接调用 epoll。[官方 native transports 说明](https://netty.io/wiki/native-transports.html)支持这种区分；具体版本、CPU 架构与可用性须按实际部署核对。
+
 ## Reactor 与异步完成通知
 
 Reactor 围绕就绪事件，应用仍调用读写并处理返回；异步完成模型则报告已提交操作的结果。两者都可能使用事件循环，但不能因为没有阻塞线程就称它们完全相同。
@@ -81,6 +102,7 @@ Reactor 事件循环里遇到慢数据库查询，合理做法是？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [字节音视频一面：一致性哈希、并发与 MySQL](../../../interview/bytedance/base/bytedance-base-89.md)
 - [字节 Agent：任务取消、Spring 配置与并发执行](../../../interview/bytedance/base/bytedance-base-45.md)
 <!-- interview-source-history:end -->
 
@@ -91,3 +113,10 @@ Reactor 事件循环里遇到慢数据库查询，合理做法是？
 - [Java 21：Selector](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/Selector.html)
 - [Java 21：SocketChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/SocketChannel.html)
 - [Java 21：SelectableChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/SelectableChannel.html)
+
+- [Netty 4.1：Channel、异步 I/O 与可写状态](https://netty.io/4.1/api/io/netty/channel/Channel.html)
+- [Netty 4.1：EventLoop 的注册与处理职责](https://netty.io/4.1/api/io/netty/channel/EventLoop.html)
+- [Netty 4.1：ChannelPipeline 事件方向与业务卸载](https://netty.io/4.1/api/io/netty/channel/ChannelPipeline.html)
+- [Netty 4.1：WriteBufferWaterMark](https://netty.io/4.1/api/io/netty/channel/WriteBufferWaterMark.html)
+- [Netty：4.x 用户指南](https://netty.io/wiki/user-guide-for-4.x.html)
+- [Netty：Native transports](https://netty.io/wiki/native-transports.html)

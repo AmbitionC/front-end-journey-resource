@@ -101,9 +101,50 @@ sem_wait(&sem);          // 占用一个连接
 sem_post(&sem);          // 归还
 ```
 
-互斥锁强调"所有权"(谁加锁谁解锁),信号量则没有所有权概念——一个线程 `wait`、另一个线程 `post` 完全合法,因此它也常用来做线程间的**事件通知**。（参见 [POSIX sem_wait](https://pubs.opengroup.org/onlinepubs/9799919799/functions/sem_wait.html)）
+POSIX mutex 与 Java ReentrantLock 等锁有持有者约束（具体错误行为按 API），信号量则没有这类所有权概念——一个线程 `wait`、另一个线程 `post` 完全合法,因此它也常用来做线程间的**事件通知**。（参见 [POSIX sem_wait](https://pubs.opengroup.org/onlinepubs/9799919799/functions/sem_wait.html)）
 
 [Java 25 Semaphore](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html)也明确区分这一点：初始化为1且使用中始终至多保留一个许可，才是这里的二元用法；其他线程可以释放许可。普通计数信号量仅设初值1不会自动阻止重复释放导致许可增加，所以应用仍须管理获取、归还与取消路径。不能从“同时只准一个进入”推导出所有权、公平性或与某种 mutex 完全相同的错误处理。
+
+## Go 的锁：把同步原语落到 sync API
+
+前面 POSIX mutex 与 Java monitor 的持有者规则不能直接套到 Go。Go 标准库常用 `sync.Mutex` 做互斥，`sync.RWMutex` 做多读者或单写者的互斥；两者零值都是未锁定状态，可直接使用，但**首次使用后不能复制**。结构体包含这些锁时通常通过指针共享，用指针接收器操作，避免按值传参或返回造成锁副本。以下合同按 [Go sync 官方文档](https://pkg.go.dev/sync)核验。
+
+| 类型 | 常用方法 | 调用要点 |
+|---|---|---|
+| `sync.Mutex` | `Lock()`、`Unlock()` | 获取互斥权限，使用后配对释放；不是可重入锁 |
+| `sync.RWMutex` | `RLock()`、`RUnlock()`；`Lock()`、`Unlock()` | 读锁允许多个读者，写锁排除读者与其他写者；读锁内不能修改受保护数据 |
+| 两种锁的尝试获取 | `TryLock() bool`；RWMutex 另有 `TryRLock() bool` | Go 1.18 起提供；成功才取得锁，失败不能被当作同步或无锁读的依据 |
+
+下面是 API 用法示意，不是原帖现场代码，也未在本环境编译运行：
+
+```go
+import "sync"
+
+type Counter struct {
+    mu sync.RWMutex
+    n  int
+}
+
+func (c *Counter) Add(delta int) {
+    c.mu.Lock()
+    defer c.mu.Unlock()
+    c.n += delta
+}
+
+func (c *Counter) Value() int {
+    c.mu.RLock()
+    defer c.mu.RUnlock()
+    return c.n
+}
+```
+
+所有对 n 的并发访问遵守同一把锁；`defer` 把本次成功获取与函数退出时释放配对，但不会解决锁顺序或长时间持锁。锁保护的是对象不变量，不是某一行代码的外观。[Mutex 合同](https://pkg.go.dev/sync#Mutex)给出 Unlock 与后续 Lock 的同步关系；失败的 TryLock 不建立这种关系。
+
+Go 的 Mutex、RWMutex **不绑定特定 goroutine，更不绑定某条 OS 线程**；合同允许一个 goroutine 获取后安排另一个释放。这不等于可以随意解锁：锁未处于相应读/写锁定状态却调用释放是运行时错误，仍需清楚定义交接与释放责任。同一 goroutine 再次 Lock 已锁定的 Mutex 会等待，不能套用 Java ReentrantLock 的重入规则。[Mutex.Unlock](https://pkg.go.dev/sync#Mutex.Unlock)、[RWMutex.Unlock](https://pkg.go.dev/sync#RWMutex.Unlock)
+
+RWMutex 不支持持有读锁直接升级为写锁，也不支持原子地把写锁降为读锁。若先 RUnlock 再 Lock，中间已有其他写者进入的可能，必须在写锁内重新检查先前读取的条件。有写者等待时，新 RLock 会被挡住，因此也不能依赖递归获取读锁；持着旧读锁再等新读锁可能阻碍等待写者取得权限。[RWMutex 合同](https://pkg.go.dev/sync#RWMutex)没有承诺严格 FIFO，也不能仅凭“读多”判断它比 Mutex 更快。
+
+`WaitGroup` 用来等待一组任务完成，`Once` 用于一次性初始化，channel 可表达通信与协调；它们不是与 Mutex 完全可互换的“锁类型”。回答锁的 API 时先讲获取、释放、保护对象与生命周期，再按实际需求解释是否要其他同步原语。
 
 ## Java synchronized 与 volatile：可见性不等于互斥
 
@@ -417,6 +458,7 @@ graph LR
 - [快手春招多轮面经：信号量、Top-K 与实验分流](../../../interview/kuaishou/ai/kuaishou-ai-13.md)
 - [腾讯混元 AI 后台开发暑期实习一面：数据安全、OpenClaw 与并发手写](../../../interview/tencent/ai/tencent-ai-27.md)
 - [滴滴 AI 应用与 Java 后端二面：硬编码规则、AI Coding 把关与并发安全](../../../interview/didi/ai/didi-ai-2.md)
+- [字节音视频一面：一致性哈希、并发与 MySQL](../../../interview/bytedance/base/bytedance-base-89.md)
 - [字节全栈与测试：JVM、并发与 SQL 排查](../../../interview/bytedance/base/bytedance-base-56.md)
 - [阿里云 AI 应用一面：并发审查、RAG 评估与海量商品](../../../interview/alibaba/ai/alibaba-ai-16.md)
 - [美团后端暑期一面：RAG 消融、工具调用与并发一致性](../../../interview/meituan/ai/meituan-ai-2.md)
@@ -449,3 +491,5 @@ graph LR
 - [JLS 21：后置自增语义](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2)
 - [Java SE 25 AbstractQueuedSynchronizer：原子状态与等待协议](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/AbstractQueuedSynchronizer.html)
 - [Java SE 25 Semaphore：二元用法与无所有者语义](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html)（2026-10-29 核验）
+
+- [Go sync：Mutex、RWMutex 与 TryLock API](https://pkg.go.dev/sync)（2026-12-10 核验）
