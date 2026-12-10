@@ -19,6 +19,14 @@
 
 虚拟节点不是新增硬件，也不是副本。多个 Token 指向同一机器，不能把它们当作独立故障域；选副本时还要保证物理节点与机架等约束。[Cassandra 文档](https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html)对此分别讨论路由、虚拟节点与复制。
 
+### 节点权重与每次请求加权随机有什么区别
+
+带权 Token 环把容量权重落实为环上的位置安排。例如 [Envoy 1.36 的 Ring Hash](https://www.envoyproxy.io/docs/envoy/v1.36.0/intro/arch_overview/upstream/load_balancing/load_balancers#ring-hash)按权重比例放置多个环条目：A 权重为 1、B 为 2，可分别放 100、200 个条目，比只放 1、2 个更能减小随机位置造成的区间份额偏差。这些条目在处理请求时已经确定；同一键、相同环配置和可用节点集合下，后继查找仍得到同一归属。
+
+每次请求独立按 A、B 的权重随机抽取节点，则是在分配请求概率：同一个键的两次请求也可能去不同机器。它可以用于无需键亲和性的负载分配，但不能仅凭“权重为 1:2”就推导出一致性哈希的稳定映射。随机生成 Token 位置与每次请求重新随机选节点，是两个不同的随机发生时机。
+
+100、200 是上述实现的示例，不是通用配置值，也不保证请求量精确为 1:2；区间长度、键分布和热点都会影响实测负载。增加虚拟节点主要改善环划分的粒度，不能自动消除请求随机波动或单个热点键。调整权重也可能改变键归属，需连同路由版本与迁移计划验证。
+
 ## 它没有解决什么
 
 一个极热的键仍映射到同一主归属范围，虚拟节点不自动拆开该键的请求。复制、读写一致性、故障检测、迁移期间双写/转发与旧路由失效也需要独立协议。名称中的“一致性”描述映射的变化性质，不等于数据库强一致、共识或分布式事务。
@@ -68,8 +76,10 @@
 
 <!-- interview-source-history:start -->
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
+- [字节音视频一面：一致性哈希、并发与 MySQL](../../../interview/bytedance/base/bytedance-base-89.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
 
 - [Apache Cassandra：Dynamo 与 Token Ring](https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html)
+- [Envoy 1.36：Ring Hash 的权重与环条目](https://www.envoyproxy.io/docs/envoy/v1.36.0/intro/arch_overview/upstream/load_balancing/load_balancers#ring-hash)

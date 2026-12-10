@@ -35,6 +35,14 @@ B+ 树是多路平衡搜索树，与 B 树的核心区别在于：
 
 真实代价还受键宽、页填充率、缓存命中、范围大小、回表与读写负载影响。宽主键会使 InnoDB 二级索引的叶子记录变大；缓存中的上层页也不一定产生物理磁盘读取。因此不能说“B 树必然更慢”或“B+ 树所有查询都走固定三次磁盘”。MySQL 8.4 文档把 InnoDB 普通索引称为 B-tree，并说明记录位于叶子页；本文沿用 B+ 树的教学说法解释这种布局，不把所有存储引擎和索引类型混为一谈。[InnoDB 索引物理结构](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html)
 
+### 三层 B+ 树能装多少记录：先给参数，再计算
+
+先约定“三层”包含根页、中间页和叶子页。设每个内部页最多指向 `f` 个子页，每个叶页最多容纳 `r` 条相应索引记录；在各层都达到该容量的简化模型中，根页连接 `f` 个中间页，它们连接 `f²` 个叶页，因此容量约为 **`f²r` 条索引记录**。若根与中间页扇出不同，应改写为 `f_root × f_internal × r`，不能机械套同一个 f。
+
+估算 f，要用页的可用空间除以导航项的平均开销，并核对键、子页引用及页面布局；估算 r，则用叶页可用空间除以相应记录的平均开销。页头、目录槽、记录头、变长字段和实际填充率都需计入。聚簇叶页保存行数据，二级叶页保存索引列和主键，因此同一页大小下两者的 r 通常不同。[MySQL 8.4 的页结构说明](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-physical-structure.html)给出默认 16 KiB 页及非满页边界；默认页大小本身仍不足以算出容量。
+
+例如**仅作算术教学假设**，若 f=100、r=50，则三层模型为 `100 × 100 × 50 = 500000` 条记录；这不是某张 MySQL 表的实测或通用上限。题目没有页大小、键宽和记录大小时，应返回计算方法及缺失参数，不能回答固定几千万行。记录条数也不是数据字节数，若问存储大小还须给出行与索引的字节口径；三层导航同样不保证三次物理磁盘 I/O。
+
 ### 聚簇索引 vs 二级索引
 
 这是 InnoDB 中最重要的概念对，必须透彻理解。
@@ -70,6 +78,8 @@ MemTable 满后可转为不可变表，由后台 flush 生成有序 SST 文件�
 “放大”应说明测量口径：读了多少候选数据才能满足逻辑读取，写了多少持久字节才能完成逻辑更新，以及物理占用相对存活数据多了多少。Compaction 策略会在这些维度间取舍，不能直接说“LSM 写一定快、B+ 树读一定快”。例如反复更新同一批键，需同时看前台确认条件、后台压缩能否跟上、查询尾延迟与峰值磁盘空间；比较还须固定数据、缓存、读写比例和持久性要求，本文没有运行性能实验。
 
 ## 索引类型对比
+
+分类维度可以重叠：主键与二级索引描述 InnoDB 的存储角色，唯一与非唯一描述约束，单列与联合描述列数，全文与普通有序索引又是不同访问结构。例如一个二级索引可以同时是“联合、唯一”的，不能把下表各行当作互斥分类。
 
 | 类型 | 英文 | 唯一性 | 允许 NULL | 说明 |
 |------|------|--------|-----------|------|
@@ -425,6 +435,7 @@ InnoDB 使用的 B+ 树，下面哪一项正确？
 - [蚂蚁财富技术部一面：协作式 Agent、交付门禁与后端基础](../../../interview/antfin/ai/antfin-ai-4.md)
 - [滴滴 AI 应用与 Java 后端二面：硬编码规则、AI Coding 把关与并发安全](../../../interview/didi/ai/didi-ai-2.md)
 - [百度后端二面：Agent 风险、缓存与索引](../../../interview/baidu/ai/baidu-ai-9.md)
+- [字节音视频一面：一致性哈希、并发与 MySQL](../../../interview/bytedance/base/bytedance-base-89.md)
 - [腾讯 CDG 金融科技二面：Agent 评估、协程与存储基础](../../../interview/tencent/ai/tencent-ai-29.md)
 - [字节全栈与测试：JVM、并发与 SQL 排查](../../../interview/bytedance/base/bytedance-base-56.md)
 - [腾讯云智武汉多轮：运行时、索引、锁与消息消费](../../../interview/tencent/base/tencent-base-4.md)
@@ -448,6 +459,7 @@ InnoDB 使用的 B+ 树，下面哪一项正确？
 - [RocksDB 维护者：存储结构、持久化与 Compaction](https://github.com/facebook/rocksdb/wiki/RocksDB-Overview)
 - [MySQL 8.4 Reference: InnoDB Multi-Versioning — Secondary Indexes](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-multi-versioning.html)
 - [MySQL 8.4 Reference: InnoDB Index Types](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-index-types.html)
+- [MySQL 8.4：InnoDB 索引页大小与填充率](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-physical-structure.html)
 - [MySQL 8.4 Reference: EXPLAIN](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/explain.html)
 - [MySQL 8.4 Reference: EXPLAIN Output — Using where](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/explain-output.html)
 - [MySQL 8.4 Reference: Data Types](https://dev.mysql.com/doc/refman/8.4/en/data-types.html)
