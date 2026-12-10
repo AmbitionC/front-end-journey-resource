@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "AI 跑了 5 小时，找到一颗矮行星候选",
+            "subtitle": "一位博士生让 Claude 翻公开的望远镜数据，找到一颗新的矮行星候选，再一步步验证",
+            "key": "frontier-anthropic-dwarf-planet",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-10",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "多伦多大学的一位博士生让 Claude 去公开的望远镜数据里找矮行星。Claude 自己写了平移叠加程序，挑了最少有人搜的银河北段，每片天区试了最多 25,000 条路径，不到五小时找到一颗直径约 700 到 900 公里的候选，又在多年、多台望远镜的照片里反复找到它。最有力的证据是人翻出的一张没参与算轨道的昴星团望远镜照片，天体正好在预测位置。MIT 团队几乎同时独立找到了同一颗，目前它仍是候选。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-dwarf-planet-stack-v1.dark.png"
+          },
+          {
             "label": "用上 AI 写代码，论文变多了吗？",
             "subtitle": "Anthropic 抽签送 400 位社科学者 Claude Code，跟踪半年看科研有没有变快",
             "key": "frontier-anthropic-social-science-rct",
