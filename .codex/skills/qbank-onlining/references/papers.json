@@ -313,5 +313,13 @@
   "slug": "ln-tobacco",
   "track": "soe",
   "collection": "汇编卷"
+ },
+ {
+  "company": "逻辑填空千题册",
+  "short": "逻辑填空",
+  "slug": "ljtk",
+  "track": "civil",
+  "collection": "千题册",
+  "title": "逻辑填空千题册"
  }
 ]

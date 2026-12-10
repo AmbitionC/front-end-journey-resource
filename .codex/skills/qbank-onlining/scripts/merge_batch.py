@@ -21,7 +21,7 @@ pub_f = os.path.join(repo, "qbank", p["track"], p["slug"] + ".json"); os.makedir
 img_dir = os.path.join(repo, "images", "qbank", p["slug"]); os.makedirs(img_dir, exist_ok=True)
 pub = json.load(open(pub_f)) if os.path.exists(pub_f) else {
     "slug": p["slug"], "track": p["track"], "company": p["company"], "short": p["short"],
-    "title": f"{p['short']}笔试题", "sourceLabel": f"来源：{p['collection']}", "materials": {}, "questions": []}
+    "title": p.get("title") or f"{p['short']}笔试题", "sourceLabel": f"来源：{p['collection']}", "materials": {}, "questions": []}
 def img(f):
     shutil.copyfile(os.path.join(root, p["company"], "img", f), os.path.join(img_dir, f)); return f"images/qbank/{p['slug']}/{f}"
 have = {q["id"] for q in pub["questions"]}; n = 0
