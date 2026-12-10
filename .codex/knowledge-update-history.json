@@ -8422,7 +8422,7 @@
       "action": "create",
       "batch": "frontier-daily-20261209",
       "recordedAt": "2026-12-09",
-      "status": "pending",
+      "status": "published",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     },
     {
@@ -8540,6 +8540,16 @@
           }
         }
       }
+    },
+    {
+      "key": "frontier-anthropic-dwarf-planet",
+      "label": "AI 跑了 5 小时，找到一颗矮行星候选",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261210",
+      "recordedAt": "2026-12-10",
+      "status": "pending",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
   ],
   "deliveryEvidence": {
