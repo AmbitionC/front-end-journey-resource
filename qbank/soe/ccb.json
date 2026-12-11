@@ -1,0 +1,2855 @@
+{
+ "slug": "ccb",
+ "track": "soe",
+ "company": "中国建设银行股份有限公司",
+ "short": "建设银行",
+ "title": "建设银行笔试题",
+ "sourceLabel": "来源：汇编卷",
+ "materials": {
+  "ccb-m1": {
+   "text": "根据以下资料回答问题。\n2022年上半年，H省地区生产总值为41717亿元，同比增长3.6%，比全国高1.1个百分点。分产业看，第一产业增加值为2884亿元，同比增长5.3%；第二产业增加值为16643亿元，同比增长3.4%；第三产业增加值为22190亿元，同比增长3.5%。以新技术、新产业、新业态、新模式为代表的“四新”经济正展现出蓬勃发展态势，成为投资的热点领域和推动经济增加值的强大引擎。“四新”经济增加值占地区生产总值比重4年提高10个百分点，达到31.7%。“四新”经济投资同比增长14.9%，高于固定资产投资增速7.4个百分点，占固定资产投资的比重为53.4%，同比提升3.5个百分点。分领域看，先进制造业投资增势强劲、占比最高，同比增长17.2%，占“四新”经济投资的比重为41.6%，拉动“四新”经济投资增长7.0个百分点；节能环保活动、新型生活性服务活动、现代综合管理活动投资增长较快，增速分别为17.9%、20.8%、29.5%；现代农林牧渔业、现代生产性服务活动、新型能源活动投资平稳增长，增速分别为1.0%、3.5%、5.7%。",
+   "figs": []
+  },
+  "ccb-m2": {
+   "text": "根据以下资料回答问题。\n2021年，S省全年社会消费品零售总额24133.2亿元，较2016年增长55.5%。按经营地分，城镇消费品零售额19816.2亿元，比上年增长15.6%；乡村消费品零售额4317.1亿元，增长17.1%。按消费类型分，商品零售额20783.6亿元，增长13.3%；餐饮收入3349.6亿元，增长34.9%。全年通过互联网实现的实物商品零售额2503.9亿元，比上年增长11.6%，占社会消费品零售总额的比重为10.4%。\n从限额以上企业（单位）主要商品零售额看，粮油、食品、饮料、烟酒类比上年增长18.6%，服装、鞋帽、针纺织品类增长16.4%，日用品类增长6.0%，化妆品类增长16.4%，家用电器和音像器材类增长15.3%，中西药品类增长16.6%，建筑及装潢材料类增长33.0%，汽车类增长10.0%，石油及制品类增长22.8%。",
+   "figs": [
+    "images/qbank/ccb/ccb-m2-chart.png"
+   ]
+  },
+  "ccb-m3": {
+   "text": "根据以下资料回答问题。",
+   "figs": [
+    "images/qbank/ccb/ccb-m3-table.png"
+   ]
+  },
+  "ccb-m4": {
+   "text": "Three years ago The Economist used the term “slowbalisation” to describe the fragile state of international trade and commerce. After the go-go 1990s and 2000s the pace of economic integration stalled in the 2010s, as firms grappled with the aftershocks of a financial crisis. The flow of goods and capital stagnated. Many bosses postponed big decisions on investing abroad: Just in time gave way to wait-and-see. No one knew if globalization faced a blip or extinction.\nNow the waiting is over, as the pandemic and war in Ukraine have triggered a once-in-a-generation reimagining of global capitalism in boardrooms and governments. Everywhere you look, supply chains are being transformed, for example, $9trn in inventories stockpiled as insurance against shortages and inflation. This new kind of globalization is about security, not efficiency. It could descend into protectionism, big government and worsening inflation. Alternatively, if firms and politicians show restraint, it could change the world economy for the better, keeping the benefits of openness while improving resilience.\nAfter the Berlin Wall fell in 1989, the lodestar of globalization was efficiency. Companies located production where costs were lowest, while investors deployed capital where returns were highest. All this kept prices low for consumers and helped lift 1bn people out of extreme poverty.\nBut hyper efficient globalization also had problems. Volatile capital flows destabilized financial markets. Many blue-collar workers in rich countries lost out. Covid-19 was a shock, but wars, extreme weather or another virus could easily disrupt supply chains in the next decade.\nOne indication that companies are shifting from efficiency to resilience is the vast build-up in precautionary inventories. The industries under most pressure are already reinventing their business models, encouraged by governments that from Europe to India are keen on “strategic autonomy”. The car industry is moving towards vertical integration, in which you control everything from nickel mining to chip design.\nThe danger is that a reasonable pursuit of security will morph into rampant protectionism, jobs schemes and hundreds of billions of dollars of industrial subsidies. The short-term effect of this would be more volatility and fragmentation that would push prices yet higher. The long run inefficiency from indiscriminately replicating supply chains would be enormous. Were you to duplicate a quarter of all multinational activity, the extra annual operating and financial costs involved could exceed 2% of world GDP.\nGovernments and firms must remember that resilience comes from diversification, not concentration at home. If you are a consumer of global goods and ideas—that is to say, a citizen of the world—you should hope globalization’s next phase involves the maximum possible degree of openness. A new balance between efficiency and security is a reasonable goal. Living in a subsidized bunker is not.",
+   "figs": []
+  },
+  "ccb-m5": {
+   "text": "Whenever America's Federal Reserve raises interest rates, investors reflexively worry about a crisis in emerging markets. Today it might appear the usual pattern is playing out. On July 27th the Fed is expected to raise rates by another three-quarters of a percentage point. Meanwhile, Sri Lanka has run out of foreign exchange, Argentina faces another default and many poor countries are in trouble. Look more closely, however, and the world economy has been transformed in ways that mean the nature and consequences of emerging-market turmoil have changed.\nThe archetypal emerging-market crisis was in 1997-98. As the Fed raised rates, pulling capital back to America, Thailand's currency peg broke, leading to a panic that floored South Korea and Indonesia. It then spread to Brazil and Russia, and to LTCM, a Wall Street hedge fund that collapsed. Calm was restored by the Fed and Treasury cajoling American banks to roll over loans, and by the IMF. Three American officials who led the firefighting were dubbed \"the committee to save the world\". A decade or so ago there was a faint echo of 1997-98 when the Fed signaled it would tighten policy, triggering a sell-off in emerging markets.\nYet today much has changed. Emerging economies' share of global GDP at market prices has risen from 21% to 43%, Asia's share of emerging-market output has doubled, to 60%, led by China and India. The weight of many crisis-prone places is small: Latin America represents 5% of world GDP and 1.4% of stock market value.\nAnother change is that many emerging markets have moved away from currency pegs, dollar debt and foreign borrowing. Today only 16% of their debts are in foreign currencies. Governments increasingly rely on local banks. Instead of sudden crises that spill back across borders and to Wall Street, many places face slower-burn and home-grown dangers: inflationary spirals or zombie banks.\nThe final change is that even where foreign creditors are important, their profile is different. For example, the \"Paris Club\" of creditors, which is composed mostly of rich countries and multilateral institutions such as the IMF, accounts for less than 60% of the poorest countries' debts, down from more than 80% in 2006. China accounts for about a fifth.\nThe good news is that panics in emerging markets seem less likely to inflict serious damage on the rest of the world. We calculate the countries most at risk of default today account for only 5% of GDP and 3% of global public debt. The bad news is that these places have 1.4bn people, or 18% of the global population, and face a huge humanitarian challenge with higher inflation, debt loads, interest rates and expensive oil and food.",
+   "figs": []
+  },
+  "ccb-m6": {
+   "text": "The term ESG (environmental, social and governance) investing dates as far back as 2004. The idea is that investors should evaluate firms based not just on their commercial performance but also on their environmental and social record and their governance, typically using numerical scores.\nUnfortunately, ESG suffers from three fundamental problems. First, because it lumps together a dizzying array of objectives, it provides no coherent guide for investors and firms to make the trade-offs that are inevitable in any society. Closing down a coal-mining firm is good for the climate but awful for its supplier and workers. Is it really possible to build vast numbers of wind farms quickly without damaging local ecology? By suggesting that these conflicts do not exist or can be easily resolved, ESG fosters delusion.\nThe industry's second problem is that it is not being straight about incentives. It claims that good behaviour is more lucrative for firms and investors. In fact, if you can stand the stigma, it is often very profitable for a business to externalise costs, such as pollution, onto society rather than bear them directly. As a result, the link between virtue and financial outperformance is suspect.\nFinally, ESG has a measurement problem: the various scoring systems have gaping inconsistencies and are easily gamed. Credit ratings have a 99% correlation across rating agencies. By contrast, ESG ratings tally little more than half the time. Firms can improve their ESG score by selling assets to a different owner who keeps running them just as before.\nIt is surely time, then, for a rethink. The first step is to unbundle those three letters: e, s and g. The more targets there are to hit, the less chance of bullseye-ing any of them. Regarding s, in a dynamic economy, individual firms will make different decisions about their social conduct in the pursuit of long-run profits within the law. Tech firms may appeal to the values of young employees to retain them; firms in declining industries may have to lay people off. There is no one template. The art of management, or g, is too subtle to be captured by box-ticking. Britain's listed firms have an elaborate governance code—and dismal performance.\nIt is better to focus simply on the e. Yet even that is not precise enough. The environment is an all-encompassing term, including biodiversity, water scarcity and so on. By far the most significant danger is from emissions, particularly those generated by carbon-belching industries. Put simply, the e should stand not for environmental factors, but for emissions alone. Investors and regulators are already pushing to make disclosure by firms of their emissions more uniform and universal. The more standardised they are, the easier it will be to assess which companies are large carbon culprits—and which are doing most to reduce emissions. Fund managers and banks should be better able to track the carbon footprints of their portfolios and whether they shrink over time.",
+   "figs": []
+  }
+ },
+ "questions": [
+  {
+   "id": "ccb-001",
+   "no": 1,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "2022年上半年，中国经济顶住压力，保持平稳增长，下列关于经济增长的说法中，错误的是（   ）。",
+   "options": {
+    "A": "人均总产出增长率的高低体现经济效率的高低",
+    "B": "经济增长率的高低体现了一个国家或地区在一定时期内产出的增长速度",
+    "C": "经济增长在图形上表现为生产可能性曲线上某一点沿曲线向外移动",
+    "D": "在宏观经济学中，经济增长通常被定义为产量的增加"
+   },
+   "answer": "C",
+   "analysis": "本题的关键是区分产能扩大与既有产能内部的产品调整。生产可能性边界表示资源和技术既定时能够达到的产出组合；沿边界改变位置，只是在不同产品之间重新配置资源。资源增多或技术改善带来的经济增长，应表现为整个边界向外扩展。因此，C把边界外移误写成了沿边界移动。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-002",
+   "no": 2,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "来自2022世界5G大会的数据显示，全国电信运营商5G累计投资4016亿元，加上移动流量、手机信息服务等消费，累计直接和间接带动经济产出8.56万亿元，经济增加值达2.79万亿元。这说明5G的建设与发展具有明显的（   ）。",
+   "options": {
+    "A": "收入效应",
+    "B": "溢出效应",
+    "C": "挤出效应",
+    "D": "棘轮效应"
+   },
+   "answer": "B",
+   "analysis": "本题要识别一项投资对相关行业产生的外部带动作用。5G建设不只形成通信领域的产出，还使应用服务及其他行业受益，这种影响超出投资项目自身范围，体现溢出效应。A关注价格变化后实际购买力的变化，C强调公共支出对私人支出的排挤，D描述消费水平上调后不易回落，都不符合材料重点。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-003",
+   "no": 3,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "某完全竞争厂商所面临的产品的市场价格为每件12元，该厂商的平均成本为每件15元，其中平均固定成本为每件3元，平均可变成本中的某项原材料过去以每件5元购进而市场价格已下降60%，则该厂商当前的正确决策应该是（   ）。",
+   "options": {
+    "A": "生产或不生产均可",
+    "B": "短期内继续生产",
+    "C": "按15元价格销售",
+    "D": "立即停产"
+   },
+   "answer": "B",
+   "analysis": "本题应按当前成本比较售价与平均可变成本。降价前每件产品的可变成本为15－3＝12元；原料每件节约5×60%＝3元，因此调整后的平均可变成本为9元，平均总成本为12元。售价也是12元，继续生产既能支付可变成本，也能弥补全部固定成本，处于收支相抵状态。完全竞争厂商不能自行将售价提高至15元。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-004",
+   "no": 4,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "下列曲线与其描述的经济学领域问题对应关系正确的是（   ）。",
+   "options": {
+    "A": "微笑曲线——国民收入与人口分配",
+    "B": "菲利普斯曲线——失业与通货膨胀",
+    "C": "洛伦兹曲线——政府税收收入与税率",
+    "D": "拉弗曲线——产业链与产业附加值"
+   },
+   "answer": "B",
+   "analysis": "本题考查几种经典经济曲线的对应含义。常见的短期菲利普斯曲线讨论失业率与通胀率的反向变动，B对应正确。微笑曲线比较产业链不同环节的附加值，洛伦兹曲线用人口累计份额和收入累计份额展示分配差异，拉弗曲线讨论税率与税收规模，所以其余搭配均有错位。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-005",
+   "no": 5,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "“两利相权取其重，两弊相权取其轻”形象地体现了国际贸易中的下列哪一理论？（   ）",
+   "options": {
+    "A": "绝对优势理论",
+    "B": "边际成本理论",
+    "C": "比较优势理论",
+    "D": "技术差距理论"
+   },
+   "answer": "C",
+   "analysis": "本题抓住的是相对优势，而不是生产效率的绝对高低。比较优势理论主张以机会成本衡量专业化方向：两种产品都占优势时，选择相对优势更大的；两种产品都处于劣势时，选择相对劣势较小的。各国据此分工并交换产品，仍可获得贸易收益。题中的取重、取轻正是在比较相对得失。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-006",
+   "no": 6,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "为支持小微企业和制造业等行业发展，将先进制造业按月全额退还增值税增量留抵税额政策范围扩大至符合条件的小微企业，并一次性退还小微企业存量留抵税额。以上举措属于（   ）。",
+   "options": {
+    "A": "贸易政策",
+    "B": "产业政策",
+    "C": "货币政策",
+    "D": "财政政策"
+   },
+   "answer": "D",
+   "analysis": "本题应从政策直接使用的工具判断类别。留抵退税处理的是企业尚未抵扣的增值税税额，属于税收制度及财政收入安排的调整，可以缓解企业资金占用，因而属于财政政策。措施虽然支持特定行业，但其直接工具仍是退税；货币政策主要通过利率、准备金等途径调节融资条件。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-007",
+   "no": 7,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "2022年前三季度我国社会融资规模增量累计为27.77万亿元。下列关于社会融资规模的说法中，正确的是（   ）。",
+   "options": {
+    "A": "主要从金融机构负债方进行统计",
+    "B": "主要反映实体经济通过金融机构获得的间接融资",
+    "C": "兼具总量和结构两方面信息",
+    "D": "不包括金融机构表外业务相关指标"
+   },
+   "answer": "C",
+   "analysis": "本题考查社会融资规模的统计视角及覆盖范围。该指标从实体经济获得资金的角度观察金融支持，既可看融资合计数，也可拆分贷款、债券、股票及有关表外融资，因而同时提供规模与构成信息。A把视角误放在金融机构负债端，B漏掉直接融资，D则排除了本应纳入的有关表外项目。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-008",
+   "no": 8,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "平均税率与边际税率会对人们在收入和闲暇之间的选择产生影响。以下说法正确的是（   ）。",
+   "options": {
+    "A": "平均税率变动产生乘数效应，边际税率的变动产生收入效应",
+    "B": "平均税率变动产生乘数效应，边际税率的变动产生替代效应",
+    "C": "平均税率变动产生替代效应，边际税率的变动产生收入效应",
+    "D": "平均税率变动产生收入效应，边际税率的变动产生替代效应"
+   },
+   "answer": "D",
+   "analysis": "本题要区分税收对可支配收入和劳动相对报酬的影响。平均税率衡量总收入中缴税的比例，在边际税率不变时，其变化主要改变可支配收入，对应收入效应。边际税率决定新增一单位劳动收入能留下多少，影响税后工资及闲暇的机会成本，对应替代效应。乘数效应不是这里比较的劳动选择机制。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-009",
+   "no": 9,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "在衡量一个国家的总体债务水平时，国家债务总额与GDP的比率通常被称为宏观杠杆率。下列关于宏观杠杆率的说法中，正确的是（   ）。",
+   "options": {
+    "A": "宏观杠杆率的上升将减小通货膨胀压力",
+    "B": "经济增速放缓会推动宏观杠杆率的上升",
+    "C": "积极的财政政策有利于降低宏观杠杆率",
+    "D": "宽松的货币政策有利于降低宏观杠杆率"
+   },
+   "answer": "B",
+   "analysis": "本题可从比率的分子、分母入手。宏观杠杆率＝债务总额÷名义GDP；在债务增长条件相同时，经济增速降低会使分母扩张较慢，从而推动这一比率上升。积极财政和宽松货币可能增加举债或融资，不能保证降低杠杆率；仅凭杠杆率变化，也不能直接断定通胀压力减小。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-011",
+   "no": 11,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "今年8月，LPR（贷款市场报价利率）迎来年内第三次下调。引起LPR 上下浮动的根本原因是（   ）。",
+   "options": {
+    "A": "经济发展增速",
+    "B": "国家货币政策",
+    "C": "市场资金的供求关系",
+    "D": "国家财政政策"
+   },
+   "answer": "C",
+   "analysis": "本题考查贷款利率变动背后的市场机制。资金需求旺盛而供给相对不足时，融资价格承受上行压力；供给充裕而需求偏弱时，则存在下行压力。因此，从市场利率的基础决定因素看，资金供求关系对应C。货币政策及经济增速会影响报价，但它们往往通过资金成本、融资需求等渠道发挥作用。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-012",
+   "no": 12,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "下表为某商业银行2021年12月31日按五级分类划分的贷款分布情况，则该商业银行2021年末不良贷款率为（   ）。",
+   "options": {
+    "A": "0.64%",
+    "B": "4.05%",
+    "C": "1.39%",
+    "D": "0.219%"
+   },
+   "answer": "C",
+   "analysis": "本题先确定不良贷款的统计范围，再计算其占全部贷款的比例。不良贷款包括次级、可疑和损失，合计140000＋80000＋40000＝260000百万元。表内五类贷款共18000000＋500000＋260000＝18760000百万元，因此不良贷款率＝260000÷18760000×100%≈1.3859%，保留两位小数为1.39%。关注类仍须计入分母，不能列入不良贷款分子。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/ccb/ccb-012-table.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-013",
+   "no": 13,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "2022年我国银行业金融机构中间业务实现稳步发展。关于商业银行中间业务，下列说法错误的是（   ）。",
+   "options": {
+    "A": "作为一种资产负债之外的和占用银行资产较少的业务，中间业务一般不运用或较少运用银行资金",
+    "B": "中间业务是指不构成商业银行表内资产、表内负债，形成银行利息收入的业务",
+    "C": "中间业务包括收取服务费或代客买卖差价的理财业务、咨询顾问、基金和债券的代理买卖、托管等业务",
+    "D": "银行卡、结算等属于传统中间业务"
+   },
+   "answer": "B",
+   "analysis": "本题的辨别点是中间业务形成哪类收入。银行通过结算、代理、托管、咨询等服务收取手续费或佣金，这类业务的典型收入属于非利息收入，B将其写成利息收入，正是错误所在。A说明资金占用较少的特点，C、D列举有关服务种类，均与中间业务的通常范围相符。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-014",
+   "no": 14,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "央行在金融市场上买入或卖出有价证券，吞吐货币，改变商业银行等存款类金融机构的可用资金，进而影响货币供应量和利率。最符合以上描述的是下列哪一种货币政策工具？（   ）",
+   "options": {
+    "A": "存款准备金",
+    "B": "公开市场业务",
+    "C": "再贴现",
+    "D": "再贷款"
+   },
+   "answer": "B",
+   "analysis": "本题可用操作方式定位货币政策工具。央行在市场上购买证券时向交易方支付资金，通常投放基础货币；卖出证券时则收回资金，通常回笼基础货币。这种通过证券交易调节流动性的操作就是公开市场业务。准备金工具调整缴存要求，再贴现和再贷款则是央行向金融机构提供资金的不同方式。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-015",
+   "no": 15,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "银行通常采用客户、行业、区域等限额管理的办法，授信对象多样化，防止单一因素波动对银行造成重大冲击，这种做法在风险管理中称为（   ）。",
+   "options": {
+    "A": "风险抑制",
+    "B": "风险分散",
+    "C": "风险对冲",
+    "D": "风险转移"
+   },
+   "answer": "B",
+   "analysis": "本题抓住授信对象多样化及限制集中度两个信息。把贷款分布到不同客户、行业和地区，可以降低某一共同冲击同时造成大量损失的程度，这就是风险分散。对冲通常依靠具有相反风险敞口的交易抵销损失，转移则把风险交由其他主体承担；题目没有出现这两类安排。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-016",
+   "no": 16,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 1,
+   "stem": "如果要评价企业股东投资回报价值的大小，最直观的指标是（   ）。",
+   "options": {
+    "A": "总资产周转率",
+    "B": "净资产收益率",
+    "C": "资产负债率",
+    "D": "毛利润率"
+   },
+   "answer": "B",
+   "analysis": "本题应寻找以股东投入所对应的权益为基础的收益指标。净资产收益率＝净利润÷平均股东权益×100%，能够表示每单位股东权益创造的利润，直接对应股东投资回报。A比较营业收入与资产规模，侧重周转效率；C反映负债程度；D衡量销售环节的毛利水平，都没有直接以股东权益作比较基础。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-017",
+   "no": 17,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 1,
+   "stem": "下列哪一项属于企业利用自身的商业信用，获得营运资金?（   ）",
+   "options": {
+    "A": "预付账款",
+    "B": "其他应收款",
+    "C": "应付账款",
+    "D": "银行存款"
+   },
+   "answer": "C",
+   "analysis": "本题考查经营往来如何形成短期资金来源。企业先取得商品、以后付款，会形成应付账款；延期付款相当于供应商提供了一段时间的资金支持，属于商业信用融资。预付账款意味着企业先向外支付资金，其他应收款是待收回的债权，银行存款是已有货币资产，均不对应这种筹资方式。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-018",
+   "no": 18,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 2,
+   "stem": "在通货膨胀的背景下，存货计价采用下列哪种方法时，会计报表中得到的当期税负最高?（   ）",
+   "options": {
+    "A": "个别计价法",
+    "B": "月末一次加权平均法",
+    "C": "先进先出法",
+    "D": "移动加权平均法"
+   },
+   "answer": "C",
+   "analysis": "本题要沿着存货成本、利润、所得税的关系判断。在采购价格持续上升且销售收入相同的情况下，先进先出法先把较早购入的低价存货成本结转出去，因而当期营业成本相对较低，账面利润相对较高。与加权平均法相比，其应纳税所得额通常较大；其他计税条件相同时，当期所得税负担也较高。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-019",
+   "no": 19,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 1,
+   "stem": "商业银行通常较为关注信贷客户的资产变现能力，下列资产项目中，一般情况下流动性最强的是（   ）。",
+   "options": {
+    "A": "长期股权投资",
+    "B": "银行存款",
+    "C": "无形资产",
+    "D": "固定资产"
+   },
+   "answer": "B",
+   "analysis": "本题比较资产转成可支付资金的便利程度。一般未受限制的银行存款本身就是货币资金，能够直接用于转账、结算，无须先寻找买家或办理资产处置。长期股权投资、无形资产和固定资产通常还要经过转让或出售，耗时与价格不确定性都更大，因此银行存款的流动性最强。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-020",
+   "no": 20,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 1,
+   "stem": "一般来说，下列哪项能够反映企业一定时点所拥有的资产、需偿还的债务，以及投资者所拥有的净资产的情况?（   ）",
+   "options": {
+    "A": "现金流量表",
+    "B": "资产负债表",
+    "C": "所有者权益变动表",
+    "D": "利润表"
+   },
+   "answer": "B",
+   "analysis": "本题的提示是某个日期的资产、债务和净资产三个存量。资产负债表以会计恒等关系“资产＝负债＋所有者权益”为基础，展示某个日期的财务状况，正好对应所问内容。利润表与现金流量表呈现一段期间的经营成果、现金变化，权益变动表则着重说明权益在期间内增减的原因。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-021",
+   "no": 21,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "法律",
+   "difficulty": 2,
+   "stem": "甲以自己的生产设备为抵押，先后向乙借款10万元（未办理抵押登记），向银行借款25万元（已办理抵押登记），向丙借款15万元（已办理抵押登记）。借款到期后，甲因个人原因无法对以上债权人履行还款义务，法院依法拍卖了甲的生产设备共计45万元，关于以上债权的实现，下列说法正确的是（   ）。",
+   "options": {
+    "A": "先偿还乙10万元，再偿还银行25万元，最后偿还丙10万元",
+    "B": "先偿还银行25万元，再偿还丙15万元，最后偿还乙5万元",
+    "C": "按照乙、银行、丙的债权比例偿还",
+    "D": "先偿还乙10万元，剩余款项按照银行和丙的债权比例偿还"
+   },
+   "answer": "B",
+   "analysis": "本题先确定抵押权的受偿次序，再分配拍卖价款。依民法典，办过登记的抵押权优先于未登记者，已登记者再按登记时间排列。因此银行先受偿25万元，45－25＝20万元；丙随后受偿15万元，尚余5万元；乙未登记，只能由余款受偿5万元。乙借款发生较早，不会因此优先于已登记的抵押权。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-022",
+   "no": 22,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "法律",
+   "difficulty": 3,
+   "stem": "甲公司向乙公司开具金额为100万元的汇票以支付货款，付款人是某银行，乙公司因欠丙公司货款，欲将该汇票背书转让给丙公司，下列做法符合法律规定的是（   ）。",
+   "options": {
+    "A": "乙公司在背书转让时，在汇票上记载“不得转让”字样",
+    "B": "乙公司若将该汇票背书转让给丙公司，则需经过甲公司的同意",
+    "C": "乙公司在银行拒绝承兑后，又将该汇票背书转让给丙公司",
+    "D": "若甲公司在出票时就在票据上记载“不得转让”，乙公司将票据背书转让给丙公司，丙公司仍然可以享有票据权利"
+   },
+   "answer": "A",
+   "analysis": "本题要区分出票人和背书人作出禁转记载的不同效果。乙作为背书人可以写明“不得转让”；丙以后若继续背书，乙对该次转让的受让人免负保证责任，A合法。合法背书无需先取得甲同意，B错误。汇票遭拒绝承兑后法律禁止继续背书流转，C不合法。若甲在出票环节禁转，丙不能通过背书取得汇票权利，D错误。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-023",
+   "no": 23,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "为了提高管理效率，有些银行进行了扁平化管理体制改革，组织的管理层越少，管理者的管理幅度加大，下列关于管理制度说法正确的是（   ）。",
+   "options": {
+    "A": "其他所有条件不变，管理幅度越窄，越易控制，组织就越有效率",
+    "B": "管理幅度越宽，组织层次越少，管理人员的费用会大幅度上升",
+    "C": "如果员工充分了解自己的工作并掌握组织中的各种流程，管理者将难以应付更大的管理幅度",
+    "D": "管理幅度应视管理者和员工的技能、能力以及工作性质等因素的不同而定"
+   },
+   "answer": "D",
+   "analysis": "本题考查管理幅度的适当范围。一名主管直接带领多少下属，应结合双方能力、任务复杂程度、流程标准化水平等确定。幅度过窄会增加层级和协调成本，因此A不能成立；扩大幅度并减少层级，通常不会使管理人员费用必然大增，B错误；员工熟悉业务一般有利于扩大幅度，C把影响方向说反了。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-024",
+   "no": 24,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "某银行网点毗邻某高端社区，周边不仅别墅成群，还有生态公园、奥特莱斯、美食街区等，该网点在制定对私客户营销策略时，把重心放在了保险产品。由此可见，该网点认为保险产品具有市场的判断因素是（   ）。",
+   "options": {
+    "A": "人口总量",
+    "B": "产品价值",
+    "C": "购买欲望",
+    "D": "购买力"
+   },
+   "answer": "D",
+   "analysis": "本题应从网点周边特征判断客户的消费条件。高端住宅及较完善的商业、休闲配套，主要提示当地客户拥有较强的经济支付能力，即购买力。材料没有提供居民总人数，不能据此判断A；也没有直接展示投保意愿或保险本身的价值，不能把判断依据归到C或B。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-025",
+   "no": 25,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "企业经营环境变化速度加快，使得制定企业中长期计划的难度不断加大。因此，有人提出以下几种建议，以应付不确定且经常出现重大突发事件的经营环境。下列哪项建议最为恰当？（   ）",
+   "options": {
+    "A": "在保持原计划不变的同时，根据突发情况另外制定应急计划",
+    "B": "计划一旦制定就应保持其严肃性，可采取以不变应万变的做法",
+    "C": "一旦环境发生了变化，就应主动放弃原计划而制定新计划",
+    "D": "通过动态调整计划来适应环境变化，以保持中长期计划的灵活性"
+   },
+   "answer": "D",
+   "analysis": "本题考查不确定环境下计划的灵活性。中长期目标提供方向，实施路径、资源安排和进度则应随环境信息及时修订，动态调整才能兼顾连续性与适应性。A坚持原计划不动，容易使应急安排与原计划脱节；B忽略外部变化；C遇到变化就整体推翻，容易失去稳定方向，均不如D合理。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-026",
+   "no": 26,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "目标管理是一种重要的推进计划的流程与方法。下列有关目标管理的说法正确的是（   ）。",
+   "options": {
+    "A": "目标管理目的在于通过目标激励来调动员工的积极性，从而保证实现总目标",
+    "B": "目标管理以管理员工的工作态度、在岗时间和工作强度为重点",
+    "C": "目标管理以员工的自我管理、自我控制为中心，不允许其自我安排工作进度",
+    "D": "目标管理是一种自上而下的管理，下级只需要服从上级的安排"
+   },
+   "answer": "A",
+   "analysis": "本题抓住目标管理的参与、结果和自我控制三个特点。组织总目标被分解为相互配合的具体目标，员工参与确定目标，并围绕完成情况开展工作与评价，可以发挥激励作用，A正确。B偏重出勤和过程强度；C否定员工安排进度的自主性；D把共同协商变成单向命令，都偏离目标管理的基本思路。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-027",
+   "no": 27,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "根据罗伯特·卡茨管理者技能理论，一般来说，作为管理者需要具备技术技能、人际技能和概念技能三项基本技能，而不同层级的管理者对这三项技能的掌握和应用有所不同。青年员工刘强经过努力，被提拔到某分行中层管理岗位。就目前的情况，下列关于刘强需要重点培养的技能的描述中，正确的是（   ）。",
+   "options": {
+    "A": "概念技能需要重点培养，人际技能可以适当放松培养，技术技能继续保持即可",
+    "B": "概念技能需要重点培养，其次是技术技能，最后是人际技能",
+    "C": "人际技能需要重点培养，其次是概念技能，最后是技术技能",
+    "D": "概念技能、人际技能、专业技能均需要同等培养"
+   },
+   "answer": "C",
+   "analysis": "本题应把中层岗位的职责与三类管理技能相联系。中层需要频繁协调上下级及不同部门，人际技能尤为关键；还须理解整体战略与部门之间的联系，因此概念技能也要加强。具体操作层面的技术技能仍有用，但其相对重要性较基层下降。由此可得，人际技能优先，其次概念技能，再次技术技能。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-028",
+   "no": 28,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "数据已成为数字经济时代的国家基础性战略资源，各国纷纷将大数据上升为国家战略。下列有关大数据的说法错误的是（   ）。",
+   "options": {
+    "A": "大数据价值链包括数据采集、流通、储存、分析与处理、应用等环节",
+    "B": "大数据蕴藏着巨大价值，能够有力推动经济转型发展，提升国家治理现代化水平",
+    "C": "大数据的大是相对的，通常来说，分析和解决的问题越宏观，所需要的数据量就越大",
+    "D": "大数据具有数据体量巨大、数据种类繁多、流动速度快、价值密度高等特点"
+   },
+   "answer": "D",
+   "analysis": "本题的辨别点是价值总量与价值密度的区别。大数据包含海量、多样且快速产生的信息，其中也有大量重复、噪声或暂时无用的数据，需要筛选和分析才能提取有效信息。因此，它可以蕴藏很大的总体价值，单位数据中的有效价值却未必高，通常概括为价值密度较低，D恰好说反。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-029",
+   "no": 29,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "人工智能与产业的融合更加紧密，人工智能的应用也逐步迈向更高水平。下列应用中，目前运用人工智能技术不可以实现的是（   ）。",
+   "options": {
+    "A": "完全模拟人脑思考和认知",
+    "B": "根据关键词进行美术创作",
+    "C": "辅助医生进行医疗诊断",
+    "D": "辅助教师进行作业批改"
+   },
+   "answer": "A",
+   "analysis": "本题考查专门任务能力与全面复现人类认知的边界。文本生成图像、辅助诊断和自动批改，都可以利用训练数据及模型完成特定任务。能够在这些任务上给出结果，不意味着已经完整复制人脑的结构、思维及全部认知过程。A中的“完全”把局部任务能力扩大到了整体认知能力，超出了能够实现的范围。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-030",
+   "no": 30,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "数据可视化可以清晰展现数据背后的含义，帮助做出准确的决策。下列关于数据可视化的说法中，错误的是（   ）。",
+   "options": {
+    "A": "数据可视化的主要特点是交互性、多维性和可视性",
+    "B": "大数据是可视化使用价值的基础，缺乏有用信息的可视化应用价值仍然较高",
+    "C": "商业银行在应用数据可视化技术时，需要与业务场景深入结合",
+    "D": "数据可视化的实质是借助图形化手段，清晰有效地传达与沟通信息，使通过数据表达的内容更容易被理解"
+   },
+   "answer": "B",
+   "analysis": "本题应把可视化的价值归到信息表达，而不是画面形式。图形、颜色及交互帮助人们理解数据关系，但必须有可靠且与问题相关的信息支撑，缺少有效信息时，再丰富的展示也难以辅助决策，所以B错误。与业务场景结合、表达多维关系、提高信息可理解性，都是可视化的合理应用方向。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-031",
+   "no": 31,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "提供可用的、便捷的、按需的网络访问，进入可配置的计算资源共享池，资源包括网络、服务器、存储、应用软件和服务等，管理工作或是与服务商进行很少的交互，这些资源就能快速被提供。以上描述的技术是（   ）。",
+   "options": {
+    "A": "知识图谱",
+    "B": "云计算",
+    "C": "物联网",
+    "D": "移动支付"
+   },
+   "answer": "B",
+   "analysis": "本题的识别线索是按需访问、资源池共享和快速供给。云计算把网络、算力、存储和软件等资源集中组织，用户不必逐台配置设备，就可通过网络申请并使用所需资源，符合题目全部描述。知识图谱侧重实体及关系表达，物联网侧重物品感知与连接，移动支付侧重资金支付，均不以计算资源池为核心。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-034",
+   "no": 34,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "公共基础",
+   "difficulty": 2,
+   "stem": "某分行为了解下辖30家支行的“建行生活”推进情况，拟选取若干家支行进行调查，最终选定了在政府消费券承接网点“三公里”生态圈打造，商户联合运营方面最具特色的三家支行。这种调查方法属于（   ）。",
+   "options": {
+    "A": "普查",
+    "B": "重点调查",
+    "C": "典型调查",
+    "D": "抽样调查"
+   },
+   "answer": "C",
+   "analysis": "本题要看调查对象是怎样选出的。分行有意识地挑选三家特色鲜明、能够反映特定经验的支行，属于典型调查。普查应覆盖全部30家；重点调查选择的是在某个总量指标中占比很大的单位；抽样调查通常按抽样设计选取样本。本题强调特色及代表性，没有强调数量占比或随机抽选。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-035",
+   "no": 35,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 3,
+   "stem": "下图为2017-2021年我国货物进出口总额情况。\n以下说法错误的是（   ）。",
+   "options": {
+    "A": "若保持2021年的同比增速，2022年我国货物进口额将超过22万亿元",
+    "B": "2018-2021年，我国货物进出口顺差逐年扩大",
+    "C": "2021年我国货物进出口总额较上年同比增长超过20%",
+    "D": "2017-2021年，我国货物出口额逐年增长"
+   },
+   "answer": "A",
+   "analysis": "本题逐项核对图中数据。2020年、2021年进口额分别为142936.4亿元和173661亿元，2021年同比增速为173661÷142936.4－1≈21.5%。若2022年保持这一增速，进口额约为173661×1.215≈211000亿元，即21.1万亿元左右，不到22万亿元，A错误。用出口额减进口额，2018—2021年顺差约为2.32、2.91、3.63、4.37万亿元，逐年扩大，B正确。2021年进出口合计391009亿元，2020年合计约322215亿元，增长约21.4%，C正确。出口额由2017年的153309.43亿元逐年增至2021年的217348亿元，D正确。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/ccb/ccb-035-charts.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-036",
+   "no": 36,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业概况",
+   "difficulty": 2,
+   "stem": "中国建设银行与国家电影局签署促进观影消费框架合作协议，将于今年年内投放共计5000万元用于直接补贴观众观影购票。广大电影观众可以通过建设银行下列哪一渠道直接享受购票优惠？（   ）",
+   "options": {
+    "A": "“惠懂你”",
+    "B": "“建行生活”",
+    "C": "“全球撮合家”",
+    "D": "“建行到家”"
+   },
+   "answer": "B",
+   "analysis": "本题考查2022年观影补贴活动的使用入口。优惠面向个人日常消费场景，公布的参与渠道包含手机银行及“建行生活”应用，在所列选项中对应B。“惠懂你”主要服务小微企业经营融资，“全球撮合家”侧重企业撮合服务，均与个人购票优惠的渠道定位不同。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-037",
+   "no": 37,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业文化与战略",
+   "difficulty": 1,
+   "stem": "中国建设银行的核心价值观（   ）。",
+   "options": {
+    "A": "诚实　公正　进取　创新",
+    "B": "诚信　正直　进取　创新",
+    "C": "诚信　正直　稳健　创造",
+    "D": "诚实　公正　稳健　创造"
+   },
+   "answer": "D",
+   "analysis": "本题考查核心价值观的准确表述。四个关键词依次是诚实、公正、稳健、创造：前两项体现诚信及公平要求，后两项体现审慎经营与价值创造的取向。辨别时要核对全部词语，不能将近义表达当作标准表述；A、B含有“进取、创新”，C将前两词改为“诚信、正直”，均不相符。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-038",
+   "no": 38,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业文化与战略",
+   "difficulty": 2,
+   "stem": "中国建设银行认真贯彻落实党中央、国务院决策部署，坚持以新金融行动落实新发展理念。以下体现建设银行践行共享发展理念的是（   ）。",
+   "options": {
+    "A": "信息系统自主可控能力持续增强，系统运行安全稳定",
+    "B": "持续升级建设“劳动者港湾”，为广大新就业形态劳动者提供更专业、更贴心的服务",
+    "C": "境外发行双币种“一带一路”主题绿色债券，募集资金16.7亿美元。",
+    "D": "成立全国首家气候网点，通过差异化、专业化经营，助力气候变化领域的投融资"
+   },
+   "answer": "B",
+   "analysis": "本题应围绕发展成果由更多人享有来识别共享理念。面向新就业形态劳动者完善休息、便民等服务，把网点资源用于满足更广泛群体的需要，体现共享发展的要求，B符合。A突出信息技术自主能力及运行保障；C、D主要涉及绿色融资和气候服务，侧重点均不在公共服务共享。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-039",
+   "no": 39,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业概况",
+   "difficulty": 1,
+   "stem": "以下属于中国建设银行乡村振兴产品的是（   ）。",
+   "options": {
+    "A": "“助农通”",
+    "B": "“富农通”",
+    "C": "“易农通”",
+    "D": "“裕农通”"
+   },
+   "answer": "D",
+   "analysis": "本题考查乡村振兴服务品牌的名称。“裕农通”通过乡村服务站点及线上平台，把基础金融、便民缴费等服务延伸到农村，服务农户与涉农经营主体，因此与乡村振兴业务相对应。识别这类名称题，需要记准完整品牌用语，不能仅凭某个选项带有“农”字来判断。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-040",
+   "no": 40,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业概况",
+   "difficulty": 2,
+   "stem": "今年9月，中国建设银行与新华社、中国中小企业协会联合发布“（   ）景气指数”，希望能够进一步引导社会资源和要素，共同服务，支持中国小微企业发展。",
+   "options": {
+    "A": "普惠金融",
+    "B": "金融科技",
+    "C": "住房租赁",
+    "D": "绿色金融"
+   },
+   "answer": "A",
+   "analysis": "本题可从服务对象与指数名称的对应关系入手。2022年9月发布的“普惠金融—景气指数”，关注小微企业等主体的融资及发展状况，用于观察普惠金融服务的景气变化。金融科技强调技术应用，住房租赁与绿色金融各有专门领域，都不对应题中面向小微企业的这项指数。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-041",
+   "no": 41,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "经济",
+   "difficulty": 1,
+   "stem": "从历史演变的规律看，生产要素的具体形态随着经济发展不断变迁。下列选项中，属于生产要素的有（   ）。",
+   "options": {
+    "A": "资本",
+    "B": "土地",
+    "C": "数据",
+    "D": "技术"
+   },
+   "answer": "ABCD",
+   "analysis": "本题判断的是某种资源能否作为生产活动的投入。资本可提供设备与资金条件，土地提供空间及自然资源，技术提升生产效率，数据则可参与分析决策、组织协作及产品开发。因此，传统物质资源和新型信息资源都可以构成生产要素，四项均属于题目所问范围。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-042",
+   "no": 42,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "经济",
+   "difficulty": 2,
+   "stem": "扩大内需不仅是宏观调控的重要内容，也是形成国内大市场、增强经济发展内生动力的关键之策。下列选项中，有助于扩大内需的有（   ）。",
+   "options": {
+    "A": "进一步加大教育、医疗、养老等公共服务投资",
+    "B": "优化收入分配结构，扩大中等收入群体规模",
+    "C": "提高城乡居民收入水平，提升居民消费能力",
+    "D": "全面推进乡村振兴，推动城乡均衡消费"
+   },
+   "answer": "ABCD",
+   "analysis": "本题应从国内投资和居民消费两条路径判断。A直接增加公共服务投资，同时有助于减轻居民后顾之忧；B改善收入分布，扩大有稳定消费能力的群体；C增加可支配收入，为消费提供资金基础；D通过乡村发展释放农村消费潜力。四种措施都能从不同方面扩展国内需求。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-043",
+   "no": 43,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 2,
+   "stem": "数字经济是把握新一轮科技革命及产业革命的重要战略机遇选择。下列举措中，有利于做强做优做大我国数字经济的有（   ）。",
+   "options": {
+    "A": "积极参与数字经济国际合作",
+    "B": "加强数字关键核心技术攻关",
+    "C": "加强数字经济安全风险防控",
+    "D": "推进重点领域数字产业发展"
+   },
+   "answer": "ABCD",
+   "analysis": "本题考查数字经济发展所需的技术、产业、合作和安全条件。国际合作有助于拓展交流与市场，核心技术突破可以减少关键环节受制约，安全风险防控保障数据及业务稳定，重点领域产业建设促进成果转化。这些措施分别改善发展环境、技术基础、运行保障和产业供给，均有利于数字经济发展。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-044",
+   "no": 44,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "以下关于经济周期四阶段的说法中，正确的有（   ）。",
+   "options": {
+    "A": "在衰退阶段，经济增长已经从周期的波峰开始下降",
+    "B": "在复苏阶段，经济表现为总需求日益扩大，开始从谷底向上发展",
+    "C": "在萧条阶段，经济表现为总需求日益减少，总供给过剩",
+    "D": "在繁荣阶段，人们的生产热情下降，对未来的信心开始缩减"
+   },
+   "answer": "ABC",
+   "analysis": "本题可沿经济活动从高位回落、低位恢复的路径识别各阶段。衰退时经济由高位转弱，A正确；萧条时需求不足、产品相对过剩、生产低迷，C正确；复苏时需求回暖，产出从低位恢复，B正确。繁荣阶段通常表现为生产和投资较活跃，信心较强，D所述的热情和信心下降不符合这一典型特征。\n故正确答案为 ABC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-045",
+   "no": 45,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "通常来说，下列关于债券利率的风险结构的描述中，正确的是（   ）。",
+   "options": {
+    "A": "债券流动性越好，利率越高",
+    "B": "债券违约风险越大，利率越高",
+    "C": "债券流动性越好，利率越低",
+    "D": "债券违约风险越大，利率越低"
+   },
+   "answer": "BC",
+   "analysis": "本题应从投资者要求的风险补偿判断利率方向。在期限等条件相近时，违约可能性越大，投资者要求的信用风险补偿通常越高，B正确。债券越容易卖出，变现困难带来的补偿要求越小，所需收益率通常越低，C正确。A、D分别把流动性影响和违约风险影响的方向颠倒了。\n故正确答案为 BC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-046",
+   "no": 46,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "经济",
+   "difficulty": 2,
+   "stem": "我国提出要正确处理效率和公平的关系，构建初次分配、再分配、三次分配协调配套的基础性制度安排。下列有关第三次分配的理解中，正确的有（   ）。",
+   "options": {
+    "A": "第三次分配在促进共同富裕中的作用具有广阔空间",
+    "B": "第三次分配的推动力量主要是道德、文化、习惯等因素",
+    "C": "第三次分配有利于形成先富帮后富、有能力者帮助有需要者的良好社会分配格局",
+    "D": "第三次分配可独立发挥作用，不需要初次分配、再分配的协同配合"
+   },
+   "answer": "ABC",
+   "analysis": "本题的关键是第三次分配以社会自愿参与为基础。捐赠、公益等活动受到道德观念、文化传统和社会责任意识的推动，能帮助有需要的人，拓展共同富裕的实现途径，因此A、B、C成立。三次分配需要与市场形成收入的初次分配、政府调节收入的再分配共同作用，D否定协同关系，不能成立。\n故正确答案为 ABC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-047",
+   "no": 47,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "政府购买性支出增加的经济结果可能有哪些？（   ）",
+   "options": {
+    "A": "直接或间接降低社会总需求，使所需生产资料减少",
+    "B": "直接或间接增加社会总需求，使国民总收入逐渐增加",
+    "C": "直接或间接降低社会总需求，使社会生产状况不断萎缩",
+    "D": "直接或间接增加社会总需求，使企业利润率提高"
+   },
+   "answer": "BD",
+   "analysis": "本题可从总需求中的政府购买项目入手。政府增加商品和劳务采购，直接扩大需求；相关企业获得订单后，可能增产、增聘人员，并通过收入增加带动后续消费。在存在可扩张生产能力等条件下，国民收入以及企业利润水平都可能提高，B、D符合题目所问的可能结果。A、C把直接需求影响说成减少，方向错误。\n故正确答案为 BD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-048",
+   "no": 48,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "今年以来，某市综合运用系列金融工具助企纾困，激发经济发展动能。以下属于长期金融工具的有（   ）。",
+   "options": {
+    "A": "股票",
+    "B": "银行承兑汇票",
+    "C": "公司债券",
+    "D": "商业票据"
+   },
+   "answer": "AC",
+   "analysis": "本题按期限和市场属性区分金融工具。股票没有约定的到期还本日，属于长期资本工具；公司债券通常用于较长期限的筹资，也归入资本市场工具，因此A、C符合。银行承兑汇票和商业票据主要服务短期贸易结算或周转融资，通常属于货币市场工具，不列入本题的长期工具。\n故正确答案为 AC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-049",
+   "no": 49,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "2022年9月9日，1美元对人民币6.9098元；2022年10月10日，1美元对人民币7.0992元。在其他条件不变的情况下，上述人民币币值的变化趋势可能带来的影响有（   ）。",
+   "options": {
+    "A": "有利于我国对外投资的增加",
+    "B": "有利于我国进口贸易的发展",
+    "C": "有利于我国出口贸易的发展",
+    "D": "有利于吸引外商在我国投资"
+   },
+   "answer": "CD",
+   "analysis": "本题先看同一美元需要兑换多少人民币。数值由6.9098增至7.0992，说明美元相对升值、人民币相对贬值。若人民币标价不变，本国产品折成外币后更便宜，有助于出口；同额外资也可换得更多人民币，有助于在境内投资。反过来，进口和本国对外投资需要付出更多人民币，A、B不符合。\n故正确答案为 CD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-050",
+   "no": 50,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "《2022年第二季度城镇储户问卷调查报告》显示，在居民偏爱的投资方式中，前三位依次为：“银行、证券、保险公司理财产品”、“基金信托产品”和“股票”。通常来说，下列选项正确的有（   ）。",
+   "options": {
+    "A": "信托产品起投门槛高于银行理财产品",
+    "B": "股票风险高于银行理财产品",
+    "C": "股票流动性高于信托产品",
+    "D": "保险理财产品流动性高于股票"
+   },
+   "answer": "ABC",
+   "analysis": "本题分别比较门槛、风险和变现便利程度。通常信托产品面向具有较高资金实力的投资者，起投要求高于银行理财，A成立；股票价格波动较大，通常比稳健型银行理财风险高，B成立；上市股票可在交易市场出售，信托产品往往受存续期限限制，C成立。保险理财提前退出可能损失较多，流动性一般弱于上市股票，D错误。\n故正确答案为 ABC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-051",
+   "no": 51,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "中国人民银行货币政策委员会近日表示，将加大稳健货币政策实施力度，为实体经济提供更有力支持，下列关于货币政策的说法中，正确的有（   ）。",
+   "options": {
+    "A": "货币政策是宏观经济政策",
+    "B": "货币政策一般由中央银行制定和执行",
+    "C": "货币政策主要是间接调控政策",
+    "D": "货币政策是调节总供给的政策"
+   },
+   "answer": "ABC",
+   "analysis": "本题考查货币政策的调控层次、实施主体和作用对象。它属于国家调节宏观经济运行的工具，通常由中央银行负责制定与实施，A、B成立。通过利率、货币与信贷条件引导市场主体决策，是间接影响经济的方式，C成立。其直接调控侧重总需求，不能把它归为调节总供给的政策，D不成立。\n故正确答案为 ABC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-052",
+   "no": 52,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 2,
+   "stem": "商业银行对信贷企业客户进行财务分析时，下列说法错误的有（   ）。",
+   "options": {
+    "A": "对于绝大多数企业来说，筹资活动现金流是最重要的现金流来源",
+    "B": "应收账款占比较大，可能说明企业对下游客户议价能力不强",
+    "C": "存货占比很大，说明企业的产品肯定存在问题，出现滞销",
+    "D": "对于企业资产的分析，不需要考虑企业的行业特性"
+   },
+   "answer": "ACD",
+   "analysis": "判断财务分析表述时，要防止把某种财务现象直接等同于唯一原因。A将筹资现金流视为多数企业最重要的来源，忽视了正常经营持续创造现金的重要性，错误。C把高存货一概归因于滞销，未考虑备货、季节性采购等因素，错误。D忽略行业经营模式对资产结构的影响，也错误。B使用“可能”作限定，应收款较多确有可能反映赊销压力或议价地位较弱。\n故正确答案为 ACD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-053",
+   "no": 53,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 1,
+   "stem": "银行客户经理小张若想要分析评价企业的营运能力，可以参考的指标有（   ）。",
+   "options": {
+    "A": "应收账款周转率",
+    "B": "存货周转率",
+    "C": "流动比率",
+    "D": "速动比率"
+   },
+   "answer": "AB",
+   "analysis": "营运能力关注资产周转和经营效率，应与偿债能力区分。应收账款周转率通常以营业收入除以平均应收账款，反映赊销款回收效率；存货周转率通常以营业成本除以平均存货，反映存货流转效率，因此A、B符合。流动比率和速动比率主要衡量流动资产对短期债务的保障程度，C、D属于偿债指标。\n故正确答案为 AB。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-055",
+   "no": 55,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "根据《中华人民共和国商业银行法》的有关规定，下列属于商业银行业务范围的有（   ）。",
+   "options": {
+    "A": "代表政府与外国发生金融业务关系",
+    "B": "发行金融债券",
+    "C": "从事同业拆借",
+    "D": "发放短期、中期和长期贷款"
+   },
+   "answer": "BCD",
+   "analysis": "本题考查商业银行法定经营范围，关键是区分商业业务与代表国家履行的金融职责。《商业银行法》第三条列明的业务包括贷款投放、金融债券发行和同业资金拆借，因此B、C、D都在范围内。A涉及代表政府开展对外金融关系，属于中央银行承担的职责，不是普通商业银行的经营事项。\n故正确答案为 BCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-056",
+   "no": 56,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "法律",
+   "difficulty": 2,
+   "stem": "《中华人民共和国个人信息保护法》明确了以“知情同意”为核心的个人信息处理规则，为商业银行个人信息保护工作进一步规范化提供了指导。以下说法符合该法律规定的有（   ）。",
+   "options": {
+    "A": "除为履行法定义务、为保障公共利益等特殊情形外，处理个人信息应当征得个人同意",
+    "B": "基于个人同意处理个人信息的，个人有权撤回其同意",
+    "C": "公开个人信息处理规则，明示处理的目的、方式和范围",
+    "D": "处理个人信息不得超出正当需要，收集范围、保存期限等均应按照最小必要原则确定"
+   },
+   "answer": "ABCD",
+   "analysis": "个人信息处理应同时满足合法依据、透明告知和必要限度等要求。A概括了同意规则及法定例外；B对应撤回同意的权利；C要求让个人知晓信息如何被处理；D限制收集数量与保留时长。法律对处理依据、撤回机制、公开规则以及最短必要保存时间均有相应规定，四项表述分别覆盖了这些要求。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-057",
+   "no": 57,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "春节前夕，某银行推出了“金钞”压岁福利套餐，对于购买十套以上的客户，可在原有价格基础上享受85折优惠。此外，该银行还购买了出租车显示屏广告，迅速把优惠消息发布了出去。同时通过其下属网点进行产品购买和销售。该银行抓住了市场营销中的哪些要素？（   ）",
+   "options": {
+    "A": "价格",
+    "B": "产品",
+    "C": "促销",
+    "D": "渠道"
+   },
+   "answer": "ABCD",
+   "analysis": "本题可用营销组合中的产品、价格、促销、渠道四个维度逐项对应。节日福利套餐说明卖什么，对应B；达到购买数量后按原价的85%计费，说明如何定价，对应A；出租车屏幕投放广告用于传播销售信息，对应C；客户通过营业网点购买，说明商品如何到达客户，对应D。广告传播和销售网点承担的营销职能不同。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-058",
+   "no": 58,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "商业银行差异化营销是指银行在提供金融服务时，针对不同的细分市场和不同客户的金融需求，提供独特的金融产品和服务以及不同的营销组合策略，在最大限度地满足客户需求的同时，获得独特的市场地位和竞争优势。下列有关差异化营销的说法正确的有（   ）。",
+   "options": {
+    "A": "商业银行实施差异化营销的关键是细分市场、确认目标客户群体、提供一揽子服务解决方案",
+    "B": "实施差异化营销是满足客户多样性需求的现实需要",
+    "C": "商业银行实施差异化营销的基础是建立和运用客户资料库",
+    "D": "商业银行实施差异化营销可通过加强品牌推广管理，打造品牌形象差异化，形成品牌忠诚度"
+   },
+   "answer": "ABCD",
+   "analysis": "差异化营销的核心是识别客户之间的需求差别，再配置相应产品、服务与传播方式。A将市场划分、目标客户识别和综合服务衔接起来，属于实施路径；B说明这种策略产生的需求基础；C通过客户数据支持客户识别和需求分析；D通过品牌定位形成区别于竞争者的认知。四项分别涉及实施环节、现实需要、信息基础和品牌手段，均与差异化营销相符。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-059",
+   "no": 59,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "科技",
+   "difficulty": 2,
+   "stem": "中国建设银行在国内金融行业率先成立量子应用金融实验室，开展了一系列前瞻性研究和创新型探索。以下有关量子技术的说法中，正确的有（   ）。",
+   "options": {
+    "A": "量子技术在银行异地互联通信、风险监测、量化投资等领域具有良好应用前景",
+    "B": "量子技术已逐步从理论阶段和实验阶段开始走向实践应用和高速发展阶段",
+    "C": "通俗地说，量子是能表现出某物质或物理特性的最小单位",
+    "D": "量子通信、量子计算、量子测量是量子技术的三个代表"
+   },
+   "answer": "ABCD",
+   "analysis": "这题把量子科学的基本概念与应用方向结合起来考查。量子可理解为特定物理量离散变化时的基本份额，C属于通俗说明。量子通信着重安全传输，量子计算面向复杂计算与优化，量子测量用于精密感知，D概括了主要技术方向。相关研究已出现实际试验与应用，也为跨地域金融通信、风险计算和投资优化提供潜在工具，A、B成立。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-061",
+   "no": 61,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "L市2021年城镇居民人均可支配收入68483元，农村居民人均可支配收入35623元。L市2017-2021年城镇居民、农村居民人均可支配收入同比增长率如下图所示。以下说法正确的有（   ）。",
+   "options": {
+    "A": "2021年L 市农村居民人均可支配收入同比增速高于城镇居民",
+    "B": "2021年L 市城镇居民、农村居民人均可支配收入差距较2020年有所缩小",
+    "C": "2017-2021年，L 市农村居民人均可支配收入高于城镇居民",
+    "D": "2021年L 市城镇居民、农村居民人均可支配收入比2020年有所上升"
+   },
+   "answer": "AD",
+   "analysis": "本题要区分收入增速与城乡收入绝对差额。2021年农村、城镇增速约为9.8%、7%，农村较快，A成立；两项增速都为正，D成立。2021年差额为68483－35623＝32860元；用所述增速还原，2020年差额约为68483÷1.07－35623÷1.098＝31559元，差额扩大，B不成立。2021年农村收入35623元低于城镇68483元，已足以否定C对整个期间的判断。\n故正确答案为 AD。",
+   "figs": [
+    "images/qbank/ccb/d38e47931ba5.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-062",
+   "no": 62,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "有一组互不相等的数组成的样本数据X_1，X_2，…，X_10，其平均数为a（a≠X_i，i=1，2，…，10），若插入一个数a，得到一组新的样本数据，则以下说法正确的有（   ）。",
+   "options": {
+    "A": "两组样本数据的中位数相同",
+    "B": "两组样本数据的方差相同",
+    "C": "两组样本数据的平均数相同",
+    "D": "两组样本数据的极差相同"
+   },
+   "answer": "CD",
+   "analysis": "插入原平均数后，可以分别检查总和、离均差平方和及两端值。原数据总和为10a，加入a后的均值为11a÷11＝a，C成立。记离均差平方和为S，因为新增数据与均值之差为0，S不变；按样本量作分母时，方差由S/10降为S/11，B不成立。a位于原最小值与最大值之间，极差不变，D成立。中间位置会受插入影响，中位数不能保证不变，A不成立。\n故正确答案为 CD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-063",
+   "no": 63,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业文化与战略",
+   "difficulty": 1,
+   "stem": "近年来，中国建设银行按照党中央的重要指示，持续增强“三个能力”建设。“三个能力”是指（   ）。",
+   "options": {
+    "A": "参与国际竞争能力",
+    "B": "服务国家建设能力",
+    "C": "服务社会民生能力",
+    "D": "防范金融风险能力"
+   },
+   "answer": "ABD",
+   "analysis": "本题考查“三个能力”的特定内涵，不能把所有重要业务目标都纳入这一固定提法。其中，对国家建设的服务对应B，对金融风险的识别与防控对应D，在国际市场中开展竞争对应A。C所说的社会民生服务同样重要，但不属于这一表述中列举的三项内容。\n故正确答案为 ABD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-067",
+   "no": 67,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "法律",
+   "difficulty": 1,
+   "stem": "《明史》记载，明太祖朱元璋曾问众臣“天下何人最快活？”有人说“富甲天下”，有人说“功成名就”，有人说“高官福禄”。朱元璋听罢一一摇头，直至听到“畏法度者最快活”时才点头称是。今天来看，“畏法度者最快活”强调的是（   ）。",
+   "options": {
+    "A": "遵纪守法是每位公民享受自由的重要保障",
+    "B": "实现法治化就要增强公民对法律的敬畏感",
+    "C": "公民的权利和义务是互相依存不可分割的",
+    "D": "需要不断提高全面依法治国的能力和水平"
+   },
+   "answer": "A",
+   "analysis": "理解这句话，要抓住守法与享有自由之间的联系。敬畏法律、依照规则行事，既能避免因违法而受制裁，也能让个人活动处于法律保护之中，因此遵守法律构成自由的重要保障，A直接回应了题意。B侧重推进法治的路径，C谈权利义务关系，D谈治理能力，都没有完整对应“畏法度”与“快活”的关系。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-068",
+   "no": 68,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "建设银行员工邱海在某景区救下溺水儿童后，默默离开，溺水儿童的父母经过多方查问找到了邱海当面表示感谢，并送上一面“救命之恩，恩重如山”的锦旗。面对获救者一家的感激之情，邱海表示，“我没想这么多，任何一个建行人在场都会这么做的”，邱海的这一事迹体现哪种精神？（   ）",
+   "options": {
+    "A": "锲而不舍",
+    "B": "见义勇为",
+    "C": "爱岗敬业",
+    "D": "艰苦奋斗"
+   },
+   "answer": "B",
+   "analysis": "判断精神品质，应看人物面对什么情境、采取了什么行为。材料中的核心事件是发现儿童面临溺水危险后主动施救，体现了危急时刻挺身帮助他人的勇气，符合见义勇为。A强调长期坚持，C强调履行本职工作，D强调在艰苦条件下奋斗，均不是这一救人事迹着重表现的品质。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-069",
+   "no": 69,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "小李作为一名银行员工，他的下列哪项行为符合银行从业人员的职业道德要求？（   ）",
+   "options": {
+    "A": "与客户之间进行高息资金借贷，充当资金掮客或中介",
+    "B": "在客户面前用误导性语言来夸大银行产品优势",
+    "C": "不受经济利益或外界压力因素影响，保守客户秘密，维护客户合法权益",
+    "D": "利用公共传媒平台虚假宣传抬高自己身价以获取客户信任"
+   },
+   "answer": "C",
+   "analysis": "本题考查金融从业行为中的保密义务与诚信底线。客户资料因业务往来被从业人员掌握，应妥善保护，不能因利益诱惑或外界施压而泄露，C符合要求。A涉及不当借贷和资金中介行为，B通过误导夸大产品优点，D以虚假宣传获得信任，分别违背规范从业、真实告知和诚实信用要求。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-070",
+   "no": 70,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "阿克苏人一代接着一代干，将“漫卷狂风蚀春色，迷梦黄沙掩碧空”的城市面容变为“风拂杨柳千层浪，水润瓜果万重彩”的塞外江南图，靠的正是“功成不必在我”的精神境界和“功成必定有我”的历史担当。这告诉我们（   ）。",
+   "options": {
+    "A": "要牺牲自我价值才能实现社会价值",
+    "B": "人生的真正价值在于对社会的奉献",
+    "C": "要在价值选择基础上作出价值判断",
+    "D": "多数人的认可才是正确的价值选择"
+   },
+   "answer": "B",
+   "analysis": "材料的落点是个人把努力投入长期公共事业，通过贡献实现人生价值。接续治理生态、承担前人未竟的任务，说明评价个人价值不能只看能否享受最终成果，B符合这种奉献精神。A把实现社会价值等同于必须牺牲自我价值，过于绝对；C颠倒了价值判断与价值选择的先后关系；D把多数认可当成价值选择的唯一标准，也不成立。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-071",
+   "no": 71,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "《新时代公民道德建设实施纲要》指出，要推动形成尊老爱幼、男女平等、夫妻和睦、（   ）、邻里互助为主要内容的家庭美德，鼓励人们在家庭里做一个好成员。",
+   "options": {
+    "A": "勤俭持家",
+    "B": "诚实守信",
+    "C": "爱岗敬业",
+    "D": "崇德向善"
+   },
+   "answer": "A",
+   "analysis": "本题考查家庭美德的具体内容，可以结合各项适用的生活领域辨认。家庭生活除了处理代际、性别、夫妻和邻里关系，还要求合理安排收支、节约家庭资源，因此空缺应补入勤俭持家。诚实守信、爱岗敬业更多对应职业道德，崇德向善则是较宽泛的价值倡导，都不如A贴合这一固定列举。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-072",
+   "no": 72,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年以来，疫情形势延宕反复，国际环境复杂严峻，国内改革发展稳定任务更趋艰巨繁重。“（   ）”，这是党中央的明确要求。",
+   "options": {
+    "A": "疫情要防住、经济要提速、风险要管住",
+    "B": "疫情要防住、经济要稳住、发展要安全",
+    "C": "疫情要可控、经济要提速、发展要安全",
+    "D": "疫情要可控、经济要稳住、风险要管住"
+   },
+   "answer": "B",
+   "analysis": "本题考查2022年统筹疫情应对、经济运行与安全发展的政策表述。三个方面分别强调守住疫情防线、保持经济稳定、保障发展安全，组合起来对应B。其他选项把经济目标改为提速，或者将疫情、防风险部分换成其他措辞，都没有准确呈现当时明确提出的三项要求。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-073",
+   "no": 73,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 2,
+   "stem": "习近平总书记在庆祝中国共产主义青年团成立100周年大会上的讲话指出，“人生万事须自为，跬步江山即寥廓。”（   ）是青年最宝贵的特质，也是党和人民最殷切的希望。",
+   "options": {
+    "A": "脚踏实地",
+    "B": "攻坚克难",
+    "C": "追求进步",
+    "D": "刻苦学习"
+   },
+   "answer": "C",
+   "analysis": "本题考查庆祝建团百年讲话中的特定论述。引语强调靠自身努力、从点滴积累中不断向前，紧接着谈到的青年可贵特质是追求进步。脚踏实地、攻坚克难和刻苦学习都属于青年成长所需的行动品质，但该处用来概括青年精神追求、并与党和人民希望相联系的表述是C。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-075",
+   "no": 75,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年10月16日，（   ）在北京胜利召开，这是在全党全国各族人民迈上全面建设社会主义现代化国家新征程，向第二个百年奋斗目标进军的关键时刻召开的一次十分重要的大会。",
+   "options": {
+    "A": "中国共产党第十八次全国代表大会",
+    "B": "中国共产党第二十次全国代表大会",
+    "C": "中国共产党第十七次全国代表大会",
+    "D": "中国共产党第十九次全国代表大会"
+   },
+   "answer": "B",
+   "analysis": "本题可以用召开年份与大会届次直接对应。2022年10月16日开幕的会议是党的二十大，时间也对应向第二个百年奋斗目标进军这一背景。其余三项分别是党的十八大、十七大和十九大，对应2012年、2007年、2017年，均与题目给出的日期不符。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-076",
+   "no": 76,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "法律",
+   "difficulty": 1,
+   "stem": "网络技术的进步和自媒体平台的兴起进一步拓宽了人民自由表达的言论空间。每位网民都可以自由地在互联网上发布信息，发表观点。下列有关网络言行的说法中正确的有（   ）。",
+   "options": {
+    "A": "网络空间不是法外之地，每个人都要对自己发布的信息与言论负责",
+    "B": "敢于同不法网络分子以及居心不良的网民作斗争，敢于披露他们的错误言论",
+    "C": "在任何情况下，网络言行都不得损害国家、社会、集体的利益和其他公民的合法权益",
+    "D": "对于真相不明的网络事件不要乱传播和妄加评论，自觉维护社会和谐"
+   },
+   "answer": "ABCD",
+   "analysis": "网络表达同样受法律约束，审题时应同时考虑权利边界和信息传播责任。A要求发言者承担责任，C要求尊重公共利益与他人合法权益，D要求对未核实事件谨慎传播，均正确。B体现对违法和错误信息的抵制，也符合积极维护网络秩序的要求；采取批评、举报等行动时仍应以事实为依据并依法进行。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-077",
+   "no": 77,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 2,
+   "stem": "有人做过一个实验，将两个质量相同的小球同时放入水平直线槽和曲线槽，观察它们的运动速度发现：曲线槽上运动的小球要比直线槽上运动的小球速度快。也就是说，虽然直线的距离短，但是通过曲线运动却能更快到达终点。这是因为小球在曲线槽中受到惯性加速度和动能的综合作用，能量积蓄得更足。这条曲线被称为“最速曲线”。“最速曲线”启示我们（   ）。",
+   "options": {
+    "A": "当遇到困难曲折时，不要灰心丧气、自怨自艾，而应抓住这个时机激发潜能、积蓄力量、锤炼本质。",
+    "B": "在通往成功的道路上，要尊重个体差异，要根据自身情况给自己定位，找到适合自己的“最速曲线”",
+    "C": "在成长的过程中，不必对一时的不如意而感到焦虑，可以尝试从多渠道不断逼近自身的理想状态",
+    "D": "当处于顺境时，也不能松劲懈怠，应学会自我加压，在挑重担、打硬仗中磨炼自己、提升自己"
+   },
+   "answer": "ABCD",
+   "analysis": "本题借路径选择谈成长，着眼于如何把环境变化转化为进步条件。A强调受挫时蓄积力量，B强调根据自身条件选择发展路径，C强调通过不同途径逐步接近目标，D强调顺境中仍主动接受磨炼。四项都体现积极应对环境、持续提升能力，与材料的启示相符。这里还要理解到，曲折能否促进成长取决于人的应对方式，经历曲折本身不等于必然成功。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-078",
+   "no": 78,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "职业操守是银行业从业人员履职的基本规范。以下属于银行业人员职业操守的有（   ）。",
+   "options": {
+    "A": "爱国爱行",
+    "B": "服务为本",
+    "C": "专业胜任",
+    "D": "依法合规"
+   },
+   "answer": "ABCD",
+   "analysis": "本题考查银行业职业操守所包含的基本要求。A体现对国家和所服务机构的责任，B要求从客户需求出发履行服务职责，C要求具备岗位需要的知识与技能，D要求业务活动遵守法律及相关规范。这四项分别对应责任立场、服务导向、履职能力和行为边界，都属于从业操守。\n故正确答案为 ABCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-079",
+   "no": 79,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年6月5日，神舟十四号载人飞船发射取得圆满成功，航天员（   ）依次全部进入天和核心舱，开启为期6个月的在轨驻留。",
+   "options": {
+    "A": "陈冬",
+    "B": "蔡旭哲",
+    "C": "刘洋",
+    "D": "翟志刚"
+   },
+   "answer": "ABC",
+   "analysis": "本题需要辨认神舟十四号的乘组名单，注意区别相邻任务的航天员。2022年6月执行该次任务的是陈冬、刘洋、蔡旭哲，分别对应A、C、B。翟志刚参加的是此前的神舟十三号任务，不属于这一次乘组。虽然入舱有先后顺序，但本题问的是人员构成，应将这三人全部选入。\n故正确答案为 ABC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-080",
+   "no": 80,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "当地时间2022年9月22日，国务委员兼外长王毅在亚洲协会纽约总部发表《中美新时代正确相处之道》的主旨演讲，王毅表示，习近平主席指明了中美的正确相处之道，即（   ），这几项原则是审视中美关系半个多世纪风云跌宕得出的重要论断，也是当今时代大国之间彼此交往的正确之道。",
+   "options": {
+    "A": "风雨同舟",
+    "B": "相互尊重",
+    "C": "合作共赢",
+    "D": "和平共处"
+   },
+   "answer": "BCD",
+   "analysis": "本题考查2022年有关中美交往原则的固定表述。三项内容分别是尊重彼此、以和平方式共同相处、在合作中实现双方受益，对应B、D、C。A所说的风雨同舟可以描述共同应对困难，但没有列入此次演讲所重申的三项原则，不能用相近的积极措辞替换特定政策用语。\n故正确答案为 BCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-081",
+   "no": 81,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "语境与搭配",
+   "difficulty": 2,
+   "stem": "新金融在连接供需、汇集信息、优化资源配置方面发挥独特作用，与政府数字化服务平台双向打通、高效汇聚社会治理所需的各类数据信息，提升公共服务和社会治理的数字化智能化水平，（   ）数字政府公共服务基础支撑作用，（   ）与数字政府建设协同发力的新金融数字生态。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "聚力　绘就",
+    "B": "聚力　打造",
+    "C": "夯实　打造",
+    "D": "夯实　绘就"
+   },
+   "answer": "C",
+   "analysis": "突破口在两个动词与后面对象的搭配。前文说数据互通、公共服务水平提升，第一空应表达使基础支撑更牢固的意思，“夯实”合适；“聚力”着重汇聚力量，不能直接体现基础得到巩固。第二空强调建设一种数字生态，“打造”能表达建立、塑造之意；“绘就”常承接蓝图、画卷等形象化对象，与这里的生态建设不够贴切。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-082",
+   "no": 82,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 1,
+   "stem": "绿色发展是经济社会可持续发展的必然要求，生态资源是农村最独具特色的资源优势，如何将宝贵的生态资源转化为经济价值，是实现农民农村共同富裕的重要抓手。乡村金融与绿色发展具有天然的交集，通过支持农村生态价值实现助推农民农村共同富裕是乡村金融创新的应有之义。\n下列与这段文字表达的意思最为贴近的一项是（   ）。",
+   "options": {
+    "A": "加强农村公共服务体系建设以改善农村人居环境",
+    "B": "通过支持绿色生态发展进一步拓宽农民增收渠道",
+    "C": "促进共同富裕，最艰巨最繁重的任务仍然在农村",
+    "D": "盘活土地等要素资源，拓展农民财产性收入来源"
+   },
+   "answer": "B",
+   "analysis": "文段的中心在于把农村生态优势转化为增收与共同富裕的条件。前半部分指出生态资源的价值，后半部分落到乡村金融应支持生态价值实现，因此B概括了绿色发展带动农民收入增长的方向。A将重点放在人居环境和公共服务，C讨论共同富裕的任务分布，D转向土地等要素盘活，都没有抓住绿色生态价值转化这条主线。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-083",
+   "no": 83,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句填空/衔接",
+   "difficulty": 2,
+   "stem": "“________________。”身处前所未有的变革时代，干着前无古人的伟大事业，年轻干部要紧紧抓住政治能力这一第一位的能力，理论素养这一最根本的本领，加强思想淬炼、政治历练、实践锻炼、专业训练，全面增强“八项本领”，提高“七种能力”，特别是要加强理论学习、厚实理论功底，自觉用新时代党的创新理论观察新形势、研究新情况、解决新问题，确保工作朝着正确方向、按照客观规律有力推进。\n填入划横线部分最恰当的一项是（   ）。",
+   "options": {
+    "A": "宰相必起于州部，猛将必发于卒伍",
+    "B": "知之者不如好之者，好之者不如乐之者",
+    "C": "治国犹如栽树，本根不摇则枝叶茂荣",
+    "D": "褚小者不可以怀大，绠短者不可以汲深"
+   },
+   "answer": "D",
+   "analysis": "首句应为后文关于提升履职本领的要求作铺垫。D用小袋难容大物、短绳难汲深水作比，说明能力有限就难以承担较大的任务，能够自然引出青年干部加强学习、提高能力的要求。A侧重从基层经历中选拔人才，B强调学习兴趣，C强调治国应巩固根本，都与后文围绕干部本领展开的论述不够贴合。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-084",
+   "no": 84,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "其他",
+   "difficulty": 1,
+   "stem": "下列各项中，有语病的一项是（   ）。",
+   "options": {
+    "A": "党的十八大以来，我国走出了一条生产发展、生活富裕、生态良好的文明发展道路，美丽中国建设迈出重大步伐",
+    "B": "随着稳经济一揽子政策和接续政策措施加力落实，政策效能加快释放，国民经济延续恢复发展态势",
+    "C": "在“上海精神”的引领下，上合组织作出的决定以成员国共识为基础，符合各成员国及地区的广泛利益",
+    "D": "广大科技工作者要肩负起时代赋予的使命任务，坚守正道、心有大我，涵养为国为民的崇高情怀与民族复兴的大局"
+   },
+   "answer": "D",
+   "analysis": "本题可从谓语与宾语能否搭配入手检查。D中“涵养”既支配情怀，又试图支配“大局”，前者成立，后者不能成立；“大局”通常需要与胸怀、服务等词配合。可将后半句调整为涵养崇高情怀、胸怀民族复兴大局。A、B、C的主要句子成分之间没有出现这一类搭配错误。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-085",
+   "no": 85,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 1,
+   "stem": "在科技发展日新月异的当下，无论是产业还是新业态的发展，都离不开青年科技人才的创新活力，离不开青年人勇于探索、敢为人先的拼搏奋斗。“天宫”揽胜、“嫦娥”奔月、“蛟龙”入海、“天眼”探空、“墨子”传信、“北斗”导航……近年来，中国一批重大科技创新成果如雨后春笋般涌现，而其背后的核心科研团队，大多平均年龄不到40岁。\n以上文字意在说（   ）。",
+   "options": {
+    "A": "青年一代正逐渐成为我国科技人才队伍的中坚力量",
+    "B": "谁在创新上先行一步，谁就能拥有引领发展的主动权",
+    "C": "“卡脖子”科技难题需要青年人才积极发挥聪明才智",
+    "D": "越来越多的青年人才投入到科技创新的大军之中"
+   },
+   "answer": "A",
+   "analysis": "判断主旨，要把开头的总论与后面的例证联系起来。开头强调发展需要青年科技人才的创造力，随后列举多个重大成果，并突出科研核心团队的年轻化，旨在说明青年正在承担科技创新的骨干作用，A能够统摄这些信息。D只说参与人数增加，没有体现青年所处的重要地位；B忽略青年这一主体；C将内容缩小为特定技术难题。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-086",
+   "no": 86,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句排序",
+   "difficulty": 2,
+   "stem": "将下述句子组成语意连贯的语段，排序最恰当的一项是（   ）。\n（1）槐树、梧桐、水杉、玉兰、枫树不知不觉飘落黄叶，枝头日渐疏朗\n（2）诗里说，“南中地气煖，初冬未重衣”，这是地气不同\n（3）树叶落下，没有声音没有气味，人走去，恍若触动了地气\n（4）登高怀古，能望见连绵的山脉在秋光下巍然，长城起伏，像一卷卷竹帛史书\n（5）燕赵北国的地气似乎更厚重，白桦林与枫树林里，有慷慨悲歌",
+   "options": {
+    "A": "（4）（2）（1）（3）（5）",
+    "B": "（2）（4）（5）（3）（1）",
+    "C": "（1）（5）（2）（4）（3）",
+    "D": "（1）（3）（2）（5）（4）"
+   },
+   "answer": "D",
+   "analysis": "排序可先寻找重复话题，再判断地域转换。描写各种树木落叶的句子应先于描写落叶感受的句子，形成由景物到感受的衔接；落叶感受引出“地气”，再接南方地气的诗句。随后转到燕赵北国，与南方对照，最后以登高所见的山脉、长城延续北国意境。因此完整顺序为（1）→（3）→（2）→（5）→（4），对应D。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-087",
+   "no": 87,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "没有得到预期结果的研究被称为“零结果”，如果没有它们，科学的发展可能会放缓甚至受阻。物理学家阿尔伯特·迈克尔逊和爱德华·莫雷在1887年进行实验，试图测量地球相对于“光以太”的速度，在当时，“光以太”被认为是光传播的媒介，就像水波需要在水中传播一样。他们假设，光波在绝对静止的、遍布全宇宙的以太“海洋”中传播，那么当地球在宇宙中运动时，测量迎面而来的光与垂直方向的光，速度将略有不同。他们为这个设计精巧的实验付出了很多努力，但是什么也没有发现。该实验的零结果表明，光速在所有参考系中都是恒定的，爱因斯坦随后在狭义相对论中进一步阐释了这一点。\n这段文字意在（   ）。",
+   "options": {
+    "A": "指出科学实验有时会带来令人惊喜的发现，有时则没有",
+    "B": "说明科研发展过程中的复杂性，需要谨慎发表结果",
+    "C": "强调恰当地利用零结果，可能会带来非凡的发现",
+    "D": "揭示科研领域存在的偏见，研究者需要转变观念"
+   },
+   "answer": "C",
+   "analysis": "文段先提出未达预期的实验结果也有科研价值，再用以太实验作说明。实验没有观察到预想现象，却为重新认识光的传播提供了重要线索，例子服务于零结果可能推动科学突破这一中心，C与之对应。A只区分有发现和无发现，B转向发表时的谨慎态度，D引入科研偏见，都偏离了论述重点。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-088",
+   "no": 88,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "标题与态度",
+   "difficulty": 1,
+   "stem": "从发展历史来看，世界500强榜单是工业时代规模导向的产物。1995年《财富》杂志首次公布了包含美国和其他各国企业在内、涵盖工业和服务性企业的综合榜单，被认为是真正意义上的世界500强排行榜。从1995年至今，《财富》杂志每年都会依据上一年全球范围内企业的业绩指标，评选出全球营业收入最高的500家公司。起步早、长达28年的历史数据积累、全球范围的覆盖面，使其为全球提供了更直接、更具可比性的企业规模比较视角。数字经济背景下，企业综合实力是规模、效益、质量的综合体现。除销售规模外，还应综合考虑企业盈利能力、创新能力、全球化发展程度和可持续竞争力等，而这些能力并未作为目前世界500强排序因素。\n根据这段文字，作者对世界500强榜单的看法是（   ）。",
+   "options": {
+    "A": "客观理性",
+    "B": "强烈质疑",
+    "C": "高度肯定",
+    "D": "无法确定"
+   },
+   "answer": "A",
+   "analysis": "作者态度可从评价的两个方面综合判断。文段认可榜单因历史数据和覆盖范围而具有企业规模比较价值，又指出营业收入不能充分呈现盈利、创新和持续竞争等能力。这种既说明贡献又交代局限的论述体现客观理性。全文没有强烈否定榜单，也没有将其评价功能无限放大，因此B、C不合适，态度也并非无法识别。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-089",
+   "no": 89,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 1,
+   "stem": "数据存储、计算和应用需求大幅提升，节能降耗势在必行。当“双碳”目标导引的绿色能源与新兴技术驱动的数字经济交汇，绿色化成为新型数据中心建设的应有之义。从行业自身看，数据中心是新型基础设施节能降耗的关键环节。从更大范围看，数据中心也是促进全社会降碳增效的有力抓手。根据《“十四五”信息通信行业发展规划》，到2025年全国数据中心算力将达到2020年的3倍，加快建设绿色数据中心，有利于全社会提高能源资源利用效率，助推实现碳达峰碳中和目标。\n对这段文字的主旨概括最准确的一项是（   ）。",
+   "options": {
+    "A": "建设绿色数据中心的可行性",
+    "B": "绿色数据中心的发展现状",
+    "C": "建设绿色数据中心的必要性",
+    "D": "绿色数据中心的发展前景"
+   },
+   "answer": "C",
+   "analysis": "全段主要回答为什么应加快建设绿色数据中心。开头以需求扩张和节能要求提出议题，中间分别从行业自身与全社会减碳两个层面说明重要性，末尾又以算力规模增长强调提高能源利用效率的价值，整体围绕建设的必要性展开。A所需的实施条件、B所需的现状描述、D所需的未来前景，都不是文段着重论证的内容。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-090",
+   "no": 90,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "我国经济已进入高质量发展阶段，需求结构发生了根本性变化。消费成为经济增长的主要拉动力量，消费驱动型增长模式正在形成。2012年至2021年，最终消费支出由27.5万亿元增加到62.1万亿元，对经济增长的贡献率也由55.4%提高到65.4%。消费结构升级能够有效引导企业生产结构升级，带动产业结构转型升级。同时，有助于推动经济增长动力转换，实现经济提质增效升级，进一步巩固经济稳定增长的基础。\n这段文字旨在强调（   ）。",
+   "options": {
+    "A": "我国具有增长空间最大和持续性较强的消费市场",
+    "B": "消费高质量增长能够增强对经济增长的持久拉动力",
+    "C": "消费可持续增长能够有效促进国内外经济循环畅通",
+    "D": "人民对美好生活的追求是驱动消费升级的根本因素"
+   },
+   "answer": "B",
+   "analysis": "概括时应同时保留消费升级与经济增长之间的因果联系。消费规模、贡献率上升的数据说明其拉动作用增强；随后重点解释消费升级怎样带动生产、产业及增长动力转变，B能够概括这种持续促进高质量增长的作用。A侧重市场空间，C引入国内外循环，D讨论消费升级的原因，均未对应文段主要说明的影响方向。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-091",
+   "no": 91,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 1,
+   "stem": "未来随着专项债市场成熟度不断提高，一些低信用等级的专项债发行主体的筹资成本将会越来越高，亟需借助“外力”实现低成本筹资。从美国、日本和欧洲等发达经济体经验看，大多会选择债券银行协助政府发债筹资。市政部门依托债券银行的高等级信用和专业效率，从而有效降低筹资成本、提升筹资效率。从我国实际看，政策性、开发性银行通过发行政策性金融债筹集资金，用于国家政策性项目投入，具有典型的债券银行特征。\n这段文字的主旨是（   ）。",
+   "options": {
+    "A": "专项债债券银行能够防范政府债务风险",
+    "B": "通过债券银行可以提升专项债发行质效",
+    "C": "专项债带有较明显的财政政策工具特征",
+    "D": "专项债能够起到发挥逆周期调节的作用"
+   },
+   "answer": "B",
+   "analysis": "本段采用提出筹资难题、介绍解决工具的思路。低信用发行主体需要降低筹资成本，债券银行则可凭借较好的信用和专业化能力提供帮助；后文再说明国内已有相关实践基础。因此中心是借助债券银行改善专项债发行的成本和效率，B概括准确。其他选项分别转向债务风险、政策工具属性或逆周期作用，没有抓住文段介绍这一工具的目的。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-092",
+   "no": 92,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "标题与态度",
+   "difficulty": 2,
+   "stem": "版权是私权，一般而言，在法律的框架中，授予许可或拒绝许可都是版权人的自由，他人无权干涉。但是，行使版权如果超越法律所允许的范围或界限，或者以不公平合理的方式行使版权，损害他人和社会公共利益，就有可能构成版权滥用。当前，版权滥用的表现有很多种，如利用版权限制被许可人开发竞争性产品、滥用诉权、不正当行使版权致损害消费者合法权益等。其中，滥用诉权进行恶意诉讼，即打着版权保护的名头，实则借诉讼非法牟利的“钓鱼式维权”，是司法实践中发生较多的情况。\n下列选项中最适合作为文段标题的是（   ）。",
+   "options": {
+    "A": "保护版权也要防止版权滥用",
+    "B": "有的放矢规制版权滥用现象",
+    "C": "研究防止版权滥用相关制度",
+    "D": "当前版权保护面临更多挑战"
+   },
+   "answer": "A",
+   "analysis": "选择标题应覆盖版权保护与行使边界这两层意思。开头确认版权人依法享有处分自由，转折后指出越界行使权利会损害他人及公共利益，并列举恶意诉讼等表现，重点是保护权利时也应防止滥用，A最为贴切。B、C都暗示文章已展开具体规制办法或制度研究，超出了现有内容；D则把对象扩大到版权保护的各种挑战。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-093",
+   "no": 93,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "教育元宇宙通过衔接虚拟空间与现实空间，消解了教育与社会的“围墙”和边界。美国教育学家杜威提出了“学校即社会”的教育原则，但现实桎梏使该原则难以实现。在教育元宇宙中，基于区块链与虚拟技术的支持，学校体系和社会体系可以联通，学校与社会之间不再存在围墙。此外，真正的终身教育和学习型社会愿景将在教育元宇宙的作用下成为现实。知识学习与能力发展将得到更深层次的融合衔接，虚拟空间将极大地促进理论与实践的交互，使知识学习更高效地完成显性与隐性的转化，真正促进知识与能力的全面发展。\n上述文字主要阐述了教育元宇宙的哪一特征？（   ）",
+   "options": {
+    "A": "人类与机器全面协同",
+    "B": "现实与未来全面重塑",
+    "C": "学校与社会全面联结",
+    "D": "虚拟与现实全面交织"
+   },
+   "answer": "C",
+   "analysis": "本题要区分技术手段与教育领域的核心变化。虚实空间衔接是实现方式，文段反复强调的结果是学校与社会之间的边界被打破，并据此说明终身学习、理论实践互动等可能性，所以C最符合论述中心。D概括的是所用技术的一般特点，未突出学校社会联通这一具体落点；A、B也没有对应文段反复展开的主题。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-094",
+   "no": 94,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "为互联网资本设置“红绿灯”，成为中央有效监管资本和规范发展平台经济有机结合的政策方向。为互联网资本设置“红绿灯”，首先要充分尊重市场规律，要相信市场、依靠市场，平衡各方利益；其次，敬畏市场的前提是敬畏法治，要切实推进依法治市，大幅提升违法违规成本；最后，要立足做强做优做大数字经济，进一步推动平台经济健康发展。\n这段文字最可能回答的问题是（   ）。",
+   "options": {
+    "A": "为互联网资本设置“红绿灯”有何重要作用",
+    "B": "为互联网资本设置“红绿灯”依据什么原则",
+    "C": "如何理解为互联网资本设置“红绿灯”规则",
+    "D": "该怎么有效运行互联网资本“红绿灯”规则"
+   },
+   "answer": "B",
+   "analysis": "判断文段回答什么问题，应概括“首先、其次、最后”并列的内容。尊重市场规律、坚持法治和推动数字经济发展，都是为资本设定约束时应把握的方向与原则，因而最适合回应B。A需要说明设置规则的作用，C需要解释规则本身的含义，D更偏向规则落地后的运行机制与效果保障，均与这三方面的侧重点不同。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-095",
+   "no": 95,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句填空/衔接",
+   "difficulty": 2,
+   "stem": "新兴青年群体是随着我国经济社会转型升级、社会结构深入变迁而出现的新生社会力量，他们或因新职业、新业态而生，或因兴趣、聚集分布而起，在经济建设、科技创新、文化艺术和社会民生等各个方面发挥重要作用。相比整个青年群体，新兴青年群体发展还相对滞后，特别是在就业创业、社会融入、社会保障等方面的发展还面临着一定的体制机制障碍，并且随着国内外经济环境的不断变化以及社会转型过程中市场结构的调整、多元化思想冲击、新技术更新迭代、群体内部差异性增强等问题，新兴青年群体还出现了一些新变化、产生了新的问题。\n这段文字是一篇文章的引言，文章接下来最可能首先讲述的内容是（   ）。",
+   "options": {
+    "A": "新发展阶段新兴青年群体的职业分类",
+    "B": "推动新兴青年群体健康发展的对策",
+    "C": "新发展阶段新兴青年群体的特征变化",
+    "D": "服务新兴青年群体的有效载体和目标"
+   },
+   "answer": "C",
+   "analysis": "推断下文应重点接住引言末尾新提出的信息。文段先介绍新兴青年群体的形成与作用，再谈发展障碍，最后提示环境变化使群体出现新的变化和问题，后文首先应把这些变化具体展开，C衔接自然。B、D属于帮助群体发展的措施或服务安排，通常要建立在明确特征与问题的基础上；A的职业分类则未紧接结尾的话题。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-096",
+   "no": 96,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 1,
+   "stem": "受深海狮子鱼奇特构造启发，研究团队通过模仿深海狮子鱼的头部骨骼分散融合在软组织中的特点，巧妙地选用质地软、韧性高的透明状硅胶来塑造仿生机器鱼的骨架，使功能性的电子器件尽可能最大程度分散于软硅胶机身中，以减少元器件之间的剪切应力，可以潜入万米深海并在海底自主畅游，而且这款轻柔新型仿生机器鱼成本要比传统深潜器低很多，大大降低了深海探测的成本和难度。\n这段文字没有介绍仿生机器鱼的（   ）。",
+   "options": {
+    "A": "内部元件",
+    "B": "设计思路",
+    "C": "功能优势",
+    "D": "外形特征"
+   },
+   "answer": "D",
+   "analysis": "这是寻找未介绍内容的题目，应逐项核对信息类别。电子器件分散在软硅胶机身内，涉及A；模仿深海鱼头骨分布以减少剪切应力，涉及B；万米下潜、自主活动及成本较低，涉及C。文段虽然提到材料的质地与透明性，却没有描述机器鱼整体轮廓、尺寸或外部造型，因此未介绍的类别是D。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-097",
+   "no": 97,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "从科学里一些全新概念的提出到革命性理论的诞生，都是以前人积累的知识为基础的，而科学知识的积累和继承离不开知识的传播与普及。科技创新生产出新知识新思想，科学普及则将新知识新思想变成公众所能理解并接受的大众知识和大众文化，并不断促进人类知识的继承、积累和交流。通过科普，往往能够发现和培育出一些科学的突破口和新生长点，而科普中的科学幻想也经常成为科学发明的前奏。\n以上文字意在说明（   ）。",
+   "options": {
+    "A": "通过科学普及才能将技术转化为生产力",
+    "B": "科学普及与科技创新互相融合相互促进",
+    "C": "提升科普能力和全民科学素质意义重大",
+    "D": "需要全面提高科学普及的有效供给水平"
+   },
+   "answer": "B",
+   "analysis": "文段的重点是科学普及和技术创新之间的双向作用。创新产生新知识，普及帮助这些知识被公众理解并积累传承；反过来，传播中的思考与幻想又可能孕育创新线索。B同时包含两个方向，概括完整。A额外限定了技术转为生产力的必要条件，C、D分别转向全民素质和科普供给措施，都不是本段着重讨论的关系。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-098",
+   "no": 98,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 2,
+   "stem": "6，-8，-12，24，-72，（   ）",
+   "options": {
+    "A": "96",
+    "B": "-48",
+    "C": "-288",
+    "D": "-432"
+   },
+   "answer": "D",
+   "analysis": "观察相邻三项，可以寻找两项相乘后得到下一项的递推关系。6×（－8）÷4＝－12，（－8）×（－12）÷4＝24，（－12）×24÷4＝－72，三处都满足“前两项之积除以4得到后一项”。继续使用同一规则，空缺值为24×（－72）÷4＝－432，对应D。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-099",
+   "no": 99,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "5，36，94，89，768，（   ）",
+   "options": {
+    "A": "857",
+    "B": "979",
+    "C": "820",
+    "D": "1023"
+   },
+   "answer": "B",
+   "analysis": "各项大小和位数变化较大，可转而考察数字本身的结构。分别计算数位和：5；3＋6＝9；9＋4＝13；8＋9＝17；7＋6＋8＝21，所得结果每次增加4，因此下一项的数位和应为25。A、B、C、D的数位和依次为20、25、10、6，只有B达到25。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-100",
+   "no": 100,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 2,
+   "stem": "32，8，8，2，8，（   ）",
+   "options": {
+    "A": "1/4",
+    "B": "4",
+    "C": "1",
+    "D": "1/2"
+   },
+   "answer": "D",
+   "analysis": "可先对相邻两项计算前项除以后项的比值。32÷8＝4，8÷8＝1，8÷2＝4，2÷8＝1/4，得到商序列4、1、4、1/4。其中4÷1＝4，1÷4＝1/4，即每个新商等于前两个商相除。下一个商应为4÷（1/4）＝16，设空缺为x，则8÷x＝16，解得x＝1/2，对应D。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-101",
+   "no": 101,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "3.7，3.11，6.13，18.17，72.19，（   ）",
+   "options": {
+    "A": "320.25",
+    "B": "288.23",
+    "C": "126.21",
+    "D": "360.23"
+   },
+   "answer": "D",
+   "analysis": "这是一组把点号两侧分开研究的小数数列。左侧依次为3、3、6、18、72，相邻两项的乘数按1、2、3、4递增，所以下一个左侧数为72×5=360。右侧的7、11、13、17、19则是依次排列的质数，19之后应接23。将两个结果按原有形式合在一起，得到360.23。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-102",
+   "no": 102,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多级数列",
+   "difficulty": 1,
+   "stem": "-9，-9，-6，0，9，（   ）",
+   "options": {
+    "A": "16",
+    "B": "36",
+    "C": "24",
+    "D": "21"
+   },
+   "answer": "D",
+   "analysis": "突破口是相邻项的差，而非各项之间的倍数。依次用后一项减去前一项，得到0、3、6、9；这组差每次增加3，因此再往后应是12。把这个差加到已知的末项9上，得到9+12=21。也可以用二次差恒为3来验证这一规律。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-103",
+   "no": 103,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 1,
+   "stem": "121，374，220，451，297，（   ）",
+   "options": {
+    "A": "516",
+    "B": "346",
+    "C": "682",
+    "D": "723"
+   },
+   "answer": "C",
+   "analysis": "本题可以先检查各数共同的整除性质。121、374、220、451、297都能被11整除。对三位数而言，百位与个位之和减去十位，若为11的倍数，该数便能被11整除。C中的682满足6+2−8=0，即682=11×62；其余三项的交错位数差都不满足要求。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-104",
+   "no": 104,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "下图中问号处的数字是（   ）。",
+   "options": {
+    "A": "55",
+    "B": "47",
+    "C": "30",
+    "D": "27"
+   },
+   "answer": "D",
+   "analysis": "本题寻找数阵每一横行内部相同的运算关系。已知两行分别满足8×7−53=3、9×4−33=3，因此可以概括为：两端数字相乘后，减去中间数字，结果恒为3。待求那一行的两端数字为6和5，令中间数为x，则6×5−x=3，解得x=27。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/ccb/ccb-104-grid.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-105",
+   "no": 105,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "下图中问号处的数字是（   ）。",
+   "options": {
+    "A": "38",
+    "B": "104",
+    "C": "118",
+    "D": "65"
+   },
+   "answer": "C",
+   "analysis": "本题应把同一组图内不同位置的数字联系起来。可用“中心数−左下数＋右下数＝上方两数的乘积”检验：21−4＋1=3×6，20−7＋5=9×2，27−2＋3=7×4，三组均成立。因此待求中心数x满足x−7＋9=12×10，计算得x=118。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/ccb/6482d9e6aa40.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-107",
+   "no": 107,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 3,
+   "stem": "甲、乙两网点分别有8名和7名员工，所有员工的平均年龄为40岁。甲网点员工的平均年龄为35岁，乙网点每人的年龄各不相同，则乙网点年龄最大的员工至少（   ）岁。",
+   "options": {
+    "A": "40",
+    "B": "47",
+    "C": "50",
+    "D": "49"
+   },
+   "answer": "D",
+   "analysis": "本题先求总年龄，再用互异整数的上界求最小值。乙网点7人的年龄和为40×15−35×8=320。设最大年龄为M，按整岁计，其余六人最多为M−1至M−6，因此320≤7M−21，得M≥341/7≈48.71，故至少49岁。取42、43、45、46、47、48、49岁，和为320且互不相同，说明49岁确实能达到。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-108",
+   "no": 108,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 1,
+   "stem": "某银行组织新入职员工参加入职培训。培训结束后，设置点钞技能、办公技能、职业礼仪、青年领导力四门课程的考试。若小王在前三门考试中的平均分为91分，加上青年领导力后四门考试的平均分为89分，则小王青年领导力的分数为（   ）分。",
+   "options": {
+    "A": "85",
+    "B": "83",
+    "C": "87",
+    "D": "89"
+   },
+   "answer": "B",
+   "analysis": "本题利用平均数还原总分，再用总分之差求新增科目的成绩。前三门的总分为3×91=273分，四门合计为4×89=356分。后一个总分只比前一个多了青年领导力这一门，所以该门成绩是356−273=83分。平均分下降，并不表示新增科目的分数等于两次平均分之差。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-109",
+   "no": 109,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "建设银行某分行举办“喜迎二十大 展青春风采知识竞赛”。设置优胜奖和参与奖若干名。已知：①甲、乙两网点获奖人数之比为6∶5；②甲、乙两网点参与奖的人数总和占两网点获奖人数总和的60%；③甲、乙两网点获参与奖的人数之比为5∶6，则甲网点获参与奖人数占该网点获奖人数的（   ）。",
+   "options": {
+    "A": "60%",
+    "B": "50%",
+    "C": "65%",
+    "D": "40%"
+   },
+   "answer": "B",
+   "analysis": "本题要把两种人数比例放到同一个总量下比较。不妨将两网点获奖总人数设为110，则甲占6/11，有60人。两网点参与奖合计110×60%=66人，甲又占这66人的5/11，即30人。因此甲的参与奖人数占甲获奖人数的比例为30÷60=50%。这些设定只是统一比例尺度，不影响所求结果。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-110",
+   "no": 110,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 2,
+   "stem": "为深入推进“双减”工作落地见效，2022年度秋季学期以来，英才小学开设了陶艺、机器人编程、种植等三门课后延时服务课程。某班级的4位同学每人选择了其中的一门课程。若每门课程都有人选，则不同的选课方案有（   ）种。",
+   "options": {
+    "A": "24",
+    "B": "42",
+    "C": "36",
+    "D": "32"
+   },
+   "answer": "C",
+   "analysis": "本题要求三门课都被选到，因此四人的分配人数只能是2、1、1。先从三门课中确定哪一门有两人选择，有3种；再从四人中挑出这两人，有C(4,2)=6种；最后两人分别选其余两门课，有2种分配。三步相乘，方案数为3×6×2=36，各种方案的两人课程唯一，不会重复计数。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-111",
+   "no": 111,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 1,
+   "stem": "某银行要从4名管理培训生和4名金融科技人才中（没有人既是管理培训生又是金融科技人才）选出4人外出进行学习交流，要求管理培训生和金融科技人才各至少要选1人，则共有（   ）种不同的选法。",
+   "options": {
+    "A": "65",
+    "B": "56",
+    "C": "68",
+    "D": "60"
+   },
+   "answer": "C",
+   "analysis": "本题适合先统计不受限制的选法，再剔除不合要求的情况。从8名不同人员中任选四人，有C(8,4)=70种。两类人才都要有人入选，不符合的只有全选4名管理培训生、全选4名金融科技人才这两种，且二者互不重叠。因此有效选法为70−2=68种。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-112",
+   "no": 112,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 2,
+   "stem": "小王从支行到W 企业需要20分钟，万会计从W 企业到支行需要30分钟。9点小王从支行出发前往W企业，出发5分钟后发现带给万会计的文件忘拿了，立即返回，在支行用了5分钟取回文件再出发，万会计9点15分从W 企业出发前往支行，则两人在途中相遇的时间为（   ）。",
+   "options": {
+    "A": "9点27分",
+    "B": "9点54分",
+    "C": "9点42分",
+    "D": "9点24分"
+   },
+   "answer": "A",
+   "analysis": "本题的关键是确定小王第二次出发的时刻。第一次往返各用5分钟，取文件又用5分钟，所以他在9点15分重新离开支行，恰与万会计同时出发。把全程看作1，两人的每分钟速度分别为1/20和1/30，相向而行的相遇用时为1÷(1/20＋1/30)=12分钟。9点15分再过12分钟即9点27分。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-113",
+   "no": 113,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "工程问题",
+   "difficulty": 2,
+   "stem": "某省公务员考试主观题均由两位专家进行阅卷评分。假设一批主观题随机分配给孙教授和黄教授两人评阅。如果孙教授单独评阅，需50小时才能完成任务；黄教授单独评阅，需30小时才能完成任务。现在他们两人一起同时开始评阅，经过25小时评卷结束，评卷期间孙教授休息了5小时，则黄教授在评卷期间休息了（   ）小时。",
+   "options": {
+    "A": "7",
+    "B": "6",
+    "C": "8",
+    "D": "9"
+   },
+   "answer": "A",
+   "analysis": "本题把评阅任务量与实际工作时间对应起来。将需要分担的总工作量设为150份，则孙教授每小时完成3份，黄教授每小时完成5份。孙教授实际工作25−5=20小时，完成60份；余下90份由黄教授完成，他需工作90÷5=18小时。因此黄教授在总共25小时内休息了25−18=7小时。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-114",
+   "no": 114,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 3,
+   "stem": "通过栽培种植新技术的推广，某中药材的产量和品质都得到了提升，平均每亩增产20%，每斤售价也增加了30%。尽管每亩生产成本增加了25%，但每亩利润也增加了100%，则采用新种植技术后，每亩利润占每亩销售投入的比例在以下哪一范围内？（   ）",
+   "options": {
+    "A": "不足30%",
+    "B": "40%~50%",
+    "C": "50%以上",
+    "D": "30%~40%"
+   },
+   "answer": "C",
+   "analysis": "本题须把产量、单价的变动相乘。设旧收入为R、旧成本为C，则新收入为1.2×1.3R=1.56R，利润翻倍给出1.56R−1.25C=2(R−C)，解得C=44R/75。新成本为55R/75，新利润为62R/75。利润与投入成本之比为62/55≈112.7%；若以销售收入为分母，则为62/117≈53.0%。两种口径均超过50%。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-115",
+   "no": 115,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "空间重构",
+   "difficulty": 1,
+   "stem": "下图给定的是正方体的外表面展开图，哪一项可以由它折叠而成？（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "C",
+   "analysis": "本题首先检查折叠后的相对面关系。两个各带一个白圈的面在展开图中属于相对面，折成立方体后仍彼此相对，不能共用一条棱。A、B、D都把这两个面安排为相邻面，因此无法由该展开图折成。C未违反这一必要的空间关系，可以保留。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/ccb/b7cc99df569a.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-116",
+   "no": 116,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "分组分类",
+   "difficulty": 1,
+   "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是（   ）。",
+   "options": {
+    "A": "①②⑥，③④⑤",
+    "B": "③⑤⑥，①②④",
+    "C": "①②③，④⑤⑥",
+    "D": "②④⑥，①③⑤"
+   },
+   "answer": "A",
+   "analysis": "本题的分类标准是是否具有轴对称性。判断时要看是否存在一条直线，使图形沿该线折叠后两侧完全重合，不能仅凭外观看起来均衡。图①、②、⑥能够找到这样的对称轴，应归入同一类；图③、④、⑤不具备这一性质，应归入另一类。A恰好按这个共同属性划分。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/ccb/8948be3f3b3f.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-117",
+   "no": 117,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "样式规律",
+   "difficulty": 1,
+   "stem": "请从下面选项中选择最合适的一项填入问号处，使之呈现一定的规律。（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "A",
+   "analysis": "本题从组成部分的线条性质寻找共性。已知图形都同时包含两类组成部分：一类的轮廓只使用直线，另一类的轮廓只使用曲线。因此待选图也应保持这种构成，而不必与前面图形的具体外形相同。A符合直线部分与曲线部分共同组成图形的要求，符合系列的共同特征。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/ccb/3c8b88ced5c7.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-118",
+   "no": 118,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "分析推理",
+   "difficulty": 2,
+   "stem": "杨力、王坤、徐敏、曹洋各自是甲乙两家支行行长、副行长中的一位。已知以下信息：①曹洋是甲支行的；②杨力和徐敏是同一家支行的；③王坤不是行长；④杨力不是甲支行的副行长，也不是乙支行的行长。\n由此可以推出（   ）。",
+   "options": {
+    "A": "曹洋是副行长",
+    "B": "王坤是甲支行副行长",
+    "C": "杨力是行长",
+    "D": "徐敏是甲支行行长"
+   },
+   "answer": "B",
+   "analysis": "本题先确定所属支行，再分配职务。每家只有行长、副行长两个位置；曹洋已在甲，杨力与徐敏若也在甲就会有三人，故二人只能在乙。杨力不是乙的行长，因此是乙副行长，徐敏是乙行长。余下王坤和曹洋在甲，王坤又不是行长，故王坤为甲副行长、曹洋为甲行长，四人安排全部确定。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-119",
+   "no": 119,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "归纳与解释",
+   "difficulty": 2,
+   "stem": "求木之长者，必固其根本；欲流之远者，必浚其泉源；思国之安者，必积其德义。\n下列与以上论证方式最为相似的一项是（   ）。",
+   "options": {
+    "A": "江海所以能为百谷王者，以其善下之，故能为百谷王。是以圣人欲上民，必以言下之，欲先民，必以身后之",
+    "B": "三人行，必有我师焉，择其善者而从之，其不善者而改之",
+    "C": "古之欲明明德于天下者，先治其国；欲治其国者，先齐其家；欲齐其家者，先修其身；欲修其身者，先正其心",
+    "D": "君子食无求饱，居无求安，敏于事而慎于言，就有道而正焉，可谓好学也已"
+   },
+   "answer": "A",
+   "analysis": "本题比较的是论证结构。题干先谈树木依赖根基、水流依赖源头，再借自然事理说明治国也须培植德义，属于由相似关系展开的类比论证。A从江海处下而汇聚百川，推及为政者应言辞谦下、把自身利益置于百姓之后，结构相同。C虽也有“先做什么”的句式，却是在串联修身、齐家、治国等条件，没有跨领域类比。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-120",
+   "no": 120,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 2,
+   "stem": "某茶饮企业最近推出了三款茶饮：黄皮柠檬、荔枝西米、油柑杨桃。前两款茶饮购买的消费者多，后一款茶饮价格最低，但几乎无人问津。因此，门店经理得出结论：消费者一定不喜欢吃油柑。\n以下哪项最为恰当地指出了门店经理结论中存在的漏洞？（   ）",
+   "options": {
+    "A": "把主观性猜测当作客观性证据来得出一般性结论",
+    "B": "误把两个不具有因果联系的事件当作有因果联系",
+    "C": "把对某个现象的一种可能的解释当作必然的解释",
+    "D": "依据一个不具有代表性的样本得出不相干的结论"
+   },
+   "answer": "C",
+   "analysis": "本题需区分销售现象与对原因的推断。论据是油柑杨桃饮品价格低却少有人买，论点是消费者必然不喜欢油柑。两者之间缺少排除其他原因的环节：消费者也可能不喜欢杨桃，或不接受两者搭配的口味。经理把一种可能原因当成唯一必然原因，正是C。B断言两者根本没有因果联系过强；现有信息只能说明该因果判断尚未得到证明。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-121",
+   "no": 121,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 2,
+   "stem": "根据NASA 的统计，在木星和火星轨道之间有一个由数百万大小不一的岩石组成的小行星带。除了科研价值外，其中部分小行星还蕴含着丰富的资源，比如纯度较高的铁和铂等金属原料。有科学家提出了多种“小行星开矿”的方案，例如让探测器登陆小行星进行开采，航天员开采资源带回地球，或直接在太空用于建设。\n以下各项如果为真，哪项不能驳斥科学家的观点？（   ）",
+   "options": {
+    "A": "在小行星开采的资源不一定要运回地球，可以直接在现场生产制造成建造太空设施的关键原料",
+    "B": "即使是近地小行星，距离地球最近时通常也有数百万公里，航天员访问一次可能需要几个月时间，生活会有很大困难",
+    "C": "“小行星开矿”耗资巨大，可以带回的资源极其有限，从经济角度来说毫无意义",
+    "D": "人类对小行星的物理成分还缺乏足够了解，不清楚小行星能否承受探测器登陆的撞击和开采，而不至于解体"
+   },
+   "answer": "A",
+   "analysis": "本题反向选择不能削弱方案的一项。科学家的主张是可开采小行星资源，依据是部分小行星具有资源价值。A说明所得资源可直接用于太空设施，提供了利用途径，反而支持方案。C从成本收益角度提出反对理由，B指出载人执行的困难；容易混淆的D则提出着陆、开采可能造成解体的风险，削弱了实施安全性。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-122",
+   "no": 122,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "分析推理",
+   "difficulty": 2,
+   "stem": "在下列4×4方阵中，每格均填入“建”“设”“银”“行”4个汉字之一，使得每行、每列均含有“建”“设”“银”“行”4个汉字，且不能重复，也不能遗漏，则方阵中☆△处分别填入的汉字是（   ）。",
+   "options": {
+    "A": "行、银",
+    "B": "银、银",
+    "C": "行、行",
+    "D": "银、行"
+   },
+   "answer": "A",
+   "analysis": "本题从已知字最多的行入手，逐格排除。第二行已有“设”“行”，还差“建”“银”；第二列第三行已经是“建”，所以第二行第二列只能填“银”，第二行第四列填“建”。再看第二列，已有“银”“建”，还差“设”“行”；第四行已有“设”，所以第四行第二列填“行”，第一行第二列填“设”。此时第一行已有“建”“设”，还差“银”“行”；第三列已有“行”，所以第一行第三列填“银”，☆处填“行”。第四行已有“行”“设”，还差“建”“银”；第一列已有“建”，所以△处填“银”。因此☆、△依次为行、银。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/ccb/d4634ee219a9.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "ccb-123",
+   "no": 123,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 3,
+   "stem": "以下是一场关于“在校大学生创业利大于弊还是弊大于利？”辩论赛中正反方辩手的发言。正方：第一，对方辩友一直告诉我们创业会使学习成绩下降，但我方认为，这些现象并不是创业导致的，而是创业者本身造成的；第二，对方辩友认为在校大学生创业会抢走全职员工的饭碗，我方认为，如果按照这个逻辑推理下去，那么我们大学毕业后最好不要找工作，因为这样就不会影响任何人的饭碗，这成立吗？反方：对方辩友的观点是错误的，因为我们大学毕业后肯定要找工作，如果不找工作的话，我们大学不就白读了吗？\n以下哪项最为准确地评价了反方的发言？（   ）",
+   "options": {
+    "A": "抓住了正方的逻辑漏洞进行反驳",
+    "B": "有力地反驳了正方的论证",
+    "C": "偏离了正方所阐述的论题",
+    "D": "有力地支持了正方的论证"
+   },
+   "answer": "D",
+   "analysis": "本题要辨认归谬论证受到怎样的回应。正方针对以岗位竞争否定创业的理由，指出照此推下去，毕业求职也会受到否定；反驳依赖的是“不能因此否定毕业求职”这一判断。反方强调毕业必须就业，恰好认可了这个判断，因而为正方反驳岗位竞争这一理由提供了间接支持。它没有击破正方指出的推论问题。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-124",
+   "no": 124,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "农民是保护、传承农业文化遗产的主体，让农民真正受益，农业文化遗产的保护传承才能落到实处。要发挥好新型经营主体的带动作用，完善共建共享的利益联结机制，打造农业文化品牌，有效助力遗产地农民持续增收，才能让农业文化遗产真正活起来、传下去。\n由此可以推出（   ）。",
+   "options": {
+    "A": "如果遗产地农民持续增收，说明农业文化品牌打造得好",
+    "B": "如果农业文化遗产没有得到保护，说明农民没有受益",
+    "C": "只有发挥好新型经营主体的带动作用，才能完善利益联结机制",
+    "D": "如果农业文化遗产真正活起来、传下去，说明遗产地农民持续增收"
+   },
+   "answer": "D",
+   "analysis": "本题要把“才能”之前的条件视为必要条件。题干给出的关系是：遗产保护落实→农民受益；遗产活起来并传下去→带动作用、利益联结、品牌建设及农民增收等条件具备。D只提取后一关系中的“农民增收”，能够成立。A把两个必要条件擅自连成因果，C也另加了条件间的依赖；B则把保护未落实错误地推成农民未受益。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-125",
+   "no": 125,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "建立拖欠工资“黑名单”制度，加大违法失信行为惩戒力度，才能有效地保护好广大农民工的合法权益。\n下列哪项如果为真，与上述论证意思一致？（   ）",
+   "options": {
+    "A": "建立拖欠工资“黑名单”制度，加大违法失信行为惩戒力度，是有效地保护好广大农民工合法权益的前提",
+    "B": "除非有效地保护好广大农民工的合法权益，否则要建立拖欠工资“黑名单”制度，加大违法失信行为惩戒力度",
+    "C": "想要有效地保护好广大农民工的合法权益，只有依靠加大违法失信行为惩戒力度",
+    "D": "只要建立拖欠工资“黑名单”制度，就一定能有效地保护好广大农民工的合法权益。"
+   },
+   "answer": "A",
+   "analysis": "本题区分必要条件与充分条件。把有效保护权益记为P，建立名单制度记为Q，加大惩戒记为R，题干可写成P→(Q且R)。A把Q、R共同表述为P的前提，完整保留了关系。C只保留惩戒，遗漏名单制度，不能等价替换整句；D则把建立名单当作足够条件，颠倒了方向；B说未能保护就要采取措施，也不是同一关系。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-126",
+   "no": 126,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 1,
+   "stem": "如果张靖是中国短道速滑队教练，那么他一定获得过冬奥会短道速滑比赛冠军。\n上述论断可以基于以下前提做出，除了（   ）。",
+   "options": {
+    "A": "只有获得过冬奥会短道速滑赛冠军，才有资格担任中国短道速滑队教练",
+    "B": "如果没有获得过冬奥会短道速滑比赛冠军，则没有资格担任中国短道速滑队教练",
+    "C": "如果获得过冬奥会短道速滑比赛冠军，则有资格担任中国短道速滑队教练",
+    "D": "如果有资格担任中国短道速滑队教练，则需获得过冬奥会短道速滑比赛冠军"
+   },
+   "answer": "C",
+   "analysis": "本题比较各条件的方向。目标关系是“担任教练→曾获冠军”，关键在于冠军是必要条件。A、D均可写成“具备任教资格→曾获冠军”；B的逆否形式也得到相同关系，因而都能支持目标关系。C却是“曾获冠军→具备任教资格”，只能说明获冠军者的资格，无法排除未获冠军的人也有资格任教，因此不能据此作出题干论断。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-127",
+   "no": 127,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 2,
+   "stem": "小曹和小陈进入了某大学法学院2023级接收推免生复试环节，该环节包括心理素质测试、专业英语测试、专业知识测试、科研创新能力测试。在根据复试环节的总成绩来确定推免生资格时，若小曹和小陈两人的心理素质测试成绩相同，而其他三个环节的成绩互有高低，最终小曹获得了推免生资格。\n下列哪项如果为真，能够判断出小曹的总成绩比小陈的要高？（   ）",
+   "options": {
+    "A": "小曹的最高分比小陈的最高分要高",
+    "B": "小曹的最低分比小陈的平均成绩要高",
+    "C": "小曹的最低分比小陈的最低分要高出许多",
+    "D": "小曹的最低分是专业知识测试，而小陈的最低分是专业英语测试"
+   },
+   "answer": "B",
+   "analysis": "本题考查新增信息是否足以支持总分比较。论点是小曹总分更高，而一科同分、其他科目互有高低还不能证明它。设小陈四科平均分为a，小曹最低分为m。B说明m>a，故小曹四科总分≥4m>4a，而4a就是小陈总分，结论得以保证。C只比较双方最低分，即使差距很大，也无法约束其余科目的分差，不能同样保证总分高低。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-128",
+   "no": 128,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "某分行举办青年员工“金点子”大赛，张强、李冰、王肖、马明、宋清、南风、钱鑫和田伟8人一起竞争金奖，由分行组建的专家小组进行投票，票数最多的将获得金奖。已知：如果张强的票数多于李冰，并且王肖的票数多于马明，那么宋清将获得金奖；如果李冰的票数多于张强，或者南风的票数多于钱鑫，那么田伟将获得金奖；如果马明的票数多于王肖，那么南风将获得金奖。\n如果上述判定都是真的，并且事实上王肖的票数多于马明，宋清并没有获得金奖，则下列哪项一定为真？（   ）",
+   "options": {
+    "A": "田伟获得金奖",
+    "B": "李冰的票数不比南风多",
+    "C": "张强的票数不比李冰多",
+    "D": "南风的票数多于钱鑫"
+   },
+   "answer": "C",
+   "analysis": "本题利用充分条件的逆否关系。若“张强票多于李冰”与“王肖票多于马明”同时成立，宋清就会获奖。现在宋清未获奖，说明这两个条件不能同时为真；又已知后一条件为真，因此前一条件必假，即张强票数≤李冰，正是C。这里允许两人同票，不能进一步推成李冰严格更多，故也不能由此断定田伟一定获奖。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-129",
+   "no": 129,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 1,
+   "stem": "“复盘”也称复局，这个词最早来源于棋类术语，指对局结束后对该盘棋进行复演，以检查对局中对弈者的得失关键。通俗地讲就是把当时走的过程重复多次，主动思考为什么这么走，下一步如何走，接下来的几步该怎么走。\n根据上述定义，下列不属于“复盘”的是（   ）。",
+   "options": {
+    "A": "刘行长每周五下班前会对本周内发生的事情进行总结，制定每周方法论和行动指南，明确每一类问题如何解决，下一步工作如何开展",
+    "B": "省分行机构业务部在完成智慧政务平台建设项目后，召集相关人员召开总结研讨会，从每个关键环节展开讨论，剖析每一步工作步骤的精准性和有效性",
+    "C": "新员工小刘完成一天的工作后，回到宿舍将一天的工作内容记录在自己的笔记本上",
+    "D": "客户经理小王一直在跟进某化工企业，营销工作本已初见眉目，但近期客户突然态度转变，搞不清原因的小王将整个过程完完整整讲述给行长，并一起分析出现此情况的原因"
+   },
+   "answer": "C",
+   "analysis": "本题的定义包含两个核心动作：回顾已经发生的过程，并分析原因、得失，以改进后续行动。C只把工作内容记下来，没有原因分析或经验提炼，缺少第二个动作。A在总结后形成解决办法和行动安排，B讨论项目各环节的效果，D回顾营销过程并探究客户转变态度的原因，均包含回顾与思考，属于复盘。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-130",
+   "no": 130,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 1,
+   "stem": "绿色消费也称可持续消费，是指以节约资源和保护环境为特征的消费行为。主要表现为崇尚勤俭节约，减少损失浪费，选择高效、环保的产品和服务，降低消费过程中的资源消耗和污染排放。\n根据上述定义，下列不属于绿色消费范畴的是（   ）。",
+   "options": {
+    "A": "无论外出就餐还是在家做饭，按需点菜或购买食材",
+    "B": "推动公共机构及干部职工优先购买使用新能源汽车",
+    "C": "采取较为奢华繁复的包装烘托节日气氛以吸引顾客",
+    "D": "鼓励无纸化办公和双面打印，鼓励使用可再生制品"
+   },
+   "answer": "C",
+   "analysis": "本题抓住消费行为应节省资源、减轻环境负担这一限定。C为吸引顾客而采用过度繁复的包装，会额外消耗材料并增加废弃物，与该特征相背。A按实际需求准备食物，减少浪费；B引导选用节能减排的车辆；D减少纸张使用并提倡循环利用，都符合降低消耗、减少污染的方向。因此应选过度包装的情形。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "ccb-131",
+   "no": 131,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2021年上半年，H 省第三产业增加值约占全省地区生产总值的比重为（   ）。",
+   "options": {
+    "A": "42%",
+    "B": "53%",
+    "C": "64%",
+    "D": "71%"
+   },
+   "answer": "B",
+   "analysis": "本题所求年份比资料年份早一年，需要还原两项基数。2022年第三产业为22190亿元、同比增长3.5%，地区总量为41717亿元、增长3.6%。所以2021年所占比例为(22190÷1.035)÷(41717÷1.036)=(22190/41717)×(1.036/1.035)≈53.24%。两项增幅接近，修正后仍约为53%。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m1"
+  },
+  {
+   "id": "ccb-132",
+   "no": 132,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2022年上半年，H 省第二产业增加值占全省地区生产总值的比重较去年上半年（   ）。",
+   "options": {
+    "A": "不变",
+    "B": "降低",
+    "C": "提升",
+    "D": "无法判断"
+   },
+   "answer": "B",
+   "analysis": "本题比较占比变化，直接检查部分与整体的增长快慢即可。资料中第二产业的同比增幅为3.4%，全省经济总量的增幅为3.6%。设去年的占比为p，今年占比便是p×1.034/1.036。由于该乘数小于1，今年的份额比去年小，所以应判断为降低，无须先求两个年份各自的增加值。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m1"
+  },
+  {
+   "id": "ccb-133",
+   "no": 133,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2022年上半年，H 省节能环保活动投资同比增速比固定资产投资同比增速快（   ）。",
+   "options": {
+    "A": "5.9个百分点",
+    "B": "13.4个百分点",
+    "C": "10.4个百分点",
+    "D": "3.2个百分点"
+   },
+   "answer": "C",
+   "analysis": "本题先还原固定资产投资的增幅，再比较两个增幅的差。资料说明“四新”投资增长14.9%，比全部固定资产投资快7.4个百分点，因此后者增长14.9%−7.4%=7.5%。节能环保类投资增长17.9%，故比后者快17.9%−7.5%=10.4个百分点。两个增长率相减时，结果应使用“百分点”表示。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m1"
+  },
+  {
+   "id": "ccb-134",
+   "no": 134,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "平均数与倍数",
+   "difficulty": 2,
+   "stem": "2022年上半年，固定资产投资额约是先进制造业投资额的（   ）。",
+   "options": {
+    "A": "2.2倍",
+    "B": "3.9倍",
+    "C": "4.5倍",
+    "D": "5.6倍"
+   },
+   "answer": "C",
+   "analysis": "本题涉及两层包含关系，应先把两层占比相乘。把固定资产投资总量设为1，则“四新”投资是0.534，其中先进制造业占0.416，因而先进制造业投资是0.534×0.416=0.222144。题目求总投资与先进制造业投资之比，要取倒数：1÷0.222144≈4.50，即约4.5倍。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m1"
+  },
+  {
+   "id": "ccb-135",
+   "no": 135,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "下列选项中，不能从上述资料中推出的是（   ）。",
+   "options": {
+    "A": "2022年上半年我国国内生产总值同比增长2.5%",
+    "B": "2022年上半年H省“四新”经济投资分领域看，增速最快的是现代综合管理活动投资",
+    "C": "2021年上半年H省地区生产总值超过4万亿元",
+    "D": "2021年上半年H省“四新”经济增加值近1.3万亿元"
+   },
+   "answer": "D",
+   "analysis": "本题需核对年份和指标是否匹配。A：全国增幅为3.6%−1.1%=2.5%。B：各领域所列增幅中，现代综合管理的29.5%最高。C：2021年地区总量为41717÷1.036≈40267亿元，超过4万亿元。D：31.7%对应2022年，四年累计提高10个百分点不能还原2021年的占比；投资增幅也不能代替增加值增幅，因此缺少求出该年“四新”增加值所需的信息。\n故正确答案为 D。",
+   "figs": [],
+   "material": "ccb-m1"
+  },
+  {
+   "id": "ccb-136",
+   "no": 136,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "平均数与倍数",
+   "difficulty": 1,
+   "stem": "2021年，S 省城镇消费品零售额约是乡村消费品零售额的（   ）倍。",
+   "options": {
+    "A": "4.6",
+    "B": "4.9",
+    "C": "4.2",
+    "D": "5.1"
+   },
+   "answer": "A",
+   "analysis": "本题比较同一年的城镇、乡村零售金额，直接求商即可。2021年城镇金额是19816.2亿元，乡村金额是4317.1亿元，两者单位一致，倍数为19816.2÷4317.1≈4.59。检验估算时，4317.1×4.6≈19858.7，与城镇金额很接近，因此取约4.6倍，不需要使用同比增幅。\n故正确答案为 A。",
+   "figs": [],
+   "material": "ccb-m2"
+  },
+  {
+   "id": "ccb-137",
+   "no": 137,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 3,
+   "stem": "2017~2021年，S 省全年社会消费品零售总额增速最快的是哪一年？（   ）",
+   "options": {
+    "A": "2021年",
+    "B": "2020年",
+    "C": "2019年",
+    "D": "2018年"
+   },
+   "answer": "A",
+   "analysis": "本题应比较相对增幅，不能只看增加金额。2021年为24133.2亿元、比2016年多55.5%，可得2016年约15520亿元。2017至2020年金额依次为17404.5、19340.8、21343.0、20824.9亿元。逐年按“当年金额÷上年金额−1”计算，2017至2021年增幅约为12.1%、11.1%、10.4%、−2.4%、15.9%。其中2021年最高。\n故正确答案为 A。",
+   "figs": [],
+   "material": "ccb-m2"
+  },
+  {
+   "id": "ccb-138",
+   "no": 138,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2020年通过互联网实现的实物商品零售额约占社会消费品零售总额的比重为（   ）。",
+   "options": {
+    "A": "8.9%",
+    "B": "10.8%",
+    "C": "无法计算",
+    "D": "9.6%"
+   },
+   "answer": "B",
+   "analysis": "本题先把网上实物零售金额还原到2020年，再除以该年的零售总量。2021年网上金额为2503.9亿元，同比增长11.6%，所以2020年为2503.9÷1.116≈2243.6亿元。该年全省零售总量为20824.9亿元，占比为2243.6÷20824.9≈0.1077，约10.8%。不能把2021年的网上金额直接除以2020年的总量。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m2"
+  },
+  {
+   "id": "ccb-139",
+   "no": 139,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "2021年，S省限额以上企业（单位）主要商品零售额中，哪类商品的零售额增长速度排在第三位？（   ）",
+   "options": {
+    "A": "建筑及装潢材料类",
+    "B": "粮油、食品、饮料、烟酒类",
+    "C": "服装、鞋帽、针纺织品类",
+    "D": "石油及制品类"
+   },
+   "answer": "B",
+   "analysis": "本题按增长率排序，不涉及各类商品零售规模。资料所列增幅中，建材装潢为33.0%，石油制品为22.8%，粮油食品饮料烟酒合计类别为18.6%，其余类别均不超过16.6%。因此从高到低的前三类已经确定，排在第三的是粮油、食品、饮料、烟酒类，对应B；石油制品虽然增长较快，但位列第二。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m2"
+  },
+  {
+   "id": "ccb-140",
+   "no": 140,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 3,
+   "stem": "下列说法正确的有（   ）。\nⅠ.2019~2021年，从S省社会消费品零售总额增速来看，“V”型复苏态势明显\nⅡ.2018年，S省全年社会消费品零售总额增幅低于10%\nⅢ.2020年，S省商品零售额是餐饮收入的8倍多\nⅣ.2016~2021年，S省社会消费品零售总额年均增长率超过10%",
+   "options": {
+    "A": "1个",
+    "B": "2个",
+    "C": "3个",
+    "D": "4个"
+   },
+   "answer": "A",
+   "analysis": "本题须分别检验四种说法。2019至2021年增幅约为10.4%、−2.4%、15.9%，先降后升，符合“V”型复苏。2018年增幅为19340.8÷17404.5−1≈11.1%，并未低于10%。2020年商品与餐饮的比值为(20783.6÷1.133)÷(3349.6÷1.349)≈7.39，未达8倍。2016至2021年有5次年度增长，若年均10%，累计应增1.1⁵−1≈61.1%，高于实际55.5%，所以实际年均不足10%。仅复苏说法成立，共1个。\n故正确答案为 A。",
+   "figs": [],
+   "material": "ccb-m2"
+  },
+  {
+   "id": "ccb-141",
+   "no": 141,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2021年，五大自贸区（上海、浙江、湖北、重庆、四川）省市GDP 之和约占全国GDP 的（   ）。",
+   "options": {
+    "A": "25%",
+    "B": "28%",
+    "C": "22%",
+    "D": "19%"
+   },
+   "answer": "C",
+   "analysis": "本题先加总指定地区的金额，再与全国总量相比。取2021年GDP：上海43215亿元、浙江73516亿元、湖北50013亿元、重庆27894亿元、四川53851亿元，合计248489亿元。全国同年为1143670亿元，因此占比为248489÷1143670≈21.73%。四舍五入约22%，与C相符，不能把其他地区也计入分子。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m3"
+  },
+  {
+   "id": "ccb-142",
+   "no": 142,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "2020年西南地区（重庆、四川、贵州、云南）四省市粮食产量之比可用下列哪一饼图表示？（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "B",
+   "analysis": "本题要把各地粮食产量换成扇区占比。2020年重庆1081万吨、四川3527万吨、贵州1058万吨、云南1896万吨，合计7562万吨。四地分别约占14.3%、46.6%、14.0%、25.1%。因此四川接近一半，云南约四分之一，重庆与贵州两块大小接近且各占一成四。符合这一比例结构的是B。\n故正确答案为 B。",
+   "figs": [
+    "images/qbank/ccb/ccb-142-pies.png"
+   ],
+   "material": "ccb-m3"
+  },
+  {
+   "id": "ccb-143",
+   "no": 143,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 3,
+   "stem": "2021年，长江经济带下游地区四省市中，R&D经费同比增速从高到低排序正确的是（   ）。",
+   "options": {
+    "A": "浙江、安徽、江苏、上海",
+    "B": "江苏、浙江、上海、安徽",
+    "C": "浙江、江苏、安徽、上海",
+    "D": "上海、安徽、江苏、浙江"
+   },
+   "answer": "C",
+   "analysis": "本题比较的是增幅，计算时分母都应取2020年的经费。按2021年减去2020年求增量：上海为204亿元、江苏427亿元、浙江298亿元、安徽123亿元。各自除以上年经费，得到204/1616≈12.62%、427/3006≈14.20%、298/1860≈16.02%、123/883≈13.93%。据此从高到低应为浙江、江苏、安徽、上海，尤其要区分江苏与安徽相近的增幅。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m3"
+  },
+  {
+   "id": "ccb-144",
+   "no": 144,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "R&D 经费投入强度是指R&D 经费与GDP 之比。2021年长江经济带各省市中，R&D 经费投入强度超过3%的有（   ）个。",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "3"
+   },
+   "answer": "B",
+   "analysis": "本题可用经费金额与GDP的3%直接比较。2021年上海经费1820亿元，高于43215×3%=1296.45亿元；江苏3433低于116364×3%=3490.92，浙江2158低于73516×3%=2205.48，均为亿元。其余地区的投入强度为安徽约2.34%、江西1.69%、湖北2.32%、湖南2.23%、重庆2.17%、四川2.26%、贵州0.92%、云南1.04%，也均未超过3%。所以符合条件的只有上海，共1个。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m3"
+  },
+  {
+   "id": "ccb-145",
+   "no": 145,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 3,
+   "stem": "下列选项中，能够从上述资料中推出的是（   ）。",
+   "options": {
+    "A": "2020年，长江经济带GDP总量在全国GDP总量中的占比超过50%",
+    "B": "2020年，长江经济带中，粮食产量最高省市的是粮食产量最低省市的50倍",
+    "C": "2021年，长江经济带的粮食产量同比增速不足2%",
+    "D": "2021年，长江经济带11个省市中，除了贵州省，其他省市R&D经费同比增速均超过10%"
+   },
+   "answer": "C",
+   "analysis": "本题分别核对份额、倍数与增幅。A中2020年长江经济带的GDP份额为471581/1015986≈46.4%，未过半。B中粮食产量最高为安徽4019万吨，最低为上海91万吨，相除约44.2倍，并非50倍。C中2021年粮食产量增加24279−23913=366万吨，增幅为366/23913≈1.53%，确实低于2%。D把贵州作为未达标准的例外，但其经费由162增至180亿元，增幅约11.1%。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m3"
+  },
+  {
+   "id": "ccb-146",
+   "no": 146,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "The feature of globalization after 1989 was _______________.",
+   "options": {
+    "A": "cooperation",
+    "B": "security",
+    "C": "efficiency",
+    "D": "resilience"
+   },
+   "answer": "C",
+   "analysis": "本题定位1989年之后全球化所追求的目标。文章谈到柏林墙倒塌后的阶段，以efficiency（效率）为指引：企业选择低成本的生产地，资本寻找高回报的去处。这些安排都是为了提高效率。安全与韧性对应的是后来供应链调整时出现的新重点，不能用来替代题目所指历史阶段的特征。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m4"
+  },
+  {
+   "id": "ccb-147",
+   "no": 147,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "According to the article, supply chains could be easily broken by the following factors except _______________.",
+   "options": {
+    "A": "pandemic",
+    "B": "wars",
+    "C": "financial fraud",
+    "D": "extreme weather"
+   },
+   "answer": "C",
+   "analysis": "本题是排除型细节题，注意except要求选未被列出的因素。文章讨论供应链冲击时，明确说到疫情、战争和极端天气，对应A、B、D。C表示金融欺诈，不在该处列举的风险之中。开头虽提到金融危机的余波，但金融危机不等于金融欺诈，不能据此把C也当作已提及的因素。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m4"
+  },
+  {
+   "id": "ccb-148",
+   "no": 148,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following statements is false? （   ）",
+   "options": {
+    "A": "Globalization is a double-edged sword.",
+    "B": "Globalization is the only way to lift people out of extreme poverty.",
+    "C": "Many companies have increased inventories.",
+    "D": "Supply chains are being changed."
+   },
+   "answer": "B",
+   "analysis": "本题要检查选项有没有扩大文章的表述范围。文章只说全球化曾帮助大量人口脱离极端贫困，并未说它是唯一途径；B中的the only way增加了排他性限定，因此不能成立。文章既谈全球化带来的低价与减贫，也谈其风险，支持A的双刃剑判断；预防性库存增加、供应链调整也都有相应叙述，支持C、D。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m4"
+  },
+  {
+   "id": "ccb-149",
+   "no": 149,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Some industries are changing their business models by moving toward vertical integration, which could lead to _______________.",
+   "options": {
+    "A": "further openness",
+    "B": "diversification",
+    "C": "lower prices of goods",
+    "D": "rising financial costs"
+   },
+   "answer": "D",
+   "analysis": "本题要联系商业模式变化与后面的成本警示。纵向整合强调企业掌控从原料到芯片等多个环节；如果各方为追求安全而重复建设供应链，就可能额外增加经营和融资支出。文章以复制部分跨国业务会产生巨大额外费用作说明，因此可能出现D所说的财务成本上升。扩大开放、增加来源多样性并非这种整合必然带来的结果，降价也与该处成本风险的方向不同。\n故正确答案为 D。",
+   "figs": [],
+   "material": "ccb-m4"
+  },
+  {
+   "id": "ccb-150",
+   "no": 150,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is the author’s attitude according to the article?（   ）",
+   "options": {
+    "A": "Worried",
+    "B": "Cannot tell",
+    "C": "Optimistic",
+    "D": "Indifferent"
+   },
+   "answer": "A",
+   "analysis": "本题通过作者的风险评价和建议判断态度。文章承认合理追求供应安全有其价值，同时反复警惕保护主义、市场割裂、价格上涨及重复建设造成的低效率，最后还要求保留开放并平衡效率与安全。这些警示体现担忧，对应Worried。提出改善建议不等于乐观，更不能理解为对变化漠不关心或态度不明。\n故正确答案为 A。",
+   "figs": [],
+   "material": "ccb-m4"
+  },
+  {
+   "id": "ccb-151",
+   "no": 151,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What happened in 1997-98 according to the article? （   ）",
+   "options": {
+    "A": "There was a big fire and America led the firefighting.",
+    "B": "The Fed raised rates which led to emerging-market crisis.",
+    "C": "The crisis hit South Korea and Indonesia, but Japan remained intact.",
+    "D": "America caused the crisis and did nothing."
+   },
+   "answer": "B",
+   "analysis": "本题以年份为线索，考查历史事件的因果联系。文章回顾危机时给出的链条是：美联储提高利率→资金流向美国→泰国维持汇率挂钩的机制失守→恐慌蔓延至韩国、印尼等经济体，B 概括了这一过程。A 把比喻危机救助的 firefighting 当成实际火灾；C 增添了日本未受影响的信息；D 与美国参与救助的叙述不符。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m5"
+  },
+  {
+   "id": "ccb-152",
+   "no": 152,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "The underlined sentence “Yet today much has changed.” does not tell us that _______________.",
+   "options": {
+    "A": "emerging-economies’ share of global GDP at market prices has risen",
+    "B": "many emerging-markets have moved away from currency pegs, dollar debt and foreign borrowing",
+    "C": "Asia accounts for less than 50% of emerging-market output.",
+    "D": "the profile of foreign creditors is different."
+   },
+   "answer": "C",
+   "analysis": "本题要求找出不符合文章所述变化的一项，关键是核对比例及其统计对象。文章说明，亚洲贡献了新兴市场经济产出的 60%，已经超过一半，C 却将其说成低于 50%，与此相反。新兴经济体的全球 GDP 份额上升、对固定汇率及外部融资的依赖减少、境外债权人的构成改变，分别能够支持 A、B、D。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m5"
+  },
+  {
+   "id": "ccb-154",
+   "no": 154,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following statements is false? （   ）",
+   "options": {
+    "A": "Countries relying more on local banks might face domestic dangers.",
+    "B": "Places inclined to have crisis still account for a large percent of world GDP.",
+    "C": "China accounts for 20% of the poorest countries’ debts.",
+    "D": "China and India lead Asia’s emerging-market output."
+   },
+   "answer": "B",
+   "analysis": "本题考查跨段核对信息，注意题目要选错误表述。文章用拉丁美洲仅占全球 GDP 的 5% 为例，强调不少危机易发地区的经济分量有限，B 却称其占比很大，方向相反。A 对应依赖本地银行后出现的内生风险；C 中的 20% 对应中国作为债权人所占的约五分之一；D 对应中印带动亚洲产出的叙述。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m5"
+  },
+  {
+   "id": "ccb-155",
+   "no": 155,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is the main idea of the article? （   ）",
+   "options": {
+    "A": "The world is worried about another round of financial crisis.",
+    "B": "Emerging market might face crisis but less of a threat to the world economy.",
+    "C": "The 1997-98 emerging-market crisis is likely to return.",
+    "D": "Interest rate raise by America’s Federal Reserve might cause butterfly effect."
+   },
+   "answer": "B",
+   "analysis": "本题应抓住首尾呼应和中间对比，概括全文的核心判断。开头提出加息引发市场担忧，随后比较今昔：新兴市场的经济结构、融资方式及债权人构成均有变化。结尾据此指出，部分国家仍承受严重压力，但危机向全球扩散的破坏力已经减弱，B 同时涵盖这两层意思。A、D 停留在开篇背景，C 则忽略了文章着重强调的变化。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m5"
+  },
+  {
+   "id": "ccb-156",
+   "no": 156,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "Which of the following statements is not true about ESG?（   ）",
+   "options": {
+    "A": "ESG stands for environmental, social and governance investing",
+    "B": "ESG usually uses numerical scores to evaluate firms",
+    "C": "ESG indicates that investors would no longer evaluate firms on their commercial performance",
+    "D": "ESG is a term invented in the 2000’s"
+   },
+   "answer": "C",
+   "analysis": "本题的突破口是首段表示递进的句式：评价公司不能仅看经营成绩，还要纳入环境、社会及治理方面的表现。这是在已有商业指标之外增加维度，并没有取消对经营成绩的考察，因此 C 将范围扩大误读成了替代。A 对应 ESG 三个字母的含义，B 对应量化评分的做法，D 则与文中追溯到 2004 年的表述相符。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m6"
+  },
+  {
+   "id": "ccb-159",
+   "no": 159,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "Why does the author suggest that the “e” should stand for emissions?（   ）",
+   "options": {
+    "A": "Because fund managers need to track the carbon footprints of their portfolios",
+    "B": "Because investors ask firms to disclose detailed information about emissions",
+    "C": "Because the most significant danger to environment is from emissions",
+    "D": "Because it is important to assess companies which try to reduce emissions"
+   },
+   "answer": "C",
+   "analysis": "本题要区分建议的直接理由与实施后的作用。末段先指出环境议题涵盖范围过广，再强调排放造成的威胁最为突出，由此主张把 e 的关注范围收窄到排放，C 对应这一因果链。A、D 讲的是聚焦排放后便于追踪、评价的作用；B 描述推动信息披露的行动，均不是作者提出该建议的直接依据。\n故正确答案为 C。",
+   "figs": [],
+   "material": "ccb-m6"
+  },
+  {
+   "id": "ccb-160",
+   "no": 160,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is the author’s attitude toward ESG?（   ）",
+   "options": {
+    "A": "Regretful",
+    "B": "Pessimistic",
+    "C": "Objective",
+    "D": "Expectant"
+   },
+   "answer": "B",
+   "analysis": "本题需综合评价性措辞和论述重心判断态度。作者集中批评 ESG 目标互相牵制、激励逻辑不可靠、评分容易被操纵，并要求拆分现有框架重新思考，说明他不看好当前做法的有效性，B 所表示的悲观态度最贴近。A 偏向遗憾，D 表示期待，都不是全文基调；C 也难以概括文中鲜明的否定评价。\n故正确答案为 B。",
+   "figs": [],
+   "material": "ccb-m6"
+  }
+ ],
+ "count": 147,
+ "updatedAt": "2026-12-11"
+}

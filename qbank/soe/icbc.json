@@ -1,0 +1,2784 @@
+{
+ "slug": "icbc",
+ "track": "soe",
+ "company": "中国工商银行股份有限公司",
+ "short": "工商银行",
+ "title": "工商银行笔试题",
+ "sourceLabel": "来源：汇编卷",
+ "materials": {
+  "icbc-m0": {
+   "text": "通过某次调查，某调查小组得知36位被调查人员第一次购买理财产品的年龄，调查情况如下表所示（单位：岁）。\n据此回答问题。",
+   "figs": [
+    "images/qbank/icbc/icbc-m0.png"
+   ]
+  },
+  "icbc-m1": {
+   "text": "某公司生产两种型号的产品，类型编号分别为KB01和KB02。每生产一件产品需要甲、乙和丙三台机器参与，每周占用各机器的时间（小时），以及三台机器每周可供使用的最大工时如下表所示：\n已知型号KB01的单件利润是8万元，型号KB02的单件利润是4万元。两种型号的产品都至少生产1件，且只有生产完的产品才计算利润。\n据此回答问题。",
+   "figs": [
+    "images/qbank/icbc/icbc-m1.png"
+   ]
+  },
+  "icbc-m2": {
+   "text": "小李计划长途自驾旅行，下图是他的行程图，途中编号A-G 代表不同的城市，线段旁的数字表示相邻两个城市之间的公里数（注意：图为示意图，线段长短并不代表两个城市之间的实际距离）。\n据此回答问题。",
+   "figs": [
+    "images/qbank/icbc/5d4fe6ed0492.png"
+   ]
+  },
+  "icbc-m3": {
+   "text": "将一项工作拆分为W01~W05五个部分后，要分派给甲乙丙丁戊五个人，每个人只做一部分。经过评估，每人单独完成各个部分工作的时间如下表所示（单位：天）。\n工作安排时，应令耗费天数最少。\n据此回答问题。",
+   "figs": [
+    "images/qbank/icbc/icbc-m3.png"
+   ]
+  },
+  "icbc-m4": {
+   "text": "M城有甲、乙两家银行。今年两家银行都面向企业法人各推出一款理财产品。经过一段时间的推销，每家的理财产品都有了一定的市场占有率。为了能够进一步提高市场占有率，两家银行都在拟定方案。甲银行了解到，乙银行准备了3套方案，会从中选择其一推行。为此，甲银行也拟定了三种方案，并对不同方案下甲银行理财产品的市场占有率的变动进行了推断，如下表所示：\n表格中，9代表甲银行理财产品的市场占有率会上升9个百分点，以此类推。\n据此回答问题。",
+   "figs": [
+    "images/qbank/icbc/icbc-m4.png"
+   ]
+  },
+  "icbc-m5": {
+   "text": "某企业能够生产大型机械装备，最大年产量为100台。根据历史订单数据可知，得到100台订单的占比比例是0.2，得到60台的订单占比比例是0.5，得到20台订单的占比比例是0.3。另外，订单数量跟制造业PMI有很大关系，它们的关系如下表所示。\n据此回答问题。",
+   "figs": [
+    "images/qbank/icbc/icbc-m5.png"
+   ]
+  },
+  "icbc-m6": {
+   "text": "阅读以下资料，回答问题。",
+   "figs": [
+    "images/qbank/icbc/icbc-m6-1.png",
+    "images/qbank/icbc/icbc-m6-2.png"
+   ]
+  },
+  "icbc-m7": {
+   "text": "阅读以下资料，回答问题。\n2021年X 市都市型现代农业生态服务价值年值为3923.30亿元，同比增长12.9%；贴现值为12146.52亿元，同比增长11.2%。\n从构成农业生态服务价值年值的三个部分看：直接经济价值为381.23亿元，同比增长10.8%。2021年，在粮食与蔬菜生产快速增长的带动下，全市农林牧渔业总产值增速由负转正，按可比价计算，同比增长2.8%，实现自2014年以来首次增长。供水价值同比增长38.4%，一是由于河湖补水量大幅增加。2021年X 市利用降水量较多的有利时机，大幅增加河湖补水量，改善河湖水生态，河湖补水量同比增长110.2%；二是受2020年南水北调工程停水检修影响，南水北调供水量基数较低，2021年南水北调供水量同比增长45.5%。\n间接经济价值为1095.78亿元，同比增长21.9%。2021年，随着疫情防控常态化，文化旅游活动逐步恢复，X 市旅游总收入同比增长43.0%，恢复至2019年的66.9%；其中，休闲农业和乡村旅游收入同比增长30.4%，恢复至2019年的86.6%。\n生态与环境价值为2446.28亿元，同比增长9.5%。其中，水源涵养（存蓄）价值同比增长25.6%，拉动生态与环境价值增长4.8个百分点。2021年，全市降水量较为丰沛，全年累计降水量同比增长76.1%，湿地水源涵养（存蓄）量大幅提升。此外，其他各项功能价值均稳步增长。2021年，全市绿化建设力度进一步加大，新增造林绿化面积16万亩、城市绿地400公顷，全市森林覆盖率达到44.6%，比上年提高0.2个百分点；城乡宜居环境稳步提升，公园绿地500米服务半径覆盖率达到87.8%。水生态持续改善，市优良水体比例达到75.7%，永定河综合治理与生态修复扎实推进，全市河流、水库等健康水体占比达85.8%，主要河流成为候鸟迁徙重要廊道。",
+   "figs": [
+    "images/qbank/icbc/icbc-m7.png"
+   ]
+  },
+  "icbc-m12": {
+   "text": "阅读以下资料，回答问题。\n在新修订的《生活垃圾管理条例》（以下简称《条例》）实施两周年之际，为了解全市生活垃圾分类工作相关情况，市统计局于2022年4月在全市16区开展了城乡居民垃圾分类意识及现状调查，涉及居民3210名。\n调查结果显示97.2%的被访者认为所在小区（村）垃圾分类工作与《条例》实施之前相比有好转。\n在2020年11月以来开展的5次调查中，居民生活垃圾分类参与率均达到并稳定在98.0%以上，2022年4月达到99.4%，较《条例》实施前的2020年1月提升26.4个百分点。\n全市创新“党员社区报到”桶站值守和精准入户宣传指导等方式，调动居民参与垃圾分类的积极性，逐步让垃圾分类成为居民的行动自觉（见图2）。",
+   "figs": [
+    "images/qbank/icbc/icbc-m12-1.png",
+    "images/qbank/icbc/icbc-m12-2.png"
+   ]
+  },
+  "icbc-m8": {
+   "text": "Decorating for the holidays might be really good for your psychological well-being. Stringing some lights and trimming a tree could make you happier. Decorating for the holidays might even improve your social life. So if you're thinking of __1__ the decorating this year or you're planning to throw up a few decorations at the last second, you may want to rethink that strategy. The sooner you decorate, the sooner you might start enjoying those benefits.\nFor most people, the holidays hold happy memories. The holidays __2__ nostalgic feelings like no other time of the year. When you look at a decoration from childhood, you might recall the magic you felt as a kid. Or, when you put up lights on your house, you might think about how the lights looked on your childhood home.\nThose nostalgic feelings can be a bit bittersweet. While you may miss loved ones who are no longer here, you might also feel more connected to them during the holidays.\nDecorating the outside of your home might even help your social life. People who decorate their homes for the holidays are seen as more __3__ and friendly, according to a study published in the Journal of Environmental Psychology.\nAnother reason that decorating for the holidays helps you feel better is because \"acting happy\" might boost your mood. This notion is rooted in cognitive behavioral therapy, an evidence-based therapy practice __4__ therapists encourage clients to \"act as if\" they felt differently.\nChanging behavior first can lead to a shift in emotional state. For example, studies have found that smiling can cause you to feel happy and __5__ in fun activities when you are feeling down can actually boost your mood. So on a similar note, decorating might help you experience more holiday cheer.",
+   "figs": []
+  },
+  "icbc-m9": {
+   "text": "Without drastic reductions in greenhouse gas emissions, climate change threatens future Winter Olympic Games because their locations would be too warm to host the events, a new study has found. If the world's high __6__ continue on their trajectory, by the 2080s all but one of the 21 cities that previously hosted the Winter Games—Sapporo, Japan—would not be able to do so again. Six cities would be considered \"marginal\" while 14 would be deemed \"__7__\"—meaning the right conditions for snow and athlete safety cannot be met. But that won't necessarily happen if the world takes drastic action and follows the Paris Climate Agreement, according to Daniel Scott, the lead researcher for the University of Waterloo's report. Under that deal, nearly 200 countries agreed to drastically __8__ their collective emissions. \"Under a low-emissions future in the 2080s, we don't really see much change in terms of those climate reliable locations,\" Scott said. \"We pretty much keep all of what we have today.\" Athletes and coaches surveyed by the researchers said they're already seeing the __9__ climate change has on their sports. \"Some of the coaches that did the survey have been coaching in the sport for 30 years,\" Scott said. \"They've traveled the world, back to the same competitions, and they've seen that certain competitions don't happen as __10__ or uninterrupted as they used to\" because of warmer temperatures.",
+   "figs": []
+  },
+  "icbc-m10": {
+   "text": "California has become the first American state to launch an official effort to examine how to regulate digital monies.\nThe effort began when Governor Gavin Newsom recently signed an executive order calling on state agencies to start considering new regulations. The order also requires officials to find safe ways to widely adopt the use of digital currencies—also called cryptocurrencies—across the state.\nA cryptocurrency is a form of money that does not exist in physical form. Governments and banks do not oversee it. A network of computers records cryptocurrency activity between users. This activity is included in a \"ledger\", or list, known as the blockchain.\nU.S. President Joe Biden ordered similar national action in March, 2022. Biden's order directed federal agencies to consider regulatory measures for cryptocurrencies. It also urged the Federal Reserve, the U.S. central bank, to explore whether it should create its own digital currency.\nCalifornia has the largest economy in the United States. Officials see the state as a good candidate for developing cryptocurrency and blockchain technologies.\nDee Dee Myers is a top economic advisor to Governor Newsom. She told The Associated Press she thinks the technologies can be \"an explosive creator\" of new companies and jobs in California. She added that since the industry is still developing it provides \"another reason we want to engage early.\"\nGovernor Newsom, a member of the Democratic Party, said in a statement that governments often fall behind in technology development. \"So we're getting ahead of the curve on this.\" He added that his order is designed to start a process that aims to help citizens and businesses gain economically from cryptocurrencies.\nCalifornia has a population of about 39 million people. The state's economy is worth more than $3.1 trillion, larger than those of Britain and India. Newsom said the state hopes to \"establish a comprehensive, thoughtful, and harmonized regulatory and business environment\" for cryptocurrencies.\nThe use of cryptocurrencies has sharply increased in recent years. An estimated 16 percent of American adults have invested in, traded or used cryptocurrencies, the AP reports. The percentage is much higher among younger individuals.\nThere is much debate over the legitimacy of cryptocurrencies, even among some of the world's wealthiest people. Tesla and SpaceX chief Elon Musk is a strong supporter of the technology. But billionaire investor Warren Buffett recently said he would not pay even $25 for all of the world's bitcoin, the most popular cryptocurrency. Each bitcoin is currently valued at about $37,000, but the rate rises and falls greatly.\nHilary Allen is a financial regulation expert and professor at American University in Washington, D.C. She told the AP that California's effort can help legitimize the technology and make it more widespread.\nHowever, Allen said California's move to expand and regulate cryptocurrencies may not be the best thing for the state and its population. She said one reason for this is that private investors are most likely to benefit from the technology.\nAllen urged state officials to seek simpler technological solutions, rather than turning to technology that, in her words, \"is by its very nature complex and inefficient.\"",
+   "figs": []
+  }
+ },
+ "questions": [
+  {
+   "id": "icbc-001",
+   "no": 1,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "党的十九届六中全会作出党的第三个历史决议，就是要告诫全党在新时代前进的征程上不忘初心、牢记使命，回答好（   ）这个基本命题，始终保持党同人民群众的血肉联系，让广大人民群众从百年党史中深刻认识中国共产党是一个什么样的党，从而坚定不移听党话，跟党走。",
+   "options": {
+    "A": "从哪里来、往哪里去",
+    "B": "全面从严治党",
+    "C": "坚持群众路线",
+    "D": "发扬革命精神"
+   },
+   "answer": "A",
+   "analysis": "这道题考查第三个历史决议所回答的根本问题。“不忘初心”要求回看党的来路，“牢记使命”要求明确未来去向，两者共同指向历史起点与前进方向。人民既是党的力量来源，也是党开展各项工作的价值归宿，所以空缺处应概括“来处”和“去向”。其他选项分别谈管党治党、工作路线或精神要求，概括层次不符。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-002",
+   "no": 2,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年9月9日，中共中央政治局召开会议，会议认为党章是党的总章程，对（   ）具有根本性的规范和指导作用。",
+   "options": {
+    "A": "推进全面从严治党",
+    "B": "加强党的建设",
+    "C": "实现中华民族伟大复兴",
+    "D": "坚持党的全面领导"
+   },
+   "answer": "ABD",
+   "analysis": "党章首先规范的是党的领导活动和自身组织建设。D对应领导地位与领导作用，A对应从严管党治党的要求，B对应党的自身建设，这三者都受党章根本规范。C是党领导人民追求的宏伟目标，范围扩展到国家和民族的发展，不能直接替代会议所列的党章规范对象。\n故正确答案为 ABD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-003",
+   "no": 3,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "保证（   ）是党的政治建设的首要任务，必须常抓不懈。",
+   "options": {
+    "A": "全党服从中央，维护党中央权威和集中统一领导",
+    "B": "总结历史经验，提高应对风险挑战能力水平",
+    "C": "感悟思想伟力，用党的创新理论武装头脑",
+    "D": "发扬革命精神，始终保持艰苦奋斗的昂扬精神"
+   },
+   "answer": "A",
+   "analysis": "本题要区分政治建设的首要任务与一般要求。全党形成统一意志、统一行动，前提是中央拥有权威，各级组织服从中央的统一指挥，因此A直接回答了首要任务是什么。总结经验、学习理论和弘扬革命精神都很重要，但分别侧重能力、思想或作风，不能替代这一核心要求。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-004",
+   "no": 4,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "党的十九届六中全会《决议》总结了党在各个时期的历史任务，实现从新民主主义到社会主义的转变，进行社会主义革命，推进社会主义建设，为实现中华民族伟大复兴奠定根本政治前提和制度基础，这是党在（   ）时期的历史任务。",
+   "options": {
+    "A": "改革开放和社会主义现代化建设",
+    "B": "中国特色社会主义进入新时代",
+    "C": "新民主主义革命",
+    "D": "社会主义革命和建设"
+   },
+   "answer": "D",
+   "analysis": "判断历史阶段，要抓住题干中的社会制度转变。由新民主主义转向社会主义，并开展革命和建设，说明重点是建立社会主义基本制度及其政治基础，这对应社会主义革命和建设时期。新民主主义革命主要解决民族独立、人民解放问题；改革开放和新时代的任务，则建立在社会主义制度已经确立的基础上。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-005",
+   "no": 5,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "走（   ）道路，是我们党根据时代发展潮流和我国根本利益作出的战略抉择。",
+   "options": {
+    "A": "互惠互利",
+    "B": "合作合赢",
+    "C": "共同发展",
+    "D": "和平发展"
+   },
+   "answer": "D",
+   "analysis": "本题考查我国发展道路与对外政策的基本取向。兼顾时代潮流、自身利益和各国共同发展，意味着依靠和平的国际环境发展自己，同时以自身发展维护世界和平，对应和平发展道路。互惠、合作和共同发展都是相关原则或目标，但没有直接点明题目所问的道路名称。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-006",
+   "no": 6,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "中国式现代化具有以下哪些鲜明的中国特色？（   ）",
+   "options": {
+    "A": "全体人民共同富裕的现代化",
+    "B": "人与自然和谐共生的现代化",
+    "C": "走和平发展道路的现代化",
+    "D": "物质文明和精神文明相协调的现代化",
+    "E": "人口规模巨大的现代化"
+   },
+   "answer": "ABCDE",
+   "analysis": "识记中国式现代化的特色，可以从五个角度展开：规模上覆盖数量庞大的人口，分配上强调富裕成果惠及全民，发展内容上兼顾物质生活与精神生活，生态上重视人与自然的协调，对外关系上坚持和平。A至E分别对应这些方面，彼此并不排斥，不能把中国特色缩减为其中一项。\n故正确答案为 ABCDE。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-007",
+   "no": 7,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "1935年1月中共中央召开政治局扩大会议，集中全力解决红军长征途中具有决定意义的军事上和组织上的问题，确立了党中央正确领导，实现了伟大历史转折，在最危急关头挽救了党，挽救了红军，挽救了中国革命。这就是著名的（   ）。",
+   "options": {
+    "A": "遵义会议",
+    "B": "古田会议",
+    "C": "瓦窑堡会议",
+    "D": "哈达铺会议"
+   },
+   "answer": "A",
+   "analysis": "本题的识别线索是1935年1月、长征途中以及纠正军事和组织方面的错误。这些线索共同指向遵义会议，它使党在严重挫折中调整领导和指挥，成为革命进程的重要转折。古田会议发生于1929年，主要涉及党和军队建设；瓦窑堡会议讨论抗日民族统一战线，时间和议题均不相符。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-008",
+   "no": 8,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年9月7日，国务院常务会议指出，（   ）是民生之本，（   ）是创新主体。",
+   "options": {
+    "A": "发展；科技",
+    "B": "消费；人才",
+    "C": "就业；企业",
+    "D": "教育；高校"
+   },
+   "answer": "C",
+   "analysis": "本题分别询问民生保障和技术创新中最关键的对象。就业连接劳动收入与基本生活，是保障民生的基础；企业直接组织研发、生产和市场应用，是创新活动的重要主体。C把这两个对象正确对应起来。科技、人才、高校虽与创新有关，但不能替代会议对企业主体地位的表述。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-009",
+   "no": 9,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "（   ）是共产党人必须具备的政治品格，是纯粹的，无条件的，不能打折扣，耍小聪明搞小动作。",
+   "options": {
+    "A": "对党忠诚",
+    "B": "勇于担当",
+    "C": "德才兼备",
+    "D": "清正廉洁"
+   },
+   "answer": "A",
+   "analysis": "本题的突破口是“纯粹”“无条件”以及不能打折扣。这些要求强调政治立场上的坚定和一致，直接对应对党忠诚。担当侧重能否承担职责，德才兼备侧重素质构成，廉洁侧重权力使用和行为操守，都没有像忠诚那样直接回答对党的态度问题。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-010",
+   "no": 10,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "习近平总书记在党的二十大报告中指出，从现在起，中国共产党的中心任务就是（   ）。",
+   "options": {
+    "A": "推动构建人类命运共同体",
+    "B": "以中国式现代化全面推进中华民族伟大复兴",
+    "C": "团结带领全国各族人民全面建成社会主义现代化强国，实现第二个百年奋斗目标",
+    "D": "创造人类文明新形态"
+   },
+   "answer": "BC",
+   "analysis": "本题要把中心任务中的建设目标和实现路径配套识记。目标是建成现代化强国、完成第二个百年目标；路径是运用中国式现代化推动民族复兴。C交代目标与承担任务的主体，B交代实现方式，两者合在一起才完整。A涉及对外关系，D涉及现代化的文明意义，均不属于这里列出的中心任务内容。\n故正确答案为 BC。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-011",
+   "no": 11,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年9月16日出版的第18期《求是》杂志发表习近平的重要文章《坚持和发展中国特色社会主义要一以贯之》。文章指出，党要在新的历史方位上实现新时代党的历史使命，最根本的就是要（   ）。",
+   "options": {
+    "A": "高举中国特色社会主义伟大旗帜",
+    "B": "坚持自我革命",
+    "C": "为人民服务",
+    "D": "坚持党的领导"
+   },
+   "answer": "A",
+   "analysis": "解答本题要抓住文章强调的道路和方向。中国特色社会主义进入新的发展阶段，并不意味着改变制度性质和前进道路，因此完成历史使命首先要明确举什么旗、走什么路，A与这一主题直接对应。自我革命、服务人民和党的领导各有重要地位，但没有直接点出本段关于旗帜与道路的论述重点。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-012",
+   "no": 12,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "习近平总书记在中共中央政治局召开民主生活会时强调，我们党要始终做到不忘初心、牢记使命，把党和人民事业长长久久推进下去，必须增强政治意识，善于从政治上看问题，善于把握政治大局，不断提高（   ）。",
+   "options": {
+    "A": "政治感召力",
+    "B": "政治执行力",
+    "C": "政治判断力",
+    "D": "政治领悟力"
+   },
+   "answer": "BCD",
+   "analysis": "本题考查政治能力中相互衔接的三个环节。先辨明政治方向和风险，是判断力；再理解党中央部署的要求和实质，是领悟力；最后把部署落实到具体行动，是执行力。C、D、B分别对应这三个环节。感召力主要强调影响和吸引他人的能力，不在这组政治能力的规范表述之中。\n故正确答案为 BCD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-013",
+   "no": 13,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "习近平总书记强调，加快构建（   ）的新发展格局，是“十四五”规划《建议》提出的一项关系我国发展全局的重大战略任务，需要从全局高度准确把握和积极推进。",
+   "options": {
+    "A": "依托国内市场主体，逐步联通国际市场",
+    "B": "以国内大循环为主体、国内国际双循环相互促进",
+    "C": "加大对外开放，增强国内国际经济联动",
+    "D": "国内市场与对外开放同步"
+   },
+   "answer": "B",
+   "analysis": "新发展格局有两层要点：一是把国内经济循环作为主要依托，二是使国内与国际两个市场相互带动。B同时交代主体地位与双向促进关系；A把国际联系说成尚待逐步建立，C只强调开放和联动，D仅笼统并列国内市场与开放，均没有完整表达这两层关系。以国内为主体，也不意味着放弃参与国际市场。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-014",
+   "no": 14,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "习近平总书记在党的二十大报告中指出，全党同志务必（   ）。坚定历史自信，增强历史主动，谱写新时代中国特色社会主义更加绚丽的华章。\n（1）不忘初心，牢记使命\n（2）谦虚谨慎，艰苦奋斗\n（3）敢于斗争，善于斗争\n（4）坚定理想，绝不动摇",
+   "options": {
+    "A": "（1）（2）（3）",
+    "B": "（1）（2）",
+    "C": "（1）（2）（3）（4）",
+    "D": "（3）（4）"
+   },
+   "answer": "A",
+   "analysis": "本题考查党的二十大提出的“三个务必”。这组要求依次强调守住初心使命、保持谦虚审慎和艰苦奋斗的作风、增强开展斗争的意志与本领。A恰好完整列出这三方面。坚定理想本身是正确要求，但不在此处“三个务必”的列举范围内，不能因内容正确就把它加入组合。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-015",
+   "no": 15,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "习近平总书记在党的二十大报告中指出，十年来，我们经历了对党和人民事业具有重大现实意义和深远历史意义的三件大事（   ）。",
+   "options": {
+    "A": "迎来中国共产党成立一百周年",
+    "B": "找到了自我革命这一跳出治乱兴衰历史周期律的第二个答案",
+    "C": "中国特色社会主义进入新时代",
+    "D": "完成脱贫攻坚，全面建成小康社会的历史任务，实现第一个百年奋斗目标"
+   },
+   "answer": "ACD",
+   "analysis": "本题识记的是报告专门概括的三件大事，而非从十年成就中任意挑选。建党百年是重大纪念节点，进入新时代标志新的历史方位，脱贫和建成小康社会则对应首个百年目标的完成，分别对应A、C、D。B谈的是自我革命与历史周期律，虽属于重要论述，却不在这组三件大事之内。\n故正确答案为 ACD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-016",
+   "no": 16,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "相对一般管理者来说，魅力型领导在管理的哪一方面表现较为突出？（   ）",
+   "options": {
+    "A": "善于同下属沟通他们工作中的得失",
+    "B": "有令人信服的愿景或很强的目标感",
+    "C": "为下属制订详细的工作计划",
+    "D": "在决策时，总会倾听相关人员的意见"
+   },
+   "answer": "B",
+   "analysis": "本题考查魅力型领导区别于一般管理行为的特征。这类领导者的重要作用，是描绘值得追求的未来，使成员认同共同目标，并产生愿意追随的动力，因此B最能体现其吸引力来源。A偏向绩效沟通，C偏向任务安排，D偏向参与式决策；这些做法有管理价值，却不是魅力型领导最突出的标志。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-018",
+   "no": 18,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "小刘因工作能力突出被任命为部门主管，当上主管后，小刘事事亲力亲为，每天都加班到很晚，但他的下属成员却显得十分轻松。这种表象下的原因最有可能是（   ）。",
+   "options": {
+    "A": "小刘不善于做计划和拆分任务",
+    "B": "小刘的能力最大，因此承担的责任更大",
+    "C": "下属成员的工作能力比小刘更强",
+    "D": "工作任务难度太大，只有小刘能胜任"
+   },
+   "answer": "A",
+   "analysis": "本题的关键是区分个人执行能力与组织团队的能力。主管需要拆分任务、配置人员并适当授权；小刘把工作集中到自己手里，下属却有较多闲暇，反映出团队资源没有被有效使用，A能直接解释忙闲失衡。B、C涉及能力高低，D涉及任务难度，材料均未提供足够证据。个人业务突出，也不等于已经掌握团队管理方法。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-019",
+   "no": 19,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "甲原本是H 企业的工程师，后退出H 企业成立了新的公司，在新公司运营中，甲任用大量技术人员销售，他认为懂技术的销售才是好销售。尽管服务的客户都对其交付物的质量赞不绝口，但公司却始终没有大的起色，无法成长，甲的失败之处在于（   ）。",
+   "options": {
+    "A": "忽视了销售工作的专业性",
+    "B": "没有及时退居次要位置",
+    "C": "过于强调服务的质量水平",
+    "D": "不在意公司的中长期目标"
+   },
+   "answer": "A",
+   "analysis": "本题考查岗位要求与人员能力的匹配。技术人员熟悉产品，并不自动意味着擅长开发客户、识别需求或谈判成交。客户认可交付质量，只能说明技术和交付环节较好，不能证明销售能力充分。甲把懂技术当作选销售的主要标准，忽略了销售岗位独立的能力要求，A切中问题；其余选项缺少相应事实支持。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-020",
+   "no": 20,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "小李是A 科室文员，他发现自己负责的某项工作需要B 科室配合。甲是小李的直属领导，乙是B 科室的领导，丙是B 科室的文员，且与小李关系较好。小李的正确做法是（   ）。",
+   "options": {
+    "A": "直接找丙进行接洽",
+    "B": "报告给甲，由甲跟乙沟通",
+    "C": "等待B 科室派人沟通",
+    "D": "直接找乙询问配合事宜"
+   },
+   "answer": "B",
+   "analysis": "本题考查跨部门协作中的正式沟通程序。事项需要另一科室投入人员或资源，小李应先向本部门负责人说明需求，再由有权限的领导协调对方负责人，确定分工，因此应走“小李→甲→乙”的沟通路径。私下找熟人不能替代部门协调，直接找乙容易越过直属领导，单纯等待又不利于推进工作。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-021",
+   "no": 21,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "2022年8月22日，中国人民银行授权全国银行间同业拆借中心公布，1年期LPR 为3.65%，5年期以上LPR 为4.3%，分别较上一期下调5个和15个基点。下调LPR 带来的直接影响是（   ）。",
+   "options": {
+    "A": "推动个人住房信贷增加",
+    "B": "增加制造业工程成品供应量",
+    "C": "减弱居民对未来通胀的预期",
+    "D": "减少居民对汽车等大宗消费的需求"
+   },
+   "answer": "A",
+   "analysis": "本题考查贷款定价下降的传导机制。LPR是银行确定贷款利率的重要参考，较长期限报价下调，会降低以其为基准的住房贷款融资成本；同等贷款额度下，利息负担减轻，有利于增加购房融资需求，因此A符合传导方向。制造业成品供给还取决于生产安排，不能由报价下降直接推出；减少大宗消费的方向也不符。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-023",
+   "no": 23,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年8月16日，经济大省政府主要负责人座谈会在深圳召开，会议强调，（   ）是经济运行的突出矛盾，经济大省人口多，要多想办法促消费，扩大汽车等大宗消费，支持住房刚性和改善性需求。",
+   "options": {
+    "A": "财政收入失衡",
+    "B": "产业发展失衡",
+    "C": "需求不振",
+    "D": "供应链不畅"
+   },
+   "answer": "C",
+   "analysis": "本题可由会议提出的应对措施识别主要矛盾。促进消费、支持汽车购买以及满足合理住房需求，都是从需求端发力，说明当前突出问题是需求不足，C与措施一一对应。财政收入、产业结构和供应链虽也会影响经济运行，但不能直接概括这一组以扩大消费为核心的安排。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-024",
+   "no": 24,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "2022年6月初，中国银保监会印发了《银行业保险业绿色金融指引》。《指引》提出银行业保险业应将（   ）要求纳入管理流程和全面风险管理体系，这是我国绿色金融发展的重要里程碑。",
+   "options": {
+    "A": "绿色、低碳、循环",
+    "B": "社会、低碳、绿色",
+    "C": "环境、循环、中和",
+    "D": "环境、社会、治理"
+   },
+   "answer": "D",
+   "analysis": "本题考查ESG框架在银行保险机构风险管理中的运用。E对应环境影响，S对应社会责任，G对应治理机制，三方面共同用于识别融资客户及相关业务的可持续风险，因此D完整。绿色、低碳、循环主要属于环境维度，不能覆盖社会责任和治理；其他组合也没有正确列出ESG的三个组成部分。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-025",
+   "no": 25,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "2022年8月18日，国务院常务会议决定对新能源汽车，将免征车购税政策延至明年底，继续予以免征车船税和消费税、路权、牌照等支持，该措施实施后，直接影响是（   ）。",
+   "options": {
+    "A": "降低企业融资成本",
+    "B": "增加国家财政税收",
+    "C": "增加个人消费信贷",
+    "D": "提振固定资产投资"
+   },
+   "answer": "C",
+   "analysis": "本题要沿消费者购车的传导链判断影响。购置税减免及使用便利措施会降低新能源汽车的购买或使用成本，增加消费意愿；其中采用贷款方式购车的需求，也可能随之扩大，因此C符合消费端的作用方向。A需要融资利率等条件变化，税收减免不能直接推出B，D则主要指向投资端，与本项措施的直接对象有距离。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-027",
+   "no": 27,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "2022年9月中旬，离岸人民币兑美元汇率跌破7.0关口，引发市场担忧。其实，在开放经济下，汇率会呈现双向波动。但人民币兑美元汇率贬值也会对经济生活产生一些影响，例如（   ）。\n（1）降低出口商品的竞争力；（2）推升国内通胀压力；（3）引发资本外流。",
+   "options": {
+    "A": "只有（1）和（3）",
+    "B": "只有（2）和（3）",
+    "C": "只有（1）和（2）",
+    "D": "三项都是"
+   },
+   "answer": "B",
+   "analysis": "本题考查本币贬值对贸易、物价和资本流动的影响。其他条件相同时，人民币贬值会使本国产品的外币价格下降，通常有利于出口竞争，不能说竞争力降低。进口商品换算成人民币更贵，可能形成输入性通胀；持有人民币资产的外币收益预期下降，也可能带来资金流出。因而推升通胀压力与资本外流两项符合影响方向，对应B。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-028",
+   "no": 28,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "2022年7月上旬，中国银保监会发布《关于进一步推动金融服务制造业高质量发展的通知》，其中指出银行机构要扩大制造业中长期贷款、信用贷款规模，重点支持（   ），推进先进制造业集群发展，提高制造业企业自主创新能力。",
+   "options": {
+    "A": "战略性新兴产业、环保产业",
+    "B": "高技术制造业、碳交易核心产业",
+    "C": "高技术制造业、战略性新兴产业",
+    "D": "战略性新兴产业、碳交易核心产业"
+   },
+   "answer": "C",
+   "analysis": "本题识记制造业金融支持政策的重点领域。扩大长期贷款和信用贷款，是为了缓解产业升级中的资金约束，支持研发、技术进步和新产业培育。高技术制造业突出技术升级，战略性新兴产业突出新动能，两者共同对应通知的支持重点。环保或碳交易相关领域不能直接替代这组政策对象。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-030",
+   "no": 30,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "2022年8月下旬，数字人民币（试点版）App 更新了新版本，主要更新内容为“数字人民币支付服务升级，钱包添加银行卡，随用随充更便捷”，该项更新将便利哪种消费场景?（   ）",
+   "options": {
+    "A": "数字人民币钱包关联的银行卡余额不足时",
+    "B": "数字人民币钱包内余额不足时",
+    "C": "使用数字人民币APP 支付大额款项时",
+    "D": "数字人民币钱包个人信用额度不足时"
+   },
+   "answer": "B",
+   "analysis": "本题考查“随用随充”解决的支付障碍。钱包已经关联银行卡后，若付款所需金额超过钱包余额，系统可从关联卡补入差额，再完成当笔支付，因此B对应这一功能。它解决的是钱包资金不足，而不是银行卡本身没钱；也不是增加信用额度。大额支付还受钱包等级和限额等条件约束，不能仅靠补充余额解决。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-031",
+   "no": 31,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "从样本数据看，下列哪一年龄段的人群推销理财产品，成功的可能性最大？（   ）",
+   "options": {
+    "A": "28岁~30岁",
+    "B": "34岁~36岁",
+    "C": "24岁~26岁",
+    "D": "32岁~34岁"
+   },
+   "answer": "A",
+   "analysis": "本题把首次购买年龄的样本频数作为推广参考，先比较各区间人数即可。28—30岁有14人，占全部36人的14÷36≈38.9%；其余三个备选年龄区间的人数分别是8人、7人和6人，均少于14人。因此，在这份样本中，28—30岁区间所占份额最大，应作为优先关注的年龄段。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m0"
+  },
+  {
+   "id": "icbc-032",
+   "no": 32,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 3,
+   "stem": "根据资料可知，下列三项说法中，正确的有（   ）。\n（1）从样本看，第一次购买理财产品的平均年龄不超过30岁。\n（2）样本的极差是13。\n（3）样本数据可以视为是正态分布。",
+   "options": {
+    "A": "三项都正确",
+    "B": "只有（1）和（3）",
+    "C": "只有（2）和（3）",
+    "D": "只有（1）和（2）"
+   },
+   "answer": "C",
+   "analysis": "这道题逐条核对三个说法。（1）把36人的年龄相加得1089岁，平均年龄为1089÷36=30.25岁，超过30岁，说法错误。（2）年龄最大37岁，最小24岁，极差为37-24=13，说法正确。（3）从频数看，28至30岁共有14人，人数最集中，30岁最多，有6人，往两端人数总体减少，均值30.25岁也与众数30岁接近，大致呈中间多、两头少的形态，可以近似看作正态分布。此外，A、B、D三项都包含说法（1），只要确认（1）错误就能排除它们。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m0"
+  },
+  {
+   "id": "icbc-033",
+   "no": 33,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "已知上述样本的离差平方和为522.75，则该样本的标准差是（   ）。（四舍五入保留小数点后2位）",
+   "options": {
+    "A": "4.21",
+    "B": "4.63",
+    "C": "3.86",
+    "D": "5.15"
+   },
+   "answer": "C",
+   "analysis": "本题考查样本标准差，关键是使用n－1作为分母。资料给出样本量36，题干给出离差平方和522.75，因此样本方差S²＝522.75÷（36－1）≈14.9357，再开方得S≈3.8647，保留两位小数为3.86。中间结果应保留足够精度，过早把方差保留到两位小数，可能影响最后的四舍五入。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m0"
+  },
+  {
+   "id": "icbc-034",
+   "no": 34,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 3,
+   "stem": "在利润最大的情况下，每周生产型号KB01的数量是（   ）件。",
+   "options": {
+    "A": "3",
+    "B": "6",
+    "C": "4",
+    "D": "2"
+   },
+   "answer": "A",
+   "analysis": "本题应把利润和设备工时一起比较。设两型号产量依次为x、y，均为正整数，约束为20y≤60、24x＋8y≤96、4x＋4y≤20，利润为8x＋4y。由y≥1及乙机工时可得x≤3。取x为1、2、3时，y的最大可行值分别为3、3、2，利润依次为20、28、32万元。因此最优组合是KB01生产3件、KB02生产2件。单件利润较高，不意味着另一型号应只做1件。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m1"
+  },
+  {
+   "id": "icbc-035",
+   "no": 35,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 2,
+   "stem": "在利润最大的情况下，乙机器一周被占用的工时是（   ）个小时。",
+   "options": {
+    "A": "72",
+    "B": "88",
+    "C": "81",
+    "D": "92"
+   },
+   "answer": "B",
+   "analysis": "本题要先找到利润最大的整数生产组合，再算乙机负荷。按三台设备的工时限制比较，KB01产量为1、2、3件时，最大利润分别为20、28、32万元，最优为KB01三件、KB02两件。乙机每件分别耗时24小时、8小时，合计24×3＋8×2＝88小时，没有超过每周96小时的可用工时，尚余8小时。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m1"
+  },
+  {
+   "id": "icbc-036",
+   "no": 36,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 3,
+   "stem": "生产这两种型号产品，该公司每周获取的最大利润是（   ）万元。",
+   "options": {
+    "A": "18",
+    "B": "28",
+    "C": "22",
+    "D": "32"
+   },
+   "answer": "D",
+   "analysis": "本题是带整数约束的利润最大化。设KB01和KB02的周产量为x、y，利润为8x＋4y；设备限制可化成y≤3、3x＋y≤12、x＋y≤5，且两者至少为1。由此x只能取1、2、3，对应可取的最大y为3、3、2，最大利润依次为20、28、32万元。选择x＝3、y＝2时，周利润为8×3＋4×2＝32万元。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m1"
+  },
+  {
+   "id": "icbc-037",
+   "no": 37,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "旅行途中，小李发现一份道路修建规划，该规划说明：政府要在A-G 七座城市之间修建城际铁路，连接所有城市，路线及里程与上述路程图相同。那么，城际铁路的最小长度是（   ）公里。",
+   "options": {
+    "A": "180",
+    "B": "150",
+    "C": "170",
+    "D": "160"
+   },
+   "answer": "B",
+   "analysis": "本题求连通七座城市的最小生成树，铁路可以分叉，不要求形成一条逐城游览的路径。按里程从短到长选择边，并跳过会构成回路的边，可采用CD、EF各10公里，AB为20公里，BC、CE各30公里，FG为50公里。这六条边恰好把七座城市全部连通且没有回路，总长为10＋10＋20＋30＋30＋50＝150公里。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m2"
+  },
+  {
+   "id": "icbc-038",
+   "no": 38,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 3,
+   "stem": "小李从A 城市出发，每个城市都去且只去一次，但最终还要回到A 城市，那么，他的最短行程是（   ）公里。",
+   "options": {
+    "A": "310",
+    "B": "290",
+    "C": "280",
+    "D": "350"
+   },
+   "answer": "B",
+   "analysis": "本题要求经过全部城市后返回起点，求的是闭合行程。A可以在末尾再次出现以闭合路线，其余城市均只经过一次。一条满足条件的最短回路是A→B→C→F→G→E→D→A，各段距离相加为20＋30＋40＋50＋70＋40＋40＝290公里。A→B→F→G→E→C→D→A也得到相同里程。只考虑逐城经过而遗漏返回A的要求，会把非闭合路线误当成答案。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m2"
+  },
+  {
+   "id": "icbc-039",
+   "no": 39,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 2,
+   "stem": "小李从A 城市出发，每个城市都去且只去一次，那么，最短的行程是（   ）公里。",
+   "options": {
+    "A": "160",
+    "B": "180",
+    "C": "170",
+    "D": "150"
+   },
+   "answer": "A",
+   "analysis": "本题只要求从A出发遍历城市，不要求回到A，因此应寻找最短的不闭合路线。可依次经过A→B→C→D→E→F→G，七个城市都被覆盖且没有重复。六段里程分别是20、30、10、40、10、50公里，相加为20＋30＋10＋40＋10＋50＝160公里。计算到G即结束，无需再增加返回起点的距离。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m2"
+  },
+  {
+   "id": "icbc-041",
+   "no": 41,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "工程问题",
+   "difficulty": 2,
+   "stem": "工作W03应指派给谁？（   ）",
+   "options": {
+    "A": "丁",
+    "B": "戊",
+    "C": "丙",
+    "D": "甲"
+   },
+   "answer": "D",
+   "analysis": "这道题看W03这一列，再结合整体安排判断。W03由甲、乙、丙、丁、戊完成分别需要8、18、13、15、13天，甲用时最短，而且其余四人都要13天以上。如果把W03交给别人，整项工作至少要拖到13天；交给甲，其余四人可以安排乙做W01、丙做W04、丁做W02、戊做W05，用时依次为8、9、8、7天，9天内就能全部做完。若改用五人用时之和最小来衡量，最优方案是甲做W03、乙做W02、丙做W01、丁做W04、戊做W05，合计39天，W03仍然归甲。两种衡量方式的结论一致。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m3"
+  },
+  {
+   "id": "icbc-043",
+   "no": 43,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "在最优策略下，甲银行应如何决策？（   ）",
+   "options": {
+    "A": "哪种方案都不用，保持现状",
+    "B": "采用M2方案",
+    "C": "采用M3方案",
+    "D": "采用M1方案"
+   },
+   "answer": "C",
+   "analysis": "本题考查竞争决策中的保守准则：先看每种方案最不利时能得到什么，再选保底收益最高的方案。M1、M2都存在份额下降的情形，不能避免负收益；M3在乙的不同选择下均能保持份额上升，因而其保底结果优于前两者。甲应选择能够承受对手不利回应、仍保有正收益的M3，而不是只盯着某个情形下的最高收益。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m4"
+  },
+  {
+   "id": "icbc-044",
+   "no": 44,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "在最优策略下，甲银行理财产品市场占有率的变动情况是（   ）。",
+   "options": {
+    "A": "提高9个百分点",
+    "B": "下降4个百分点",
+    "C": "提高4个百分点",
+    "D": "下降2个百分点"
+   },
+   "answer": "C",
+   "analysis": "本题要在甲乙都采取最优回应时读取份额变化。甲以提高最差情形收益为准则，先选M3；乙希望尽量压低甲的增量，在M3这一行选择对甲最不利的N3。两方案交叉位置的收益是正4，表示甲的市场份额提高4个百分点。这里计算的是份额的绝对变化，不能把4个百分点写成相对于原份额增长4%。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m4"
+  },
+  {
+   "id": "icbc-045",
+   "no": 45,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 1,
+   "stem": "如果乙银行采取N2方案，则甲银行应如何决策？（   ）",
+   "options": {
+    "A": "采取M1方案",
+    "B": "采用M2方案",
+    "C": "采用M3方案",
+    "D": "哪种方案都不用，保持现状"
+   },
+   "answer": "B",
+   "analysis": "本题中乙的方案已经确定，甲不必再比较每行的最差收益，而应只看N2这一列。在同一个对手方案下，比较M1、M2、M3给甲带来的份额增量，数值最大者就是最佳回应。N2列中M2的对应收益最大，因此甲应采用M2。不能把对手选择未知时使用的保守方案，机械套用到对手已经确定选择的情形。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m4"
+  },
+  {
+   "id": "icbc-046",
+   "no": 46,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 2,
+   "stem": "该企业管理层认为，如果制造业PMI 数值小于50的概率超过0.2，企业应当缩减对上游供应商零部件的采购。那么基于以上数据，该得出何种结论？（   ）",
+   "options": {
+    "A": "制造业PMI<50的概率是0.07，不应缩减采购",
+    "B": "制造业PMI<50的概率是0.1，不应缩减采购",
+    "C": "已知数据无法帮助管理层做出何种决策",
+    "D": "制造业PMI<50的概率是0.26，应缩减采购"
+   },
+   "answer": "D",
+   "analysis": "本题先按订单类别计算全概率，再与管理层的阈值比较。三类订单的占比为0.2、0.5、0.3，对应PMI小于50的条件概率为0、0.1、0.7，所以P（PMI<50）＝0.2×0＋0.5×0.1＋0.3×0.7＝0.26。该概率超过0.2，触发缩减采购的规则。不能只取60台或20台订单这一类的条件概率，代替企业整体面对的概率。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m5"
+  },
+  {
+   "id": "icbc-047",
+   "no": 47,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 1,
+   "stem": "材料中，哪一数据是先验概率？（   ）",
+   "options": {
+    "A": "60台订单中，PMI<50的次数",
+    "B": "100台订单数在所有订单中的占比",
+    "C": "PMI=50时，获得20台订单的概率",
+    "D": "历史年份中，PMI>50的次数"
+   },
+   "answer": "B",
+   "analysis": "本题区分先验、条件概率以及次数。尚未观察PMI状态时，根据历史资料知道获得100台订单的概率为0.2，它描述订单类别原有的分布，因此B是先验概率。C是在已经知道PMI等于50后重新判断订单类别，属于相应的后验概率；A和D只给出次数，没有除以对应的总次数，不能直接称作概率。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m5"
+  },
+  {
+   "id": "icbc-048",
+   "no": 48,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 3,
+   "stem": "在制造业PMI>50的条件下，得到100台订单的概率是（   ）。",
+   "options": {
+    "A": "0.36",
+    "B": "0.56",
+    "C": "0.41",
+    "D": "0.61"
+   },
+   "answer": "C",
+   "analysis": "本题由已知订单类别时的PMI概率，反推已知PMI时的订单概率，应使用贝叶斯公式。先算PMI>50的总概率：0.2×0.8＋0.5×0.4＋0.3×0.1＝0.39。再算100台订单且PMI>50的联合概率：0.2×0.8＝0.16。因此P（100台订单｜PMI>50）＝0.16÷0.39≈0.4103，约为0.41。0.8是条件方向相反的概率，不能直接作为所求结果。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m5"
+  },
+  {
+   "id": "icbc-049",
+   "no": 49,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "近年来，面向对象、面向代理和面向服务的范式并存，并平衡发展，这导致了一些类似概念的出现，专业人士的概念往往与人们对词汇的错误解读共生。从4种范式中借鉴不同要素的混合型方法使得这一现象更加恶化。\n文段中的“这一现象”指的是（   ）。",
+   "options": {
+    "A": "混合型方法正在消除各种不同的范式",
+    "B": "多种范式并存，并平行发展",
+    "C": "在不同范式中，同一概念有不同含义，这造成误解甚至是错解",
+    "D": "人们错误地理解专业人士的概念"
+   },
+   "answer": "C",
+   "analysis": "指代题要向前寻找代词所承接的事件。前文先交代多种软件范式并存，再谈相似概念与词义误读相伴出现；末句说混合不同范式的要素会加重这种混乱。因此指代范围包括跨范式使用相近概念所造成的理解偏差，C概括了这层关系。A增添了范式被消除的结果，B只是背景，D只提误解一端，未展开范式差异这一前因。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-050",
+   "no": 50,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "语境与搭配",
+   "difficulty": 2,
+   "stem": "“神舟十三号”顺利返航代表的是我国在航天科技领域不断取得的（   ），这更加凸显出社会主义制度的巨大优越性。智慧、勤劳、勇敢的中国人不仅在地球，也在太空中（   ）着中华民族的自信自强。\n填入括号处最恰当的词语是（   ）。",
+   "options": {
+    "A": "成就 书写",
+    "B": "成绩 抒写",
+    "C": "业绩 舒写",
+    "D": "成果 镌刻"
+   },
+   "answer": "A",
+   "analysis": "本题要结合两空搭配，尤其注意第二空的比喻用法。第一空概括航天事业的重要进展，用“成就”准确而庄重。第二空强调通过实际行动展现民族精神，“书写”可比喻创造和展现，搭配自然；“抒写”偏重情感表达，“舒写”不是此处适用的通行词语，“镌刻”偏重刻写或深深铭记，与这里持续展现精神的语境不如“书写”贴切。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-051",
+   "no": 51,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "推动科技进步的目的是为了解决追求美好生活和国家富强过程中遇到的问题，是为了更好服务于经济社会发展和人类福祉。但是从科技发展史来看，科技应用也存在一定风险。科技也会被滥用，从而引发一些新的社会伦理问题。这是科普中，面对中小学生要格外注意的地方，要给他们一个正确的认识。\n这段文字主要强调的是（   ）。",
+   "options": {
+    "A": "科普工作不只是宣传科技成果，还要传播正向价值观",
+    "B": "科技进步既有正能量，也会带来一些负面问题",
+    "C": "中小学生比其他社会群体更需要接触科技进步成果",
+    "D": "科技进步的目的在于推动社会发展和增加人类福祉"
+   },
+   "answer": "A",
+   "analysis": "这题要抓住结尾对科普工作的要求。前面先说明科技服务生活的目标，再指出技术滥用可能造成伦理风险，都是为最后的提醒作铺垫。面向中小学生开展科普，应帮助他们形成正确的科技观和价值判断，A概括了这一要求。B、D只涉及铺垫内容，C中的群体比较没有依据。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-052",
+   "no": 52,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句排序",
+   "difficulty": 2,
+   "stem": "下列排序，句意最为连贯的一项是（   ）。\n（1）四川中部和西北部、重庆大部等地部分地区出现中雨\n（2）上周，南方经历了今年以来最强降雨过程\n（3）预计未来三天，福建、广东等地的部分地区有大雨\n（4）今天开始，南方新一轮降雨过程来袭\n（5）本周江南、华南等地雨水减弱，但是西南地区阴雨仍在继续",
+   "options": {
+    "A": "（2）（5）（1）（4）（3）",
+    "B": "（5）（1）（3）（2）（4）",
+    "C": "（2）（1）（3）（5）（4）",
+    "D": "（5）（4）（2）（1）（3）"
+   },
+   "answer": "A",
+   "analysis": "这题可沿时间线组织信息。先回顾“上周”的强降雨，再交代“本周”的总体天气；四川、重庆的降雨实例承接西南地区阴雨持续的判断。接下来用“今天开始”引出新一轮过程，最后给出未来三天的预报。这样的顺序既保持时间推进，又让概述与具体情况紧密相接，对应A。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-053",
+   "no": 53,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句排序",
+   "difficulty": 2,
+   "stem": "下列排序，句意最为连贯的一项是（   ）。\n（1）这得益于我国对生态文明建设的高度重视，得益于当地百姓坚持不懈的治理\n（2）不论是长江中上游，还是西南石漠化片区，都上演着濯濯童山披绿裳的嬗变\n（3）水土资源是人类赖以生存和发展的基础性资源\n（4）近十年来，我国水土流失防治步入快车道，取得显著成效\n（5）我国水土流失量大面广，是生态环境突出问题之一",
+   "options": {
+    "A": "（3）（5）（4）（2）（1）",
+    "B": "（5）（1）（3）（4）（2）",
+    "C": "（3）（4）（1）（5）（2）",
+    "D": "（5）（3）（4）（2）（1）"
+   },
+   "answer": "A",
+   "analysis": "这题应理清背景、问题、治理成效及原因的层次。先介绍水土资源对人类的重要作用，再指出我国水土流失的突出问题，随后说明近十年的防治成果，并以长江中上游等地区的变化加以印证。末句的“这”承接治理成效，解释其形成原因。依次排列对应A。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-054",
+   "no": 54,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "掌握娴熟的木雕工艺并非易事。雕刻中要使用各种各样的刀具，若操作不当，工具就会成伤人的利器。雕刻一件作品少则一两月，多则花上五六年的也非常常见，并且在作品完成之前，雕刻师是没有任何收入的。雕刻过程要比外界想象的更为枯燥，在专注五六个小时后，身体都是僵硬的，但作品完成的那一刻，所有的苦累似乎又都烟消云散。\n这段文字主要强调的是（   ）。",
+   "options": {
+    "A": "严谨、专注、耐得了寂寞是雕刻师必备的品质",
+    "B": "每个行业都有难以为外人道的心酸与痛苦",
+    "C": "作品是雕刻师对自己所受艰辛最大的精神奖赏",
+    "D": "成为一名木雕雕刻师需要经过严厉、专业的训练"
+   },
+   "answer": "C",
+   "analysis": "这题的关键是转折词“但”。刀具存在危险、制作耗时且暂时没有收入、长时间雕刻十分枯燥，这些内容集中写付出的艰辛；转折之后写作品完成带来的满足感，落脚于成果对辛劳的精神补偿，C与此相符。A偏重从业品质，B把范围扩展至所有行业，D谈训练，均没有抓住落点。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-055",
+   "no": 55,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "其他",
+   "difficulty": 2,
+   "stem": "下列句子中没有语病的一项是（   ）。",
+   "options": {
+    "A": "当下，社会经济的发展改变了人们对财富的认知。人们在拥有物质财富后，如何追求精神世界的充实和富有呢？",
+    "B": "如果电动车要减排，那么电动车的电要来自于可再生能源的电，同时也要考虑电动车电池的寿命、金属物质、电容质和废物处理等问题",
+    "C": "从统计数据来看，去年公司的营业收入和今年比较起来有很大差距，足足增加了20亿元",
+    "D": "中华民族伟大复兴绝不是轻轻松松、敲锣打鼓就能实现的，也绝不是一马平川、朝夕之间就能克服的"
+   },
+   "answer": "A",
+   "analysis": "这题考查句子的搭配、指代和表达逻辑。A从物质富足谈到精神追求，前后衔接自然，成分搭配也恰当。B把电的来源说成“来自于……的电”，表达杂糅，后面的并列内容也欠妥。C将去年与今年比较后直接说“增加”，增长主体和方向不清。D用“克服”支配“伟大复兴”，动宾不能搭配。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-056",
+   "no": 56,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 3,
+   "stem": "某学院要从A、B、C三个专业的学生中选出1名高数助教、2名英语助教、3名化学助教，已知A、B、C 三个专业分别有2、4、5个人提名，要求同一个专业的学生当选的助教岗位相同，且每个专业都有学生当选助教。则最终可能有（   ）种选择方案。",
+   "options": {
+    "A": "360",
+    "B": "320",
+    "C": "260",
+    "D": "160"
+   },
+   "answer": "C",
+   "analysis": "这题先分配岗位，再分别选人。三个专业都有人入选，而同专业只能承担一种岗位，因此三个专业分别对应三类助教。A专业仅有2人，不能承担需要3人的化学岗位。A承担高数时，有2×C(4,2)×C(5,3)=120种，或2×C(4,3)×C(5,2)=80种；A承担英语时，有4×C(5,3)=40种，或C(4,3)×5=20种。合计120+80+40+20=260种。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-057",
+   "no": 57,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "工程问题",
+   "difficulty": 2,
+   "stem": "本月煤炭生产任务由甲、乙两条生产线完成，它们每天产煤量的比值是3∶2，在两条生产线完成本月任务的50%时，甲生产线每天产煤量降低了1/5，而乙则提高了1/5。甲乙生产线继续生产本月剩余的产煤任务。当甲生产线完成的任务量达到本月甲乙总任务量的一半时，总任务量还剩下50吨待生产，那么本月煤炭生产的计划总量是多少吨？（   ）",
+   "options": {
+    "A": "500",
+    "B": "300",
+    "C": "400",
+    "D": "200"
+   },
+   "answer": "A",
+   "analysis": "这题要分调整产量前后两个阶段计算。设计划总量为T，完成一半时，甲生产了(T/2)×3/5=3T/10，乙生产了T/5。调整后的日产量比为3×4/5∶2×6/5=1∶1。甲累计达到T/2，还需生产T/5，这期间乙也生产T/5。此时两线累计完成9T/10，故T/10=50，得到T=500吨。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-058",
+   "no": 58,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 2,
+   "stem": "某银行推出一款理财产品，每期的固定投资期限为140天，起购金额最少为5万元，且起购金额只能以1万元为梯度增加，年化收益率为3.2%（按365天计算），产品未到期，客户若赎回，则不享受收益。产品到期后，会自动将本期的本金和利息返还给客户。甲有资金143240元，则1年内能获得的最大收益是多少元？（计算时，四舍五入保留小数点后两位）（   ）",
+   "options": {
+    "A": "4021.8",
+    "B": "3436.7",
+    "C": "2013.9",
+    "D": "2648.4"
+   },
+   "answer": "B",
+   "analysis": "这道题同时受投资档位和完整期限约束。每期140天，365天最多做满两期，共280天，第三期到不了期，不产生收益。143240元只能按1万元递增申购，最多投14万元。第一期利息为140000×3.2%×140÷365≈1718.36元，到期后手里共有143240+1718.36=144958.36元，仍不到15万元，所以第二期还是投14万元，利息同样约为1718.36元。两期合计约3436.7元，选项按一位小数给出，与B相符。C、D明显低于两期收益，A则高于两期能得到的利息。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-059",
+   "no": 59,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "几何问题",
+   "difficulty": 1,
+   "stem": "一个长方体鱼箱最大容水量是24000立方厘米，它的长宽高均不相等，且都是整数。已知长比宽多10厘米，而宽比高多10厘米，则这个鱼箱的底面积是多少平方厘米？（   ）",
+   "options": {
+    "A": "1000",
+    "B": "600",
+    "C": "800",
+    "D": "1200"
+   },
+   "answer": "D",
+   "analysis": "这题可把三个尺寸统一表示后利用体积求解。设高为h厘米，则宽为h+10，长为h+20，有h(h+10)(h+20)=24000。代入h=20，可得20×30×40=24000；三个正因子随h增大而增大，因此这个正数解唯一。底面由长和宽构成，面积为40×30=1200平方厘米。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-060",
+   "no": 60,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 2,
+   "stem": "从1、2、3、4、6、7、9中任意取2个数字，分别作为分数的分子和分母，则在所得的分数中，不相同的最简真分数的个数为（   ）。",
+   "options": {
+    "A": "13",
+    "B": "12",
+    "C": "15",
+    "D": "10"
+   },
+   "answer": "C",
+   "analysis": "这题可按分母分类，保留分子较小且与分母互质的情况，避免重复计数。分母取2、3、4、6、7、9时，合格的分子个数依次为1、2、2、1、5、4。例如分母为6时只有1合格，分母为9时可取1、2、4、7。已约分的真分数表示唯一，总数为1+2+2+1+5+4=15个。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-062",
+   "no": 62,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 1,
+   "stem": "某公司甲、乙两个部门的员工人数之比是3∶2，现甲部门新进3名员工，乙部门新进7名员工后，两个部门的员工人数相等，则招聘前，甲乙两部门的人数一共（   ）人。",
+   "options": {
+    "A": "18",
+    "B": "21",
+    "C": "19",
+    "D": "20"
+   },
+   "answer": "D",
+   "analysis": "这题利用人数之比与招聘后的相等关系列方程。把原来甲、乙人数分别记为3k、2k，则3k+3=2k+7，得到k=4。也可理解为两部门原有的人数差，恰好由乙比甲多招的7-3=4人补齐，所以比例中的一份是4人。招聘前的合计人数为(3+2)×4=20人。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-063",
+   "no": 63,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 1,
+   "stem": "有100克某物品的浓缩液，从中取出50克，与450克浓度为10%的同种物质溶液混合，得到新溶液的浓度为15%，则浓缩液的浓度是（   ）。",
+   "options": {
+    "A": "90%",
+    "B": "70%",
+    "C": "60%",
+    "D": "80%"
+   },
+   "answer": "C",
+   "analysis": "这题的依据是混合前后溶质质量相等。新溶液共50+450=500克，其中溶质为500×15%=75克。原有的10%溶液贡献450×10%=45克溶质，所以取出的50克浓缩液含溶质75-45=30克，其浓度为30÷50=60%。计算只涉及实际取出的50克，无须把剩余浓缩液加入。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-064",
+   "no": 64,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "一行四人中，甲最大，乙最小，丙又比丁大。今年甲和丙的年龄和为55，乙和丁的年龄和为36。后年，甲比丙大5岁，乙比丁小4岁，那么当甲60岁时，乙丙丁的年龄和是（   ）。",
+   "options": {
+    "A": "153",
+    "B": "151",
+    "C": "152",
+    "D": "150"
+   },
+   "answer": "B",
+   "analysis": "这题可先求今年年龄，再整体平移到甲60岁时。年龄差始终不变，故今年甲、丙相差5岁，甲=(55+5)÷2=30岁，丙为25岁；乙、丁相差4岁，乙=(36-4)÷2=16岁，丁为20岁。再过30年甲满60岁，其余三人分别为46、55、50岁，合计46+55+50=151岁。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-065",
+   "no": 65,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 3,
+   "stem": "某批发商规定，一次购买数量不足500个，单价是126元；若超过500个，但不足2000个，单价是110元；若≥2000个，则单价是99元。甲和乙一同来进货，他们俩合买比分开买要节省2.84万元，已知他们分开买一共要支付22.64万元，且甲购买量比乙少，则乙要购买多少个？（   ）",
+   "options": {
+    "A": "1500",
+    "B": "1600",
+    "C": "1700",
+    "D": "1800"
+   },
+   "answer": "B",
+   "analysis": "这题先由合买支出判断总数量所属档位。合买支出为226400-28400=198000元：按99元计恰为2000个；按110元计为1800个，但此时只有不足500个的一方能省钱，至多节省499×16=7984元；按126元计则198000÷126>500，不符该档条件。因此总量为2000个。若双方均按110元购买，只能省22000元，故较少的一方按126元购买。设其买x个，则126x+110(2000-x)=226400，解得x=400，乙买1600个。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-066",
+   "no": 66,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "几何问题",
+   "difficulty": 2,
+   "stem": "一批镜片清洗液原本计划按照方阵形状排布，然后堆成3层构成一箱，实际装箱时发现，箱子并不大，故而去掉了45瓶，然后按照之前的要求装箱，已知实际装箱时，每层最外侧清洗液的瓶数比原计划少了1瓶，那么，实际一箱中有多少瓶清洗液？（   ）",
+   "options": {
+    "A": "110",
+    "B": "136",
+    "C": "147",
+    "D": "129"
+   },
+   "answer": "C",
+   "analysis": "这题可把每层方阵的边长瓶数作为未知量。设实际每层每边摆n瓶，原计划每边摆n+1瓶，两种方案均堆3层。减少的45瓶满足3[(n+1)²-n²]=45，化简为2n+1=15，求得n=7。因此实际每层有7²=49瓶，一箱共有3×49=147瓶。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-067",
+   "no": 67,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 1,
+   "stem": "新入职的员工中，有3人是销售岗，有3人是技术岗，现在要从他们之中抽取3人派往分公司，要求3人中不能都是销售岗，也不能都是技术岗，则抽取概率是（   ）。",
+   "options": {
+    "A": "0.2",
+    "B": "0.9",
+    "C": "0.8",
+    "D": "0.1"
+   },
+   "answer": "B",
+   "analysis": "这题求抽到的三人同时覆盖两类岗位的概率，用补集计数较方便。从6人中抽3人，共有C(6,3)=20种等可能组合。不符合要求的只有两种：抽到全部3名销售人员，或抽到全部3名技术人员，每种各有1个组合。因此所求概率为1-(1+1)/20=18/20=0.9。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-068",
+   "no": 68,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 2,
+   "stem": "将100份文件交给10个文职人员处理，每个文职人员处理的文件数都不同。如果分到文件数第5多的文职人员需要处理12份文件，则处理最少文件数的文职人员最多需要处理（   ）份文件。",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "3",
+    "D": "6"
+   },
+   "answer": "B",
+   "analysis": "这题要在人数和总量固定时抬高最小值，需让其余人的文件数尽量少。第5多为12份，前五名至少分到16、15、14、13、12份，合计70份。设最少者分到x份，后五名至少为x、x+1、x+2、x+3、x+4，故70+5x+10≤100，得到x≤4。取4、5、6、7、8、12、13、14、15、16恰好合计100份，所以上界可达到。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-069",
+   "no": 69,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 1,
+   "stem": "某件商品的进价是每件180元，按照280元的售价销售了一段时间后，又将价格下调了40元，为了保证每月出售商品所得利润不低于调价前，则销售量至少要增加（   ）。",
+   "options": {
+    "A": "1/4",
+    "B": "3/4",
+    "C": "2/3",
+    "D": "1/3"
+   },
+   "answer": "C",
+   "analysis": "这题应比较单件利润，不能直接用售价的降幅计算销量增幅。调价前每件赚280-180=100元，调价后每件赚280-40-180=60元。若原销量为q，保持总利润至少需要销售100q÷60=5q/3件，因此相对原销量增加的比例为(5q/3-q)÷q=2/3。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-070",
+   "no": 70,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "工程问题",
+   "difficulty": 2,
+   "stem": "有A、B 两项任务交给甲和乙去做，已知甲单独做A 任务需要5天，做B 任务需要8天；乙单独做A任务需要10天，做B 任务需要6天，如果两人合作用最短时间完成两个项目，则最后一天两人需要共同工作多少时间就可以完成全部任务？（   ）",
+   "options": {
+    "A": "39/7天",
+    "B": "7/12天",
+    "C": "4/7天",
+    "D": "6/11天"
+   },
+   "answer": "C",
+   "analysis": "这题先按效率优势分工，再合做剩余任务。把A的工作量设为10，B设为24，则甲、乙做A的日效率分别为2、1，做B分别为3、4。甲在A上更有优势，乙在B上更有优势，先让甲做A、乙做B。5天后A完工，B已完成4×5=20，剩余4份由两人以每日3+4=7份的效率合作，还需4/7天，即最后一天的工作时间。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-071",
+   "no": 71,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 1,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "C",
+   "analysis": "这题考查图形中两个组成部分的相对位置。已知四幅图中，两部分依次表现为彼此分开、发生交叠、彼此分开、发生交叠，形成交替序列。因此下一幅应回到两部分互不接触的状态。判断时看两部分之间的关系即可，不能把交叠状态继续重复到空缺处，符合要求的是C。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/icbc/cda632db6e05.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-072",
+   "no": 72,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 1,
+   "stem": "对于开发人员来说，阅读和理解现有代码总是乏味的工作。小李阅读和理解现有代码时会感到乏味。\n由此可推知（   ）。",
+   "options": {
+    "A": "小李75%的可能性是开发人员",
+    "B": "小李一定不是开发人员",
+    "C": "小李是一名开发人员",
+    "D": "小李是不是开发人员，难以判断"
+   },
+   "answer": "D",
+   "analysis": "这题要区分充分条件与必要条件。题干只建立“是开发人员→阅读理解代码时感到乏味”的单向关系；小李符合后面的感受，无法反向确认其职业。开发人员和其他职业的人都可能觉得这项工作乏味，因此既不能断言小李是开发人员，也不能断言他不是。题中没有概率数据，A的75%同样无从推出。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-073",
+   "no": 73,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 2,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "A",
+   "analysis": "这道题看小图形的位置移动和叠加。先看前一组：第一幅右边朝上的箭形，在第三幅里到了上方，朝向仍然朝上，其余三个箭形也各沿逆时针方向移动一个位置，自身朝向都不变；第二幅左边的减号到了上方，加号到了右边，说明四个符号各沿顺时针方向移动一个位置，再叠到箭形里面。把同样的规则用到后一组：三角形逆时针移一位后，上方是朝右的三角形，左边朝上，下方朝左，右边朝下；箭头顺时针移一位后，上方朝左，右边朝右，下方朝上，左边朝下。两者叠加，上方应是朝右的三角形内含朝左的箭头，右边应是朝下的三角形内含朝右的箭头，只有A全部吻合。D的上方和右边箭头方向相反。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/icbc/b00842fec50a.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-074",
+   "no": 74,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "数量规律",
+   "difficulty": 1,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "C",
+   "analysis": "这题应统计图形内部独立封闭空间的个数。三个横向序列的数量分别为1、2、3，2、3、4，以及4、5、空缺；各横向序列都是依次增加1。因此最后一个数量应为5+1=6。选择时应逐个清点封闭空间，不能把外轮廓或线条总数当作统计对象，C满足6个封闭区域的要求。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/icbc/8fe4c5e7d5b0.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-075",
+   "no": 75,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 1,
+   "stem": "根据规律，填入问号处的数字是（   ）。",
+   "options": {
+    "A": "28",
+    "B": "29",
+    "C": "27",
+    "D": "26"
+   },
+   "answer": "A",
+   "analysis": "这题考查图中外围数字与中心数字的运算关系。把外围三个数相加再乘2，可复现已知的中心数：2×(11+11+2)=48，2×(14+7+3)=48。两组均符合，因而将同一规则用于空缺所在的一组：外围数之和为2+9+3=14，中心数应为2×14=28。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/icbc/3707812850c9.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-076",
+   "no": 76,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 2,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "A",
+   "analysis": "这题考查连续两次镜像变换。各横排中，左边图形先沿水平轴反射，得到中间图形；中间图形再沿竖直轴反射，得到右边图形。后一横排应沿用相同的变换顺序。核对时应分别检查各部分的上下、左右位置，镜像会改变朝向，不能直接用旋转代替。完成变换后与A相符。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/icbc/fa7f15abd6ba.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-077",
+   "no": 77,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多级数列",
+   "difficulty": 1,
+   "stem": "观察数列的变化规律，然后为空缺处选出正确的数：12452、12564、12676、12788、（   ）。",
+   "options": {
+    "A": "12901",
+    "B": "12911",
+    "C": "12910",
+    "D": "12900"
+   },
+   "answer": "D",
+   "analysis": "这题直接比较相邻两项的差即可。12564-12452=112，12676-12564=112，12788-12676=112，连续三个差相等，说明这些数构成公差为112的等差序列。下一项在12788的基础上再加112，得到12900；计算时注意末两位相加后向前进位。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-078",
+   "no": 78,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "根据规律，填入问号处的数字是（   ）。",
+   "options": {
+    "A": "24",
+    "B": "26",
+    "C": "25",
+    "D": "27"
+   },
+   "answer": "B",
+   "analysis": "这题把中心数与三个指定方位的数字联系起来。先用左侧数加上方数，再减右侧数，所得结果加倍：2×(18+14-16)=32，2×(12+0-11)=2，两组都成立。空缺一组继续使用相同的方位和运算次序，得到2×(6+10-3)=2×13=26。\n故正确答案为 B。",
+   "figs": [
+    "images/qbank/icbc/f30884114158.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-079",
+   "no": 79,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "归纳与解释",
+   "difficulty": 2,
+   "stem": "某公司推出一款智能灯光管理系统，可以根据人流量的多少以及人群分布情况决定开灯的数量、开灯区域以及灯光强度。使用这个系统将大大降低能耗、减少用电成本。但是这个系统推出之后，销售情况很不理想，愿意购买的单位很少。\n以下哪项描述如果为真，最能解释上述现象（   ）。",
+   "options": {
+    "A": "该系统的操作难度大，经过专业培训的人员才能使用",
+    "B": "有些人在家里养成了随手关灯的习惯",
+    "C": "市场上和该公司相类似的灯光管理系统产品销售火爆",
+    "D": "该系统得到了市政府的大力支持"
+   },
+   "answer": "A",
+   "analysis": "这题要解释节能收益明显却缺少买家的反差。A指出系统使用门槛高，需要专门培训，意味着购买单位还要承担培训和人员配置成本，节省电费的吸引力便可能被抵消。C虽提到同类产品热销，却没有说明本产品在价格、质量或使用上的劣势，解释力不如A直接。家庭关灯习惯及政府支持也不能说明单位为何不愿购买。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-080",
+   "no": 80,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "如果小张和小李都休假，那么小鑫没有休假；只有小兰不休假，小张才不休假。\n已知小鑫、小李休假了，那么可以推知（   ）。",
+   "options": {
+    "A": "小张和小兰都休假了",
+    "B": "只有小张没有休假",
+    "C": "小张和小兰都没有休假",
+    "D": "只有小兰没有休假"
+   },
+   "answer": "C",
+   "analysis": "这题可从已知小鑫休假反推条件。若小张也休假，加上已知小李休假，就会推出小鑫不休假，与事实矛盾，所以小张没有休假。“只有小兰不休假，小张才不休假”表示：小张不休假→小兰不休假。由此继续推出小兰也没有休假，小张与小兰的状态均可确定。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-081",
+   "no": 81,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "某台电脑的登录密码是由4个数字和4个字母组成的，编码规则是：\n（1）如果4个字母没有连在一起，那么4个数字的和大于16\n（2）如果4个字母连在一起，那么4个数字的和等于16\n（3）4个数字的和要么等于19，要么小于18\n由此可知，下列最有可能是该登录密码的是（   ）。",
+   "options": {
+    "A": "23etpw96",
+    "B": "7e8te971",
+    "C": "6rt2h4w5",
+    "D": "89sety72"
+   },
+   "answer": "C",
+   "analysis": "这题先核对字符构成，再检验字母排列与数字和的约束。C含4个数字和4个字母，字母未全部相连，数字和为6+2+4+5=17，既大于16，又小于18，满足全部规则。A、D的4个字母虽连续，但数字和分别为20、26，均不满足连续时应等于16的要求。B有5个数字、3个字母，首先就不符合密码构成。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-082",
+   "no": 82,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "控制面板上有甲乙丙丁四个灯，开启规则是：只有甲灯不亮，乙灯才不亮；如果乙和丙都亮，则丁不亮。现在，丁亮、甲亮。\n由此可以推知（   ）。",
+   "options": {
+    "A": "乙和丙都不亮",
+    "B": "乙和丙的情况不能确定",
+    "C": "乙亮，丙不亮",
+    "D": "乙不亮，丙不亮"
+   },
+   "answer": "C",
+   "analysis": "这题需先正确翻译“只有……才……”。第一条表示乙不亮→甲不亮，其逆否关系为甲亮→乙亮。已知甲亮，便能确定乙亮。第二条表示乙、丙同时亮→丁不亮，而丁实际亮，说明乙、丙不能同时亮。结合已经确定的乙亮，只能推出丙不亮，因此两盏灯的状态都能判断。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-083",
+   "no": 83,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "观察数列的变化规律，然后为空缺处选出正确的数：872、953、773、197、665、（   ）。",
+   "options": {
+    "A": "368",
+    "B": "141",
+    "C": "987",
+    "D": "763"
+   },
+   "answer": "A",
+   "analysis": "这题的共同点在各位数字之和，而非数值的增减。872的数位和为8+7+2=17，953的数位和为9+5+3=17，后面三个数的数位和也都等于17。依此检验备选数，A为3+6+8=17；B、C、D的数位和分别是6、24、16，均不满足这一共同特征。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-084",
+   "no": 84,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "归纳与解释",
+   "difficulty": 2,
+   "stem": "某咖啡品牌管理层认为，比起从其他咖啡品牌争取用户，在不经常饮用咖啡的人群中发掘新用户，培养用户的咖啡饮用习惯更有助于拓宽市场，于是该公司决定，在宣传中侧重介绍饮用咖啡的好处，并由此大幅调整了广告内容。结果发现，广告效果并不理想。\n下列选项如果为真，最能解释上述结果的是（   ）。",
+   "options": {
+    "A": "由于口感问题，许多人并不喜欢喝该品牌的咖啡",
+    "B": "其他咖啡品牌根据自身特点也开展了广告宣传",
+    "C": "绝大多数没有咖啡饮用习惯的人对咖啡不耐受",
+    "D": "该品牌的市场售价并不比其他品牌咖啡低"
+   },
+   "answer": "C",
+   "analysis": "这题要解释面向潜在新客介绍咖啡好处，却未取得理想效果的原因。C揭示目标人群普遍存在咖啡不耐受，宣传好处无法消除这一消费障碍，因此难以培养饮用习惯。A从品牌口感解释接受度，未直接针对缺少咖啡饮用习惯者的生理障碍，解释范围弱于C。B、D谈竞争宣传或相对价格，缺少解释该结果的具体联系。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-085",
+   "no": 85,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "分析推理",
+   "difficulty": 2,
+   "stem": "某次出海任务，要从ABCDEF 六位船员中挑若干人，要求是：\n（1）A 和D 只选一人\n（2）C 和D 只选一人\n（3）A 和B 至少选一人\n（4）A、E 和F 中选二人\n（5）B 和C 要么都选，要么都不选\n（6）如果选了E，那么一定选D\n由此可知没有参加任务的人是（   ）。",
+   "options": {
+    "A": "E 和F",
+    "B": "C 和D",
+    "C": "A 和B",
+    "D": "D 和E"
+   },
+   "answer": "D",
+   "analysis": "这题可把互斥条件合并推导。A、D只选一个，C、D也只选一个，所以A与C的入选状态相同；B与C同选同不选，故A、B、C状态一致。又因A、B至少选一个，可知三人都入选，D不选。E入选会推出D入选，因此E也不选。最后，A、E、F需选两人，已有A入选、E不选，故F必须入选。未参加者恰为D、E。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-086",
+   "no": 86,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 1,
+   "stem": "观察数列的变化规律，然后为空缺处选出正确的数：121、21、142、163、305、（   ）。",
+   "options": {
+    "A": "468",
+    "B": "356",
+    "C": "421",
+    "D": "395"
+   },
+   "answer": "A",
+   "analysis": "这题从第三项开始遵循相邻两项求和的递推关系。把第一、二项相加得到142，第二、三项之和为163，第三、四项之和为305，能逐项复现已知数。因此空缺处应使用紧邻它的163与305，有163+305=468。检验递推规则时要连续验证，不能只因某一次相加成立就认定规律。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-087",
+   "no": 87,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 2,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "D",
+   "analysis": "这道题比较相邻两幅图中黑圆的位置。第一幅到第二幅，第三行第二个黑圆移到第二行第二个；第二幅到第三幅，第三行第三个黑圆移到第三行第一个；第三幅到第四幅，第一行第二个黑圆移到第一行第一个。每次都只移动一个黑圆，其余七个不动。因此问号处与第四幅相比，也应只差一个黑圆的位置。D只是把第四行第二个黑圆移到第四行第四个，其他位置都不变，符合规律。A的第三行、第四行各动了一个，B的第一行、第二行各动了一个，C的第三行、第四行各动了一个，都移动了两个黑圆，可以排除。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/icbc/9fba53b63d23.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-088",
+   "no": 88,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 1,
+   "stem": "观察数列的变化规律，然后为空缺处选出正确的数：2、43、17、58、（   ）。",
+   "options": {
+    "A": "32",
+    "B": "33",
+    "C": "34",
+    "D": "31"
+   },
+   "answer": "A",
+   "analysis": "这题可把奇数位置和偶数位置分开观察。奇数位置已有2、17，相差15；偶数位置为43、58，也相差15，因而可看成两条公差同为15的等差序列交错排列。空缺位于第五项，属于奇数位置，应接在17之后，数值为17+15=32。也可用相邻差依次为41、-26、41、-26验证。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-089",
+   "no": 89,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 1,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "B",
+   "analysis": "这题考查组成部分之间的接触关系。各小图形的共同特征是通过单独的点接触，彼此没有共用一段边，也不依靠面积交叠连接。空缺图形需要保留这种接触方式，因此筛选时应检查连接处，而不是只比较外形或组成部分的数量。符合点接触特征的选项为B。\n故正确答案为 B。",
+   "figs": [
+    "images/qbank/icbc/d4a721411752.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-090",
+   "no": 90,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "样式规律",
+   "difficulty": 1,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "C",
+   "analysis": "这题考查整体的中心对称性质。判断方法是找一个中心，将整个图形转动半周，看转动后的轮廓和内部要素能否与原位置完全重合。题列中的图形都满足这一性质，空缺处也应保持相同特征。只具备轴对称性并不足以满足条件，按半周旋转重合的标准检查，C符合要求。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/icbc/176df58f4415.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-091",
+   "no": 91,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 2,
+   "stem": "一共有13道题，三名参与者抢答，答对一题得10分，答错一题扣6分，已知其中一名参与者回答问题最多，且错了2题，那么他至少得了多少分？（   ）",
+   "options": {
+    "A": "24",
+    "B": "18",
+    "C": "22",
+    "D": "38"
+   },
+   "answer": "B",
+   "analysis": "这题先求答题最多者的最少答题数，再计算分数。若三人每人至多回答4题，总共只能回答12题，覆盖不了13题，因此最多者至少回答5题。分配为5、4、4时，他确实独自回答最多，说明5题可以达到。错了2题便答对3题，最低得分为3×10-2×6=18分。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-092",
+   "no": 92,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "几何问题",
+   "difficulty": 2,
+   "stem": "如图所示，将一块长方形土地分割成9个部分，四个角的四块地中，有三块的面积（单位：平方米）是知道的，现已标记在图中，那么，问号处所示地块的面积是（   ）平方米。",
+   "options": {
+    "A": "28",
+    "B": "30",
+    "C": "32",
+    "D": "36"
+   },
+   "answer": "B",
+   "analysis": "这题利用共边矩形的面积比求解。左侧上下两块面积为12、15，故上下两行的高度比为4∶5。把左侧公共宽度设为3个单位，两行高度相应为4、5；右侧公共宽度在同一尺度下为6个单位，于是未知地块面积为6×5=30平方米。这里的3是计算尺度的选取，不能仅凭面积的公约数认定实际边长。\n故正确答案为 B。",
+   "figs": [
+    "images/qbank/icbc/9b7432f801fb.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-093",
+   "no": 93,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 1,
+   "stem": "计算：已知a、b 分别是小于1000的正整数，其中一个数是另一个数的2倍，则a+b 的最大值是（   ）。",
+   "options": {
+    "A": "1497",
+    "B": "1128",
+    "C": "1998",
+    "D": "1721"
+   },
+   "answer": "A",
+   "analysis": "这题把两个数统一表示后，利用严格小于1000的范围取最大整数。设较小的数为k，较大的数为2k，则2k<1000，故k最大只能取499。此时另一个数为998，两数都满足正整数及范围要求，和为499+998=1497。不能把999作为较大的数，因为它无法等于另一个整数的2倍。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-094",
+   "no": 94,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：85×2/3-510×3/9+88×5/9+255×2/9+70×15/18=（   ）",
+   "options": {
+    "A": "1/3",
+    "B": "151/3",
+    "C": "2/9",
+    "D": "455/9"
+   },
+   "answer": "D",
+   "analysis": "这题先约分，再把容易抵消的项合并，可减少通分计算。85×2/3=170/3，255×2/9也等于170/3，而510×3/9=170；这三项合计-170/3。另有70×15/18=175/3，与前面的结果合并得到5/3。再加上88×5/9=440/9，原式即5/3+440/9=455/9。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-095",
+   "no": 95,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "几何问题",
+   "difficulty": 3,
+   "stem": "一处正圆形花坛，直径为8米，要将7棵花树栽种在花坛中。若相邻最近的两棵花树之间的距离为a，则a 的值最大是多少米？（   ）",
+   "options": {
+    "A": "5.6",
+    "B": "3",
+    "C": "4",
+    "D": "6.1"
+   },
+   "answer": "C",
+   "analysis": "这题既要给出摆法，也要证明距离上限。花坛半径4米，将圆划为6个60°扇形，7棵树必有2棵落在同一扇形。设这两点到圆心的距离为r≥s，其间夹角不超过60°，由余弦定理得d²≤r²+s²-rs≤r²≤16，故最近距离a≤4米。再把6棵树种在内接正六边形的顶点，另1棵种在圆心，任意两树距离都不少于4米，且确有相距4米的两树，达到上限。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-096",
+   "no": 96,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：31+31+32+31+32+33+31+32+33+34+……+31+32+33+34+35+36+37+38+39+40=（   ）",
+   "options": {
+    "A": "1950",
+    "B": "1990",
+    "C": "1880",
+    "D": "1870"
+   },
+   "answer": "D",
+   "analysis": "这题可按出现次数整理重复加法。共有10组，31出现10次，32出现9次，依次递减，40出现1次。把所有加数先看作31，共有1+2+…+10=55个，再补上各项超过31的部分：补量为9×1+8×2+7×3+6×4+5×5+4×6+3×7+2×8+1×9=165。因此总和为31×55+165=1870。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-097",
+   "no": 97,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "几何问题",
+   "difficulty": 1,
+   "stem": "用大小相同的游戏币紧密排列成一个正三角形，已知每条边有5枚游戏币，那么，这个正三角形一共有多少枚？（   ）",
+   "options": {
+    "A": "24",
+    "B": "18",
+    "C": "22",
+    "D": "15"
+   },
+   "answer": "D",
+   "analysis": "这题考查实心三角排列的枚数，紧密排列意味着内部也要填满。从一个顶点沿平行于底边的方向逐排计数，各排游戏币分别为1、2、3、4、5枚，最后一排与每边5枚的条件一致。用等差求和公式可得总数为(1+5)×5÷2=15枚；只统计三条边会漏掉内部的游戏币。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-098",
+   "no": 98,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：2022.25×2023.75-2020.25×2025.75=（   ）",
+   "options": {
+    "A": "7",
+    "B": "1",
+    "C": "0",
+    "D": "5"
+   },
+   "answer": "A",
+   "analysis": "这题可围绕两个乘积的共同中心使用平方差。四个数可写成2023-0.75、2023+0.75，以及2023-2.75、2023+2.75。因此原式=(2023²-0.75²)-(2023²-2.75²)=2.75²-0.75²=(2.75-0.75)(2.75+0.75)=2×3.5=7。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-099",
+   "no": 99,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "将若干出厂的产品按照1、2、3、4……的规律编号，从中随意取出相邻编号的两件产品，然后将剩余产品的编号相加，得到数值是4979，由此可知，这些编号的产品一共有多少件？（   ）",
+   "options": {
+    "A": "101",
+    "B": "100",
+    "C": "99",
+    "D": "98"
+   },
+   "answer": "B",
+   "analysis": "这题用连续整数求和，并检验取走的两个编号是否相邻。若共n件，全部编号和为n(n+1)/2，取走部分应是两个连续正整数之和，必为奇数。n为98或99时，全部编号和都不足4979；n为101时，取走的和为5151-4979=172，是偶数，不合要求。n为100时，取走的和为5050-4979=71=35+36，满足条件。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-100",
+   "no": 100,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 1,
+   "stem": "把一堆苹果全部随机放入18个箱子，要保证至少有一个箱子里有不少于20个苹果，则至少应准备多少个苹果？（   ）",
+   "options": {
+    "A": "214",
+    "B": "343",
+    "C": "48",
+    "D": "21"
+   },
+   "answer": "B",
+   "analysis": "这题利用抽屉原理，先构造尚未达到要求时能容纳的最大数量。若18个箱子都没有达到20个苹果，每箱至多放19个，合计至多18×19=342个。342个时可以恰好每箱19个，仍不能保证成功；再多1个，无论如何分配，都必有某箱达到至少20个。因此最少需要342+1=343个。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-101",
+   "no": 101,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "将一块实验田分割成下图所示的16块，每一块都有唯一编号，这些编号是1~16共16个自然数。它们的规律是不管行、还是列、亦或是对角线上，地块的编号之和都相等，那么，问号处的编号是（   ）。",
+   "options": {
+    "A": "12",
+    "B": "9",
+    "C": "14",
+    "D": "7"
+   },
+   "answer": "D",
+   "analysis": "这道题是四阶幻方。1至16的总和为136，分成4行，每行的和为136÷4=34，各列和两条对角线也都是34。图中左上角是1，它右边是15，右下角是16。先把1至16按顺序填入四行四列，再保持两条对角线上的数不动，把其余的数与关于中心对称的数互换，即2与15、3与14、5与12、8与9互换，得到四行：1、15、14、4；12、6、7、9；8、10、11、5；13、3、2、16。检验各行、各列和两条对角线，和都是34，三个已知数的位置也与图一致，问号在第二行第三列，为7。满足已知数的填法不止一种，但逐一检验，9、12、14填在问号处都凑不成幻方，选项中只有7可行。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/icbc/icbc-101.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "icbc-102",
+   "no": 102,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 2,
+   "stem": "有30个杯子要分别放到甲乙丙三个纸箱中，每个箱子最多可放11个杯子，最少放9个杯子，则一共有多少种放法？（   ）",
+   "options": {
+    "A": "7",
+    "B": "6",
+    "C": "9",
+    "D": "11"
+   },
+   "answer": "A",
+   "analysis": "可从三个箱子的杯数相对平均数10的偏差入手。每箱只能取9、10、11，且三个数之和必须为30，因此数量组合只有10、10、10和9、10、11两类。前一类只有1种分配，后一类将三个不同杯数分配给甲、乙、丙，有3×2×1=6种。总数为1+6=7种。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-103",
+   "no": 103,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：1/(1+2+3+4+5)+1/(1+2+3+4+5+6)+……+1/(1+2+3+4+5+6+……+21)=（   ）",
+   "options": {
+    "A": "19/110",
+    "B": "29/130",
+    "C": "17/55",
+    "D": "23/99"
+   },
+   "answer": "C",
+   "analysis": "各分母都是从1开始的连续自然数之和，适合先求和再裂项。设最后一个加数为n，则分母为n(n+1)/2，该项等于2/[n(n+1)]=2(1/n−1/(n+1))。n从5取到21，中间的分数相互抵消，所求为2(1/5−1/22)=17/55。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-104",
+   "no": 104,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 1,
+   "stem": "计算：程序员编辑了一个算法，根据这个算法，输入值将执行下列操作，先加10，其和乘以3，再减去6，得到的差除以3，再减去输入值。请问，对任意数值来说，该算法的输出值是（   ）。",
+   "options": {
+    "A": "偶数时是8，奇数时是-8",
+    "B": "偶数时是-10，奇数时是10",
+    "C": "是一个常数10",
+    "D": "是一个常数8"
+   },
+   "answer": "D",
+   "analysis": "把文字运算写成含未知数的表达式，就能判断结果是否依赖输入。设输入为x，最终结果为(3x+30−6)/3−x。先合并常数，再除以3，得到x+8−x=8。含x的部分完全抵消，因此输入的大小、正负或奇偶都不会改变输出，结果恒为8。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-105",
+   "no": 105,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：(3×2/2+4×4/3+5×6/4+6×8/5)÷(10+1/2+2/3+3/4+4/5)+2022=（   ）。",
+   "options": {
+    "A": "2023",
+    "B": "2022",
+    "C": "2025",
+    "D": "2024"
+   },
+   "answer": "D",
+   "analysis": "本题可利用分子与除数的倍数关系，避免逐项通分。分子四项依次可写为2(1+1/2)、2(2+2/3)、2(3+3/4)、2(4+4/5)。合并后，分子为2×(10+1/2+2/3+3/4+4/5)，恰好是除数的2倍。因此整个算式等于2+2022=2024。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-106",
+   "no": 106,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "与上期相比，2022年4月份甲醇（优等品）每吨价格变动情况是（   ）。",
+   "options": {
+    "A": "下跌了67.5元",
+    "B": "下跌了76.5元",
+    "C": "上涨了67.5元",
+    "D": "上涨了76.5元"
+   },
+   "answer": "A",
+   "analysis": "已知本期价格和跌幅，要先还原上期价格，再求下降金额。甲醇本期为2869.4元/吨，较上期下降2.3%，所以上期价格为2869.4÷0.977。下降额为2869.4×0.023÷0.977≈67.55元/吨，与下跌67.5元相符；负增长也直接排除了两个上涨选项。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m6"
+  },
+  {
+   "id": "icbc-107",
+   "no": 107,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "统计期内，角钢（5#）价格比上期的涨跌幅是（   ）。",
+   "options": {
+    "A": "-0.9%",
+    "B": "-1.2%",
+    "C": "1.2%",
+    "D": "0.9%"
+   },
+   "answer": "C",
+   "analysis": "涨跌幅的分母应使用上期价格。角钢本期价格为5503.7元/吨，增加67.1元/吨，因此上期为5503.7−67.1=5436.6元/吨。上涨幅度为67.1÷5436.6×100%≈1.23%，保留一位小数约为1.2%。由于价格增加，不能选择带负号的结果。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m6"
+  },
+  {
+   "id": "icbc-108",
+   "no": 108,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "下列产品中，相对上期来说，4月价格上涨幅度最大的是（   ）。",
+   "options": {
+    "A": "生猪",
+    "B": "花生",
+    "C": "玉米",
+    "D": "小麦"
+   },
+   "answer": "A",
+   "analysis": "这里比较的是相对涨幅，不能直接比较每吨上涨了多少元。按增加额÷上期价格计算：生猪为0.3÷(12.5−0.3)≈2.46%，花生为114.2÷(8039.2−114.2)≈1.44%，玉米为5.5÷(2734.1−5.5)≈0.20%。小麦价格下降，不参与上涨幅度的竞争，最大的是生猪。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m6"
+  },
+  {
+   "id": "icbc-109",
+   "no": 109,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "平均数与倍数",
+   "difficulty": 2,
+   "stem": "已知一吨汽油等于1355升，某辆汽车的油箱是80升，一共加注了75升92#汽油，则按照4月份的油价成本计算，油费是多少元？（   ）",
+   "options": {
+    "A": "498.3",
+    "B": "508.2",
+    "C": "486.2",
+    "D": "514.3"
+   },
+   "answer": "D",
+   "analysis": "本题需把按吨计价的汽油换算为按升计价。资料中92号汽油为9291.7元/吨，而1吨等于1355升，所以每升成本为9291.7÷1355元。实际加注75升，费用为9291.7÷1355×75≈514.3元。80升只是油箱容量，不是此次计费的加油量。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m6"
+  },
+  {
+   "id": "icbc-110",
+   "no": 110,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "某企业2022年4月上旬购入电解铜100吨，与上期相比，费用支出增加多少元？（   ）",
+   "options": {
+    "A": "15840",
+    "B": "12030",
+    "C": "13540",
+    "D": "14520"
+   },
+   "answer": "B",
+   "analysis": "采购数量相同时，费用增加额等于单位价格增加额乘以数量。表中电解铜每吨比上期贵120.3元，企业购入100吨，因涨价多支出的费用为120.3×100=12030元。73771.5元是本期单价，计算新增支出时无需用它求采购总额。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m6"
+  },
+  {
+   "id": "icbc-111",
+   "no": 111,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2021年该市都市型现代农业生态服务年值构成中，直接经济年值的占比是（   ）。",
+   "options": {
+    "A": "10.2%",
+    "B": "9.7%",
+    "C": "11.3%",
+    "D": "12.6%"
+   },
+   "answer": "B",
+   "analysis": "求构成占比，需要将同一年度、同一计量口径的部分量与总量相除。2021年直接经济价值的年值为381.23亿元，全部生态服务价值的年值为3923.30亿元，占比为381.23÷3923.30×100%≈9.72%，约为9.7%。不能误用12146.52亿元的贴现值作为分母。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m7"
+  },
+  {
+   "id": "icbc-112",
+   "no": 112,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 1,
+   "stem": "从资料看，下列哪些因素有利于提升生态与环境价值？（   ）\n（1）降水增加；（2）河流水质提升；（3）市区绿化面积增加。",
+   "options": {
+    "A": "只有（2）和（3）",
+    "B": "只有（1）和（3）",
+    "C": "只有（1）和（2）",
+    "D": "三项都是"
+   },
+   "answer": "D",
+   "analysis": "解题要把候选因素与材料列出的生态改善表现对应起来。降水增多带来了更大的湿地蓄水量；河流水质改善体现水生态功能提升；新增绿地与造林则扩大了植被覆盖，并改善人居环境。这三类变化都与生态、环境服务能力增强相联系，因此题目列出的三项因素均符合材料。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m7"
+  },
+  {
+   "id": "icbc-113",
+   "no": 113,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 1,
+   "stem": "根据材料可知，生态与环境价值的2021年贴现值是（   ）亿元。",
+   "options": {
+    "A": "9845.23",
+    "B": "11245.85",
+    "C": "12458.98",
+    "D": "10669.51"
+   },
+   "answer": "D",
+   "analysis": "生态与环境价值是总贴现值扣除两类经济价值贴现值后的余额。总额为12146.52亿元，直接经济部分为381.23亿元，间接经济部分为1095.78亿元，计算得12146.52−381.23−1095.78=10669.51亿元。各项都应使用贴现口径，避免把总年值代入。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m7"
+  },
+  {
+   "id": "icbc-114",
+   "no": 114,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2021年该市现代农业生态服务价值中的间接经济主要由哪一项拉动？（   ）",
+   "options": {
+    "A": "文化旅游",
+    "B": "景观增值",
+    "C": "农林牧渔",
+    "D": "水力发电"
+   },
+   "answer": "A",
+   "analysis": "判断哪个分项拉动增长最多，应比较增加额，而非只比较增长率。文化旅游服务的当年价值为627.33亿元，增速为44.5%，对应增加额为627.33×44.5%÷1.445≈193.19亿元。它的当年规模与增速均高于其余候选项目，因此增加额也最大，对间接经济价值增长的贡献最突出。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m7"
+  },
+  {
+   "id": "icbc-115",
+   "no": 115,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2021年该市都市型现代农业生态服务年值较去年增加了约（   ）亿元。",
+   "options": {
+    "A": "541.69",
+    "B": "448.28",
+    "C": "695.65",
+    "D": "325.61"
+   },
+   "answer": "B",
+   "analysis": "已知现期值和同比增速，可用现期值乘以增长率、再除以1加增长率求增量。资料给出年值3923.30亿元、增速12.9%，增加额为3923.30×0.129÷1.129≈448.28亿元。直接用3923.30×12.9%会把现期值当作上年基数，导致结果偏大。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m7"
+  },
+  {
+   "id": "icbc-116",
+   "no": 116,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2022年4月的调查显示，被访问者中表示所居住的小区有分类指导员或志愿者进行桶站值守的比例是（   ）。",
+   "options": {
+    "A": "接近九成",
+    "B": "接近八成",
+    "C": "超过九成但不足十成",
+    "D": "超过八成但不足九成"
+   },
+   "answer": "C",
+   "analysis": "本题需要辨认桶站值守指导对应的调查比例。该项为91.2%，换算成成数即9.12成，处在九成与十成之间，且已经超过九成。判断区间时看91.2%与90%、100%的大小关系即可，不必用调查总人数反推人数。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m12"
+  },
+  {
+   "id": "icbc-117",
+   "no": 117,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2020年《条例》实施前调查显示，该市居民垃圾分类参与率约是（   ）。",
+   "options": {
+    "A": "73.0%",
+    "B": "60.1%",
+    "C": "99.4%",
+    "D": "98.0%"
+   },
+   "answer": "A",
+   "analysis": "前后参与率相差的是百分点，应用减法还原早期水平。2022年4月参与率为99.4%，相对2020年1月提高26.4个百分点，所以实施前为99.4%−26.4%=73.0%。材料中的98.0%是后续多次调查的水平，不能当作2020年1月的参与率。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m12"
+  },
+  {
+   "id": "icbc-119",
+   "no": 119,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2022年居民垃圾分类满意度较2020年（   ）。",
+   "options": {
+    "A": "下降34.8个百分点",
+    "B": "上升1.5个百分点",
+    "C": "上升34.8个百分点",
+    "D": "下降1.5个百分点"
+   },
+   "answer": "C",
+   "analysis": "比较两个满意度，应计算百分点之差。实施前的满意度为57.4%，实施两周年时为92.2%，后者更高，因此方向为上升。差值为92.2%−57.4%=34.8个百分点。1.5个百分点对应的是92.2%与一周年时90.7%的差，不是本题比较的时间跨度。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m12"
+  },
+  {
+   "id": "icbc-120",
+   "no": 120,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2022年4月开展的调查显示，该市居民垃圾分类满意度达到（   ）。",
+   "options": {
+    "A": "92.2%",
+    "B": "95.6%",
+    "C": "97.2%",
+    "D": "90.7%"
+   },
+   "answer": "A",
+   "analysis": "先将调查时间与满意度统计时点对应。2022年4月正值条例实施两周年，此时满意度为92.2%。90.7%属于实施一周年的水平；97.2%表示认为垃圾分类工作有好转的被访者比例，与满意度不是同一个指标。选取数值时要同时核对时间和指标名称。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m12"
+  },
+  {
+   "id": "icbc-121",
+   "no": 121,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第1空应填入（   ）。",
+   "options": {
+    "A": "skipping",
+    "B": "focusing",
+    "C": "promoting",
+    "D": "extending"
+   },
+   "answer": "A",
+   "analysis": "第一空要结合前文的好处及后文“重新考虑这种策略”来判断。文章建议尽早布置节日装饰，因此需要改变的做法是今年不布置，或拖到最后才布置。skipping表示略过、不做，与后面的拖延行为并列；其余词分别侧重关注、推动、延长，不能表达放弃装饰的意思。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m8"
+  },
+  {
+   "id": "icbc-122",
+   "no": 122,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第2空应填入（   ）。",
+   "options": {
+    "A": "ward off",
+    "B": "stir up",
+    "C": "wipe off",
+    "D": "back up"
+   },
+   "answer": "B",
+   "analysis": "空后是nostalgic feelings，前文又说节日包含快乐的回忆，因此这里需要表示唤起怀旧情绪。stir up可指激起、唤起情感，符合上下文。ward off意为抵挡，wipe off意为擦除，back up通常表示支持或备份，都不能表达节日使人回忆往昔的意思。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m8"
+  },
+  {
+   "id": "icbc-123",
+   "no": 123,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第3空应填入（   ）。",
+   "options": {
+    "A": "indifferent",
+    "B": "conservative",
+    "C": "solemn",
+    "D": "approachable"
+   },
+   "answer": "D",
+   "analysis": "and friendly提示空处应与“友好的”形成协调的正面描述。approachable形容一个人容易接近、便于交往，与装饰住宅有助于社交的语境一致。indifferent侧重不关心，conservative指保守，solemn指庄重或严肃，均不能与本段所强调的社交亲和力对应。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m8"
+  },
+  {
+   "id": "icbc-124",
+   "no": 124,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "第4空应填入（   ）。",
+   "options": {
+    "A": "where",
+    "B": "for which",
+    "C": "in that",
+    "D": "which"
+   },
+   "answer": "A",
+   "analysis": "此空考查定语从句中关系词的作用。先行词practice表示一种治疗实践，后面的从句主谓宾齐全，需要补充“在这种实践中”的情境关系。where可用于这种抽象场景，相当于in which。which不能单独充当所需的状语，for which表达的介词关系也不合适。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m8"
+  },
+  {
+   "id": "icbc-125",
+   "no": 125,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 2,
+   "stem": "第5空应填入（   ）。",
+   "options": {
+    "A": "transforming",
+    "B": "imposing",
+    "C": "engaging",
+    "D": "serving"
+   },
+   "answer": "C",
+   "analysis": "要先找到空后分句的谓语can actually boost。and连接两项研究发现：微笑能够带来快乐，参与有趣的活动也能改善情绪。后一分句需要动名词短语作主语，engaging in fun activities意为参加娱乐活动，其中engage in是常用搭配。此处engaging不是表示迷人的形容词。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m8"
+  },
+  {
+   "id": "icbc-126",
+   "no": 126,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第6空应填入（   ）。",
+   "options": {
+    "A": "emissions",
+    "B": "locations",
+    "C": "conditions",
+    "D": "reductions"
+   },
+   "answer": "A",
+   "analysis": "空处承接开头关于温室气体排放的讨论，指全球高水平排放若沿当前趋势持续下去，冬奥会举办地会受到威胁。emissions表示排放物或排放量，与high及前文的温室气体主题吻合。locations、conditions分别指地点和条件，reductions表示减少，均不能准确指代这里持续的高排放。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m9"
+  },
+  {
+   "id": "icbc-127",
+   "no": 127,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第7空应填入（   ）。",
+   "options": {
+    "A": "misleading",
+    "B": "inconvenient",
+    "C": "unreliable",
+    "D": "infallible"
+   },
+   "answer": "C",
+   "analysis": "破折号后的解释是决定答案的依据：降雪条件和运动员安全无法得到满足。因此该词应表示举办冬奥会的条件不够可靠，unreliable符合含义。misleading强调使人误解，inconvenient强调不便利；infallible意为不会出错，与不满足举办条件的描述方向相反。\n故正确答案为 C。",
+   "figs": [],
+   "material": "icbc-m9"
+  },
+  {
+   "id": "icbc-128",
+   "no": 128,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第8空应填入（   ）。",
+   "options": {
+    "A": "cover",
+    "B": "follow",
+    "C": "meet",
+    "D": "cut"
+   },
+   "answer": "D",
+   "analysis": "本段讨论通过气候行动避免不利后果，空前drastically也要求一个表示大幅减排的动词。cut可直接与emissions搭配，意为削减排放。cover表示覆盖，follow表示遵循，meet表示满足或达到，放在这里均无法表达各国共同降低排放的承诺。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m9"
+  },
+  {
+   "id": "icbc-129",
+   "no": 129,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第9空应填入（   ）。",
+   "options": {
+    "A": "criterion",
+    "B": "effect",
+    "C": "necessity",
+    "D": "competition"
+   },
+   "answer": "B",
+   "analysis": "空后的climate change has on their sports是修饰名词的定语从句，可还原为气候变化对体育运动产生某种作用。have an effect on表示对……有影响，因此effect准确概括了教练和运动员已经观察到的变化。criterion、necessity、competition分别表示标准、必要性、竞争，与这一结构的语义不合。\n故正确答案为 B。",
+   "figs": [],
+   "material": "icbc-m9"
+  },
+  {
+   "id": "icbc-130",
+   "no": 130,
+   "module": "英语",
+   "type": "英语",
+   "point": "完形填空",
+   "difficulty": 1,
+   "stem": "第10空应填入（   ）。",
+   "options": {
+    "A": "explicitly",
+    "B": "gradually",
+    "C": "immediately",
+    "D": "regularly"
+   },
+   "answer": "D",
+   "analysis": "本句将赛事现在的举办情况与过去作比较，or uninterrupted提示这里关注的是赛事能否按惯例持续举行。regularly表示定期地、有规律地，能说明某些比赛已不能像从前那样正常举办。explicitly、gradually、immediately分别强调明确、渐进和立即，不能概括比赛频次受到气温影响的含义。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m9"
+  },
+  {
+   "id": "icbc-131",
+   "no": 131,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What can we learn from the first two paragraphs?",
+   "options": {
+    "A": "California is the first American state to adopt the use of cryptocurrency.",
+    "B": "State agencies have been called on to sign an executive order about digital monies.",
+    "C": "Governor Newsom is an untiring advocate of digital currencies.",
+    "D": "Regulations of cryptocurrencies will be launched in the future."
+   },
+   "answer": "D",
+   "analysis": "前两段的重点是加州开始研究加密货币监管，而不是已经率先使用这种货币。州长签署行政命令，要求州机构考虑新规，说明后续将推进监管工作，D承接了这一方向。A把研究监管换成率先采用；B把签署命令的主体换成州机构；C所说的不懈倡导也超出了材料。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m10"
+  },
+  {
+   "id": "icbc-132",
+   "no": 132,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following statements is true according to the fourth paragraph?",
+   "options": {
+    "A": "Biden ordered national action to consider regulation of cryptocurrencies.",
+    "B": "Biden urged the Federal Reserve to explore its own digital currency.",
+    "C": "Biden directed the U.S. central bank to consider regulations for its currency.",
+    "D": "Biden directed federal agencies to carry out regulatory measures for cryptocurrencies."
+   },
+   "answer": "A",
+   "analysis": "这道题对应第四段。该段先说总统下令在全国层面采取类似行动，再说命令要求联邦机构考虑针对加密货币的监管措施，A与这两句一致。B最容易误选：原文说的是敦促美联储研究是否应该创建自己的数字货币，重点在whether，即要不要做还没有定论，B去掉这层意思，说成探索它自己的数字货币，不够准确。C把考虑监管的任务安到了中央银行头上，原文承担这项任务的是联邦机构。D把consider换成carry out，从考虑变成了实施，程度过重。\n故正确答案为 A。",
+   "figs": [],
+   "material": "icbc-m10"
+  },
+  {
+   "id": "icbc-134",
+   "no": 134,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What does Dee Dee Myers mean by “an explosive creator”?",
+   "options": {
+    "A": "The cryptocurrency industry is still under development.",
+    "B": "New companies rely hugely on the blockchain technologies.",
+    "C": "The blockchain technologies may pose threats to the industry in the future.",
+    "D": "Blockchain technologies will bring numerous job openings and opportunities for new companies."
+   },
+   "answer": "D",
+   "analysis": "理解比喻要看它直接修饰的内容。an explosive creator后面紧接新公司和就业岗位，因此这里的爆发式创造是说相关技术能催生大量企业和工作机会。D完整表达了这种经济潜力；A只谈行业阶段，B转向企业的依赖程度，C则改变为威胁，均未抓住所指。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m10"
+  },
+  {
+   "id": "icbc-135",
+   "no": 135,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What’s Warren Buffett’s take on cryptocurrencies?",
+   "options": {
+    "A": "He has invested in, traded and used cryptocurrencies.",
+    "B": "He is the reason why the bitcoin rate rises and falls sharply.",
+    "C": "He is looking forward to the future of bitcoin.",
+    "D": "He will never take part in the cryptocurrency industry."
+   },
+   "answer": "D",
+   "analysis": "人物态度可从报价与资产规模之间的强烈反差判断。巴菲特表示，即使只需25美元，也不愿买下全世界的比特币，这一夸张表态传达了强烈拒绝投资的倾向。A没有其交易经历的依据，B擅自添加价格波动的原因，C又将否定态度说成看好；D表达了拒绝参与的方向。\n故正确答案为 D。",
+   "figs": [],
+   "material": "icbc-m10"
+  },
+  {
+   "id": "icbc-141",
+   "no": 141,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "在实体对象进行持久化时，DO 需要转换成（   ）对象。",
+   "options": {
+    "A": "DTO",
+    "B": "PO",
+    "C": "JSON",
+    "D": "VO"
+   },
+   "answer": "B",
+   "analysis": "本题考查分层设计中对象职责的区分。DO代表业务领域中的实体，写入数据库时需要映射为面向存储结构的PO，由其承载持久化字段。DTO主要承担层间或进程间的数据传递，VO用于组织展示数据，JSON则是一种数据表示格式，均不对应这里所问的持久化对象。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-142",
+   "no": 142,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 2,
+   "stem": "区块链共识机制根据容错机制可分为拜占庭容错BFT 和非拜占庭CFT 容错，CFT 可对节点宕机、网络故障进行容错，BFT 除支持CFT 容错外，还支持欺诈、恶意攻击容错，下面共识算法属于CFT 容错的是（   ）。",
+   "options": {
+    "A": "领导者共识RAFT",
+    "B": "HotStuff 流水线共识",
+    "C": "工作量证明POW",
+    "D": "权益证明POS 共识"
+   },
+   "answer": "A",
+   "analysis": "区分点是算法是否把节点主动发送错误信息纳入故障模型。Raft依赖领导者选举与日志复制，能处理节点崩溃及一定网络故障，但默认节点不会任意作恶，属于CFT。HotStuff面向拜占庭故障；PoW、PoS用于开放参与场景，也需要应对恶意参与者，不能归为这里只处理崩溃故障的机制。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-144",
+   "no": 144,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "以下不属于TCP 拥塞控制常用算法的是（   ）。",
+   "options": {
+    "A": "慢启动算法",
+    "B": "自定义超时算法",
+    "C": "拥塞避免算法",
+    "D": "快速恢复算法"
+   },
+   "answer": "B",
+   "analysis": "本题考查TCP经典拥塞控制机制的名称。慢启动用于逐步探测可用容量，拥塞避免控制拥塞窗口的增长，快速恢复则在特定丢包反馈后调整并恢复发送，此外还有快速重传。超时重传确实会影响拥塞处理，但“自定义超时算法”不是这些常用机制的规范名称。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-145",
+   "no": 145,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 2,
+   "stem": "表test(a int,b int,c int)涉及以下2 条sql：\nselect * from test where a=1 and b=1 and c=1;\nselect * from test where b=1 and c>1;\n如果只建立一个索引，最有效的索引是（   ）。",
+   "options": {
+    "A": "index(b,a)",
+    "B": "index(b,c,a)",
+    "C": "index(a,b,c)",
+    "D": "index(a,b)"
+   },
+   "answer": "B",
+   "analysis": "设计一个复合索引兼顾两条查询，关键是最左前缀及范围条件的位置。把b放在最前，两条查询都能使用其等值条件；c接在其后，可让第二条查询按c>1继续定位范围；a放在末尾，第一条查询仍能使用全部等值条件。以a开头的索引不利于第二条查询，(b,a)又缺少c。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-147",
+   "no": 147,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "容器技术常常被用于运行“无状态类应用”，下列属于“无状态类应用”的是（   ）。",
+   "options": {
+    "A": "分布式缓存Redis",
+    "B": "消息队列kafka",
+    "C": "Web 网页",
+    "D": "MySQL 数据库"
+   },
+   "answer": "C",
+   "analysis": "无状态应用的关键是处理请求时，不依赖当前实例必须保留的业务数据或会话状态。静态网页或把状态放在外部存储的Web服务，可以由任意副本承接请求，也便于替换容器。Redis保存缓存数据，Kafka保存消息及相关状态，MySQL保存数据库内容，均具有需要管理的状态。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-148",
+   "no": 148,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 2,
+   "stem": "联邦学习旨在建立一个基于分布数据集的机器学习模型，是一种多个参与方在各自原始数据不出域前提下，完成一项机器学习建模任务的方式。联邦学习通过密码学等技术，增强隐私保护能力，但也面临性能方面的挑战，以下描述中，（   ）不是联邦学习的性能优化方向。",
+   "options": {
+    "A": "算法流程优化",
+    "B": "降低训练数据规模",
+    "C": "通信量压缩",
+    "D": "密文计算加速"
+   },
+   "answer": "B",
+   "analysis": "联邦学习的性能优化通常着眼于减少建模过程中的额外开销。优化算法流程可减少计算或迭代成本，压缩通信可减轻传输负担，加速密文计算可降低隐私保护带来的运算成本。单纯缩小训练数据规模改变了学习任务的输入，还可能损害模型质量，不属于这里在既定数据任务下优化执行过程的方向。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-149",
+   "no": 149,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 2,
+   "stem": "下面情况中会导致持久区jvm 堆内存溢出的是（   ）。",
+   "options": {
+    "A": "使用CGLib 技术直接操作字节码运行，生成大量的动态类",
+    "B": "循环上万次的字符串处理",
+    "C": "不断创建对象",
+    "D": "在一段代码内申请上百M 或上G 的内存"
+   },
+   "answer": "A",
+   "analysis": "本题要区分类元数据区域与普通对象堆。在采用永久代的较早HotSpot实现中，大量动态生成的类若持续累积且无法卸载，可能耗尽永久代，CGLib生成大量类符合这一情形。字符串处理、创建普通对象和申请大块对象内存，主要涉及对象堆。JDK8以后永久代被移除，相关类元数据由元空间承载。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-150",
+   "no": 150,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "下列二叉树中，（   ）可用于实现符号不等长高效编码。",
+   "options": {
+    "A": "次优查找树",
+    "B": "最优二叉树",
+    "C": "二叉排序树",
+    "D": "二叉平衡树"
+   },
+   "answer": "B",
+   "analysis": "不等长编码要让高频符号使用较短码字，从而降低平均编码长度。哈夫曼树通过反复合并权值最小的两个节点，使带权路径长度最小，因此又称最优二叉树。以根到叶子的路径生成码字，能够形成无前缀歧义的编码。查找树及平衡查找树着重提高检索效率，不直接优化这种编码长度。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-152",
+   "no": 152,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "如下安全设计中，不可以用于实现身份鉴别的是（   ）。",
+   "options": {
+    "A": "PKI 技术",
+    "B": "口令技术",
+    "C": "生物识别技术",
+    "D": "访问控制技术"
+   },
+   "answer": "D",
+   "analysis": "身份鉴别解决的是确认访问者是谁，访问控制解决的是确认后允许做什么。PKI可利用证书和私钥验证身份，口令通过秘密信息验证，生物识别通过个体特征验证。访问控制则依据身份及权限规则决定能否访问某项资源，它本身不承担证明访问者身份的功能。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-153",
+   "no": 153,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "下列物联网通信技术中，属于中远距离通信技术的是（   ）。",
+   "options": {
+    "A": "NFC",
+    "B": "NB-IOT",
+    "C": "WIFI",
+    "D": "Zigbee"
+   },
+   "answer": "B",
+   "analysis": "本题按典型覆盖范围区分物联网无线通信技术。NB-IoT面向低功耗广域连接，依托蜂窝网络提供较大范围的覆盖，属于中远距离通信。NFC用于极近距离交互，Wi-Fi通常用于局域网络，Zigbee常用于短距离、低功耗组网，后三者均不属于这里的广域通信选项。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-155",
+   "no": 155,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 2,
+   "stem": "T(n)表示当输入规模为n 的算法效率，以下算法效率最优的是（   ）。",
+   "options": {
+    "A": "T(n)=2n^2",
+    "B": "T(n)=T(n-1)+1，T(1)=1",
+    "C": "T(n)=T(n/2)+1，T(1)=1",
+    "D": "T(n)=3n·log_2 n"
+   },
+   "answer": "C",
+   "analysis": "比较算法效率应关注输入规模增大时的数量级。B每次将规模减1，共需约n次，故为线性阶；C每次将规模减半，约经过log₂n次即可到达1，故为对数阶。A、D分别是平方阶和nlog₂n阶。对较大规模，log₂n的增长慢于n、nlog₂n和n²，因此C效率最高。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-156",
+   "no": 156,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 2,
+   "stem": "SAGA 模型与TCC 模型是两种较为常见的分布式事务模型，以下关于这两种模型的描述中，错误的是（   ）。",
+   "options": {
+    "A": "SAGA 模型中每个子事务都需要一个补偿事务",
+    "B": "TCC 模型的confirm 阶段主要工作是业务预检查与执行业务操作提交",
+    "C": "TCC 模型的try 阶段主要工作是业务预检查和资源预留",
+    "D": "SAGA 模型业务提交后，数据立即对外可见，无法保证并发场景的隔离性"
+   },
+   "answer": "B",
+   "analysis": "本题考查分布式事务的阶段职责，关键是区分预留资源与确认提交。TCC先在Try阶段检查业务约束并冻结所需资源；参与方均准备成功后，Confirm利用预留资源完成操作，不再承担前置业务检查；失败时则由Cancel解除预留。因此B将前置检查归入Confirm，混淆了阶段职责。SAGA通过本地事务及反向补偿维持最终一致性，通常不提供跨步骤的隔离保障。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-158",
+   "no": 158,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "在棋盘覆盖问题中，对于2^k×2^k 的特殊棋盘（有一个特殊方块），所需的L 型骨牌的个数是（   ）。",
+   "options": {
+    "A": "(4^k-1)/3",
+    "B": "2^k",
+    "C": "2^k/3",
+    "D": "4^k"
+   },
+   "answer": "A",
+   "analysis": "本题考查棋盘覆盖中的面积计数，直接计算待覆盖的格子数即可。棋盘边长为2^k，总格数为(2^k)^2=4^k；扣除不参与覆盖的特殊方块，还剩4^k−1格。每块L型骨牌恰占3格，完整覆盖时各骨牌互不重叠，因此所需骨牌数为(4^k−1)/3。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-159",
+   "no": 159,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "Java 中设有定义：int a[]={4,2,-7,5,1,6,3}；则a[a[4]]的值为（   ）。",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "-7",
+    "D": "2"
+   },
+   "answer": "D",
+   "analysis": "本题考查数组的位置标记及嵌套访问的求值顺序。Java用0标记首个元素的位置，因此下标4对应第五个元素，其值为1。先求内部表达式，得到a[4]=1；再把这个1用作外层访问的位置，读取a[1]，结果为2。注意外层读取的是下标为1的元素，不能把内部求出的下标值当作最终结果。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "icbc-160",
+   "no": 160,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "计算机的三类总线中，不包括（   ）。",
+   "options": {
+    "A": "地址总线",
+    "B": "传输总线",
+    "C": "控制总线",
+    "D": "数据总线"
+   },
+   "answer": "B",
+   "analysis": "本题考查系统总线按传送信息性质进行的分类。地址总线负责指出要访问的存储单元或设备位置，数据总线承载处理器与其他部件交换的数据，控制总线传送读写命令、中断请求等控制信号。A、C、D分别属于这三种类别，而“传输”描述的是总线的用途，B并非该分类中的规范名称。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  }
+ ],
+ "count": 141,
+ "updatedAt": "2026-12-11"
+}
