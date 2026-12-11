@@ -17,7 +17,13 @@
    "slug": "avic",
    "short": "航空工业",
    "title": "航空工业笔试题",
-   "count": 77
+   "count": 75
+  },
+  {
+   "slug": "bocom",
+   "short": "交通银行",
+   "title": "交通银行笔试题",
+   "count": 91
   },
   {
    "slug": "casc",
@@ -86,16 +92,34 @@
    "count": 69
   },
   {
+   "slug": "chinalco",
+   "short": "中国铝业",
+   "title": "中国铝业笔试题",
+   "count": 66
+  },
+  {
    "slug": "chinamobile",
    "short": "中国移动",
    "title": "中国移动笔试题",
    "count": 88
   },
   {
+   "slug": "chinapost",
+   "short": "中国邮政",
+   "title": "中国邮政笔试题",
+   "count": 86
+  },
+  {
    "slug": "chng",
    "short": "中国华能",
    "title": "中国华能笔试题",
    "count": 69
+  },
+  {
+   "slug": "cmhk",
+   "short": "招商局",
+   "title": "招商局笔试题",
+   "count": 50
   },
   {
    "slug": "cnaf",
@@ -158,10 +182,28 @@
    "count": 69
   },
   {
+   "slug": "ctg",
+   "short": "三峡集团",
+   "title": "三峡集团笔试题",
+   "count": 67
+  },
+  {
+   "slug": "hxb",
+   "short": "华夏银行",
+   "title": "华夏银行笔试题",
+   "count": 104
+  },
+  {
    "slug": "icbc",
    "short": "工商银行",
    "title": "工商银行笔试题",
    "count": 141
+  },
+  {
+   "slug": "ln-tobacco",
+   "short": "辽宁烟草",
+   "title": "辽宁烟草笔试题",
+   "count": 46
   },
   {
    "slug": "minmetals",
@@ -182,6 +224,12 @@
    "count": 92
   },
   {
+   "slug": "pipechina",
+   "short": "国家管网",
+   "title": "国家管网笔试题",
+   "count": 94
+  },
+  {
    "slug": "psbc",
    "short": "邮储银行",
    "title": "邮储银行笔试题",
@@ -192,6 +240,12 @@
    "short": "中国融通",
    "title": "中国融通笔试题",
    "count": 72
+  },
+  {
+   "slug": "sdic",
+   "short": "国投集团",
+   "title": "国投集团笔试题",
+   "count": 95
   },
   {
    "slug": "sinochem",
@@ -210,6 +264,12 @@
    "short": "国机集团",
    "title": "国机集团笔试题",
    "count": 53
+  },
+  {
+   "slug": "spic",
+   "short": "国家电投",
+   "title": "国家电投笔试题",
+   "count": 54
   }
  ]
 }
