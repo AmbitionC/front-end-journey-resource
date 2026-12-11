@@ -8553,7 +8553,7 @@
     },
     {
       "key": "frontier-anthropic-multi-agent-governance",
-      "label": "管一群 AI，规矩比钱好使",
+      "label": "一群 AI 共用一个接口，把额度抢光了",
       "filePath": "frontier",
       "action": "create",
       "batch": "frontier-daily-20261211",
