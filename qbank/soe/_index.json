@@ -2,10 +2,82 @@
  "track": "soe",
  "papers": [
   {
+   "slug": "abc",
+   "short": "农业银行",
+   "title": "农业银行笔试题",
+   "count": 108
+  },
+  {
+   "slug": "cccc",
+   "short": "中国交建",
+   "title": "中国交建笔试题",
+   "count": 29
+  },
+  {
+   "slug": "ceair",
+   "short": "东方航空",
+   "title": "东方航空笔试题",
+   "count": 70
+  },
+  {
+   "slug": "chd",
+   "short": "中国华电",
+   "title": "中国华电笔试题",
+   "count": 69
+  },
+  {
+   "slug": "chng",
+   "short": "中国华能",
+   "title": "中国华能笔试题",
+   "count": 69
+  },
+  {
+   "slug": "coamc",
+   "short": "东方资产",
+   "title": "东方资产笔试题",
+   "count": 53
+  },
+  {
    "slug": "csair",
    "short": "南方航空",
    "title": "南方航空笔试题",
    "count": 114
+  },
+  {
+   "slug": "csgc",
+   "short": "兵器装备",
+   "title": "兵器装备笔试题",
+   "count": 69
+  },
+  {
+   "slug": "minmetals",
+   "short": "中国五矿",
+   "title": "中国五矿笔试题",
+   "count": 70
+  },
+  {
+   "slug": "norinco",
+   "short": "兵器工业",
+   "title": "兵器工业笔试题",
+   "count": 70
+  },
+  {
+   "slug": "picc",
+   "short": "中国人保",
+   "title": "中国人保笔试题",
+   "count": 92
+  },
+  {
+   "slug": "sinochem",
+   "short": "中国中化",
+   "title": "中国中化笔试题",
+   "count": 52
+  },
+  {
+   "slug": "sinograin",
+   "short": "中储粮",
+   "title": "中储粮笔试题",
+   "count": 33
   }
  ]
 }
