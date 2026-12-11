@@ -321,5 +321,13 @@
   "track": "civil",
   "collection": "千题册",
   "title": "逻辑填空千题册"
+ },
+ {
+  "company": "判断推理千题册",
+  "short": "判断推理",
+  "slug": "pdtl",
+  "track": "civil",
+  "collection": "千题册",
+  "title": "判断推理千题册"
  }
 ]
