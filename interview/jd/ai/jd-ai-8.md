@@ -57,16 +57,16 @@
 <details data-knowledge-key="agent-intent-clarification"><summary>（19）如何提升模型的意图识别能力？</summary></details>
 <p>先统一标签边界并清理冲突标注，再按错误切片补充相邻类、低频表达、否定和上下文样本，判断问题出在数据、上下文还是模型。验证时同时看每类指标、macro-F1、样本数及范围外误接与误拒，不能只看总体准确率。训练策略和阈值在验证集选择，冻结后再用独立测试集验证收益。</p>
 
-<details data-knowledge-key="agent-intent-clarification"><summary>（20）意图分类模型应如何选型和训练？</summary></details>
+<details data-knowledge-key="agent-intent-clarification"><summary>（20）用什么模型、什么方式训练的意图分类模型？</summary></details>
 <p>原文只列出了追问，没有披露实际采用的模型或训练配置。一种可验证的方案是将标注请求接入预训练编码器和分类头做监督微调，并固定标签映射、推理上下文与会话去重切分。应在相同数据协议下比较质量、时延和成本，再用真实配置与实验记录说明项目选型。</p>
 
-<details data-knowledge-key="agent-intent-clarification"><summary>（21）如何定义意图标签并统计意图数量？</summary></details>
+<details data-knowledge-key="agent-intent-clarification"><summary>（21）一共定义了多少个意图？</summary></details>
 <p>原文没有给出意图数量，不能补造项目数字。数量应来自固定版本的标签表，并说明统计的是叶子业务意图，还是连父级和兜底状态一起计算。按可区分的业务行动及边界拆分类别，日期和订单号等参数放入槽位，同时区分范围外、信息不足与解析失败。</p>
 
-<details data-knowledge-key="agent-intent-clarification"><summary>（22）意图识别输出怎样与路由合同对齐？</summary></details>
+<details data-knowledge-key="agent-intent-clarification"><summary>（22）意图识别模型的输出格式是什么？</summary></details>
 <p>输出应遵守明确的机器合同，例如版本化的结构对象包含稳定 intentId，槽位按业务另行定义。分类器通过固定索引映射得到标签，生成式模型在支持时采用结构约束，并由应用端验证完整响应、Schema 和槽位。Schema 合法只证明结构合规，路由前仍需检查意图语义和授权。</p>
 
-<details data-knowledge-key="agent-intent-clarification"><summary>（23）怎样处理意图标签名称不标准、多字少字？</summary></details>
+<details data-knowledge-key="agent-intent-clarification"><summary>（23）会不会出现意图名称输出不标准、多字少字的情况？</summary></details>
 <p>自由文本生成可能把同一意图写成不同名称，直接按名称路由容易失败。用固定枚举 intentId 作为机器标签，展示名称由业务字典提供，并同步版本化标签表、模型索引和路由映射。未知标签或错误版本应拒绝并受控降级，不要用编辑距离把它自动猜成有副作用的动作。</p>
 
 <details data-binding-status="pending_semantic_verification"><summary>（24）最长公共前缀</summary><p>关联知识点待核实。</p></details>
