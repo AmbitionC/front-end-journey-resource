@@ -84,6 +84,53 @@ function nextStep(
 
 构造带有期望路由、必填槽位、风险等级和允许澄清问题的用例集。分别度量：路由准确率、槽位完整率、无谓澄清率、澄清后成功率、错误执行率、确认绕过率和用户放弃率。SDK 的测试工具支持用固定模型步骤检查编排、工具、handoff、guardrail 和重试等应用拥有的行为；模型本身仍应在代表性样本上单独评测。[Testing 文档](https://openai.github.io/openai-agents-python/testing/)对此边界有明确说明。
 
+## 把分类训练、长尾评测与标签合同接起来
+
+### 先定义意图，再决定怎样训练
+
+意图数来自某一版本的业务标签表，不由模型参数量决定。先为每类写出定义、正反例、相邻类别边界和对应的下一步：例如“查询退款进度”与“发起退款”虽然都含“退款”，但动作和授权不同，应能区分；日期、订单号等变化通常放入槽位，不为每个值新建意图。统计时说明是在数叶子业务意图，还是连父级分类、兜底状态也一起数，并给出标签版本，不能脱离真实配置报一个数量。
+
+单标签任务要求一次输入对应一个互斥意图；多意图请求按下一节拆解。还要区分“属于已支持类别但信息不够”和“根本不在支持范围”：前者澄清，后者进入范围外处理。不能让一个含混的 `other` 同时承担未知业务、缺槽和解析失败三种含义。
+
+一种可验证的监督训练方案是：按标签规范标注真实请求，固定推理时能看到的历史上下文；将输入编码后接分类头，用输入与标签对微调预训练编码器。Hugging Face 的[文本分类教程](https://huggingface.co/docs/transformers/tasks/sequence_classification)演示了序列分类模型及 `label2id` / `id2label` 映射，示例任务是情感分类，迁移到意图分类仍需自己的标签与评测。先按会话、近重复表达及业务时间划分训练、验证、测试集合，再在训练部分拟合；验证集选模型和阈值，冻结后用测试集验收，避免同一会话的改写同时出现在训练和测试中。
+
+提升能力应从错误切片开始：是标注冲突、相邻类混淆、低频表达不足，还是输入上下文被截断？补标、清洗或训练策略每次只改变可解释的因素，并在同一验收集比较；不能从“换了模型”直接推断收益。模型结构比较见[文本分类模型选型](../../data/analysis/text-classification-model-selection.md)，采样和阈值边界见[不平衡分类评估](../../data/analysis/imbalanced-classification-evaluation.md)。以上是工程方案示例，不代表任何面试项目实际用了某个模型、训练方式或意图数。
+
+### 总体准确率之外，单独看长尾与范围外
+
+高频类别可能掩盖低频意图的失败。每类报告 Precision、Recall、F1 和样本数，再看 macro-F1：它对各类 F1 作等权平均，而 weighted-F1 按各类真实样本数加权；二者回答不同问题，也都不能替代逐类检查。[scikit-learn 指标文档](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html)说明了这些汇总口径。固定标签列表并披露零样本、零分母的处理约定，避免某次测试没出现尾类就把它从报告中悄悄删掉。
+
+| 单独保留的切片 | 要检验的问题 |
+|---|---|
+| 低频类、相邻易混类 | 每类有多少独立样本，是否互相误分；少量样本的高分有多大不确定性 |
+| 否定、口语改写、上下文依赖 | “不要退款”和“退款到哪了”是否被关键词误导 |
+| 范围外请求 | 不支持的需求被误接到业务意图的比例，以及已支持请求被误拒的比例 |
+
+范围外检测不是闭集分类准确率的另一种叫法。[CLINC 的原始研究](https://aclanthology.org/D19-1131/)专门加入不属于已支持意图的查询，发现域内分类表现好仍可能难以识别范围外输入；它不能证明本业务已经具备拒识能力。阈值应在含这些切片的验证集上选择，再在冻结测试集检查；训练重采样只处理训练部分，线上分布与长尾专项集的结果分开报告。
+
+### 用稳定标签 ID 连接模型与路由
+
+分类器通常输出各类别分数，再由程序通过固定映射得到标签；生成式模型则可能自由生成“退款查询”“查询退款”等文字。后者即使字数只差一点，也不能直接拿去匹配工具。让机器合同只接受稳定 ID，展示名称由业务字典提供；同步版本化标签表、模型输出索引、Schema 与路由映射，防止重新排序标签后相同数字指向另一种动作。
+
+以下仅是应用端单标签合同片段，三个业务意图用于教学：
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": "intent.v1" },
+    "intentId": {
+      "type": "string",
+      "enum": ["search_orders", "export_orders", "refund_orders", "out_of_scope"]
+    }
+  },
+  "required": ["schemaVersion", "intentId"],
+  "additionalProperties": false
+}
+```
+
+JSON Schema 的 [`enum`](https://json-schema.org/understanding-json-schema/reference/enum)限定允许值集合，因此 `refund_order`、`refund_orders_now` 或额外解释文字都不能被当作合法 `intentId`。若采用生成式输出，在模型支持时使用原生结构约束，并在应用端再检查响应完整性、Schema、必填槽位和业务权限；完整方案见[结构化输出与 JSON Schema](../prompt/prompt-structured-output.md)。未知 ID 或版本应报错并受控降级，不用编辑距离自动猜成一个有副作用的动作；结构合法也仍可能分错意图，必须保留前文的澄清与授权边界。
+
 ## 一句话含多个意图时不要只取最高分
 
 “查明天的天气，并按预算推荐出行方式”包含请求集合，还可能存在结果依赖。先为每个意图保存目标、槽位、成功条件与所需权限，确认是同时要做，还是相互竞争的解释。前者拆成多个明确任务，后者需要澄清，不能混作一个分类置信度问题。
@@ -174,6 +221,7 @@ function nextStep(
 
 <!-- interview-source-history:start -->
 - [网易云全栈一面：评估闭环、异步任务与数据查询](../../../interview/netease/fullstack/netease-fullstack-1.md)
+- [京东推荐算法暑期一面：客服指标、记忆与意图识别](../../../interview/jd/ai/jd-ai-8.md)
 - [字节全栈：多智能体导购、客户端与系统评测](../../../interview/bytedance/base/bytedance-base-43.md)
 - [腾讯混元后台一面：Java 并发、限流与 Agent 工程](../../../interview/tencent/ai/tencent-ai-28.md)
 - [小红书 AI 后端一面：执行模式、Memory、意图与 RAG](../../../interview/redbook/ai/redbook-ai-8.md)
@@ -197,3 +245,7 @@ function nextStep(
 
 - [Anthropic：Routing 工作流](https://www.anthropic.com/research/building-effective-agents#workflow-routing)
 - [Python：正则表达式搜索与完整匹配](https://docs.python.org/3/library/re.html#re.fullmatch)
+- [Hugging Face Transformers：Text classification](https://huggingface.co/docs/transformers/tasks/sequence_classification)
+- [scikit-learn：classification_report](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html)
+- [Larson 等：An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction](https://aclanthology.org/D19-1131/)
+- [JSON Schema：Enumerated values](https://json-schema.org/understanding-json-schema/reference/enum)

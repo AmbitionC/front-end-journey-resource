@@ -1,5 +1,20 @@
 当知识系统同时包含文档、数据库、代码和知识图谱时，“把问题发给所有索引”会浪费延迟与 token，也可能扩大数据暴露面。Routing 的任务是在硬授权边界内，按意图、数据类型、时效和置信度选择检索路径，并明确处理 fan-out、fallback 与 abstain。
 
+## 先判断本轮是否需要外部证据
+
+路由不必总以“选哪个索引”结束，也可以明确返回“不检索”。纯粹的“你好”“谢谢，问题解决了”“再见”没有外部事实缺口，通常直接给简短回应；此时启动 Embedding、召回和重排只会增加调用与无关上下文。[Anthropic 的 Routing 实践](https://www.anthropic.com/research/building-effective-agents)支持按请求类别进入不同处理路径；把“不检索”设为分支，是这一模式在客服场景中的工程应用，需要在目标业务上验证。
+
+不能只看到招呼词就跳过整轮任务。“你好，退款政策是什么？”仍有知识问题；“谢谢，顺便查一下订单到了哪”需要经授权查询当前订单状态；“不用了”则要结合当前任务判断是否要求取消。路由应结合本轮完整语义和必要会话状态，保留每个业务子意图，不用一个社交标签覆盖它们。
+
+| 本轮需求 | 处理方式 | 要验证的边界 |
+| --- | --- | --- |
+| 只有问候或明确结束 | 直接简短回应，不查知识库 | 不编造业务事实，不暗中改变任务状态 |
+| 问候加政策、知识问题 | 回应问候，再对业务部分检索 | 保留适用范围、版本和引用 |
+| 查询订单等实时状态 | 选择获授权的业务工具 | 不能拿旧文档代替实时结果 |
+| “不用了”等含糊表达 | 结合任务状态，必要时澄清 | 不能把结束对话当作已取消外部操作 |
+
+测试集要同时覆盖纯问候、混合意图和带否定的结束表达，统计不必要检索率与漏检索率，并检查答案正确性、延迟和成本。只有路由正确且业务信息没有遗漏，绕过检索才算优化。下面的图专门展开“已经确定需要检索”的路径；直接回应不进入任何知识索引，业务工具也仍要经过自己的授权与参数校验。
+
 ## 先做硬门禁，再判断语义
 
 路由器不能决定用户有没有权限。请求先绑定 tenant、主体、数据域、地域和时间策略，得到允许访问的索引集合：
@@ -158,6 +173,7 @@ Routing 自身不能成为最慢阶段。规则和轻量分类器并行或级联
 
 ## 参考资料
 
+- [Anthropic — Building effective agents：Routing](https://www.anthropic.com/research/building-effective-agents)（2026-12-11 核验）
 - [LangChain：Retrieval 与 2-step / Agentic RAG](https://docs.langchain.com/oss/python/deepagents/retrieval)
 
 - [Microsoft GraphRAG — Query Engine](https://microsoft.github.io/graphrag/query/overview/)
@@ -167,6 +183,7 @@ Routing 自身不能成为最慢阶段。规则和轻量分类器并行或级联
 
 <!-- interview-source-history:start -->
 - [字节 AI 平台一面：Agent 评测、框架与数据结构](../../../interview/bytedance/base/bytedance-base-33.md)
+- [京东推荐算法暑期一面：客服指标、记忆与意图识别](../../../interview/jd/ai/jd-ai-8.md)
 - [字节全栈：多智能体导购、客户端与系统评测](../../../interview/bytedance/base/bytedance-base-43.md)
 - [拼多多 Agent 复活赛一面：检索权限、上下文与流式协议](../../../interview/pinduoduo/ai/pinduoduo-ai-3.md)
 - [网易云音乐全栈一面：JavaScript、排序与 RAG](../../../interview/netease/fullstack/netease-fullstack-2.md)

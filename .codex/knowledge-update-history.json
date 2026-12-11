@@ -1760,33 +1760,43 @@
       "key": "rag-routing",
       "label": "查询路由与多索引选择",
       "filePath": "llm/rag",
+      "action": "update",
+      "batch": "daily-content-20261211-b02",
+      "recordedAt": "2026-12-11",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-10-19",
-      "batch": "interview-next-three-20261020",
-      "reason": "Bounded teaching addition for selected MeituanKeeta interview question; preserve prior useful content and source scope. Pending current batch publication.",
+      "reason": "纯寒暄免检索与混合意图、实时工具路由边界。",
       "previousRecord": {
         "key": "rag-routing",
         "label": "查询路由与多索引选择",
         "filePath": "llm/rag",
-        "status": "published",
+        "status": "pending",
         "action": "updated",
         "recordedAt": "2026-10-19",
-        "batch": "interview-halfday-b-20261019",
-        "reason": "Bounded teaching fix for selected B interview questions; no publication claimed.",
+        "batch": "interview-next-three-20261020",
+        "reason": "Bounded teaching addition for selected MeituanKeeta interview question; preserve prior useful content and source scope. Pending current batch publication.",
         "previousRecord": {
           "key": "rag-routing",
           "label": "查询路由与多索引选择",
           "filePath": "llm/rag",
           "status": "published",
-          "action": "created",
-          "recordedAt": "2026-07-15",
-          "batch": "rag-production-agent-next-20-2026-07-15"
-        },
-        "publishedByCommit": "13d6caac262c173d1e92ded4dfe81f1118cad023",
-        "publishedBySyncRun": 39284087208,
-        "publishedAt": "2026-10-19T16:42:05Z",
-        "publicationEvidenceMeaning": "Actual same-commit workflow completion metadata update time; preserved exact run and merge in private delivery receipts"
+          "action": "updated",
+          "recordedAt": "2026-10-19",
+          "batch": "interview-halfday-b-20261019",
+          "reason": "Bounded teaching fix for selected B interview questions; no publication claimed.",
+          "previousRecord": {
+            "key": "rag-routing",
+            "label": "查询路由与多索引选择",
+            "filePath": "llm/rag",
+            "status": "published",
+            "action": "created",
+            "recordedAt": "2026-07-15",
+            "batch": "rag-production-agent-next-20-2026-07-15"
+          },
+          "publishedByCommit": "13d6caac262c173d1e92ded4dfe81f1118cad023",
+          "publishedBySyncRun": 39284087208,
+          "publishedAt": "2026-10-19T16:42:05Z",
+          "publicationEvidenceMeaning": "Actual same-commit workflow completion metadata update time; preserved exact run and merge in private delivery receipts"
+        }
       }
     },
     {
@@ -2829,19 +2839,29 @@
       "key": "agent-metrics",
       "label": "成功率、质量、延迟、成本与业务指标",
       "filePath": "llm/production",
+      "action": "update",
+      "batch": "daily-content-20261211-b02",
+      "recordedAt": "2026-12-11",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-plus-thirty-175-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
+      "reason": "客服幻觉与转人工分离取证、分母窗口及归因边界。",
       "previousRecord": {
         "key": "agent-metrics",
         "label": "成功率、质量、延迟、成本与业务指标",
         "filePath": "llm/production",
-        "status": "published",
-        "action": "created",
-        "recordedAt": "2026-07-16",
-        "batch": "agent-observability-security-next-20-2026-07-16"
+        "status": "pending",
+        "action": "audited",
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-plus-thirty-175-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "previousRecord": {
+          "key": "agent-metrics",
+          "label": "成功率、质量、延迟、成本与业务指标",
+          "filePath": "llm/production",
+          "status": "published",
+          "action": "created",
+          "recordedAt": "2026-07-16",
+          "batch": "agent-observability-security-next-20-2026-07-16"
+        }
       }
     },
     {
@@ -6999,42 +7019,52 @@
       "key": "agent-intent-clarification",
       "label": "意图识别、澄清反问与对话路由",
       "filePath": "llm/agent",
-      "status": "pending",
       "action": "update",
-      "recordedAt": "2026-11-20",
-      "batch": "daily-content-20261120-b03",
-      "reason": "Actual source-question processing; final independent review and same-SHA publication pending.",
+      "batch": "daily-content-20261211-b02",
+      "recordedAt": "2026-12-11",
+      "status": "pending",
+      "reason": "意图分类训练、长尾与范围外评测以及稳定标签协议。",
       "previousRecord": {
         "key": "agent-intent-clarification",
         "label": "意图识别、澄清反问与对话路由",
         "filePath": "llm/agent",
         "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "agentjourney-thirty-20261028",
-        "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+        "action": "update",
+        "recordedAt": "2026-11-20",
+        "batch": "daily-content-20261120-b03",
+        "reason": "Actual source-question processing; final independent review and same-SHA publication pending.",
         "previousRecord": {
           "key": "agent-intent-clarification",
           "label": "意图识别、澄清反问与对话路由",
           "filePath": "llm/agent",
           "status": "pending",
-          "action": "updated",
+          "action": "audited",
           "recordedAt": "2026-10-28",
-          "batch": "historical-source-bindings-20261028",
-          "reason": "Bounded teaching addition or accuracy repair required by five selected interview records; no publication claimed.",
+          "batch": "agentjourney-thirty-20261028",
+          "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
           "previousRecord": {
             "key": "agent-intent-clarification",
             "label": "意图识别、澄清反问与对话路由",
             "filePath": "llm/agent",
             "status": "pending",
-            "action": "created",
-            "recordedAt": "2026-08-29",
-            "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
-          },
-          "previousPublication": {
-            "status": "pending",
-            "batch": "interview-halfday-a-20261019",
-            "recordedAt": "2026-10-19"
+            "action": "updated",
+            "recordedAt": "2026-10-28",
+            "batch": "historical-source-bindings-20261028",
+            "reason": "Bounded teaching addition or accuracy repair required by five selected interview records; no publication claimed.",
+            "previousRecord": {
+              "key": "agent-intent-clarification",
+              "label": "意图识别、澄清反问与对话路由",
+              "filePath": "llm/agent",
+              "status": "pending",
+              "action": "created",
+              "recordedAt": "2026-08-29",
+              "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
+            },
+            "previousPublication": {
+              "status": "pending",
+              "batch": "interview-halfday-a-20261019",
+              "recordedAt": "2026-10-19"
+            }
           }
         }
       }
