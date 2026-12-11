@@ -1,0 +1,1373 @@
+{
+ "slug": "minmetals",
+ "track": "soe",
+ "company": "中国五矿集团有限公司",
+ "short": "中国五矿",
+ "title": "中国五矿笔试题",
+ "sourceLabel": "来源：汇编卷",
+ "materials": {
+  "minmetals-m0": {
+   "text": "一、根据以下资料，回答31~35题。",
+   "figs": [
+    "images/qbank/minmetals/minmetals-m0-t1.png"
+   ]
+  },
+  "minmetals-m1": {
+   "text": "二、根据以下资料，回答36~40题。",
+   "figs": [
+    "images/qbank/minmetals/minmetals-m1-f1.png",
+    "images/qbank/minmetals/minmetals-m1-f2.png"
+   ]
+  },
+  "minmetals-m2": {
+   "text": "Shoppers are spending less money on toilet paper to save money, research has shown.\nPenny-pinching UK consumers choose cheaper products from discounters such as Aldi and Lidl rather than luxury alternatives.\nThis has wiped 6% off the value of the tissue paper market in the UK. It has shrunk from £1.19bn in 2011 to £1.12bn in 2015, according to a new report from market research company Mintel. Furthermore, the future of the market looks far from rosy, with sales expected to fall further to £1.11bn in 2016.\nIn the last year alone, despite an increase in the UK population and a subsequent rise in the number of households, sales of toilet paper fell by 2%, with the average household reducing their toilet roll spend from £43 in 2014 to £41 in 2015.\nOverall, almost three in five people say they try to limit their usage of paper — including facial tissue and kitchen roll — to save money. “Strength, softness and thickness remain the leading indicators of toilet paper quality, with just a small proportion of consumers preferring more luxurious features, such as those with flower patterns or perfume,” said Mintel analyst Jack Docket. “These extra features are deemed unnecessary by the majority of shoppers, which reflects how these types of products are typically more expensive than regular toilet paper, even when on special offer.”\nWhile consumers are spending less on toilet paper, they remain fussy — in theory at least — when it comes to paper quality. Top of Britons’ toilet paper wish list is softness (57%) followed by strength (45%) and thickness (36%).\nOne in 10 buyers rank toilet roll made from recycled paper among their top considerations, highlighting how overall the environment is much less of a consideration for shoppers than product quality. In a challenge for manufacturers, 81% of paper product users said they would consider buying recycled toilet tissue if it were comparable in quality to standard paper.",
+   "figs": []
+  },
+  "minmetals-m3": {
+   "text": "While fossil fuels — coal, oil, gas — still generate roughly 85 percent of the world’s energy supply, it’s clearer than ever that the future belongs to renewable sources such as wind and solar. The move to renewables is picking up momentum around the world: They now account for more than half of new power sources going on line.\nSome growth stems from a commitment by governments and farsighted businesses to fund cleaner energy sources. But increasingly the story is about the plummeting prices of renewables, especially wind and solar. The cost of solar panels has dropped by 80 percent and the cost of wind turbines by close to one-third in the past eight years. In many parts of the world renewable energy is already a principal energy source. In Scotland, for example, wind turbines provide enough electricity to power 95 percent of homes. While the rest of the world takes the lead, notably China and Europe, the United States is also seeing a remarkable shift. In March, for the first time, wind and solar power accounted for more than 10 percent of the power generated in the US, reported the US Energy Information Administration.\nPresident Trump has underlined fossil fuels — especially coal — as the path to economic growth. In a recent speech in Iowa, he dismissed wind power as an unreliable energy source. But that message did not play well with many in Iowa, where wind turbines dot the fields and provide 36 percent of the state’s electricity generation — and where tech giants like Microsoft are being attracted by the availability of clean energy to power their data centers.\nThe question “what happens when the wind doesn’t blow or the sun doesn’t shine?” has provided a quick put-down for skeptics. But a boost in the storage capacity of batteries is making their ability to keep power flowing around the clock more likely.\nThe advance is driven in part by vehicle manufacturers, who are placing big bets on battery-powered electric vehicles. Although electric cars are still a rarity on roads now, this massive investment could change the picture rapidly in coming years.\nWhile there’s a long way to go, the trend lines for renewables are spiking. The pace of change in energy sources appears to be speeding up — perhaps just in time to have a meaningful effect in slowing climate change. What Washington does — or doesn’t do — to promote alternative energy may mean less and less at a time of a global shift in thought.",
+   "figs": []
+  }
+ },
+ "questions": [
+  {
+   "id": "minmetals-001",
+   "no": 1,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 2,
+   "stem": "文艺的审美功能就是通过独特的美学追求和意趣让人有所触动，受到感染和陶冶，这些都不是（   ）的，应该避免庸俗化地理解文艺的功能。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "显而易见",
+    "B": "急功近利",
+    "C": "立竿见影",
+    "D": "一蹴而就"
+   },
+   "answer": "C",
+   "analysis": "本题要区分“效果显现得快”和“事情完成得容易”。感染、陶冶人的心灵需要积累，不能期待马上产生效果，因此用表示迅速见效的“立竿见影”。“一蹴而就”着重说事情一下便能完成，与审美作用逐渐发生的意思不够贴合；“显而易见”谈的是是否明显，“急功近利”谈的是求利心态，均偏离语境。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-002",
+   "no": 2,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "创造力既非伟大的发明，也非弹钢琴、画画，或者穿奇装异服，而是一个左右脑（   ）的（   ）——它需要大脑在发散性思维与聚合性思维之间不断转化，从新的、旧的、被遗忘的信息中产生一个全新的最佳的结果。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "互动  结果",
+    "B": "协作  过程",
+    "C": "制衡  产物",
+    "D": "齐动  能力"
+   },
+   "answer": "B",
+   "analysis": "突破口在于创造力究竟是一种“过程”还是已经形成的“结果”。破折号后描述大脑反复切换思维方式、整合信息并最终生成成果，强调的是动态过程。左右脑在其中承担配合任务，用“协作”也合适。“制衡”强调彼此约束，“齐动”只突出一起行动，都没有准确表达协调配合的意思。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-003",
+   "no": 3,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "在过去很多年中，极端理性主义深刻地影响了整个社会。不管这个社会的变化显得多么（   ）、无序、充满矛盾，它（   ）自上而下的控制论，为了这种控制的目的，它不惜使用所有手段，包括极端的暴力。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "巨大  坚持",
+    "B": "庞杂  笃信",
+    "C": "迅速  信奉",
+    "D": "混乱  相信"
+   },
+   "answer": "B",
+   "analysis": "两空需要同时照应社会变化的复杂性和控制信念的强烈程度。第一空与“无序”“充满矛盾”并列，“庞杂”能突出复杂杂乱，单说变化巨大或迅速不能形成这样的呼应。第二空后写到为控制而不惜动用暴力，表明信念十分坚定，“笃信”比一般的“相信”更能体现这种执着。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-004",
+   "no": 4,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "读完英雄老人李文祥的报道，相信很多人会有发自肺腑的（   ），在革命战争年代出生入死，和平建设时期又这样（   ）、不求索取，这就是革命传统，这就是革命精神！\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "感动  安分守己",
+    "B": "感悟  无私奉献",
+    "C": "感叹  循规蹈矩",
+    "D": "感慨  安贫乐道"
+   },
+   "answer": "D",
+   "analysis": "先看第一空。“发自肺腑”修饰的应是由内心涌出的情绪，结尾连用两个“这就是”，赞叹意味很浓，用“感慨”最合适。“感悟”指有所领会而明白道理，不是情绪的抒发，与“发自肺腑”搭配不当，可排除B。再看第二空，它与“不求索取”并列，说的是老人和平时期对待名利的态度。“安贫乐道”指甘于清贫、坚守信念，两者意思相承；“安分守己”“循规蹈矩”只表示守规矩、不越轨，没有体现淡泊名利的精神，排除A、C。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-005",
+   "no": 5,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "人生之路总是（   ），有人平凡、有人出彩。不必（   ）别人的精彩人生，因为沿着自己的那条梦想之路不停前行，本身就已是一种幸福；也不需要特别（   ）他人，因为本无真正的弱者强者之分，只要毫不退缩地沿着沟壑万千的人生之路，艰难而执著地求索，就会谱写下另一种强者之歌。\n填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "大相径庭  艳羡  悲悯",
+    "B": "千差万别  纠结  担忧",
+    "C": "丰富多彩  嫉妒  怜惜",
+    "D": "殊途同归  向往  感怀"
+   },
+   "answer": "A",
+   "analysis": "三空分别概括人生的差异，以及面对他人成就和处境的两种态度。“有人平凡、有人出彩”说明人生道路差别很大，可用“大相径庭”。后文劝人珍惜自己的追求，不必因别人出彩而“艳羡”，也不必因别人看似弱小而“悲悯”。“纠结”偏重内心难以抉择，“担忧”侧重担心可能的困难，均不能准确对应这里的两种态度。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-006",
+   "no": 6,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "与看电影和欣赏音乐时受众被动地接受不同，阅读始终是眼睛和大脑对信息的主动摄取。如果说人脑是一台先进的高速计算机，每秒可以处理海量信息，那么人眼则是一台落后的扫描仪，二者之间速度上的落差决定了不管载体怎么变，阅读的本质不会变。哪怕你有一目十行、过目不忘的本事，你也得靠眼睛去看，靠大脑去理解和记忆。眼脑之间的这种缺一不可的配合，决定了书本这种形式是最适宜于人体生理特点的阅读方式。因此从古登堡发明西方金属活字印刷术以来，500多年过去了，书籍的基本形态没有发生什么重大变化。现在最先进的电子阅读器也是在千方百计模仿传统的纸质图书，道理就在这儿。\n这段文字意在说明（   ）。",
+   "options": {
+    "A": "阅读是人脑和眼睛对信息的主动摄取",
+    "B": "人脑与眼睛处理信息的速度落差决定了阅读的本质",
+    "C": "人体的生理特点决定了书本是最适宜人阅读的方式",
+    "D": "数字化产品不可能取代传统的纸质图书"
+   },
+   "answer": "C",
+   "analysis": "寻找主旨要抓住眼脑特点如何引出书本形式这一结论。作者先说明视觉获取信息与大脑处理信息存在速度差，再据此论证书本适合人的阅读机制，随后用书籍形态长期稳定、电子阅读器模仿纸书加以印证。C概括了论证落点；A、B停留在铺垫层面，D把适宜性扩大成绝对不能替代，超出了文字所述。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-007",
+   "no": 7,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "一般在市面上出售的转基因食品对人的健康没有威胁，因为大部分此类食品只是改变了食品的营养结构，例如提高蛋白质含量，真正从人类的利益出发开发的转基因食品对我们是有益的。当然，这只是就短期而言，如果以一百万年为思考范围，人会不会因为吃了营养结构改变的食物而引起生理结构的改变，这样的改变对人类又有怎样的意义，专家以“蝴蝶效应”为类比：纽约一只蝴蝶颤动翅膀，就有可能引起大洋彼岸的一场大风暴。恐龙的灭绝也有可能仅仅是因为它主要食物中一条基因的改变。\n文中以“蝴蝶效应”类比，意在说明（   ）。",
+   "options": {
+    "A": "转基因食品短期对人类有益，长期则会引起生理结构的改变",
+    "B": "恐龙的灭绝可从其主要食物中一条基因的改变找到相关线索",
+    "C": "初始条件下微小的变化能带动整个系统的长期的巨大的连锁反应",
+    "D": "转基因食品虽只改变了食物的某个基因，但有可能对人类产生巨大影响"
+   },
+   "answer": "D",
+   "analysis": "本题问类比在具体语境中的作用，要把“蝴蝶效应”放回前后内容理解。作者先限定短期影响，再追问极长时间内的变化，借微小起因可能带来巨大后果，提示食物基因变化对人类的远期影响仍有不确定性。D保留了这种可能性。C仅解释类比的一般原理，没有联系讨论对象；A把可能的变化说成必然，B则偏向辅助例子。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-008",
+   "no": 8,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "哈佛医学院的研究小组对2.2万余名平均年龄为57岁的美国女性进行长达10年的跟踪调查后发现，那些从事精神压力较大的工作的女性，患上心血管病的风险要比从事精神压力较小的工作的女性高出40%。人们通常认为，工作繁忙但拥有较大掌控力的女性精神压力不像那些深陷职场而又身不由己的女性那么大，但研究结果显示，两者的心血管病的风险几乎相同。长期加班，相对较低的收入，以及经常面对不确定风险因素，如果三者皆备，你就要提高警惕了。有趣的是，虽然女性显得更为职位的稳定性担忧，它却似乎并不会影响心脏病和抑郁症的风险。\n对以上文字理解正确的一项是（   ）。",
+   "options": {
+    "A": "精神压力大是导致心血管疾病的主要原因",
+    "B": "长期加班可能会增加女性患上心血管病的风险",
+    "C": "工作拥有较大掌控力的女性通常精神压力较小",
+    "D": "职位的稳定性不会增加心脏病和抑郁症的风险"
+   },
+   "answer": "B",
+   "analysis": "核对细节时要留意结论的范围和语气。材料把持续加班等列为需要警惕的工作因素，因而B使用“可能”表述风险，与材料一致。A额外认定精神压力是主要致病原因，缺少依据；C把作者引用的普遍看法当作调查结论；D删去了“似乎”这一限制，把尚不确定的观察说成确定事实。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-009",
+   "no": 9,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句填空/衔接",
+   "difficulty": 1,
+   "stem": "________________。巍峨挺秀的秦岭消没在浊雾里；田堰层叠的南塬，模糊了；美丽如锦的渭河平原也骤然变得丑陋而苍老。\n填入划横线处的句子最恰当的一句是（   ）。",
+   "options": {
+    "A": "天气阴沉了，满天是厚厚的、低低的、灰色的浊云",
+    "B": "在夕阳的辉映下，满天彩云飘动",
+    "C": "夜幕下垂，远山渐渐隐没了，田野像死一般寂静",
+    "D": "北风呼呼地叫着，枯草落叶满天飞扬，树枝都成光胳膊了"
+   },
+   "answer": "A",
+   "analysis": "首句应为后面的景物变化提供共同的天气背景。“浊雾”“模糊”“丑陋而苍老”共同营造灰暗压抑的氛围，A写低沉的云层，能自然引出山岭、田塬和平原的黯淡景象。B的明丽色彩不合基调，C转向夜色，D着重风吹落叶，都不能像阴云笼罩那样统摄后文的景物描写。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-010",
+   "no": 10,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 1,
+   "stem": "在人的大脑中，常用资源只占脑容量的十分之一，其他十分之九的脑资源一般都处于休眠状态。很多人认为，天才之所以成为天才，是因为他们的大脑资源开发得比常人多，天才是大脑极其发达、极其聪明的人。然而科学研究表明，这其实是一种误解，世界上很多天才具有极特殊的技能，而他们在其他方面的智力则表现得不如一般人。爱因斯坦的智商超过160，提出了许多人至今认为高深莫测的相对论。但同时，他又患有语言障碍和读写障碍。\n这段文字意在说明（   ）。",
+   "options": {
+    "A": "人的脑资源有待进一步开发",
+    "B": "天才的大脑资源开发得比常人多",
+    "C": "天才往往具有缺陷",
+    "D": "天才的大脑极其发达，且具有特殊技能"
+   },
+   "answer": "C",
+   "analysis": "文段重心在“然而”后的纠偏内容。前面介绍人们把天才想象成各方面都高度聪明，后面则强调某方面的杰出技能可能与其他方面的不足并存，并用人物事例说明。C概括了这一着重点。A没有回应转折后的论述，B延续了被反驳的看法，D只保留特殊技能而遗漏作者要强调的不足。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-011",
+   "no": 11,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "有288人的某单位准备分两批组织工会活动，由于工作安排变动，第一批有1/4人员须调整到第二批，此时第一批与第二批人员之比为7∶9，问原计划中第一批与第二批人数之比是多少？（   ）",
+   "options": {
+    "A": "4∶5",
+    "B": "5∶4",
+    "C": "5∶7",
+    "D": "7∶5"
+   },
+   "answer": "D",
+   "analysis": "人员调动题要把调出量同时计入两批人数的变化。设原来第一批为x人、第二批为y人，第一批转出其1/4后，两批分别为3x/4和y+x/4。于是(3x/4)÷(y+x/4)=7/9，交叉相乘得27x=28y+7x，即20x=28y，所以原人数之比x∶y=7∶5。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-012",
+   "no": 12,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 1,
+   "stem": "某班共有42名同学，喜欢读小说的有25人，喜欢读诗歌的有30人，既喜欢读小说又喜欢读诗歌的最少有多少人？（   ）",
+   "options": {
+    "A": "8",
+    "B": "9",
+    "C": "10",
+    "D": "13"
+   },
+   "answer": "D",
+   "analysis": "两类爱好人数之和超过全班人数的部分，至少要由同时具有两种爱好的同学承担。设两种都喜欢的有x人，则喜欢至少一种的有25+30−x人，不能超过42人，即55−x≤42，得到x≥13。当全班每人至少喜欢其中一种时可取等号，所以最少为13人。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-013",
+   "no": 13,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "甲、乙两个相同的杯子中分别装满了浓度为20%和30%的同种溶液，将甲杯中倒出一半溶液，用乙杯中的溶液将甲杯加满混合，然后再将甲杯中现有的溶液倒入一杯清水中且未溢出，溶液浓度变为20%，如该溶液比重与水完全相同，原甲杯中的溶液质量是这杯清水的质量的多少倍？（   ）",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "4",
+    "D": "3"
+   },
+   "answer": "C",
+   "analysis": "溶液混合与加水稀释都要保持溶质质量守恒。设装满一杯的质量为m，甲杯留下的半杯和补入的半杯分别含溶质0.1m、0.15m，混合液共含0.25m溶质。设清水质量为w，稀释后有0.25m/(m+w)=0.20，解得w=0.25m。甲杯原先也是满杯，因此所求质量比为m/w=4。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-014",
+   "no": 14,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 1,
+   "stem": "甲、乙两人同时沿环形跑道同向匀速散步，5分钟后他们第一次相遇，20分钟后第二次相遇，问他们多少分钟后第三次相遇？（   ）",
+   "options": {
+    "A": "45",
+    "B": "40",
+    "C": "35",
+    "D": "30"
+   },
+   "answer": "C",
+   "analysis": "同向匀速运动中，相邻两次相遇的时间间隔固定。第一次相遇发生在出发后5分钟，第二次发生在出发后20分钟，说明追上一整圈需要20−5=15分钟。此后再追上一圈仍需15分钟，因此第三次相遇的时刻为出发后20+15=35分钟。注意题目所问时间从最初出发算起。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-015",
+   "no": 15,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "村干部小刘负责将村委会购买的一批煤分给村中困难户，如果每个困难户分300千克煤，则缺500千克；如果给每个困难户分250千克煤，则剩余250千克。为帮助困难户，村委会购买了多少煤？（   ）",
+   "options": {
+    "A": "5500千克",
+    "B": "5000千克",
+    "C": "4500千克",
+    "D": "4000千克"
+   },
+   "answer": "D",
+   "analysis": "盈亏问题可先利用两种分配方案求户数。每户从300千克减到250千克，节省50千克，总量则从缺500千克变为余250千克，相当于节省750千克。因此困难户数为750÷50=15户，煤的总量为250×15+250=4000千克。也可用300×15−500复核，结果一致。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-016",
+   "no": 16,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "工程问题",
+   "difficulty": 2,
+   "stem": "一项工程，如果小王先单独干6天后，小刘接着单独干9天可完成总任务量的2/5；如果小王单独干9天后，小刘接着单独干6天可完成总任务量的7/20。则小王和小刘一起完成这项工作需要多少天？（   ）",
+   "options": {
+    "A": "15",
+    "B": "20",
+    "C": "24",
+    "D": "28"
+   },
+   "answer": "B",
+   "analysis": "本题可将两种工作方案相加，直接求合作效率。把工程总量设为1，小王、小刘每天分别完成a、b，则6a+9b=2/5，9a+6b=7/20。两式相加得15(a+b)=3/4，故合作日效率a+b=1/20。完成全部工程需要1÷(1/20)=20天，无须分别求出两人的效率。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-017",
+   "no": 17,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "某单位原拥有中级及以上职称的职工占职工总数的62.5%。现又有2名职工评上中级职称，之后该单位拥有中级及以上职称的人数占总人数的7/11。则该单位原来有多少名职称在中级以下的职工？（   ）",
+   "options": {
+    "A": "68",
+    "B": "66",
+    "C": "62",
+    "D": "60"
+   },
+   "answer": "B",
+   "analysis": "职称比例变化的关键是单位总人数保持不变。设总人数为N，原中级及以上比例62.5%=5/8，新比例为7/11，增加的2人对应比例差7/11−5/8=1/88，故N=2×88=176。原来中级以下人员占1−5/8=3/8，所以人数为176×3/8=66。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-018",
+   "no": 18,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 2,
+   "stem": "某次专业技能大赛有来自A科室的4名职工和来自B 科室的2名职工参加，结果有3人获奖且每人的成绩均不相同。如果获奖者中最多只有1人来自B 科室，那么获奖者的名单和名次顺序有多少种不同的可能性？（   ）",
+   "options": {
+    "A": "48",
+    "B": "72",
+    "C": "96",
+    "D": "120"
+   },
+   "answer": "C",
+   "analysis": "获奖名单和名次都要计算，应先分类选人再安排顺序。若获奖者全部来自A科室，有C(4,3)×3!=24种；若恰有一人来自B科室，有C(4,2)×C(2,1)×3!=72种。“最多一人”恰好包含这两类，且两类不会重叠，因此总数为24+72=96种。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-019",
+   "no": 19,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 2,
+   "stem": "某商店新进一批套装，整套套装成本价为250元。套装中，因衣、裤做工不同，特分别按照10%和20%的利润定价。若顾客直接购买一整套套装，则打九折销售，此时商店的利润为11元，则裤子的成本价为多少元？（   ）",
+   "options": {
+    "A": "50",
+    "B": "100",
+    "C": "150",
+    "D": "200"
+   },
+   "answer": "C",
+   "analysis": "先从折后收入还原标价，再利用两种利润率之差求裤子成本。整套实际售价为250+11=261元，未打折标价为261÷0.9=290元。若衣裤都按10%加价，标价应为250×1.1=275元；实际多出的15元来自裤子额外的10%加价。因此裤子成本为15÷0.1=150元。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-020",
+   "no": 20,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 3,
+   "stem": "某次歌手大赛，3名歌手共需进行3场比赛，每场比赛均分出不同名次，一、二、三名得分分别为5、3、2分，已知某名歌手前两场均为第一名，若最终三人总得分各不相同，则在得分最少的歌手得分最多及得分最多的歌手得分最少的情况下，第二名歌手可得多少分？（   ）",
+   "options": {
+    "A": "8",
+    "B": "10",
+    "C": "12",
+    "D": "14"
+   },
+   "answer": "B",
+   "analysis": "先用总分和已获名次建立上下界。三场总分为3×(5+3+2)=30，连获两场第一的歌手至少得5+5+2=12分，因此最高分最少为12。此时其余两人合计18分，且分数不同，最低分至多8分。安排三位歌手的得分序列为(5,5,2)、(3,2,5)、(2,3,3)，每场名次均合法，总分恰为12、10、8，同时达到两个目标，第二名为10分。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-021",
+   "no": 21,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多级数列",
+   "difficulty": 1,
+   "stem": "13，26，39，52，（   ）",
+   "options": {
+    "A": "55",
+    "B": "65",
+    "C": "75",
+    "D": "85"
+   },
+   "answer": "B",
+   "analysis": "观察相邻数字的变化，可用作差检验是否等距增长。26−13、39−26和52−39都等于13，因此这个数列每次增加同一个数。下一项仍在52的基础上加13，得到65。换一种看法，各项依次是13的1、2、3、4倍，接下来应为13的5倍。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-022",
+   "no": 22,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 2,
+   "stem": "3，2，6，5，12，8，（   ）",
+   "options": {
+    "A": "12",
+    "B": "18",
+    "C": "24",
+    "D": "30"
+   },
+   "answer": "C",
+   "analysis": "数值大小交替变化时，可以把奇数位置和偶数位置分别观察。奇数位置上的数为3、6、12，依次翻倍；偶数位置上的数为2、5、8，每次增加3，两条规律互不冲突。空缺位于第七个位置，属于奇数位置序列，所以应接在12之后取12×2=24。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-023",
+   "no": 23,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 2,
+   "stem": "1，1，3，15，105，（   ）",
+   "options": {
+    "A": "765",
+    "B": "742",
+    "C": "903",
+    "D": "945"
+   },
+   "answer": "D",
+   "analysis": "后几项增长很快，适合考察前后两项的倍数关系。用后一项除以前一项，依次得到1÷1=1、3÷1=3、15÷3=5、105÷15=7，乘数每次增加2。下一次应乘9，因此空缺数字为105×9=945。其规律可概括为前项连续乘以递增的正奇数。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-024",
+   "no": 24,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "分组分类",
+   "difficulty": 1,
+   "stem": "把下列六个图形分成两类，使每一类图形都有各自的共同特征或规律，分类正确的是（   ）。",
+   "options": {
+    "A": "①②③，④⑤⑥",
+    "B": "①⑤⑥，②③④",
+    "C": "①②④，③⑤⑥",
+    "D": "①④⑥，②③⑤"
+   },
+   "answer": "C",
+   "analysis": "这道分类题的判别标准是图形分成了几个彼此分离的部分。只形成一个整体的归为一组，由不止一个独立部分构成的归为另一组。按这一标准，①、②、④属于前一组，③、⑤、⑥属于后一组，与C的分组相符。判断时着重区分独立组成部分，不必另找移动或旋转规律。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/minmetals/967feff24dc2.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "minmetals-025",
+   "no": 25,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 2,
+   "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "C",
+   "analysis": "解题时要分别跟踪黑点和弧线，不能只看其中一种元素。黑点每一步沿顺时针前进一个位置；弧线则每一步朝逆时针前进一个位置，并且凹、凸形态交替出现。因此待选图形需要同时满足黑点位置、弧线位置及弧线形态三个要求，C能延续这组复合变化。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/minmetals/a73cfb6f45ff.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "minmetals-026",
+   "no": 26,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "数量规律",
+   "difficulty": 1,
+   "stem": "填入问号处使之符合一定规律的选项是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "D",
+   "analysis": "本题比较每组字母由多少条、什么性质的线构成。前一组的共同点是各字母只需一条曲线，后一组则要求每个字母具有三条直线。两组不必保持相同的字母外观，只需分别符合各自的线条条件。空缺位于后一组，应选择由三条直线组成的字母，D满足这一要求。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/minmetals/2d2117cdbcd3.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "minmetals-027",
+   "no": 27,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 2,
+   "stem": "有网友发帖称，随着春节返程人流的增多，今年2月6日从福建高崎到河南郑州的某次列车，其有效座位为978个，实际售票数却高达3633张。铁道部门要求，普快列车超员率不得超过50%，这次列车却超过了370%，属于严重超员。\n如果以下陈述为真，哪一项对该网友的论断构成严重质疑？（   ）",
+   "options": {
+    "A": "每年春运期间是铁路客流量的高峰期",
+    "B": "从福建高崎到河南郑州的这次列车是慢车，不是普快列车",
+    "C": "该次列车途经20多个车站，每站都有许多旅客上下车",
+    "D": "大多数网友不了解铁路系统的售票机制"
+   },
+   "answer": "C",
+   "analysis": "论点是这趟列车严重超员，论据是全程售出3633张票而座位只有978个。推理把累计购票者当成了同时在车的乘客。C指出旅客会在中途不断上下车，同一座位可分段出售，因而售票总数不足以证明某时点的拥挤程度。B较有迷惑性，但改称慢车并未说明适用怎样的定员标准，也未解决票数与同时乘车人数的区别。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-028",
+   "no": 28,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "归纳与解释",
+   "difficulty": 2,
+   "stem": "根据过去10年中所作的4项主要调查得出的结论是：以高于85%的同龄中年人的体重作为肥胖的标准，A地区肥胖中年人的数量一直在持续上升。\n如果上述调查中的发现是正确的，据此可以得出以下哪项结论？（   ）",
+   "options": {
+    "A": "10年来，A地区中年人的运动量越来越少",
+    "B": "10年来，A地区不肥胖中年人的数量也在持续上升",
+    "C": "10年来，A地区肥胖中年人的数量也在持续减少",
+    "D": "A地区中年人发胖的可能性随其年龄的增长而变大"
+   },
+   "answer": "B",
+   "analysis": "推断关键在于肥胖采用相对体重位次，而不是固定体重门槛。在同一比较人群内，体重位于较重约15%的为肥胖者，其余约85%为非肥胖者，两类人数保持约3∶17的比例。肥胖人数增加，意味着该统计人群扩大，非肥胖人数也相应增加。调查没有涉及运动习惯或个人随年龄变化的趋势，不能据此推出A、D，C则与已知变化方向相反。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-029",
+   "no": 29,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 2,
+   "stem": "食用某些食物可降低血液胆固醇含量，达到预防心血管疾病的作用。研究者将小鼠设定为实验动物，分为两组，甲组每天喂养混合橄榄油的食物，乙组喂养一般食物。实验表明，甲组小鼠的血液中胆固醇含量比乙组明显降低。研究人员由此得出结论：人类食用添加橄榄油的食物可以降低血液胆固醇含量。\n以下哪项最可能是上述论证所假设的？（   ）",
+   "options": {
+    "A": "除食用橄榄油，一般没有其他途径降低血液胆固醇含量",
+    "B": "一般人都愿意食用橄榄油制作的食物",
+    "C": "血液胆固醇含量的降低有助于人体的健康",
+    "D": "人类对橄榄油营养成分的吸收和小鼠没有本质上的区别"
+   },
+   "answer": "D",
+   "analysis": "论点是人食用橄榄油可降低血液胆固醇，论据却来自两组小鼠的实验差异。要从小鼠推向人，必须补足两者对相关营养成分作用相近这一环，D正好承担桥梁作用。若人鼠的吸收和作用机制差别很大，动物实验便不足以支持人体结论。C容易混淆，它只谈降低胆固醇是否有益，并不能说明橄榄油对人是否有效；A、B也不能补上跨物种推断的缺口。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-030",
+   "no": 30,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "真假推理",
+   "difficulty": 2,
+   "stem": "丽丽、明明、凯文参加了今年的升职面试。丽丽认为她肯定能当上经理。明明认为自己不可能当上经理。凯文认为不管是经理还是副经理，他升职肯定是没问题的。结果表明，三人中当上经理、当上副经理、没能升职的各一人，并且他们三人的预测只有一个是对的，另外两个人的预测都同事实刚好相反。\n由此可见（   ）。",
+   "options": {
+    "A": "丽丽没升职，明明当上副经理，凯文当上经理",
+    "B": "丽丽当上副经理，明明没升职，凯文当上经理",
+    "C": "丽丽没升职，明明当上经理，凯文当上副经理",
+    "D": "丽丽当上副经理，明明当上经理，凯文没升职"
+   },
+   "answer": "C",
+   "analysis": "突破口是经理只有一人且三句话恰有一句为真。若丽丽预测为真，她当经理，明明就不能当经理，明明的预测也为真，矛盾，因此丽丽预测为假。若明明预测为真，则经理既不是明明也不是丽丽，只能是凯文，凯文也预测正确，再次矛盾。因此明明预测为假，他当经理；唯一正确的是凯文，他升职且只能当副经理，丽丽没有升职。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-031",
+   "no": 31,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "2019年前三季度，B市第三产业增加值同比增长了（   ）亿元。",
+   "options": {
+    "A": "937",
+    "B": "1028",
+    "C": "1153",
+    "D": "1256"
+   },
+   "answer": "C",
+   "analysis": "本题求同比增加了多少，可用本期值乘增长率再除以1加增长率估算。第三产业本期增加值为19160.9亿元，所列增速为6.4%，计算19160.9×0.064÷1.064≈1152.5亿元，约为1153亿元。不能直接把本期值乘6.4%，因为同比增长率的分母是上年同期规模。\n故正确答案为 C。",
+   "figs": [],
+   "material": "minmetals-m0"
+  },
+  {
+   "id": "minmetals-032",
+   "no": 32,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "表格中所涉及行业，2019年第三季度行业增加值同比增速快于上半年的行业有多少个？（   ）",
+   "options": {
+    "A": "17",
+    "B": "14",
+    "C": "5",
+    "D": "4"
+   },
+   "answer": "D",
+   "analysis": "本题可借助累计增速与分段增速的关系减少计算。前三季度由上半年和第三季度组成，累计增速介于两个时段的增速之间；故第三季度快于上半年，等价于前三季度快于上半年。符合的有建筑业8.5%→9.6%、金融业9.1%→9.2%、教育3.8%→4.5%，以及居民服务、修理和其他服务业，共4个行业。\n故正确答案为 D。",
+   "figs": [],
+   "material": "minmetals-m0"
+  },
+  {
+   "id": "minmetals-033",
+   "no": 33,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2018年7~9月，B市农、林、牧、渔业增加值约为多少亿元？（   ）",
+   "options": {
+    "A": "20",
+    "B": "26",
+    "C": "31",
+    "D": "36"
+   },
+   "answer": "D",
+   "analysis": "单独第三季度的数据应由前三季度累计量减去上半年累计量。农、林、牧、渔业本年上半年为50.5亿元、增速17%，前三季度为81亿元、增速2.4%。分别还原上年同期后相减：81÷1.024−50.5÷1.17≈79.10−43.16=35.94亿元，最接近36亿元。注意这里用的是行业数据，不能换成第一产业的数字。\n故正确答案为 D。",
+   "figs": [],
+   "material": "minmetals-m0"
+  },
+  {
+   "id": "minmetals-034",
+   "no": 34,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "相较于去年同期，2019年前三季度，B市下列各行业增加值增长量最高的是（   ）。",
+   "options": {
+    "A": "工业",
+    "B": "批发和零售业",
+    "C": "信息传输、软件和信息技术服务业",
+    "D": "科学研究和技术服务业"
+   },
+   "answer": "C",
+   "analysis": "比较同比增长量需要同时考虑规模和增速，而不能只看其中一个指标。用本期值×增速÷(1+增速)分别估算：工业3102.5×0.028/1.028≈84.5，批零业1812.9×0.008/1.008≈14.4，信息技术服务业2964×0.134/1.134≈350.2，科研技术服务业2911.1×0.08/1.08≈215.6，单位均为亿元。四者中信息技术服务业的增加量最大。\n故正确答案为 C。",
+   "figs": [],
+   "material": "minmetals-m0"
+  },
+  {
+   "id": "minmetals-035",
+   "no": 35,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 3,
+   "stem": "根据上述资料，以下说法正确的是（   ）。",
+   "options": {
+    "A": "2019年第三季度，B市三大产业增加值均超过上半年季均",
+    "B": "2019年上半年，B市增加值最多的三个行业约是增加值最少的三个行业的30倍",
+    "C": "2019年前三季度，B市工业和建筑业增加值同比增速约为7%",
+    "D": "2019年上半年，B市批发和零售业增加值占第三产业增加值比重超过一成"
+   },
+   "answer": "A",
+   "analysis": "综合判断先检验季度量与半年季均的比较。三个产业第三季度分别为79.4−49.4=30、3889.7−2572.6=1317.1、19160.9−12590.5=6570.4亿元，上半年季均分别为24.7、1286.3、6295.25亿元，均为第三季度更高，A成立。B中两组三行业合计为6823.7、276.2亿元，约24.7倍；C忽略工业规模远大于建筑业、且工业增速仅2.8%，合并增速不会接近7%；D的1242.3/12590.5≈9.87%，未达一成。\n故正确答案为 A。",
+   "figs": [],
+   "material": "minmetals-m0"
+  },
+  {
+   "id": "minmetals-036",
+   "no": 36,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "2015~2019年，中国对N国进出口商品累计贸易顺差在以下哪个范围内？（   ）",
+   "options": {
+    "A": "不到1200亿美元",
+    "B": "1200~1300亿美元之间",
+    "C": "1300~1400亿美元之间",
+    "D": "超过1400亿美元"
+   },
+   "answer": "C",
+   "analysis": "累计贸易顺差等于各年出口总额之和减去各年进口总额之和。五年的出口合计为661.2+611.0+709.9+839.0+978.7=3799.8亿美元；进口合计为298.4+371.3+503.3+639.6+641.3=2453.9亿美元。两者相减得1345.9亿美元，位于1300至1400亿美元之间。\n故正确答案为 C。",
+   "figs": [],
+   "material": "minmetals-m1"
+  },
+  {
+   "id": "minmetals-037",
+   "no": 37,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2016~2019年，中国对N 国出口商品总值同比增速快于自N 国进口商品总值同比增速的年份有几个？（   ）",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "answer": "A",
+   "analysis": "逐年把出口与进口各自相对上年的变化幅度配对比较。2016年出口下降、进口上升，不符合；2017年出口增速为98.9/611≈16.2%，进口为132/371.3≈35.6%；2018年分别约18.2%、27.1%，仍是进口更快；2019年出口139.7/839≈16.7%，进口1.7/639.6≈0.3%，出口才更快。因此只有2019年符合，共1年。\n故正确答案为 A。",
+   "figs": [],
+   "material": "minmetals-m1"
+  },
+  {
+   "id": "minmetals-038",
+   "no": 38,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "将2020年6~8月按照中国自N 国进口商品总值占同期中国对N 国进出口商品总值比重从高到低的顺序排列，以下正确的是（   ）。",
+   "options": {
+    "A": "6月、7月、8月",
+    "B": "6月、8月、7月",
+    "C": "7月、6月、8月",
+    "D": "7月、8月、6月"
+   },
+   "answer": "B",
+   "analysis": "进口占进出口的比重，应以进口额除以进口额与出口额之和。6、7、8月分别为61.8/(61.8+90.1)、56.6/(56.6+98.5)、61.8/(61.8+98.5)。6月与8月进口相同而出口更少，所以6月比重更高；8月与7月出口相同而进口更多，所以8月比重更高。由此得到6月、8月、7月的降序排列。\n故正确答案为 B。",
+   "figs": [],
+   "material": "minmetals-m1"
+  },
+  {
+   "id": "minmetals-039",
+   "no": 39,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "以下折线图反映了2020年哪几个月间中国对N国出口商品总值环比增量的变化趋势？（   ）",
+   "options": {
+    "A": "5~8月",
+    "B": "6~9月",
+    "C": "7~10月",
+    "D": "8~11月"
+   },
+   "answer": "A",
+   "analysis": "本题须先把月度出口额转换为相邻月份之差，再识别增量的变化。4月至8月出口额依次为86.3、85.9、90.1、98.5、98.5亿美元，所以5月至8月的增量依次为−0.4、4.2、8.4、0亿美元。这组数先连续增大，随后回落至零，对应5月至8月的时段。不要把出口额本身的走势当成增量走势。\n故正确答案为 A。",
+   "figs": [
+    "images/qbank/minmetals/d9418c8a68ef.png"
+   ],
+   "material": "minmetals-m1"
+  },
+  {
+   "id": "minmetals-040",
+   "no": 40,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 3,
+   "stem": "能够从上述资料中推出的是（   ）。",
+   "options": {
+    "A": "2017年，中国对N国进出口商品总值同比增长了不到20%",
+    "B": "2020年三季度，中国对N国进出口商品贸易顺差逐月递增",
+    "C": "2020年，中国对N国出口商品总值平均每月超过100亿美元",
+    "D": "2020年四季度，中国对N国进出口商品总值超过600亿美元"
+   },
+   "answer": "D",
+   "analysis": "逐项统一统计时期与计算口径。A中2017年进出口额为1213.2亿美元，上年为982.3亿美元，增速230.9/982.3≈23.5%，超过20%。B中7、8月顺差分别为98.5−56.6=41.9和98.5−61.8=36.7亿美元，已经出现下降。C中全年出口合计1141.5亿美元，除以12约95.1亿美元。D中四季度进出口合计109.7+79.7+121.3+86.5+130.1+92.6=619.9亿美元，确实超过600亿美元。\n故正确答案为 D。",
+   "figs": [],
+   "material": "minmetals-m1"
+  },
+  {
+   "id": "minmetals-041",
+   "no": 41,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "Our research has focused on a drug which is so _______ as to be able to change brain chemistry.",
+   "options": {
+    "A": "powerful",
+    "B": "influential",
+    "C": "monstrous",
+    "D": "vigorous"
+   },
+   "answer": "A",
+   "analysis": "空格修饰药物，后面的结果是能够改变脑内化学状态，所需含义是药效强。powerful既能形容力量大，也可形容药物作用强，符合这里的so…as to…结构。influential偏重对人或事物产生影响，monstrous表示骇人或畸形，vigorous通常形容精力充沛、活动有力，都不如powerful适合药物语境。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-042",
+   "no": 42,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "She was afraid that unless the train speeded up, she would lose her _______ to Scotland.",
+   "options": {
+    "A": "ticket",
+    "B": "place",
+    "C": "seat",
+    "D": "connection"
+   },
+   "answer": "D",
+   "analysis": "这里应结合列车提速与后续行程的关系理解名词。说话人担心当前列车太慢，赶不上下一段开往苏格兰的接驳班次。connection在交通语境中可指联程接驳，lose或miss a connection表示错过转乘机会；ticket、place、seat分别侧重车票、位置、座位，不能表达因晚点而误了后续班次的意思。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-043",
+   "no": 43,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "This delay of marriage among young adults with disabilities may delay _______ to other adult roles, including employment, parenthood, and independent living.",
+   "options": {
+    "A": "transitions",
+    "B": "transformations",
+    "C": "transplant",
+    "D": "transportation"
+   },
+   "answer": "A",
+   "analysis": "空格描述从一种生活角色逐步进入另一种角色，重点是角色之间的过渡。transition可表示阶段或状态的转变，常与to连用，复数形式也与后面的多种成年角色相照应。transformation更强调性质或形态的明显改变，transplant是移植，transportation是运输，均不如transitions符合就业、育儿和独立生活的语境。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-044",
+   "no": 44,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "More than one-third of the Chinese in the United States live in California, _______ in San Francisco.",
+   "options": {
+    "A": "previously",
+    "B": "predominantly",
+    "C": "practically",
+    "D": "permanently"
+   },
+   "answer": "B",
+   "analysis": "后半句在加州这个范围内，进一步说明人口主要集中于哪座城市，因此需要表示“主要地”的副词。predominantly能突出分布上的主体，与前面的居住比例衔接。previously指此前，practically可表示几乎或实际上，permanently表示长久地，分别涉及时间、接近程度或持续性，不能说明地域分布的集中程度。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-045",
+   "no": 45,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The managing director took the _______ for the accident, although it was not really his fault.",
+   "options": {
+    "A": "guilt",
+    "B": "charge",
+    "C": "blame",
+    "D": "accusation"
+   },
+   "answer": "C",
+   "analysis": "固定搭配和转折共同决定答案。后半句说事故实际并非经理的过错，说明前半句是他主动承担了应受的责备。take the blame for表示为某事担责或受责，正合语意。guilt侧重犯罪责任或内疚，charge、accusation侧重指控；常用的take charge又是负责掌管，不能替换本句的搭配。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-046",
+   "no": 46,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The workers agreed to（与后文 their demands 一致） _______ the strike if the company would satisfy their demands.",
+   "options": {
+    "A": "call for",
+    "B": "call forth",
+    "C": "call off",
+    "D": "call up"
+   },
+   "answer": "C",
+   "analysis": "条件从句表示公司若满足要求，工人便愿意结束这次罢工，因此空格要表达取消。call off用于取消已经安排或开始的活动，可以与strike搭配。call for是要求或呼吁，call forth是激起、引出，call up可指打电话、征召或唤起记忆，都不能表达在诉求得到满足后取消罢工。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-047",
+   "no": 47,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "With its own homegrown cafe market in full swing, the _______ of a Starbucks on every street corner will pose a foreign threat.",
+   "options": {
+    "A": "prospect",
+    "B": "anticipation",
+    "C": "desire",
+    "D": "expectation"
+   },
+   "answer": "A",
+   "analysis": "本题区分将来可能出现的局面与人们的主观期待。当地咖啡市场正在兴盛，外来品牌门店可能遍布街角的景象会构成竞争威胁，prospect可指这种可能的前景。anticipation偏重预期心理，desire表达愿望，expectation偏重相信或期待某事发生。句中直接作为威胁的是潜在局面，因此prospect贴切。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-048",
+   "no": 48,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The portrait shows an Italian noblewoman sitting posed looking at the viewer. The background is a dramatic _______.",
+   "options": {
+    "A": "landscape",
+    "B": "field",
+    "C": "area",
+    "D": "realm"
+   },
+   "answer": "A",
+   "analysis": "空格位于肖像画背景的描写中，要选择表示可见景观的名词。landscape既可指自然风景，也可指绘画中的风景，能与background及dramatic所表达的鲜明视觉效果搭配。field在具体空间中多指田地或场地，area只笼统表示区域，realm多指王国或抽象领域，都不能像landscape那样准确概括画面背景。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-049",
+   "no": 49,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "Scientists will challenge your assumption on which rests the _______（主语 validity 为单数） of the argument and conclusion.",
+   "options": {
+    "A": "eligibility",
+    "B": "efficiency",
+    "C": "validity",
+    "D": "effectiveness"
+   },
+   "answer": "C",
+   "analysis": "论证语境中，假设承担的是支持论据和结论是否成立的作用，因此空格需要表示逻辑上的成立性。validity强调推论、主张是否有充分根据，与argument和conclusion相配。eligibility说资格条件，efficiency说投入与产出的效率，effectiveness说达到目标的实际效果，后者尤其不能与逻辑有效性混为一谈。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-050",
+   "no": 50,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "I could just see a car in the distance, but I couldn’t _______ what color it was.",
+   "options": {
+    "A": "look out",
+    "B": "make out",
+    "C": "get across",
+    "D": "take after"
+   },
+   "answer": "B",
+   "analysis": "前半句说只能隐约看到远处的车，后半句要表达无法进一步辨认颜色。make out在视觉语境中表示看清、辨认，能自然连接所见对象与不清楚的具体特征。look out表示留神或小心，get across表示把意思传达清楚，take after表示外貌或性格像家人，都不能表示从远处看清颜色。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-051",
+   "no": 51,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The good weather all around the world led to worldwide good _______.",
+   "options": {
+    "A": "returns",
+    "B": "harvests",
+    "C": "consequences",
+    "D": "outcomes"
+   },
+   "answer": "B",
+   "analysis": "本题从天气与农业生产的联系判断名词含义。天气条件良好会促进作物生长，空处应表示农业方面的积极结果。harvests 指收获、收成，用复数呼应世界各地的情况。returns 常指收益或回报；consequences、outcomes 仅泛指后果或结果，没有具体体现天气带来的丰收。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-052",
+   "no": 52,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "It is a widely agreed point of view that the _______ of policies to conserve energy nationwide will inevitably involve personal sacrifice.",
+   "options": {
+    "A": "implementation",
+    "B": "manifestation",
+    "C": "demonstration",
+    "D": "expedition"
+   },
+   "answer": "A",
+   "analysis": "本题要抓住空后 of policies 的搭配。后文谈全国节能措施会使个人付出代价，指的是政策付诸行动后的影响，因此应填 implementation，表示落实、施行。manifestation 着重某种情况的显现，demonstration 是演示或论证，expedition 指考察旅行、远征，都不能表达落实政策的含义。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-053",
+   "no": 53,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "Chinese table cloth is ________ for its fine quality, exquisite workmanship and compelling style.",
+   "options": {
+    "A": "distinctive",
+    "B": "nominated",
+    "C": "notable",
+    "D": "deviated"
+   },
+   "answer": "C",
+   "analysis": "本题考查形容词与介词的搭配，线索是后面列举的品质、工艺及风格。be notable for 表示因某些突出特点而引人注意或享有名声，恰好承接这些优点。distinctive 强调有辨识度、与众不同；nominated 涉及提名，deviated 涉及偏离，都不表达这里因优点而出名的意思。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-054",
+   "no": 54,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "There doesn’t seem to be any _________ difference between this piece and that one.",
+   "options": {
+    "A": "appreciate",
+    "B": "appreciating",
+    "C": "appreciable",
+    "D": "appreciative"
+   },
+   "answer": "C",
+   "analysis": "本题需要同时检查空处的词性和修饰对象。difference 是名词，前面应放能描述“差别”的形容词；appreciable 表示明显到足以察觉，正好构成“没有明显差别”的意思。appreciative 描述人的欣赏或感激态度，不能这样修饰差别；A 是动词原形，B 也没有所需的形容词含义。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-055",
+   "no": 55,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "Many Americans felt it was their ________ duty to buy bonds to support the country.",
+   "options": {
+    "A": "patriotic",
+    "B": "moral",
+    "C": "patrician",
+    "D": "radical"
+   },
+   "answer": "A",
+   "analysis": "本题的提示是 buy bonds 与 support the country，二者把购买行为同国家利益联系起来。patriotic 修饰 duty，表示由爱国意识产生的责任，能解释购买债券的动机。moral 侧重伦理上的责任，范围较宽；patrician 指贵族阶层的，radical 指激进的，均不能准确对应支持国家的语境。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-056",
+   "no": 56,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "She accused them of leaking ________ information about her private life.",
+   "options": {
+    "A": "potential",
+    "B": "confidential",
+    "C": "confirmed",
+    "D": "confident"
+   },
+   "answer": "B",
+   "analysis": "本题要把 leaking 与 private life 两处信息连起来理解：被指控的是把本应保密的私人信息透露出去。confidential 专门形容应予保密的消息或资料，能够修饰 information。potential 表示尚未成为现实的，confirmed 表示已经证实的，confident 则形容人有信心，都没有“需保密”这一含义。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-057",
+   "no": 57,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "I’ve been writing this report _______ for the last two weeks, but it has to be handed in tomorrow.",
+   "options": {
+    "A": "finally",
+    "B": "immediately",
+    "C": "occasionally",
+    "D": "certainly"
+   },
+   "answer": "C",
+   "analysis": "本题通过持续时间和转折关系判断副词。说话人过去两周有写报告的行为，but 后又强调明天就得交，体现此前写得不连续、现在期限将至的紧迫感。occasionally 表示隔一阵才做一次，放在这里说明这段时间只是时不时动笔。finally、immediately 分别强调最终和立刻，certainly 表肯定，都不能说明这段时间内写作的间歇状态。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-058",
+   "no": 58,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "Many consumers are angry because they believe that the government coddles drug firms and regulators, while punishing whistleblowers who _______ the scandals _______.",
+   "options": {
+    "A": "bring … to an end",
+    "B": "bring … to reason",
+    "C": "bring … to light",
+    "D": "bring … to life"
+   },
+   "answer": "C",
+   "analysis": "本题的线索是 whistleblowers，即揭发不当行为的人，其行为对象又是 scandals，因此空处应表示把隐蔽的丑闻公之于众。bring…to light 正有使事情被知晓的含义。A 表示终结某事，B 表示让人恢复理智，D 表示使事物恢复生机，均没有揭发、披露的意思。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-059",
+   "no": 59,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "Studio Ceramics Monthly does not accept manuscripts _______ have previously appeared in print.",
+   "options": {
+    "A": "what",
+    "B": "whose",
+    "C": "they",
+    "D": "that"
+   },
+   "answer": "D",
+   "analysis": "本题考查关系代词在限制性定语从句中的作用。空后 have previously appeared in print 缺少主语，其指代对象是前面的复数名词 manuscripts，所以应由 that 引导从句并充当主语。what 不能引导这种带有先行词的定语从句，whose 表示所属，不能直接充当此处主语，they 则无法连接两个分句。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-060",
+   "no": 60,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "His essay is _______ with more than 120 full-color photographs that depict the national park in all seasons.",
+   "options": {
+    "A": "contained",
+    "B": "illustrated",
+    "C": "exposed",
+    "D": "strengthened"
+   },
+   "answer": "B",
+   "analysis": "本题根据文章与照片之间的关系选择动词。后面的照片用于呈现国家公园四季景象，作用是给文章配图；be illustrated with 表示配有用于说明内容的图片，语义和结构都合适。contained 表示容纳，不能组成此处的被动搭配；exposed 表示使暴露，strengthened 表示使加强，均未表达配图说明。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "minmetals-061",
+   "no": 61,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "The market sales of toilet paper have decreased because _______________.",
+   "options": {
+    "A": "Britons have cut their spending on it",
+    "B": "its prices have gone up over the years",
+    "C": "its quality has seen marked improvement",
+    "D": "Britons have developed the habit of saving"
+   },
+   "answer": "A",
+   "analysis": "本题应从消费行为中寻找销售额下滑的原因。文章开头说消费者为了省钱而减少厕纸支出，随后说明他们转向价格更低的产品；家庭年均花费也由2014年的43英镑降为2015年的41英镑。这些信息共同支持 A。B 的涨价、C 的质量改善均无依据；D 把此次节省开支扩大为已经养成的长期习惯。\n故正确答案为 A。",
+   "figs": [],
+   "material": "minmetals-m2"
+  },
+  {
+   "id": "minmetals-062",
+   "no": 62,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What does the author think of the future of the tissue paper market in the UK?（   ）",
+   "options": {
+    "A": "It will expand in time",
+    "B": "It will remain gloomy",
+    "C": "It will experience ups and downs",
+    "D": "It will recover as population grows"
+   },
+   "answer": "B",
+   "analysis": "本题看市场预测中的态度用语。第三段以 far from rosy 否定乐观前景，并预计销售额从2015年的11.2亿英镑继续降至2016年的11.1亿英镑，说明市场仍将低迷。B 中 gloomy 与此一致。A 的扩张、C 的上下波动都无相应预测；D 也不成立，因为文中人口增加时销售额仍在下滑。\n故正确答案为 B。",
+   "figs": [],
+   "material": "minmetals-m2"
+  },
+  {
+   "id": "minmetals-063",
+   "no": 63,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What does Jack Docket say about toilet paper?（   ）",
+   "options": {
+    "A": "Special offers would promote its sales",
+    "B": "Consumers are loyal to certain brands",
+    "C": "Luxurious features add much to the price",
+    "D": "Consumers have a variety to choose from"
+   },
+   "answer": "C",
+   "analysis": "本题要读出受访者如何解释附加功能与价格的关系。第五段说花纹、香味等设计只吸引少部分买家，而且此类纸品在促销时仍比普通款贵，说明这些奢华配置推高了售价，对应 C。A 把“促销仍贵”改成“促销带动销售”，B 的品牌忠诚和 D 的选择丰富也没有相应信息。\n故正确答案为 C。",
+   "figs": [],
+   "material": "minmetals-m2"
+  },
+  {
+   "id": "minmetals-064",
+   "no": 64,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What can we learn about Britons concerning toilet paper?（   ）",
+   "options": {
+    "A": "They are particular about the quality of toilet paper",
+    "B": "They emphasize the strength of toilet paper the most",
+    "C": "They prefer cheap toilet paper to recycled toilet paper",
+    "D": "They reject using toilet paper with unnecessary features"
+   },
+   "answer": "A",
+   "analysis": "本题的关键是识别 fussy 与 particular 的同义替换。第六段指出，买家虽然压缩开支，对纸品品质却仍然挑剔，A 与此一致。柔软度获57%的关注，高于强度的45%，排除 B；文章没有比较低价纸与再生纸的偏好，排除 C；多数人认为附加设计无必要，并不等于拒绝使用，D 将态度说得过满。\n故正确答案为 A。",
+   "figs": [],
+   "material": "minmetals-m2"
+  },
+  {
+   "id": "minmetals-065",
+   "no": 65,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What can we infer from the last paragraph?（   ）",
+   "options": {
+    "A": "More and more Britons buy recycled toilet paper to protect the environment",
+    "B": "Toilet paper manufacturers are facing a great challenge in promoting its sales",
+    "C": "Toilet paper manufacturers compete with one another to improve product quality",
+    "D": "Environmental protection is not much of a concern when Britons buy toilet paper"
+   },
+   "answer": "D",
+   "analysis": "本题需要综合末段两组数据判断购买时的优先考虑。只有约10%的买家将再生纸厕纸列入主要考量，81%的人则表示，若再生纸品质能与普通厕纸相当，就会考虑购买，可见品质更受重视，环保因素处于次要位置，符合 D。A 的人数增长趋势、C 的厂商竞争未被提及；B 把提升再生纸品质的挑战泛化为销售推广问题。\n故正确答案为 D。",
+   "figs": [],
+   "material": "minmetals-m2"
+  },
+  {
+   "id": "minmetals-066",
+   "no": 66,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "The word “plummeting” (Para. 2) is closest in meaning to _______________.",
+   "options": {
+    "A": "stabilizing",
+    "B": "changing",
+    "C": "falling",
+    "D": "rising"
+   },
+   "answer": "C",
+   "analysis": "本题用后续数据判断语境中的词义。plummeting 修饰价格，而紧接着的例子说明，八年间太阳能板成本减少80%，风力涡轮机成本减少近三分之一；两项都显示成本明显走低。因此该词表示急剧下降，C 的 falling 与其方向一致。A 表示趋于稳定，B 只说明发生变化，D 则表示上升。\n故正确答案为 C。",
+   "figs": [],
+   "material": "minmetals-m3"
+  },
+  {
+   "id": "minmetals-067",
+   "no": 67,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "According to Paragraph 2, the use of renewable energy in America _______________.",
+   "options": {
+    "A": "is progressing notably",
+    "B": "is as extensive as in Europe",
+    "C": "faces many challenges",
+    "D": "has proved to be impractical"
+   },
+   "answer": "A",
+   "analysis": "本题依据评价词和发电数据概括美国的发展状况。第二段用 remarkable shift 形容美国的变化，并举出三月份风能、太阳能合计首次贡献全国超过10%发电量的事实，表明发展势头显著，对应 A。B 声称与欧洲使用规模相当，文中没有此种比较；C、D 都无法概括该段呈现的积极进展。\n故正确答案为 A。",
+   "figs": [],
+   "material": "minmetals-m3"
+  },
+  {
+   "id": "minmetals-068",
+   "no": 68,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "It can be learned that in Iowa, _______________.",
+   "options": {
+    "A": "wind is a widely used energy source",
+    "B": "wind energy has replaced fossil fuels",
+    "C": "tech giants are investing in clean energy",
+    "D": "there is a shortage of clean energy supply"
+   },
+   "answer": "A",
+   "analysis": "本题通过当地发电结构判断风能的使用程度。第三段说风力设备遍布爱荷华州的田野，贡献该州36%的发电量，足以支持 A 的“广泛使用”。36%不能推出风能已取代化石能源，排除 B；科技企业被清洁能源供应吸引，不代表它们正投资能源项目，排除 C；这些描述也没有体现供应短缺，排除 D。\n故正确答案为 A。",
+   "figs": [],
+   "material": "minmetals-m3"
+  },
+  {
+   "id": "minmetals-069",
+   "no": 69,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following is true about clean energy according to Paragraphs 4&5?（   ）",
+   "options": {
+    "A": "Its application has boosted battery storage",
+    "B": "It is commonly used in car manufacturing",
+    "C": "Its continuous supply is becoming a reality",
+    "D": "Its sustainable exploitation will remain difficult"
+   },
+   "answer": "C",
+   "analysis": "本题应抓住储能进步对风光发电间歇性的影响。第四段指出，电池容量提高使全天持续供电更有希望；第五段进一步说明，车企对电动车的大量投入正在推动这类进步，因此 C 概括了持续供电逐步可行的趋势。A 所说的能源应用促进储能提升缺少直接依据；B 所说的汽车制造普遍用能无依据，文中只提到车企投资电动车；D 忽略了技术进步带来的改善。\n故正确答案为 C。",
+   "figs": [],
+   "material": "minmetals-m3"
+  },
+  {
+   "id": "minmetals-070",
+   "no": 70,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "It can be inferred from the last paragraph that renewable energy _______________.",
+   "options": {
+    "A": "will bring the US closer to other countries",
+    "B": "will accelerate global environmental change",
+    "C": "is not really encouraged by the US government",
+    "D": "is not competitive enough with regard to its cost"
+   },
+   "answer": "C",
+   "analysis": "本题需把末段的政策评论与前文的政府态度联系起来。末段强调全球转向新能源的趋势日益强劲，美国政府是否采取推动措施，对这一进程的影响可能越来越小；前文又交代政府偏重煤炭并质疑风能，说明其对可再生能源的推动并不积极，符合 C。A 缺乏国家关系方面的依据；B 与减缓气候变化相反；D 也背离此前成本大降的信息。\n故正确答案为 C。",
+   "figs": [],
+   "material": "minmetals-m3"
+  }
+ ],
+ "count": 70,
+ "updatedAt": "2026-12-11"
+}
