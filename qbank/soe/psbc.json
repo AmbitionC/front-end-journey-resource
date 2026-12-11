@@ -1,0 +1,2074 @@
+{
+ "slug": "psbc",
+ "track": "soe",
+ "company": "中国邮政储蓄银行股份有限公司",
+ "short": "邮储银行",
+ "title": "邮储银行笔试题",
+ "sourceLabel": "来源：汇编卷",
+ "materials": {
+  "psbc-m0": {
+   "text": "2021年，A市全社会研究与试验发展（R&D）经费投入总量为2629.3亿元，同比增长13%，增速较上年提高8.8个百分点，高于“十三五”时期年均增速（10.9%）2.1个百分点，为创新发展注入了强大活力。自2019年全社会研究与试验发展（R&D）经费投入强度（R&D经费与地区生产总值之比）达到6%以来，近三年来呈逐年上升态势，2021年达到6.53%。\n近年来，A市统筹布局基础研究和关键核心技术，推进重大科技基础设施集群建设。2021年，在全社会研究与试验发展（R&D）经费中，基础研究经费422.5亿元，同比增长13.2%，增速较上年提高8.2个百分点，基础研究经费占全社会研究与试验发展（R&D）经费的比重为16.1%，占比较上年提高0.1个百分点。应用研究经费657亿元，同比增长15%；试验发展经费1549.8亿元，同比增长12.1%。应用研究、试验发展经费占全社会研究与试验发展（R&D）经费的比重分别为25%和58.9%。\n2021年，全社会研究与试验发展（R&D）经费中，企业R&D经费为1136.7亿元，同比增长12.8%，增速较上年提高1.8个百分点；占全社会R&D经费的比重为43.2%。科研机构R&D经费为1146.2亿元，同比增长13.9%；占全社会R&D经费的比重为43.6%，占比较上年提高0.3个百分点。高等院校R&D经费为292.2亿元，同比增长11.4%；占全社会R&D经费的比重为11.1%（见图2）。\n分行业看，企业R&D经费主要集中在信息服务业和工业企业。信息服务业龙头企业聚集，研发优势突出，2021年，规模以上信息服务业企业R&D经费为611.6亿元，同比增长25.6%，占全市企业R&D经费的53.8%，R&D投入强度（企业R&D经费与营业收入之比）达到2.6%，高于企业平均投入强度1.4个百分点，呈现占比大、强度高的特点。规模以上工业企业R&D经费为313.5亿元，同比增长5.4%，占全市企业R&D经费的比重为27.6%，R&D投入强度为1.16%。",
+   "figs": [
+    "images/qbank/psbc/psbc-m0-fig1.png",
+    "images/qbank/psbc/psbc-m0-fig2.png"
+   ]
+  },
+  "psbc-m1": {
+   "text": "数字经济是新一轮科技革命和产业变革新的战略机遇，越来越多的企业倾向于利用数据来促进他们的业务流程，而这个过程需要数据中心。\n通过数据中心，公司可以大规模存储和处理他们的数据。这些数据中心通过提供稳定性来确保其供应链的平稳运行。它还为物理服务器和数据提供安全性，因而，数据中心成为数字经济的重要资产，将其视为数字经济的底座也毫不为过。\n但它也是一个“用电大户”，从微观上看，一个超大型数据中心（以功率密度2.5kW为标准机架，机架规模10000以上的数据中心）每年的耗电量为亿度级别；从宏观上看，全世界数据中心的年耗电规模已超过2000亿度。\n如果从边际的角度看，其实也没有这么恐怖，小的数据中心正在消失，而超大规模的数据中心正在不断涌现，加上制冷和供配电等基础设施技术不断改进，有效降低了数据中心电能利用效率PUE（数据中心总能耗/IT设备能耗）值，另外，得益于全球服务器效率及虚拟化程度的提高，单个计算实例耗电量大幅下降，这促进数据中心总体能效水平提高，相关研究表明，全球数据中心的能耗强度自2010年以来每年下降20%，能源效率显著提升。\n_______________________，数据中心作为“新型基础设施”中的“基础设施”，其产生和带动的间接经济效益也将持续增加，以互联网行业数据中心为例，每消耗一度电可带动超过30元的行业收入，为钢铁行业近两倍，未来传统产业的转型更加离不开数据中心，产业数字化也将带动数据中心更强的经济效益，所以数据中心的重要性不言而喻。\n尽管如此，数据中心也应逐步向“低碳数据中心”转变。首先，低碳数据中心的内涵更加丰富，除了降低数据中心PUE值，也会考虑数据中心的算力算效，更重要的是会逐步用可再生能源（如风能、太阳能、水能、地热能）取代化石燃料发电等；其次，低碳数据中心是一个中长期的发展过程，不能一蹴而就，需要全面的技术性和经济性规划和评估，支持以科学为基础，制订具体实施策略的行动计划开展。",
+   "figs": []
+  },
+  "psbc-m5": {
+   "text": "A study on creativity found that there isn’t one “creativity” center of the brain. Instead, it emerges from the interplay of complex brain activity involving multiple more basic systems. “In further understanding this science, we can consciously influence ourselves to have greater creativity,” says Bailey, president of Bailey Strategic Innovation Group, a consulting firm that focuses on the brain science of interpersonal connectivity.\nOur world is increasingly designed to be distracting. Bailey says brain-science research shows distractions reduce your cognitive abilities. “All you need to do is glance at the phone whether it makes a noise or not, and your brain jumps to all of the things you could be doing on it, such as checking email, checking your stocks, or playing a game,” he says. “When you come back to your brainstorming sessions, your brain doesn’t just jump right back there. You have to ramp back up to where you were at the same cognitive level, which takes time.” To improve brainstorming sessions, either solo or in a group, remove distractions from your space, such as putting away your phone and shutting down your email.\nSometimes when you’re brainstorming, it can help to recall things from the past. Introducing scent is a way you can engage your long-term memories, says Bailey. “If you were at a food festival and the environment was inspiring, and you want to recreate that environment for a future project, introduce some smells that you would have encountered, and you’ll have better recall of some details of that event,” he says. “Our long-term memories exist in part of the brain that’s directly connected to our olfactory bulb (嗅球) in the limbic system.”\nCreativity and brainstorming feed off feel-good chemical in your brain, such as dopamine, serotonin, and endorphin. Bailey says background music can be helpful for releasing feel-good chemicals — but with a caveat.\n“When you have lyrical music, what your brain wants to do is jump into following the lyrics, singing along,” he says. A cheat is to find the instrumental version of your favorite song. “It’s much easier for your brain to tune it out but you also get the benefit of the music,” he says.\nBrainstorming can be a collaborative effort, but it can also be a very individual effort brought forward in a collaborative fashion afterwards. Bailey says introverts are often bad at large group brainstorming sessions because they tend to think about things first, process them completely, and then say them out loud. “Traditional group brainstorming sessions are extroverts’ playground,” says Bailey. “When you understand how the brains work, you can improve outcomes by giving the topic or idea you want the group to brainstorm around in advance.”\nFor example, Bailey says you can share a few questions ahead of time, and suggest that everyone comes to the meeting with a few ideas written down. “What it does is it allows the introverts to process the question completely,” he says. “They’ll feel more comfortable sharing their ideas in the session. Then you’ll get more participation from both the introverts and the extroverts.”",
+   "figs": []
+  },
+  "psbc-m6": {
+   "text": "The end of cash: Kill bills\nFor most people, money still means physical cash printed by a sole, public authority. Yet that is a surprisingly modern incarnation: only a century ago, private currencies competed with government-issued banknotes. It may be short-lived, too, as cash succumbs to the digitalisation of finance and new means of payment take over. This big bang will have huge implications for states, people and companies. Whether it does more good than harm, says Easwar Prasad, depends on the world’s dowdiest institutions — central banks — embracing change without losing control.\nThat cash is declining may not surprise readers. Many will bank from laptops and make payments on their phones. Financial innovation is old news, too. One of the first “fintech” breakthroughs happened centuries ago, when China helped engineer a boom in Asian commerce by introducing paper currency to replace metal coins, which were heavy and scarce. Yet this time is different, Mr. Prasad insists. Previous overhauls mainly improved existing systems, he notes. The end of cash — likely within a decade or two — is revolutionary.\nThree types of disruptive agents are involved, he says. The first are fintech firms, a varied group that all have a big online presence and a knack for crunching data. Their onslaught differs from previous, isolated breakthroughs — such as the debit card or the ATM — because it targets every facet of financial markets and institutions, from lending and payments to investment. By expanding the market for financial services, they help to democratise them. All the same, they are not imposing regime change. Banks remain dominant.\nBitcoin, and the many other digital monies it has inspired, could bring about a more fundamental shift. By enlisting a network of users to validate transactions, they make payments possible without the need for a trusted, central authority. Mr. Prasad doubts decentralised money — less safe, stable and efficient — will ever trump its official cousin. But he warns that the technology involved is being co-opted by big corporations, such as Facebook; with their billions of users and financial clout, they could make private currencies an attractive means of exchange and store of value.\nFearing this could do them out of a job, many central banks are beginning to disrupt themselves by developing their own digital currencies — the third and most important shock. Done well, these “CBDCs” will upgrade the financial system. More efficient than cash for settling transactions, they could also provide a backstop to digital-payment systems managed by private firms, should those fail. They could offer “unbanked” communities access to digital payments and other financial products. And they may let central bankers experiment with new monetary-policy tools and more easily track illicit transactions.\nFormerly at the IMF, Mr. Prasad might have been expected to favour public solutions. Even if the pendulum swings back towards the private sector, he reckons central banks should and will remain at the heart of finance. But a strength of his analysis is his mastery of both technical details and big-picture trade-offs. He fears CBDCs may be vulnerable to hacking and bugs; they could crush private innovation and cause the instability they are meant to forestall. Meanwhile, central banks’ new responsibilities may erode their independence. The privacy of transactions will be lost. Practicing the balance he advocates, Mr. Prasad is enthusiastic but nuanced.",
+   "figs": []
+  }
+ },
+ "questions": [
+  {
+   "id": "psbc-001",
+   "no": 1,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "加快建设全国统一大市场是一场攻坚战，要坚持立破并举，既系统施策又聚焦堵点。要从制度建设着眼，在强化市场基础制度规则统一、推进市场设施高标准联通、加快要素和资源市场建设、推进商品和服务市场高水平统一、推进市场监管公平统一等方面出台有效的政策举措。\n这段文字主要强调的是（   ）。",
+   "options": {
+    "A": "要从解决堵点问题着手推动全国统一大市场建设",
+    "B": "有效的政策举措是以问题为导向的",
+    "C": "从哪些方面着手建设全国统一大市场",
+    "D": "建设全国统一大市场是一个艰巨的任务"
+   },
+   "answer": "C",
+   "analysis": "这段话着重说明建设全国统一大市场的实施路径。开头概括推进工作的总体要求，随后围绕制度规则、市场设施、要素资源、商品服务和监管等环节展开，回答的是应从哪些领域落实建设。C能够统摄这些内容。A只抓住解决堵点这一局部，B转而讨论政策导向，D仅概括任务难度，都未覆盖后面的具体部署。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-002",
+   "no": 2,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "依次填入括号处最恰当的词语是（   ）。\n五千年的中华文明史充满了各种传奇（   ）的神话，（   ）的战争，生动有趣的民间故事，了解这些内容，有助于青少年认识历史，更加深刻地感受到祖国灿烂的文化。",
+   "options": {
+    "A": "诡异　惊心动魄",
+    "B": "瑰丽　惊心动魄",
+    "C": "瑰丽　累累白骨",
+    "D": "诡异　累累白骨"
+   },
+   "answer": "B",
+   "analysis": "两个空都应与介绍中华文化的整体语气相适应。“瑰丽”突出神话想象的奇美绚烂，“诡异”则偏向怪异、难以理解，前者更契合文化赞美的语境。描述战争时，“惊心动魄”可以表现过程的激烈及其震撼感；“累累白骨”侧重死亡景象，与此处概括战争的表达不够贴合。因此两处分别选择“瑰丽”和“惊心动魄”。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-003",
+   "no": 3,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 2,
+   "stem": "依次填入括号处最恰当的词语是（   ）。\n（1）许多人（   ），流血流汗，却养不活自己，而有些人整日游手好闲，却衣食无忧。那么出现这种情况时，这个社会一定存在深层次的问题。\n（2）若是事业上遇到挫折，也不要灰心，只要坚持下来，采取有效行动，就终会成功，因为（   ）是成长中的定理。",
+   "options": {
+    "A": "衣不蔽体　否极泰来",
+    "B": "胼手胝足　乐极生悲",
+    "C": "胼手胝足　否极泰来",
+    "D": "衣不蔽体　乐极生悲"
+   },
+   "answer": "C",
+   "analysis": "第一句需要填入表示劳动辛苦的成语，以衔接后面的流血流汗，并与另一类人的游手好闲形成反差。“胼手胝足”写手脚因长期劳作而生茧，能够表达这一意思；“衣不蔽体”着眼于贫困处境，无法突出劳作。第二句由受挫走向成功，需要表达境遇从坏转好，“否极泰来”符合这一方向，“乐极生悲”则恰好相反。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-004",
+   "no": 4,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句排序",
+   "difficulty": 2,
+   "stem": "下列排列中，句意最为连贯的一项是（   ）。\n（1）青少年及广大市民可以从中了解到中华传统优秀文化\n（2）文物和文化遗产承载着中华民族的基因和血脉\n（3）这是对文物和文化遗产最好的传承，是功在当代，利在千秋之举\n（4）正是基于这方面的考虑，文物局才于暑期集中开展宣传展示活动\n（5）人们能够得到“从哪儿来、到哪儿去”的文化启迪全赖于此",
+   "options": {
+    "A": "（2）（4）（5）（3）（1）",
+    "B": "（5）（1）（4）（2）（3）",
+    "C": "（2）（5）（4）（1）（3）",
+    "D": "（5）（2）（4）（3）（1）"
+   },
+   "answer": "C",
+   "analysis": "排序的关键是先介绍文化载体，再说明展示活动及其意义。（2）提出文物与文化遗产的价值，适合开篇；（5）的“此”承接这些载体，解释其带来的文化启迪。（4）再以“基于这方面的考虑”引出开展活动，（1）交代参与者从活动中获得什么，最后由（3）评价这种传承做法，形成价值、行动、效果的完整链条。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-005",
+   "no": 5,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "其他",
+   "difficulty": 2,
+   "stem": "下列句子中没有语病的一项是（   ）。",
+   "options": {
+    "A": "在公司新立项的重大项目上，来自十数个部门共计81人的精英们摩拳擦掌，准备发挥出他们无穷的蕴藏的力量",
+    "B": "果糖的升糖指数确实较低，但其在蜂蜜中含量并不占绝对优势，蜂蜜依然含有大量对血糖影响极大的葡萄糖",
+    "C": "从科学角度看，真菌是保护生态文明和国民生命健康，保持国家经济发展和国家生物安全的重要资源之一",
+    "D": "是破格录取这名偏科十分严重的考生，还是严格遵守招生标准，将他拒之门外？这在校园中广泛的引起了大家的议论"
+   },
+   "answer": "B",
+   "analysis": "本题需检查修饰语的位置及动词与宾语的搭配。B先承认果糖的特点，再说明其占比不足以及蜂蜜中的葡萄糖影响，句子结构和转折关系都成立。A中“无穷的蕴藏的力量”修饰次序混乱，宜表述为“蕴藏的无穷力量”；C用“保持”统领国家生物安全不妥；D的“广泛的引起”表达不规范，可改为“引起广泛议论”。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-006",
+   "no": 6,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "其他",
+   "difficulty": 2,
+   "stem": "下列句子中没有语病的一项是（   ）。",
+   "options": {
+    "A": "各种金融问题促进了写作、记录和印刷的发展，包括对数和概率论的发现，以及无穷数列等数学能力的发展",
+    "B": "在今天的新几内亚，在无数世代之前的史前荒蛮世界，原始人都不曾用美丽的梦和奇妙的想象来填充他们的世界",
+    "C": "调查结果显示，大约80%左右的被调查者认为自然情境中的观察研究才是正确的",
+    "D": "春节元宵节期间是烟花爆竹燃放、销售的高峰期，消防部门郑重提醒广大民众，在燃放和选购时，一定要选择安全合格的烟花爆竹"
+   },
+   "answer": "B",
+   "analysis": "本题考查语病辨析。A用“包括”引出对数、概率论和数列，但它们并不属于写作、记录和印刷的发展，前后概念不对应。C“大约”与“左右”都表示估计，同时使用造成重复。D说“在燃放和选购时，一定要选择安全合格的烟花爆竹”，“选择”只能对应选购，不能对应燃放，而且应当先选购后燃放，搭配和语序都不妥。B虽然并列了两个背景，但主语是原始人，“用美丽的梦和奇妙的想象来填充他们的世界”搭配完整，没有明显语病。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-007",
+   "no": 7,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 1,
+   "stem": "我国各级适老化和信息无障碍改造成效显著，在场景上，贴近老年人常用的电信服务、出行、购物等应用需求；在流程上，实现了“一键订票”“一键订车”等简易操作；在功能上，内容朗读、语音播报、人工直联“一对一”热线等暖心服务日渐丰富。\n这段文字主要强调的是（   ）。",
+   "options": {
+    "A": "老年人群体日益庞大，对经济的推动功不可没",
+    "B": "数字社会的核心依然是人与人之间的联结",
+    "C": "数字社会中，老年人的便利措施越来越多",
+    "D": "推动老年人融入数字社会才会实现和谐发展"
+   },
+   "answer": "C",
+   "analysis": "材料的中心是数字服务对老年人越来越友好。首句直接评价适老化及无障碍改造的效果，随后分别介绍贴近日常需求、简化操作和增加辅助服务，三个层面共同支撑这一判断。C概括了便利措施不断增加的现象。A涉及经济贡献，B讨论人际联结的地位，D提出社会和谐的必要条件，这些都超出了材料说明的范围。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-008",
+   "no": 8,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句排序",
+   "difficulty": 2,
+   "stem": "下列排列中，句意最为连贯的一项是（   ）。\n（1）这无疑与医护行业的特殊性相悖，不利于行业发展，更会导致信任危机\n（2）短视频是一种有效的传播方式，更是令“直播带货”成为职业\n（3）对医护人员利用职务、身份之便直播带货的行为应当严肃查处，以正视听\n（4）投入小，获利大正吸引着各行各业的专业人士争相带货\n（5）不少医护人员凭借专业身份也纷纷加入这一群体",
+   "options": {
+    "A": "（2）（4）（5）（1）（3）",
+    "B": "（2）（5）（3）（4）（1）",
+    "C": "（4）（2）（5）（3）（1）",
+    "D": "（4）（1）（2）（5）（3）"
+   },
+   "answer": "A",
+   "analysis": "这组句子依次展开直播带货的兴起、行业参与、问题及治理。（2）先交代短视频催生带货职业，（4）解释其吸引从业者的原因；（5）的“也”进一步引出医护人员参与。（1）的“这”承接这一行为，说明其对行业与信任的损害，（3）再据此提出查处要求。因此应按（2）（4）（5）（1）（3）排列。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-009",
+   "no": 9,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "当今世界，人类着装形态趋于大同是不争的事实。服装风尚的变迁也正从过去几百年一大变，数十年一小变的区域性传承发展为几年一大变，几季一小变的国际流行时尚。它包容性强、影响力大，很少有人能够置之身外。\n这段文字主要强调的是（   ）。",
+   "options": {
+    "A": "服装时尚是不断变化的，不会始终如一",
+    "B": "很少有人能够摆脱服装时尚变迁的影响",
+    "C": "全球着装正走向一致，同质化",
+    "D": "着装的变化速度正在加快，影响加大"
+   },
+   "answer": "D",
+   "analysis": "材料集中呈现服装时尚传播变化的两个特点：更新更快、影响更广。开头以着装趋同交代背景，接着比较过去与如今的更迭周期，并指出流行已跨越区域，最后说明人们普遍受到影响。D同时概括了速度与影响两个方面。A只说会变化，信息过于笼统；B仅涉及影响范围；C只保留开头的趋同现象，均不如D完整。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-010",
+   "no": 10,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 2,
+   "stem": "依次填入括号处最恰当的词语是（   ）。\n（1）《证券分析》被誉为“投资者的圣经”，其论述（   ），全面细致、智慧之语犹如陈年佳酿，愈久弥香。\n（2）在20世纪以前，西方文明的大多数文化都（   ）了妇女接受正规教育的机会，特别是在科学方面的教育机会。",
+   "options": {
+    "A": "鞭辟入里　剥夺",
+    "B": "入木三分　剥夺",
+    "C": "鞭辟入里　剥削",
+    "D": "入木三分　剥削"
+   },
+   "answer": "A",
+   "analysis": "先看第二空，句中说的是使妇女失去受教育的机会，应当用“剥夺”；“剥削”指无偿占有他人的劳动成果，不能与“机会”搭配，排除C、D。再看第一空，评价对象是著作的论述。“鞭辟入里”形容说理透彻、切中要害，与“论述”搭配最直接，也能和后面的“全面细致”相呼应。“入木三分”原指书法笔力强劲，后来多形容刻画、描写或见解深刻，用来评价系统的论证不如前者贴切。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-011",
+   "no": 11,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "有若干盒玻璃球，每盒装的玻璃球的数量相等，而且只有红绿两种颜色。已知每盒中红色玻璃球与绿色玻璃球的数量比是7∶18，现在从其中一盒中拿走1/2，且都是绿色的，这时，剩余的玻璃球中，红色与绿色玻璃球的数量比是8∶17，则一共有多少盒玻璃球？（   ）",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "6"
+   },
+   "answer": "B",
+   "analysis": "取走的是一盒的一半，变化的只有所有盒子中绿球的总量。为方便运算，可按每盒50个球建模，其中红球14个、绿球36个，取走的绿球为25个。设共有n盒，剩余红球与绿球的总量比满足14n∶（36n－25）＝8∶17，交叉相乘得238n＝288n－200，解得n＝4。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-013",
+   "no": 13,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 2,
+   "stem": "P企业生产某种大型设备，为了方便销售，在甲、乙两个城市分别设有仓库。现在有M、N两家企业订货，其中M企业需要8台，N企业需要3台。已知甲城市仓库有5台，乙城市仓库有6台。每台设备从甲城市仓库运到M企业需要500元，运到N企业需要700元；从乙城市仓库运到M企业需要650元，运到N企业需要870元。\n将机器运送给两家企业，运费最少是（   ）元。",
+   "options": {
+    "A": "7000",
+    "B": "7400",
+    "C": "6960",
+    "D": "7060"
+   },
+   "answer": "A",
+   "analysis": "要使总运费最低，应把甲仓库的设备优先安排在节省更多运费的路线。同一台设备改由甲仓库发出，送M可节省150元，送N可节省170元，因此先用甲仓库的3台满足N，再把甲剩余2台和乙的6台送往M。这样运费为3×700＋2×500＋6×650＝7000元，供货量与需求量也恰好一致。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-014",
+   "no": 14,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 2,
+   "stem": "小王上班时，若以每分钟80米的速度行进，则8:45分到公司，若以每分钟100米的速度行进，则8:30分到，那么，小王上班出发的时刻是（   ）。",
+   "options": {
+    "A": "7:45",
+    "B": "7:35",
+    "C": "7:30",
+    "D": "7:40"
+   },
+   "answer": "C",
+   "analysis": "相同出发时刻走同一路程，到达时刻的差就是两种速度所用时间的差。设全程为s米，根据较慢走法多花15分钟，有s÷80－s÷100＝15，解得s＝6000。以每分钟100米前进，需要6000÷100＝60分钟，因此从8:30往前减去1小时，出发时间为7:30；用较慢速度复核也符合题目条件。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-015",
+   "no": 15,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 3,
+   "stem": "甲、乙、丙三人定期到养老院做义工，甲每隔3天去一次，乙每隔4天去一次，丙每隔5天去一次。若2020年2月10日三人在养老院相遇，则下次三人在养老院相遇的日期为（   ）。",
+   "options": {
+    "A": "2020年4月11日",
+    "B": "2020年4月8日",
+    "C": "2020年4月5日",
+    "D": "2020年4月10日"
+   },
+   "answer": "D",
+   "analysis": "“每隔几天”意味着两次到访之间还要计入间隔后的到访日，三人的实际周期依次为4天、5天和6天。下一次同时到访需经过这些周期的最小公倍数，即60天。2020年是闰年，2月10日以后至月底有19天，再计入3月的31天，共50天，还需进入4月10天，日期即4月10日。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-016",
+   "no": 16,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 2,
+   "stem": "中秋节前夕，某商场购进一批月饼礼盒，在购进价基础上增加50%的利润后出售。全部售完后，从所得收入中拿出1/2又买了一批同样的月饼礼盒。这批月饼礼盒按照之前的定价售出后，获得利润6000元，那么，前后两次共获得利润（   ）元。",
+   "options": {
+    "A": "12000",
+    "B": "8000",
+    "C": "10000",
+    "D": "14000"
+   },
+   "answer": "D",
+   "analysis": "两次销售使用相同进价和售价，利润都等于相应成本的50%。第二次赚6000元，可反推出这次进货花费6000÷50%＝12000元；该金额占第一次销售收入的一半，所以第一次收入为24000元。第一次成本为24000÷1.5＝16000元，其利润为8000元。把两次利润相加，得到14000元。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-017",
+   "no": 17,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "烧杯中有若干某种物质溶液，现往其中注入a克纯净水，则浓度下降到12%，再次注入a克纯净水，浓度又降至8%，那么，第三次注入a克纯净水，则浓度变为（   ）。",
+   "options": {
+    "A": "4%",
+    "B": "7%",
+    "C": "6%",
+    "D": "2%"
+   },
+   "answer": "C",
+   "analysis": "连续加水时溶质质量保持不变，因此溶液总质量与浓度成反比。前两次加水后的总质量比为8∶12＝2∶3，二者相差的一份正好是a克，故这两个时点分别有2a克和3a克溶液。再加入a克水，总质量成为4a克，浓度应为第二次浓度的3/4，即8%×3/4＝6%。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-018",
+   "no": 18,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 2,
+   "stem": "李某驾驶一艘船从甲地逆流而上前往乙地，用时4.5个小时；他返回时用了3个小时。已知河水的流速是10公里/时，那么，甲乙两地之间的路程是多少公里？（   ）",
+   "options": {
+    "A": "220",
+    "B": "200",
+    "C": "160",
+    "D": "180"
+   },
+   "answer": "D",
+   "analysis": "船的静水速度不变，顺流与逆流的速度差等于水速的两倍，即20公里/时。设两地相距s公里，则返回时的速度为s÷3，去程速度为s÷4.5，由此得到s÷3－s÷4.5＝20。两项相减可化为s÷9＝20，解得s＝180。此时顺流速度为60、逆流速度为40，两者都与所给航行时间相符。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-019",
+   "no": 19,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "经济利润",
+   "difficulty": 2,
+   "stem": "甲企业2020、2021两年利润的年均增长率（几何）是32%，已知2020年利润比2019年增长21%，则2021年利润比2020年的增长多少？（   ）",
+   "options": {
+    "A": "44%",
+    "B": "33%",
+    "C": "21%",
+    "D": "56%"
+   },
+   "answer": "A",
+   "analysis": "几何年均增长率需要通过增长倍数相乘计算。把2019年的利润设为100，则2020年利润为121；两年平均每年增长32%，意味着2021年利润为100×1.32²＝174.24。因而2021年相对上一年的增长率为174.24÷121－1＝0.44，即44%，不能直接把两个年度的增长率作算术平均。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-020",
+   "no": 20,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 1,
+   "stem": "某部门员工中，有15人精通PPT制作，有20人善于使用SPSS，只精通PPT制作但不善于使用SPSS的有8人，那么，只善于使用SPSS但不精通PPT制作的有几人？（   ）",
+   "options": {
+    "A": "7",
+    "B": "10",
+    "C": "13",
+    "D": "5"
+   },
+   "answer": "C",
+   "analysis": "先求两项技能都会的人数，再从SPSS使用者中扣除这部分。15名PPT熟练者包括只会PPT的8人以及两项都会者，因此交集人数为15－8＝7。20名善用SPSS的员工同样包含这7人，剩下只善用SPSS者为20－7＝13人。8人属于另一侧的独有部分，不能直接从SPSS总人数中扣减。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-021",
+   "no": 21,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "数量规律",
+   "difficulty": 2,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "B",
+   "analysis": "本题可用每组图形的交点数量建立加法关系。已知第一组依次有2、2、4个交点，末图的数量正好是前两图相加所得。将同一规则用于第二组，已有数量为3和2，因此待补图必须含有5个交点。判断时应核对交点总数，而不能把线段条数或封闭区域数混入统计；相应选项为B。\n故正确答案为 B。",
+   "figs": [
+    "images/qbank/psbc/ec213a641524.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "psbc-022",
+   "no": 22,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "样式规律",
+   "difficulty": 2,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "B",
+   "analysis": "本题需要同时检查对称性质与黑白变化。已有图形保留了轴对称这一共同特征，因此待补图也应能沿某条直线折叠重合；此外，黑色与白色按次序交替，候选图的颜色还须接上这一节奏。只符合其中一条条件仍不足以入选，应先检查对称性，再核对黑白样式，取两项要求的共同结果，对应选项B。\n故正确答案为 B。",
+   "figs": [
+    "images/qbank/psbc/3e74df2386ff.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "psbc-023",
+   "no": 23,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 2,
+   "stem": "根据规律填入问号处的图形是（   ）。",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "B",
+   "analysis": "本题的定位依据由箭头方向和所在区域共同构成。方向上，箭头每次向逆时针方向转过一个直角，因此可先据此排除A、C。随后还要检查小箭头与两幅轮廓的位置关系：它应处在二者共同覆盖的范围内，不能落在仅属于某一图形的部分。继续用这条位置要求筛选，符合两项条件的是B。\n故正确答案为 B。",
+   "figs": [
+    "images/qbank/psbc/25ab2b8a4385.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "psbc-024",
+   "no": 24,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "根据规律，填入问号处的数字是（   ）。",
+   "options": {
+    "A": "11",
+    "B": "10",
+    "C": "8",
+    "D": "9"
+   },
+   "answer": "D",
+   "analysis": "本题的运算关系是把外侧三个数相加，再取结果的一半作为中心数。先核验已有两组：8+19+11=38，38÷2=19；11+6+5=22，22÷2=11，规则一致。待求组外侧为12、2、4，相加得18，折半后为9。因此应选择数值为9的一项，不能把外侧的某个数字单独与中心相配。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/psbc/92de2f46cee8.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "psbc-026",
+   "no": 26,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 2,
+   "stem": "观察数列的变化规律，然后为空缺处选出正确的数：75、60、48、87、21、114、（   ）。",
+   "options": {
+    "A": "-6",
+    "B": "8",
+    "C": "-2",
+    "D": "4"
+   },
+   "answer": "A",
+   "analysis": "本题应把交错出现的两条数列分开观察。第1、3、5项依次为75、48、21，每往后一项都减27；第2、4、6项依次为60、87、114，每往后一项都加27，两条规律相互验证。空缺位于第7项，应接在奇数位置这一列之后，计算21-27=-6。若直接计算所有相邻项的差，会把两条不同变化方向的规律混在一起。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-027",
+   "no": 27,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 2,
+   "stem": "随着通货膨胀的持续，市场普遍认为，十多年来一直在下降的电动力汽车的储能电池的成本将在今年停止下跌，并出现小幅反弹。\n以下哪项为真，则最能加强上述结论？（   ）",
+   "options": {
+    "A": "储能电池的应用领域十分广泛，不只是用在电动汽车上",
+    "B": "储能电池所需要的锂、钴等金属的价格正在不断上升",
+    "C": "今年一季度电动汽车的销量呈同比下降趋势",
+    "D": "与十年前相比，货币的购买力不断下降"
+   },
+   "answer": "B",
+   "analysis": "本题需要补强通胀导致电池成本回升的传导环节。结论针对今年的成本转向，已有依据只给出整体物价上涨，尚缺电池生产投入为何变贵的说明。B把锂、钴等必要原料的涨价引入论证，使原料开支增加与产品成本上升直接衔接。D虽说明长期购买力变化，却不能确定今年电池的具体走势；用途广泛及汽车销量变化也未建立明确的成本联系。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-028",
+   "no": 28,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "加强削弱",
+   "difficulty": 2,
+   "stem": "最近一项调查显示，新能源车整体负面表现结果好于燃油车，但驾驶系统和噪音异响抱怨度明显高于燃油车，调查方认为，在未来一段时间内，新能源车的销量超过燃油车是不可能的。\n以下哪项为真，则最能削弱上述结论？（   ）",
+   "options": {
+    "A": "当前人们购车更在意的是驾驶的舒适性而不是燃油的经济性",
+    "B": "消费者要么在意汽车的动力，要么在意汽车的故障率",
+    "C": "噪音异响，不仅存在于新能源车、燃油车同样有此类问题",
+    "D": "新能源车购车税费少，而且年均养护成本低于燃油车"
+   },
+   "answer": "D",
+   "analysis": "本题的薄弱处在于用部分使用抱怨直接否定销量反超的可能。调查的结论是新能源车短期内无法超过燃油车，主要根据是驾驶系统与异响方面受到更多批评。D补充购置税费和维护支出的优势，说明消费者还可能因总支出较低而购买新能源车，削弱了抱怨必然压制销量的推断。C只说明燃油车也有异响，并没有消除双方抱怨程度的差异，作用较弱。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-029",
+   "no": 29,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "小龙虾是一种水生生物，也是夏季烧烤摊上的必备美食。专家提醒，小龙虾是多种寄生虫的宿主，只有高温蒸煮才能将这些寄生虫杀死，只有寄生虫被杀死，食用小龙虾才不会被感染。甲喜爱小龙虾，但从未因为食用小龙虾而感染过寄生虫。\n若以上信息为真，则可以推知（   ）。",
+   "options": {
+    "A": "有些小龙虾中的寄生虫在离开水后会死亡",
+    "B": "甲所食用的小龙虾是经过高温蒸煮的",
+    "C": "专家提醒的内容是错的",
+    "D": "如今的小龙虾是人工养殖的，寄生虫很少"
+   },
+   "answer": "B",
+   "analysis": "本题应把两个“只有……才……”依次转为必要条件。食用后不受感染，要求寄生虫已被杀灭；寄生虫能够被杀灭，又要求采取高温蒸煮。两者相接，便得到不受感染→寄生虫被杀灭→经过高温蒸煮。甲的食用经历满足前面的事实，因此可推出其吃过的小龙虾经过这种处理。离水死亡和人工养殖都没有信息支持，也不能据此否定专家所说的条件。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-030",
+   "no": 30,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "归纳与解释",
+   "difficulty": 2,
+   "stem": "在过去十年里，全球广义货币M2与GDP的比重增长了约32%，狭义货币M1与GDP的比重则增长了约55%，利率上升的同时货币发行仍然保持了较快的增长速度，这是一个较为特殊的现象。\n由上述文字可推知（   ）。",
+   "options": {
+    "A": "M1和M2与GDP的比重同时增加是不正常的",
+    "B": "一般情况下，利率上升与货币发行增长较快是不能同时存在的",
+    "C": "利率上升和货币发行增长速度不足以解释M1和M2比重增加的现象",
+    "D": "过去十年利率上升的速度仍然比货币发行速度慢"
+   },
+   "answer": "B",
+   "analysis": "本题需要从现象的特殊性还原通常状态。文字强调的异常组合，是利率提高时货币投放仍扩张很快，由此可理解为一般情形下两者不会这样同时出现，B与这一含义相符。两个货币指标占GDP比例升高只是背景事实，不能据此单独判定异常。文中既未比较利率与货币投放各自增长的快慢，也未讨论这两种变化是否足以解释比重提高。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-031",
+   "no": 31,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "行程问题",
+   "difficulty": 2,
+   "stem": "为了方便人们出行，相距120公里的A、B两个城市之间开设了城际公交，同一条路线有两种车次分别为快线和慢线，快线车与慢线车的速度比为3∶2，慢线车上午8点30分出发，快线车晚出发20分钟，最终快线车比慢线车早到B城市，则快线车追上慢线车的时间为（   ）。",
+   "options": {
+    "A": "9:30",
+    "B": "9:10",
+    "C": "9:00",
+    "D": "9:40"
+   },
+   "answer": "A",
+   "analysis": "本题可利用速度比消去实际车速。把慢线、快线每分钟的路程分别记为2v、3v；快线启动前，慢线已行驶20分钟，领先距离为40v。两车同向行驶时每分钟缩小的距离为v，所以快线启动后需要40分钟才能追上。快线的发车时刻是8时50分，再加40分钟得到9时30分。快线先到终点也保证追及发生在途中。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-032",
+   "no": 32,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 3,
+   "stem": "小明报了三个兴趣班分别是书法、美术、游泳，每个兴趣班上课时间是晚上，每天只能参加一个兴趣班，每周一次且时间固定。已知小明周一要上晚自习，且他不希望一周内有连续两天晚上不上课也不上晚自习，也不希望把书法和游泳兴趣班安排在连续的两个晚上，则一周（七天）安排方式一共有（   ）种。",
+   "options": {
+    "A": "36",
+    "B": "20",
+    "C": "24",
+    "D": "12"
+   },
+   "answer": "B",
+   "analysis": "本题可先确定三个上课夜晚，再分配课程。周一已有晚自习，其余六晚中需选三个休息夜，且休息夜互不相邻。于是课程只能排在（周三、周五、周日）、（周二、周四、周六）、（周三、周五、周六）、（周三、周四、周六）这四组日期。前两组中课程互不相邻，各有3!=6种排法。后两组各含一对连续夜晚，全部6种排法中有2种把书法和游泳同时放入该对日期，须扣除，各剩4种。因此总数为6+6+4+4=20。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-033",
+   "no": 33,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 1,
+   "stem": "计算：(89^2+99^2+378)/181=（   ）。",
+   "options": {
+    "A": "100",
+    "B": "1000",
+    "C": "10",
+    "D": "10000"
+   },
+   "answer": "A",
+   "analysis": "本题可将分子直接算成181的整百倍。先分别求平方，89²=7921，99²=9801，两者相加为17722，再加378得到18100。由于18100=181×100，除以181后结果为100。运算顺序是先完成括号内的平方与加法，再用整个结果作除法；378属于分子，不能在完成除法后才加上。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-034",
+   "no": 34,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "已知7x^2+10x-9的得数是一个偶数，且x是一个整数，则关于x的判断中正确的是（   ）。",
+   "options": {
+    "A": "令算式得数为偶数的x不存在",
+    "B": "x既可能是偶数，也可能是奇数",
+    "C": "x一定是奇数",
+    "D": "x一定是偶数"
+   },
+   "answer": "C",
+   "analysis": "本题只需比较各项的奇偶性。对任意整数x，10x总能被2整除，所以整体为偶数意味着7x²-9也须为偶数。9为奇数，因此7x²必须为奇数；7本身为奇数，故x²为奇数，进而x也只能为奇数。反过来，奇数x确实使奇数加偶数减奇数得到偶数，条件能够满足，可以排除不存在解与偶数解的说法。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-035",
+   "no": 35,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：(24又4/11-8又94/121+5又7/11-3又27/121)×(5-5/18)=（   ）。",
+   "options": {
+    "A": "90",
+    "B": "17/11",
+    "C": "85",
+    "D": "11/18"
+   },
+   "answer": "C",
+   "analysis": "本题宜先合并带分数，再处理乘法。把第一个括号中的整数与分数分别归并：整数部分为24-8+5-3=18；正分数4/11+7/11=1，需要减去的分数94/121+27/121=1，两部分分数恰好抵消。因此前一因子是18，后一因子5-5/18=85/18，约去相同的18后，乘积为85。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-036",
+   "no": 36,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：一个四位整数M，各位数字均不是0，且彼此不同。现将其各位数字重新排列，得到的最大数比M大3186。得到最小数比M小900，则M是（   ）。",
+   "options": {
+    "A": "2135",
+    "B": "3798",
+    "C": "3867",
+    "D": "2435"
+   },
+   "answer": "A",
+   "analysis": "本题的两个差值必须由同一组数字的最大、最小排列同时满足。取A项2135，其四个非零数字互不重复，降序排列为5321，升序排列为1235。计算得到5321-2135=3186、2135-1235=900，两条要求完全吻合。排序时应把较大数字依次放到高位以求最大值，反向排列以求最小值，不能任意挑选两个重排结果作差。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-037",
+   "no": 37,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "计算：一个两位数，除以2余1，除以3余2，除以5余4，这样的数有多少个？（   ）",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "1",
+    "D": "4"
+   },
+   "answer": "B",
+   "analysis": "本题的三个余数都有比除数少1的共同点。若该数记为n，则n+1同时被2、3、5整除，因此它是最小公倍数30的倍数，可写成n=30k-1。由10≤n≤99，正整数k只能取1、2、3，对应29、59、89；下一项119已超过两位数上限。所以共有3个符合条件的数，范围限制也排除了继续增加的情形。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-038",
+   "no": 38,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "容斥与最值",
+   "difficulty": 1,
+   "stem": "将8本书分给4位小朋友，每位小朋友至少得1本，那么，得书最多的小朋友最多得几本书？（   ）",
+   "options": {
+    "A": "4",
+    "B": "7",
+    "C": "6",
+    "D": "5"
+   },
+   "answer": "D",
+   "analysis": "本题求的是单个孩子所得书数的最大值。要把某人的份额尽量扩大，就应先使另外三人各自只达到最低要求，每人拿1本，共占3本。余下8-3=5本可全分给同一人，形成5、1、1、1的分配，确实满足人人有书。若有人拿6本，其余两本便不足以照顾另外三人，因而5就是能够达到的上限。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-039",
+   "no": 39,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 3,
+   "stem": "某次考试有40道选择题，答对得5分，答错扣6分，不答不得分。本次考试中，小王的分数是50分，在尽可能多的答题情况下，他没有作答的题目有多少道？（   ）",
+   "options": {
+    "A": "8",
+    "B": "7",
+    "C": "5",
+    "D": "6"
+   },
+   "answer": "A",
+   "analysis": "本题要在得分固定的条件下使空题数最小。设答对x道、答错y道，则5x-6y=50。按5取余可知y必须是5的倍数，令y=5k，便有x=10+6k，总作答量为10+11k。它不能超过40，所以非负整数k最多为2；此时答对22道、答错10道，作答32道，剩余8道未答。再增大k会使作答量超过题目总数，因此已达到上限。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-040",
+   "no": 40,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 3,
+   "stem": "已知1^3+2^3+3^3+…+n^3=(1+2+3+…+n)^2，则1^3+3^3+5^3+…+29^3=（   ）。",
+   "options": {
+    "A": "102227",
+    "B": "102867",
+    "C": "101025",
+    "D": "103675"
+   },
+   "answer": "C",
+   "analysis": "本题可用连续整数的立方和减去偶数的立方和。先取1至30的所有立方，再扣除2至30的偶数立方，留下的恰好是1至29的奇数立方。按所给恒等式，前者为(30×31÷2)²=465²；后者提出2³后，为8×(15×16÷2)²=8×120²。因此所求为216225-115200=101025。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-041",
+   "no": 41,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "平均数与倍数",
+   "difficulty": 1,
+   "stem": "2021年A市R&D经费投入总量大约是2011年时的（   ）倍。",
+   "options": {
+    "A": "2.8",
+    "B": "3.3",
+    "C": "5.1",
+    "D": "4.2"
+   },
+   "answer": "A",
+   "analysis": "本题求同一指标在两个年份之间的倍数，直接用后期数除以前期数。资料列明，A市2021年的研发投入为2629.3亿元，2011年为936.6亿元，因此倍数为2629.3÷936.6≈2.81。也可用936.6×2.8=2622.48反向检验，该值与2021年的投入很接近，选2.8倍。\n故正确答案为 A。",
+   "figs": [],
+   "material": "psbc-m0"
+  },
+  {
+   "id": "psbc-042",
+   "no": 42,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "下列关于A市研究与试验发展（R&D）经费呈现的变化特点的表述中，正确的是（   ）。\n（1）从经费分配看，基础研究投入进一步加强，试验发展所占比重最大。\n（2）从主体看，科研机构和企业是开展研发活动的主力。\n（3）从行业看，但凡龙头企业集聚的行业，R&D投入强度越大。",
+   "options": {
+    "A": "只有（1）和（3）",
+    "B": "只有（1）和（2）",
+    "C": "只有（2）和（3）",
+    "D": "三项都正确"
+   },
+   "answer": "B",
+   "analysis": "本题须分别核实投入类型、活动主体与行业特征，避免从单个行业推及全部行业。基础研究金额比上年增加13.2%，占比也提高0.1个百分点；三类研究中试验发展占58.9%，高于25%和16.1%。科研机构和企业分别占43.6%、43.2%，合计86.8%，承担主要投入。资料只描述信息服务业的龙头企业集聚与高投入强度，不能推广为所有行业的必然规律，因此B所含的两项成立。\n故正确答案为 B。",
+   "figs": [],
+   "material": "psbc-m0"
+  },
+  {
+   "id": "psbc-043",
+   "no": 43,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2021年，A市科研机构R&D经费投入大约是（   ）亿元。",
+   "options": {
+    "A": "1146.37",
+    "B": "453.69",
+    "C": "1275.69",
+    "D": "652.37"
+   },
+   "answer": "A",
+   "analysis": "本题可用总额与占比求某一主体的投入，并用资料中的直接数据核对。2021年全市研发投入2629.3亿元，科研机构占43.6%，故其金额约为2629.3×43.6%=1146.37亿元。资料另列科研机构投入1146.2亿元，两者的微小差别来自占比四舍五入，不影响选A。\n故正确答案为 A。",
+   "figs": [],
+   "material": "psbc-m0"
+  },
+  {
+   "id": "psbc-044",
+   "no": 44,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 1,
+   "stem": "2021年A市生产总值大约是（   ）亿元。",
+   "options": {
+    "A": "40264.93",
+    "B": "2468.13",
+    "C": "2812.99",
+    "D": "39541.39"
+   },
+   "answer": "A",
+   "analysis": "本题以研发投入强度作为比重，反求全市生产总值。资料给出2021年的研发支出为2629.3亿元，投入强度6.53%，即研发支出÷生产总值=6.53%。所以生产总值=2629.3÷0.0653≈40264.93亿元。注意6.53%须化为0.0653，所得单位仍为亿元。\n故正确答案为 A。",
+   "figs": [],
+   "material": "psbc-m0"
+  },
+  {
+   "id": "psbc-045",
+   "no": 45,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 2,
+   "stem": "根据资料，下列表述中正确的一项是（   ）。",
+   "options": {
+    "A": "自2011年以来，A市R&D经费投入强度逐年升高",
+    "B": "2021年，A市应用研究R&D经费同比增速低于基础研究经费的同比增速，但投入总量却比其他类型都高",
+    "C": "2021年，A市高等院校R&D经费较去年同期增长了0.2亿元，在所有主体中最高",
+    "D": "从数据看，A市R&D经费投入最大的是信息服务业，而不是规模以上工业企业"
+   },
+   "answer": "D",
+   "analysis": "本题需交叉核对趋势、增速、金额和行业比较。历年投入强度有升有降，A所说“逐年升高”不成立。应用研究增速15%高于基础研究的13.2%，且其657亿元少于试验发展的1549.8亿元，B不成立。高校投入增加292.2×11.4%÷1.114≈29.9亿元，C把占比相差的0.2个百分点当作金额。信息服务业投入611.6亿元，超过工业企业的313.5亿元，D的行业比较成立。\n故正确答案为 D。",
+   "figs": [],
+   "material": "psbc-m0"
+  },
+  {
+   "id": "psbc-046",
+   "no": 46,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "从文中可知，数据中心的功能主要体现在哪些方面？（   ）\n（1）允许公司实现全网域，全虚拟化工作\n（2）存储数据，并可以按照算法处理数据，从中获得商业价值\n（3）确保公司业务产生的数据只能为自己所用",
+   "options": {
+    "A": "（2）（3）",
+    "B": "（1）（2）",
+    "C": "（1）（3）",
+    "D": "三项都正确"
+   },
+   "answer": "A",
+   "analysis": "本题可以先找没有依据的说法。（1）提到全网域、全虚拟化工作，而文中的“虚拟化”只用来解释单个计算实例耗电下降，并没有说数据中心能让公司实现全虚拟化工作，因此（1）不成立，含有（1）的B、C、D都可以排除。（2）对应“大规模存储和处理他们的数据”。（3）与“为物理服务器和数据提供安全性”相关，虽然“只能”说得比原文重，但指向的是数据安全这一功能。综合比较，只有A不含错误的（1）。\n故正确答案为 A。",
+   "figs": [],
+   "material": "psbc-m1"
+  },
+  {
+   "id": "psbc-047",
+   "no": 47,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句填空/衔接",
+   "difficulty": 1,
+   "stem": "结合上下文，文段第五段横线处填入最恰当的一句是（   ）。",
+   "options": {
+    "A": "相比于数据中心的耗电量，数据中心对经济的撬动作用更大",
+    "B": "无论是以前的工业经济，还是现在的数字经济，都是由现代科技创造出来的繁荣",
+    "C": "随着数据中心总体能效水平提高，数据中心的战略地位越来越重要",
+    "D": "数据中心作为互联网和各行业数字化的一个技术实体，应用于生产生活的多个环节"
+   },
+   "answer": "A",
+   "analysis": "本题的突破口是横线前后话题的转换。前面讨论用电需求及能源效率，后面转入产业收益，并举出每度电带动逾30元行业收入的例子。A把耗电与经济带动作用放在一起比较，能够承接前文并领起后文。B的话题扩展到两类经济的来源，C重在战略地位，D重在应用范围，都没有直接引出随后对经济效益的说明。\n故正确答案为 A。",
+   "figs": [],
+   "material": "psbc-m1"
+  },
+  {
+   "id": "psbc-049",
+   "no": 49,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "对于数据中心的未来，文中未提及以下哪个观点？（   ）",
+   "options": {
+    "A": "单位能耗将逐渐降低",
+    "B": "将配备新能源发电站",
+    "C": "传统产业越来越重视数据中心建设",
+    "D": "成为数字经济的基础设施"
+   },
+   "answer": "B",
+   "analysis": "本题区分采用某种电力与自己配建发电设施，二者不能等同。文中设想以风能、水能等可再生能源替代化石能源供电，但没有说数据中心要拥有或建设发电站，B增加了具体实施方式。能效改进对应A，传统产业转型对数据中心的依赖对应C，数字经济底座及基础设施的定位对应D，均能找到相关表述。\n故正确答案为 B。",
+   "figs": [],
+   "material": "psbc-m1"
+  },
+  {
+   "id": "psbc-050",
+   "no": 50,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 2,
+   "stem": "从文中可知，数字经济向低碳转变，主要措施有（   ）。\n（1）更新制冷设备，提高制冷效果\n（2）采用风电、水电作为能源\n（3）扩大规模，提高虚拟化程度",
+   "options": {
+    "A": "只有（1）和（3）",
+    "B": "三项都是",
+    "C": "只有（2）和（3）",
+    "D": "只有（1）和（2）"
+   },
+   "answer": "B",
+   "analysis": "本题归纳降低数据中心碳排放的技术路径，需把正文不同位置的信息合并。改进制冷和供电配套，能够压低基础设施的额外电耗；以风电、水电等替代化石能源供电，能够降低用电对应的碳排放；集中建设较大规模设施并提高服务器虚拟化水平，可降低单次计算的用电需求。三个方面都能从资料中的能效改进或能源替代得到支持。\n故正确答案为 B。",
+   "figs": [],
+   "material": "psbc-m1"
+  },
+  {
+   "id": "psbc-051",
+   "no": 51,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "商业银行的资本充足率是重要的监管指标，它的计算公式是（   ）。",
+   "options": {
+    "A": "资本充足率=（总资本-对应资本扣减项）/风险加权资产×100%",
+    "B": "资本充足率=（核心资本-对应资本扣减项）/风险加权资产×100%",
+    "C": "资本充足率=（核心资本-风险加权资产）/对应资本扣减项×100%",
+    "D": "资本充足率=（总资本-风险加权资产）/对应资本扣减项×100%"
+   },
+   "answer": "A",
+   "analysis": "本题考查资本充足率的计算口径。先汇总符合监管要求的资本，再减去应扣除的项目，得到资本净额。计算式为：资本充足率＝资本净额÷风险加权资产×100%，衡量资本对风险的覆盖程度。A符合这一关系。B仅采用核心资本，计算范围较窄；C、D既错误地将风险加权资产放入分子相减，又把扣减项作为分母。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-052",
+   "no": 52,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "对某种商品来说，它的需求曲线表示的是该种商品的（   ）之间的关系。",
+   "options": {
+    "A": "生产量和商品购买量",
+    "B": "购买量和商品生产量",
+    "C": "生产量和商品价格",
+    "D": "购买量和商品价格"
+   },
+   "answer": "D",
+   "analysis": "需求曲线刻画价格变化与购买意愿之间的对应关系。把收入、偏好、相关商品价格等条件固定后，考察消费者在不同价格水平愿意且能够购入多少商品，就得到曲线上的各个点。这里的购买量指需求数量，并非已经实现的成交量。D包含价格与需求量两个变量；A、B、C均引入生产量，不能表达需求曲线的含义。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-053",
+   "no": 53,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "它是一种开放式基金，在交易所上市，且跟踪标的指数变化，投资者可以像买卖股票一样买卖该种基金，但申购时须以一篮子股票换取基金份额。这段话描述的是（   ）。",
+   "options": {
+    "A": "ETF",
+    "B": "RTC",
+    "C": "FOF",
+    "D": "UFH"
+   },
+   "answer": "A",
+   "analysis": "本题考查ETF的交易与申赎机制。传统股票ETF依照某一指数配置组合，份额既能在交易所买卖，也能按约定以成组证券进行申购或赎回；题干列出的几项特点共同指向A。FOF主要把其他基金作为投资对象，其名称不能说明具备上述机制；B、D也不是这种基金的通行类别名称。实物交付是股票ETF的典型安排。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-054",
+   "no": 54,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "一般来说，定活比数值较高的商业银行，存在的情况是（   ）。",
+   "options": {
+    "A": "存在被挤兑的风险",
+    "B": "资金成本较高",
+    "C": "流动资金不足",
+    "D": "盈利水平较高"
+   },
+   "answer": "B",
+   "analysis": "本题考查存款结构对付息成本的影响。定活比通常以定期存款除以活期存款，数值上升意味着定期资金的相对份额增加。在相同利率环境下，定期存款通常需要支付更高利息，因此平均筹资成本随之上升，B符合这一关系。较稳定的定期资金不会必然导致挤兑或流动资金短缺，银行盈利还取决于资产收益、费用和风险损失等因素。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-055",
+   "no": 55,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "参与货币市场的交易主体，其目的主要是（   ）。",
+   "options": {
+    "A": "取得货币期权",
+    "B": "获取长期资金",
+    "C": "周转短期资金",
+    "D": "赚取外汇价差"
+   },
+   "answer": "C",
+   "analysis": "货币市场的核心功能是调剂近期资金余缺。其工具期限通常不超过一年，参与者可以融入临时所需资金，也可以安排短期闲置资金，从而满足支付和周转需要，C与这一功能一致。获取长期资本主要依靠资本市场；货币期权属于衍生工具，外汇价差属于外汇交易收益，都不能概括参与货币市场的主要目的。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-057",
+   "no": 57,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "下列哪一类理财产品可以投资于债权类、权益类、商品及金融衍生品，且每一类资产的占比不超过总投资的80%？（   ）。",
+   "options": {
+    "A": "混合类理财产品",
+    "B": "另类理财产品",
+    "C": "对冲类理财产品",
+    "D": "QDII投资类理财产品"
+   },
+   "answer": "A",
+   "analysis": "本题考查理财产品按投资性质分类的规则。若债权、权益或商品及衍生品中的某一类达到80%，产品便分别进入相应的单一类别；多类配置且没有一类达到该门槛时，归入混合类，故A相符。另类、对冲更多描述投资对象或策略，QDII涉及境外投资资格或安排，均不是这里依据配置比例划分出的对应类别。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-058",
+   "no": 58,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "银行同业拆借市场的主要标的物是（   ）。",
+   "options": {
+    "A": "证券化的贷款",
+    "B": "票据",
+    "C": "现金",
+    "D": "股票等权证类资产"
+   },
+   "answer": "C",
+   "analysis": "同业拆借调剂的是金融机构之间可用于支付清算的短期货币资金。拆入方取得一定期限的资金使用权，拆出方获得利息，结算通常体现为准备金账户余额的划转。C中的现金应按这一货币资金含义理解。证券化贷款、票据和股票类资产各有相应交易市场，并非同业拆借直接交易的标的。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-059",
+   "no": 59,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "消费物价指数衡量和反映生活费用的变动，下列哪项描述不是消费物价指数的缺点？（   ）",
+   "options": {
+    "A": "没有考虑产品质量的变动",
+    "B": "低估了生活费用的增加",
+    "C": "没有考虑新产品引入带来的福利增加",
+    "D": "忽略了消费者的替代倾向"
+   },
+   "answer": "B",
+   "analysis": "本题考查传统固定篮子CPI相对生活成本的测度偏差。消费者会改买相对便宜的商品，新品和质量改进也可能提升同等支出的实际效用；若指数未及时、充分反映这些变化，就容易把维持相同生活水平所需的费用增幅估得偏高。A、C、D分别涉及质量、新品和替代行为，B所述的向下偏差不属于这一组常见缺陷。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-060",
+   "no": 60,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 3,
+   "stem": "在使用票汇时，应尽可能采取“中心汇票”制度，目的是（   ）。",
+   "options": {
+    "A": "提高票汇的安全性、增加贴现率",
+    "B": "避免票据在邮寄中丢失、损毁或篡改",
+    "C": "拉直回款路线，提高汇款时效和质量",
+    "D": "减少汇票中结算步骤及相应手续费"
+   },
+   "answer": "C",
+   "analysis": "中心汇票的关键是把付款安排在所用货币的主要清算中心，通常由当地联行或代理行办理。资金因而可以沿较直接的路径完成结算，减少绕经其他地点的情况，主要改善汇款速度和处理效率，C符合这一作用。A涉及的贴现率并非该制度目标，B着眼于纸质票据保管，D强调的费用节约也未准确概括其核心目的。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-062",
+   "no": 62,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "普惠金融的重点业务领域中不包括（   ）。",
+   "options": {
+    "A": "普惠型小微企业主贷款",
+    "B": "个人创业担保贷款",
+    "C": "“专精特新”公司经营贷款",
+    "D": "普惠型个体工商户贷款"
+   },
+   "answer": "C",
+   "analysis": "普惠金融强调金融服务的可得性，重点覆盖小微经营者、就业创业人群等。小微企业主、个体工商户及符合条件的个人创业担保贷款，直接对应这些服务对象。“专精特新”体现企业的技术与经营特色，单凭这一认定无法判断企业规模、授信额度或普惠统计归属，因此不能将其单列为题目所述的业务类别。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-063",
+   "no": 63,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "按照行业区分、计算个人经营贷款总额，并设置行业总额最高值，行业内个人经营贷贷款总额不能超过最高值，这种做法的主要目的是（   ）。",
+   "options": {
+    "A": "让信贷资金流入实体经济、避免空转",
+    "B": "提升商业银行对小微企业的扶持力度",
+    "C": "更好地降低行业贷款发放成本",
+    "D": "管控个人经营贷过于集中的风险"
+   },
+   "answer": "D",
+   "analysis": "本题考查贷款组合的行业集中风险。同行业借款人往往共同受到需求、价格、政策和景气变化影响，即使分散给许多个人，一次行业冲击仍可能引发集中违约。对每个行业设置余额上限，可限制这类相关性风险在全行贷款组合中的累积，D符合目的。A侧重用途约束，B侧重支持力度，C侧重经营成本，都未抓住行业限额的作用。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-064",
+   "no": 64,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "下列关于开放式基金的表述中，错误的一项是（   ）。",
+   "options": {
+    "A": "价格主要由市场供求关系决定",
+    "B": "主要以现金形式分红",
+    "C": "基金存续没有固定期限",
+    "D": "可以随时购买或赎回"
+   },
+   "answer": "A",
+   "analysis": "本题考查普通非上市开放式基金的申赎定价。办理申购、赎回时，金额通常以对应开放日的份额净值为基础，再计入约定费用，A所述市场供求定价不符合这一机制。此类基金一般没有固定终止日期，投资者可在开放日依规则办理申赎；收益分配可以采取现金方式，也可按约定选择红利再投资。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-066",
+   "no": 66,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "为（   ），银保监会制定《商业银行理财业务监督管理办法》与《关于规范金融机构资产管理业务的指导意见》（简称“资管新规”）充分衔接，共同构成银行开展理财业务需要遵循的监管要求。\n（1）落实党中央、国务院关于打好防范化解重大风险攻坚战的决策部署\n（2）促进统一资产管理产品监管标准\n（3）推动银行理财业务规范健康发展",
+   "options": {
+    "A": "只有（1）和（2）",
+    "B": "只有（2）和（3）",
+    "C": "只有（1）和（3）",
+    "D": "三项都是"
+   },
+   "answer": "D",
+   "analysis": "本题考查银行理财监管规则的制定目的。不同机构开展资产管理业务，需要协调监管口径，减少规则差异形成的套利空间；配套办法进一步细化银行理财的运行、风险控制和投资者保护要求。防范重大金融风险是政策背景，标准协调与业务健康发展是直接目标，三项内容相互衔接，均属于制定该办法的考虑。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-067",
+   "no": 67,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "商业银行高级管理层对董事会负责，接受（   ）的监督。",
+   "options": {
+    "A": "银保监会",
+    "B": "董事会",
+    "C": "监事会",
+    "D": "股东大会"
+   },
+   "answer": "C",
+   "analysis": "本题考查银行内部治理中的责任与监督关系。在题目采用的治理架构中，董事会制定经营政策并向管理层授权，管理层负责执行和日常经营，监事会履行监督职责。向董事会负责与接受监事会监督可以同时成立。监管部门实施外部监管，股东大会依法决定重大事项，均不替代题目所问的内部监督主体。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-070",
+   "no": 70,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "投资组合可以有效降低风险，但要求（   ）。\n（1）各组合资产相关性要尽可能低。\n（2）各组合资产占比尽可能相同。",
+   "options": {
+    "A": "仅（2）正确",
+    "B": "仅（1）正确",
+    "C": "两项都不正确",
+    "D": "两项都正确"
+   },
+   "answer": "B",
+   "analysis": "本题考查分散投资降低风险的条件。组合波动不仅取决于每项资产自身的波动，也取决于资产价格是否同向变化。相关程度较低时，一项资产的不利变化更可能被其他资产的表现部分抵消，因此降低资产间的相关性有助于分散风险。配置比例应结合风险、收益及投资约束确定，各资产等比例配置并非实现分散效应的必要条件。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-071",
+   "no": 71,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "如果两笔贷款的信用风险随着风险因素的变化同时上升，这说明（   ）。",
+   "options": {
+    "A": "两笔贷款是负相关，同时发生风险损失的概率小",
+    "B": "两笔贷款是负相关，同时发生风险损失的概率大",
+    "C": "两笔贷款是正相关，同时发生风险损失的概率小",
+    "D": "两笔贷款是正相关，同时发生风险损失的概率大"
+   },
+   "answer": "D",
+   "analysis": "本题考查贷款组合中风险相关性的含义。同一不利因素使两项债权的信用状况一并恶化，体现的是风险同向变化，即正相关。这样的贷款组合容易集中承受同一冲击，分散作用较弱，相较于风险独立或反向变化的组合，出现共同损失的可能性更高。但正相关并不意味着两笔贷款必然同时违约。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-072",
+   "no": 72,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "根据《商业银行法》，商业银行不得向关系人发放信用贷款。这里，“关系人”指的是（   ）。",
+   "options": {
+    "A": "商业银行所在地的政府部门",
+    "B": "商业银行的自然人客户",
+    "C": "商业银行的所有工作人员",
+    "D": "商业银行的信贷业务人员"
+   },
+   "answer": "D",
+   "analysis": "本题考查银行对关系人授信的法定限制。办理信贷业务的人员属于关系人范围，因此银行不能向其提供无担保的信用贷款。相关范围还涵盖银行董事、监事、管理人员及其近亲属，以及特定关联企业。普通自然人客户和所在地政府部门并不因这一身份当然成为关系人，C又把范围扩大到了所有员工，均不符合规定。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-073",
+   "no": 73,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "在了解某借款企业情况时，信贷人员发现第一大股东持股比例过低，这会对公司经营带来哪种问题？（   ）",
+   "options": {
+    "A": "容易被恶意收购",
+    "B": "销售战略推动迟缓",
+    "C": "人员流动过大",
+    "D": "现金流不足"
+   },
+   "answer": "A",
+   "analysis": "本题考查股权分散对公司控制权的影响。最大股东持股较少，通常意味着其对表决权的控制较弱，外部收购者可能通过购买较少比例的股份取得重要影响甚至控制权，企业因此更易面临非友好收购。销售推进、人员稳定与现金充足程度还取决于经营管理和财务状况，不能仅由第一大股东的持股比例直接推出。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-074",
+   "no": 74,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "下列关于商业银行风险管理基础设施的表述中，错误的一项是（   ）。",
+   "options": {
+    "A": "IT系统的复杂程度应与商业银行的资产负债表等的复杂性相适应。",
+    "B": "从商业银行各个业务部门抽取的数据都属于内部数据范畴。",
+    "C": "IT系统属于风险管理基础设施，但数据不是。",
+    "D": "风险管理基础设施应能够帮助商业银行识别、评估并缓释风险。"
+   },
+   "answer": "C",
+   "analysis": "本题考查风险管理所需的数据和技术基础。银行识别风险敞口、计量可能损失并监测变化，既要依靠可靠数据，也要依靠能够汇集、处理和传递信息的系统；缺少任一方面，都难以保证管理有效。A强调系统能力与业务复杂度匹配，B涉及行内业务数据，D说明基础设施的用途。C排除数据，因而表述错误。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-075",
+   "no": 75,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "下列关于银行本票的认识中，错误的一项是（   ）。",
+   "options": {
+    "A": "银行本票的支付是“见票即付”，信誉较高。",
+    "B": "银行本票是由商业银行发行的。",
+    "C": "银行本票是不记名的，因此可以转让。",
+    "D": "银行本票可以兑现现金。"
+   },
+   "answer": "C",
+   "analysis": "本题考查银行本票的记名要求和使用规则。本票由银行签发并承担付款义务，持票人依法提示后可要求付款。票面须载明收款人，不能视作匿名凭证；是否能够流转，应依背书规则及票面记载判断，不能用“不记名”解释。标有“现金”的本票可供取现，但不得背书转让，因此取现功能与转让资格应分别理解。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-077",
+   "no": 77,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "在各类贷款中，信用贷款的最大特点是（   ）。",
+   "options": {
+    "A": "期限短",
+    "B": "不需要抵押和保证",
+    "C": "额度小",
+    "D": "申请便利，放贷快"
+   },
+   "answer": "B",
+   "analysis": "本题考查信用贷款与担保贷款的分类依据。信用贷款主要依据借款人的资信和偿还能力发放，不要求另外提供抵押物、质押财产或第三方保证，这正是B所指的特征。期限、金额和审批速度会因产品及客户情况而变化，不能据此界定信用贷款。无需担保也不等于免做审查，银行仍要核验还款来源。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-078",
+   "no": 78,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "有的商业银行将大部分资产投资于新产品、新行业，以求高收益；而有的商业银行则投资于成熟的行业，以求收益更加稳定。这反映的是不同商业银行之间，在哪一方面上的区别？（   ）。",
+   "options": {
+    "A": "盈利偏好",
+    "B": "战略偏好",
+    "C": "业务偏好",
+    "D": "风险偏好"
+   },
+   "answer": "D",
+   "analysis": "本题考查风险偏好在资产配置中的表现。新产品和新行业通常伴随较多不确定性，银行若愿意承担这些波动以争取较高回报，说明其接受风险的程度较高；偏向成熟领域并重视收入稳定，则体现较为稳健的取向。两种做法的核心差别在于为实现收益目标愿意承受何种风险，而非单纯的产品类别或盈利愿望。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-079",
+   "no": 79,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "管理营销",
+   "difficulty": 2,
+   "stem": "商业银行大都从哪一角度对客户进行分级，并据此提供不同的理财业务？（   ）。",
+   "options": {
+    "A": "现金流量大小",
+    "B": "风险承受能力",
+    "C": "资产规模大小",
+    "D": "信用状况好坏"
+   },
+   "answer": "C",
+   "analysis": "本题考查银行理财客户的服务分层。银行开展客户经营时，常以可投资资产或在本行持有的金融资产金额划分服务层级，据此安排普通理财、财富管理及私人银行等服务。现金流和信用状况可以辅助了解客户，但不是这一层级划分的主要尺度。风险承受能力主要用于判断产品是否适合客户，与服务层级的划分用途不同。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-080",
+   "no": 80,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "法律",
+   "difficulty": 2,
+   "stem": "李某是H公司的销售人员，持有多份盖章的该公司空白合同，李某离职后，仍持有这些合同，并以这些合同与毫不知情的G公司订立了购买合同。那么，此事件中合同的效力是（   ）。",
+   "options": {
+    "A": "难以明确",
+    "B": "待定",
+    "C": "有效的",
+    "D": "无效的"
+   },
+   "answer": "C",
+   "analysis": "本题考查表见代理对善意交易的保护。李某离职后通常已失去代表H公司订约的权限，但盖有公司印章的合同文本形成了可供信赖的授权外观。在G公司不知权限已终止，且没有应当知情的过失时，该外观足以支持其合理信赖，合同可对H公司发生约束。不能只因代理人的劳动关系已经结束，就认定合同无效或效力待定。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-081",
+   "no": 81,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 2,
+   "stem": "固定资产剩余寿命可以用来衡量借款公司固定资产的平均使用寿命，其计算公式是（   ）。",
+   "options": {
+    "A": "净折旧固定资产/折旧支出",
+    "B": "净折旧固定资产/公允价值",
+    "C": "固定资产原值/折旧支出",
+    "D": "固定资产原值/公允价值"
+   },
+   "answer": "A",
+   "analysis": "本题考查利用折旧资料估计资产剩余服务年限。剩余年限≈固定资产净额÷年折旧费用，对应A，含义是按当前折旧速度还能使用多少年。计算须统一年度口径，并通常假定折旧方式稳定、残值影响较小。若分子采用原值，得到的更接近总折旧年限的粗略尺度；公允价值并非年度耗用额，作为分母不能得到年数。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-082",
+   "no": 82,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "全流程管理是个人贷款管理原则之一，对此下列说法中不正确的一项是（   ）。",
+   "options": {
+    "A": "强调分解个人贷款管理各个环节，并建立明确的问责机制。",
+    "B": "强调更加精细化的贷款管理，注重提高贷款管理的有效性。",
+    "C": "强调将有效的信贷风险管理行为贯穿到每一个贷款环节。",
+    "D": "强调按照贷前、贷中和贷后三个环节管理个人贷款发放。"
+   },
+   "answer": "D",
+   "analysis": "本题考查全流程管理对贷款控制节点的覆盖。管理工作须贯通申请受理、调查核验、风险评估、审批、签约、发放、贷后检查和回收，并把职责落实到岗，建立制衡和追责安排。A突出责任追溯，B突出精细管理，C突出持续防控。仅停留在贷前、贷中和贷后三个大类，而未落实具体节点的控制，不能充分体现这一原则。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-083",
+   "no": 83,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "下列商品中，哪种商品的需求价格弹性最大？（   ）",
+   "options": {
+    "A": "饮用水",
+    "B": "粮食",
+    "C": "食盐",
+    "D": "手机"
+   },
+   "answer": "D",
+   "analysis": "本题考查商品需求对价格变化的敏感程度。食盐、粮食和基本饮用水满足日常生存需要，消费量难随降价大幅增加，也不容易因涨价长期停购。手机则可选择品牌、机型与换机时间，消费者更容易推迟购买或转向替代品，因此在所列商品中，手机的需求对价格变化通常更为敏感。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-085",
+   "no": 85,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 1,
+   "stem": "未经授权交易导致资金损失属于哪种操作风险？（   ）。",
+   "options": {
+    "A": "内部欺诈",
+    "B": "信科系统事件",
+    "C": "安全事件",
+    "D": "流程管理事件"
+   },
+   "answer": "A",
+   "analysis": "本题考查操作风险损失事件的分类。内部人员故意越权实施交易并造成资金损失，可归入内部欺诈中的未经授权活动。信息科技系统事件主要涉及技术运行异常，安全事件侧重人身及有形资产保护，流程管理事件多涉及执行、交割或数据处理差错。题目关键在于突破交易授权边界，因此对应内部欺诈。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-088",
+   "no": 88,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "下列关于个人贷款发放管理的表述中，正确的有（   ）。",
+   "options": {
+    "A": "贷款发放需要以办理保险为前提的，应在办结保险后再发放",
+    "B": "借款合同生效后，银行应按照约定发放贷款",
+    "C": "审贷和放贷可以归结到一个部门，目的是更好地服务客户",
+    "D": "发放个人贷款时，应遵循一次发放全部的原则"
+   },
+   "answer": "AB",
+   "analysis": "本题考查个人贷款发放前的条件核实。若合同将保险手续列为放款条件，应先办妥保险；合同已生效且各项条件满足，银行应履行约定的付款义务，A、B成立。审批与放款要形成岗位或职能制约，服务便利不能替代必要分离，C不成立。资金可一次支付或分次拨付，D把一次性发放说成统一原则，过于绝对。\n故正确答案为 AB。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-089",
+   "no": 89,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "经济金融",
+   "difficulty": 2,
+   "stem": "下列关于个人理财业务的表述中，正确的有（   ）。",
+   "options": {
+    "A": "是一种由专业人员提供的资产管理服务",
+    "B": "是针对客户一生的理财过程",
+    "C": "是向客户介绍并推销基金、理财等产品的过程",
+    "D": "是需要结合客户财务目标、风险偏好才能进行的工作"
+   },
+   "answer": "ABD",
+   "analysis": "本题考查个人理财的服务内涵。理财需要由专业人员评估客户的收支、资产和负债，再根据目标与可承受的风险安排资金，因此A、D成立。规划视野可以贯穿求学、就业、成家和退休等不同人生阶段，B成立。介绍或销售某一产品只可能是实施方案的部分环节，不能概括理财服务的全部内容，C不成立。\n故正确答案为 ABD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-090",
+   "no": 90,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "会计财务",
+   "difficulty": 2,
+   "stem": "企业信贷业务中，应关注客户的偿债能力，可以通过以下哪些指标直观地获知该项信息（   ）。",
+   "options": {
+    "A": "总资产周转率",
+    "B": "存货周转率",
+    "C": "利息保障倍数",
+    "D": "资产负债率"
+   },
+   "answer": "CD",
+   "analysis": "本题考查财务指标所反映的能力。利息保障倍数＝息税前利润÷利息支出，观察企业的付息余力；资产负债率＝负债总额÷资产总额×100%，显示债务负担，有助于判断长期偿付压力，故C、D符合题意。总资产周转率衡量整体资产创造营业收入的效率，存货周转率衡量库存流转速度，二者主要用于评价经营效率。\n故正确答案为 CD。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-091",
+   "no": 91,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "在数字经济时代，企业产生的数据不仅量大，而且类型多样，它们需要安全而且连接的存储服务。一些云计算服务商针对该需求，提供高度可扩展的数据存储服务，而且以原始格式存储，对数据类型、大小没有固定限制，也没有定义特殊用途。这种形式的数据服务是（   ）。",
+   "options": {
+    "A": "数据中台",
+    "B": "数据湖",
+    "C": "数据海",
+    "D": "数据仓库"
+   },
+   "answer": "B",
+   "analysis": "本题考查数据湖的典型特征。数据湖适合将多源资料先集中保存，使用时再按分析任务读取和整理。题干强调保留源数据形态，并容纳表格、日志、图片等不同内容，符合B。数据仓库通常先清洗和组织，再服务于较明确的分析需求；数据中台还涉及数据能力复用和业务服务机制。“数据海”不是该描述对应的通用名称。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-093",
+   "no": 93,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 2,
+   "stem": "了解客户的信用状况，并加以有效识别和管理是金融机构面临的主要难题。得益于人工智能、机器学习等能够对海量数据进行处理的能力，一项技术可以通过社交网站、微博、个人自媒体账号等此类数据了解到用户的行为，并进行判定，特别是在反洗钱领域，该技术有着成熟的应用。这项技术是（   ）。",
+   "options": {
+    "A": "网络爬虫技术",
+    "B": "社交网络分析",
+    "C": "知识图谱技术",
+    "D": "神经网络分析"
+   },
+   "answer": "B",
+   "analysis": "本题考查社交网络分析的应用。将用户、账户等看作节点，将互动或资金往来看作连接，观察群体结构与异常联系，可以为信用评估和反洗钱提供线索。题目突出社交数据及用户行为关系，对应B。爬虫主要完成信息获取，知识图谱侧重组织实体及其语义关联，神经网络则是可用于多种任务的建模工具。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-094",
+   "no": 94,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "加密货币是一种基于密码学原理而创造出来的交易媒介，例如比特币，加密货币诞生之初就与现代法定货币的发行、流通有所不同。其中最为典型的一点是，加密货币没有一个中心化的监管体系，而这个监管体系是现代法币发行、流通所必不可少的部分。加密货币的这一特征是基于哪项技术实现的（   ）。",
+   "options": {
+    "A": "微容器技术",
+    "B": "分布式账本",
+    "C": "公钥私钥技术",
+    "D": "散列函数技术"
+   },
+   "answer": "B",
+   "analysis": "本题考查去中心化记账的技术基础。分布式账本由多个参与节点保存并校验交易记录，配合共识机制完成更新，因此不必依靠单一记账中心。公私钥解决身份验证与数字签名等问题，哈希用于生成摘要和校验关联，二者可服务于账本，但不能独立构成多节点共享记账；容器则是软件部署手段。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-095",
+   "no": 95,
+   "module": "专业知识",
+   "type": "专业知识",
+   "point": "计算机",
+   "difficulty": 1,
+   "stem": "现在，有些第三方互联网公司提供了一种服务，这种服务主要面向构建区块链应用程序平台的公司，在这种服务中，企业可以访问在云上创建和开发的应用程序。此应用程序与任何其他具有智能合约和其他相关区块链功能的本地托管区块链应用程序一样。该服务的优势在于企业无需担心任何类型的基础架构（如服务器）的管理和安装，而是依赖基于云的服务提供商来完成所有这些与区块链IT相关的工作，这种服务是（   ）。",
+   "options": {
+    "A": "智能合约服务（CaaS）",
+    "B": "IT基础架构服务（IaaS）",
+    "C": "区块链即服务（BaaS）",
+    "D": "区块APP开发服务（AaaS）"
+   },
+   "answer": "C",
+   "analysis": "本题考查区块链云服务模式。应用所需的链网络、节点及底层运维由服务商提供，企业据此部署业务程序和合约，这种整体交付方式称为区块链即服务，对应C。IaaS主要提供算力、存储与网络等通用资源，不能完整概括题述的链平台能力；只提供合约相关服务或笼统的应用开发服务，也不足以覆盖这一模式。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-096",
+   "no": 96,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 3,
+   "stem": "世界知识产权组织9月29日发布的《2022年全球创新指数报告》显示，中国在创新领域的全球排名持续稳步上升，2022年上升至第（   ）名。",
+   "options": {
+    "A": "15",
+    "B": "6",
+    "C": "20",
+    "D": "11"
+   },
+   "answer": "D",
+   "analysis": "本题考查2022年度创新排名这一时事数据。该年度中国位列全球第11位，2021年则是第12位，名次前进一位，因此空格对应11。排名必须与报告年份对应，不能将其他年份的结果替换到2022年；A、B、C均不是该年中国的位次。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-097",
+   "no": 97,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 2,
+   "stem": "2022年6月23日，中共中央宣传部举行“中国这十年”系列主题新闻发布会，发布会上，银保监会表示，将进一步按照稳定大局、统筹协调、分类施策、精准拆弹的基本方针，平衡好稳增长和防风险的关系，坚决守住不发生（   ）的底线。",
+   "options": {
+    "A": "系统性、市场性风险",
+    "B": "系统性、区域性风险",
+    "C": "流动性、操作性风险",
+    "D": "结构性、信用风险"
+   },
+   "answer": "B",
+   "analysis": "本题考查2022年6月金融风险防控工作的政策表述。所强调的底线包括两个尺度：一是风险在金融体系内传染、扩散而形成系统性影响，二是风险在特定地区集中爆发并产生区域性冲击。因此对应“系统性、区域性风险”。流动性、操作、信用等属于具体风险类型，不能替换这两个尺度。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-098",
+   "no": 98,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "（   ）是全面建设社会主义现代化国家的首要任务。（   ）是执政兴国的第一要务。",
+   "options": {
+    "A": "高质量发展　发展",
+    "B": "科技创新　创新",
+    "C": "社会稳定　稳定",
+    "D": "全面改革　改革"
+   },
+   "answer": "A",
+   "analysis": "本题考查发展任务与执政理念的对应关系。第一空强调建设现代化国家需要提升增长质量与效益，填入“高质量发展”；第二空强调执政过程中发展所处的基础性位置，填入“发展”。科技、稳定、改革分别对应重要支撑、条件和动力，均不能替换这两处特定表述。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-099",
+   "no": 99,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "科技",
+   "difficulty": 1,
+   "stem": "2022年北京冬奥会期间，三大赛区26个场馆全部使用“绿电”，意味着奥运历史上首次实现全部场馆100%绿色电能供应。目前，我国的“绿电”主要以（   ）为主。",
+   "options": {
+    "A": "低热值燃料发电和太阳能光伏发电",
+    "B": "太阳能光伏发电和风力发电",
+    "C": "太阳能光伏发电和生物质能发电",
+    "D": "生物质能发电和风力发电"
+   },
+   "answer": "B",
+   "analysis": "本题考查冬奥时期绿电交易的主要电源。结合当时市场起步阶段的口径，进入交易的绿色电量主要来自光伏和风电项目，二者利用太阳辐射、空气流动发电，因而对应B。低热值燃料仍须燃烧，不因热值低就成为绿色能源；生物质可以属于可再生能源，但不是题目这一时点所指的主要组合。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-100",
+   "no": 100,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "“十四五”期间，中国将实施更大范围、更宽领域、更深层次的对外开放，加快构建以（   ）大循环为主体、（   ）双循环相互促进的新发展格局。",
+   "options": {
+    "A": "国际　国内国外",
+    "B": "国际　国内国际",
+    "C": "国内　国内国际",
+    "D": "国内　国内国外"
+   },
+   "answer": "C",
+   "analysis": "本题考查新发展格局的循环关系。其强调以内需及国内经济运行作为基本依托，同时通过开放让内外市场相互促进。因此第一空应为“国内”，第二空应为“国内国际”。主体地位并不意味着封闭运行，而是增强本国供需循环动力，并保持同国际市场的联系；“国内国外”也不是这一政策表述采用的用语。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-101",
+   "no": 101,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "党的二十大报告中指出，从现在起，中国共产党的中心任务是（   ），以中国式现代化全面推进中华民族伟大复兴。",
+   "options": {
+    "A": "团结带领全国各族人民全面建成社会主义现代化强国、实现伟大复兴的中国梦",
+    "B": "团结带领全国各族人民全面建成社会主义现代化国家、实现第二个百年奋斗目标",
+    "C": "团结带领全国各族人民全面建成社会主义现代化强国、实现第二个百年奋斗目标",
+    "D": "团结带领全国各族人民全面建成社会主义现代化国家、实现伟大复兴的中国梦"
+   },
+   "answer": "C",
+   "analysis": "本题考查二十大报告确定的中心任务，关键是区分两个百年目标。我国在第一个百年节点完成了全面小康建设，接续奋斗指向第二个百年目标，国家建设的目标层次是“现代化强国”。因此，不能将这一具体目标泛化为“中国梦”，也不能用“现代化国家”替代此处的特定表述。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-102",
+   "no": 102,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "2022年8月31日召开的国务院常务会议，确定进一步优化营商环境降低（   ）的措施，持续为市场主体减负激活力。会议指出，改革是政策工具箱中极重要工具，要坚持以改革激活力，降低市场主体（   ）。",
+   "options": {
+    "A": "制度性运行成本　制度性运行成本",
+    "B": "流动性交易成本　流动性交易成本",
+    "C": "制度性交易成本　制度性交易成本",
+    "D": "流通性加工成本　流通性加工成本"
+   },
+   "answer": "C",
+   "analysis": "本题考查营商环境改革中的政策概念。企业在审批、监管、涉企收费等制度安排下付出的时间和金钱，属于制度性交易成本。材料强调以改革释放市场活力，所要降低的正是这一类成本，而不是商品流通、加工环节的一般经营支出。两个空使用同一政策术语，均应填入“制度性交易成本”。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-103",
+   "no": 103,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "科技",
+   "difficulty": 1,
+   "stem": "2022年10月9日，我国综合性太阳探测专用卫星“（   ）”——先进天基太阳天文台（ASO-S）在酒泉卫星发射中心发射升空，将有望实现我国天基太阳探测卫星跨越式突破，开启我国综合性太阳空间观测的新时代。",
+   "options": {
+    "A": "夸父二号",
+    "B": "夸父一号",
+    "C": "长征十二号",
+    "D": "长征十一号"
+   },
+   "answer": "B",
+   "analysis": "本题考查太阳探测卫星的名称。ASO-S 对应“夸父一号”，任务重点是观测太阳磁场以及耀斑、日冕物质抛射这两类爆发现象。“夸父”是该探测卫星的命名，“长征”则属于运载火箭系列名称，二者不能混用。结合题述2022年10月的发射任务，应选择序号为“一号”的卫星。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-104",
+   "no": 104,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "政治时政",
+   "difficulty": 1,
+   "stem": "（   ）是民族复兴的根基，（   ）是国家强盛的前提。",
+   "options": {
+    "A": "国家安全　社会稳定",
+    "B": "依法治国　为民造福",
+    "C": "党的领导　人民团结",
+    "D": "国家治理　执政为民"
+   },
+   "answer": "A",
+   "analysis": "本题考查二十大报告关于安全与发展的论述。民族复兴需要国家层面的安全保障，国家持续强盛则需要安定的社会环境，因此两处分别对应“国家安全”和“社会稳定”。B、C、D 涉及法治、领导、治理等重要内容，但不属于这里“根基—前提”这一组判断所对应的概念。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-105",
+   "no": 105,
+   "module": "常识判断",
+   "type": "常识",
+   "point": "经济",
+   "difficulty": 1,
+   "stem": "中国人民银行决定，自2022年10月1日起，下调首套个人住房公积金贷款利率（   ）个百分点，第二套个人住房公积金贷款利率（   ）。",
+   "options": {
+    "A": "0.15　下调0.05%",
+    "B": "0.05　保持不变",
+    "C": "0.15　保持不变",
+    "D": "0.05　下调0.05%"
+   },
+   "answer": "C",
+   "analysis": "本题考查2022年住房公积金贷款的利率调整，须分清首套与二套的政策差别。当年10月开始执行的调整只针对首套，降幅为0.15个百分点；调整后，期限不超过五年的利率为2.6%，超过五年的为3.1%。二套没有随之下调。因此，两个空应分别对应0.15和维持原有政策。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-106",
+   "no": 106,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业概况",
+   "difficulty": 2,
+   "stem": "邮储银行于2012年1月整体改制为股份有限公司，于2015年12月引入十家境内外战略投资者，于（   ）年9月在香港联交所挂牌上市，于（   ）年12月上交所挂牌上市，圆满完成“股改-引战-A、H两地上市”三步走改革目标。",
+   "options": {
+    "A": "2016　2019",
+    "B": "2017　2019",
+    "C": "2016　2020",
+    "D": "2017　2020"
+   },
+   "answer": "A",
+   "analysis": "本题考查该行两地上市的时间，需将 H 股和 A 股分别对应。发展顺序是先完成股份制改造，再引入战略投资者，随后于2016年9月实现香港 H 股上市，最后于2019年12月完成境内 A 股上市。记忆时可以把“先香港、后境内”和两次上市相隔三年结合起来，避免把年份错配。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-107",
+   "no": 107,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业文化与战略",
+   "difficulty": 1,
+   "stem": "邮储银行的定位是（   ）。",
+   "options": {
+    "A": "服务中小企业",
+    "B": "服务“三农”",
+    "C": "服务城乡居民",
+    "D": "其他各项均是"
+   },
+   "answer": "D",
+   "analysis": "本题考查银行的客户定位，不能把并列服务对象缩减为其中一类。该定位同时面向农业农村农民、城乡个人客户以及中小企业，分别覆盖 B、C、A 所列群体。它们共同体现普惠服务的方向，并不是互相排斥的业务选择。因此，应选能够同时包含这些对象的表述。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-110",
+   "no": 110,
+   "module": "企业文化",
+   "type": "企业文化",
+   "point": "企业概况",
+   "difficulty": 1,
+   "stem": "邮储银行拥有近（   ）万个营业网点，网点数量居各大银行首位。",
+   "options": {
+    "A": "1",
+    "B": "4",
+    "C": "2",
+    "D": "3"
+   },
+   "answer": "B",
+   "analysis": "本题考查营业网点规模，首先要分清统计口径。题目问的是整个营业服务网络，需要合计银行自营网点与邮政代理网点，不能只看自营部分。在题目采用的业务规模口径下，这一网络接近四万处，体现了依托邮政渠道形成的广泛覆盖。因此，应选择与四万这一数量相对应的选项。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-114",
+   "no": 114,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "After months of speculation, Deutsche Bank and Commerzbank said they would explore a _______, which would become a combined entity holding about one-fifth of German deposits.",
+   "options": {
+    "A": "merger",
+    "B": "absorption",
+    "C": "immersion",
+    "D": "estate"
+   },
+   "answer": "A",
+   "analysis": "本题的突破口是后文 combined entity，即两家银行将形成一个联合实体。因此，空格应填表示企业合并行为的名词。merger 正是公司合并的常用术语，与 explore 搭配可表达探讨合并的可能性。absorption 偏重一方吸收另一方，immersion 指浸入或沉浸，estate 指财产、地产等，均不如 merger 直接对应此处的业务行为。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-115",
+   "no": 115,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "The expert expects inflation will _______ this year, provided the public health outlook improves, easing shortages of both workers and supplies.",
+   "options": {
+    "A": "adapt",
+    "B": "rise",
+    "C": "improve",
+    "D": "cool"
+   },
+   "answer": "D",
+   "analysis": "本题可从条件句与结果的因果关系入手。provided 引出的条件是公共卫生状况改善，随后说明劳动力和物资短缺得到缓解；供给瓶颈减轻，意味着物价上涨压力有望下降。cool 在经济报道中可表示降温、缓和，与 inflation 搭配自然。rise 的方向相反，adapt 表示适应，improve 也不如 cool 准确表达通胀趋缓。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-117",
+   "no": 117,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "Like so many other economists, it was hard for people to imagine Asia undergoing such rapid economic transformation — a rate of development on a _______ rarely seen in history.",
+   "options": {
+    "A": "error",
+    "B": "scale",
+    "C": "scope",
+    "D": "range"
+   },
+   "answer": "B",
+   "analysis": "本题考查表示规模的名词及其介词搭配。破折号后解释亚洲经济发展达到了历史上少见的程度，on a ... scale 是表示某种规模或程度的常见结构，后面的 rarely seen in history 修饰 scale。scope 侧重活动涉及的范围，range 侧重幅度或跨度，通常不用于这一搭配；error 则表示错误，与发展程度无关。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-118",
+   "no": 118,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The thing that adults sometimes forget about being a kid is that for what seems like a very long time, you're _______ enough to get what's going on, but too young to do anything about it.",
+   "options": {
+    "A": "old",
+    "B": "happy",
+    "C": "sad",
+    "D": "young"
+   },
+   "answer": "A",
+   "analysis": "本题的突破口是 but 引出的年龄对照。前半句说已经能够理解正在发生的事情，后半句却说年纪还小，无法采取行动，二者分别强调理解能力已达到门槛、行动能力仍受年龄限制。因此，前面应用 old enough 表示年龄已经足够大，与后面的 too young 形成对比；happy、sad 与这条年龄线索无关。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-119",
+   "no": 119,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The Federal Reserve has projected it will raise interest rates three times this year, which could _______ borrowing costs across the economy, including for mortgages and car loans.",
+   "options": {
+    "A": "close",
+    "B": "lower",
+    "C": "raise",
+    "D": "sustain"
+   },
+   "answer": "C",
+   "analysis": "本题考查动词辨义，关键在于利率与借款成本的关系。前文说预计会多次加息，若其他条件相同，贷款需要支付的利息随之增加，房贷、车贷等融资成本也会上升。因此，空格应使用表示提高的 raise。lower 表示降低，方向相反；sustain 表示维持，close 表示关闭，都不能承接加息带来的成本变化。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "psbc-122",
+   "no": 122,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What can we know about the first paragraph?（   ）",
+   "options": {
+    "A": "Bailey works for an introspective brain research company",
+    "B": "There is a basic system in brain to maintain your brain in a creative state",
+    "C": "Creativity arises from the interaction of complex brain activity",
+    "D": "Creativity is genetically determined, not acquired by hard work"
+   },
+   "answer": "C",
+   "analysis": "本题考查对创造力来源的准确理解。材料先否定大脑存在唯一的创造力中心，再说明创造力来自多类基础神经系统之间的协同活动，C 正好概括了这一核心意思。A 把人际联系误写为内省研究，B 把多个系统的协作缩成单一系统，D 强调先天决定，也与人可以主动提升创造力的表述不符。\n故正确答案为 C。",
+   "figs": [],
+   "material": "psbc-m5"
+  },
+  {
+   "id": "psbc-124",
+   "no": 124,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "How to help introverts create well in brainstorming?（   ）",
+   "options": {
+    "A": "Offering tips in advance about answers related to brainstorming",
+    "B": "Engaging group brainstorming with special care from directors",
+    "C": "Giving them topics or several questions ahead of time",
+    "D": "Tutoring them to process questions completely"
+   },
+   "answer": "C",
+   "analysis": "本题考查帮助内向参与者发挥作用的具体方法。材料指出，这类人往往先把问题想清楚，再表达意见，所以应提前告知讨论主题或若干问题，让他们有充分准备时间，C 与此一致。A 把提前提供问题换成提供答案，B 所说的主管特别照顾没有依据，D 则把留出思考时间改成了专门辅导。\n故正确答案为 C。",
+   "figs": [],
+   "material": "psbc-m5"
+  },
+  {
+   "id": "psbc-125",
+   "no": 125,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following is not the suggestion to do brainstorming?（   ）",
+   "options": {
+    "A": "Engaging long-term memory",
+    "B": "Turning off lyrics",
+    "C": "Positive cognitive responses are suggested",
+    "D": "Removing distraction"
+   },
+   "answer": "C",
+   "analysis": "本题要求找出材料没有提出的建议。作者明确建议借助气味唤起过往记忆、选择歌曲的纯器乐版本，以及移走容易分散注意力的物品，分别对应 A、B、D。材料提到认知水平，是说明分心后恢复状态需要时间，并没有提出 C 所说的积极认知反应。因此，不能把关于认知恢复的解释扩展成另一条建议。\n故正确答案为 C。",
+   "figs": [],
+   "material": "psbc-m5"
+  },
+  {
+   "id": "psbc-126",
+   "no": 126,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What can be inferred from Para.2?（   ）",
+   "options": {
+    "A": "China’s introducing of paper currency was the first “fintech” breakthrough",
+    "B": "People are looking forward to the declining of cash and financial innovation",
+    "C": "The end of cash in a decade or two will be different from previous improvements",
+    "D": "The financial system has been changed revolutionarily since centuries ago"
+   },
+   "answer": "C",
+   "analysis": "本题考查对比关系中的推断。作者把以往的金融革新概括为现有体系内部的改良，而把可能在未来十余年发生的现金退出视为革命性变化，因此可以推出本次变化在性质上不同于以往，C 符合文意。A 将早期突破“之一”扩大为唯一的第一个，B 加入人们期待的态度，D 则把当前变化的革命性移到了过去。\n故正确答案为 C。",
+   "figs": [],
+   "material": "psbc-m6"
+  },
+  {
+   "id": "psbc-127",
+   "no": 127,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "According to Mr. Prasad, all of the following are the possible drawbacks of CBDCs EXCEPT: _______________.",
+   "options": {
+    "A": "The “CBDCs” may compress the private innovation, resulting in instability",
+    "B": "The “CBDCs” are less efficient than cash for making transactions",
+    "C": "The privacy of transactions will be affected by the “CBDCs”",
+    "D": "The “CBDCs” are more likely to be attacked by hacking and bugs"
+   },
+   "answer": "B",
+   "analysis": "本题中的 EXCEPT 要求找出不属于央行数字货币潜在缺点的一项。材料列出遭受黑客攻击或程序漏洞、挤压私人创新、造成不稳定，以及损害交易隐私等风险，能够对应 A、C、D。另一方面，作者明确把结算效率更高列为它相较现金的优势，B 却说其交易效率更低，方向恰好相反。\n故正确答案为 B。",
+   "figs": [],
+   "material": "psbc-m6"
+  },
+  {
+   "id": "psbc-129",
+   "no": 129,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Which of the following statements about the “three types of agents” is TRUE?（   ）",
+   "options": {
+    "A": "Bitcoin is less attractive than the official money as a means of store of value",
+    "B": "The fintech firms are changing financial system by expanding the services market",
+    "C": "The “CBDCs” may help the central bankers track illegal transactions more easily",
+    "D": "The digital monies are more safe, stable and efficient than the centralized money"
+   },
+   "answer": "C",
+   "analysis": "本题要逐项与原文核对。C对应原文对央行数字货币的说明：它可以让央行更容易追踪非法交易，属于同义转述。A把比特币与官方货币的价值储存吸引力直接作比较，原文没有这样的说法。B有一定干扰性，原文确实说金融科技公司扩大了金融服务市场，但紧接着指出它们并没有带来制度性的改变，银行仍占主导地位，所以不能说它们正在改变金融体系。D与原文相反，去中心化货币被评价为安全性、稳定性和效率都较低。\n故正确答案为 C。",
+   "figs": [],
+   "material": "psbc-m6"
+  },
+  {
+   "id": "psbc-130",
+   "no": 130,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What does the underlined part “this big bang” in Para.1 refer to?（   ）",
+   "options": {
+    "A": "The financial digitalisation and the adoption of new means of payment",
+    "B": "Money remains physical cash printed by a public authority alone",
+    "C": "The huge influence on states, people and companies caused by cash",
+    "D": "The central banks can adapt to change positively without losing control"
+   },
+   "answer": "A",
+   "analysis": "本题考查指示语的回指对象，应先寻找 this big bang 紧邻的前文事件。前文描述现金受到金融数字化冲击，并逐渐由新的支付方式接替，随后才说这场变化将影响国家、个人和企业。因此，该短语指向数字化与支付方式更替这一整体变革。B 是受到冲击的旧形态，C 是影响而非事件本身，D 则是应对变革的条件。\n故正确答案为 A。",
+   "figs": [],
+   "material": "psbc-m6"
+  }
+ ],
+ "count": 107,
+ "updatedAt": "2026-12-11"
+}

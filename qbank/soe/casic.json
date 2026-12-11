@@ -1,0 +1,1028 @@
+{
+ "slug": "casic",
+ "track": "soe",
+ "company": "中国航天科工集团有限公司",
+ "short": "航天科工",
+ "title": "航天科工笔试题",
+ "sourceLabel": "来源：汇编卷",
+ "materials": {
+  "casic-m0": {
+   "text": "2020年全国发电量74170亿千瓦时，比上年增长2.7%。2020年12月，火电、风电、太阳能发电增速加快，核电增速由负转正，水电增速与上月持平。其中：火电同比增长9.2%，比上月加快2.6个百分点；风电增长7.1%，比上月加快1.2个百分点；太阳能发电增长8.9%，比上月加快3.6个百分点；核电增长6.2%，上月为下降0.8%。",
+   "figs": [
+    "images/qbank/casic/casic-m0-chart.png"
+   ]
+  },
+  "casic-m1": {
+   "text": "C省科技厅和统计局公布了2021年1至11月全省高新技术产业发展状况。统计显示，今年前十一个月，C省高新技术产业完成总产值3763.00亿元，实现增加值896.31亿元。增加值同比增长30.74%，比规模以上工业增加值高11.64个百分点，占规模以上工业增加值的比重达到25.32%。高新技术产业各领域的增加值如下表所示：",
+   "figs": [
+    "images/qbank/casic/casic-m1-table.png"
+   ]
+  },
+  "casic-m2": {
+   "text": "BONDHAM INTERNATIONAL\nBondham International, one of the leading real estate firms in the world, has been in business for over 50 years. We began our business by specializing in residential sales, primarily in Australia. Over time, our business has grown to include property rental and management services in locations throughout the world. We now sell, rent, and manage over 15,000 commercial and residential properties, and our global network includes employees in Australia, Canada, England, Kenya, and Mexico. We have won numerous industry awards, and our firm has been named one of the top ten international real estate firms by the World Association of Property Management.\nIn our effort to provide the highest quality service available, we have made significant investments in staff training. As a result, our sales agents offer a wealth of real estate expertise that our clients can always rely on. In addition, through market research and customer satisfaction surveys, we have been able to fulfill client expectations by consistently delivering the highest quality of service.\nWhether you are interested in selling a home, purchasing a commercial property, or simply obtaining expert real estate advice, Bondham International can respond effectively to your needs. Learn more about our firm by visiting our Web site, www.bondhaminternational.co.au.",
+   "figs": []
+  },
+  "casic-m3": {
+   "text": "Ocean Grove Condominium Community Organization\nJanuary 12\nDear OGCCO Members,\nI am pleased to announce the results of the recent election of officers to serve on the OGCCO board:\nMichel Paquin, President\nNora Ellsworth, Vice President\nMartine Conley, Secretary\nJoel Lapierre, Treasurer\nTheir two-year term will begin on February 1. In the coming months, our new leaders will continue to address residents’ concerns over the development of retail sites on neighboring lots. In addition, they will ensure that the ongoing renovations to our community facilities are completed in a timely manner and do not become overly disruptive.\nI would like to take this opportunity to thank Michel, Nora, Martine, and Joel for agreeing to give so generously of their time and talents. We will look forward to hearing from them in February!\nWith warm regards,\nLana Choi\nBiographical Statements\nMartine Conley – I moved to Ocean Grove five years ago. I work as a law librarian for the firm of Regan, Nash, and Whipple. My organizational skills will serve the OGCCO well, especially as we plan our annual barbeque and carnival.\nNora Ellsworth – I grew up in nearby Kenport and moved into Ocean Grove just after finishing university. I served on the OGCCO ten years ago as treasurer and again six years ago as secretary, so I bring significant experience to the position. I will be the main contact for anyone with concerns about the renovations.\nJoel Lapierre – I have lived in Ocean Grove for eight years and became an active OGCCO member four years ago. I am a certified public accountant.\nMichel Paquin – I have been a resident of Ocean Grove for fifteen years and an active member of the OGCCO for the past eleven. Though this will be my first time serving on the board, I have extensive leadership experience through my work as vice president of finance for Bittinger Pharmaceuticals. Many thanks go to Lana Choi, who previously held my office.",
+   "figs": []
+  }
+ },
+ "questions": [
+  {
+   "id": "casic-001",
+   "no": 1,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 1,
+   "stem": "面对新鲜出炉的十大科学流言榜，我们每个人首先应该（   ），在过去的一年当中，你到底相信了其中几个科学流言？相信以后，你又做了什么？是不是把其当作常识乃至真理告诉了更多人？面对身边的亲朋好友在朋友圈或微信群转发的这些科学流言，你是积极站出来辟谣，还是选择了（   ）？\n依次填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "扪心自问 沉默",
+    "B": "闭门思过 相信",
+    "C": "问心无愧 回避",
+    "D": "老成持重 屏蔽"
+   },
+   "answer": "A",
+   "analysis": "本题可从连续的自我追问入手。后面围绕自己是否相信、传播流言展开反省，因此应填表示向内审视的“扪心自问”。“闭门思过”预设已经有过错，“问心无愧”强调反省后的坦然，“老成持重”描述处事稳重，均不能承接这些追问。后一空与主动辟谣构成相反选择，用“沉默”衔接自然。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-002",
+   "no": 2,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 2,
+   "stem": "先进的文化产品，应当既能体现其先进性，又能体现群众性；既不（   ），又不远离市场，忽视市场。我们要充分发挥社会主义市场经济制度的优势，制作和生产（   ）实际生活、群众的文化产品，不断（   ）和扩大社会主义意识形态阵地。\n依次填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "阳春白雪 贴合 加强",
+    "B": "微言大义 来自 强化",
+    "C": "从俗就简 联系 稳定",
+    "D": "趋利媚俗 贴近 巩固"
+   },
+   "answer": "D",
+   "analysis": "突破口是文化产品与市场之间应保持的适当关系。既要参与市场，又要避免为了赚钱而一味迎合低俗趣味，前一空因而需要“趋利媚俗”。“阳春白雪”偏于高雅难懂，“微言大义”强调言辞中的深意，“从俗就简”强调顺从习俗、力求简便，均不表达这一问题。再看后文，产品应贴近生活和群众，已有阵地则需要巩固，三处语意连贯。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-003",
+   "no": 3,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 1,
+   "stem": "微软前技术总监纳森•梅尔沃德2001年组建“智力风险”公司，雇用一群最聪明的人（   ）生产技术专利，迄今已申请了价值8000万美元的专利，这证明“想法”并不（   ），到处都是，我们以为发明所必须具备的天才、专心、灵感和机缘巧合并不是（   ）的。\n依次填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "集体 虚幻 千载难逢",
+    "B": "合作 遥远 遥不可及",
+    "C": "批量 稀罕 必不可少",
+    "D": "专门 离奇 不可替代"
+   },
+   "answer": "C",
+   "analysis": "本题先用“到处都是”判断第二处所需词义。它说明想法数量多，前面“不”后面应接表示少见的“稀罕”；虚幻关乎真假，遥远关乎距离，离奇关乎是否奇特，都不能形成这一解释关系。人员集中产生大量专利，可以用“批量”修饰；结尾则是否定天才等条件的绝对必要性，“必不可少”准确表达这种必要性。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-004",
+   "no": 4,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "实词辨析",
+   "difficulty": 2,
+   "stem": "国有企业和私营企业在经营的最终目的上是（   ）。私营企业以利益最大化为目标。但国有企业则不同，它既不能（   ）企业的收益，也不能以牺牲社会公平为手段。因此，这两方都是社会主义经济需要的。\n依次填入括号内最恰当的一项是（   ）。",
+   "options": {
+    "A": "不尽相同 忽视",
+    "B": "泾渭分明 无视",
+    "C": "不尽相同 无视",
+    "D": "泾渭分明 忽视"
+   },
+   "answer": "A",
+   "analysis": "本题需同时辨别经营目标的差异程度和近义词的语气。两类企业都有收益诉求，但国企还须兼顾社会公平，目标有共同部分，也有差异，宜用“不尽相同”，而非强调界限截然清楚的“泾渭分明”。余下比较“忽视”和“无视”：前者侧重重视不足，后者语气更重，带有完全不予理会之意。这里是在提醒国企也应重视收益，“忽视”更贴合表达。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-005",
+   "no": 5,
+   "module": "言语理解",
+   "type": "逻辑填空",
+   "point": "成语辨析",
+   "difficulty": 2,
+   "stem": "填入下列括号处的词语最恰当的一项是（   ）。\n（1）西方人往往直率，而东方人在公共场合，则相对含蓄，不太善于（   ），多用故事、寓言来表达自我。\n（2）如今信息进一步透明化，在足球行业之内，很难有哪家俱乐部在完成买进、卖出等动作时能够做到（   ）、完全保密。",
+   "options": {
+    "A": "开门见山 无懈可击",
+    "B": "直抒胸臆 滴水不漏",
+    "C": "直抒胸臆 无懈可击",
+    "D": "开门见山 滴水不漏"
+   },
+   "answer": "B",
+   "analysis": "两处分别考查表达方式和保密程度。第一句的关键是借故事表达内心，而不是直接说出思想感情，因此应用“直抒胸臆”；“开门见山”关注是否马上进入主题，侧重点不同。第二句强调交易消息难以完全封住，“滴水不漏”可形容办事周密、消息不外泄；“无懈可击”重在找不到可以攻击的弱点，不能准确对应保密要求。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-006",
+   "no": 6,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "人才培养是大学的根本职能，大学期间特别是本科教育阶段是学生思想观念、价值取向、精神风貌的成型期，也是知识架构、基础能力的形成期。大学要把精力投入到教学目标上来，在评价考核、资源供给等各方面向教育教学倾斜，实现价值引领和知识教育相结合、通识教育和专业教育相结合，为学生提供完备的知识体系教育和引导。\n这段话主要阐明的是（   ）。",
+   "options": {
+    "A": "大学期间是学生思想观念的成型期",
+    "B": "大学的重要职能是知识体系教育和引导",
+    "C": "人才培养是大学的根本职能",
+    "D": "大学应把精力投入到教学目标上来"
+   },
+   "answer": "D",
+   "analysis": "概括主旨时，要分清提出理由和提出要求。开头讲人才培养的地位，并说明本科阶段对学生成长的重要作用，这些都是后面主张的依据。随后明确要求大学集中精力开展教学，再从考核、资源配置和教育内容等方面说明落实办法，中心落在大学应如何行动。A、C只保留了背景理由，B只涉及知识教育的一面，D能够统摄具体措施。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-007",
+   "no": 7,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "主旨意图",
+   "difficulty": 2,
+   "stem": "对于合法娱乐场所的打牌、打麻将之举，公安机关拥有一定的自由裁量权，必须综合考虑事实、情节和社会危害程度，不能违反过罚相当的原则。而更重要的是，对于普通民众正常的娱乐权利，公权力不能由着性子，打着旗号，随意干涉。一个很显然的道理在于，如果公权力执法也缺乏法律依据，搞运动式整治，那么社会风气也不可能真正好转，“社会毒瘤”也无法真正被消除。\n根据这段文字，可以看出作者的观点是（   ）。",
+   "options": {
+    "A": "运动式执法不能真正扭转社会风气",
+    "B": "支持公安机关拥有一定的自由裁量权",
+    "C": "公安机关执法要遵守过罚相当原则",
+    "D": "公权力的行使要在法律的框架之内"
+   },
+   "answer": "D",
+   "analysis": "本题应抓住递进处“更重要的是”来提炼核心观点。前面要求处罚轻重与行为危害相称，递进后进一步约束公权力，强调不能任意干涉正常娱乐；末尾又用缺乏法律根据的整治说明后果。这几层共同指向依法行使权力，D覆盖最完整。C只是处罚尺度这一层，A只是末尾的后果判断，B则把有限度的裁量权误读成了作者要表达的中心。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-008",
+   "no": 8,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "细节理解",
+   "difficulty": 1,
+   "stem": "社会上对于诚信危机早已见怪不怪。轻者，说话带水分，做事留一手，约定不确定；重者，市场上满布弄虚作假的信息和产品，社会上充斥尔虞我诈、真假莫辨的丑行。如此一来，殷实商人受骗受疑，受害受气；诚信企业对内对外，时刻提防真假。\n所谓“见怪不怪”指的是（   ）。",
+   "options": {
+    "A": "商家对诚信危机并不重视",
+    "B": "企业早已习惯诚信危机",
+    "C": "个人对诚信危机无动于衷",
+    "D": "诚信危机现象非常普遍"
+   },
+   "answer": "D",
+   "analysis": "理解词语在文中的含义，需要联系后面的具体说明。“见怪不怪”本指遇见反常事物也不再觉得奇怪，这里随后列举从言行掺假到产品欺诈的种种表现，突出失信现象已经常见，因而人们不再惊讶。D揭示了这种反应背后的普遍性。A、B、C分别把主体缩小为商家、企业或个人，其中“不重视”“无动于衷”也不等于已经见得很多。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-009",
+   "no": 9,
+   "module": "言语理解",
+   "type": "语句表达",
+   "point": "语句填空/衔接",
+   "difficulty": 2,
+   "stem": "公元225年，苗王孟获起兵10万犯境侵略。诸葛亮亲率50万大军到益州建宁讨伐孟获。因为山高路远，加上气候潮湿多雨，很多士兵患上了严重的骨关节病，浑身酸痛无力、关节肿痛、手足麻木，军医束手无策，军中人心惶惶。为此，诸葛亮派人遍访当地名医，只听说有一种草药能治骨关节病，但未得知其药名。一日，诸葛亮到军营巡查，发现患病的几个士兵，症状变好。细问之下，原来他们到扎营不远的雷公山上的一眼温泉泡澡，泡完后感觉这种浑身酸痛、关节肿胀、手足麻木的症状消失了。在他们的带领下，诸葛亮找到了这眼温泉。\n这段文字接下来最可能讲述的是（   ）。",
+   "options": {
+    "A": "泡温泉的其他功效",
+    "B": "泡温泉间接治病的原因",
+    "C": "骨关节病产生的原因",
+    "D": "温泉的地理位置"
+   },
+   "answer": "B",
+   "analysis": "推断后续内容，应沿着结尾尚未解决的问题继续。前面先提到求药，接着出现温泉浴后症状减轻的线索，最后写到找到温泉，但尚未解释这一现象。下文最自然的是探究泡浴为何能帮助缓解病症，B承接了这条线索。A转到其他功效会偏离当前问题；患病背景已有交代，温泉位置也已有线索，继续讨论C、D缺少相同的推进作用。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-010",
+   "no": 10,
+   "module": "言语理解",
+   "type": "片段阅读",
+   "point": "标题与态度",
+   "difficulty": 1,
+   "stem": "在美国，由州政府直接资助的院校，招生规模日渐扩大。州政府采用州立院校降价的方式与私立高校竞争，但有足够的证据证明这种政策对独立的学校系统有威胁。不可否认，私立高校与州立高校的教育体系很不同，私立院校规模很小，学生更容易与教师产生互动。与公立学校相比，他们的毕业率更高，被授予的博士学位更多。除此之外，私立学校的系统也比政府管理的系统更有效率，虽然大多数学生因为低收费进了公立院校，但实际上公立院校的教育服务始终没有得到很好的控制。\n作者对政府资助公立学校的政策的态度是（   ）。",
+   "options": {
+    "A": "积极支持",
+    "B": "中立",
+    "C": "批评",
+    "D": "漠不关心"
+   },
+   "answer": "C",
+   "analysis": "判断作者态度，要看其评价用语和论据朝向。作者指出财政支持下的降价竞争威胁独立办学体系，又列举私立院校在师生交流、毕业情况和运作效率等方面的长处，最后指出公立体系的服务仍有问题。这些内容都在质疑该政策的效果，表现出批评倾向。A与评价方向相反；连续列举问题也说明作者并非保持中立或漠不关心。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-011",
+   "no": 11,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "176，187，198，253，（   ）",
+   "options": {
+    "A": "361",
+    "B": "362",
+    "C": "363",
+    "D": "360"
+   },
+   "answer": "C",
+   "analysis": "本题的规律藏在三位数内部，可比较各数位之间的联系。逐一计算有1＋6＝7、1＋7＝8、1＋8＝9、2＋3＝5，即左右两位数字相加，恰好得到中间一位。检验待选数字，363满足3＋3＝6；361、362、360的首尾数字之和均不等于6。只有C延续了这一数位关系。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-012",
+   "no": 12,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多重/递推数列",
+   "difficulty": 1,
+   "stem": "13，14，11，15，9，16，7，（   ）",
+   "options": {
+    "A": "10",
+    "B": "12",
+    "C": "21",
+    "D": "17"
+   },
+   "answer": "D",
+   "analysis": "数列反复一升一降，可以把相隔一项的数字放在一起观察。位于第1、3、5、7项的数依次是13、11、9、7，每次减少2；位于第2、4、6项的数为14、15、16，每次增加1。空缺处处于第8项，应接在后一组的16之后，所以填16＋1＝17。它与前一组交错出现，整体变化即可保持一致。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-013",
+   "no": 13,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多级数列",
+   "difficulty": 1,
+   "stem": "观察数列的变化规律，然后为空缺处选出正确的数：7、10、15、22、31、（   ）。",
+   "options": {
+    "A": "53",
+    "B": "64",
+    "C": "75",
+    "D": "42"
+   },
+   "answer": "D",
+   "analysis": "这组数字持续上升，适合先检查相邻两项增加了多少。依次相减得到10－7＝3、15－10＝5、22－15＝7、31－22＝9。增加量形成3、5、7、9的等差变化，相邻增加量相差2，因此接下来应增加11。所求数字为31＋11＝42，对应D；其余数字均不能接续这一差值规律。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-014",
+   "no": 14,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "多级数列",
+   "difficulty": 2,
+   "stem": "观察数列的变化规律，然后为空缺处选出正确的数：48、12、30、21、（   ）。",
+   "options": {
+    "A": "16",
+    "B": "25.5",
+    "C": "20.5",
+    "D": "18"
+   },
+   "answer": "B",
+   "analysis": "数值上下交替波动，可把相邻变化量带着正负号列出。后三项分别减去前项，得到－36、18、－9；每个变化量都等于前一个乘以－1/2。因此下一个变化量为（－9）×（－1/2）＝4.5，接在21之后得到25.5。也可检验21是12与30的平均数，继续取30与21的平均数同样得到25.5。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-015",
+   "no": 15,
+   "module": "数量关系",
+   "type": "数字推理",
+   "point": "特殊数列",
+   "difficulty": 2,
+   "stem": "3，11，13，29，31，（   ）",
+   "options": {
+    "A": "52",
+    "B": "53",
+    "C": "54",
+    "D": "55"
+   },
+   "answer": "D",
+   "analysis": "本题可把各项与连续整数的平方进行比较。对应2²、3²、4²、5²、6²，各项依次写成2²－1、3²＋2、4²－3、5²＋4、6²－5。平方的底数逐次加1，调整量的绝对值也逐次加1，并且减、加交替出现。于是下一项为7²＋6＝55。该写法同时解释已有五项，并能确定空缺项。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-016",
+   "no": 16,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 2,
+   "stem": "某培训基地有容纳50人和70人两种教室一共18间，最多能容纳1060名学生，由此可知，50人与70人的教室数量之比为（   ）。",
+   "options": {
+    "A": "5∶4",
+    "B": "6∶5",
+    "C": "9∶10",
+    "D": "7∶9"
+   },
+   "answer": "A",
+   "analysis": "本题用假设全部为小教室的方法可以减少未知量。若18间都容纳50人，总容量为18×50＝900人，比实际少1060－900＝160人。每把一间小教室替换成70人教室，容量就增加20人，因此大教室共有160÷20＝8间，小教室有18－8＝10间。所问顺序是50人教室与70人教室之比，约简10∶8即可。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-018",
+   "no": 18,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "排列组合与概率",
+   "difficulty": 1,
+   "stem": "饲养池里养了一批泥蛙，第一次抓了50只做好标记放回池子里，然后随机抓上1000只，发现有标记的泥蛙4只，问池子里大约有多少只泥蛙？",
+   "options": {
+    "A": "12500",
+    "B": "15000",
+    "C": "20000",
+    "D": "25000"
+   },
+   "answer": "A",
+   "analysis": "这是用抽样中标记个体的频率估计总体数量的问题。假定标记个体已与其他个体充分混合，随机捕到的1000只中，有标记的占4/1000，可近似视为池内标记比例。设池中总数为N，则50/N≈4/1000，解得N≈50×1000÷4＝12500。这里得到的是基于随机抽样的估计值，而非精确清点结果。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-019",
+   "no": 19,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "其他计算",
+   "difficulty": 1,
+   "stem": "1/11用小数表示后，小数点后第2012位是（   ）。",
+   "options": {
+    "A": "9",
+    "B": "5",
+    "C": "7",
+    "D": "0"
+   },
+   "answer": "A",
+   "analysis": "本题只需确定循环节及所求位置在循环节中的次序。计算1÷11＝0.090909…，两位一循环，循环节的第一位是0，第二位是9。由于2012＝2×1006，小数点后第2012位恰好落在第1006个循环节的末位，因此该位数字为9。注意小数点后的首位为0，不能把循环起点误放在9上。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-020",
+   "no": 20,
+   "module": "数量关系",
+   "type": "数学运算",
+   "point": "工程问题",
+   "difficulty": 2,
+   "stem": "一批刺绣品加工任务由李阿姨单独做，需要8天，由王阿姨单独做，需要10天。现由两人合作，先是一起工作了3天，第4天开始李阿姨有事未做，期间王阿姨一直在工作。李阿姨回来后，两人又一起工作了1天，任务完成。从开始到结束，王阿姨一共工作了几天？（   ）",
+   "options": {
+    "A": "7",
+    "B": "5",
+    "C": "8",
+    "D": "6"
+   },
+   "answer": "B",
+   "analysis": "突破口是先求李阿姨实际参与的总天数。她先工作3天，回来再工作1天，共做4天，完成任务的4/8＝1/2。剩余一半均由王阿姨完成，王阿姨每天完成全任务的1/10，所以共需（1/2）÷（1/10）＝5天。核验时间安排：两人合做的4天中，王阿姨已工作4天，中间再独做1天，总计5天。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-021",
+   "no": 21,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "位置规律",
+   "difficulty": 2,
+   "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "C",
+   "analysis": "本题需要把两个标记分开追踪，再把移动结果合并。灰色三角形沿内圈运动，每出现下一幅图，就逆着时针方向前进一个格位，这一条件先排除A、B。五角星则沿外圈运动，每次按时针方向跨两个格位，推到空缺处应落在最下方的三角形区域。C同时满足内圈与外圈的移动要求；D未能保留五角星的正确位置。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/casic/50ba1f9f51cd.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "casic-022",
+   "no": 22,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "样式规律",
+   "difficulty": 1,
+   "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "C",
+   "analysis": "本题的比较对象是对称属性，而不是图中元素的位置。按行检查，首幅和末幅都具有轴对称性、没有中心对称性，中间一幅则具有中心对称性、没有轴对称性。前两行均遵循这种排列，补齐末行时也应保持相同的属性顺序。因此空缺处需要能沿某条直线对折重合、但不能旋转180°后与自身重合的图形，C满足要求。\n故正确答案为 C。",
+   "figs": [
+    "images/qbank/casic/04b856fac657.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "casic-023",
+   "no": 23,
+   "module": "判断推理",
+   "type": "图形推理",
+   "point": "数量规律",
+   "difficulty": 2,
+   "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。（   ）",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "D",
+   "analysis": "这道题比较的是最少需要几笔画完图形。已有图形都能在不重复描线的前提下，一次连续运笔完成，因此补入的图形也应具有这一特征。可用奇点法辅助判断：连通图若奇数度顶点为零个或两个，就可一笔画完。备选图形中，A、B至少需要三笔，C需要两笔，D只需一笔，延续了共同规律。\n故正确答案为 D。",
+   "figs": [
+    "images/qbank/casic/0020a02de19a.png"
+   ],
+   "material": null
+  },
+  {
+   "id": "casic-024",
+   "no": 24,
+   "module": "判断推理",
+   "type": "类比推理",
+   "point": "语法与常识",
+   "difficulty": 1,
+   "stem": "（   ）  对于  大雁  相当于  狼奔豕突  对于  （   ）",
+   "options": {
+    "A": "虾兵蟹将 老鳖",
+    "B": "丧家之犬 猫",
+    "C": "劳燕分飞 老鹰",
+    "D": "雪泥鸿爪 猪"
+   },
+   "answer": "D",
+   "analysis": "本题要识别成语用字所指的动物，并保持两侧对应方式一致。“雪泥鸿爪”中的“鸿”就是大雁，该成语借雁爪在雪泥上留下痕迹，比喻往事遗留的踪迹；“狼奔豕突”中的“豕”就是猪，整个成语形容慌乱奔逃、横冲直撞。D两侧均能由成语中的动物名称对应到所列动物。A、B、C右侧所列动物都不能与“豕”对应。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-025",
+   "no": 25,
+   "module": "判断推理",
+   "type": "类比推理",
+   "point": "逻辑关系",
+   "difficulty": 1,
+   "stem": "相册：相框",
+   "options": {
+    "A": "水杯：暖瓶",
+    "B": "抽屉：衣柜",
+    "C": "桌子：椅子",
+    "D": "课桌：书柜"
+   },
+   "answer": "A",
+   "analysis": "题干两种物品的共同点是用途都指向照片，只是收放、展示的方式不同。A中的两种器具也有共同的盛水用途，能够复现这种功能对应。B较易混淆，但抽屉是通用收纳部件，可放文具等多种物品，与衣柜并没有同样明确的共同收纳对象。C强调桌椅之间的配套使用，D中的课桌主要供学习使用，均未形成题干的共同用途关系。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-026",
+   "no": 26,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 2,
+   "stem": "博弈论，是指在决策人期待的空间里，形成三维均衡的学术理论，它包括局中人、行动、信息、策略、收益、均衡和结果等。其中局中人、策略和收益是最基本要素，局中人、行动和结果被统称为博弈规则。\n根据上述定义，下列不涉及博弈论的是（   ）。",
+   "options": {
+    "A": "李某喜欢的女孩被很多男孩欣赏，他用了更多心思才赢得美人归",
+    "B": "谢某投标报价时，一直在思考其他几家竞争对手的可能报价区间",
+    "C": "公司跟赵某谈工资待遇时，充分考虑了市场上该岗位的薪资水平",
+    "D": "王某总是希望宿舍八点熄灯，这样能早点休息又不显得自己懒惰"
+   },
+   "answer": "D",
+   "analysis": "辨别博弈情境，关键是存在相互影响的决策者，各方选择策略以争取有利结果。A中追求者要面对其他追求者的竞争，B中报价取决于对竞争者行动的判断，C中雇佣双方围绕薪酬协商，都会受到对方选择的影响。D只表达了个人对熄灯时间的愿望，没有体现其他人的决策以及彼此如何调整策略，缺少明确的互动决策过程。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-027",
+   "no": 27,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 3,
+   "stem": "正当防卫是指为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在进行的不法侵害，而采取的制止不法侵害的行为，对不法侵害人造成损害的，属于正当防卫，不负刑事责任。\n下列属于正当防卫的是（   ）。",
+   "options": {
+    "A": "王某在回家路上，看到一个大孩子欺负一个小孩子，王某看不过去，走过去狠狠打了大孩子几个耳光",
+    "B": "黄某半夜听到小偷在其家中偷东西，小偷被发现后仓皇逃跑，黄某一路追打，最后追上小偷并一棒击中其头部，小偷身亡",
+    "C": "陈某夜遇抢劫，在与抢劫者搏斗中，陈某用其随身携带的锋利水果刀将抢劫者的颈部划伤，抢劫者后因失血过多死亡",
+    "D": "李某和孙某因纠纷结仇，一次，李某听他人说孙某意欲找人暴打自己一顿，于是李某决定先下手为强，将孙某打伤"
+   },
+   "answer": "C",
+   "analysis": "适用定义须抓住目的、时间和对象：为了保护合法权益，针对尚在持续的侵害，反击实施侵害的人。C发生在被抢劫者与对方搏斗期间，反击直接用于保护自己，符合这些条件。D是在听闻报复计划后先行伤人，欠缺现实侵害。A未明确交代扇耳光如何起到制止作用及其必要性；B追击盗窃者并击打致死，也缺少支持这种伤害强度的危险情节。不能只凭造成伤亡就否认防卫，也不能省略对行为限度的判断。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-028",
+   "no": 28,
+   "module": "判断推理",
+   "type": "定义判断",
+   "point": "单定义",
+   "difficulty": 1,
+   "stem": "贝勃定律，是指当人经历强烈的刺激后，再施予的刺激对他（她）来说也就变得微不足道。就心理感受来说，第一次大刺激能冲淡第二次的小刺激。\n根据上述定义，下列符合贝勃定律的是（   ）。",
+   "options": {
+    "A": "小薇觉得去爬山比去看电影更能让她高兴",
+    "B": "小齐的工资1月份涨了1000元，2月份又涨了600元，但是她却没有像1月份的时候那么兴奋了",
+    "C": "李红有一次偶然去到一个景点，他觉得这个景点非常漂亮，以前去的景点连这个的十分之一都不如",
+    "D": "小莲成绩一直名列前茅，这次考试在班里竟然只排名中等，这让她难以接受"
+   },
+   "answer": "B",
+   "analysis": "定义要求同一人先受到较强刺激，随后较弱刺激带来的感受被冲淡，注意先后次序和刺激强弱。B中先涨薪1000元，后涨薪600元，第二次既幅度较小，兴奋感也减弱，完整体现了这一过程。A只有两种活动的喜好比较；C是后来更强的体验改变了对从前的评价，顺序不符；D只有一次成绩下滑后的心理落差，缺少后续较弱刺激。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-029",
+   "no": 29,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "翻译推理",
+   "difficulty": 2,
+   "stem": "只有确立竞争政策的基础性地位，才能推动供给侧结构性改革。在这种新形势下，必须加强顶层设计，才能确立竞争政策的基础性地位。加强顶层设计必须围绕创造公平竞争的制度环境展开。确立竞争政策的基础性地位也是实现创新驱动的必然要求。\n由此可以推出（   ）。",
+   "options": {
+    "A": "不加强顶层设计就不能推动供给侧结构性改革",
+    "B": "推动供给侧结构性改革才能实现创新驱动",
+    "C": "围绕创造公平竞争的制度环境展开是加强顶层设计的充分条件",
+    "D": "只有推动供给侧结构性改革才能加强顶层设计"
+   },
+   "answer": "A",
+   "analysis": "本题把必要条件串联即可。简记改革、竞争地位、顶层设计、公平环境，条件可写为：改革→竞争地位→顶层设计→公平环境，另有创新驱动→竞争地位。由前两步合并得改革→顶层设计，取逆否命题便是不加强顶层设计→不能推动改革，A成立。B把共享必要条件的两个目标强行连接；C把必要条件当成充分条件；D则颠倒了改革与顶层设计的推出方向。\n故正确答案为 A。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-030",
+   "no": 30,
+   "module": "判断推理",
+   "type": "逻辑判断",
+   "point": "分析推理",
+   "difficulty": 2,
+   "stem": "在一个大学生宿舍有3个同学，她们的名字是：小梅、小红和小利。一个学英语，一个学法语，一个学德语；一个来自北京，一个来自上海，一个来自重庆。来自北京的不是学英语的。小红不学法语。小利来自上海。来自重庆的学法语。\n由此可知（   ）。",
+   "options": {
+    "A": "小红来自北京，学英语",
+    "B": "小梅来自重庆，学法语",
+    "C": "小利来自上海，学德语",
+    "D": "小利来自上海，学法语"
+   },
+   "answer": "B",
+   "analysis": "先从唯一对应的法语和重庆入手。重庆同学学法语，而小红不学法语，所以重庆同学不是小红；小利已对应上海，也不能来自重庆，因此只能由小梅对应重庆及法语。剩余城市中，小红对应北京。北京同学不学英语，又因法语已由小梅占用，小红只能学德语。最后剩下英语给小利，三人的城市和语种全部确定，B与该安排一致。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-031",
+   "no": 31,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2020年全国发电量比上年约增加（   ）万亿千瓦时。",
+   "options": {
+    "A": "0.44",
+    "B": "0.31",
+    "C": "0.20",
+    "D": "0.69"
+   },
+   "answer": "C",
+   "analysis": "本题已知现期总量和同比增幅，应先还原上年基数，再求增加部分。资料给出全年74170亿千瓦时，增幅为2.7%，所以增长量＝74170－74170÷1.027≈1950亿千瓦时。题目要求用万亿千瓦时表示，1万亿等于10000亿，换算得1950÷10000＝0.195，约为0.20。直接拿现期量乘2.7%会忽略增长率的基期口径。\n故正确答案为 C。",
+   "figs": [],
+   "material": "casic-m0"
+  },
+  {
+   "id": "casic-032",
+   "no": 32,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 2,
+   "stem": "2020年11月，全国核电与火电发电量同比增速相差（   ）个百分点。",
+   "options": {
+    "A": "3.0",
+    "B": "1.8",
+    "C": "13.6",
+    "D": "7.4"
+   },
+   "answer": "D",
+   "analysis": "本题需先把12月信息换回11月，再比较两类发电的同比增速。火电12月为9.2%，较前月提高2.6个百分点，因此11月是6.6%。核电11月下降0.8%，须记为－0.8%，不能当作正增长。两者间距为6.6－（－0.8）＝7.4个百分点。这里比较的是两个百分率的差，回答单位应为百分点。\n故正确答案为 D。",
+   "figs": [],
+   "material": "casic-m0"
+  },
+  {
+   "id": "casic-033",
+   "no": 33,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "2020年3~12月期间，全国规模以上工业日均发电量同比增长超过4.5%的月份有（   ）个。",
+   "options": {
+    "A": "5",
+    "B": "7",
+    "C": "6",
+    "D": "4"
+   },
+   "answer": "C",
+   "analysis": "本题只需在指定月份范围内，筛出同比增速严格大于4.5%的读数。符合条件的数值为4.6%、5.3%、6.5%、6.8%、6.8%、9.1%，合计六个，对应6月以及8月至12月。这里统计的是月份，即使两个月同为6.8%，也应分别计数；4.3%低于门槛，不能因为接近4.5%而计入。\n故正确答案为 C。",
+   "figs": [],
+   "material": "casic-m0"
+  },
+  {
+   "id": "casic-035",
+   "no": 35,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "综合分析",
+   "difficulty": 3,
+   "stem": "下列不能从上述资料中推出的是（   ）。",
+   "options": {
+    "A": "2020年12月全国规模以上工业发电量同比增加超过700亿千瓦时",
+    "B": "2020年9月，全国规模以上工业总体发电量高于0.6万亿千瓦时",
+    "C": "2020年全国水电、风电和太阳能发电总量同比增速快于8%",
+    "D": "2020年11月全国风电发电量同比增速比太阳能发电量增速快0.5个百分点以上"
+   },
+   "answer": "C",
+   "analysis": "本题要区分全年数据与单月数据。C需要三类发电的全年总量或合计增速，资料只有部分月度分项增速，信息不足。核验其余说法：A用12月两年日均数计算，（234.7－211.1）×31＝731.6亿千瓦时，超过700；B用9月日均数计算，210.5×30＝6315亿千瓦时，高于0.6万亿；D中11月风电增速为7.1%－1.2%＝5.9%，太阳能为8.9%－3.6%＝5.3%，相差0.6个百分点。因此只有C缺少资料支持。\n故正确答案为 C。",
+   "figs": [],
+   "material": "casic-m0"
+  },
+  {
+   "id": "casic-036",
+   "no": 36,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 1,
+   "stem": "2021年前十一个月，C省规模以上工业增加值同比增长约为（   ）。",
+   "options": {
+    "A": "19.10%",
+    "B": "11.64%",
+    "C": "25.74%",
+    "D": "10.27%"
+   },
+   "answer": "A",
+   "analysis": "本题是由两个增速之间的百分点差还原较低的增速。资料指出，高新技术产业的增加值增速为30.74%，比规模以上工业整体快11.64个百分点。因此工业整体增速＝30.74%－11.64%＝19.10%。“高出若干个百分点”表示直接作差，不是增长率之间的倍数关系，也不需要用增加值896.31亿元参与计算。\n故正确答案为 A。",
+   "figs": [],
+   "material": "casic-m1"
+  },
+  {
+   "id": "casic-038",
+   "no": 38,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "平均数与倍数",
+   "difficulty": 2,
+   "stem": "2021年前十一个月，光机电一体化领域实现增加值与生物医药和医疗器械领域、新材料领域、电子信息领域增加值总和的比约为（   ）。",
+   "options": {
+    "A": "5∶6",
+    "B": "4∶5",
+    "C": "9∶10",
+    "D": "3∶5"
+   },
+   "answer": "A",
+   "analysis": "本题比较一个领域与另外三个领域合计值的比，分母不是全省总量。先将生物医药、新材料、电子信息三项相加，得152.34＋125.23＋109.54＝387.11亿元。再用光机电一体化的319.31亿元除以387.11，得约0.825。A所列5/6约为0.833，B所列4/5为0.8，前者与0.825更接近；C、D的偏差更大。\n故正确答案为 A。",
+   "figs": [],
+   "material": "casic-m1"
+  },
+  {
+   "id": "casic-039",
+   "no": 39,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "增长率与增长量",
+   "difficulty": 3,
+   "stem": "若C省高新技术产业增加值保持同样的速度，则2022年前十一个月高新技术产业增加值比2020年同期约增加（   ）亿元。",
+   "options": {
+    "A": "275.5",
+    "B": "486.3",
+    "C": "685.6",
+    "D": "210.7"
+   },
+   "answer": "B",
+   "analysis": "本题跨越两年，需要以2021年为中间节点分别向前、向后计算。已知当期高新技术产业增加值896.31亿元，每年增幅均为30.74%。2020年同期应为896.31÷1.3074≈685.57亿元；2022年同期应为896.31×1.3074≈1171.84亿元。两者相减得1171.84－685.57≈486.27亿元，约为486.3。不能直接用896.31乘两倍增长率，因为两年的增长基数不同。\n故正确答案为 B。",
+   "figs": [],
+   "material": "casic-m1"
+  },
+  {
+   "id": "casic-040",
+   "no": 40,
+   "module": "资料分析",
+   "type": "资料分析",
+   "point": "比重",
+   "difficulty": 2,
+   "stem": "关于C省高新技术产业各领域增加值情况，下列说法错误的是（   ）。",
+   "options": {
+    "A": "航空航天领域实现的增加值可能不到全省高新技术产业增加值的1/3",
+    "B": "光机电一体化领域与新材料领域增加值之和大约是全省高新技术产业增加值的1/2",
+    "C": "生物医药和医疗器械领域与电子信息领域增加值之和不到全省高新技术产业增加值的1/4",
+    "D": "生物医药和医疗器械领域的增加值超过全省高新技术产业增加值的1/6"
+   },
+   "answer": "C",
+   "analysis": "比较分数占比时，可以用交叉相乘避免复杂除法。C中两项合计261.88亿元，其4倍为1047.52，大于总量896.31，说明实际超过四分之一，C错误。A所涉航空航天只是189.89亿元中的一部分，连这一合计值的3倍也仅569.67，小于总量；B两项之和为444.54，其2倍889.08接近总量；D所涉152.34的6倍为914.04，大于总量，故该项确实超过六分之一。其余说法均成立。\n故正确答案为 C。",
+   "figs": [],
+   "material": "casic-m1"
+  },
+  {
+   "id": "casic-041",
+   "no": 41,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "To get to the Olympics, athletes need a / an _______ of raw talent, good training and willingness to sweat and sacrifice.",
+   "options": {
+    "A": "scarcity",
+    "B": "redundancy",
+    "C": "fruitfulness",
+    "D": "abundance"
+   },
+   "answer": "D",
+   "analysis": "本题考查名词含义与数量搭配。参加奥运会需要充足的天赋、训练，以及付出努力的意愿，空格应表达这些条件很丰富、很充分。abundance可与of连用，表示大量拥有，符合积极的能力要求。scarcity表示稀缺，与句意相反；redundancy带有多余、冗余之意，并非所需的充足；fruitfulness强调多产或富有成效，也不能概括这里对条件数量的要求。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-042",
+   "no": 42,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "Researchers in Boston have found _______ in the blood of cancer patients that do not appear in healthy persons.",
+   "options": {
+    "A": "features",
+    "B": "textures",
+    "C": "substances",
+    "D": "materials"
+   },
+   "answer": "C",
+   "analysis": "关键是空格指血液中可以被检测到、健康者体内没有的具体物质。substances常用来指具有一定性质的化学或生物物质，放在医学研究语境中自然。features通常表示特征，textures表示质地或纹理，都不是此处所指的实体成分。materials虽也能译成物质，但更常侧重材料、原料，具体指血液中的某些成分时，substances更准确。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-043",
+   "no": 43,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "It’s an important component of preschool education to help and instruct young children to develop a positive _______.",
+   "options": {
+    "A": "self-reality",
+    "B": "self-service",
+    "C": "self-evidence",
+    "D": "self-concept"
+   },
+   "answer": "D",
+   "analysis": "本题根据学前教育的培养目标判断复合名词。帮助幼儿形成积极的自我认识，对应心理与教育语境中的self-concept，即自我概念，能与positive自然搭配。self-service表示自助服务，self-evidence表示自明性或不证自明，都不能作为这里要培养的心理认识；self-reality也不是表达这种自我认识的常用术语。\n故正确答案为 D。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-044",
+   "no": 44,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 1,
+   "stem": "The manager is so arbitrary and self-centered that he often makes rude remarks _______ other people’s feelings.",
+   "options": {
+    "A": "on account of",
+    "B": "in quest of",
+    "C": "regardless of",
+    "D": "catch sight of"
+   },
+   "answer": "C",
+   "analysis": "本题的语境线索是经理武断、只考虑自己，因此粗鲁发言时不会顾及别人的感受。regardless of表示不理会、不考虑，恰好说明这种说话方式。on account of表示由于，会变成因为别人的感受而说粗话；in quest of表示寻求，与感受搭配不合；catch sight of表示看见，而且是动词短语，不能直接充当这里所需的介词性修饰语。\n故正确答案为 C。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-045",
+   "no": 45,
+   "module": "英语",
+   "type": "英语",
+   "point": "词汇语法",
+   "difficulty": 2,
+   "stem": "“Do what you love” is an important message, but it’s _______ to build a career on the notion that we should all be paid for our passions.",
+   "options": {
+    "A": "unintelligent",
+    "B": "unwise",
+    "C": "unpopular",
+    "D": "unfortunate"
+   },
+   "answer": "B",
+   "analysis": "本题的转折说明，喜欢某件事很重要，但把所有热情都理所当然地看成谋生和获酬的依据，是欠妥的职业判断。unwise用于评价选择或做法不明智，符合这一侧重点。unintelligent偏向智力或理解能力不足，不能像unwise那样准确评价判断是否审慎；unpopular表示不受欢迎，unfortunate表示不幸，均不对应这里对职业选择合理性的评价。\n故正确答案为 B。",
+   "figs": [],
+   "material": null
+  },
+  {
+   "id": "casic-046",
+   "no": 46,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is the purpose of the advertisement?（   ）",
+   "options": {
+    "A": "To advertise job opportunities in different countries",
+    "B": "To promote an industry publication",
+    "C": "To describe a company’s reputation and services",
+    "D": "To announce the opening of a training facility"
+   },
+   "answer": "C",
+   "analysis": "判断广告目的，要归纳它集中介绍的内容。材料先讲房地产公司的经营历史、业务范围和行业荣誉，再用员工培训、专业能力以及客户反馈说明服务水平，整体是在展示信誉和可提供的服务，C概括完整。多个国家的员工只是业务覆盖面的证据，并非招聘；培训投入用于说明服务能力，并非宣布培训场所开业；全文也没有推介行业刊物。\n故正确答案为 C。",
+   "figs": [],
+   "material": "casic-m2"
+  },
+  {
+   "id": "casic-047",
+   "no": 47,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is stated about Bondham International?（   ）",
+   "options": {
+    "A": "Most of its work is done online.",
+    "B": "The staff works only in Australia.",
+    "C": "Its prices are the lowest in the industry.",
+    "D": "It has expanded over the years."
+   },
+   "answer": "D",
+   "analysis": "本题比较陈述与材料是否一致。公司起初主要在澳大利亚做住宅销售，后来增添出租和管理业务，服务地点扩展到世界多地，这种前后变化直接支持D所说的逐年发展壮大。A把结尾介绍网站扩大成多数工作在线完成，缺少依据；B的“only”与多国员工的事实冲突；C把服务质量的宣传换成价格最低，材料并未作这种价格比较。\n故正确答案为 D。",
+   "figs": [],
+   "material": "casic-m2"
+  },
+  {
+   "id": "casic-048",
+   "no": 48,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "The word “delivering” in paragraph 2 is closest in meaning to _______________.",
+   "options": {
+    "A": "speaking",
+    "B": "choosing",
+    "C": "driving",
+    "D": "giving"
+   },
+   "answer": "D",
+   "analysis": "猜测词义时，应先检查动词所支配的宾语。这里delivering后面接高质量的服务，前面又说明通过调研和满意度调查满足客户期待，因此它表示向客户提供服务，而非递送实物。D的giving可以表达给予、提供，符合语境。speaking侧重说话，choosing表示选择，driving表示驾驶，都无法解释公司以优质服务满足客户需求的动作。\n故正确答案为 D。",
+   "figs": [],
+   "material": "casic-m2"
+  },
+  {
+   "id": "casic-049",
+   "no": 49,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is NOT one of Bondham International’s main activities?（   ）",
+   "options": {
+    "A": "Offering expert advice",
+    "B": "Conducting research",
+    "C": "Managing property",
+    "D": "Building private homes"
+   },
+   "answer": "D",
+   "analysis": "本题要求找出没有列入公司活动的一项，可逐项回到材料核验。专业房产咨询支持A，市场调研支持B，房产出租和物业管理支持C。介绍中的销售、出租、管理都是房产服务活动，并未提及公司承接建造私人住宅的业务，所以D缺少相应信息。注意出售住宅与施工建造属于不同活动，不能因为涉及房屋销售就推定同时负责建房。\n故正确答案为 D。",
+   "figs": [],
+   "material": "casic-m2"
+  },
+  {
+   "id": "casic-050",
+   "no": 50,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What does the advertisement encourage people to do?（   ）",
+   "options": {
+    "A": "Obtain information online",
+    "B": "Join an organization",
+    "C": "Complete a survey",
+    "D": "Visit a local office"
+   },
+   "answer": "A",
+   "analysis": "本题要区分广告介绍的事实与它向读者发出的行动邀请。收尾明确引导读者访问公司网站，以进一步了解业务，对应A的在线获取信息。B所说加入组织、D所说前往当地办公室都没有被提出。C虽然与前面出现的满意度调查有关，但那是在描述公司的改进措施，并非要求当前读者填写调查，不能据此认定是广告的行动指令。\n故正确答案为 A。",
+   "figs": [],
+   "material": "casic-m2"
+  },
+  {
+   "id": "casic-051",
+   "no": 51,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "What is the purpose of the letter?（   ）",
+   "options": {
+    "A": "To request a meeting with the OGCCO board",
+    "B": "To thank outgoing board members",
+    "C": "To inform members of a change in leadership",
+    "D": "To increase membership in an organization"
+   },
+   "answer": "C",
+   "analysis": "判断书信目的，重点看开头宣布的事项以及后文围绕它展开的内容。信件先公布选举产生的负责人名单，随后介绍就任时间和未来工作，可见核心是告知成员领导层更替。末尾的致谢对象是即将履职的人员，因此B所说的感谢离任者不符；信中也没有约见或招募会员的安排，排除A、D。\n故正确答案为 C。",
+   "figs": [],
+   "material": "casic-m3"
+  },
+  {
+   "id": "casic-052",
+   "no": 52,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "How long do board members serve?（   ）",
+   "options": {
+    "A": "One year",
+    "B": "Two years",
+    "C": "Three years",
+    "D": "Four years"
+   },
+   "answer": "B",
+   "analysis": "本题需要查找任期长度，关键是识别term在此处表示“任期”。名单后的two-year直接修饰term，说明这届成员任职两年。后面的February 1说明任期从何时开始，不表示持续多久；人物介绍中的居住年数、入会年数也与本题所问不同。\n故正确答案为 B。",
+   "figs": [],
+   "material": "casic-m3"
+  },
+  {
+   "id": "casic-053",
+   "no": 53,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "Who is Lana Choi?（   ）",
+   "options": {
+    "A": "The current president",
+    "B": "The recording secretary",
+    "C": "The member at large",
+    "D": "The fund-raising coordinator"
+   },
+   "answer": "A",
+   "analysis": "确定人物身份，需要把任职名单、个人介绍和时间信息联系起来。Michel当选主席，他在介绍末尾感谢Lana曾担任自己将接手的职务，因此两人对应的是主席一职。信件写于1月12日，而新一届人员到2月1日才就任，此时尚未完成交接，所以Lana的身份对应现任主席。\n故正确答案为 A。",
+   "figs": [],
+   "material": "casic-m3"
+  },
+  {
+   "id": "casic-054",
+   "no": 54,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 1,
+   "stem": "Who has held office in this organization before?（   ）",
+   "options": {
+    "A": "Michel Paquin",
+    "B": "Nora Ellsworth",
+    "C": "Joel Lapierre",
+    "D": "Martine Conley"
+   },
+   "answer": "B",
+   "analysis": "本题查找的是过去在该组织担任职务的经历，要区分任职、入会与居住。Nora明确提到，自己十年前负责财务，六年前又担任秘书，两段经历都能证明她此前任过职。A中的Michel表示将首次进入理事会；C、D的介绍则没有提供曾在该组织任职的信息。\n故正确答案为 B。",
+   "figs": [],
+   "material": "casic-m3"
+  },
+  {
+   "id": "casic-055",
+   "no": 55,
+   "module": "英语",
+   "type": "英语",
+   "point": "阅读理解",
+   "difficulty": 2,
+   "stem": "What is NOT a responsibility of the board?（   ）",
+   "options": {
+    "A": "Monitoring development of nearby sites",
+    "B": "Preparing for yearly social events",
+    "C": "Overseeing property renovations",
+    "D": "Maintaining the community library"
+   },
+   "answer": "D",
+   "analysis": "本题要求找出未列入职责的事项，应将信件与个人介绍合并核对。信中提到处理邻近地块开发引发的居民关切，并督促社区设施翻修按时完成，分别对应A、C。Martine还提到筹备每年的烧烤聚会和嘉年华，对应B。她从事法律图书馆工作的介绍属于个人职业背景，不能据此推出理事会负责维护社区图书馆。\n故正确答案为 D。",
+   "figs": [],
+   "material": "casic-m3"
+  }
+ ],
+ "count": 52,
+ "updatedAt": "2026-12-11"
+}
