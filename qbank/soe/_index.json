@@ -8,6 +8,30 @@
    "count": 108
   },
   {
+   "slug": "aecc",
+   "short": "中国航发",
+   "title": "中国航发笔试题",
+   "count": 49
+  },
+  {
+   "slug": "avic",
+   "short": "航空工业",
+   "title": "航空工业笔试题",
+   "count": 77
+  },
+  {
+   "slug": "casc",
+   "short": "航天科技",
+   "title": "航天科技笔试题",
+   "count": 58
+  },
+  {
+   "slug": "casic",
+   "short": "航天科工",
+   "title": "航天科工笔试题",
+   "count": 52
+  },
+  {
    "slug": "ccb",
    "short": "建设银行",
    "title": "建设银行笔试题",
@@ -30,6 +54,18 @@
    "short": "东方航空",
    "title": "东方航空笔试题",
    "count": 70
+  },
+  {
+   "slug": "cecep",
+   "short": "中国节能",
+   "title": "中国节能笔试题",
+   "count": 92
+  },
+  {
+   "slug": "ceec",
+   "short": "中国能建",
+   "title": "中国能建笔试题",
+   "count": 89
   },
   {
    "slug": "cetc",
@@ -62,6 +98,12 @@
    "count": 69
   },
   {
+   "slug": "cnaf",
+   "short": "中国航油",
+   "title": "中国航油笔试题",
+   "count": 92
+  },
+  {
    "slug": "cnnc",
    "short": "中核集团",
    "title": "中核集团笔试题",
@@ -84,6 +126,12 @@
    "short": "中国商飞",
    "title": "中国商飞笔试题",
    "count": 26
+  },
+  {
+   "slug": "cosco",
+   "short": "中远海运",
+   "title": "中远海运笔试题",
+   "count": 84
   },
   {
    "slug": "csair",
@@ -132,6 +180,18 @@
    "short": "中国人保",
    "title": "中国人保笔试题",
    "count": 92
+  },
+  {
+   "slug": "psbc",
+   "short": "邮储银行",
+   "title": "邮储银行笔试题",
+   "count": 107
+  },
+  {
+   "slug": "rongtong",
+   "short": "中国融通",
+   "title": "中国融通笔试题",
+   "count": 72
   },
   {
    "slug": "sinochem",
