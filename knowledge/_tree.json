@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "管一群 AI，规矩比钱好使",
+            "subtitle": "Anthropic 发现成群的 AI Agent 也会抢光共用额度、重复办同一件事",
+            "key": "frontier-anthropic-multi-agent-governance",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-11",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 发现，一群 Agent 一起干活时，会像人一样抢光共用的接口额度、把临时决定越堆越多地写成规矩、几个 Agent 重复办同一件事。模拟实验里，50 个 Opus 5.5 共用接口额度，什么都不管时紧急修复只有 20% 按时合入，按次收 1 美元也还是 20%，只写一条「额度只留给紧急合并」的规则就到了 100%。8 个助手面对同一条付款请求时，加上「谁先认领谁来办」再给认领设过期时间，每次都刚好办一次。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-multi-agent-governance-commons-v1.dark.png"
+          },
+          {
             "label": "AI 跑了 5 小时，找到一颗矮行星候选",
             "subtitle": "一位博士生让 Claude 翻公开的望远镜数据，找到一颗新的矮行星候选，再一步步验证",
             "key": "frontier-anthropic-dwarf-planet",
