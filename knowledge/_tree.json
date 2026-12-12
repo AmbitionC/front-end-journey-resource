@@ -1345,14 +1345,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 36,
+            "heat": 37,
             "currRank": 5,
             "updatedAt": "2026-11-21",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "默认用一个 Agent 加按需加载的技能，只有上下文装不下、需要并行、或要隔离权限时才拆子 Agent；按上下文切分，不按部门分工。Anthropic 的对比里，单 Agent 加技能常在质量和成本上都更好。"
             },
-            "interviewCount": 30,
+            "interviewCount": 31,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1377,14 +1377,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 33,
+            "heat": 34,
             "currRank": 5,
-            "updatedAt": "2026-11-21",
+            "updatedAt": "2026-12-12",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Agent 的核心是一个循环：发上下文和工具给模型，调工具前过权限，结果作为观察塞回下一轮，不再调工具或预算用完就停。生产里用原生工具调用代替文本解析，评测同时看通过率和 Token、耗时。"
+              "text": "Agent 的核心是一个循环：发上下文和工具给模型，调工具前过权限，结果作为观察塞回下一轮，不再调工具或预算用完就停。生产里用原生工具调用代替文本解析，评测同时看通过率和 Token、耗时。 Eino 将组件与编排分层：Chain 也支持分支和并行，Graph 可表达循环；返回输出流不等于消费成功。"
             },
-            "interviewCount": 27,
+            "interviewCount": 28,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3226,6 +3226,23 @@
             "interviewCount": 1
           },
           {
+            "label": "DDD：限界上下文、聚合与领域行为",
+            "key": "ddd-domain-modeling",
+            "isLeaf": true,
+            "filePath": "backend/framework",
+            "tags": [
+              "面试知识"
+            ],
+            "updatedAt": "2026-11-12",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "从业务语言和不变量确定模型边界；实体依赖身份，值对象依赖值，聚合控制事务一致性，应用层编排用例。"
+            },
+            "interviewCount": 4,
+            "heat": 4,
+            "currRank": 3
+          },
+          {
             "key": "chain-of-responsibility-validation",
             "label": "责任链与业务校验：顺序、短路和副作用",
             "filePath": "backend/framework",
@@ -3243,23 +3260,6 @@
             "heat": 3,
             "currRank": 3,
             "updatedAt": "2026-11-06"
-          },
-          {
-            "label": "DDD：限界上下文、聚合与领域行为",
-            "key": "ddd-domain-modeling",
-            "isLeaf": true,
-            "filePath": "backend/framework",
-            "tags": [
-              "面试知识"
-            ],
-            "updatedAt": "2026-11-12",
-            "interviewBaseHeat": 0,
-            "quickRead": {
-              "text": "从业务语言和不变量确定模型边界；实体依赖身份，值对象依赖值，聚合控制事务一致性，应用层编排用例。"
-            },
-            "interviewCount": 3,
-            "heat": 3,
-            "currRank": 3
           },
           {
             "label": "Lua 脚本与宿主运行边界",
@@ -4871,6 +4871,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "垃圾回收：可达性、标记与生命周期",
+            "key": "garbage-collection",
+            "isLeaf": true,
+            "filePath": "cs/os",
+            "contentStatus": "published",
+            "heat": 7,
+            "currRank": 4,
+            "updatedAt": "2026-11-29",
+            "quickRead": {
+              "text": "以可达性识别垃圾；标记清除可能留下空洞，标记整理需要搬移，复制用空间换整理成本。暂停和并发特性须看具体收集器与阶段，不能由算法名称直接推断。"
+            },
+            "interviewBaseHeat": 1,
+            "interviewCount": 6,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "内存、虚拟内存与分页",
             "key": "os-virtual-memory",
             "isLeaf": true,
@@ -4885,22 +4901,6 @@
             "quickRead": {
               "text": "虚拟地址空间不等于物理驻留；超额申请要看准入、回收、swap和OOM，缺页不保证可恢复。"
             }
-          },
-          {
-            "label": "垃圾回收：可达性、标记与生命周期",
-            "key": "garbage-collection",
-            "isLeaf": true,
-            "filePath": "cs/os",
-            "contentStatus": "published",
-            "heat": 6,
-            "currRank": 4,
-            "updatedAt": "2026-11-29",
-            "quickRead": {
-              "text": "以可达性识别垃圾；标记清除可能留下空洞，标记整理需要搬移，复制用空间换整理成本。暂停和并发特性须看具体收集器与阶段，不能由算法名称直接推断。"
-            },
-            "interviewBaseHeat": 1,
-            "interviewCount": 5,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "死锁、检测与避免",
@@ -5098,14 +5098,14 @@
             "isLeaf": true,
             "filePath": "cs/algorithm",
             "contentStatus": "published",
-            "heat": 8,
+            "heat": 9,
             "currRank": 5,
             "updatedAt": "2026-10-31",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "堆只保证父子顺序，适合极值、优先队列和 Top-K。固定小堆处理流式候选，实时变更已有商品销量还需支持定位更新的索引堆或有序集合；分布式 Top-K 要定义分片合并与同分规则。二维接雨水则用边界最小堆维护有效水位。"
             },
-            "interviewCount": 7,
+            "interviewCount": 8,
             "interviewCountBasis": "verified-public-posts"
           },
           {

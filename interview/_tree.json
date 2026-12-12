@@ -1303,6 +1303,30 @@
           }
         ],
         "nodeType": "department"
+      },
+      {
+        "key": "bytedance-department-volcengine",
+        "label": "火山引擎",
+        "nodeType": "department",
+        "children": [
+          {
+            "label": "字节火山引擎后端一面：DDD、Eino 编排与堆实现",
+            "key": "bytedance-base-90",
+            "isLeaf": true,
+            "filePath": "bytedance/base",
+            "department": "火山引擎",
+            "roleCategory": "Agent 与后端工程",
+            "role": "后端开发",
+            "tags": [
+              "DDD",
+              "Eino",
+              "Agent",
+              "堆"
+            ],
+            "updatedAt": "2026-12-12",
+            "contentFormat": "short-qa-v2"
+          }
+        ]
       }
     ],
     "nodeType": "company"

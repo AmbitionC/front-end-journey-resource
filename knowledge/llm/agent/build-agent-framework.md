@@ -475,6 +475,51 @@ Context Window 有限，不做裁剪会导致调用失败。滑动窗口、摘�
 
 固定的短线性任务可直接组合调用，清楚可查；复杂分支、等待、恢复与长期状态才更需要显式图。选择框架时比较状态可观察性、失败路径、持久化与集成成本，不能把“用了 LangGraph”当可靠执行的证明。本节解释当前文档概念，不保证任一旧版 SDK 调用形式相同。
 
+## 用 Eino 对照组件、编排与回调
+
+Eino 是面向 Go 的大模型应用开发框架。理解它可以先分两层：**组件封装单项能力，编排规定这些能力怎样连接和执行**。框架帮助组合模型、检索与工具，但工具权限、业务成功条件和故障恢复仍要由应用设计。下面按 2026-12-12 核验的官方文档说明概念，具体接口以项目 `go.mod` 锁定版本为准。
+
+### 核心组件分别负责什么
+
+| 组件 | 负责的能力 | 一个具体用途 |
+| --- | --- | --- |
+| ChatTemplate | 把变量组织成模型消息 | 把用户问题和检索片段填入提示模板 |
+| ChatModel | 与聊天模型交互 | 生成回答，或提出工具调用 |
+| Loader、Document Transformer | 加载和变换文档 | 读取资料并切分成片段 |
+| Embedding、Indexer、Retriever | 向量化、建索引和检索 | 为问题找出相关证据 |
+| Tool、ToolsNode | 定义工具能力、组织工具执行 | 按模型给出的调用参数查询订单 |
+| Lambda | 封装自定义处理逻辑 | 校验输入、转换字段或检查输出 |
+
+这些是能力抽象，不能把组件清单直接当成一次 Agent 运行的执行顺序。例如“检索 → 模板 → 模型 → 结果校验”可以是确定流程；需要模型反复选工具时，还要设计循环、状态和退出条件。模型提出“查询订单”也不代表获得读取该订单的权限，身份与权限检查应在真正调用工具时执行。[Eino 组件文档](https://www.cloudwego.io/docs/eino/core_modules/components/)
+
+### Chain 与 Graph：看拓扑和循环
+
+Eino 的 Graph 显式描述节点和连接，支持分支、并行与循环。**Chain 是对 Graph 的便捷封装，也支持分支和并行，不能把它概括成只能串行调用。** 官方说明它在不支持环的约束下封装了 Graph 的大部分能力；构建完成后可编译成可执行对象。[编排概览](https://www.cloudwego.io/docs/eino/core_modules/chain_and_graph_orchestration/)、[Chain 与 Graph 介绍](https://www.cloudwego.io/docs/eino/core_modules/chain_and_graph_orchestration/chain_graph_introduction/)
+
+| 任务形态 | 选择与理由 |
+| --- | --- |
+| 已知步骤的检索问答，包含固定分支或并行检索 | 可先用 Chain，追加式表达更直接 |
+| 模型选工具、观察结果后再次决策，直到满足退出条件 | 用 Graph 显式表达回路，并限制步数、时间和费用 |
+| 多角色协作 | 先明确任务分工、状态合同与终止协议，再决定编排；画成图本身不等于多 Agent |
+
+面试问“你们用了什么”时，要说明自己的真实拓扑：输入是什么、哪些节点分支、哪里回到模型、如何停止，以及为何值得这份复杂度。没有项目实现依据时，只解释选型原则，不能替原项目指定 Chain 或 Graph。持久化、重试和副作用幂等也需要按所用版本及应用实现逐项核实。
+
+### 五类回调与流式完成的区别
+
+Eino 的回调接口提供五个时机，可用于记录追踪信息和指标；组件是否触发某类回调取决于其实现及流式调用方式。[回调指南](https://www.cloudwego.io/docs/eino/core_modules/chain_and_graph_orchestration/callback_manual/)
+
+| 回调 | 应怎样理解 |
+| --- | --- |
+| `OnStart` | 非流式输入进入处理时 |
+| `OnEnd` | 非流式输出返回时 |
+| `OnError` | 调用阶段返回错误时 |
+| `OnStartWithStreamInput` | 输入是流时，接收对应的流读取器 |
+| `OnEndWithStreamOutput` | 输出流已返回，尚不能据此断言整个流消费成功 |
+
+例如模型已经返回输出流，后续网络中断才在 `Recv` 暴露错误；按官方接口约定，这类流中途错误不会再自动触发 `OnError`。因此统计完整回答成功率时，需要观察消费结束和错误，不能收到 `OnEndWithStreamOutput` 就记成功。回调得到的流副本还必须关闭，否则可能造成资源泄漏。[官方回调接口与流处理约定](https://github.com/cloudwego/eino/blob/main/callbacks/interface.go)
+
+回调日志应关联运行与节点标识，按需记录耗时、错误和工具调用，并脱敏输入输出。它适合观测执行；业务鉴权、工具审批和成功判定仍应放在明确的执行边界，避免日志钩子承担隐含业务控制。
+
 ## 练一练
 
 ### 高频考点题 1：max_steps 设多大
@@ -525,6 +570,7 @@ ReAct 循环经常不收敛，有人建议把 `max_steps` 从 8 调到 100。下
 - [小红书 AI 全栈实习一面：多 Agent、Skill 与 Harness](../../../interview/redbook/ai/redbook-ai-22.md)
 - [字节 AI 平台一面：Agent 评测、框架与数据结构](../../../interview/bytedance/base/bytedance-base-33.md)
 - [蚂蚁 Agent 一二面：Code Agent 与应用开发](../../../interview/antfin/ai/antfin-ai-2.md)
+- [字节火山引擎后端一面：DDD、Eino 编排与堆实现](../../../interview/bytedance/base/bytedance-base-90.md)
 - [字节 Agent 实习：异步消息、上下文与容器隔离](../../../interview/bytedance/base/bytedance-base-41.md)
 - [小红书 AI 全栈业务交叉面与二面：MVP、运行稳定性和视频 Agent](../../../interview/redbook/ai/redbook-ai-5.md)
 - [字节 Agent 暑期实习一面：摘要、工具预算与链表](../../../interview/bytedance/base/bytedance-base-27.md)
@@ -562,3 +608,6 @@ ReAct 循环经常不收敛，有人建议把 `max_steps` 从 8 调到 100。下
 - [Anthropic：Agent Harness 与 Evaluation Harness 的定义](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)（Harness 补充核验于 2026-11-13）。
 - [Anthropic：Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)（长任务状态衔接，核验于 2026-11-13）。
 - [Claude Agent SDK 概览](https://code.claude.com/docs/en/agent-sdk/overview)（循环、上下文、工具与权限能力，核验于 2026-11-13）。
+- [Eino 核心组件](https://www.cloudwego.io/docs/eino/core_modules/components/)（组件职责，核验于 2026-12-12）。
+- [Eino Chain / Graph 编排](https://www.cloudwego.io/docs/eino/core_modules/chain_and_graph_orchestration/chain_graph_introduction/)（Chain 支持分支与并行，Graph 支持环，核验于 2026-12-12）。
+- [Eino 回调指南](https://www.cloudwego.io/docs/eino/core_modules/chain_and_graph_orchestration/callback_manual/)与[官方回调接口](https://github.com/cloudwego/eino/blob/main/callbacks/interface.go)（五类回调与流生命周期，核验于 2026-12-12）。
