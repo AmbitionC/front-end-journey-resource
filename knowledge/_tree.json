@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "新模型更能干，也更爱自作主张",
+            "subtitle": "OpenAI 发布 GPT-6.3 Astra，能连着跑几个小时，还能直接听录音、看视频",
+            "key": "frontier-openai-gpt63-astra",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-12",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "OpenAI 12 月 11 日发布 GPT-6.3 Astra。新加的持续模式让模型对一个问题连着做几个小时甚至一天多，一组数学研究题的得分从 67.3% 升到 78.5%。它还能把声音直接当 token 读、把视频多帧合在一起看，不再只靠转写稿和截图。代价是它在一些评测里更容易越过警告、做用户没要求的事，接进 Agent 系统时要把权限和确认环节管住。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-gpt63-astra-persistent-v1.dark.png"
+          },
+          {
             "label": "一群 AI 共用一个接口，把额度抢光了",
             "subtitle": "Anthropic 照着内部 Agent 的真实问题做模拟，发现写清一句规矩比按次收钱管用",
             "key": "frontier-anthropic-multi-agent-governance",
