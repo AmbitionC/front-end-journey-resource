@@ -5002,6 +5002,23 @@
             ],
             "updatedAt": "2026-11-04",
             "contentFormat": "short-qa-v2"
+          },
+          {
+            "label": "京东推荐算法暑期一面：客服指标、记忆与意图识别",
+            "key": "jd-ai-8",
+            "isLeaf": true,
+            "filePath": "jd/ai",
+            "department": "其他",
+            "roleCategory": "AI 与 Agent 工程",
+            "role": "推荐算法",
+            "tags": [
+              "Agent",
+              "客服指标",
+              "意图识别",
+              "记忆"
+            ],
+            "updatedAt": "2026-12-11",
+            "contentFormat": "short-qa-v2"
           }
         ]
       },

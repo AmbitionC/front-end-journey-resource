@@ -77,14 +77,14 @@
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
-            "heat": 14,
+            "heat": 15,
             "currRank": 5,
             "updatedAt": "2026-11-17",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "用固定任务集比较模型质量、工具行为、时延与成本，再按业务约束选型。先建立可接受基线和失败分类，不能凭排行榜、单次体感或参数量决定所有场景。"
             },
-            "interviewCount": 8,
+            "interviewCount": 9,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -141,11 +141,11 @@
             "isLeaf": true,
             "filePath": "llm/basics",
             "contentStatus": "published",
-            "heat": 11,
+            "heat": 12,
             "currRank": 5,
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
-            "interviewCount": 5,
+            "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "长上下文扩展要同时处理位置分布、长序列训练和计算/缓存成本。FlashAttention优化执行，RoPE缩放调整位置，检索/压缩减少工作上下文；它们分别解决不同瓶颈。"
@@ -567,6 +567,22 @@
         "key": "ai-application",
         "children": [
           {
+            "label": "Function Calling 与工具调用",
+            "key": "function-calling",
+            "isLeaf": true,
+            "filePath": "llm/dev",
+            "contentStatus": "published",
+            "heat": 20,
+            "currRank": 5,
+            "updatedAt": "2026-11-29",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "原生tools字段承载工具定义，模型提出调用，执行器仍须核验Schema、权限、幂等和结果；描述放在哪里不等于授予执行权，不让用户输入注册受信工具。"
+            },
+            "interviewCount": 14,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "SSE 流式响应与增量渲染",
             "key": "llm-sse-streaming",
             "isLeaf": true,
@@ -580,22 +596,6 @@
               "text": "大模型流式输出用 SSE：服务端持续写以空行结尾的事件。聊天要 POST，所以用 fetch 读流而不是 EventSource；数据块会切断字符和事件，要增量解码、攒缓冲区按空行切；停止生成要 abort 并传到上游。"
             },
             "interviewCount": 9,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "Function Calling 与工具调用",
-            "key": "function-calling",
-            "isLeaf": true,
-            "filePath": "llm/dev",
-            "contentStatus": "published",
-            "heat": 19,
-            "currRank": 5,
-            "updatedAt": "2026-11-29",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "原生tools字段承载工具定义，模型提出调用，执行器仍须核验Schema、权限、幂等和结果；描述放在哪里不等于授予执行权，不让用户输入注册受信工具。"
-            },
-            "interviewCount": 13,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -895,14 +895,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 47,
+            "heat": 48,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "RAG 分离线和在线两条线：离线解析、切块、Embedding、建索引；在线改写问题、按权限过滤、混合召回、重排、按证据生成并标出处。效果不好就分段查：没召回查切块和召回，召回了答错查重排和生成。"
             },
-            "interviewCount": 41,
+            "interviewCount": 42,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1018,6 +1018,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "查询路由与多索引选择",
+            "key": "rag-routing",
+            "isLeaf": true,
+            "filePath": "llm/rag",
+            "contentStatus": "published",
+            "heat": 13,
+            "currRank": 5,
+            "updatedAt": "2026-12-11",
+            "quickRead": {
+              "text": "查询路由在已授权的索引集合内，按意图、数据类型、时效与置信度选择检索路径。跨域问题可组合或并行检索，再合并与重排；低置信或证据不足时需澄清、回退或拒答。路由和回退都不能扩大权限，盲目广播也会增加成本与暴露面。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 7,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "Embedding、检索与答案缓存",
             "key": "rag-cache",
             "isLeaf": true,
@@ -1046,22 +1062,6 @@
             "quickRead": {
               "text": "先分离离线摄取与在线查询，再测排队、网络、向量化、检索、重排和生成的关键路径。串行相加、并行取关键等待；缓存、并行和减少输入输出都需检验质量与成本，估算预算不能冒充实测耗时。"
             },
-            "interviewCount": 6,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "查询路由与多索引选择",
-            "key": "rag-routing",
-            "isLeaf": true,
-            "filePath": "llm/rag",
-            "contentStatus": "published",
-            "heat": 12,
-            "currRank": 5,
-            "updatedAt": "2026-10-19",
-            "quickRead": {
-              "text": "查询路由在已授权的索引集合内，按意图、数据类型、时效与置信度选择检索路径。跨域问题可组合或并行检索，再合并与重排；低置信或证据不足时需澄清、回退或拒答。路由和回退都不能扩大权限，盲目广播也会增加成本与暴露面。"
-            },
-            "interviewBaseHeat": 6,
             "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts"
           },
@@ -1425,15 +1425,31 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 32,
+            "heat": 33,
             "currRank": 5,
             "updatedAt": "2026-12-09",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "确定性步骤用显式节点和依赖表达，不确定决策放入受控 Agent 节点。状态、失败出口、恢复和人工接管需共同设计，步骤多不意味着必须采用多智能体。"
             },
-            "interviewCount": 26,
+            "interviewCount": 27,
             "interviewCountBasis": "verified-public-posts"
+          },
+          {
+            "label": "短期记忆、长期记忆与检索",
+            "key": "agent-memory",
+            "isLeaf": true,
+            "filePath": "llm/agent",
+            "contentStatus": "published",
+            "heat": 27,
+            "currRank": 5,
+            "updatedAt": "2026-11-21",
+            "interviewBaseHeat": 6,
+            "interviewCount": 21,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "记忆分三层：窗口内的工作记忆、窗口外按需检索的长期记忆、每次会话注入的小索引。写入要过授权和事实校验；记忆变多后，在空闲时回看日志做合并与纠错（dreaming），比堆写入规则更有效。"
+            }
           },
           {
             "label": "Agent 工具契约、Schema 与错误语义",
@@ -1468,35 +1484,19 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
-            "label": "短期记忆、长期记忆与检索",
-            "key": "agent-memory",
-            "isLeaf": true,
-            "filePath": "llm/agent",
-            "contentStatus": "published",
-            "heat": 26,
-            "currRank": 5,
-            "updatedAt": "2026-11-21",
-            "interviewBaseHeat": 6,
-            "interviewCount": 20,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "记忆分三层：窗口内的工作记忆、窗口外按需检索的长期记忆、每次会话注入的小索引。写入要过授权和事实校验；记忆变多后，在空闲时回看日志做合并与纠错（dreaming），比堆写入规则更有效。"
-            }
-          },
-          {
             "label": "ReAct：推理与行动框架",
             "key": "agent-react",
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 21,
+            "heat": 22,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 10,
             "quickRead": {
               "text": "ReAct 交替选择行动、执行工具与观察结果，直到满足终止条件。它与 React UI 库不同；模型决定动作后仍由宿主校验权限、预算和结果，循环不能无限继续。"
             },
-            "interviewCount": 11,
+            "interviewCount": 12,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1644,6 +1644,38 @@
             }
           },
           {
+            "label": "Human-in-the-loop 审批与人工接管",
+            "key": "agent-human-in-loop",
+            "isLeaf": true,
+            "filePath": "llm/agent",
+            "contentStatus": "published",
+            "heat": 14,
+            "currRank": 5,
+            "updatedAt": "2026-07-16",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "在需要授权、信息不足或高影响节点暂停，向人展示具体动作、参数和证据。可提前授权明确范围内的自主动作，但不能用提示绕过工具权限；恢复还要绑定被批准的版本。"
+            },
+            "interviewCount": 8,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
+            "label": "意图识别、澄清反问与对话路由",
+            "key": "agent-intent-clarification",
+            "isLeaf": true,
+            "filePath": "llm/agent",
+            "contentStatus": "published",
+            "heat": 14,
+            "currRank": 5,
+            "updatedAt": "2026-12-11",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "意图处理先确认目标、槽位、候选分歧与权限，再决定澄清和路由。边界明确的关键词规则可与模型组合，但匹配方式、版本、冲突及命中后正确性要分别验证，覆盖率不能代替准确率或真实项目统计。"
+            },
+            "interviewCount": 14,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "Subagent 子智能体设计",
             "key": "agent-subagents",
             "isLeaf": true,
@@ -1691,22 +1723,6 @@
             "interviewCount": 3
           },
           {
-            "label": "Human-in-the-loop 审批与人工接管",
-            "key": "agent-human-in-loop",
-            "isLeaf": true,
-            "filePath": "llm/agent",
-            "contentStatus": "published",
-            "heat": 13,
-            "currRank": 5,
-            "updatedAt": "2026-07-16",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "在需要授权、信息不足或高影响节点暂停，向人展示具体动作、参数和证据。可提前授权明确范围内的自主动作，但不能用提示绕过工具权限；恢复还要绑定被批准的版本。"
-            },
-            "interviewCount": 7,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
             "label": "工作流状态、检查点与断点续跑",
             "key": "agent-workflow-state",
             "isLeaf": true,
@@ -1720,22 +1736,6 @@
               "text": "检查点保存执行状态与位置，以稳定会话或任务身份恢复运行。重放外部操作仍可能重复效果，需幂等与结果对账；状态持久化不等于跨系统事务完成。"
             },
             "interviewCount": 6,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "意图识别、澄清反问与对话路由",
-            "key": "agent-intent-clarification",
-            "isLeaf": true,
-            "filePath": "llm/agent",
-            "contentStatus": "published",
-            "heat": 13,
-            "currRank": 5,
-            "updatedAt": "2026-11-20",
-            "interviewBaseHeat": 0,
-            "quickRead": {
-              "text": "意图处理先确认目标、槽位、候选分歧与权限，再决定澄清和路由。边界明确的关键词规则可与模型组合，但匹配方式、版本、冲突及命中后正确性要分别验证，覆盖率不能代替准确率或真实项目统计。"
-            },
-            "interviewCount": 13,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1973,14 +1973,14 @@
             "isLeaf": true,
             "filePath": "llm/production",
             "contentStatus": "published",
-            "heat": 17,
+            "heat": 18,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "分类失败后选择重试、降级、补偿、重规划或人工处理，保存恢复位置与证据。模型可提出建议，确定性执行器仍检查状态、权限和预算，结果未知不能记作成功。"
             },
-            "interviewCount": 11,
+            "interviewCount": 12,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -2111,6 +2111,22 @@
             }
           },
           {
+            "label": "成功率、质量、延迟、成本与业务指标",
+            "key": "agent-metrics",
+            "isLeaf": true,
+            "filePath": "llm/production",
+            "contentStatus": "published",
+            "heat": 12,
+            "currRank": 5,
+            "updatedAt": "2026-12-11",
+            "interviewBaseHeat": 6,
+            "interviewCount": 6,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "先区分业务结果、任务质量、可靠性、延迟和成本，再定义分子分母、时间窗与切片。延迟要分首个可见输出、完成时间、模型、工具与排队，并看长尾；聚合指标用于发现问题，具体原因仍靠关联 Trace 和日志核实。"
+            }
+          },
+          {
             "label": "AI 应用限流、配额与背压",
             "key": "ai-rate-limiting",
             "isLeaf": true,
@@ -2140,22 +2156,6 @@
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "Worker先从持久任务中取得有限租约，再执行、保存结果并确认消息。重投通过业务幂等处理，过期旧owner不能覆盖新状态；部署停止领取并等安全点，外部未知结果先对账，取消不擦除已提交事实。"
-            }
-          },
-          {
-            "label": "成功率、质量、延迟、成本与业务指标",
-            "key": "agent-metrics",
-            "isLeaf": true,
-            "filePath": "llm/production",
-            "contentStatus": "published",
-            "heat": 11,
-            "currRank": 5,
-            "updatedAt": "2026-07-17",
-            "interviewBaseHeat": 6,
-            "interviewCount": 5,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "先区分业务结果、任务质量、可靠性、延迟和成本，再定义分子分母、时间窗与切片。延迟要分首个可见输出、完成时间、模型、工具与排队，并看长尾；聚合指标用于发现问题，具体原因仍靠关联 Trace 和日志核实。"
             }
           },
           {
@@ -5675,14 +5675,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 27,
+            "heat": 28,
             "currRank": 5,
             "updatedAt": "2026-07-17",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "项目价值应在可比较任务和基线下衡量真实完成质量、风险、延迟、成本与使用负担。离线、shadow、canary和持续监控各自回答不同问题，不把演示成功或未校准总分当收益证明。"
             },
-            "interviewCount": 21,
+            "interviewCount": 22,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -5691,14 +5691,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 26,
+            "heat": 27,
             "currRank": 5,
             "updatedAt": "2026-11-04",
             "quickRead": {
               "text": "从具体用户流程、痛点、基线和风险收敛最小可验收产品。KANO 分析功能满足与满意的关系，四象限须先定义两轴，再结合成本、依赖与证据验证排序；员工反馈报告还需防小群体与自由文本重新识别。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 20,
+            "interviewCount": 21,
             "interviewCountBasis": "verified-public-posts"
           },
           {

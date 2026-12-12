@@ -139,6 +139,7 @@ Agent 项目第一版，最适合自动化哪类步骤？
 
 <!-- interview-source-history:start -->
 - [字节 AI 应用一、二面：MySQL、Redis 与编程基础](../../interview/bytedance/base/bytedance-base-36.md)
+- [京东推荐算法暑期一面：客服指标、记忆与意图识别](../../interview/jd/ai/jd-ai-8.md)
 - [阿里云 AI 产品一面：模型基础、需求优先级与产品定位](../../interview/alibaba/ai/alibaba-ai-27.md)
 - [字节 AI 全栈实习：记忆提炼、群聊搜索与 AI Coding](../../interview/bytedance/base/bytedance-base-48.md)
 - [美团后端暑期二面：AI Coding 复盘、记忆与评估计划](../../interview/meituan/ai/meituan-ai-15.md)

@@ -38,6 +38,26 @@ decision: block_release_if_below_threshold
 
 质量评估可以由确定性规则、模型评分器和人工评审组合。确定性规则适合 Schema、引用存在性、禁止动作和状态断言；模型评分器适合语义相关性，但要用人工集校准；高风险结论必须有人类规则或领域专家复核。2026-07-16 的 NIST TEVV 页面强调，AI 的测量与评估需要任务、挑战问题、测试床、数据集及对方法局限的说明，而不是一个万能分数。[NIST 的 AI TEVV 说明](https://www.nist.gov/ai-test-evaluation-validation-and-verification-tevv)也明确指出，准确性之外还要考虑鲁棒性、偏差、可解释性和透明度等特征。
 
+### 客服案例：幻觉率与转人工率要分别取证
+
+用户不需要识别“模型幻觉”这个技术概念，也可能因错误政策、答非所问或反复沟通而要求人工；系统也可能因检测到证据不足而主动升级。这些是需要验证的机制假设。一次转人工还可能来自业务规定、工具故障或用户直接要求，不能把全部接管都标成幻觉，更不能由两个指标同时下降推出因果。
+
+先建立三份能相互关联、各有判定规则的记录：
+
+| 记录 | 观察单位与判定 | 不能直接替代什么 |
+| --- | --- | --- |
+| 事实质量 | 按固定抽样和标注规则，核对答案或断言是否受有效政策、知识及业务状态支持；明确按答案还是按断言计数 | 用户没有投诉，不代表事实正确 |
+| 人工接管 | 以合格会话为单位，记录用户主动、策略升级、权限限制、工具失败等原因，可保留多标签 | 转人工不必然是质量失败；该接管却未接管也可能有风险 |
+| 业务解决 | 事先定义问题已解决的证据、观察窗口及重复求助口径，结合工单终态与适当抽样核验 | 未转人工或会话结束，不自动算解决 |
+
+例如，按答案统计的事实错误率，可以定义为“含至少一项不受依据支持的事实断言的已核验答案数 / 按同一规则抽样且完成核验的答案数”；它是该样本口径下的估计，不是模型的固有常数。转人工率另按“观察窗口内发生人工接管的合格会话数 / 同窗口合格会话数”计算，说明重试合并、未完会话及排除规则。`session_id`、答案版本和接管原因把两类记录串起来；日志按隐私要求脱敏，不把个人信息当指标标签。
+
+评测时区分输入任务、运行轨迹和实际结果，再选择各自的判定器。[Anthropic 的 Agent 评测说明](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)把这几层明确分开；这里的客服记录表是基于这种区分提出的工程设计，具体标签和观察窗口需由业务确认。
+
+要解释哪项优化起作用，先固定样本口径、流量切片与模型、提示词、检索、路由策略版本。离线对同一任务集逐项开关组件，能帮助定位机制；要估计真实业务影响，再用合理的同期随机对照，并检查实验分流、样本量和不确定性。多组件同时改动只证明整个版本包的实验效果，不能把收益全部归给其中一个组件。[Microsoft 的实验案例](https://www.microsoft.com/en-us/research/articles/experimentation-and-the-north-star-metric/)说明了随机分组、业务目标与代理指标之间的区别；未做对照时，应如实报告观察到的变化和替代解释。
+
+优化目标应同时约束解决率、事实质量、严重错误、必要接管与用户体验。单独压低转人工率，可能只是让无法解决的问题滞留在机器人会话中。
+
 ## 第三层：可靠性
 
 可靠性描述系统按约定完成工作的稳定程度。至少区分：Run 完成率、技术错误率、工具失败率、超时率、重试率、重复副作用率、人工接管率和降级率。一个最终成功但经历五次重试的 Run，不应和一次成功的 Run 完全等价；它暴露了容量、依赖或策略问题。
@@ -132,6 +152,7 @@ Agent 延迟指标只看平均值，会有什么问题？
 
 <!-- interview-source-history:start -->
 - [蚂蚁 AI 应用一面：响应延迟、幻觉与 AI Coding](../../../interview/antfin/ai/antfin-ai-12.md)
+- [京东推荐算法暑期一面：客服指标、记忆与意图识别](../../../interview/jd/ai/jd-ai-8.md)
 - [字节后端与 Agent 开发二面：本体平台、延迟任务与注意力](../../../interview/bytedance/base/bytedance-base-81.md)
 - [淘天 AI Agent / 大模型应用研发二面：幻觉治理、Action 与轨迹偏好](../../../interview/alibaba/ai/alibaba-ai-30.md)
 - [字节 Agent 开发社招一面：运行时、取消、Harness 与接雨水](../../../interview/bytedance/base/bytedance-base-87.md)
@@ -143,3 +164,5 @@ Agent 延迟指标只看平均值，会有什么问题？
 - [OpenTelemetry：Signals](https://opentelemetry.io/docs/concepts/signals/)
 - [OpenTelemetry：Semantic conventions](https://opentelemetry.io/docs/specs/semconv/)
 - [NIST：AI Test, Evaluation, Validation and Verification](https://www.nist.gov/ai-test-evaluation-validation-and-verification-tevv)
+- [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [Microsoft Research：Experimentation and the North Star Metric](https://www.microsoft.com/en-us/research/articles/experimentation-and-the-north-star-metric/)
