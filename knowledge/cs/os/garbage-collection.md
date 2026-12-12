@@ -122,6 +122,7 @@ C、D 两个对象互相引用，但从根出发都不可达。简单引用计�
 
 <!-- interview-source-history:start -->
 - [字节 TikTok 后端一面：编程 Agent、工具安全与 Java 并发](../../../interview/bytedance/base/bytedance-base-86.md)
+- [字节火山引擎后端一面：DDD、Eino 编排与堆实现](../../../interview/bytedance/base/bytedance-base-90.md)
 - [字节全栈二、三面：幂等、索引与字符串匹配](../../../interview/bytedance/base/bytedance-base-32.md)
 - [字节全栈与测试：JVM、并发与 SQL 排查](../../../interview/bytedance/base/bytedance-base-56.md)
 - [网易云音乐全栈一面：JavaScript、排序与 RAG](../../../interview/netease/fullstack/netease-fullstack-2.md)
