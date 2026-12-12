@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "records": [
     {
       "key": "transformer-arch",
@@ -8588,6 +8588,16 @@
       "action": "create",
       "batch": "frontier-daily-20261211",
       "recordedAt": "2026-12-11",
+      "status": "published",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+    },
+    {
+      "key": "frontier-openai-gpt63-astra",
+      "label": "新模型更能干，也更爱自作主张",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261212",
+      "recordedAt": "2026-12-12",
       "status": "pending",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
