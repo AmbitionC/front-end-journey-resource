@@ -3275,6 +3275,23 @@
             "contentFormat": "short-qa-v2",
             "department": "其他",
             "updatedAt": "2026-11-15"
+          },
+          {
+            "label": "快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测",
+            "key": "kuaishou-ai-26",
+            "isLeaf": true,
+            "filePath": "kuaishou/ai",
+            "department": "其他",
+            "roleCategory": "Agent 与 AI 应用",
+            "role": "AI应用开发",
+            "tags": [
+              "Redis",
+              "MySQL",
+              "模型部署",
+              "可观测性"
+            ],
+            "updatedAt": "2026-12-13",
+            "contentFormat": "short-qa-v2"
           }
         ]
       },

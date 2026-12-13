@@ -104,6 +104,22 @@
             }
           },
           {
+            "label": "开源模型选型、推理与本地部署",
+            "key": "llm-open-source-deployment",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "contentStatus": "published",
+            "heat": 13,
+            "currRank": 5,
+            "updatedAt": "2026-12-13",
+            "quickRead": {
+              "text": "vLLM 通过分页 KV 管理、连续批处理、分块 Prefill、前缀缓存和优化执行提高服务效率。吞吐、首 Token 与逐 Token 延迟需分别验收；收益依模型、硬件、版本和负载，不能只凭启动成功或单一 tokens/s 判断。 比较 Ollama 与 llama.cpp 前，应对齐模型、设备、上下文与负载，分别测加载、首 token、生成及长尾。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 7,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "RLHF、RLAIF 与 DPO 的差异",
             "key": "llm-rlhf-dpo",
             "isLeaf": true,
@@ -118,22 +134,6 @@
             "quickRead": {
               "text": "DPO 从同一提示的 chosen/rejected 对优化相对参考策略的偏好。成功轨迹先核验结果、安全和可比条件，再比较必要调用、成本与延迟；短不自动更好，故障恢复应保留上下文，偏好不明时不强排标签。"
             }
-          },
-          {
-            "label": "开源模型选型、推理与本地部署",
-            "key": "llm-open-source-deployment",
-            "isLeaf": true,
-            "filePath": "llm/basics",
-            "contentStatus": "published",
-            "heat": 12,
-            "currRank": 5,
-            "updatedAt": "2026-11-30",
-            "quickRead": {
-              "text": "vLLM 通过分页 KV 管理、连续批处理、分块 Prefill、前缀缓存和优化执行提高服务效率。吞吐、首 Token 与逐 Token 延迟需分别验收；收益依模型、硬件、版本和负载，不能只凭启动成功或单一 tokens/s 判断。"
-            },
-            "interviewBaseHeat": 6,
-            "interviewCount": 6,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "长上下文、注意力稀释与有效利用",
@@ -895,14 +895,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 48,
+            "heat": 49,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "RAG 分离线和在线两条线：离线解析、切块、Embedding、建索引；在线改写问题、按权限过滤、混合召回、重排、按证据生成并标出处。效果不好就分段查：没召回查切块和召回，召回了答错查重排和生成。"
             },
-            "interviewCount": 42,
+            "interviewCount": 43,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -2047,6 +2047,22 @@
             }
           },
           {
+            "label": "Agent 可观测性与全链路 Tracing",
+            "key": "ai-observability",
+            "isLeaf": true,
+            "filePath": "llm/production",
+            "contentStatus": "published",
+            "heat": 13,
+            "currRank": 5,
+            "updatedAt": "2026-12-13",
+            "interviewBaseHeat": 6,
+            "interviewCount": 7,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "Trace关联一次任务中的多个Span，根Span只是入口操作；按模型、检索、工具与状态迁移拆耗时、错误、版本和用量。跨服务传播上下文，脱敏并验证采样与导出，日志成功不等于任务目标完成。 会话可关联多个 trace；查询完整性与 token 统计口径需要单独核验。"
+            }
+          },
+          {
             "label": "Agent 身份、用户身份与委托授权",
             "key": "agent-identity-auth",
             "isLeaf": true,
@@ -2093,22 +2109,6 @@
             },
             "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "Agent 可观测性与全链路 Tracing",
-            "key": "ai-observability",
-            "isLeaf": true,
-            "filePath": "llm/production",
-            "contentStatus": "published",
-            "heat": 12,
-            "currRank": 5,
-            "updatedAt": "2026-11-15",
-            "interviewBaseHeat": 6,
-            "interviewCount": 6,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "Trace关联一次任务中的多个Span，根Span只是入口操作；按模型、检索、工具与状态迁移拆耗时、错误、版本和用量。跨服务传播上下文，脱敏并验证采样与导出，日志成功不等于任务目标完成。"
-            }
           },
           {
             "label": "成功率、质量、延迟、成本与业务指标",
@@ -2238,6 +2238,21 @@
             "interviewCount": 4
           },
           {
+            "label": "Agent A/B 测试与实验设计",
+            "key": "agent-ab-testing",
+            "isLeaf": true,
+            "filePath": "llm/production",
+            "contentStatus": "published",
+            "heat": 10,
+            "currRank": 5,
+            "updatedAt": "2026-10-29",
+            "quickRead": {
+              "text": "Agent A/B 测试通过预先随机分组，估计方案对真实任务结果的平均影响。先固定假设、随机化单位、指标、观察窗口与停止规则，记录分配和曝光，保持版本与分桶稳定。分析需说明缺失、干扰和不确定性，安全护栏独立判断；显著提升仍需灰度与回滚准备。"
+            },
+            "interviewBaseHeat": 6,
+            "interviewCount": 4
+          },
+          {
             "label": "幂等性、重复执行与副作用控制",
             "key": "agent-idempotency",
             "isLeaf": true,
@@ -2310,21 +2325,6 @@
             "updatedAt": "2026-07-17",
             "quickRead": {
               "text": "Agent网关在昂贵处理前校验身份、资源权限、正文与并发预算，再按能力和健康路由。长任务状态留在持久执行服务，网关不无限排队；过载、流中失败与未知副作用须分别表达。"
-            },
-            "interviewBaseHeat": 6,
-            "interviewCount": 3
-          },
-          {
-            "label": "Agent A/B 测试与实验设计",
-            "key": "agent-ab-testing",
-            "isLeaf": true,
-            "filePath": "llm/production",
-            "contentStatus": "published",
-            "heat": 9,
-            "currRank": 5,
-            "updatedAt": "2026-10-29",
-            "quickRead": {
-              "text": "Agent A/B 测试通过预先随机分组，估计方案对真实任务结果的平均影响。先固定假设、随机化单位、指标、观察窗口与停止规则，记录分配和曝光，保持版本与分桶稳定。分析需说明缺失、干扰和不确定性，安全护栏独立判断；显著提升仍需灰度与回滚准备。"
             },
             "interviewBaseHeat": 6,
             "interviewCount": 3
@@ -3709,14 +3709,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 45,
+            "heat": 46,
             "currRank": 5,
-            "updatedAt": "2026-12-02",
+            "updatedAt": "2026-12-13",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "按数据职责、查询与事务、持久化和故障恢复比较 Redis 与 MySQL。InnoDB Buffer Pool 也在内存中；性能差异须对齐业务结果、工作量和耐久要求，不能只说一个内存一个磁盘。"
+              "text": "按数据职责、查询与事务、持久化和故障恢复比较 Redis 与 MySQL。InnoDB Buffer Pool 也在内存中；性能差异须对齐业务结果、工作量和耐久要求，不能只说一个内存一个磁盘。 大 key 与热 key 分别关注体积和访问集中；集群不会自动拆分单个热 key。"
             },
-            "interviewCount": 35,
+            "interviewCount": 36,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3741,14 +3741,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 23,
+            "heat": 24,
             "currRank": 5,
-            "updatedAt": "2026-11-28",
+            "updatedAt": "2026-12-13",
             "interviewBaseHeat": 1,
             "quickRead": {
-              "text": "事务定义提交/回滚与隔离边界；MVCC用ReadView和undo选可见版本，锁协调冲突。日志生成、写入与持久化有别，启用binlog时需按配置协调prepare、binlog和引擎commit，不能编三类日志无条件落盘全序。"
+              "text": "事务定义提交/回滚与隔离边界；MVCC用ReadView和undo选可见版本，锁协调冲突。日志生成、写入与持久化有别，启用binlog时需按配置协调prepare、binlog和引擎commit，不能编三类日志无条件落盘全序。 redo 不是 SQL 或整页镜像；binlog 内容受格式影响，三类日志不能互相替代。"
             },
-            "interviewCount": 22,
+            "interviewCount": 23,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3969,11 +3969,11 @@
             "isLeaf": true,
             "filePath": "backend/devops",
             "contentStatus": "published",
-            "heat": 16,
+            "heat": 17,
             "currRank": 5,
             "updatedAt": "2026-12-01",
             "interviewBaseHeat": 1,
-            "interviewCount": 15,
+            "interviewCount": 16,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "工作流结果通知与平台告警承担不同责任；先区分尝试、重试和终态，再统计失败、延迟、积压与采集健康。告警归属率先定义窗口和分母，降噪还要核对漏报、误路由与接手时长。"
@@ -4440,6 +4440,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "Embedding 模型评估与选型",
+            "key": "embedding-models",
+            "isLeaf": true,
+            "filePath": "data/vector",
+            "contentStatus": "published",
+            "heat": 4,
+            "currRank": 3,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 1,
+            "interviewCount": 3,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "BGE 是模型家族：中文 v1.5 Dense Encoder、BGE-M3 的稠密/稀疏/多向量检索和联合 Query/Passage 打分的 Reranker 职责不同。结构、池化和检索前缀应核对完整模型 ID，选型还要结合语料、分块和评测。"
+            }
+          },
+          {
             "label": "窗口函数与分析查询",
             "key": "sql-window-function",
             "isLeaf": true,
@@ -4454,22 +4470,6 @@
             },
             "interviewCount": 2,
             "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "Embedding 模型评估与选型",
-            "key": "embedding-models",
-            "isLeaf": true,
-            "filePath": "data/vector",
-            "contentStatus": "published",
-            "heat": 3,
-            "currRank": 3,
-            "updatedAt": "2026-11-30",
-            "interviewBaseHeat": 1,
-            "interviewCount": 2,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "BGE 是模型家族：中文 v1.5 Dense Encoder、BGE-M3 的稠密/稀疏/多向量检索和联合 Query/Passage 打分的 Reranker 职责不同。结构、池化和检索前缀应核对完整模型 ID，选型还要结合语料、分块和评测。"
-            }
           },
           {
             "label": "PostgreSQL 与 JSON 数据",
@@ -5690,14 +5690,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 28,
+            "heat": 29,
             "currRank": 5,
             "updatedAt": "2026-07-17",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "项目价值应在可比较任务和基线下衡量真实完成质量、风险、延迟、成本与使用负担。离线、shadow、canary和持续监控各自回答不同问题，不把演示成功或未校准总分当收益证明。"
             },
-            "interviewCount": 22,
+            "interviewCount": 23,
             "interviewCountBasis": "verified-public-posts"
           },
           {

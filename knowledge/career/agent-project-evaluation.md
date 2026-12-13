@@ -103,6 +103,7 @@ Canary 让少量合格用户真实使用，限制工具和预算，设置自动�
 - [字节全栈：多智能体导购、客户端与系统评测](../../interview/bytedance/base/bytedance-base-43.md)
 - [字节 AI 全栈一面：Pipeline 质量、Doris 与消息轮播](../../interview/bytedance/base/bytedance-base-23.md)
 - [字节 Agent：幻觉、任务恢复与 Java 基础](../../interview/bytedance/base/bytedance-base-50.md)
+- [快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测](../../interview/kuaishou/ai/kuaishou-ai-26.md)
 - [字节后端与 Agent 开发二面：本体平台、延迟任务与注意力](../../interview/bytedance/base/bytedance-base-81.md)
 - [字节全栈二、三面：幂等、索引与字符串匹配](../../interview/bytedance/base/bytedance-base-32.md)
 - [淘天 AI 应用开发暑期实习二面：RAG 评测、工具与成本控制](../../interview/alibaba/ai/alibaba-ai-31.md)

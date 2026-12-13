@@ -100,6 +100,34 @@ graph TD
     TR --> G2
 ```
 
+## 从会话 ID 定位到每一步
+
+拿到 `sessionId` 和拿到 `traceId`，查询入口并不相同。会话是产品侧的一组交互，例如同一聊天窗口中的三轮问答；每一轮可以产生独立 Trace。以 [Langfuse Sessions](https://langfuse.com/docs/observability/features/sessions) 为例，相同 `sessionId` 的 observations 及其所在 traces 被聚合成会话视图。因此只查某个 `traceId`，不能保证覆盖整个多轮会话。
+
+| 手上的标识 | 先查询什么 | 再检查什么 |
+|------|------|------|
+| `sessionId` | 该会话关联的 Trace 列表及时间顺序 | 是否所有轮次都传播了会话属性，是否有被采样或过期的记录 |
+| `traceId` | 这一条因果链的根 Span 与子 Span | 父子关系、失败步骤、重试和并行分支；需要其他轮次时再回到会话 |
+| `spanId` | 具体一次模型、检索或工具操作 | 该步版本、状态、耗时、usage，以及允许查看的输入输出 |
+
+会话属性用于聚合，跨服务父子关系则依靠 Trace Context：上游注入上下文，下游提取它，再以接收到的 Span 作为新 Span 的父节点。只把相同 `sessionId` 写进两个服务的日志，不会自动生成调用树；只复制 `traceId` 而丢掉父 Span，也不足以恢复正确的嵌套关系。具体传播机制见 [OpenTelemetry Context propagation](https://opentelemetry.io/docs/concepts/context-propagation/)，Run 与异步恢复的边界见 [Trace、Span、Run 与工具调用事件模型](agent-trace-model.md)。
+
+排查时，先按环境、时间、版本确认错误率、分位延迟、token 和工具轮数的异常，再从异常切片选取会话，沿 Trace 瀑布定位到某一步，用同一 `traceId/spanId` 查看[结构化日志](agent-logs.md)。这是一条工程调查路径：指标负责发现异常，Trace 负责定位因果链，日志补充具体事件；不能因某个模型调用成功，就认定整次 Agent 任务完成。
+
+### 查得到链路，不代表保存了全部原文
+
+“能看每一步”应先指可核验的操作记录：开始与结束、父子关系、状态、模型或工具版本、重试、usage 和内容采集状态。输入输出原文按用途决定是否采集，密钥不得进入遥测；需要质量调查的内容也应经过脱敏、权限控制与保留期治理。[Langfuse masking 文档](https://langfuse.com/docs/observability/features/masking)提供了导出前过滤输入、输出和属性的方式，并提醒独立 exporter 需要各自配置，不能假定一个出口脱敏后其他出口也已安全。
+
+因此，调查界面应区分“本步没有输入”“输入被脱敏或截断”“本步未采样”“尚未导出或导出失败”，不要统一显示为空。实践中可用一次含两轮会话、跨服务工具调用和失败分支的测试验证会话聚合、父子传播、Span 收口与 exporter 关闭；再核对敏感测试标记没有进入任何出口。该验收方案是上述传播与数据边界要求的工程化应用。
+
+### token 必须有来源，汇总必须避免重复
+
+平台不能从一个 ID 推导出实际 token 消耗。模型调用结束时，要从集成捕获或手工上报 usage，并保留模型标识及统计口径。当前 [Langfuse token 与成本文档](https://langfuse.com/docs/observability/features/token-and-cost-tracking)明确说明：它不再根据输入输出估算 token；缺 usage 时，不能把缺失当成 0。费用还需要直接上报，或匹配模型价格定义后计算，因此“有 token”也不等于“已有准确费用”。
+
+手工映射时尤其要检查包含关系。假设供应商报告输入 1000 token，其中缓存命中 200；输出 500 token，其中推理 100。总量为 1500，而不是把两个明细再加一次。若写入要求互斥分桶的 Langfuse flat `usageDetails`，则对应普通输入 800、缓存输入 200、普通输出 400、推理输出 100。官方集成可能已做归一化，应先检查接入路径，不能再减一次；供应商原始字段与平台字段不能按名字直接相加。[Langfuse 的 usage 分桶契约](https://langfuse.com/docs/observability/features/token-and-cost-tracking#usage-details-contract)明确区分了这些路径。
+
+会话总量也应从唯一模型调用记录汇总：重试产生的新调用单独计入，同一调用的重复导出要去重，根 Span 上已有的汇总值不能再与子调用相加。流式中断或导出丢失时，标明 usage 覆盖范围和缺失状态，再与供应商记录核对；这比给出一个看似完整、实际漏算或重算的数字更有诊断价值。
+
 ## LangSmith：LangChain 官方可观测平台
 
 LangSmith 是 LangChain 团队提供的可观测与评估平台。当前接入方式、环境变量和 SDK 示例应以 [LangSmith observability quickstart](https://docs.langchain.com/langsmith/observability-quickstart) 为准；不要把某个版本的产品能力或部署方式写死在业务封装里。
@@ -482,6 +510,7 @@ LLM 应用和传统 Web 服务相比，可观测性多出了哪些难点？
 - [字节 Agent 暑期一面：优化证据、指令偏差与长上下文](../../../interview/bytedance/base/bytedance-base-59.md)
 - [快手测开二面：Agent 交接、轨迹评测与业务测试](../../../interview/kuaishou/ai/kuaishou-ai-24.md)
 - [VAST 后端一面：可观测性、AI Coding 与节点调度](../../../interview/vast/ai/vast-ai-1.md)
+- [快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测](../../../interview/kuaishou/ai/kuaishou-ai-26.md)
 - [字节 Agent 开发社招一面：运行时、取消、Harness 与接雨水](../../../interview/bytedance/base/bytedance-base-87.md)
 - [字节 Agent 开发一面：评分、Harness 与任务可靠性](../../../interview/bytedance/base/bytedance-base-57.md)
 - [海康威视 AI Agent 开发一面：可靠工具与任务状态](../../../interview/hikvision/ai/hikvision-ai-1.md)
@@ -496,3 +525,7 @@ LLM 应用和传统 Web 服务相比，可观测性多出了哪些难点？
 - [Langfuse self-hosting architecture](https://langfuse.com/self-hosting)
 - [Langfuse Python SDK](https://github.com/langfuse/langfuse-python)
 - [Langfuse JS/TS SDK](https://github.com/langfuse/langfuse-js)
+- [Langfuse Sessions：会话聚合与属性传播](https://langfuse.com/docs/observability/features/sessions)
+- [OpenTelemetry Context propagation](https://opentelemetry.io/docs/concepts/context-propagation/)
+- [Langfuse Masking sensitive LLM data](https://langfuse.com/docs/observability/features/masking)
+- [Langfuse Model Usage & Cost Tracking](https://langfuse.com/docs/observability/features/token-and-cost-tracking)

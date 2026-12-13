@@ -429,6 +429,7 @@ RAG 系统入库和查询时用的嵌入模型，应该怎样？
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测](../../../interview/kuaishou/ai/kuaishou-ai-26.md)
 - [字节 Agent 暑期实习一面：摘要、工具预算与链表](../../../interview/bytedance/base/bytedance-base-27.md)
 - [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
 <!-- interview-source-history:end -->

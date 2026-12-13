@@ -60,6 +60,22 @@ InnoDB 聚簇索引记录包含 `DB_TRX_ID`（最近修改事务）和 `DB_ROLL_
 
 三类日志职责不同。提交需要协调存储引擎与 binlog 的状态，但 MySQL 内部 redo/binlog 协调不等于应用自动获得任意外部系统的分布式事务。[Redo Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-redo-log.html)、[Binary Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/binary-log.html)
 
+### “存了什么”要和“用来做什么”分开回答
+
+| 日志 | 主要记录内容 | 用途与边界 |
+|---|---|---|
+| undo | 撤销某次聚簇索引记录修改所需的信息 | 回滚与一致性读重建旧版本；不是每次复制整行，也不是完整历史审计库 |
+| redo | InnoDB 内部变更的编码，恢复时据此重做尚未体现在持久数据中的修改 | 崩溃恢复；不能当作原始 SQL 清单或任意历史时点的备份 |
+| binlog | MySQL Server 层的数据变更事件；语句格式、行格式与混合格式的表示不同 | 复制、配合备份做时间点恢复；不能统一说成只存原始 SQL |
+
+[Undo Logs](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-undo-logs.html)说明 undo 包含撤销最近记录修改的信息；[Redo Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-redo-log.html)说明 redo 对 SQL 或低层 API 引起的修改进行编码。[binlog 格式配置](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/binary-log-setting.html)区分 `STATEMENT`、`ROW` 和 `MIXED`，具体内容还应按实际版本与配置解释。
+
+### redo 的“物理变更”不是保存整页截图
+
+面试中常把 redo 概括为物理日志，更准确的说法是：**它面向 InnoDB 的内部存储结构记录可重做的变更，不是重放原始 SQL，也不要求每次复制完整数据页。** 以固定版本 [MySQL 8.4.6 的 mtr0log.cc](https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.6/storage/innobase/mtr/mtr0log.cc)为例，页相关日志的初始记录包含类型、表空间和页标识；`mlog_parse_nbytes` 一类记录还解析页内偏移及写入值，并把变更应用到目标页。这只是其中一类记录，不能把所有 redo 都简化成“页号 + 字节偏移 + 新值”的同一格式。
+
+例如执行一条修改余额的 UPDATE，会涉及记录、索引等引擎内部变化，产生相应 redo；redo 中并不只是存一行 `UPDATE ...` 文本。恢复时重做页变更和判断事务最终提交是两个相关但不同的问题，还要结合 undo 与启用 binlog 时的内部提交协调，不能认为“存在 redo 就代表事务已提交”。这是机制说明，未解析生产 redo 文件或执行崩溃实验。
+
 ## 提交时三类日志的顺序：先区分生成、写入与持久化
 
 “三份日志按什么顺序落盘”不是一个脱离前提的全序问题。对普通持久表的修改，undo 在修改过程中形成，其页变更也受 InnoDB redo 保护；用户临时表的相关 undo 不写 redo，不能把两者混同；redo 随引擎修改产生，脏数据页按检查点等机制写回，不必等每次提交把所有数据页刷完。binlog 事件先在事务相关缓冲中组织，提交时由 Server 层与存储引擎协调。一次内存追加、写进操作系统缓存、`fsync` 要求持久化是三个动作，不能都叫“落盘”。[Undo Logs](https://dev.mysql.com/doc/refman/8.4/en/innodb-undo-logs.html)、[Redo Log](https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html)
@@ -408,6 +424,7 @@ MySQL 默认 RR 隔离级别下，同一事务里的普通 SELECT 会怎样？
 - [小红书与百度 Agent 面试合并记录：LangGraph 子图、Skill 与工程校验](../../../interview/redbook/ai/redbook-ai-2.md)
 - [字节 Agent：幻觉、任务恢复与 Java 基础](../../../interview/bytedance/base/bytedance-base-50.md)
 - [快手 Agent 开发实习一面：MySQL、Kafka 与 RAG](../../../interview/kuaishou/ai/kuaishou-ai-21.md)
+- [快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测](../../../interview/kuaishou/ai/kuaishou-ai-26.md)
 - [淘天 AI 应用开发暑期实习二面：RAG 评测、工具与成本控制](../../../interview/alibaba/ai/alibaba-ai-31.md)
 - [字节 Agent Infra 校招：运行时、MySQL 与 LRU](../../../interview/bytedance/base/bytedance-base-25.md)
 - [快手 Agent 开发二面关联题单：Hooks、锁与设计模式](../../../interview/kuaishou/ai/kuaishou-ai-22.md)
@@ -447,3 +464,5 @@ TypeORM 在线文档随项目版本更新；此处将其 API 示例与 0.3.27 �
 
 - [MySQL 8.4：binlog 持久化与组提交参数](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html)
 - [MySQL 8.4.6：ordered_commit 固定源码](https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.6/sql/binlog.cc)
+- [MySQL 8.4：binlog 语句、行与混合格式配置](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/binary-log-setting.html)（2026-12-13 核验）
+- [MySQL 8.4.6：redo 页相关记录编码与解析](https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.6/storage/innobase/mtr/mtr0log.cc)（2026-12-13 核验）
