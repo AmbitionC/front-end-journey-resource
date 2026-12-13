@@ -6009,18 +6009,28 @@
       "label": "Embedding 模型评估与选型",
       "filePath": "data/vector",
       "action": "update",
-      "batch": "daily-content-20261130-original-tme",
-      "recordedAt": "2026-11-30",
+      "batch": "daily-content-20261213-b01",
+      "recordedAt": "2026-12-13",
       "status": "pending",
-      "reason": "既有向量基础可保留，但缺具体 BGE 结构且将家族前缀/CLS 规则概括过宽；补入官方配置实例、BGE-M3/Reranker 区分，纠正相关绝对化句子。",
+      "reason": "独立审核发现维度普遍最优的无条件结论和图文编码约定冲突；限定固定格式存储推导与任务实测，按模型卡处理前缀，保留现有正文强内容。",
       "previousRecord": {
         "key": "embedding-models",
         "label": "Embedding 模型评估与选型",
         "filePath": "data/vector",
+        "action": "update",
+        "batch": "daily-content-20261130-original-tme",
+        "recordedAt": "2026-11-30",
         "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-07-18",
-        "batch": "complete-remaining-91-2026-07-18"
+        "reason": "既有向量基础可保留，但缺具体 BGE 结构且将家族前缀/CLS 规则概括过宽；补入官方配置实例、BGE-M3/Reranker 区分，纠正相关绝对化句子。",
+        "previousRecord": {
+          "key": "embedding-models",
+          "label": "Embedding 模型评估与选型",
+          "filePath": "data/vector",
+          "status": "pending",
+          "action": "updated",
+          "recordedAt": "2026-07-18",
+          "batch": "complete-remaining-91-2026-07-18"
+        }
       }
     },
     {
