@@ -2587,6 +2587,21 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "AI 变强的速度，翻了一倍",
+            "subtitle": "Anthropic 用自家的能力指数给历代模型打分，还推算了它什么时候会强到没法比",
+            "key": "frontier-anthropic-ai-acceleration",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-13",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Anthropic 用自家的能力指数给历代模型打分，两年里从 133 涨到 186。2025 年 10 月以前每年涨 15 分左右，之后每年涨 32 分左右，作者认为一个重要原因是 Claude 开始帮着做 AI 研究。论文用人和算力、AI 接手研究、好想法越来越难找、最难环节卡脖子四股力量搭模型推算：在前两组设定里约七成会在 2028 年底前到 300 分。这些百分比不是概率，而且假设没人主动放慢。"
+            },
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-ai-acceleration-speed-v1.dark.png"
+          },
+          {
             "label": "新模型更能干，也更爱自作主张",
             "subtitle": "OpenAI 发布 GPT-6.3 Astra，能连着跑几个小时，还能直接听录音、看视频",
             "key": "frontier-openai-gpt63-astra",
