@@ -8648,6 +8648,16 @@
       "action": "create",
       "batch": "frontier-daily-20261212",
       "recordedAt": "2026-12-12",
+      "status": "published",
+      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+    },
+    {
+      "key": "frontier-anthropic-ai-acceleration",
+      "label": "AI 变强的速度，翻了一倍",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261213",
+      "recordedAt": "2026-12-13",
       "status": "pending",
       "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
     }
