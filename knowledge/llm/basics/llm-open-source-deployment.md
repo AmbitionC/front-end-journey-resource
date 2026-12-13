@@ -44,6 +44,21 @@
 
 二者不是严格替代关系。选择时看目标硬件、支持的架构与量化格式、批处理、前缀缓存、并行策略、监控、升级成本，而不是只比较单请求 tokens/s。
 
+## Ollama 和 llama.cpp：先对齐配置，再比较性能
+
+Ollama 提供模型管理、请求服务和加载调度；llama.cpp 提供本地推理能力及 `llama-server`、`llama-bench` 等工具。两者的产品层次和运行配置不同，不能只凭工具名称判断谁更快，也不能假定所有 Ollama 模型、硬件路径都使用同一种后端。框架选型先区分本地交付便利、细粒度推理控制和多用户吞吐，再结合实际支持的模型与设备验证。
+
+| 比较条件 | 应记录什么 | 不对齐会产生什么误判 |
+| --- | --- | --- |
+| 模型与数值配置 | 同一权重版本、量化、上下文长度、KV 精度及输出限制 | 把模型或显存占用差异当成框架差异 |
+| 硬件与卸载 | CPU/GPU 型号、后端、线程、GPU 层数与实际驻留位置 | 把 CPU 回退或混合卸载当成工具固有性能 |
+| 请求状态 | 固定输入长度、输出长度、并发、缓存命中与冷/热启动 | 把加载时间、排队或缓存收益混进推理速度 |
+| 观测口径 | 加载耗时、首 token 延迟、生成速率、端到端 P95、内存峰值 | 用单请求 token/s 推断多用户服务体验 |
+
+例如在同一台机器上，两次运行即使都使用相同量化文件，只要一个模型驻留 GPU、另一个部分放在 CPU，比较结果也不能归因于包装层。Ollama 可用 `ollama ps` 检查实际驻留位置；并行请求所需内存与上下文配置有关，内存不足时还可能出现排队或模型卸载。`llama-bench` 可分别测 prompt processing 与 token generation，但它的局部基准仍需配合真实服务请求，补测加载、排队、流式首包及长尾。
+
+因此面试回答应给出可复现实验配置、测量口径和业务约束。没有同条件数据时，可以说明工具职责与验证方法，不能给出“固定快几倍”或把本地单用户结果推广到线上负载。
+
 ## vLLM 为什么能提高服务吞吐
 
 应把“同一请求生成得更快”和“同时接住更多请求”分开。[vLLM 官方功能说明](https://docs.vllm.ai/en/stable/)列出了分页 KV 管理、连续批处理、分块 Prefill、前缀缓存、优化内核和图执行等能力；并非每个模型、硬件或版本都能同时使用。
@@ -174,6 +189,7 @@ Prefill 处理整段输入并生成后续推理需要的 KV Cache；Decode 利�
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测](../../../interview/kuaishou/ai/kuaishou-ai-26.md)
 - [字节 AI 应用开发一、二面：规划、结构化输出与部署取舍](../../../interview/bytedance/base/bytedance-base-65.md)
 - [字节 Agent 实习：推理、微调与工具编排](../../../interview/bytedance/base/bytedance-base-51.md)
 - [腾讯音乐 QQ音乐 NLP 实习：Attention、RAG 与多模态三轮面试](../../../interview/tencent-music/ai/tme-ai-2.md)
@@ -193,3 +209,6 @@ Prefill 处理整段输入并生成后续推理需要的 KV Cache；Decode 利�
 - [SGLang：PD Disaggregation](https://docs.sglang.ai/advanced_features/pd_disaggregation.html)
 - [SGLang Model Gateway](https://github.com/sgl-project/sglang/blob/main/sgl-model-gateway/README.md)
 - [SGLang Router Architecture](https://github.com/sgl-project/sglang/blob/main/sgl-router/ARCHITECTURE.md)
+
+- [Ollama FAQ：模型驻留、并发和内存](https://docs.ollama.com/faq)
+- [llama.cpp llama-bench 使用与基准口径](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md)

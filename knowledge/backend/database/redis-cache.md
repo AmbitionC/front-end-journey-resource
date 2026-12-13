@@ -130,6 +130,33 @@ flowchart TD
 
 ---
 
+## 大 key 与热 key：先分清单次成本和访问集中
+
+**大 key** 关注值的字节数、聚合成员数以及一次命令要处理多少内容；**热 key** 关注某个时间窗口里访问是否集中到少数 key。两者可以同时出现，也可以独立出现：一个很小的商品状态值可能被频繁读取，一个很大的历史列表可能几乎无人访问。没有跨业务通用的大小或 QPS 阈值，要结合实例容量、命令与延迟预算判断。
+
+大值全量读取会增加序列化、网络传输和客户端处理成本，大型聚合上的全量命令或同步释放还可能拖长服务端执行；热 key 则可能让某个节点的 CPU、网络或请求队列先饱和。Cluster 把一个 key 分配到一个 slot，不会自动把同一个 key 的工作拆到多个主节点；因此增加分片未必能缓解单 key 热点。[Cluster 规范](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)说明按 key 计算 slot 的路由方式。数据类型、命令成本与大对象拆分另见 [Redis 数据结构与使用场景](redis-data-structure.md)。
+
+### 怎样定位，而不是只看实例总 QPS
+
+先把延迟异常对齐到实例、命令、时间窗口与业务 key，再区分高频、小值、大值和慢命令。下面各项是互补证据，不能把一种计数当成所有问题的答案。
+
+| 要确认的问题 | 可用证据 | 判断边界 |
+|---|---|---|
+| 哪些 key 被密集访问 | 应用或代理在固定窗口按 key 采样聚合次数、读写比例和返回字节 | 多实例汇总与采样率要明确；高基数标签需限制，避免观测本身失控 |
+| 服务端哪些对象频率较高 | 在已有 LFU 策略适用时，用 `redis-cli --hotkeys` / `OBJECT FREQ` 辅助定位 | 返回近似对数频率，既非精确访问次数，也非当前窗口 QPS；不要只为巡检贸然改变淘汰策略 |
+| key 是否很大 | `--bigkeys` 查看类型相关大小或成员数，`--memkeys` / `MEMORY USAGE` 查看内存 | 成员数和内存字节不是同一指标；聚合类型的内存统计还受采样影响 |
+| 是否有昂贵命令 | `SLOWLOG GET` 结合命令、参数与时间分析 | 慢日志主要记录服务端命令执行时间，不包含客户端通信等 I/O；高频但很快的 GET 可以没有慢日志 |
+
+[redis-cli 文档](https://redis.io/docs/latest/develop/tools/cli/)区分这些扫描模式，并说明 `--hotkeys` 要求 LFU 策略；[OBJECT FREQ](https://redis.io/docs/latest/commands/object-freq/)、[MEMORY USAGE](https://redis.io/docs/latest/commands/memory-usage/)和 [SLOWLOG GET](https://redis.io/docs/latest/commands/slowlog-get/)分别给出上述统计边界。扫描仍要控制批量与速率，Cluster 应覆盖相关主节点；`SCAN` 是增量遍历，不是某一时刻的完整快照。[SCAN 文档](https://redis.io/docs/latest/commands/scan/)
+
+### 发现热 key 后，按瓶颈选择缓解手段
+
+对允许短时旧值的读热点，可以评估进程内 L1 或客户端缓存，把重复读取挡在 Redis 之前；失效通知、断线清理、容量和 TTL 仍按前文的多级缓存合同处理。允许副本旧值时，也可分担读流量，但不能把复制延迟忽略。若缓存失效引起集中重建，再用下节的 single-flight、互斥重建或逻辑过期限制回源，避免把 Redis 压力转给数据库。
+
+对大 key，应限制全量读取，按访问模式分桶、拆 key 或有界读取；拆分后重新评估原子性、过期、跨 slot 操作和客户端合并成本。删除可重建大对象时，可评估 `UNLINK` 将内存回收移到后台，但后台资源仍会消耗，不能由此声称容量立即释放。[UNLINK 文档](https://redis.io/docs/latest/commands/unlink/)
+
+对写热点，L1 不能分担权威写。可在业务允许时拆分可合并计数、批量写入或限制入口并发；若每次操作都必须针对同一个权威状态串行校验，就不能仅通过复制多个 key 绕开不变量。应根据 CPU、网络、命令成本与队列等待选择措施，并在改动后核对同一窗口的尾延迟、错误率和后端负载。以上是工程设计建议，本文未运行压测，也没有通用提速倍数。
+
 ## 缓存击穿（Cache Breakdown）
 
 **定义**：某个**热点 key** 在缓存过期的瞬间，大量并发请求同时穿透到数据库，造成数据库瞬时压力激增。
@@ -257,7 +284,7 @@ flowchart LR
 ### Sentinel（哨兵模式）
 
 - [官方建议至少3个独立Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)，以便多数派授权具有冗余；具体quorum仍须配置
-- Master 宕机时，Sentinel 投票选举新 Master 并自动完成故障转移（Failover）
+- Master 失效时，获得故障转移授权的 Sentinel 选择合适副本晋升，并重配其他副本（Failover）
 - 适合数据量不超过单机内存的场景，提供高可用但不提供水平扩容
 
 ### Cluster（集群模式）
@@ -266,6 +293,22 @@ flowchart LR
 - 每个 Master 可配置 Slave 副本，兼顾高可用与水平扩容
 - 客户端需支持实际部署的Cluster协议与重定向合同
 - 跨 slot 的 multi-key 操作受限（需使用 Hash Tag `{tag}` 保证同 slot）
+
+### 部署差异与单节点故障，先说明节点角色
+
+Sentinel 在一组主从 Redis 外运行监控与故障转移进程，数据仍由这一组主从保存；客户端通过 Sentinel 发现当前主节点，Sentinel 本身不代理普通数据请求。它适合数据和写负载仍能由单个主节点承担、但需要自动切换的场景。即使监控多个独立主从组，也不会自动把它们组成一个分片键空间。[Sentinel 文档](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)
+
+Cluster 则由多个数据主节点分担 16384 个 slot，各主节点可有副本；节点通过集群协议传播状态，客户端处理 slot 路由和重定向，通常不再另靠 Sentinel 完成集群的故障转移。容量与不同 key 的写工作可以分散，但同一 key、跨 slot 多 key 操作和客户端兼容性仍是边界。[Cluster 规范](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+
+| 故障对象 | Sentinel 部署 | Cluster 部署 |
+|---|---|---|
+| 一个副本 | 主节点通常继续服务，但冗余减少；恢复副本并检查复制追赶 | 相关主节点通常继续服务，但其故障接管余量减少 |
+| 一个数据主节点 | Sentinel 按故障判定与选举条件，提升合适副本，重配其他副本；客户端重新发现并连接新主 | 对应主节点的合适副本在满足选举条件后晋升，接管该主的 slot；客户端刷新路由或处理重定向 |
+| 一个 Sentinel 进程 | 数据节点未必受影响；是否仍能自动切换取决于剩余 Sentinel 与配置 | Cluster 数据节点使用自身的故障检测与选举，不能把 Sentinel 数量套作其票数 |
+
+Sentinel 的 `quorum` 用于对主节点不可达形成客观故障判断，实际发起故障转移还要获得 Sentinel 多数派授权；“达到 quorum”不等于切换必定成功。Cluster 的副本接管也需要足够主节点参与投票及合适副本；没有可接管副本或失去主节点多数派时，不能承诺自动恢复。某些 slot 不可用时的服务范围还受集群配置影响，回答“挂一节点”前必须交代主从角色、拓扑与故障条件。[Sentinel 的 quorum 与多数派](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/#configuring-sentinel)、[Cluster 的可用性与故障转移](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+
+两种方案都使用异步复制，切换可能丢掉尚未复制的已确认写；旧主恢复后应按新的拓扑重新同步，不能把旧主直接当成另一份可合并的权威数据。客户端遇到超时也不能据此断定写入没发生，重试写操作仍需业务幂等。高可用解决部分节点故障，不等于零中断或零丢失。
 
 ---
 
@@ -427,6 +470,7 @@ Redis 里的 key 已删除，进程内 L1 缓存却还是旧值。原因可能�
 - [快手商业化效果营销一面：多 Agent 协作、Netty 与限流](../../../interview/kuaishou/ai/kuaishou-ai-4.md)
 - [阿里 Java 研发一面：Agent 协作、Kafka 与 Redis](../../../interview/alibaba/ai/alibaba-ai-33.md)
 - [快手 Agent 开发实习一面：MySQL、Kafka 与 RAG](../../../interview/kuaishou/ai/kuaishou-ai-21.md)
+- [快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测](../../../interview/kuaishou/ai/kuaishou-ai-26.md)
 - [快手 AI 应用实习面试：模型服务、RAG 与分类评估](../../../interview/kuaishou/ai/kuaishou-ai-15.md)
 - [字节 Agent Infra 校招：运行时、MySQL 与 LRU](../../../interview/bytedance/base/bytedance-base-25.md)
 - [腾讯 WXG Agent 一面：项目演示、单调队列与消息一致性](../../../interview/tencent/ai/tencent-ai-35.md)
@@ -473,3 +517,12 @@ Redis 滚动文档，核验于 2026-10-02。本文配置、客户端片段与协
 
 - [Redis 7.2.7：LFU 函数与候选选择](https://raw.githubusercontent.com/redis/redis/7.2.7/src/evict.c)
 - [Redis 7.2.7：对象元数据与 LFU 初值](https://raw.githubusercontent.com/redis/redis/7.2.7/src/server.h)
+
+- [Redis：CLI 扫描模式与 LFU 热 key 条件](https://redis.io/docs/latest/develop/tools/cli/)（2026-12-13 核验）
+- [Redis：OBJECT FREQ 的近似频率](https://redis.io/docs/latest/commands/object-freq/)
+- [Redis：MEMORY USAGE 的字节与采样](https://redis.io/docs/latest/commands/memory-usage/)
+- [Redis：SLOWLOG GET 的执行时间边界](https://redis.io/docs/latest/commands/slowlog-get/)
+- [Redis：SCAN 增量遍历](https://redis.io/docs/latest/commands/scan/)
+- [Redis：UNLINK 后台内存回收](https://redis.io/docs/latest/commands/unlink/)
+- [Redis：Sentinel 部署、quorum 与故障转移](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)（2026-12-13 核验）
+- [Redis：Cluster 分片、选举与异步复制边界](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)（2026-12-13 核验）

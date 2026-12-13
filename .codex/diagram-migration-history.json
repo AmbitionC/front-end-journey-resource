@@ -6598,9 +6598,19 @@
       ],
       "renderer": "aj-diagrams",
       "diagramType": "themed-svg",
-      "batchId": "aj-diagrams-heat-60pct-batch16",
+      "batchId": "daily-content-20261213-b01",
       "publishedEvidence": null,
       "replacementAssets": [
+        {
+          "source": "images/diagram-sources/embedding-model-evaluation-funnel-v3.aj.mjs",
+          "sourceSha256": "b5db7b45da9c7ba37dd7722c5e33fe097223c76a919fbf26675e4bf7f6753eb1",
+          "darkPng": "images/embedding-model-evaluation-funnel-v3.dark.png",
+          "lightPng": "images/embedding-model-evaluation-funnel-v3.light.png",
+          "darkSha256": "60f1b6829c2e13d1f0d758e755eb2386c95ed08a7950d0be9690b0d7929e9608",
+          "lightSha256": "dff8df6a63808ce24e429d8737a527b6b88bc3e60364daf9f05f63234c6bb55d"
+        }
+      ],
+      "previousReplacementAssets": [
         {
           "source": "images/diagram-sources/embedding-model-evaluation-funnel-v2.aj.mjs",
           "sourceSha256": "ab6a149ec6a59c46fcea2132e42aae5a0eed437fd63d10e5fb89b653deaa7c95",

@@ -1,4 +1,4 @@
-「完整讲一下 RAG 流程」是 AI 应用岗出现最多的题之一，站内 36 场面经问到过。光说「切块、向量化、检索、生成」四个词是不够的，面试官会接着问：权限在哪一步过滤、为什么要混合召回、效果不好怎么定位。
+解释完整的 RAG 流程时，需要把检索与生成的边界讲清楚。光说「切块、向量化、检索、生成」四个词是不够的，面试官会接着问：权限在哪一步过滤、为什么要混合召回、效果不好怎么定位。
 
 > **30 秒答法**：RAG 分离线和在线两条线。离线把文档解析、切块、做 Embedding、建索引，每个块带上来源、版本和权限。在线先改写问题、按权限过滤，再用向量和关键词两路召回、融合后重排，挑出放得下的证据交给模型，要求它只按证据回答、标出处，证据不够就说不知道。效果不好时分段查：正确的块没召回，查切块和召回；召回了但答错，查重排和生成。
 
@@ -408,6 +408,7 @@ async function answerWithRag(question: string, session: Session) {
 - [腾讯 WXG 一面：跨语言 RAG、消息幂等与算法](../../../interview/tencent/base/tencent-base-3.md)
 - [阿里淘天 AI 应用研发一面：RAG、限流 Top-K 与优惠策略](../../../interview/alibaba/ai/alibaba-ai-5.md)
 - [快手 Agent 开发实习一面：MySQL、Kafka 与 RAG](../../../interview/kuaishou/ai/kuaishou-ai-21.md)
+- [快手 AI 应用开发一面：Redis 高可用、模型部署与链路观测](../../../interview/kuaishou/ai/kuaishou-ai-26.md)
 - [阿里 Agent 实习一面：图文检索、评估与微调实践](../../../interview/alibaba/ai/alibaba-ai-10.md)
 - [字节全栈二、三面：幂等、索引与字符串匹配](../../../interview/bytedance/base/bytedance-base-32.md)
 - [淘天 AI 应用开发暑期实习二面：RAG 评测、工具与成本控制](../../../interview/alibaba/ai/alibaba-ai-31.md)
