@@ -196,12 +196,24 @@
         }
       },
       {
+        "label": "换个地方用它：SDK、编辑器、时间线、桌面托盘",
+        "key": "ga-apps",
+        "isLeaf": true,
+        "filePath": "general-agent",
+        "heat": 0,
+        "currRank": 16,
+        "updatedAt": "2026-12-14",
+        "quickRead": {
+          "text": "同一个内核再接三个入口：在自己程序里调的 Python SDK、按 ACP 协议接进编辑器、托盘常驻做完弹通知；工作台多了多 Agent 泳道和时间线。"
+        }
+      },
+      {
         "label": "写一个文件，把它改造成另一个助手",
         "key": "ga-customize",
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 16,
+        "currRank": 17,
         "updatedAt": "2026-12-02",
         "quickRead": {
           "text": "六个扩展点各接到哪里，收工前检查怎么防死循环，代码评审员和故障排查员各改了哪几处。"
@@ -213,7 +225,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 17,
+        "currRank": 18,
         "updatedAt": "2026-11-19",
         "quickRead": {
           "text": "任务集、评分器、多次运行和失败归类，以及怎样把结果写进简历。"
@@ -225,7 +237,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 18,
+        "currRank": 19,
         "updatedAt": "2026-12-02",
         "quickRead": {
           "text": "只改一处的对照实验怎么定义，结论按什么规则下，「看不出差别」时该做什么。"
@@ -237,7 +249,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 19,
+        "currRank": 20,
         "updatedAt": "2026-11-22",
         "quickRead": {
           "text": "需求文档、任务清单和项目说明文件怎么写，按里程碑推进，每一步怎么验收和检查。"
