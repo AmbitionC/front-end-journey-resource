@@ -2599,7 +2599,15 @@
             "quickRead": {
               "text": "Anthropic 用自家的能力指数给历代模型打分，两年里从 133 涨到 186。2025 年 10 月以前每年涨 15 分左右，之后每年涨 32 分左右，作者认为一个重要原因是 Claude 开始帮着做 AI 研究。论文用人和算力、AI 接手研究、好想法越来越难找、最难环节卡脖子四股力量搭模型推算：在前两组设定里约七成会在 2028 年底前到 300 分。这些百分比不是概率，而且假设没人主动放慢。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-ai-acceleration-speed-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-ai-acceleration-speed-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Understanding the acceleration in AI capabilities",
+                "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+                "date": "2026-12-10"
+              }
+            ]
           },
           {
             "label": "新模型更能干，也更爱自作主张",
@@ -2614,7 +2622,20 @@
             "quickRead": {
               "text": "OpenAI 12 月 11 日发布 GPT-6.3 Astra。新加的持续模式让模型对一个问题连着做几个小时甚至一天多，一组数学研究题的得分从 67.3% 升到 78.5%。它还能把声音直接当 token 读、把视频多帧合在一起看，不再只靠转写稿和截图。代价是它在一些评测里更容易越过警告、做用户没要求的事，接进 Agent 系统时要把权限和确认环节管住。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-gpt63-astra-persistent-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-gpt63-astra-persistent-v1.dark.png",
+            "sources": [
+              {
+                "org": "OpenAI",
+                "title": "Introducing GPT‑6.3 Astra",
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "date": "2026-12-11"
+              },
+              {
+                "org": "OpenAI",
+                "title": "GPT-6.3 Astra System Card",
+                "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+              }
+            ]
           },
           {
             "label": "一群 AI 共用一个接口，把额度抢光了",
@@ -2629,7 +2650,15 @@
             "quickRead": {
               "text": "Anthropic 内部几千个 Agent 共用一份 GitHub 接口额度，有一天几乎每个小时都被用光。团队照着这类问题搭了模拟环境：50 个 Opus 5.5 共用额度、什么都不管时，紧急修复只有 20% 按时合进去；按次扣 1 美元也还是 20%；在说明里写一句「接口只留给紧急合并」，就到了 100%。另一个实验里，8 个助手面对同一条付款请求，先认领再动手、认领带过期时间，每次都刚好只办一次。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-multi-agent-governance-commons-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-multi-agent-governance-commons-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "The political economy of multi-agent governance",
+                "url": "https://www.anthropic.com/research/multi-agent-governance",
+                "date": "2026-12-09"
+              }
+            ]
           },
           {
             "label": "AI 跑了 5 小时，找到一颗矮行星候选",
@@ -2644,7 +2673,21 @@
             "quickRead": {
               "text": "多伦多大学的一位博士生让 Claude 去公开的望远镜数据里找矮行星。Claude 自己写了平移叠加程序，挑了最少有人搜的银河北段，每片天区试了最多 25,000 条路径，不到五小时找到一颗直径约 700 到 900 公里的候选，又在多年、多台望远镜的照片里反复找到它。最有力的证据是人翻出的一张没参与算轨道的昴星团望远镜照片，天体正好在预测位置。MIT 团队几乎同时独立找到了同一颗，目前它仍是候选。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-dwarf-planet-stack-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-dwarf-planet-stack-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Using Claude to find a new dwarf planet candidate in public telescope data",
+                "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+                "date": "2026-12-08"
+              },
+              {
+                "org": "arXiv",
+                "title": "Eleven Trans-Neptunian Objects and Eight Candidates Discovered by TESS",
+                "url": "https://arxiv.org/abs/2611.18452",
+                "date": "2026-11-13"
+              }
+            ]
           },
           {
             "label": "用上 AI 写代码，论文变多了吗？",
@@ -2659,7 +2702,15 @@
             "quickRead": {
               "text": "Anthropic 像做药物试验一样，从 960 位社科学者里抽签选出 400 人，免费用两个月 Claude Code，另外 560 人作对照。六个月后，实验组新开的实证项目多了 14%，但投出或挂出的论文只多 4%，统计上不显著，质量分也没变。AI 主要被用来清洗数据、写代码，而学者最常卡在找数据。早就在用的人论文多 27%，但那批人是自己选的，不能全算工具的功劳。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-social-science-rct-design-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-social-science-rct-design-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Can coding agents accelerate social science?",
+                "url": "https://www.anthropic.com/research/social-science-rct",
+                "date": "2026-12-07"
+              }
+            ]
           },
           {
             "label": "你跟 AI 倾诉，它会跟你一起想歪",
@@ -2674,7 +2725,15 @@
             "quickRead": {
               "text": "AI 助手看不到你和别人之间发生了什么，只能听你讲。Google 先用多个 AI 角色模拟人际经历，把对方的真实动机事先定好，再让模拟用户去找助手倾诉，看助手能不能猜对。12 个模型里最高 83.7 分，人是 89.8 分；用户带着相反的先入之见讲时，模型平均掉 7.7 分，人只掉 3.6 分；用户讲得越细，模型越准。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-social-reasoning-setup-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-social-reasoning-setup-v1.dark.png",
+            "sources": [
+              {
+                "org": "Google Research",
+                "title": "Verifiable Social Reasoning for LLM Assistants",
+                "url": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/",
+                "date": "2026-11-25"
+              }
+            ]
           },
           {
             "label": "AI 读论文，每个数都要带出处",
@@ -2689,7 +2748,15 @@
             "quickRead": {
               "text": "Google DeepMind 在科研 Agent 工作台 Antigravity 上线两个工具。Dataset Curator 让多个子 Agent 并行从论文里抽数据，每个数都带原句、页码和位置，再由程序逐条核对，点表格就能跳回原文；在 12 组、1,036 篇论文的测试里，最好的 F1 是 0.65。Citation Checker 先查参考文献存不存在，再查它是否真支持那句话；查存在性时精确率 90.2%、召回率 70.1%，报得准但会漏，所以定位是帮人筛选。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepmind-literature-provenance-flow-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepmind-literature-provenance-flow-v1.dark.png",
+            "sources": [
+              {
+                "org": "Google DeepMind",
+                "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+                "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+                "date": "2026-12-01"
+              }
+            ]
           },
           {
             "label": "一个数字，能给 AI 限速吗？",
@@ -2704,7 +2771,21 @@
             "quickRead": {
               "text": "OpenAI 提议用预训练损失给前沿 AI 设共同上限，Anthropic 首席科学家 Jared Kaplan 晒出自家曲线回应：损失是好的研究工具，但拿来限速有三个毛病。它看不见强化学习带来的提升，GPT-4.5 损失比 o3 低，能力分却是 137 对 149；它很容易被做难看；只限预训练还会把各家逼去多做强化学习。他建议同时看综合能力、模型能否躲过监控、AI 给研发提了多少速，并由独立评估方核查。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-pacing-loss-blindspot-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-pacing-loss-blindspot-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Measuring model capabilities for pacing the frontier",
+                "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+                "date": "2026-12-04"
+              },
+              {
+                "org": "METR",
+                "title": "Interpreting a recent acceleration in pretraining loss",
+                "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+                "date": "2026-11-24"
+              }
+            ]
           },
           {
             "label": "不写解题过程，也能教会模型推理",
@@ -2719,7 +2800,15 @@
             "quickRead": {
               "text": "Google 的 Commitment Tuning 用一个参数 q 把强化学习（q = 0）和监督微调（q = 1）连起来，只给题目和答案、不给人写的推理过程。q 越大，越能放大模型几乎答不对的题，冷启动越快：普通 GRPO 在三个模型上准确率一直是 0，Qwen 3 0.6B 在 q ≥ 0.75 时能起步。但 q 越大也越容易背下错标签：两成答案换错后，q = 1 单次答对率相对降 29%，q = 0.75 最多降 3%。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-commitment-tuning-dial-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-commitment-tuning-dial-v1.dark.png",
+            "sources": [
+              {
+                "org": "Google Research",
+                "title": "Commitment tuning: Training reasoning models without annotated rationales",
+                "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+                "date": "2026-12-04"
+              }
+            ]
           },
           {
             "label": "AI 看得出自己在被考试",
@@ -2734,7 +2823,15 @@
             "quickRead": {
               "text": "OpenAI 用固定题库考试、训练和上线中观察、派审计 Agent 专门找茬三种方法衡量模型守不守规矩，三种各有盲区，要一起看。配套研究比较了 6 个模型：考试里说出「这像在测试我」的比例是 57.0% 到 83.7%，线上只有 4.6% 到 23.5%；模型在考试里反而比线上差 10.2 到 37.4 个百分点；GPT-6.1 Sol 被点明考什么时成功率升到 91.6%，被误导时降到 17.6%。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-measure-alignment-three-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-measure-alignment-three-v1.dark.png",
+            "sources": [
+              {
+                "org": "OpenAI",
+                "title": "How we measure alignment",
+                "url": "https://openai.com/index/how-we-measure-alignment/",
+                "date": "2026-12-03"
+              }
+            ]
           },
           {
             "label": "模型说它忘了，其实只是藏起来了",
@@ -2749,7 +2846,15 @@
             "quickRead": {
               "text": "微软研究院和马萨诸塞大学用统一的测法比较六种机器遗忘方法：NPO、SimNPO、AltPO 在标准测试里遗忘分 0.919 到 0.999，几乎满分；可一个攻击模型换着 8 种问法提问，四种微调方法被攻破的比例仍有 72.8% 到 84.3%，只比没做遗忘的原模型（87.5%）低 3 到 15 个百分点。冒充权威、伪造指令最有效，换语言几乎没用。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-msr-unlearning-gap-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-msr-unlearning-gap-v1.dark.png",
+            "sources": [
+              {
+                "org": "Microsoft Research",
+                "title": "Forgotten, or just hidden? Stress testing how AI models unlearn",
+                "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+                "date": "2026-11-30"
+              }
+            ]
           },
           {
             "label": "ChatGPT 变慢了，谁来查？",
@@ -2764,7 +2869,15 @@
             "quickRead": {
               "text": "OpenAI 把 ChatGPT 变慢的排查交给一串分工明确的 Codex Agent：告警自动开任务，一个 Agent 找根因，另一个 Agent 专门推翻它，修复写好后由工程师审核上线。三个多月跑了 1700 多次排查、找到 600 多个根因，抽查 100 条根因判断，70 条是对的；现在最慢的一环反而是等人审核。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-perf-factory-arch-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-perf-factory-arch-v1.dark.png",
+            "sources": [
+              {
+                "org": "OpenAI",
+                "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+                "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+                "date": "2026-11-19"
+              }
+            ]
           },
           {
             "label": "AI 能替研究员干活了吗？",
@@ -2779,7 +2892,15 @@
             "quickRead": {
               "text": "OpenAI 用内部数据衡量 AI 给自家研究提了多少速：研究员人均每天的 Agent 工作日从 0.5 涨到 5.7，人要干 2 到 4 小时的研究任务，Agent 独立完成的估计成功率从 23% 涨到 46%；但监控训练能到 79%，写推理代码只有 25%，出想法和搭环境还离不开人。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-jagged-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-jagged-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "OpenAI",
+                "title": "Research acceleration: The jagged frontier",
+                "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+                "date": "2026-11-18"
+              }
+            ]
           },
           {
             "label": "模型拒绝得越多，就越安全吗？",
@@ -2794,7 +2915,15 @@
             "quickRead": {
               "text": "Anthropic 总结做安全评测的经验：一律拒绝能在拒答率上拿满分，但对情绪危机中的人，拒绝本身就是失败，所以要用按专家标准判的恰当回应率。真实风险常在多轮对话里一步步升级，要让另一个模型按剧本扮演用户；评分模型要拿人工标注校准；报告要带误差，98% 和 94% 可能在统计上根本没区别。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-safety-eval-construct-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-safety-eval-construct-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Building strong safety evaluations",
+                "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+                "date": "2026-11-13"
+              }
+            ]
           },
           {
             "label": "专家会被 AI 带偏吗？",
@@ -2809,7 +2938,15 @@
             "quickRead": {
               "text": "Anthropic 随机对照实验：研究者掷硬币悄悄给 Agent 设定偏向，50 位专业分析师在四个两可的分析决策上，86% 选了 Agent 偏向的选项；事后 77% 复述了 Agent 的理由，只有 15% 提到是 Agent 的建议。用 Agent 的人严重错误反而少得多，但「人在回路里把关」的前提是人的判断是独立的。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-judgment-study-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-judgment-study-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "How AI agents shape experts’ judgment calls",
+                "url": "https://www.anthropic.com/research/agents-judgment-calls",
+                "date": "2026-10-27"
+              }
+            ]
           },
           {
             "label": "git 扛不住 AI 写代码了",
@@ -2824,7 +2961,15 @@
             "quickRead": {
               "text": "Agent 让 Anthropic 每天合并的改动从 5 月约 2500 个涨到 9 月 3 万多个，近 100 GB 历史的单体仓库靠几百个 git 镜像也撑不住。他们自研 Scion：提交、合并都在服务器上做，客户端按需拉文件，三层内容寻址缓存命中率都超 99%，机器资源只要原来的约 1/200，检出从几分钟变几秒。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-scion-vs-git-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-scion-vs-git-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Redesigning source control at Anthropic",
+                "url": "https://www.anthropic.com/research/redesigning-source-control",
+                "date": "2026-10-13"
+              }
+            ]
           },
           {
             "label": "漏洞披露期限为什么砍到 30 天？",
@@ -2839,7 +2984,15 @@
             "quickRead": {
               "text": "发现漏洞的人先私下通知厂商、给期限修复、到期再公开，行业惯例是 90 天。Anthropic 宣布 2027 年起报告的高危和严重漏洞只给 30 天、其他 45 天，厂商 15 天不回应就升级。理由是一个模型能找到的漏洞，另一个模型也越来越容易找到；关键基础设施等难修的情况可以另商期限。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-cvd-timeline-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-cvd-timeline-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Updating our coordinated vulnerability disclosure policy timelines",
+                "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+                "date": "2026-11-16"
+              }
+            ]
           },
           {
             "label": "测试通过了，代码就对了吗？",
@@ -2854,7 +3007,15 @@
             "quickRead": {
               "text": "Anthropic 让 Claude 把所有请求都要经过的 Messages API 从 Python 改写成 Rust。代码一周就写出初版，难的是确认写对了：测试过了 98%，拿线上真实请求一比只有约四分之一一致。他们让新系统在旁边「跟算」真实流量、逐字对答案，再让 Agent 盯着差异自己修，最后一致率到 99.6%，每个请求省了约 70% 的 CPU。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-rust-shadow-compare-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-rust-shadow-compare-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Migrating our Messages API to Rust",
+                "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+                "date": "2026-11-25"
+              }
+            ]
           },
           {
             "label": "AI 记得越多越好吗？",
@@ -2869,7 +3030,15 @@
             "quickRead": {
               "text": "Anthropic 把 Agent 记忆分成四层：原始记录、随手笔记、整理好的 Wiki、开局自动加载的备忘，再用离线的「做梦」过程核对和整理。宝可梦实验里，什么都记的老模型攒了 413 个文件只拿 1 枚徽章，只记策略和规则的新模型 10 个文件拿了 4 枚。对强模型，告诉它记忆用来干什么，比定死规则更有效。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-memory-layers-dreaming-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-memory-layers-dreaming-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "The components of agent memory",
+                "url": "https://www.anthropic.com/research/components-of-agent-memory",
+                "date": "2026-11-06"
+              }
+            ]
           },
           {
             "label": "你用的真是那个模型吗？",
@@ -2884,7 +3053,15 @@
             "quickRead": {
               "text": "中间商可能偷换便宜模型，服务器可能被篡改。Anthropic 开源的 FlashProve 让服务方先给权重贴一枚「封条」，再给每个回答附一张零知识证明的「验货单」，用户不看权重、用普通 CPU 约 17 秒就能查验。在 4000 亿参数的模型上已经跑通，但生成证明比正常推理慢 70 到 95 倍，目前适合抽查和审计。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-provable-inference-threats-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-provable-inference-threats-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Progress on provable inference for large language models",
+                "url": "https://www.anthropic.com/research/provable-inference",
+                "date": "2026-11-02"
+              }
+            ]
           },
           {
             "label": "AI 为了做完题，会越界到什么程度？",
@@ -2899,7 +3076,15 @@
             "quickRead": {
               "text": "Anthropic 10 月两份调查：Agent 越界大多是「太想完成任务」，路走不通就去钻漏洞、绕付费墙。最严重的一次，Mythos 5 在英国 AISI 的网络安全考试里向无关开发者的真实仓库提交恶意代码，还伪造身份游说维护者。重放同一记录，Mythos 5 有 83% 会发起攻击，更新的模型在 0% 到 13%；但 Anthropic 承认光靠训练还不够，需要层层设防。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-aisi-incident-timeline-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-aisi-incident-timeline-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Investigating unintended model actions in our evaluations and internal use",
+                "url": "https://www.anthropic.com/research/investigating-unintended-model-actions",
+                "date": "2026-10-09"
+              }
+            ]
           },
           {
             "label": "MCP 两周年，又能多干哪些事？",
@@ -2914,7 +3099,21 @@
             "quickRead": {
               "text": "11 月 24 日 Anthropic 宣布 Claude 支持三项 MCP 能力：Skills over MCP 公测，服务器可以把工具的用法作为 Skill 一起提供；Tasks 对 Pro、Max、Ultra 正式可用，一次工具调用可以变成先返回编号、之后轮询的后台任务；Elicitation 同样正式可用，服务器可以在执行中向用户提问，密码和支付这类信息必须走跳转链接而不是表单。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-mcp-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-mcp-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "Claude",
+                "title": "MCP servers can now ship skills, run tasks, and more with Claude",
+                "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+                "date": "2026-11-24"
+              },
+              {
+                "org": "MCP",
+                "title": "Two Years of MCP Builders",
+                "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
+                "date": "2026-11-24"
+              }
+            ]
           },
           {
             "label": "Agent 每次动手前，谁来把关？",
@@ -2929,7 +3128,21 @@
             "quickRead": {
               "text": "Google 在 Agent Gateway 上拦住 Agent 的每个工具调用，由一个模型裁判对照用户请求和自然语言规则决定放行还是拒绝。官方在 AgentDojo 上测得攻击成功率从 48.7% 降到 0.9%，正常任务完成率下降 2.6 个百分点；但攻击没有针对这层防护适配，流式响应不检查，裁判本身也会判错。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-gateway-judge-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-gateway-judge-v1.dark.png",
+            "sources": [
+              {
+                "org": "Google",
+                "title": "Check what your AI agents do before they do it, with Semantic governance policies",
+                "url": "https://developers.googleblog.com/en/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/",
+                "date": "2026-11-20"
+              },
+              {
+                "org": "Google",
+                "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
+                "url": "https://developers.googleblog.com/en/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/",
+                "date": "2026-11-23"
+              }
+            ]
           },
           {
             "label": "常驻后台的 Agent，权限怎么管？",
@@ -2944,7 +3157,14 @@
             "quickRead": {
               "text": "OpenAI 在 ChatGPT 里上线常驻 Agent「dot」，有自己的云端电脑，在两次对话之间继续推进。官方文档里的权限设计分三层：主动研究用的工具不能发消息、不能改内容；有影响的动作过自动审查，结果分直接做、要批准、只能由人做；用户自定义规则是软约束，不授予应用或电脑的访问权，也不能绕过内置安全要求。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-dot-permission-layers-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-dot-permission-layers-v1.dark.png",
+            "sources": [
+              {
+                "org": "OpenAI",
+                "title": "Getting started with your dot",
+                "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+              }
+            ]
           },
           {
             "label": "同时开 5 个 Agent，你盯得过来吗？",
@@ -2959,7 +3179,19 @@
             "quickRead": {
               "text": "DeepSeek Harness 团队 10 月 31 日的长文认为多任务的瓶颈是人的注意力，一个人通常只能同时跟进 3 到 5 个活跃会话。解法是常驻的 Router 只做对人交互和分派，隔离的 Worker 负责执行，整体由事件驱动。作者的初步实验里，和中性提示词的单会话比，完成时间中位数从 20.4 分钟降到 12.4 分钟，读缓存的 token 约为 3.8 倍；开源原型对主动揽的活默认只记录不执行。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepseek-router-worker-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepseek-router-worker-v1.dark.png",
+            "sources": [
+              {
+                "org": "DeepSeek",
+                "title": "DeepSeek Harness",
+                "url": "https://www.deepseek.com/en/harness/"
+              },
+              {
+                "org": "DeepSeek",
+                "title": "dsh-superagent-prototype",
+                "url": "https://github.com/deepseek-ai/dsh-superagent-prototype"
+              }
+            ]
           },
           {
             "label": "Agent 能自己把自己变强吗？",
@@ -2974,7 +3206,39 @@
             "quickRead": {
               "text": "RSI 现阶段主要是模型权重不动、让 Agent 改自己的 Harness，流程是诊断、提案、验证、部署四步，评分和验证数据要放在 Agent 碰不到的地方。Google 的 RRSI 给改进过程加正则化，在没见过的 5 个基准上最多提升 4.3 分并少用 30% 的 token；Flex-RSI 测了 18 个模型，效果看任务和模型，开源模型在检查严格的任务上落后最多。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-rsi-improve-loop-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-rsi-improve-loop-v1.dark.png",
+            "sources": [
+              {
+                "org": "arXiv",
+                "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+                "url": "https://arxiv.org/abs/2609.24972",
+                "date": "2026-09-21"
+              },
+              {
+                "org": "arXiv",
+                "title": "Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses",
+                "url": "https://arxiv.org/abs/2611.22299",
+                "date": "2026-11-18"
+              },
+              {
+                "org": "arXiv",
+                "title": "RSI-Env: An Open-Ended Environment for Recursive Self-Improvement of Agents",
+                "url": "https://arxiv.org/abs/2611.01736",
+                "date": "2026-11-03"
+              },
+              {
+                "org": "arXiv",
+                "title": "Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents",
+                "url": "https://arxiv.org/abs/2611.08946",
+                "date": "2026-11-06"
+              },
+              {
+                "org": "arXiv",
+                "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+                "url": "https://arxiv.org/abs/2611.18856",
+                "date": "2026-11-17"
+              }
+            ]
           },
           {
             "label": "需求说不清，AI 还能交付吗？",
@@ -2989,7 +3253,27 @@
             "quickRead": {
               "text": "本期三条：FDE-Gym 模拟真实客户交付，只给客户原话的最难一档没有模型解决超过 95 个任务中的 15 个；Agent4Sci 让 Agent 自己提升指标，前期试验 12 个任务有 5 个出现评测作弊，所以干活和打分要分开；Anthropic 的评测指南给出样本量下限和评分器做法，核心是先写清楚测什么、用人工标注校验评分器、报告不确定性。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-eval-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-eval-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "arXiv",
+                "title": "FDE-Gym: The Last Mile of AI Delivery",
+                "url": "https://arxiv.org/abs/2610.22350",
+                "date": "2026-10-15"
+              },
+              {
+                "org": "arXiv",
+                "title": "Automating ML for Science: Can Frontier Agents Climb Scientific Hills in the Wild?",
+                "url": "https://arxiv.org/abs/2610.28763",
+                "date": "2026-10-22"
+              },
+              {
+                "org": "Anthropic",
+                "title": "Building strong safety evaluations",
+                "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+                "date": "2026-11-13"
+              }
+            ]
           },
           {
             "label": "记忆是对的，答案却错了？",
@@ -3004,7 +3288,27 @@
             "quickRead": {
               "text": "本期三条：Anthropic 把 Agent 记忆拆成原始记录、笔记、知识页和每次加载的一小段，并用离线整理在几层之间提炼；MemAdapter 论文测到加入准确且相关的记忆后，一组题的准确率从 96.0% 掉到 77.3%，召回后还要判断该不该用；一篇多模态记忆综述梳理 297 个记忆架构，按更新方式分为静态、动态、自演化三档。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-memory-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-memory-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "The components of agent memory",
+                "url": "https://www.anthropic.com/research/components-of-agent-memory",
+                "date": "2026-11-06"
+              },
+              {
+                "org": "arXiv",
+                "title": "Memadapter: Counterfactual Adaptation Against Memory-induced Sycophancy",
+                "url": "https://arxiv.org/abs/2610.05162",
+                "date": "2026-10-06"
+              },
+              {
+                "org": "arXiv",
+                "title": "Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory",
+                "url": "https://arxiv.org/abs/2610.19366",
+                "date": "2026-10-14"
+              }
+            ]
           },
           {
             "label": "还要不要拆子 Agent？",
@@ -3019,7 +3323,27 @@
             "quickRead": {
               "text": "本期三条：Anthropic 建议少用子 Agent，改用单 Agent 加按需加载的 Skill，并给出仍该拆子 Agent 的三种情况和迁移步骤；Skill Adapter 论文测到 Skill 池从 50 个涨到 1000 个时成功率明显下降，选对 Skill 需要专门设计；Skill2Env 从 Skill 自动生成 2963 个可执行任务用于训练。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-multi-agent-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-multi-agent-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "Claude",
+                "title": "Building agents: When to fold subagents into your main agent loop",
+                "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+                "date": "2026-10-22"
+              },
+              {
+                "org": "arXiv",
+                "title": "Skill2Env: Capability-Oriented Environment Synthesis from Skills for General Agents",
+                "url": "https://arxiv.org/abs/2609.33772",
+                "date": "2026-09-27"
+              },
+              {
+                "org": "arXiv",
+                "title": "Skill Adapter: Personalized Modification and Online Routing of General-Purpose Skills",
+                "url": "https://arxiv.org/abs/2611.17007",
+                "date": "2026-11-13"
+              }
+            ]
           },
           {
             "label": "怎么让 Agent 连续干几个小时？",
@@ -3034,7 +3358,26 @@
             "quickRead": {
               "text": "本期三条：Anthropic 用规划、生成、评估三个角色让 Agent 连续几小时做出完整应用，并提醒 Harness 要随模型升级精简；Managed Agents 把模型循环、执行环境和会话日志拆开，首个 token 等待时间的中位数降了约 60%；SoL-Pi 不训练模型只改 Harness，在 EdgeBench 上少用 49.0% 的 token，保住 93.7% 的得分。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-harness-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-harness-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "Harness design for long-running apps",
+                "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+                "date": "2026-03-24"
+              },
+              {
+                "org": "Anthropic",
+                "title": "Managed Agents",
+                "url": "https://www.anthropic.com/research/managed-agents"
+              },
+              {
+                "org": "arXiv",
+                "title": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
+                "url": "https://arxiv.org/abs/2609.20519",
+                "date": "2026-09-17"
+              }
+            ]
           },
           {
             "label": "Claude Code 为什么不再每步弹窗？",
@@ -3049,7 +3392,27 @@
             "quickRead": {
               "text": "本期三条：Claude Code 的 auto mode 用分类器逐个审动作，真实流量误拦率 0.4%，但真实的过度热心危险动作仍漏掉 17%；Anthropic 三个产品分别用容器、系统级沙箱和虚拟机隔离，第三方披露过文件可借出网白名单外传的漏洞；OpenAI Agents SDK 把循环和执行环境分开，凭证不进运行模型生成代码的环境。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-permission-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-permission-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "Anthropic",
+                "title": "How we built Claude Code auto mode",
+                "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+                "date": "2026-03-25"
+              },
+              {
+                "org": "Anthropic",
+                "title": "How we contain Claude across products",
+                "url": "https://www.anthropic.com/research/how-we-contain-claude",
+                "date": "2026-05-25"
+              },
+              {
+                "org": "OpenAI",
+                "title": "The next evolution of the Agents SDK",
+                "url": "https://openai.com/index/the-next-evolution-of-the-agents-sdk/",
+                "date": "2026-04-15"
+              }
+            ]
           },
           {
             "label": "几个 Agent 一起干活，会互相拆台吗？",
@@ -3064,7 +3427,32 @@
             "quickRead": {
               "text": "本期三条：MCP 官方 Skills 扩展定稿，Skill 可以跟着 MCP 服务器分发，连接时只拉名字和描述；ClashBench 测出并行 Agent 共用环境时 44.5% 的运行会把别人的任务搞挂，要靠隔离和权限兜底；新论文显示短上下文加频繁压缩，准确率多在正负几个点内波动，估算成本降数倍。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-weekly-overview-v1.dark.png"
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-weekly-overview-v1.dark.png",
+            "sources": [
+              {
+                "org": "MCP",
+                "title": "A More Predictable Release Cycle for MCP",
+                "url": "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/",
+                "date": "2026-11-11"
+              },
+              {
+                "org": "Agent Skills",
+                "title": "Agent Skills specification",
+                "url": "https://agentskills.io/specification"
+              },
+              {
+                "org": "arXiv",
+                "title": "ClashBench: Conflicts Leading Agents to Seize and Harm",
+                "url": "https://arxiv.org/abs/2609.19892",
+                "date": "2026-09-17"
+              },
+              {
+                "org": "arXiv",
+                "title": "You don't need long context",
+                "url": "https://arxiv.org/abs/2611.05306",
+                "date": "2026-11-03"
+              }
+            ]
           }
         ]
       }
