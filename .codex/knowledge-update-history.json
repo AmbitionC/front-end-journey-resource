@@ -7995,10 +7995,20 @@
       "key": "java-dynamic-proxy",
       "label": "Java 动态代理：JDK、CGLIB 与字节码",
       "filePath": "backend/java",
-      "action": "create",
-      "batch": "nowcoder-263d20b6-ddba-4c4c-8601-ae97167ad2b5",
-      "date": "2026-11-12",
-      "status": "pending"
+      "action": "update",
+      "batch": "daily-content-20261214-b02",
+      "recordedAt": "2026-12-14",
+      "status": "pending",
+      "reason": "纠正CGLIB覆写限制与JDK接口代理题干，图解升v2",
+      "previousRecord": {
+        "key": "java-dynamic-proxy",
+        "label": "Java 动态代理：JDK、CGLIB 与字节码",
+        "filePath": "backend/java",
+        "action": "create",
+        "batch": "nowcoder-263d20b6-ddba-4c4c-8601-ae97167ad2b5",
+        "date": "2026-11-12",
+        "status": "pending"
+      }
     },
     {
       "key": "distributed-training-parallelism",

@@ -3707,7 +3707,7 @@
             "tags": [
               "面试知识"
             ],
-            "updatedAt": "2026-11-12",
+            "updatedAt": "2026-12-14",
             "interviewBaseHeat": 0,
             "quickRead": {
               "text": "JDK代理实现接口并转发给InvocationHandler；CGLIB生成子类并拦截可覆写方法，final和自调用边界决定增强是否生效。"
