@@ -71,6 +71,7 @@ JDK 动态代理为什么要求目标实现接口？
 <!-- interview-source-history:start -->
 - [腾讯云智二面：Spring、Java 内存模型与 IO 多路复用](../../../interview/tencent/ai/tencent-ai-32.md)
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
+- [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

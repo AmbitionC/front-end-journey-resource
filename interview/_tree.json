@@ -5522,5 +5522,36 @@
         ]
       }
     ]
+  },
+  {
+    "key": "Songshu",
+    "label": "松鼠 AI",
+    "nodeType": "company",
+    "children": [
+      {
+        "key": "songshu-department-other",
+        "label": "其他",
+        "nodeType": "department",
+        "children": [
+          {
+            "label": "松鼠 AI 一面：分片上传、Java 基础与异步大模型链路",
+            "key": "songshu-ai-1",
+            "isLeaf": true,
+            "filePath": "songshu/ai",
+            "department": "其他",
+            "roleCategory": "岗位未注明",
+            "role": "岗位未注明",
+            "tags": [
+              "Java",
+              "分片上传",
+              "RAG",
+              "异步任务"
+            ],
+            "updatedAt": "2026-12-14",
+            "contentFormat": "short-qa-v2"
+          }
+        ]
+      }
+    ]
   }
 ]

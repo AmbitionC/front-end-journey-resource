@@ -58,6 +58,27 @@ CPU 密集任务通常接近实际可用 CPU 并行度开始测量；“核数+1
 
 每个池都要定义线程上限、等待队列和拒绝协议，同时核对所有池的总资源预算。多个池仍共享进程 CPU、内存和部分下游连接，拆池不会凭空增加下游容量。应比较相同输入下的排队时间、执行时间、尾延迟、拒绝及下游错误；不能只凭池数量增加判断优化成功。[ThreadPoolExecutor 的容量与排队规则](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)是参数分析的起点，业务隔离效果还需实际测量。
 
+## 分片上传怎样使用异步线程池
+
+先画清数据路径：文件是先到应用服务器，再由 Java 任务上传分片，还是浏览器直接上传到对象存储。如果数据绕过应用服务器，自建 Java 线程池不会直接执行那些网络上传；应按实际 SDK、HTTP 客户端与调用路径解释执行位置。下面只讨论“服务端用阻塞调用上传分片”的教学方案，不代表某个项目已经这样实现。
+
+每个任务处理一个明确的分片，携带上传会话、分片编号与数据范围，返回成功凭据或明确失败。为全服务设置线程和连接总预算，再限制单个文件的在途分片数；用有界队列限制等待。不能一次把整份大文件的所有分片内容都复制到内存、无限提交，随后只靠 maximumPoolSize 控制容量。排队任务也会持有数据或读取资源，内存预算必须连同队列一起估算。线程池的接纳与拒绝行为仍遵守 [ThreadPoolExecutor 合同](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)，分片数和线程数没有天然的一一对应关系。
+
+可以使用一个有界的提交窗口，按完成结果补充任务。以下是协议伪代码，未在本环境运行 SDK 或上传测试：
+
+```text
+协调者在上传任务之外控制提交窗口，最多允许 W 个分片在途
+  为窗口内每个分片提交任务，并登记分片编号与 Future
+  在剩余总时间预算内收集完成结果，检查异常、取消和上传凭据
+  一个分片完成后释放窗口名额，再提交后续分片
+  拒绝、失败或超时：记录未完成项，按明确重试/恢复协议处理
+只有全部预期分片确认成功，才请求存储服务完成上传并确认结果
+```
+
+`submit` 返回 Future 只提供等待与观察结果的入口，并不证明分片已上传成功；任务失败必须被收集，静默丢弃会破坏完成判定。等待者也不要占满同一个池的所有 worker，再等待只能由该池执行的分片任务，否则可能出现线程饥饿等待。[ExecutorService 的 Future 合同](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)支持异步任务跟踪；“全部凭据齐备才合并”是这里根据业务完整性推导的协议。
+
+超时或取消 Future 也不等于远端已撤销分片：请求可能已经成功，只是确认未到达。重试要核对对象存储对同一上传会话与分片编号的约定，恢复时以服务端已确认状态对账；具体分片 API、断点恢复与凭据格式应查所用存储产品及 SDK。验证应覆盖窗口上限、队列满、单片失败、重复重试、总期限和合并失败，避免只测试正常并发上传。
+
 ## RPC 有回调执行器，为什么仍需判断业务隔离
 
 先分清网络传输线程、框架服务回调和业务任务在哪执行。“用了 RPC”不自动确定线程模型；是否另设业务池，要读具体框架、配置和实际等待关系。以当前 grpc-java `ServerBuilder` 文档为例，`executor(Executor)` 设置默认服务回调执行器，而 `directExecutor()` 直接在传输线程执行应用代码，并明确要求应用不得阻塞。这个例子说明配置会改变执行位置，不表示所有 RPC 都这样，也不表示来源项目使用 grpc-java。[grpc-java ServerBuilder 执行器契约](https://grpc.github.io/grpc-java/javadoc/io/grpc/ServerBuilder.html#executor(java.util.concurrent.Executor))
@@ -144,6 +165,7 @@ ThreadPoolExecutor 在核心线程已满后，新提交的任务会先怎样？
 - [字节后端实习一面：Agent 取舍、线程池与索引](../../../interview/bytedance/base/bytedance-base-78.md)
 - [商盟支付 Java 开发实习一面：交易去重、并发与消息](../../../interview/shangmeng/ai/shangmeng-ai-1.md)
 - [滴滴 AI 应用与 Java 后端二面：硬编码规则、AI Coding 把关与并发安全](../../../interview/didi/ai/didi-ai-2.md)
+- [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
 - [蚂蚁暑期面经：线程池、数据来源与多 Agent 评测](../../../interview/antfin/ai/antfin-ai-14.md)
 - [字节全栈：预请求、列表复用与 ThreadLocal](../../../interview/bytedance/base/bytedance-base-44.md)
 <!-- interview-source-history:end -->

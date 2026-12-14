@@ -41,6 +41,16 @@ partSize 需满足供应商最小/最大 part 和总 part 数限制，同时考�
 
 ## 完整性校验
 
+### 换成阿里云 OSS：分片与断点续传分开说明
+
+OSS 的基本流程同样是初始化取得 `UploadId`、上传带编号的分片、再按编号提交合并；失败时只重传失败分片。[OSS 分片上传](https://www.alibabacloud.com/help/en/oss/user-guide/multipart-upload)说明了这三个操作。上图的状态边界仍适用，但不能把 S3 的参数、校验算法或限制直接当成 OSS 契约。
+
+网络断开后，恢复所需的不只是百分比，还包括原上传身份、文件身份和已确认分片。SDK 的 checkpoint 是这份恢复进度，不等于业务文件已经 READY。以 [OSS Java SDK 的断点续传](https://www.alibabacloud.com/help/en/oss/user-guide/resumable-upload)为例，`UploadFileRequest` 启用 checkpoint 后，由 `uploadFile` 管理恢复；checkpoint 损坏或本地文件已改变时不能继续复用原进度。服务端应保护 checkpoint 的存取，并为上传设置有界并发和重试。
+
+[Browser.js SDK](https://www.alibabacloud.com/help/en/oss/developer-reference/resumable-upload-9)则在 `multipartUpload` 的进度回调中提供 checkpoint，恢复时传回它；浏览器还需取得同一个未变更的本地文件，不能认为存下 JSON 就持有文件字节。临时 STS 凭据和 CORS 也要正确配置，前端不能放长期 AccessKey。不同 SDK 的暂停、取消和清理语义须分别核对；暂停等待恢复与终止 multipart 会话是不同操作。
+
+面试表达可沿“会话与分片编号 → 保存确认进度 → 断网后核对并补传 → 合并及验收 → 放弃会话清理”展开。这是通用设计顺序，实际项目用了哪个 SDK、如何保存 checkpoint 和并发多少，应由自己的实现记录说明。
+
 [Amazon S3 Checking Object Integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html)描述了上传 checksum 与服务端验证能力。具体算法、full-object 与 composite checksum、ETag 是否代表 MD5 等行为随 API 和加密方式不同；不要把 ETag 一律当文件内容哈希。
 
 客户端可计算每 part checksum，服务端记录对象存储返回的 ETag/checksum；Complete 时提交有序 part 清单。应用校验 part 数、顺序、总大小和完整对象 checksum。若产品需要内容寻址或强审计，使用明确 SHA-256，而不是推断供应商 ETag。
@@ -126,11 +136,16 @@ READY 文件的下载 URL 同样短时、按主体和用途签发。敏感文件
 
 <!-- interview-source-history:start -->
 - [字节 AI 全栈一面：断点续传与代码回归](../../../interview/bytedance/base/bytedance-base-73.md)
+- [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
 - [大疆后端开发一面：用例生成 Agent 深挖、WebSocket 与上传架构](../../../interview/dji/base/dji-base-1.md)
 - [腾讯 Agent 实习一面：RAG、工具与通信](../../../interview/tencent/ai/tencent-ai-10.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+- [阿里云 OSS：分片上传](https://www.alibabacloud.com/help/en/oss/user-guide/multipart-upload)
+- [阿里云 OSS：SDK 断点续传](https://www.alibabacloud.com/help/en/oss/user-guide/resumable-upload)
+- [阿里云 OSS：Browser.js 断点续传](https://www.alibabacloud.com/help/en/oss/developer-reference/resumable-upload-9)
 
 - [Amazon S3：Uploading and copying objects using multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
 - [Amazon S3：Checking object integrity for data uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html)

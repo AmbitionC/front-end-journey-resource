@@ -21,6 +21,19 @@ Listable 表达枚举或按类型查询，Hierarchical 表达父子容器查找�
 
 ## 作用域与资源释放
 
+作用域回答“同一 Bean 定义在什么边界内复用同一实例”。Spring Framework 6.2 的内置作用域可按下表理解；这是作用域合同，不是六种类继承关系。
+
+| 作用域 | 同一 Bean 定义的实例复用边界 | 环境与生命周期要点 |
+|---|---|---|
+| singleton（默认） | 每个 Spring 容器一份 | 不表示 JVM 全局唯一，也不自动保证线程安全 |
+| prototype | 每次向容器请求该 Bean 时创建新实例 | 容器负责创建与初始化，使用方承担后续资源释放 |
+| request | 同一次 HTTP 请求内复用 | 需要相应 Web 应用上下文及活动请求 |
+| session | 同一个 HTTP Session 内复用 | 多个请求可以访问同一实例，仍须考虑并发 |
+| application | 同一个 ServletContext 内复用 | 与每个 ApplicationContext 一份的 singleton 边界不同 |
+| websocket | 同一个 WebSocket 会话内复用 | 用于 Spring 的 STOMP over WebSocket 场景，需对应基础设施 |
+
+[Spring Framework 6.2.19 作用域文档](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc)给出了这些边界。普通非 Web 容器不能因为声明了 request 或 session 就自动具备请求环境；作用域决定的是对象身份与生命周期，也不能代替租户鉴权。
+
 singleton 是共享实例，业务可变状态需要自己的并发设计，容器不会自动让它线程安全。prototype 每次请求该定义可创建新实例，但注入 singleton 时通常只取得当时那一份；若每次操作需要新对象，应使用恰当的 provider 或查找机制。
 
 prototype 的完整销毁责任不由容器自动接管，使用方必须释放它持有的资源。request、session 等作用域还依赖相应 Web 环境，不是任意基础工厂都可以直接使用。[Spring 6.2 作用域文档](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html)界定这些边界。
@@ -131,6 +144,7 @@ prototype 作用域的 Bean 持有数据库连接，由谁负责释放？
 - [腾讯云智二面：Spring、Java 内存模型与 IO 多路复用](../../../interview/tencent/ai/tencent-ai-32.md)
 - [快手 Agent 开发二面关联题单：Hooks、锁与设计模式](../../../interview/kuaishou/ai/kuaishou-ai-22.md)
 - [商盟支付 Java 开发实习一面：交易去重、并发与消息](../../../interview/shangmeng/ai/shangmeng-ai-1.md)
+- [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
 - [字节 Agent：任务取消、Spring 配置与并发执行](../../../interview/bytedance/base/bytedance-base-45.md)
 <!-- interview-source-history:end -->
 
@@ -141,6 +155,7 @@ prototype 作用域的 Bean 持有数据库连接，由谁负责释放？
 - [Spring：BeanFactory API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/BeanFactory.html)
 - [Spring：ApplicationContext API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/context/ApplicationContext.html)
 - [Spring 6.2：Bean Scopes](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html)
+- [Spring Framework 6.2.19：六种内置作用域与 Web 环境边界](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc)（作用域对照于 2026-12-14 核验）
 - [Spring Framework 6.2.19：Bean 初始化、代理与创建锁边界](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/beans/factory-nature.adoc)（缓存预加载增补于 2026-11-06 核验）
 - [Spring Framework 6.2：SmartInitializingSingleton 回调合同](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/SmartInitializingSingleton.html)
 - [Spring Framework 6.2.19：上下文事件与刷新边界](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/beans/context-introduction.adoc)
