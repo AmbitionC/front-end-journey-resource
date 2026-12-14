@@ -1,8 +1,20 @@
 [
   {
-    "label": "银行·国企科技岗笔试",
-    "key": "soe-bank-state-tech",
+    "label": "先看考情：各家笔试考什么",
+    "key": "soe-group-exam-guide",
     "children": [
+      {
+        "label": "各行业国企笔试构成对照",
+        "key": "soe-industry-exam-map",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "按银行、交通物流、电力能源、军工航天等七个行业，给出回忆资料里行测、英语、常识、专业题的大致占比和对应的复习路线。"
+        }
+      },
       {
         "label": "银行科技岗笔试考什么：结构、题型与分值",
         "key": "soe-bank-tech-exam-overview",
@@ -16,6 +28,150 @@
         }
       },
       {
+        "label": "国家电网 / 南方电网信通岗笔试考什么",
+        "key": "soe-grid-tech-exam-overview",
+        "isLeaf": true,
+        "filePath": "grid",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-09",
+        "quickRead": {
+          "text": "对照国网2027计算机类7方向48点、通信类4方向32点及20%/80%占比，核对四批初定时间；南网保留2026公告口径。"
+        }
+      },
+      {
+        "label": "三大运营商技术岗笔试考什么",
+        "key": "soe-telecom-tech-exam-overview",
+        "isLeaf": true,
+        "filePath": "telecom",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-09",
+        "quickRead": {
+          "text": "区分移动、电信、联通的官方招聘流程与已公开考试说明，识别未知题量和权重。"
+        }
+      }
+    ]
+  },
+  {
+    "label": "行测：言语、数量、判断、资料",
+    "key": "soe-group-aptitude",
+    "children": [
+      {
+        "label": "国企笔试的行测怎么备：直接复用考公内容，补上数字推理",
+        "key": "soe-general-aptitude",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "回忆资料里行测约占六成、专业题很少；给出可直接复用的考公篇目清单，再讲国企仍在考的数字推理五步试法，配四道高频考点题。"
+        }
+      },
+      {
+        "label": "数字推理进阶：二级作差、分数、多项求和、幂次修正、隔项",
+        "key": "soe-number-series-advanced",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "先看数列长相再选方法的对照表，五种变形各一道自编题，规律均经程序逐项验证。"
+        }
+      }
+    ]
+  },
+  {
+    "label": "英语",
+    "key": "soe-group-english",
+    "children": [
+      {
+        "label": "银行与国企笔试英语：题型、方法与练习",
+        "key": "soe-english",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "词汇语法、阅读、完形、写作四种题型的做法，时态、非谓语、虚拟语气和商务易混词，配一篇自编短文和五道练习题。"
+        }
+      },
+      {
+        "label": "英语阅读长难句与写作模板",
+        "key": "soe-english-reading-writing",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "长难句先找谓语、括起从句；观点类和邮件类作文的三段式结构与一篇自编范文；英汉互译三条不丢分原则，配四道练习题。"
+        }
+      }
+    ]
+  },
+  {
+    "label": "综合知识：经济金融、管理、时政与企业文化",
+    "key": "soe-group-business",
+    "children": [
+      {
+        "label": "经济金融会计常识高频考点",
+        "key": "soe-econ-finance-basics",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "机会成本、需求弹性、货币与财政政策、银行三类业务、会计等式五组概念各一张表，配五道练习题，适合非经管专业速补。"
+        }
+      },
+      {
+        "label": "金融市场、证券与保险基础",
+        "key": "soe-finance-insurance-securities",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "货币市场与资本市场按期限分，股票债券基金对照表，实际利率与债券价格两个计算点，保险四大原则与大数法则，配五道练习题。"
+        }
+      },
+      {
+        "label": "管理学常识高频考点",
+        "key": "soe-management-basics",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "泰勒、法约尔、韦伯、梅奥四位人物，管理四职能，幅度与层次成反比，马斯洛、双因素、X/Y 理论，SWOT 内外部之分，配五道练习题。"
+        }
+      },
+      {
+        "label": "企业文化与时政题怎么准备",
+        "key": "soe-culture-current-affairs",
+        "isLeaf": true,
+        "filePath": "general",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "企业文化只看官网三处、背原文不背大意，时政只用官方来源，附一段虚构企业简介的出题练习。"
+        }
+      }
+    ]
+  },
+  {
+    "label": "计算机专业（银行 / 国企科技岗）",
+    "key": "soe-group-cs",
+    "children": [
+      {
         "label": "计算机组成原理速览：数制与编码、CPU、存储层次、指令系统",
         "key": "soe-computer-organization",
         "isLeaf": true,
@@ -28,15 +184,15 @@
         }
       },
       {
-        "label": "数据库理论：范式、ER 图、关系代数与事务隔离级别（选择题考法）",
-        "key": "soe-database-theory",
+        "label": "数据结构选择题高频考点",
+        "key": "soe-data-structures-mcq",
         "isLeaf": true,
         "filePath": "bank-tech",
         "heat": 0,
         "currRank": 0,
-        "updatedAt": "2026-11-07",
+        "updatedAt": "2026-11-09",
         "quickRead": {
-          "text": "从函数依赖求候选键与范式，把 ER 联系映射为约束，用集合语义求关系代数，并区分隔离标准与产品保证。"
+          "text": "在明确计数与唯一性条件后手算遍历、编码、生成树、查找排序与递推复杂度。"
         }
       },
       {
@@ -64,142 +220,28 @@
         }
       },
       {
-        "label": "国家电网 / 南方电网信通岗笔试考什么",
-        "key": "soe-grid-tech-exam-overview",
+        "label": "数据库理论：范式、ER 图、关系代数与事务隔离级别",
+        "key": "soe-database-theory",
         "isLeaf": true,
-        "filePath": "grid",
+        "filePath": "bank-tech",
         "heat": 0,
         "currRank": 0,
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-11-07",
         "quickRead": {
-          "text": "对照国网2027计算机类7方向48点、通信类4方向32点及20%/80%占比，核对四批初定时间；南网保留2026公告口径。"
+          "text": "从函数依赖求候选键与范式，把 ER 联系映射为约束，用集合语义求关系代数，并区分隔离标准与产品保证。"
         }
       },
       {
-        "label": "三大运营商技术岗笔试考什么",
-        "key": "soe-telecom-tech-exam-overview",
+        "label": "数据库与系统安全：备份恢复、权限控制、软件发布与维护",
+        "key": "soe-db-os-security-delivery-mcq",
         "isLeaf": true,
-        "filePath": "telecom",
+        "filePath": "bank-tech",
         "heat": 0,
         "currRank": 0,
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-11-11",
         "quickRead": {
-          "text": "区分移动、电信、联通的官方招聘流程与已公开考试说明，识别未知题量和权重。"
+          "text": "对照国网2027计算机类大纲第14–16、30、44项：备份集与恢复计算、日志重做撤销、RPO/RTO、授权级联回收、Linux特殊权限、四类维护与语义化版本，12道高频考点题。"
         }
-      },
-      {
-        "label": "通用笔试：行测、英语与经济常识",
-        "key": "soe-general",
-        "children": [
-          {
-            "label": "各行业国企笔试构成对照",
-            "key": "soe-industry-exam-map",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "按银行、交通物流、电力能源、军工航天等七个行业，给出回忆资料里行测、英语、常识、专业题的大致占比和对应的复习路线。"
-            }
-          },
-          {
-            "label": "国企笔试的行测怎么备：直接复用考公内容，补上数字推理",
-            "key": "soe-general-aptitude",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "回忆资料里行测约占六成、专业题很少；给出可直接复用的考公篇目清单，再讲国企仍在考的数字推理五步试法，配四道高频考点题。"
-            }
-          },
-          {
-            "label": "数字推理进阶：二级作差、分数、多项求和、幂次修正、隔项",
-            "key": "soe-number-series-advanced",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "先看数列长相再选方法的对照表，五种变形各一道自编题，规律均经程序逐项验证。"
-            }
-          },
-          {
-            "label": "银行与国企笔试英语：题型、方法与练习",
-            "key": "soe-english",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "词汇语法、阅读、完形、写作四种题型的做法，时态、非谓语、虚拟语气和商务易混词，配一篇自编短文和五道练习题。"
-            }
-          },
-          {
-            "label": "英语阅读长难句与写作模板",
-            "key": "soe-english-reading-writing",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "长难句先找谓语、括起从句；观点类和邮件类作文的三段式结构与一篇自编范文；英汉互译三条不丢分原则，配四道练习题。"
-            }
-          },
-          {
-            "label": "经济金融会计常识高频考点",
-            "key": "soe-econ-finance-basics",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "机会成本、需求弹性、货币与财政政策、银行三类业务、会计等式五组概念各一张表，配五道练习题，适合非经管专业速补。"
-            }
-          },
-          {
-            "label": "金融市场、证券与保险基础",
-            "key": "soe-finance-insurance-securities",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "货币市场与资本市场按期限分，股票债券基金对照表，实际利率与债券价格两个计算点，保险四大原则与大数法则，配五道练习题。"
-            }
-          },
-          {
-            "label": "管理学常识高频考点",
-            "key": "soe-management-basics",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "泰勒、法约尔、韦伯、梅奥四位人物，管理四职能，幅度与层次成反比，马斯洛、双因素、X/Y 理论，SWOT 内外部之分，配五道练习题。"
-            }
-          },
-          {
-            "label": "企业文化与时政题怎么准备",
-            "key": "soe-culture-current-affairs",
-            "isLeaf": true,
-            "filePath": "general",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-17",
-            "quickRead": {
-              "text": "企业文化只看官网三处、背原文不背大意，时政只用官方来源，附一段虚构企业简介的出题练习。"
-            }
-          }
-        ]
       },
       {
         "label": "C 语言常考点：指针、数组、结构体与内存",
@@ -223,18 +265,6 @@
         "updatedAt": "2026-11-09",
         "quickRead": {
           "text": "复用现有 Java 概念文章，准确解读值语义、分派、异常、集合及 JVM 版本相关选择题。"
-        }
-      },
-      {
-        "label": "数据结构选择题高频考点",
-        "key": "soe-data-structures-mcq",
-        "isLeaf": true,
-        "filePath": "bank-tech",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-09",
-        "quickRead": {
-          "text": "在明确计数与唯一性条件后手算遍历、编码、生成树、查找排序与递推复杂度。"
         }
       },
       {
@@ -262,7 +292,7 @@
         }
       },
       {
-        "label": "信息新技术常考点：人工智能、物联网、云计算与大数据",
+        "label": "新技术基础：人工智能、物联网、云计算与大数据",
         "key": "soe-new-it-mcq",
         "isLeaf": true,
         "filePath": "bank-tech",
@@ -274,112 +304,94 @@
         }
       },
       {
-        "label": "数据库备份恢复与安全、操作系统安全、软件交付与维护常考点",
-        "key": "soe-db-os-security-delivery-mcq",
+        "label": "计算机专业综合自测 A 卷",
+        "key": "soe-cs-self-test-a",
         "isLeaf": true,
-        "filePath": "bank-tech",
+        "filePath": "practice",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-09",
+        "quickRead": {
+          "text": "30道高频考点题：九个计算机基础模块25题，金融科技与分布式常识5题，逐题附答案、解析和复习链接。"
+        }
+      },
+      {
+        "label": "计算机专业综合自测 B 卷",
+        "key": "soe-cs-self-test-b",
+        "isLeaf": true,
+        "filePath": "practice",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-09",
+        "quickRead": {
+          "text": "30道高频考点题：九个计算机基础模块25题，金融科技与分布式常识5题，逐题附答案、解析和复习链接。"
+        }
+      }
+    ]
+  },
+  {
+    "label": "通信专业（电网 / 运营商信通岗）",
+    "key": "soe-comm",
+    "children": [
+      {
+        "label": "通信原理：信号、调制、信道与编码",
+        "key": "soe-comm-theory-mcq",
+        "isLeaf": true,
+        "filePath": "comm",
         "heat": 0,
         "currRank": 0,
         "updatedAt": "2026-11-11",
         "quickRead": {
-          "text": "对照国网2027计算机类大纲第14–16、30、44项：备份集与恢复计算、日志重做撤销、RPO/RTO、授权级联回收、Linux特殊权限、四类维护与语义化版本，12道高频考点题。"
+          "text": "对照国网2027通信类大纲第1–9项：抽样定理、香农公式、熵、PCM、调制带宽、复用多址、匹配滤波、码距与同步，12道高频考点题。"
         }
       },
       {
-        "label": "通信类专业知识",
-        "key": "soe-comm",
-        "children": [
-          {
-            "label": "通信理论基础常考点：信号与系统、调制解调、信道与编码",
-            "key": "soe-comm-theory-mcq",
-            "isLeaf": true,
-            "filePath": "comm",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-11",
-            "quickRead": {
-              "text": "对照国网2027通信类大纲第1–9项：抽样定理、香农公式、熵、PCM、调制带宽、复用多址、匹配滤波、码距与同步，12道高频考点题。"
-            }
-          },
-          {
-            "label": "光纤通信常考点：光纤特性、传输体制与接入技术",
-            "key": "soe-optical-comm-mcq",
-            "isLeaf": true,
-            "filePath": "comm",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-11",
-            "quickRead": {
-              "text": "对照国网2027通信类大纲第10–16项：低损耗窗口、色散、功率预算、SDH/OTN/PTN、PON分光损耗、OTDR测距、OPGW与ADSS，12道高频考点题。"
-            }
-          },
-          {
-            "label": "数据通信网常考点：交换技术、网络协议、设备与组网配置",
-            "key": "soe-data-comm-network-mcq",
-            "isLeaf": true,
-            "filePath": "comm",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-11",
-            "quickRead": {
-              "text": "对照国网2027通信类大纲第17–22项：交换时延计算、软交换、VLAN与STP、OSPF开销、MPLS、WLAN、VRRP与链路聚合、802.1X鉴权，12道高频考点题。"
-            }
-          },
-          {
-            "label": "移动通信及其他业务系统常考点：5G/6G、卫星、会议系统与电力专网",
-            "key": "soe-mobile-comm-mcq",
-            "isLeaf": true,
-            "filePath": "comm",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-11",
-            "quickRead": {
-              "text": "对照国网2027通信类大纲第23–32项：频率复用、多普勒与路径损耗、5G参数集与切片、卫星时延、H.323与SIP、230MHz专网与电力线载波，12道高频考点题。"
-            }
-          },
-          {
-            "label": "通信类专业综合自测卷",
-            "key": "soe-comm-self-test",
-            "isLeaf": true,
-            "filePath": "practice",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-11",
-            "quickRead": {
-              "text": "30道高频考点题：通信理论基础9题、光纤通信7题、数据通信网6题、移动通信及其他业务系统8题，逐题附答案、解析和对应文章，可整卷模考。"
-            }
-          }
-        ]
+        "label": "光纤通信：光纤特性、传输体制与光接入",
+        "key": "soe-optical-comm-mcq",
+        "isLeaf": true,
+        "filePath": "comm",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-11",
+        "quickRead": {
+          "text": "对照国网2027通信类大纲第10–16项：低损耗窗口、色散、功率预算、SDH/OTN/PTN、PON分光损耗、OTDR测距、OPGW与ADSS，12道高频考点题。"
+        }
       },
       {
-        "label": "计算机专业综合练习",
-        "key": "soe-cs-practice",
-        "children": [
-          {
-            "label": "计算机专业综合自测 A 卷",
-            "key": "soe-cs-self-test-a",
-            "isLeaf": true,
-            "filePath": "practice",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-09",
-            "quickRead": {
-              "text": "30道高频考点题：九个计算机基础模块25题，金融科技与分布式常识5题，逐题附答案、解析和复习链接。"
-            }
-          },
-          {
-            "label": "计算机专业综合自测 B 卷",
-            "key": "soe-cs-self-test-b",
-            "isLeaf": true,
-            "filePath": "practice",
-            "heat": 0,
-            "currRank": 0,
-            "updatedAt": "2026-11-09",
-            "quickRead": {
-              "text": "30道高频考点题：九个计算机基础模块25题，金融科技与分布式常识5题，逐题附答案、解析和复习链接。"
-            }
-          }
-        ]
+        "label": "数据通信网：交换、VLAN、路由协议与组网可靠性",
+        "key": "soe-data-comm-network-mcq",
+        "isLeaf": true,
+        "filePath": "comm",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-11",
+        "quickRead": {
+          "text": "对照国网2027通信类大纲第17–22项：交换时延计算、软交换、VLAN与STP、OSPF开销、MPLS、WLAN、VRRP与链路聚合、802.1X鉴权，12道高频考点题。"
+        }
+      },
+      {
+        "label": "移动通信：蜂窝网络、5G、卫星通信与电力无线专网",
+        "key": "soe-mobile-comm-mcq",
+        "isLeaf": true,
+        "filePath": "comm",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-11",
+        "quickRead": {
+          "text": "对照国网2027通信类大纲第23–32项：频率复用、多普勒与路径损耗、5G参数集与切片、卫星时延、H.323与SIP、230MHz专网与电力线载波，12道高频考点题。"
+        }
+      },
+      {
+        "label": "通信类专业综合自测卷",
+        "key": "soe-comm-self-test",
+        "isLeaf": true,
+        "filePath": "practice",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-11",
+        "quickRead": {
+          "text": "30道高频考点题：通信理论基础9题、光纤通信7题、数据通信网6题、移动通信及其他业务系统8题，逐题附答案、解析和对应文章，可整卷模考。"
+        }
       }
     ]
   }

@@ -30,117 +30,9 @@
     ]
   },
   {
-    "label": "国考冲刺速查",
-    "key": "civil-sprint",
+    "label": "言语理解",
+    "key": "civil-group-verbal",
     "children": [
-      {
-        "label": "资料分析公式总表：基期、现期、增长、比重、平均数、倍数",
-        "key": "civil-sprint-data-formulas",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-10",
-        "quickRead": {
-          "text": "五个量、三个比的公式和题干信号，单独讲清「百分点」和「百分比」，配五道高频考点题。"
-        }
-      },
-      {
-        "label": "资料分析：比重与两期比重、两期平均数",
-        "key": "civil-sprint-data-proportion",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-10",
-        "quickRead": {
-          "text": "两期比重升降只看两个增长率谁大，变化值一定小于两个增长率之差；两期平均数用同一套思路。"
-        }
-      },
-      {
-        "label": "资料分析速算：截位直除、特征数字、同位比较、错位加减",
-        "key": "civil-sprint-data-speed",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-10",
-        "quickRead": {
-          "text": "先看选项定精度，再用四种方法把除法算到够用即可，例题全部用 2025 年统计公报数据。"
-        }
-      },
-      {
-        "label": "图形推理：看到一组图先看什么",
-        "key": "civil-sprint-figure-order",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-10",
-        "quickRead": {
-          "text": "按位置、对称、数量、样式、属性的顺序排查，配位置、对称、黑白三道图形题。"
-        }
-      },
-      {
-        "label": "图形推理：数量规律（面、线、笔画、交点）",
-        "key": "civil-sprint-figure-count",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-10",
-        "quickRead": {
-          "text": "什么时候数面、线、笔画、交点；一笔画看奇点数是不是 0 或 2，配三道图形题。"
-        }
-      },
-      {
-        "label": "图形推理：正方体展开图与相对面",
-        "key": "civil-sprint-figure-cube",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-17",
-        "quickRead": {
-          "text": "一字型隔一个、Z 字型两端找相对面，相对面不能同时看见，11 种展开图的四类，配五道练习题。"
-        }
-      },
-      {
-        "label": "图形推理：旋转、翻转与遍历",
-        "key": "civil-sprint-figure-rotate-flip",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-17",
-        "quickRead": {
-          "text": "分清旋转和翻转靠不对称的小部件，两步变换一步一步做，九宫格遍历分开看形状和个数，配三道图形题。"
-        }
-      },
-      {
-        "label": "图形推理：样式与属性（叠加、黑白运算、曲直、对称轴方向）",
-        "key": "civil-sprint-figure-style-attribute",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-17",
-        "quickRead": {
-          "text": "叠加的四种算法、黑白运算要先找全四种组合，属性看曲直、开闭和对称轴方向，配四道图形题。"
-        }
-      },
-      {
-        "label": "图形推理：分组分类（六图分两组）",
-        "key": "civil-sprint-figure-classify",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-17",
-        "quickRead": {
-          "text": "找能均分成三加三的特征，按面数、笔画、轴对称与中心对称分组，配三道图形题。"
-        }
-      },
       {
         "label": "逻辑填空三步法：找对应、辨侧重、查搭配",
         "key": "civil-sprint-fill-blank",
@@ -190,6 +82,18 @@
         }
       },
       {
+        "label": "言语理解：细节理解与标题填入",
+        "key": "civil-sprint-reading-detail-title",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "细节题选项回原文逐句比对，记住六种设错方式；标题题先定主题再挑表达，配四道高频考点题。"
+        }
+      },
+      {
         "label": "言语理解：语句排序与语句填空",
         "key": "civil-sprint-reading-order-fill",
         "isLeaf": true,
@@ -200,17 +104,95 @@
         "quickRead": {
           "text": "排序题看首句、指代、关联词、重复词四条线索排除选项；填空题按开头、中间、结尾定任务，配四道练习题。"
         }
+      }
+    ]
+  },
+  {
+    "label": "判断推理",
+    "key": "civil-group-reasoning",
+    "children": [
+      {
+        "label": "图形推理：看到一组图先看什么",
+        "key": "civil-sprint-figure-order",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-10",
+        "quickRead": {
+          "text": "按位置、对称、数量、样式、属性的顺序排查，配位置、对称、黑白三道图形题。"
+        }
       },
       {
-        "label": "言语理解：细节理解与标题填入",
-        "key": "civil-sprint-reading-detail-title",
+        "label": "图形推理：数量规律（面、线、笔画、交点）",
+        "key": "civil-sprint-figure-count",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-10",
+        "quickRead": {
+          "text": "什么时候数面、线、笔画、交点；一笔画看奇点数是不是 0 或 2，配三道图形题。"
+        }
+      },
+      {
+        "label": "图形推理：样式与属性（叠加、黑白运算、曲直、对称轴方向）",
+        "key": "civil-sprint-figure-style-attribute",
         "isLeaf": true,
         "filePath": "sprint",
         "heat": 0,
         "currRank": 0,
         "updatedAt": "2026-11-17",
         "quickRead": {
-          "text": "细节题选项回原文逐句比对，记住六种设错方式；标题题先定主题再挑表达，配四道高频考点题。"
+          "text": "叠加的四种算法、黑白运算要先找全四种组合，属性看曲直、开闭和对称轴方向，配四道图形题。"
+        }
+      },
+      {
+        "label": "图形推理：旋转、翻转与遍历",
+        "key": "civil-sprint-figure-rotate-flip",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "分清旋转和翻转靠不对称的小部件，两步变换一步一步做，九宫格遍历分开看形状和个数，配三道图形题。"
+        }
+      },
+      {
+        "label": "图形推理：分组分类（六图分两组）",
+        "key": "civil-sprint-figure-classify",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "找能均分成三加三的特征，按面数、笔画、轴对称与中心对称分组，配三道图形题。"
+        }
+      },
+      {
+        "label": "图形推理：正方体展开图与相对面",
+        "key": "civil-sprint-figure-cube",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "一字型隔一个、Z 字型两端找相对面，相对面不能同时看见，11 种展开图的四类，配五道练习题。"
+        }
+      },
+      {
+        "label": "定义判断与类比推理：拆要素、说关系",
+        "key": "civil-sprint-definition-analogy",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-11",
+        "quickRead": {
+          "text": "定义判断逐条核对要素和限定词，类比推理先用一句话说出关系再代入，配五道高频考点题。"
         }
       },
       {
@@ -226,18 +208,6 @@
         }
       },
       {
-        "label": "判断推理：论证题（削弱、加强、前提）",
-        "key": "civil-sprint-logic-argument",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-17",
-        "quickRead": {
-          "text": "先找论点论据，再按因果、样本、措施三类定最强削弱；前提题取非代入，配五道高频考点题。"
-        }
-      },
-      {
         "label": "判断推理：真假推理与分析推理",
         "key": "civil-sprint-logic-truth-analysis",
         "isLeaf": true,
@@ -247,6 +217,18 @@
         "updatedAt": "2026-11-17",
         "quickRead": {
           "text": "真假推理先找矛盾、再找反对关系；分析推理先用确定信息、再画表，推完必须回代核对，配四道练习题。"
+        }
+      },
+      {
+        "label": "判断推理：论证题（削弱、加强、前提）",
+        "key": "civil-sprint-logic-argument",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "先找论点论据，再按因果、样本、措施三类定最强削弱；前提题取非代入，配五道高频考点题。"
         }
       },
       {
@@ -260,19 +242,13 @@
         "quickRead": {
           "text": "归纳题结论只能比题干小，排除无中生有、范围扩大、程度加深；原因解释找让矛盾双方同时成立的理由，配四道练习题。"
         }
-      },
-      {
-        "label": "定义判断与类比推理：拆要素、说关系",
-        "key": "civil-sprint-definition-analogy",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-11",
-        "quickRead": {
-          "text": "定义判断逐条核对要素和限定词，类比推理先用一句话说出关系再代入，配五道高频考点题。"
-        }
-      },
+      }
+    ]
+  },
+  {
+    "label": "数量关系",
+    "key": "civil-group-math",
+    "children": [
       {
         "label": "数量关系：工程问题和利润问题都用赋值法",
         "key": "civil-sprint-math-work-profit",
@@ -320,7 +296,55 @@
         "quickRead": {
           "text": "先判断顺序有没有影响，再选捆绑、插空或总数减反面；概率题只多一步相除，配五道高频考点题。"
         }
+      }
+    ]
+  },
+  {
+    "label": "资料分析",
+    "key": "civil-group-data",
+    "children": [
+      {
+        "label": "资料分析公式总表：基期、现期、增长、比重、平均数、倍数",
+        "key": "civil-sprint-data-formulas",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-10",
+        "quickRead": {
+          "text": "五个量、三个比的公式和题干信号，单独讲清「百分点」和「百分比」，配五道高频考点题。"
+        }
       },
+      {
+        "label": "资料分析速算：截位直除、特征数字、同位比较、错位加减",
+        "key": "civil-sprint-data-speed",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-10",
+        "quickRead": {
+          "text": "先看选项定精度，再用四种方法把除法算到够用即可，例题全部用 2025 年统计公报数据。"
+        }
+      },
+      {
+        "label": "资料分析：比重与两期比重、两期平均数",
+        "key": "civil-sprint-data-proportion",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-10",
+        "quickRead": {
+          "text": "两期比重升降只看两个增长率谁大，变化值一定小于两个增长率之差；两期平均数用同一套思路。"
+        }
+      }
+    ]
+  },
+  {
+    "label": "常识判断",
+    "key": "civil-group-common",
+    "children": [
       {
         "label": "常识判断：法律必背数字与易错规则",
         "key": "civil-sprint-common-law",
@@ -343,42 +367,6 @@
         "updatedAt": "2026-11-17",
         "quickRead": {
           "text": "刑法第 17 条三档年龄、主刑附加刑、行政处罚种类，拘役与行政拘留、罚金与罚款怎么分，复议 60 日与诉讼 6 个月，配五道练习题。"
-        }
-      },
-      {
-        "label": "常识判断：光学与物态变化",
-        "key": "civil-sprint-common-science",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-12",
-        "quickRead": {
-          "text": "影子、倒影、折射、彩虹各对应什么原理，六种物态变化的方向和吸放热，配五道练习题。"
-        }
-      },
-      {
-        "label": "常识判断：营养素、血液与家里的化学",
-        "key": "civil-sprint-common-bio-chem",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-17",
-        "quickRead": {
-          "text": "缺乏症对应表、血液各成分的功能、光合作用与呼吸作用、除水垢发面防锈的原理，配五道练习题。"
-        }
-      },
-      {
-        "label": "常识判断：地球运动、二十四节气与季风",
-        "key": "civil-sprint-common-geography",
-        "isLeaf": true,
-        "filePath": "sprint",
-        "heat": 0,
-        "currRank": 0,
-        "updatedAt": "2026-11-12",
-        "quickRead": {
-          "text": "自转和公转各自带来的现象，节气顺序口诀，北京时间的含义，我国季风气候特点，配五道练习题。"
         }
       },
       {
@@ -405,6 +393,48 @@
           "text": "第一部诗歌总集和纪传体史书、诗仙诗圣诗佛诗鬼、两幅名画、六个传统节日的日期和习俗，配五道练习题。"
         }
       },
+      {
+        "label": "常识判断：地球运动、二十四节气与季风",
+        "key": "civil-sprint-common-geography",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-12",
+        "quickRead": {
+          "text": "自转和公转各自带来的现象，节气顺序口诀，北京时间的含义，我国季风气候特点，配五道练习题。"
+        }
+      },
+      {
+        "label": "常识判断：光学与物态变化",
+        "key": "civil-sprint-common-science",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-12",
+        "quickRead": {
+          "text": "影子、倒影、折射、彩虹各对应什么原理，六种物态变化的方向和吸放热，配五道练习题。"
+        }
+      },
+      {
+        "label": "常识判断：营养素、血液与家里的化学",
+        "key": "civil-sprint-common-bio-chem",
+        "isLeaf": true,
+        "filePath": "sprint",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-11-17",
+        "quickRead": {
+          "text": "缺乏症对应表、血液各成分的功能、光合作用与呼吸作用、除水垢发面防锈的原理，配五道练习题。"
+        }
+      }
+    ]
+  },
+  {
+    "label": "申论",
+    "key": "civil-group-essay",
+    "children": [
       {
         "label": "申论五类小题答题框架",
         "key": "civil-sprint-essay-five-types",
@@ -452,7 +482,13 @@
         "quickRead": {
           "text": "立意从资料里找、写成判断句，总分总结构和每段四句话骨架，附一份从立意到提纲的完整示例。"
         }
-      },
+      }
+    ]
+  },
+  {
+    "label": "考前冲刺与面试",
+    "key": "civil-group-final",
+    "children": [
       {
         "label": "国考最后两周：时间分配、答题顺序、模考复盘",
         "key": "civil-sprint-final-two-weeks",
