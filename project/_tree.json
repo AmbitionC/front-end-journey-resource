@@ -10,9 +10,9 @@
         "filePath": "general-agent",
         "heat": 0,
         "currRank": 0,
-        "updatedAt": "2026-12-02",
+        "updatedAt": "2026-12-14",
         "quickRead": {
-          "text": "为什么自己写一遍、做成什么样、分哪六件事、做完手里有什么。"
+          "text": "四层全景图、和现成 Agent 工具不一样的四点、分哪八件事、做完手里有什么。"
         }
       },
       {
@@ -22,7 +22,7 @@
         "filePath": "general-agent",
         "heat": 0,
         "currRank": 1,
-        "updatedAt": "2026-11-18",
+        "updatedAt": "2026-12-14",
         "quickRead": {
           "text": "交互层、内核层、能力层、状态层和外部依赖怎么分工，一次任务怎样在部件之间流转。"
         }
@@ -46,7 +46,7 @@
         "filePath": "general-agent",
         "heat": 0,
         "currRank": 3,
-        "updatedAt": "2026-11-18",
+        "updatedAt": "2026-12-14",
         "quickRead": {
           "text": "工具怎样登记和执行，改文件为什么用唯一片段替换，命令执行的四层保护。"
         }
@@ -70,7 +70,7 @@
         "filePath": "general-agent",
         "heat": 0,
         "currRank": 5,
-        "updatedAt": "2026-11-18",
+        "updatedAt": "2026-12-14",
         "quickRead": {
           "text": "窗口里放什么，超限时先截断、再清理旧结果、最后才压缩成摘要。"
         }
@@ -94,7 +94,7 @@
         "filePath": "general-agent",
         "heat": 0,
         "currRank": 7,
-        "updatedAt": "2026-11-18",
+        "updatedAt": "2026-12-14",
         "quickRead": {
           "text": "什么时候该派子任务，任务说明怎么写，嵌套深度和并行数怎么限制。"
         }
@@ -238,7 +238,7 @@
         "filePath": "general-agent",
         "heat": 0,
         "currRank": 19,
-        "updatedAt": "2026-12-02",
+        "updatedAt": "2026-12-14",
         "quickRead": {
           "text": "只改一处的对照实验怎么定义，结论按什么规则下，「看不出差别」时该做什么。"
         }
