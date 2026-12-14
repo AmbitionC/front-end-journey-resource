@@ -160,12 +160,36 @@
         }
       },
       {
+        "label": "做完复盘、攒技能：让它越用越顺手",
+        "key": "ga-reflect",
+        "isLeaf": true,
+        "filePath": "general-agent",
+        "heat": 0,
+        "currRank": 13,
+        "updatedAt": "2026-12-14",
+        "quickRead": {
+          "text": "不顺的任务做完复盘，教训带证据进记忆，能重复的流程出技能草稿；第一版让一条任务变差了，原因和修法都在这。"
+        }
+      },
+      {
+        "label": "摸得到真实系统：终端、代码、浏览器、容器",
+        "key": "ga-system",
+        "isLeaf": true,
+        "filePath": "general-agent",
+        "heat": 0,
+        "currRank": 14,
+        "updatedAt": "2026-12-14",
+        "quickRead": {
+          "text": "持久终端、按符号找代码、能点按钮的浏览器、断网的容器，以及各在一份副本里干活、能改文件的子 Agent。"
+        }
+      },
+      {
         "label": "写一个文件，把它改造成另一个助手",
         "key": "ga-customize",
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 13,
+        "currRank": 15,
         "updatedAt": "2026-12-02",
         "quickRead": {
           "text": "六个扩展点各接到哪里，收工前检查怎么防死循环，代码评审员和故障排查员各改了哪几处。"
@@ -177,7 +201,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 14,
+        "currRank": 16,
         "updatedAt": "2026-11-19",
         "quickRead": {
           "text": "任务集、评分器、多次运行和失败归类，以及怎样把结果写进简历。"
@@ -189,7 +213,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 15,
+        "currRank": 17,
         "updatedAt": "2026-12-02",
         "quickRead": {
           "text": "只改一处的对照实验怎么定义，结论按什么规则下，「看不出差别」时该做什么。"
@@ -201,7 +225,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 16,
+        "currRank": 18,
         "updatedAt": "2026-11-22",
         "quickRead": {
           "text": "需求文档、任务清单和项目说明文件怎么写，按里程碑推进，每一步怎么验收和检查。"
