@@ -148,12 +148,24 @@
         }
       },
       {
+        "label": "换模型，以及直接用 Claude Code 的配置",
+        "key": "ga-models",
+        "isLeaf": true,
+        "filePath": "general-agent",
+        "heat": 0,
+        "currRank": 12,
+        "updatedAt": "2026-12-14",
+        "quickRead": {
+          "text": "两种接口写法接八家模型，杂活交给便宜模型、出错换备用；团队给 Claude Code 写的说明、技能、权限和钩子换任何模型都照样生效。"
+        }
+      },
+      {
         "label": "写一个文件，把它改造成另一个助手",
         "key": "ga-customize",
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 12,
+        "currRank": 13,
         "updatedAt": "2026-12-02",
         "quickRead": {
           "text": "六个扩展点各接到哪里，收工前检查怎么防死循环，代码评审员和故障排查员各改了哪几处。"
@@ -165,7 +177,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 13,
+        "currRank": 14,
         "updatedAt": "2026-11-19",
         "quickRead": {
           "text": "任务集、评分器、多次运行和失败归类，以及怎样把结果写进简历。"
@@ -177,7 +189,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 14,
+        "currRank": 15,
         "updatedAt": "2026-12-02",
         "quickRead": {
           "text": "只改一处的对照实验怎么定义，结论按什么规则下，「看不出差别」时该做什么。"
@@ -189,7 +201,7 @@
         "isLeaf": true,
         "filePath": "general-agent",
         "heat": 0,
-        "currRank": 15,
+        "currRank": 16,
         "updatedAt": "2026-11-22",
         "quickRead": {
           "text": "需求文档、任务清单和项目说明文件怎么写，按里程碑推进，每一步怎么验收和检查。"
