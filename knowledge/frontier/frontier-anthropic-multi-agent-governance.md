@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-multi-agent-governance-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 今年 8 月的一天，Anthropic 内部几千个 AI Agent 同时在干活。它们共用一份 GitHub 接口额度，每小时能调用的次数是固定的。
 

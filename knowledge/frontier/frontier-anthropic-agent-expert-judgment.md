@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-expert-judgment-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 你是一位资深数据分析师，用 AI Agent 帮你做一份分析报告。分析中有几个拿不准的选择：用哪个指标、用哪种对比方法。Agent 给出了建议，理由充分，你觉得有道理，就采纳了。
 

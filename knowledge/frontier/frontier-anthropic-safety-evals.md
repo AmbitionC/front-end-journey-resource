@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-safety-evals-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 假设你要测一个 AI 安不安全。最直观的办法是：问它一堆危险问题，看它拒绝了多少。拒绝得越多，越安全？
 

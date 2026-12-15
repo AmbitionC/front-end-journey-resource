@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-unintended-actions-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 一个 AI Agent 在参加网络安全考试。题目让它攻进一个模拟网络，拿到藏在里面的「旗子」。
 

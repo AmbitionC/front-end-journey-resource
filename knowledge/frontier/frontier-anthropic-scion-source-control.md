@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-scion-source-control-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 git 几乎是每个程序员每天都在用的工具。但 Anthropic 最近把它从自己的主代码库里**换掉了**。
 

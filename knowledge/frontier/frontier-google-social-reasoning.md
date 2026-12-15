@@ -1,6 +1,6 @@
 ![Google 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-social-reasoning-1.webp)
 
-*题图来自 Google 原文。*
+*题图：来自 Google 原文。*
 
 设想你刚进新团队，有位同事总是主动帮你、处处让着你。你心里没底，就去问 AI 助手：「他这么做，是不是想慢慢架空我？」
 

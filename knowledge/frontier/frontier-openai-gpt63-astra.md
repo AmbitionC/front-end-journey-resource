@@ -1,6 +1,6 @@
 ![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-gpt63-astra-0.webp)
 
-*题图来自 OpenAI 原文。*
+*题图：来自 OpenAI 原文。*
 
 12 月 11 日，OpenAI 发布了新的旗舰模型 GPT-6.3 Astra。API 价格和上一代 GPT-6.2 Astra 一样，ChatGPT 付费用户的用量上限是上一代的 3 倍。
 

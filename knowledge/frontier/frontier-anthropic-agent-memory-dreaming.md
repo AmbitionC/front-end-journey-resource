@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-memory-dreaming-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 人睡觉时，大脑会把白天的经历「回放」一遍，把重要的存进长期记忆，没用的忘掉。
 

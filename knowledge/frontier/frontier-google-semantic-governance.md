@@ -1,6 +1,6 @@
 ![Google 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-semantic-governance-0.webp)
 
-*题图来自 Google 原文。*
+*题图：来自 Google 原文。*
 
 2026 年 11 月 20 日，Google 在开发者博客介绍了「语义治理策略」（Semantic governance policies），三天后又发了一篇讲它怎么防「意图劫持」并公布了测试数字。它做的事情一句话就能说清：Agent 每次要调用工具之前，先让另一个模型判断「用户要求过这件事吗」，不是就拦下。本期讲它怎么工作、数字怎么读、它自己写明的边界。
 

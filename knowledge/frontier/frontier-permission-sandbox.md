@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-permission-sandbox-contain-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 本期专题是 Agent 的权限与沙箱。三条都来自厂商自己写的工程文章，讲的是同一件事：让 Agent 少打扰人，同时不闯祸，到底靠什么。
 

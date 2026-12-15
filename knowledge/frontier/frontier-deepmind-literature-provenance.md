@@ -1,6 +1,6 @@
 ![Google DeepMind 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-deepmind-literature-provenance-0.webp)
 
-*题图来自 Google DeepMind 原文。*
+*题图：来自 Google DeepMind 原文。*
 
 假设你是一位林业研究员，想整理一份数据：各地单一树种人工林里，地上部分存了多少碳。
 

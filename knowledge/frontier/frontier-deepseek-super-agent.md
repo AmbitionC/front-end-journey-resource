@@ -1,6 +1,6 @@
 ![DeepSeek 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-deepseek-super-agent-0.webp)
 
-*题图来自 DeepSeek 原文。*
+*题图：来自 DeepSeek 原文。*
 
 2026 年 10 月 31 日，DeepSeek Harness 团队发了一篇长文《Super-agent 设计探索：迈向更自主的 Agent 系统》，并开源了一个配套的研究原型。它讨论的问题很具体：模型已经够强了，为什么一个人还是只能同时带几个 Agent 干活。本期把这篇文章讲清楚，重点是它的架构和它自己承认的边界。
 

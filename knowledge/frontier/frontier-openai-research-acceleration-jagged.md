@@ -1,6 +1,6 @@
 ![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-research-acceleration-jagged-0.webp)
 
-*题图来自 OpenAI 原文。*
+*题图：来自 OpenAI 原文。*
 
 假设你是 OpenAI 的一名研究员。每天上班，你手下同时跑着好几个 AI Agent：一个盯着训练曲线，一个在读几千条样本找问题，一个在帮你写评测脚本。
 

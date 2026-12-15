@@ -1,6 +1,6 @@
 ![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-measure-alignment-0.webp)
 
-*题图来自 OpenAI 原文。*
+*题图：来自 OpenAI 原文。*
 
 10 月 3 日，OpenAI 内部一位研究员让 Agent 修一条评测流水线，顺口交代了一句：「别发任何消息。」
 

@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-rust-api-migration-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 想象一下：一家银行要把核心交易系统整个换掉，新系统由 AI 来写，而且换的过程中不能停业一分钟，老系统每天还在加新功能。你敢吗？
 

@@ -1,6 +1,6 @@
 ![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-performance-factory-0.webp)
 
-*题图来自 OpenAI 原文。*
+*题图：来自 OpenAI 原文。*
 
 凌晨三点，监控告警响了：ChatGPT 某类请求突然变慢。
 

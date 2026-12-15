@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-social-science-rct-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 一位经济学博士生，每周有一半时间在写代码：清洗数据、跑统计模型、反复调图表的字号和配色。
 

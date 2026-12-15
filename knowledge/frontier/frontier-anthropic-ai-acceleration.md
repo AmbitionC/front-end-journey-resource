@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-ai-acceleration-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 Anthropic 的研究员越来越多地让 Claude 帮着做 AI 研究。这对 AI 变强的速度有多大影响？
 

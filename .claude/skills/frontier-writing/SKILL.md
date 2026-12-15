@@ -7,7 +7,7 @@ description: 写或改「前沿速递」文章（knowledge/frontier/）时必须
 
 owner 的要求只有一句：**像公众号里人写的文章，不像 AI 生成的报告。** 下面每条规则都来自 owner 否掉过的稿子。
 
-选题和发布流程见 `docs/frontier-daily-routine.md`，配图用 `aj-diagrams` skill。本 skill 只管「写出来的东西」。
+选题、发布流程和配图见 `docs/frontier-daily-routine.md`（12/14 起：定位是对大厂原文的编译整理、必须写 `sources` 标出处、配图直接用原文题图和图表并注明图源，不再用 aj-diagrams 自绘图当主图）。本 skill 只管「写出来的东西」。
 
 ## 一、标题和副标题（最容易翻车，单独过一遍）
 

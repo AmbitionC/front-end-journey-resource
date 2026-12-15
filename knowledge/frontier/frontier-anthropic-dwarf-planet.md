@@ -1,6 +1,6 @@
 ![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-dwarf-planet-0.webp)
 
-*题图来自 Anthropic 原文。*
+*题图：来自 Anthropic 原文。*
 
 11 月初，多伦多大学的天体物理博士生 Nolan Koblischke 给 Claude 布置了一道难题：去找「第九行星」，找不到的话，就找一颗足够亮、还没人发现过的矮行星。
 
