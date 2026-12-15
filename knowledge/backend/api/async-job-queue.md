@@ -34,6 +34,27 @@ Retry-After: 2
 
 大型输入写对象存储，Job 只保存引用、摘要、所有者和数据分类。提交数据库事务同时写 outbox，发布器把 outbox 送 Broker，避免任务落库后消息丢失。
 
+## 案例：PDF 解析后调用模型，再执行方法
+
+假设需求给定“PDF 解析约十几秒，再调用模型 API，最后执行一个方法”。十几秒只是题设中的解析耗时，不能当成整个任务的响应时间或实际系统的性能数据。先确认 PDF 大小、页数、是否要 OCR、方法的副作用和允许等待时间；下面是一种教学方案，不代表任何候选人的项目实现。
+
+接入层校验文件与权限，把原文件保存为受控引用，持久建立 Job 和待发布通知后，返回 `202`、jobId 与状态地址。[RFC 9110 的 202 语义](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)仅表示已受理，最终结果须另查。Worker 按解析、模型处理、方法执行三个阶段推进，每阶段保存输入版本、产物引用、状态和错误，客户端轮询状态或订阅事件；前端断线不取消已受理任务。
+
+![PDF 异步任务先由接入层校验上传并建立持久 Job，再由 Worker 依次解析、调用模型和校验受控动作，最后执行允许方法并保存终态；客户端凭 jobId 查询任务，副作用请求超时后先查账而不是直接重放](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/async-job-queue-pdf-model-action-v1.dark.png)
+*图：长任务的状态独立于浏览器连接；模型提出动作后，应用仍负责验证和执行。*
+
+| 阶段 | 保存什么 | 失败时如何恢复 |
+| --- | --- | --- |
+| 解析 PDF | 文件摘要、解析器版本、页码和文本产物 | 限制页数、内存与解析时间，坏文件终止；已验证产物可复用 |
+| 模型 API | 输入与提示版本、输出和调用状态 | 对可重试错误设置总预算；文本视为不可信数据，输出必须校验 |
+| 执行方法 | 允许的方法名、已校验参数、操作 ID 和真实结果 | 重新鉴权；重复调度走幂等；结果未知先查询、对账或人工复核 |
+
+若方法由模型选择，应只暴露允许的动作与参数 Schema。模型返回的是调用建议，由应用在验证参数、资源权限和必要确认后执行，不能把输出拼成任意代码或反射调用。若方法本来固定，模型只需给出受校验数据，不必额外增加自主选工具。[官方工具调用说明](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)区分模型生成结构化调用和应用执行 client tool；这里的授权与幂等仍是系统自己的职责，并不要求使用某个模型厂商。
+
+阶段重试必须看副作用边界：解析或模型输出丢失通常可以重新计算，但方法可能已经执行成功、只是响应丢失。[RabbitMQ 确认文档](https://www.rabbitmq.com/docs/confirms)说明未确认交付在断连后可能重投，因此不能把队列 ACK 当成端到端一次效果。使用稳定操作 ID、下游支持的幂等键与可查询结果，持久保存终态后再确认消息；不支持幂等或查询的外部方法，结果不明时进入复核，不能宣称任意重试都安全。
+
+分别观察排队、解析、模型和动作耗时及错误，才能判断慢在哪里。并发受解析资源、模型配额和下游容量共同限制，取消则在阶段安全点生效；已执行的业务动作需要独立补偿合同。验收应覆盖解析失败、模型超时或非法输出、重复投递、执行成功但响应丢失，以及刷新后仍能查询终态。
+
 ## 状态机
 
 稳定状态可以是 queued、running、retrying、succeeded、failed、cancelled 和 expired。状态转移通过版本或条件更新保证单调：
@@ -277,6 +298,7 @@ Worker 从 SLS 消费日志写 MySQL，应该先做哪一步？
 - [阿里国际 AI 应用研发一面：JDK 8、消息可靠性与 RAG](../../../interview/alibaba/ai/alibaba-ai-25.md)
 - [美团本地核心一面：缓存一致性、库存故障与 Agent 记忆](../../../interview/meituan/ai/meituan-ai-4.md)
 - [蚂蚁大模型应用秋招一面：记忆评测、事务日志与消息积压](../../../interview/antfin/ai/antfin-ai-11.md)
+- [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
 - [腾讯混元后台开发二面：推理调度、队列与缓存故障](../../../interview/tencent/ai/tencent-ai-30.md)
 - [字节 Agent：任务取消、Spring 配置与并发执行](../../../interview/bytedance/base/bytedance-base-45.md)
 - [快手效果营销实习一面：意图路由、模型容错与业务校验](../../../interview/kuaishou/ai/kuaishou-ai-18.md)
@@ -290,6 +312,7 @@ Worker 从 SLS 消费日志写 MySQL，应该先做哪一步？
 本次核验于 2026-10-02：AsyncAPI 使用 3.0.0；RabbitMQ 与 SLS 为滚动文档。代码和 HTTP 信封是未在完整服务运行的示意。
 
 - [AsyncAPI Specification 3.0.0](https://www.asyncapi.com/docs/reference/specification/v3.0.0)
+- [Anthropic：Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)（用于区分模型的结构化调用建议与应用执行，PDF 示例并不限定厂商）
 - [RabbitMQ：Reliability Guide](https://www.rabbitmq.com/docs/reliability)
 - [RabbitMQ：Consumer Acknowledgements and Publisher Confirms](https://www.rabbitmq.com/docs/confirms)
 - [RabbitMQ：消息与队列 TTL](https://www.rabbitmq.com/docs/ttl)

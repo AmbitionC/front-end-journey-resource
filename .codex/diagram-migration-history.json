@@ -9205,8 +9205,18 @@
       ],
       "renderer": "aj-diagrams",
       "diagramType": "themed-svg",
-      "batchId": "aj-diagrams-untracked-b1-2026-12-01",
+      "batchId": "daily-content-20261214-b02",
       "replacementAssets": [
+        {
+          "source": "images/diagram-sources/java-dynamic-proxy-intercept-v2.aj.mjs",
+          "sourceSha256": "c07823e26f9a1df5d42eda6a52e712af464c90b2f9ddab89bf06e4ff4f571d61",
+          "darkPng": "images/java-dynamic-proxy-intercept-v2.dark.png",
+          "lightPng": "images/java-dynamic-proxy-intercept-v2.light.png",
+          "darkSha256": "d2b37780687d952f02388a756cea643fed145297e8521da449a677ea654b2e69",
+          "lightSha256": "bd88a54e4da3a888dd43dda72293594aed800242c99b94a086499dd1cba49eb2"
+        }
+      ],
+      "previousReplacementAssets": [
         {
           "source": "images/diagram-sources/java-dynamic-proxy-intercept-v1.aj.mjs",
           "sourceSha256": "a60c1f31c874885f6995d8bde1d457e6631ccf7ead2ae96f25aad755b445fabe",

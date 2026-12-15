@@ -4,8 +4,8 @@
 
 客户端必须拿到代理对象，调用才有机会经过拦截器。若客户端直接持有目标对象，或者目标内部通过 `this` 调用自身方法，典型的 Spring 代理式 AOP 不会因此再经过外部代理。这是调用路径问题，不是添加了注解就自动消失。[Spring 代理机制](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)明确解释了 self-invocation 的边界；织入式 AOP 是另一种机制。
 
-![两种动态代理的调用路径：JDK 代理实现接口，把调用交给 InvocationHandler 再决定是否调目标；CGLIB 生成子类覆写方法，交给拦截器再调父类实现。final 或 private 方法、目标内部 this 自调用、客户端直接持有目标对象都不会经过代理](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-dynamic-proxy-intercept-v1.dark.png)
-*图：两种代理只是生成方式不同，拦截都发生在代理对象上；最下面一排是调用根本没打到代理的情况。*
+![JDK 代理实现指定接口，由 InvocationHandler 处理调用并决定是否委托目标；CGLIB 子类通过覆写插入拦截，不能覆写 final 或 private 方法。目标内部 this 自调用和直接调用目标会绕过 Spring 外部代理。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-dynamic-proxy-intercept-v2.dark.png)
+*图：先区分代理入口和目标对象；底栏左侧仅指 CGLIB 子类覆写限制，另两项是绕过 Spring 外部代理的调用路径。JDK 接口代理仍可委托 final 类或 final 实现方法。*
 
 ## JDK 动态代理为什么围绕接口
 
@@ -46,7 +46,7 @@ Spring 里一个 Bean 的方法内部用 this 调用自己另一个带事务注�
 
 ### 高频考点题 2：JDK 代理的前提
 
-JDK 动态代理为什么要求目标实现接口？
+JDK 动态代理为什么围绕创建时指定的接口工作？
 
 - A. 代理类实现指定接口，调用转给处理器
 - B. 它通过继承目标类、覆写全部方法来插入横切逻辑
@@ -71,6 +71,7 @@ JDK 动态代理为什么要求目标实现接口？
 <!-- interview-source-history:start -->
 - [腾讯云智二面：Spring、Java 内存模型与 IO 多路复用](../../../interview/tencent/ai/tencent-ai-32.md)
 - [阿里云后端与 Agent 二面：领域建模、训练并行与 Java 基础](../../../interview/alibaba/ai/alibaba-ai-28.md)
+- [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

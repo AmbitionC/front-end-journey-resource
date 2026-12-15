@@ -409,14 +409,14 @@
             "isLeaf": true,
             "filePath": "llm/prompt",
             "contentStatus": "published",
-            "heat": 10,
+            "heat": 11,
             "currRank": 5,
-            "updatedAt": "2026-11-04",
+            "updatedAt": "2026-12-14",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "提示把任务、证据和输出要求组织成可测试合同，通常不更新模型参数。先诊断失败并建立提示基线，再按稳定行为缺口、可靠示范与验收结果评估微调；动态事实、工具权限和输出验证分别处理。"
+              "text": "提示把任务、证据和输出要求组织成可测试合同，通常不更新模型参数。先诊断失败并建立提示基线，再按稳定行为缺口、可靠示范与验收结果评估微调；动态事实、工具权限和输出验证分别处理。 全栈提示先给范围、技术栈、接口和验收，缺条件先澄清；再拆前端、后端、联调和测试，估工作量区间与依赖风险。生成方案不能代替真实能力或交期证据。"
             },
-            "interviewCount": 4,
+            "interviewCount": 5,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -895,14 +895,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 49,
+            "heat": 50,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "RAG 分离线和在线两条线：离线解析、切块、Embedding、建索引；在线改写问题、按权限过滤、混合召回、重排、按证据生成并标出处。效果不好就分段查：没召回查切块和召回，召回了答错查重排和生成。"
             },
-            "interviewCount": 43,
+            "interviewCount": 44,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1329,14 +1329,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 41,
+            "heat": 42,
             "currRank": 5,
             "updatedAt": "2026-11-14",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "Skill按需组织任务说明、资源和版本，工具执行仍由运行时校验。MCP解决能力接入，Skill可使用本地或MCP工具，两者可组合；自定义YAML注册表要区分官方格式，发现不等于执行，路径、输入和权限边界也不能被配置绕过。"
             },
-            "interviewCount": 40,
+            "interviewCount": 41,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3472,13 +3472,13 @@
             "isLeaf": true,
             "filePath": "backend/java",
             "contentStatus": "published",
-            "updatedAt": "2026-11-28",
+            "updatedAt": "2026-12-14",
             "quickRead": {
-              "text": "ThreadPoolExecutor 先核心线程、后排队、队列满再扩容，关闭或饱和进入拒绝协议。execute 返回 void，submit 返回 Future；默认 submit 包装任务后仍走 execute，任务失败须检查 Future，关闭和资源回收另有完成边界。"
+              "text": "ThreadPoolExecutor 先核心线程、后排队、队列满再扩容，关闭或饱和进入拒绝协议。execute 返回 void，submit 返回 Future；默认 submit 包装任务后仍走 execute，任务失败须检查 Future，关闭和资源回收另有完成边界。 分片上传先辨认浏览器直传或服务端任务；服务端以有界窗口限制在途分片，收集每项 Future，全部确认成功才合并；取消或超时仍须对账。"
             },
             "interviewBaseHeat": 0,
-            "interviewCount": 14,
-            "heat": 14,
+            "interviewCount": 15,
+            "heat": 15,
             "currRank": 5,
             "interviewCountBasis": "verified-public-posts"
           },
@@ -3577,8 +3577,8 @@
               "text": "ThreadLocal 隔离每线程的变量绑定，不复制对象。OpenJDK 21 在线程持有的 Map 中用弱 key、强 value 保存值；线程池任务必须在 finally 清理，异步切线程需显式传播必要上下文，共享可变对象仍要同步。"
             },
             "interviewBaseHeat": 0,
-            "interviewCount": 5,
-            "heat": 5,
+            "interviewCount": 6,
+            "heat": 6,
             "currRank": 4,
             "interviewCountBasis": "verified-public-posts"
           },
@@ -3587,14 +3587,14 @@
             "key": "spring-container",
             "isLeaf": true,
             "filePath": "backend/java",
-            "updatedAt": "2026-11-15",
+            "updatedAt": "2026-12-14",
             "quickRead": {
-              "text": "BeanFactory 提供 Bean 工厂合同；ApplicationContext 经接口扩展资源、事件、国际化和环境能力。实例创建取决于实现、scope 与 lazy 配置，singleton 是每容器每定义一份，不保证业务线程安全；prototype 清理另有责任。"
+              "text": "BeanFactory 提供 Bean 工厂合同；ApplicationContext 经接口扩展资源、事件、国际化和环境能力。实例创建取决于实现、scope 与 lazy 配置，singleton 是每容器每定义一份，不保证业务线程安全；prototype 清理另有责任。 六作用域是 singleton、prototype、request、session、application、websocket；分别按容器定义、每次获取、请求、HTTP会话、ServletContext、STOMP WebSocket会话复用。"
             },
             "interviewBaseHeat": 0,
-            "interviewCount": 4,
-            "heat": 4,
-            "currRank": 3,
+            "interviewCount": 5,
+            "heat": 5,
+            "currRank": 4,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3700,6 +3700,23 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "Java 动态代理：JDK、CGLIB 与字节码",
+            "key": "java-dynamic-proxy",
+            "isLeaf": true,
+            "filePath": "backend/java",
+            "tags": [
+              "面试知识"
+            ],
+            "updatedAt": "2026-12-14",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "JDK代理实现接口并转发给InvocationHandler；CGLIB生成子类并拦截可覆写方法，final和自调用边界决定增强是否生效。"
+            },
+            "interviewCount": 3,
+            "heat": 3,
+            "currRank": 3
+          },
+          {
             "label": "Spring 外部配置：优先级、刷新与版本对账",
             "key": "spring-external-config",
             "isLeaf": true,
@@ -3713,23 +3730,6 @@
             "heat": 2,
             "currRank": 2,
             "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "Java 动态代理：JDK、CGLIB 与字节码",
-            "key": "java-dynamic-proxy",
-            "isLeaf": true,
-            "filePath": "backend/java",
-            "tags": [
-              "面试知识"
-            ],
-            "updatedAt": "2026-11-12",
-            "interviewBaseHeat": 0,
-            "quickRead": {
-              "text": "JDK代理实现接口并转发给InvocationHandler；CGLIB生成子类并拦截可覆写方法，final和自调用边界决定增强是否生效。"
-            },
-            "interviewCount": 2,
-            "heat": 2,
-            "currRank": 2
           },
           {
             "key": "go-gmp-scheduling",
@@ -3919,14 +3919,14 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 26,
+            "heat": 27,
             "currRank": 5,
-            "updatedAt": "2026-11-16",
+            "updatedAt": "2026-12-14",
             "interviewBaseHeat": 1,
             "quickRead": {
-              "text": "先确认延迟范围、到期误差、任务存续量、故障丢失容忍度与取消语义，再设计任务记录、到期索引和有界调度。提交率不等于到期执行率；多实例通过条件状态更新获取执行权，副作用还需幂等和可查询结果。 取消与开始执行须竞争同一权威状态：尚未开始时，以条件更新把任务转为已取消；运行中则记录取消请求并在安全点协作停止。只删除时间索引不能证明 Worker 没拿到任务，已经发生的副作用也不能被取消请求抹去。"
+              "text": "先确认延迟范围、到期误差、任务存续量、故障丢失容忍度与取消语义，再设计任务记录、到期索引和有界调度。提交率不等于到期执行率；多实例通过条件状态更新获取执行权，副作用还需幂等和可查询结果。 取消与开始执行须竞争同一权威状态：尚未开始时，以条件更新把任务转为已取消；运行中则记录取消请求并在安全点协作停止。只删除时间索引不能证明 Worker 没拿到任务，已经发生的副作用也不能被取消请求抹去。 PDF→模型→方法可建模为持久 Job：202 返回状态地址，阶段产物可恢复；模型输出经 Schema、白名单与授权后执行。副作用结果未知先查询对账，不盲目重试。"
             },
-            "interviewCount": 25,
+            "interviewCount": 26,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3935,11 +3935,11 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 12,
+            "heat": 13,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
-            "interviewCount": 6,
+            "interviewCount": 7,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "WebSocket 提供双向消息通信；HTTP/1.1可用Upgrade建立，HTTP/2可用扩展CONNECT。适合持续双向交互，SSE更贴近单向文本事件。连接建立不代表消息已获授权或业务已完成，应用仍须处理鉴权、背压、心跳、重连游标与事件重放。"
@@ -3967,14 +3967,14 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 9,
+            "heat": 10,
             "currRank": 5,
-            "updatedAt": "2026-10-29",
+            "updatedAt": "2026-12-14",
             "interviewBaseHeat": 6,
-            "interviewCount": 3,
+            "interviewCount": 4,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
-              "text": "大文件上传不应让应用服务器先完整接收再转发对象存储。更可扩展的方式是：应用创建受限上传会话和 PENDING 元数据，客户端使用短时预签名直接上传各 part，对象存储记录校验信息，客户端提交完成请求后，应用验证完整性与内容，最后才把文件标记 READY。"
+              "text": "大文件上传不应让应用服务器先完整接收再转发对象存储。更可扩展的方式是：应用创建受限上传会话和 PENDING 元数据，客户端使用短时预签名直接上传各 part，对象存储记录校验信息，客户端提交完成请求后，应用验证完整性与内容，最后才把文件标记 READY。 OSS 分片先取得 UploadId，再编号上传并合并；断点续传还要保存文件身份与 checkpoint。Java 与浏览器 SDK 恢复接口不同，不能套用 S3 参数，也不能把字节上传完成等同业务 READY。"
             }
           },
           {
@@ -5405,14 +5405,14 @@
             "isLeaf": true,
             "filePath": "data-structure/algorithm",
             "contentStatus": "published",
-            "heat": 26,
+            "heat": 27,
             "currRank": 5,
             "updatedAt": "2026-11-15",
             "interviewBaseHeat": 10,
             "quickRead": {
               "text": "哈希表通过哈希定位桶，再用相等性和冲突处理确定映射。Java 实现须注明版本：JDK 8 的 HashMap 结合链表、条件树化和扩容桶拆分；OpenJDK 25 的并发容器另有 CAS、桶级协调和协助扩容，容器安全不等于复合业务原子。"
             },
-            "interviewCount": 16,
+            "interviewCount": 17,
             "interviewCountBasis": "verified-public-posts"
           },
           {
