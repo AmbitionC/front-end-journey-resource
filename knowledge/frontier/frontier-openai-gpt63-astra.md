@@ -1,3 +1,7 @@
+![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-gpt63-astra-0.webp)
+
+*题图来自 OpenAI 原文。*
+
 12 月 11 日，OpenAI 发布了新的旗舰模型 GPT-6.3 Astra。API 价格和上一代 GPT-6.2 Astra 一样，ChatGPT 付费用户的用量上限是上一代的 3 倍。
 
 发布文章很长，大部分在讲跑分。下面只挑和做 Agent、大模型应用有关的部分。
@@ -36,10 +40,6 @@ OpenAI 在两个内部最难的评测上做了对比：
 以前 OpenAI 的模型处理录音和视频，要先借助工具：把语音转成文字，从视频里抽出几张图，再交给模型。
 
 这样做会丢东西。转写稿里没有语气，也没有背景里的声音；几张截图里，看不出两帧之间的细小动作。
-
-![以前的模型处理录音和视频，要先靠工具把声音转成文字、从视频里抽出几张图，语气、背景音和细微的动作就丢了。GPT-6.3 Astra 直接把声音当成 token 来读，视频的多帧合在一起编码，比一帧一帧处理省 token；遇到没看清的地方，还能自己决定回头用更高帧率重看几秒，或者再听一遍。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-gpt63-astra-media-v1.dark.png)
-
-*图 2：以前先转写、抽帧，现在直接读声音和视频。*
 
 GPT-6.3 Astra 把声音直接当成 token 读，和读文字、图片一样，所以能听出说话人语气的变化。
 

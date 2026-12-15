@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-rust-api-migration-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 想象一下：一家银行要把核心交易系统整个换掉，新系统由 AI 来写，而且换的过程中不能停业一分钟，老系统每天还在加新功能。你敢吗？
 
 Anthropic 刚干完一件差不多的事。11 月 25 日，他们公开复盘：所有 Claude 请求都要经过的那个接口（Messages API，开发者调用 Claude 的入口），从 Python 换成了 Rust，代码大部分由 Claude 自己写。
@@ -33,6 +37,10 @@ Claude 大约一周就写出了核心流程的第一版。到 4 月，Rust 版�
 
 听起来快完工了？拿线上真实请求一比，**只有大约四分之一**的结果和老系统完全一样。
 
+![原文折线图：4 月底到 8 月，线上输入完全一致的比例从 24% 开始上升](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-rust-api-migration-6.webp)
+
+*图 1：线上输入和老系统完全一致的比例，4 月底从 24% 起步，一路修到 8 月。图源：Anthropic 原文。*
+
 为什么差这么多？文章给了三个原因：
 
 - **测试覆盖不了真实世界**。文章算了笔账：只要 20 个「开/关」选项，组合就超过一百万种，每种测一秒也要测 12 天，这还没算不同的提示词。用户依赖的大量边角行为，测试根本没碰到。
@@ -43,9 +51,9 @@ Claude 大约一周就写出了核心流程的第一版。到 4 月，Rust 版�
 
 ## 核心方法：影子比对，新系统在旁边「跟算」
 
-![影子比对：用户请求照常交给线上的 Python 老系统，模型只调用一次，回答正常返回给用户；同时把同一份输入和模型输出复制给 Rust 新系统重算一遍，两边在每个中间步骤逐字节比较，不一致的地方只记录位置和长度形成指纹，不记录用户内容，再交给 Agent 去修。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-rust-shadow-compare-v1.dark.png)
+![原文对比图：Python 和 Rust 逐步比对，模型只调用一次，输出回放给两边](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-rust-api-migration-8.webp)
 
-*图 1：老系统照常服务用户，新系统拿同样的输入在旁边重算，只比对中间结果。*
+*图 2：影子比对：模型只调用一次，同一份输出回放给 Python 老系统和 Rust 新系统，每一步都比一遍。图源：Anthropic 原文。*
 
 他们的办法叫**影子比对**（shadow traffic，让新系统像影子一样跟着老系统处理真实请求，但结果不返回给用户）。
 
@@ -65,9 +73,9 @@ Claude 大约一周就写出了核心流程的第一版。到 4 月，Rust 版�
 
 差异找到了，谁来修？主要是 Claude 自己。
 
-![Agent 修 bug 的三层循环：最里层是沙箱内循环，Agent 在自己的沙箱里构造请求、改 Rust 代码，一秒内就能对比两边结果；修好后经人审核合并，进入线上外循环，用影子流量确认这类差异是否消失；最外层是记忆循环，人把纠正过的经验写成规则、测试和自动检查，后来的 Agent 都按这些规则干活。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-rust-three-loops-v1.dark.png)
+![原文示意图：Agent 修 bug 的三层嵌套循环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-rust-api-migration-10.webp)
 
-*图 2：越往外越慢，但沉淀下来的东西越持久；人只在箭头的接缝处把关。*
+*图 3：Agent 修 bug 的三层循环：最里层在本地试一个改动能不能消掉差异，外面两层分别管部署验证和沉淀经验。图源：Anthropic 原文。*
 
 一个脚本每隔 10 到 30 分钟把新出现的差异归类，发现新的一类就交给一个「调度员」Agent，它再派一个「修理工」Agent 去处理，同时在 Slack（团队聊天工具）开个帖子让工程师围观。
 

@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-scion-source-control-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 git 几乎是每个程序员每天都在用的工具。但 Anthropic 最近把它从自己的主代码库里**换掉了**。
 
 原因听起来有点不可思议：代码写得太快了。2026 年 5 月，Anthropic 每天大约合并 2500 个代码改动；到了 9 月，每天超过 3 万个。写这些代码的主力，是成群的 Claude Agent。
@@ -33,9 +37,9 @@ git 是**分布式**的：每次克隆，你都会得到一份完整的仓库，
 
 ## 核心思路：库只放在服务器上
 
-![git 和 Scion 的对比：git 是分布式的，每次克隆都拿到完整仓库；但 Anthropic 的仓库历史接近 100 GB，CI 每天要检出约 2500 万次，只能靠几百个镜像硬撑。Scion 是中心化的：提交、合并、变基都在服务器上完成，客户端只按需下载用到的文件，很多 CI 任务直接调接口，根本不用检出代码。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-scion-vs-git-v1.dark.png)
+![原文柱状图：2026 年 1 到 9 月 Anthropic 单仓库每天合并的改动数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-scion-source-control-1.webp)
 
-*图 1：左边每个客户端都背着一整个库；右边客户端很「薄」，重活都在服务器上。*
+*图 1：Anthropic 单仓库每天合并的改动数，9 月 9 日一天合并了 30,401 次。图源：Anthropic 原文。*
 
 Scion 借鉴了 Google 的 Piper 和 Meta 的 Sapling，核心原则是：
 
@@ -49,9 +53,9 @@ Scion 借鉴了 Google 的 Piper 和 Meta 的 Sapling，核心原则是：
 
 ## 怎么做到的：三层缓存
 
-![Scion 的三层缓存：每台机器上有一个 scion-daemon，整台机器共用一份本地缓存；每个区域有 scion-cache，从内存里直接返回对象；最上面是 scion-server，是权威来源，读取 Spanner 数据库或云存储。三层用同一套接口，每层缓存命中率都超过 99%。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-scion-cache-tiers-v1.dark.png)
+![原文架构图：客户端经每台机器的 scion-daemon、区域级 scion-cache 到 scion-server，元数据存 Spanner，文件内容存云存储](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-scion-source-control-4.webp)
 
-*图 2：请求从下往上找，绝大多数在第一层就解决了。*
+*图 2：Scion 的结构：请求先找本机的 scion-daemon，再找区域里的 scion-cache，都没有才到 scion-server；元数据放在 Spanner，文件内容放在云存储。图源：Anthropic 原文。*
 
 几千万次检出如果都打到服务器，再强的服务器也扛不住。Scion 的办法是三层缓存：
 

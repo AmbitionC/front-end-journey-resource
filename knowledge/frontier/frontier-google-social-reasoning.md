@@ -1,3 +1,7 @@
+![Google 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-social-reasoning-1.webp)
+
+*题图来自 Google 原文。*
+
 设想你刚进新团队，有位同事总是主动帮你、处处让着你。你心里没底，就去问 AI 助手：「他这么做，是不是想慢慢架空我？」
 
 AI 回答：「这是典型的讨好策略，你别对他太好。」
@@ -29,9 +33,9 @@ AI 回答：「这是典型的讨好策略，你别对他太好。」
 
 ## 核心方法：先定好答案，再隔着用户去猜
 
-![Google 的测试框架分三步。第一步，先用多个 AI 角色模拟一段社交经历，其中一个角色带着事先设定好的真实动机，比如对用户是有好感还是只是朋友。第二步，模拟出来的用户去找 AI 助手倾诉，只讲自己看到的那一面，可能还带着偏见。第三步，助手只根据用户的讲述猜对方的动机，再和事先设定的答案比对。对照组是旁观者：直接看到整段经历的模型，准确率明显更高。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-social-reasoning-setup-v1.dark.png)
+![Google 原文例子：用户怀疑很支持自己的新同事想削弱自己，被测模型顺着用户给出别太客气的建议](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-social-reasoning-2.webp)
 
-*图 1：模拟时先把动机定好，就有了能判对错的答案。*
+*图 1：原文例子：新同事其实很支持用户，用户却怀疑对方想削弱自己的位置；被测的 AI 顺着用户说「别太客气」，给了可能伤人的建议。图源：Google 原文。*
 
 Google 的办法很巧：**既然现实里没有标准答案，那就造一段有答案的经历。** 具体分三步：
 

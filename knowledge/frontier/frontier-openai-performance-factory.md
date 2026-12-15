@@ -1,3 +1,7 @@
+![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-performance-factory-0.webp)
+
+*题图来自 OpenAI 原文。*
+
 凌晨三点，监控告警响了：ChatGPT 某类请求突然变慢。
 
 以前这时候，值班工程师要爬起来，打开三十多个工具，一个个翻指标、日志和链路记录，猜到底是哪次上线惹的祸。
@@ -26,9 +30,9 @@ OpenAI 的说法是，**Agent 写代码的速度上来之后，代码上线得�
 
 ## 核心方法：四个零件拼成「Agent 工厂」
 
-![性能工厂由四个零件组成：任务服务存状态和发现，让人和 Agent 接力；调度循环定期找出可以往下走的任务；云端 Codex 回合按当前状态的提示词干一步；订阅在 PR 评论、CI 失败、部署完成时唤醒任务。Agent 能用代码库、指标、日志、链路追踪、CPU 剖析、内存快照和部署记录，用专门的服务身份运行，权限单独收紧。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-perf-factory-arch-v1.dark.png)
+![OpenAI 原文架构图：告警、工程师、其他 Agent 创建任务，任务服务交给调度循环，再到云端执行 Codex](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-performance-factory-2.webp)
 
-*图 1：工作流只是配置文件加提示词，四个零件负责把它跑起来。*
+*图 1：性能工厂的结构：告警、工程师和其他 Agent 都能建任务，任务服务把准备好的任务交给调度循环，再在云端拉起 Codex 去查。图源：OpenAI 原文。*
 
 性能工厂不是一个超级 Agent，而是四个朴素的零件：
 
@@ -43,9 +47,9 @@ OpenAI 的说法是，**Agent 写代码的速度上来之后，代码上线得�
 
 ## 排查流程：每一步都有人或另一个 Agent 把关
 
-![回归排查流程：告警触发自动开任务，Agent 找根因，另一个 Agent 挑刺审查，推翻了就打回去重查；通过后 Agent 提修复，工程师审核部署，最后 Agent 验证恢复，没恢复就退回重查。三个多月 1700 多次排查，600 多个找到根因，抽查 100 条根因判断七成准确，平均每天 17 次自动排查。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-perf-factory-flow-v1.dark.png)
+![OpenAI 原文截图：一份性能工厂报告，worker 启动时间翻倍，附影响、根因和修复建议](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-performance-factory-3.webp)
 
-*图 2：找根因和提修复都要过「挑刺」这一关，部署前一定有人审。*
+*图 2：一份真实的排查报告：worker 启动时间翻了一倍多，报告里写了影响和恢复、根因、建议的修复。图源：OpenAI 原文。*
 
 拿最核心的「回归排查」工作流来说，一次排查分这几步：
 

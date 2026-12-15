@@ -1,3 +1,7 @@
+![MCP 官方博客 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-mcp-turns-two-0.webp)
+
+*题图来自 MCP 官方博客 原文。*
+
 每期挑 3 条会改变面试答案的行业动态，每条都回到原文核对，告诉你它和以前的做法差在哪、面试里怎么说。本期覆盖 2026 年 11 月上中旬。
 
 > **本期 30 秒版**

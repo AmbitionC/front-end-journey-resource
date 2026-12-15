@@ -5,9 +5,9 @@
 > 2. Skill 多了，怎么选对成了新问题：Skill Adapter 论文测到，Skill 池从 50 个涨到 1000 个时，对比方法的成功率从约 87% 掉到约 60%。
 > 3. Skill 还可以反过来当训练材料：Skill2Env 从 Skill 自动生成 2963 个可执行任务，用来训练模型。
 
-![多 Agent 与 Skill：风向在往回收。收回子 Agent（Anthropic 的建议）：多个企业部署对比：带 Skill 的单 Agent 质量常更好，成本和延迟也往往更低；Skill Adapter（Skill 多了选不准）：Skill 池从 50 个涨到 1000 个，对比方法的成功率从约 87% 掉到约 60%；Skill2Env（Skill 当训练材料）：从 Skill 自动生成可执行的任务，再用这些任务来训练模型。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-multi-agent-overview-v1.dark.png)
+![Claude 原文动图：五层的多 Agent 编排，对比一个模型加四五个工具的单循环](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-multi-agent-skill-0.webp)
 
-*图 1：风向从「多拆子 Agent」回到「单 Agent 加 Skill」。*
+*图 1：左边是常见的五层多 Agent 编排，右边是 Claude 团队更推荐的做法：一个提示词、四五个工具，一个循环跑到底。图源：Claude 原文。*
 
 ## 1. Anthropic：什么时候该把子 Agent 收回主循环
 

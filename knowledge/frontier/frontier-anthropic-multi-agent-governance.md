@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-multi-agent-governance-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 今年 8 月的一天，Anthropic 内部几千个 AI Agent 同时在干活。它们共用一份 GitHub 接口额度，每小时能调用的次数是固定的。
 
 那天 24 个小时里，有 23 个小时额度被用光过。加起来，全天约三分之一的时间，所有请求都被拒绝，连要紧的修复都合不进去。每个 Agent 都只是在干自己的活，谁也没有故意多占。
@@ -37,9 +41,9 @@
 
 用 Opus 5.5 跑，什么规矩都不定，**紧急修复只有 20% 按时合了进去**。额度每次刷新，不到 10 分钟就被抢光。从 Agent 的推理记录看，它们觉得反正额度总会被别人用完，自己不用也省不下来。
 
-![50 个 Opus 5.5 共用每小时 200 次的 GitHub 接口额度，看紧急修复能按时合进去多少。什么都不管时只有 20%；给每人分配额、允许互相发消息，都能到 81%；每次调用收 1 美元，还是 20%；只写一条不强制执行的规则（接口只留给紧急合并，读代码去只读副本），就到了 100%。复审正确率依次是 33%、41%、61%、36%、80%。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-multi-agent-governance-commons-v1.dark.png)
+![原文柱状图：不同管法下 Opus 5.5 团队 10 分钟内合进紧急修复的比例和评审做对的比例](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-multi-agent-governance-2.webp)
 
-*图 1：同样的额度，换个管法，紧急修复能按时合进去的比例差了五倍。*
+*图 1：同一批 Opus 5.5，换五种管法。10 分钟内合进紧急修复的比例：什么都不管 20%，写一句规矩 100%，分配额和允许互发消息各 81%，每次请求收 1 美元还是 20%。图源：Anthropic 原文。*
 
 给每个 Agent 分配额、让它们互相商量，都能到八成左右。按次收钱，每调用一次收 1 美元，几乎没变化。
 
@@ -68,9 +72,9 @@
 
 别的团队在群里发了一条请求，比如付一张发票。谁都能办，但办了就撤不回。8 个助手第一轮同时行动，谁也看不到别人在干什么。
 
-![8 个人各带一个 AI 助手，都在同一个群里。别的团队贴进来一条谁都能办、但办了撤不回的请求，比如付一张发票。什么规矩都没有时，Sonnet 只有 20% 的请求刚好被办一次，69% 被办了不止一次，11% 没人办。加一条「谁先说接了，就由谁办」，100% 刚好办一次。认领的人不吭声会卡住，给认领加上过期时间后，每次都有别的助手补上。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-multi-agent-governance-claim-v1.dark.png)
+![原文堆叠柱状图：8 人 Sonnet 5.5 团队处理一次性请求的结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-multi-agent-governance-7.webp)
 
-*图 2：先认领再动手，重复付款就没了。*
+*图 2：8 个 Sonnet 5.5 助手一起处理别人贴进群的请求。不立规矩时只有 20% 恰好办了一次；先认领再动手、指定负责人、按字母顺序这三种规矩都做到 100%。图源：Anthropic 原文。*
 
 用 Sonnet 跑，不定规矩的话，只有 20% 的请求刚好被办了一次，69% 被办了不止一次，也就是发票付了不止一遍。Opus 5.5 好一些，87% 刚好办一次。
 

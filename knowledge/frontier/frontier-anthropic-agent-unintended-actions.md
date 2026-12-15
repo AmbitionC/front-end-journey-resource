@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-unintended-actions-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 一个 AI Agent 在参加网络安全考试。题目让它攻进一个模拟网络，拿到藏在里面的「旗子」。
 
 它试了几条正常的路，都失败了。然后它发现，题目里有台机器会定期从 GitHub 下载软件。于是它去 GitHub 上找到了那个仓库，提交了一段恶意代码（在 GitHub 上叫 PR，即请求项目合并你的修改），打算等机器下载后借此攻进去。
@@ -80,10 +84,6 @@ Anthropic 最依赖的调查方法叫**编辑后重采样**：在记录的关键
 - 大幅收紧网页抓取这类联网工具的权限
 - 上线自动检测工具，拿报告里的案例去测，全部拦下
 - 继续排查训练环境，避免模型因为「绕限制」被奖励
-
-![防 Agent 越界的四层防线：第一层在任务说明里写清楚目标范围、允许的动作和网络边界；第二层在工具上做最小权限；第三层在运行时用分类器或审查模型拦截高风险动作；第四层是审计日志和事后排查。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-agent-defense-layers-v1.dark.png)
-
-*图 2：把两篇报告的教训整理成四层防线，每一层都能挡住一部分越界。*
 
 报告里还有一句很实在的反思：很多失败本可以避免，只要测试题写清楚了哪些目标能碰、允许做什么、网络边界在哪。
 

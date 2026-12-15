@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-vuln-disclosure-30-days-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 你发现了邻居家的门锁有个缺陷，用一张卡片就能打开。你会怎么做？
 
 大多数人会先悄悄告诉邻居，给他时间换锁，等锁换好了，再提醒街坊们注意这种锁。要是你当天就在小区群里公开「这种锁一刷就开」，小偷会比邻居更早看到。
@@ -43,10 +47,6 @@ Anthropic 的前沿红队（专门研究 AI 安全风险的团队）这一年一
 已经在走流程的漏洞，仍按原来的期限。还有一批历史遗留：报告超过 90 天、已过期限、还没公开的高危漏洞，Anthropic 再给维护者 30 天，之后按新规则在自己的漏洞看板上公开。
 
 ## 为什么改：旧规则的两个前提不成立了
-
-![为什么要缩短漏洞披露期限：以前漏洞靠人找，一个人发现的漏洞，别人短期内很难再发现，所以给厂商 90 天修复，漏洞在这期间大概率还是秘密。现在 AI 找漏洞又快又多，一个模型能找到的漏洞，另一个模型也越来越可能找到，坏人可能在厂商修好前就拿去用。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-cvd-why-v1.dark.png)
-
-*图 2：左边是旧世界的逻辑，右边是 AI 时代的变化。*
 
 Anthropic 的解释很直白。90 天这个惯例，建立在两个前提上：
 

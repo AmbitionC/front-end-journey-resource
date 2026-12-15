@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-memory-dreaming-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 人睡觉时，大脑会把白天的经历「回放」一遍，把重要的存进长期记忆，没用的忘掉。
 
 Anthropic 给 AI Agent 也设计了一个类似的过程，名字就叫**做梦**（dreaming）：在 Agent 干完活之后，另起一个后台任务，回头翻看它干活的完整记录，把笔记里记错的改掉、零散的整理成手册、最重要的几条放到每次开工都能看到的地方。
@@ -29,9 +33,9 @@ Anthropic 给 AI Agent 也设计了一个类似的过程，名字就叫**做梦*
 
 ## 核心框架：记忆分四层，「做梦」负责整理
 
-![Agent 记忆的四层结构：最底层是完整的原始会话记录，像监控录像；往上是 Agent 在会话中随手写的笔记，像便利贴；再往上是整理好的 Wiki，像部门手册；最顶层是每次开局自动加载的一小段内容，像贴在显示器上的备忘。右侧的「做梦」是会话之外的离线整理过程，拿原始记录去核对笔记、把笔记整理成 Wiki、决定哪些提到顶层。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-memory-layers-dreaming-v1.dark.png)
+![原文示意图：一次会话到下一次会话之间的记忆分层，自下而上是原始记录、笔记等](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-memory-dreaming-1.webp)
 
-*图 1：从下往上越来越精炼；「做梦」从最底层读原始记录，再写回上面三层。*
+*图 1：记忆分层：从下往上是完整的会话记录、随手记的笔记，再到整理过的知识和每次都加载的一小段。图源：Anthropic 原文。*
 
 用一个新员工来类比这四层：
 
@@ -61,9 +65,9 @@ Anthropic 给 AI Agent 也设计了一个类似的过程，名字就叫**做梦*
 
 ## 关键发现二：记得多不等于记得好
 
-![让模型玩宝可梦红，约一万步时对比两种记忆方式：Sonnet 3.7 什么都记，写了 413 个文件、约 98 万字符，只拿到 1 枚徽章；Fable 5 只记屏幕上看不到的东西，只有 10 个文件、约 4.3 万字符，拿到 4 枚徽章。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-memory-pokemon-contrast-v1.dark.png)
+![原文矩形树图：两个模型玩宝可梦时的记忆目录，面积表示字符数](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-memory-dreaming-4.webp)
 
-*图 2：左边记了 413 个文件只拿 1 枚徽章，右边 10 个文件拿了 4 枚。*
+*图 2：两个模型玩宝可梦时存下的记忆目录，按同一比例画，面积代表字数。左边记得多，右边记得少。图源：Anthropic 原文。*
 
 最有意思的实验是让不同模型玩《宝可梦 红》，给一个可以随便读写的记忆文件夹。
 

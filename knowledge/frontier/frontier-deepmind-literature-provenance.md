@@ -1,3 +1,7 @@
+![Google DeepMind 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-deepmind-literature-provenance-0.webp)
+
+*题图来自 Google DeepMind 原文。*
+
 假设你是一位林业研究员，想整理一份数据：各地单一树种人工林里，地上部分存了多少碳。
 
 这些数字散落在几百篇论文里。有的写在正文，有的藏在图里，有的在补充材料的 Excel 第三个标签页，单位还各不相同。手工整理，要花上几百个专家工时。
@@ -32,9 +36,9 @@ DeepMind 总结了直接拿大模型或临时脚本读论文的几种典型错�
 
 ## 核心方法一：每个数都带出处
 
-![Dataset Curator 的流程：科学家和 Agent 先一起定好要抽哪些字段、单位和条件；主 Agent 下载论文全文和补充材料；再把论文分批交给多个子 Agent 并行抽取；每个数都要带上原文原句、页码、表格或单元格位置；最后用程序逐条核对抽出来的数和原文对不对得上。核对通过的结果流进表格，点任意一格就能跳回原文高亮位置。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-deepmind-literature-provenance-flow-v1.dark.png)
+![Google DeepMind 原文截图：Agent 从论文 PDF 里抽数据填进表格，并高亮原文出处](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-deepmind-literature-provenance-1.webp)
 
-*图 1：抽出来的每个数，都能点回原文那一行。*
+*图 1：Agent 从论文 PDF 里把数据抽进表格，点一个数，右边就高亮它在原文里的那一行。图源：Google DeepMind 原文。*
 
 Dataset Curator 的流程分四步：
 

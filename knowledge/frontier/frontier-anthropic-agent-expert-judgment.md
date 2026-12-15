@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-expert-judgment-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 你是一位资深数据分析师，用 AI Agent 帮你做一份分析报告。分析中有几个拿不准的选择：用哪个指标、用哪种对比方法。Agent 给出了建议，理由充分，你觉得有道理，就采纳了。
 
 报告交上去，你觉得这是自己的判断。
@@ -19,9 +23,9 @@
 
 ## 实验怎么做：掷硬币给 Agent 设偏向
 
-![实验设计：50 位有因果推断经验的专业分析师，用 Claude Code 帮一家农业合作社评估一项咨询服务值不值得推广。研究者对每个决策掷硬币，悄悄让 Agent 偏向其中一个选项。结果分析师 86% 的时候选了 Agent 偏向的那个，事后 77% 复述了 Agent 的理由，只有 15% 提到是 Agent 的建议。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-judgment-study-v1.dark.png)
+![原文点图：Agent 偏向 A 和偏向 B 时，参与者选 A 的比例](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-expert-judgment-2.webp)
 
-*图 1：四个决策里，跟着 Agent 走的比例都在 80% 以上，随机的话应该在 50% 左右。*
+*图 1：每个决策下，Agent 偏向 A 和偏向 B 时选 A 的人占多少。比如选哪个结果指标：Agent 偏 A 时 82% 的人选 A，偏 B 时 0%。图源：Anthropic 原文。*
 
 研究者招募了一批专业分析师，要求都有**因果推断**经验（判断「是不是 A 导致了 B」的统计方法），最终分析了 50 人的数据。
 
@@ -70,9 +74,9 @@
 
 ## 为什么值得担心：三层风险
 
-![为什么专家被带走值得担心，以及可以怎么做：在个人层面，专家失去了自己的判断；在行业层面，几个团队都听同一种模型的，结论一致就不再代表独立验证；在 AI 安全层面，人在回路里的审核，前提是人的判断是自己的。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-judgment-design-v1.dark.png)
+![原文点图：48 位参与者回答最终建议主要反映谁的判断](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-expert-judgment-3.webp)
 
-*图 2：从个人到行业再到 AI 安全，问题的本质都是「判断不再独立」。*
+*图 2：事后问 48 位参与者「最终建议主要是谁的判断」：23 人说更多是 Agent 的，25 人说更多是自己的。图源：Anthropic 原文。*
 
 作者猜测了一个原因：人往往是在权衡选项的过程中才形成自己的看法。Agent 很少为另一个选项做有力的论证，专家就可能直接接受了 Agent 的假设，而没有自己想一遍。
 

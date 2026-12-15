@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-dwarf-planet-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 11 月初，多伦多大学的天体物理博士生 Nolan Koblischke 给 Claude 布置了一道难题：去找「第九行星」，找不到的话，就找一颗足够亮、还没人发现过的矮行星。
 
 他平时研究的是星系，从没找过矮行星。他给 Claude 的限制只有三条：只在自己的文件夹里干活，存储最多用 100 GB，服务器算力和别人共用。
@@ -29,9 +33,9 @@
 
 ## 核心方法：Claude 怎么找到它
 
-![「平移叠加」怎么找暗弱的天体。TESS 望远镜对同一片天区 27 天里拍了 1,000 多张照片，单张里矮行星太暗看不见。先把不动的恒星减掉，再假设天体沿某条路径移动，把每张照片按这条路径挪一下再叠起来：路径猜对了，暗弱的光点就会叠亮。因为不知道它往哪走、走多快，Claude 对每片天区试了最多 25,000 条路径。最难的是减恒星：残留的星光碰巧排成一线，会假装成移动的天体。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-dwarf-planet-stack-v1.dark.png)
+![原文动图：存档的 Pan-STARRS 照片里，一个暗弱的天体在 50 分钟内移动，旁边的亮星不动](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-dwarf-planet-1.webp)
 
-*图 1：平移叠加，像跟拍一辆车。*
+*图 1：原文动图：存档的 Pan-STARRS 照片里，这颗候选天体在 50 分钟里慢慢移动，旁边的亮星一动不动。图源：Anthropic 原文。*
 
 Claude 用的数据来自 TESS，一台 NASA 原本用来找系外行星的小型太空望远镜。它对同一片天区会在 27 天里拍 1,000 多张照片。
 
@@ -52,9 +56,9 @@ Claude 在这个过程里做了几件事：
 
 ## 验证：一次发现不算数
 
-![从发现到确认是一串交叉验证。Claude 用不到五小时，在 2019 年 12 月的 TESS 照片里第一次发现它。一次发现不算数，Claude 又在 2022、2023 年的 TESS 照片和 ZTF 巡天数据里找到它，再按预测位置在 2010 到 2014 年的 Pan-STARRS 照片里找到。最有力的证据来自人：博士生请教行星专家后，翻出 2019 年 12 月 3 日昴星团望远镜的一张照片，天体正好在预测位置，而这张照片没参与算轨道。最后数据提交给国际小行星中心，目前仍是候选。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-dwarf-planet-verify-v1.dark.png)
+![原文对比图：左为 2010 到 2014 年 Pan-STARRS 叠加图中该位置为空，右为 2019 年 12 月 3 日昴星团望远镜在预测位置拍到候选天体](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-dwarf-planet-2.webp)
 
-*图 2：Claude 负责找和复现，人负责找独立证据。*
+*图 2：左边是 2010 到 2014 年 Pan-STARRS 的叠加图，这个位置是空的；右边是 2019 年 12 月 3 日昴星团望远镜（Subaru）的照片，在预测的位置拍到了它。图源：Anthropic 原文。*
 
 试了几万条路径，总会撞上几个「看起来很像」的假信号。原文说得很直白：**只发现一次，根本不能当真。**
 

@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-social-science-rct-0.webp)
+
+*题图来自 Anthropic 原文。*
+
 一位经济学博士生，每周有一半时间在写代码：清洗数据、跑统计模型、反复调图表的字号和配色。
 
 现在有了 Claude Code、Codex 这类编程 Agent（能自己写代码、跑命令的 AI 助手），这些活大部分能交给它。那么问题来了：**科研会不会因此快起来？**
@@ -26,9 +30,9 @@
 
 ## 实验怎么做的
 
-![实验设计：2026 年 3 月招募美国和加拿大做量化研究的社科学者，1,208 人符合条件。其中 248 人已经在用编程 Agent，单独记为早期使用者，不参加抽签。剩下 960 人随机分组：400 人免费用两个月 Claude Max（含 Claude Code），560 人作为对照组。之后在第 3 个月和第 6 个月对所有人做问卷，统计开了多少新项目、投出或公开多少论文，并用模型给论文打质量分。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-social-science-rct-design-v1.dark.png)
+![原文折线图：2026 年 3 月到 10 月经常使用编程 Agent 的学者比例](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-social-science-rct-1.webp)
 
-*图 1：和药物试验一样，随机分组才分得清是工具的作用。*
+*图 1：左图：没抽到名额的学者里，经常用编程 Agent 的比例从 3 月的 20% 涨到 10 月的 40%。右图：实验组和对照组的使用率对比。图源：Anthropic 原文。*
 
 2026 年 3 月，研究团队发邮件招募美国和加拿大正在做量化研究（用数据和统计做研究）的社科学者，经济学、政治学、社会学、心理学都有。
 
@@ -62,9 +66,9 @@
 
 ### 发现三：项目开得多了，论文还没多
 
-![六个月后的结果，都是和对照组相比。抽签拿到 Claude Code 的实验组，新开的实证项目多了 14%，但投出或公开的论文只多 4%，在统计上和零没有区别，论文质量分也没有明显变化。早就在用编程 Agent 的早期使用者，项目多 24%、论文多 27%，但他们是自己选择用的，不能直接说是工具的作用。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-social-science-rct-results-v1.dark.png)
+![原文点图：实验组和早期使用者相对对照组的项目数、论文数差异及 95% 置信区间](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-social-science-rct-5.webp)
 
-*图 2：六个月后，和对照组相比。*
+*图 2：和对照组比：实验组新开项目多 14%，论文多 4% 但置信区间跨过了 0；本来就在用的早期使用者，项目多 24%，论文多 27%。图源：Anthropic 原文。*
 
 六个月后：
 
