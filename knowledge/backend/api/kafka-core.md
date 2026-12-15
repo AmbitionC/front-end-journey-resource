@@ -36,6 +36,16 @@ Kafka 把事件写成可保留、可重读的分区日志，生产者负责写�
 
 更多分区会增加元数据、复制、文件和重平衡的维护成本，热点 key 也可能集中到少数分区。因此应依据真实负载、处理耗时与顺序要求选择，不能把分区数当作吞吐的线性倍率。
 
+## 异步解耦为什么不等于任务完成更快
+
+先定义“快”是 HTTP 受理快，还是整个搜索任务完成快。把工作交给 Kafka 后入口可以较早返回，但端到端仍要经过生产端等待、网络与确认、队列排队、消费执行和结果回传；新增一跳可能增加单任务延迟，批处理与并行则可能改善持续负载下的吞吐。二者应在同一输入、可靠性和资源预算下比较，不能用生产 ACK 的时间代替业务完成时间。
+
+[Kafka 4.4 生产配置](https://kafka.apache.org/44/configuration/producer-configs/#producerconfigs_linger.ms)说明 `linger.ms` 与 `batch.size` 如何在聚合发送和等待之间取舍，Broker 背压还可能使实际等待更长。因此应分别测受理延迟、生产确认、排队年龄、处理耗时及任务完成的 P95/P99，再判断批处理是否值得。这里是分析方法，没有声称对某个来源系统做过压测。
+
+任务拆分也会放大消息量。教学上若每秒受理 100 个任务、每项产生 20 条消息，仅首轮就是每秒 2000 条；重试、进度和结果事件还要另算。检查瓶颈时同时看字节量、分区热点、Broker 请求延迟、生产端等待及消费 lag，不能只看任务 QPS。[Kafka 监控文档](https://kafka.apache.org/44/operations/monitoring/)区分客户端与 Broker 指标；lag 上升提示生产与消费进度有差距，但单独一个 lag 数字不能定位是 Broker、消费者还是下游慢。
+
+容量治理要覆盖入口、单任务 fan-out、每租户预算、在途数和重试总量。有界队列、令牌桶或业务频次限制能限制进入速度，却不会提升消费能力；长期输入超过可持续处理速率时，仍需拒绝、降级或扩容。增加消费者先检查分区可分配空间，热点 key 与下游容量也不会因消费者变多而消失。限流后用相同任务完成指标检查是否达标，而不是仅报告“用了限流桶”。
+
 ## 可靠性要沿三段确认链检查
 
 ### 生产端：确认哪一步，重试是否可能重复
@@ -104,6 +114,7 @@ Kafka 内部的读—处理—写链路可以将输出记录与消费 offset 纳
 <!-- interview-source-history:start -->
 - [阿里 Java 研发一面：Agent 协作、Kafka 与 Redis](../../../interview/alibaba/ai/alibaba-ai-33.md)
 - [快手 Agent 开发实习一面：MySQL、Kafka 与 RAG](../../../interview/kuaishou/ai/kuaishou-ai-21.md)
+- [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
@@ -116,3 +127,4 @@ Kafka 内部的读—处理—写链路可以将输出记录与消费 offset 纳
 - [Kafka 4.4：Consumer Offset Tracking](https://kafka.apache.org/44/implementation/distribution/)
 
 官方资料实际核验于 2026-11-13；以上边界不代表原面经披露了具体版本、部署配置或项目实现。
+- [Kafka 4.4：监控指标](https://kafka.apache.org/44/operations/monitoring/)（相关小节核验于 2026-12-15）。

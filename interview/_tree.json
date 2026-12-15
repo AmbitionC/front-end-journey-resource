@@ -2383,6 +2383,23 @@
             "role": "Agent 优化实习",
             "roleCategory": "Agent 与 AI 应用",
             "updatedAt": "2026-12-09"
+          },
+          {
+            "label": "淘天 Agent 开发面经：异步任务、多智能体与检索",
+            "key": "alibaba-ai-40",
+            "isLeaf": true,
+            "filePath": "alibaba/ai",
+            "department": "淘天",
+            "role": "Agent 开发",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "Kafka",
+              "多智能体",
+              "RAG",
+              "AI Coding"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-15"
           }
         ]
       },

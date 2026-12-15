@@ -322,6 +322,21 @@
             "updatedAt": "2026-10-31"
           },
           {
+            "label": "CNN 与 ResNet：卷积特征和残差学习",
+            "key": "cnn-resnet",
+            "isLeaf": true,
+            "filePath": "llm/basics",
+            "contentStatus": "published",
+            "interviewBaseHeat": 0,
+            "interviewCount": 1,
+            "heat": 1,
+            "updatedAt": "2026-12-15",
+            "quickRead": {
+              "text": "CNN 用局部连接与共享卷积核提取特征；ResNet 让网络学习残差 F(x)，再通过捷径与输入相加，为深层优化提供直接路径。相加要求形状对齐，通道或尺寸变化时需要投影；残差结构不保证消除所有梯度或泛化问题。"
+            },
+            "currRank": 1
+          },
+          {
             "label": "在线策略蒸馏（On-Policy Distillation）",
             "key": "on-policy-distillation",
             "isLeaf": true,
@@ -906,6 +921,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "Hybrid Search 混合检索",
+            "key": "rag-hybrid-search",
+            "isLeaf": true,
+            "filePath": "llm/rag",
+            "contentStatus": "published",
+            "heat": 31,
+            "currRank": 5,
+            "updatedAt": "2026-11-30",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "混合检索组合词法精确命中与向量语义召回，先约束权限和版本，再去重、融合与重排。不同原始分数不能直接相加；RRF按排名融合也需评测，重排不能补回候选集中已经遗漏的证据。"
+            },
+            "interviewCount": 25,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "RAG 评估与优化",
             "key": "rag-evaluation",
             "isLeaf": true,
@@ -922,35 +953,19 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
-            "label": "Hybrid Search 混合检索",
-            "key": "rag-hybrid-search",
-            "isLeaf": true,
-            "filePath": "llm/rag",
-            "contentStatus": "published",
-            "heat": 30,
-            "currRank": 5,
-            "updatedAt": "2026-11-30",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "混合检索组合词法精确命中与向量语义召回，先约束权限和版本，再去重、融合与重排。不同原始分数不能直接相加；RRF按排名融合也需评测，重排不能补回候选集中已经遗漏的证据。"
-            },
-            "interviewCount": 24,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
             "label": "Rerank 重排序原理与实践",
             "key": "rag-reranking",
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 23,
+            "heat": 24,
             "currRank": 5,
             "updatedAt": "2026-10-02",
             "interviewBaseHeat": 10,
             "quickRead": {
               "text": "先召回候选，再联合评估查询与片段相关性进行重排，选少量证据进入上下文。重排不能找回漏召回内容，分数也不是事实概率；需要一起测质量、时延与成本。"
             },
-            "interviewCount": 13,
+            "interviewCount": 14,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1087,14 +1102,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 11,
+            "heat": 12,
             "currRank": 5,
             "updatedAt": "2026-10-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "向量库选型先明确数据量、更新频率、延迟召回目标、过滤权限、事务与运维约束，再用真实数据验证。近似索引用召回权衡速度与资源，严格过滤也可能减少有效候选；应同时测更新删除、多租户隔离和成本，产品名称或无过滤基准不能代替场景测试。"
             },
-            "interviewCount": 5,
+            "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1272,6 +1287,21 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "Multi-Query 与多路召回",
+            "key": "rag-multi-query",
+            "isLeaf": true,
+            "filePath": "llm/rag",
+            "contentStatus": "published",
+            "heat": 7,
+            "currRank": 4,
+            "updatedAt": "2026-07-16",
+            "interviewBaseHeat": 6,
+            "interviewCount": 1,
+            "quickRead": {
+              "text": "多查询通过受约束的不同表述增加召回，再融合、去重与重排。补充检索应由具体证据缺口触发；新增文档 ID 不等于新增有效证据。比较补查前后覆盖与答案质量，达到预算或没有有效增量时停止，不保证一定找到新事实。"
+            }
+          },
+          {
             "label": "元数据过滤与结构化检索",
             "key": "rag-metadata-filtering",
             "isLeaf": true,
@@ -1280,16 +1310,6 @@
             "heat": 6,
             "currRank": 4,
             "updatedAt": "2026-07-15"
-          },
-          {
-            "label": "Multi-Query 与多路召回",
-            "key": "rag-multi-query",
-            "isLeaf": true,
-            "filePath": "llm/rag",
-            "contentStatus": "published",
-            "heat": 6,
-            "currRank": 4,
-            "updatedAt": "2026-07-16"
           },
           {
             "label": "检索上下文压缩与去噪",
@@ -1313,14 +1333,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 77,
+            "heat": 78,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "Plan与执行模式的区别是运行时允许产生的效果；规划阶段要限制Shell、MCP等间接写入，执行前复核计划版本和权限，Todo勾选不能代替完成证据。具体产品须核对实际版本和入口。"
             },
-            "interviewCount": 71,
+            "interviewCount": 72,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1345,14 +1365,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 37,
+            "heat": 38,
             "currRank": 5,
             "updatedAt": "2026-11-21",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "默认用一个 Agent 加按需加载的技能，只有上下文装不下、需要并行、或要隔离权限时才拆子 Agent；按上下文切分，不按部门分工。Anthropic 的对比里，单 Agent 加技能常在质量和成本上都更好。"
             },
-            "interviewCount": 31,
+            "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1441,11 +1461,11 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 27,
+            "heat": 28,
             "currRank": 5,
             "updatedAt": "2026-11-21",
             "interviewBaseHeat": 6,
-            "interviewCount": 21,
+            "interviewCount": 22,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "记忆分三层：窗口内的工作记忆、窗口外按需检索的长期记忆、每次会话注入的小索引。写入要过授权和事实校验；记忆变多后，在空闲时回看日志做合并与纠错（dreaming），比堆写入规则更有效。"
@@ -1521,14 +1541,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 18,
+            "heat": 19,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "智能体交换带任务身份、结构化内容、状态与版本的消息，明确谁拥有共享事实和最终写入。通信协议不自动解决冲突、超时、重复投递和副作用，归并规则必须显式定义。"
             },
-            "interviewCount": 12,
+            "interviewCount": 13,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -3919,14 +3939,14 @@
             "isLeaf": true,
             "filePath": "backend/api",
             "contentStatus": "published",
-            "heat": 27,
+            "heat": 28,
             "currRank": 5,
             "updatedAt": "2026-12-14",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "先确认延迟范围、到期误差、任务存续量、故障丢失容忍度与取消语义，再设计任务记录、到期索引和有界调度。提交率不等于到期执行率；多实例通过条件状态更新获取执行权，副作用还需幂等和可查询结果。 取消与开始执行须竞争同一权威状态：尚未开始时，以条件更新把任务转为已取消；运行中则记录取消请求并在安全点协作停止。只删除时间索引不能证明 Worker 没拿到任务，已经发生的副作用也不能被取消请求抹去。 PDF→模型→方法可建模为持久 Job：202 返回状态地址，阶段产物可恢复；模型输出经 Schema、白名单与授权后执行。副作用结果未知先查询对账，不盲目重试。"
             },
-            "interviewCount": 26,
+            "interviewCount": 27,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4063,9 +4083,9 @@
             "contentStatus": "published",
             "updatedAt": "2026-11-13",
             "interviewBaseHeat": 0,
-            "interviewCount": 2,
-            "heat": 2,
-            "currRank": 2,
+            "interviewCount": 3,
+            "heat": 3,
+            "currRank": 3,
             "quickRead": {
               "text": "Kafka 把事件保存在可重读的分区日志中，普通消费组按分区分担处理并保存各自位置。可靠性需分别核对生产确认与幂等重试、Broker 副本与选主、消费进度和业务幂等；Kafka 内部事务的恰好一次不能直接扩展到外部业务。"
             }
@@ -5186,14 +5206,14 @@
             "isLeaf": true,
             "filePath": "cs/os",
             "contentStatus": "published",
-            "heat": 19,
+            "heat": 20,
             "currRank": 5,
             "updatedAt": "2026-12-10",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "同步先区分互斥、可见性、等待和公平。实例 synchronized 锁 this，静态同步锁声明类 Class 对象；HotSpot 锁状态、持有者与等待记录随 JDK 和锁模式变化，不能把线程ID固定塞进对象头。"
             },
-            "interviewCount": 18,
+            "interviewCount": 19,
             "interviewCountBasis": "verified-public-posts"
           },
           {

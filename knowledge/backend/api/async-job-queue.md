@@ -148,6 +148,20 @@ AsyncAPI 文档描述 submit、started、progress、completed、failed 和 cance
 
 例如每条消息持久处理需 10 ms，且某组只能串行完成、没有重试时，该路径理想上限约为每秒 100 条；这是忽略网络和调度成本的教学估算，不是 RocketMQ 基准测试。实际应比较组分布、队列数量、消费者模式、处理耗时和重试率，再观察吞吐与尾延迟，不能承诺固定的性能下降比例，也不能说顺序消息只能有一个消费者。
 
+## 扫表与 Kafka 双 Topic 怎样管理长任务
+
+先分清状态存放在哪里，以及谁触发执行。“扫表”应指按 `state/nextRunAt` 等索引分批找候选，而不是每轮读取整表；找到候选后仍要条件领取或取得租约。以 PostgreSQL 为例，[SELECT 锁定子句](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)说明 `SKIP LOCKED` 可供多个消费者避免争抢已锁行，也提醒它产生不一致视图，适用于队列式访问而非一般查询。领取事务要短，长时间业务执行不能一直占着数据库行锁。
+
+| 方案 | 主要收益 | 需要承担的成本与故障处理 |
+| --- | --- | --- |
+| 持久任务表 + 周期扫描 | 状态、取消和到期查询集中；可以重新找到遗漏任务 | 扫描频率影响唤醒延迟；索引、批大小、竞争和数据库负载要受控 |
+| 任务 Topic + 结果/状态 Topic | 执行通知与结果流解耦；多类订阅者可分别处理 | 要关联 jobId/attempt/version，处理重复、乱序、丢确认、保留期与状态投影恢复 |
+| 任务表 + 事件通知 + 补偿扫描 | 通知加快唤醒，任务表保留可查询真相，扫描找回长期未推进项 | 组件更多，需要 outbox、幂等领取和对账；不能把双写当成原子事务 |
+
+“双 Topic”只是应用对通道职责的划分，不是 Kafka 自动提供的长任务状态机或延迟调度功能。例如任务 Topic 发出 `job-7/attempt-2`，结果 Topic 回报同一任务的状态版本；结果消费者按版本幂等更新查询视图，旧 attempt 的迟到消息不能覆盖新状态。任务被消费也不表示已完成，业务终态仍须持久确认。
+
+工程选型从可容忍唤醒延迟、积压任务数、事件扇出、恢复时限和现有运维能力开始。低频任务可以先用有界索引扫描；需要事件分发时引入消息通道，但仍保留找回卡住任务的途径。以上是可比较的设计方案，不表示来源项目已经采用其中某一种。
+
 ## 租约、重试与 DLQ
 
 Worker 用 leaseOwner、leaseUntil 和 fencingToken 表示执行权。心跳延长租约，旧 token 不能写新状态。进程崩溃后租约过期，消息被重投或扫描器重新调度。
@@ -304,6 +318,7 @@ Worker 从 SLS 消费日志写 MySQL，应该先做哪一步？
 - [快手效果营销实习一面：意图路由、模型容错与业务校验](../../../interview/kuaishou/ai/kuaishou-ai-18.md)
 - [字节后端与 Agent 开发一面：Java、数据库治理与系统设计](../../../interview/bytedance/base/bytedance-base-82.md)
 - [蚂蚁 Agent 实习一面：缓存、消息与 RAG](../../../interview/antfin/ai/antfin-ai-6.md)
+- [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 - [字节 Agent 实习：缓存一致性、定时任务与后端基础](../../../interview/bytedance/base/bytedance-base-47.md)
 <!-- interview-source-history:end -->
 

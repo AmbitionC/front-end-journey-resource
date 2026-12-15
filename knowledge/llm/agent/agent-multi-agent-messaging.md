@@ -64,6 +64,12 @@ ACK 只说明 broker 或 Agent 接收了消息。AWS 的[异步通信指导](htt
 
 并行更新同一状态键时，要定义符合业务语义的 reducer 或先隔离结果再统一合并；简单拼接只适合确实允许追加的字段，不能解决同一事实互相矛盾。若 B 依赖 A 的输出，编排层应在 A 的结果通过结构、版本与业务校验后才解锁 B。只有跨进程、持久队列或外部 Agent 通信时，再增加前文的序列化、认证、去重与交付协议；图内状态更新本身不自动提供外部副作用幂等。
 
+## 越过中间 Agent 时，什么必须继续传递
+
+调用层级变了，任务契约不能随之变薄。Root 直接调用原本属于 Main 的子 Agent 时，应由运行时把受信任的目标、租户/权限范围、任务 ID、截止时间、输入版本和必要证据映射为该子 Agent 的输入，并把结果关联回当前计划。中间层原先负责的校验、预算与合并责任也要明确交给谁；“少一层”不意味着这些职责消失。
+
+前面的 [LangGraph 子图通信方式](https://docs.langchain.com/oss/python/langgraph/use-subgraphs#define-subgraph-communication)提供了一个具体参照：状态键不同时显式做输入/输出映射。JSON 只是载荷格式，共用 OS 线程或网络连接只是执行/传输选择，都不能证明子 Agent 已收到完整上下文。要检查实际输入快照与必填字段，不默认复制完整历史，也不把模型返回的权限字段当成授权来源。
+
 ## 兼容性与安全
 
 schema 演进遵循向后兼容：新增可选字段，旧消费者忽略未知字段；破坏性变更使用新 type 或 major version。消费者根据 schemaVersion 解析，不能让模型猜字段含义。
@@ -130,6 +136,7 @@ Agent B 对一条任务消息返回了 ACK。这能说明什么？
 - [小红书 Agent 算法一面：研究停止、协作与租户](../../../interview/redbook/ai/redbook-ai-15.md)
 - [阿里 AI 应用开发二面：项目验证、多智能体与记忆治理](../../../interview/alibaba/ai/alibaba-ai-36.md)
 - [小红书 AI 研发一面：观测回放、多智能体与数据库](../../../interview/redbook/ai/redbook-ai-21.md)
+- [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
