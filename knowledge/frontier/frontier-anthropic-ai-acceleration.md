@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-ai-acceleration-0.webp)
+
+*题图：来自 Anthropic 原文。*
+
 Anthropic 的研究员越来越多地让 Claude 帮着做 AI 研究。这对 AI 变强的速度有多大影响？
 
 12 月 10 日，Anthropic 的经济学团队发了一篇文章和一篇工作论文，算了这笔账：AI 变强的速度快了多少，照这样下去又会到哪一步。
@@ -20,10 +24,6 @@ Anthropic 用的尺子是一个叫 AECI（Anthropic Epoch 能力指数）的分�
 
 涨的速度也变了：
 
-![Anthropic 用一个能力指数（AECI）给历代模型打分，两年里从 133 涨到 186。2025 年 10 月以前，指数每年大约涨 15.3 分；之后每年大约涨 32.3 分，速度翻了一倍多。作者认为，一个重要原因是 Claude 开始帮着做 AI 研究。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-ai-acceleration-speed-v1.dark.png)
-
-*图 1：2025 年 10 月前后，指数每年涨的分数。*
-
 2025 年 10 月以前，指数每年涨 15 分左右。在那之后，每年涨 32 分左右，速度翻了一倍多。作者认为，一个重要原因是 Claude 开始帮着做 AI 研究。
 
 原文还提到另一个对得上的数据：2026 年，Anthropic 和 OpenAI 的预训练损失（衡量模型预测得准不准的数字）都降得比以前快。
@@ -31,10 +31,6 @@ Anthropic 用的尺子是一个叫 AECI（Anthropic Epoch 能力指数）的分�
 ## 原理：四股力量拉扯
 
 论文借用了经济学里研究「新想法从哪来」的老模型，来解释为什么变快、会不会一直快下去。它把 AI 研究的速度拆成四股力量。
-
-![论文用四股力量解释 AI 进步的快慢。往快里推的有两股：投入的研究人员和算力越来越多；AI 自己接手的研究工作越来越多，AI 越强、接手越多，形成一个越转越快的循环。往慢里拉的也有两股：好想法越来越难找；最难自动化的环节（比如判断哪个方向值得做的研究品味）会卡住整体速度。哪边更强，决定了进步是越来越快还是平稳增长。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-ai-acceleration-forces-v1.dark.png)
-
-*图 2：两股往快里推，两股往慢里拉。*
 
 往快里推的有两股：
 
@@ -53,6 +49,10 @@ Anthropic 用的尺子是一个叫 AECI（Anthropic Epoch 能力指数）的分�
 ## 推算：两年后会到哪一步
 
 如果照 2026 年的速度直线往后画，指数要到 2030 年年中才到 300 分。但在论文的模型里，AI 接手的活会越来越多，速度还会继续变快。
+
+![原文三联图：三类假设下推算到 2030 年的 AI 能力指数走势](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-ai-acceleration-1.webp)
+
+*图 1：原文按三类假设推算到 2030 年的能力指数。算力作用保持不变时，44% 的情形在 2028 年底前到 300 分；算力作用越来越大时，这个比例是 94%。图源：Anthropic 原文。*
 
 论文用这个模型跑了 219 种设定，看指数什么时候能到 300 分。
 

@@ -54,6 +54,12 @@ test('知识库配图全部来自 aj-diagrams（有源码、引用深色版）',
         const url = m[1];
         if (!url.startsWith(`${OSS}/images/`)) continue;
         const name = url.slice(`${OSS}/images/`.length);
+        // 2026-12-14 owner：前沿速递是对大厂原文的编译，配图直接用原文里的图并注明图源，
+        // 这类图统一命名 frontier-orig-*，只允许出现在 knowledge/frontier/ 下。
+        if (/^frontier-orig-[\w.-]+\.(webp|gif|svg|png|jpe?g)$/.test(name) && file.includes(`${join('knowledge', 'frontier')}`)) {
+          if (!existsSync(`images/${name}`)) bad.push(`${file}:${i + 1} ${name}（文件不存在）`);
+          continue;
+        }
         const base = name.replace(/\.dark\.png$/, '');
         if (base === name || !existsSync(`images/diagram-sources/${base}.aj.mjs`)) bad.push(`${file}:${i + 1} ${name}`);
       }

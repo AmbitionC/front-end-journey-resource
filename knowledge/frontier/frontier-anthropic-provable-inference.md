@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-provable-inference-0.webp)
+
+*题图：来自 Anthropic 原文。*
+
 你花大价钱调用一个顶级大模型的 API，怎么知道回答你的真是它？
 
 中间的路由商可能偷偷换成便宜的小模型，服务器可能被黑客改了回答。你手里只有一段文字，光看质量，其实很难分辨。
@@ -16,10 +20,6 @@
 
 ## 问题：你怎么知道回答你的是哪个模型
 
-![为什么需要可证明推理：用户以为请求发给了付费的大模型，但中间可能经过路由商或被攻击的服务器。路由商可能偷偷换成便宜的小模型，攻击者可能篡改返回的文字，还可能用一个能力更强的模型冒充被批准的模型。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-provable-inference-threats-v1.dark.png)
-
-*图 1：用户和模型之间隔着好几层，每一层都可能出问题。*
-
 谁需要确认「到底是哪个模型在回答」？文章列了几类人：
 
 - **评测机构**：测的时候是 A 模型，上线后会不会换成了别的？
@@ -33,7 +33,7 @@
 
 ![可证明推理的流程：第一步，模型服务方给自己的模型权重做一次承诺并公开，相当于一枚封条；第二步，用户发来请求，服务方返回回答的同时附上一份证明；第三步，用户只用普通电脑的 CPU、拿着公开的承诺去检查证明，大约十几秒。如果中间商偷换模型或者有人篡改了回答，证明就对不上，验证失败。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-provable-inference-flow-v1.dark.png)
 
-*图 2：封条只贴一次，之后每个回答都附一张验货单，用户自己就能查。*
+*图 1：封条只贴一次，之后每个回答都附一张验货单，用户自己就能查。*
 
 FlashProve 用的技术叫**零知识证明**（zero-knowledge proof）。名字唬人，但思路可以这么理解：
 

@@ -1,3 +1,7 @@
+![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-research-acceleration-jagged-0.webp)
+
+*题图：来自 OpenAI 原文。*
+
 假设你是 OpenAI 的一名研究员。每天上班，你手下同时跑着好几个 AI Agent：一个盯着训练曲线，一个在读几千条样本找问题，一个在帮你写评测脚本。
 
 这听起来像是 AI 已经在替人做 AI 研究了。那它到底帮了多大忙？哪些活它干得好，哪些还离不开人？
@@ -25,10 +29,6 @@
 这份报告接着 OpenAI 9 月发布的上一份报告，是第二次「体检」。
 
 ## 核心方法：从投入、过程、产出三头量
-
-![OpenAI 从投入、过程、产出三头衡量 AI 给自家研究提了多少速。投入：每位研究员每天用掉的 Agent 工作量从 0.5 个工作日涨到 5.7 个，约十一倍。过程：人类要花 2 到 4 小时的研究任务，Agent 不靠人插手的估计成功率从 3 月的 23% 涨到 10 月的 46%；4 到 8 小时的任务从 13% 涨到 35%。产出：每位做实验的人记录的实验数是 2025 年基线的 1.68 倍。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-jagged-overview-v1.dark.png)
-
-*图 1：投入涨得最猛，能力在追，产出温和变快。*
 
 可以把它想成给一家工厂做体检：
 
@@ -58,7 +58,7 @@
 
 ![不同研究任务上，Agent 不靠人插手的估计成功率差别很大：监控训练 79%，回答技术问题 72%，发起训练 35%，搭建评测和强化学习环境 29%，写推理和服务代码 25%。按大类看，沟通类 69%，分析类 58%，动手搭建类 43%。高的和低的差了三倍，低的那几项会成为整体提速的瓶颈。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-jagged-tasks-v1.dark.png)
 
-*图 2：看和说的活干得好，动手搭的活还差得远。*
+*图 1：看和说的活干得好，动手搭的活还差得远。*
 
 - 干得好的：监控训练（79%）、回答技术问题（72%）。
 - 干得差的：发起训练（35%）、搭建评测和强化学习环境（29%）、写推理和服务代码（25%）。

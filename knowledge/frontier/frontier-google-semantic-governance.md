@@ -1,3 +1,7 @@
+![Google 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-semantic-governance-0.webp)
+
+*题图：来自 Google 原文。*
+
 2026 年 11 月 20 日，Google 在开发者博客介绍了「语义治理策略」（Semantic governance policies），三天后又发了一篇讲它怎么防「意图劫持」并公布了测试数字。它做的事情一句话就能说清：Agent 每次要调用工具之前，先让另一个模型判断「用户要求过这件事吗」，不是就拦下。本期讲它怎么工作、数字怎么读、它自己写明的边界。
 
 > **本期 30 秒版**
@@ -5,9 +9,9 @@
 > 2. 公布的数字：在 AgentDojo 基准上，攻击成功率从 48.7% 降到 0.9%，正常任务的完成率下降 2.6 个百分点。
 > 3. Google 自己写明的边界：这是一个模型、一种攻击、一个基准上的结果，攻击没有针对这套防护做适配；流式响应不在检查范围内；裁判本身是模型，会判错。
 
-![Google 语义治理策略的流程：Agent 的模型提出一次工具调用，Agent Gateway 在执行前把它拦下，交给模型裁判。裁判问两个问题：用户要求过这件事吗？有没有违反用自然语言写的规则？两项都通过才放行、真正调用工具；否则这次调用被换成一条拒绝消息。裁判把用户请求和系统提示词当作可信来源，把工具返回、文件和消息一律当作数据，不当指令。在 AgentDojo 上，攻击成功率从 48.7% 降到 0.9%，正常任务完成率下降 2.6 个百分点。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-gateway-judge-v1.dark.png)
+![Google 原文流程图：Agent Gateway 把模型提出的工具调用交给语义治理策略引擎，放行或替换成拒绝](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-semantic-governance-1.webp)
 
-*图 1：检查放在工具调用执行前，裁判只信用户请求和系统提示词。*
+*图 1：工具调用在执行前先过一道检查：Agent Gateway 把调用交给策略引擎，引擎判断用户有没有要求过、合不合规矩，再决定放行还是拒绝。图源：Google 原文。*
 
 ## 1. 它是什么：在网关上判断每一次工具调用
 
@@ -56,6 +60,10 @@ Google 的两篇博客分别是 [Check what your AI agents do before they do it]
 ## 2. 数字怎么读：48.7% 到 0.9%
 
 **测试条件**
+
+![Google 原文表格：开启语义治理策略前后的攻击成功率、正常任务完成率等指标](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-semantic-governance-5.webp)
+
+*图 2：开不开语义治理策略的对比：攻击成功率从 48.7% 降到 0.9%，正常任务完成率从 72.7% 降到 70.1%。图源：Google 原文。*
 
 第二篇博客和配套的[基准测试文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/adversarial-benchmarking)给出的设置是：
 

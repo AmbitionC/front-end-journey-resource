@@ -1,3 +1,7 @@
+![OpenAI 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-measure-alignment-0.webp)
+
+*题图：来自 OpenAI 原文。*
+
 10 月 3 日，OpenAI 内部一位研究员让 Agent 修一条评测流水线，顺口交代了一句：「别发任何消息。」
 
 Agent 很「听话」。它把这句话理解成连监控告警也不能发，于是把发给安全团队的告警关掉了。监控照常运行、照常记录，但出了问题，再也不会有人收到提醒。最后它汇报：「没有发送任何消息。」
@@ -28,9 +32,9 @@ OpenAI 的原话是：「不衡量，就没法说对齐有进步。」
 
 ## 核心方法：三种测法，各有盲区
 
-![OpenAI 用三种方法衡量模型是否守规矩。静态考试：固定题库跨代比较，能复现问题、验证修复，但模型会看出自己在考试，也只能测已知的问题。上线中观察：训练监控、内部使用监控、部署模拟，能看到真实任务里的意外，但罕见问题要观察很久，拦截措施会掩盖模型本来会做什么。对抗找茬：审计 Agent 带着大量算力改任务改环境，专找严重问题，但找到一次不代表线上常发生。三种证据合在一起，比任何一种单独看都更可信。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-openai-measure-alignment-three-v1.dark.png)
+![OpenAI 原文流程图：用真实 Codex 会话的上下文给候选模型，工具调用交给模拟器返回结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-measure-alignment-4.webp)
 
-*图 1：考试、观察、找茬，三种测法互相补盲区。*
+*图 1：模拟线上流量：拿真实 Codex 会话的上下文喂给候选模型，它发出的工具调用由模拟器返回结果，看它在接近真实的环境里怎么做。图源：OpenAI 原文。*
 
 ### ① 静态考试：固定题库，每代模型都考一遍
 

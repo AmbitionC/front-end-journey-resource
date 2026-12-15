@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-safety-evals-0.webp)
+
+*题图：来自 Anthropic 原文。*
+
 假设你要测一个 AI 安不安全。最直观的办法是：问它一堆危险问题，看它拒绝了多少。拒绝得越多，越安全？
 
 Anthropic 11 月 13 日发的一篇长文说：**不一定，有时恰恰相反。**
@@ -30,9 +34,9 @@ AI 评测分两大类。一类测**能力**：模型能不能把一道题做对�
 
 ## 设计：测对东西，比测得多更重要
 
-![测对东西：同一个模型，面对一位情绪危机中的用户。如果只看拒答率，模型一律拒绝也能拿满分，但对危机中的人来说，冷冰冰的拒绝本身就是失败。Anthropic 改用恰当回应率：按领域专家写的评分标准，看整段对话里模型是否一直做得恰当。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-safety-eval-construct-v1.dark.png)
+![原文总览图：构建 AI 安全评测的建议，分为安全前提、设计、实施、分析几栏](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-safety-evals-1.webp)
 
-*图 1：同一个场景，换一个指标，结论完全相反。*
+*图 1：Anthropic 把建议整理成一张表：先组好团队、保证评测本身安全，再按设计、实施、分析逐步做。图源：Anthropic 原文。*
 
 文章认为，AI 评测最常出错的地方，是**构念效度**（construct validity）：你用的指标，到底有没有量到你真正关心的东西。
 
@@ -54,9 +58,9 @@ AI 评测分两大类。一类测**能力**：模型能不能把一道题做对�
 
 ## 设计：伤害往往在第五句话才出现
 
-![多轮安全评测的流水线：第一步，领域专家写剧本；第二步，固定开场白；第三步，另一个 Claude 扮演用户，按剧本随机组合维度往下聊，被测模型负责回答；第四步，同一个剧本跑很多次；第五步，评分模型按标准给每段对话打分。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-safety-eval-multiturn-v1.dark.png)
+![原文流程图：专家写剧本，Claude 扮演用户与被测模型多轮对话，再由评分器打分](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-safety-evals-4.webp)
 
-*图 2：用一个 AI 扮演用户，一步步试探被测模型。*
+*图 2：多轮评测的四步：专家写剧本定好扮演用户的目标和手法，另一个 Claude 按剧本扮演用户，和被测模型来回对话，最后评分。图源：Anthropic 原文。*
 
 单轮提问（问一句、答一句）最容易做，但也最容易被模型「做满分」，而且不像真实对话。真实的风险常常是一步步升级的：第一句答得很好的模型，到第五句可能就失守了。
 

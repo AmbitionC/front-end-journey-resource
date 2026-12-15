@@ -1,3 +1,7 @@
+![Anthropic 原文题图](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-permission-sandbox-contain-0.webp)
+
+*题图：来自 Anthropic 原文。*
+
 本期专题是 Agent 的权限与沙箱。三条都来自厂商自己写的工程文章，讲的是同一件事：让 Agent 少打扰人，同时不闯祸，到底靠什么。
 
 > **本期 30 秒版**
@@ -5,9 +9,9 @@
 > 2. 隔离强度要跟人能盯多紧匹配：Anthropic 三个产品分别用容器、系统级沙箱和整台虚拟机，并且被第三方报告过「文件可以借出网白名单外传」的漏洞。
 > 3. 执行环境和凭证要分开：OpenAI Agents SDK 把循环和沙箱拆开，凭证不进跑模型生成代码的环境。
 
-![权限与沙箱：少打扰人，又不闯祸。auto mode（分类器代替弹窗）：用户会点同意 93% 的权限弹窗，弹窗挡不住风险，分类器误拦 0.4%，危险动作仍漏掉 17%；隔离强度（跟着监督能力走）：容器、系统级沙箱、整台虚拟机，隔离强度要和人能盯多紧相匹配；Agents SDK（循环和执行分开）：OpenAI 把 Agent 循环和沙箱拆开，凭证不进跑模型生成代码的环境。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-permission-overview-v1.dark.png)
+![Anthropic 原文图：手动确认、auto mode、沙箱、跳过权限四种做法在安全和自主程度上的位置](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-permission-sandbox-automode-0.webp)
 
-*图 1：三家厂商的做法：审动作、按监督强度隔离、凭证分开放。*
+*图 1：四种做法的取舍：横轴是 Agent 能自己干多少，纵轴是安全。手动确认安全但麻烦，跳过权限最省事也最危险，auto mode 和沙箱在中间。图源：Anthropic 原文。*
 
 ## 1. Claude Code auto mode：用分类器代替逐条确认
 

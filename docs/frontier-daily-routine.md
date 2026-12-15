@@ -34,7 +34,7 @@ owner 2026-12-01 要求：前沿速递每天定时更新一篇，选题从各大
 1. **没写过。** 用 `grep -rho "https\?://[^)]*" knowledge/frontier/*.md` 列出已引用过的原文；同一篇原文、同一个发布不重复写。
 2. **新。** 发布时间在 14 天内；越新越优先。owner 明确说过评测、记忆这类常青话题「太老」，要追热点。
 3. **和做 Agent、大模型应用的人有关。** 新的方法、新的系统设计、有意思的实验结论、影响工程做法的发布。纯商业新闻、融资、人事、纯政策讨论不选。
-4. **讲得出画面。** 有具体的实验、数字或者对比，能画一张图。只有观点没有内容的文章不选。
+4. **有干货有图。** 有具体的实验、数字或者对比，原文最好带题图和图表（配图直接用原文的图）。只有观点没有内容的文章不选。
 5. 当天几家都没有合格的新文章，就**不写**，在汇报里说明，不要凑数。
 
 ## 二、写作
@@ -57,11 +57,16 @@ owner 2026-12-01 要求：前沿速递每天定时更新一篇，选题从各大
 - **面试里怎么用**：两三个「被问……：」开头的问题，每个配一段引用格式的回答。
 - 结尾 `**相关知识点**：` 链到知识库（地址 `https://www.agent-journey.cn/knowledge?activeKey=<key>`，标题从 `knowledge/_tree.json` 取）。
 
-### 2. 配图
+### 2. 定位和配图（owner 12/14 定的）
 
-- 至少 2 张，用 aj-diagrams skill 画（`npm run diagram -- <源文件> --preview <png>`），渲染自检必须全部通过。
-- 图插在对应小节里，下面一行 `*图 N：一句话说明。*`（页面会显示成居中的图注）。
-- 第一张图同时当列表封面：在 `_tree.json` 的叶子上写 `"cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/<name>.dark.png"`。
+**定位是编译整理，不是自己写的。** 正文开头和标题都不要写成「我们发现」，要让读者知道这是对某家大厂原文的翻译总结；页面会根据 `sources` 自动显示机构标签和「编译自 + 原文链接」。
+
+**配图直接用原文里的图**，不再用 aj-diagrams 自绘架构图当主图（owner：千篇一律、没吸引力）：
+
+- 题图放正文最前面（一句话看懂之前），下一行写 `*题图：来自 <机构> 原文。*`（页面显示成「题图」图注，不占图号）。
+- 原文图表插在对应小节，下一行 `*图 N：一句话说明。图源：<机构> 原文。*`。至少 1 张原文图表；原文实在没有图，可以补一张 aj-diagrams 数据图，但不能当题图。
+- 图片下载：云端容器下不了各家图床（assets.claude.com、images.ctfassets.net、openai.com、storage.googleapis.com 等），在 owner 的 Mac 上用 Remote Control 下载、转好再推到分支。命名 `images/frontier-orig-<slug>-<i>.webp`；动图转成动画 webp（PDF 构建只认 png/jpeg/webp），单张尽量 < 300KB，不用 svg、gif。
+- 封面：`_tree.json` 叶子写 `"cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-<slug>-0.webp"`（题图）。
 
 ### 3. 练一练
 
@@ -79,7 +84,7 @@ owner 2026-12-01 要求：前沿速递每天定时更新一篇，选题从各大
 ## 三、发布
 
 1. 文件放 `knowledge/frontier/<key>.md`，key 用 `frontier-<厂商>-<主题>`。
-2. `knowledge/_tree.json` 的 `frontier-weekly` 下**最前面**加叶子：label、subtitle、key、isLeaf、`filePath: "frontier"`、`contentStatus: "published"`、`heat: 0`、`updatedAt`（当天）、`interviewBaseHeat: 0`、`quickRead.text`（一段话摘要）、`cover`。用 indent=2 写回。
+2. `knowledge/_tree.json` 的 `frontier-weekly` 下**最前面**加叶子：label、subtitle、key、isLeaf、`filePath: "frontier"`、`contentStatus: "published"`、`heat: 0`、`updatedAt`（当天）、`interviewBaseHeat: 0`、`quickRead.text`（一段话摘要）、`cover`、`sources`（必填，`[{org,title,url,date}]`，第一条是主出处，org 用 Anthropic / OpenAI / Google / DeepMind / DeepSeek 等短名）。用 indent=2 写回。
 3. `.codex/knowledge-update-history.json` 加一条记录（action create，batch `frontier-daily-YYYYMMDD`）。
 4. 自检：`npm run validate:tree`、`npm test`；用 Playwright 出一张阅读页整页预览图，自己看一遍排版和图。
 5. **提交时只 add 明确的路径，绝不 `git add -A`**：`npm test` 会在 `dist/materials/` 生成会员 PDF，仓库是公开的。

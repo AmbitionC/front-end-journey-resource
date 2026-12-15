@@ -25,10 +25,6 @@
 
 为什么有人想拿它限速？因为 Anthropic 和 OpenAI 都认为，在对齐问题还没搞清楚之前，**不能让 AI 在没人监督的情况下自己改进自己**。总得有个刻度，告诉大家「到这儿先停一停」。
 
-![模型训练分两段：先预训练，再做强化学习，最后得到能上线的模型。预训练损失只在第一段量得到，它看的是模型压缩文本有多好。强化学习带来的能力提升，这个数看不见。用它当限速标准有三个问题：看不见强化学习、容易被做手脚、会把各家逼去多做强化学习。Anthropic 建议再加上训练完的综合能力、模型能不能躲过监控、AI 给 AI 研发提了多少速，并由独立评估方来查。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-pacing-loss-blindspot-v1.dark.png)
-
-*图 1：预训练损失只量得到训练的前半段。*
-
 Kaplan 先肯定了一点：比起「训练用了多少算力」，损失是好得多的刻度。因为算法进步太快，同样的算力能练出强得多的模型，只看算力已经说明不了多少问题。他还透露，外界对 Anthropic 训练算力的估计偏高了。
 
 ## 好处：这个数确实有用
@@ -54,11 +50,15 @@ OpenAI 那边更明显。GPT-4.5 的损失约 0.876，比 o3 的约 0.902 还低
 
 ![两个例子说明预训练损失和真实能力对不上。左边：Claude 3.5、3.6、3.7 Sonnet 预训练损失几乎一样，Anthropic 内部能力分却是 130、133、140。右边：GPT-4.5 的预训练损失约 0.876，比 o3 的约 0.902 更低，按损失算更强；但能力分 GPT-4.5 是 137，o3 是 149。如果按损失设上限，会先拦下更弱的 GPT-4.5。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-anthropic-pacing-loss-cases-v1.dark.png)
 
-*图 2：损失更低的模型，能力分反而更低。*
+*图 1：损失更低的模型，能力分反而更低。*
 
 **如果按损失设上限，会先拦下较弱的 GPT-4.5，放过更强的 o3。** 这就像只看排量限速，拦下了一辆大排量的慢车，放过了一辆改装过的快车。
 
 文章还引了 METR（一家独立评测机构）的估计：从 2026 年初开始，OpenAI 的损失下降速度快了大约 4 到 10 倍，综合能力分却没有出现同样的加速。这也说明，**损失降得快，不等于能力涨得快**。
+
+![METR 原文图：OpenAI 基座模型在内部数据集上的对数困惑度，2026 年初起下降加快](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-metr-pacing-loss-0.webp)
+
+*图 2：METR 转引的 OpenAI 数据：基座模型的损失（对数困惑度）从 2026 年初开始降得更快。图源：METR 原文。*
 
 ### 毛病二：容易做手脚
 

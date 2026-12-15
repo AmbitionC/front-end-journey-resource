@@ -32,9 +32,9 @@
 
 ## 核心方法：一根旋钮连起两种训练
 
-![Google 的承诺调优把强化学习和监督微调放到同一根旋钮上，旋钮叫承诺度 q，从 0 到 1。q 等于 0 就是带可验证奖励的强化学习，q 等于 1 相当于用模型自己采样、按答对可能性加权的推理过程做监督微调。q 越大，模型几乎答不对的题被放得越大，冷启动越快，但也越容易把错误标签背下来；q 越小越不怕错标签，但冷启动起不来。训练只要输入和正确答案，不需要人写的推理过程。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-commitment-tuning-dial-v1.dark.png)
+![Google 原文示意图：承诺度 q 从 0 到 1，一端是强化学习，一端是监督微调](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-commitment-tuning-1.webp)
 
-*图 1：q 是一根旋钮，左边是强化学习，右边相当于微调。*
+*图 1：承诺度 q 是一根旋钮：q=0 是强化学习（RLVR），q=1 相当于监督微调，中间可以连续调。图源：Google 原文。*
 
 Google 定义了一族训练目标，只有一个参数，叫 **承诺度 q**，取值在 0 到 1 之间。可以把它理解成：q 越大，越是认定「这道题就该答出这个答案」，往上学得越狠。
 
@@ -56,9 +56,9 @@ q 越大，越偏向照顾难题：模型越不容易答对的题，学习信号
 
 ## 关键发现：拧到哪儿，得看你怕什么
 
-![两组实验。冷启动：没有提示词的 Qwen 3 0.6B 一开始答对概率不到一亿分之一，普通 GRPO 在三个模型、三个数据集上准确率全是 0；承诺调优 q 不超过 0.5 也起不来，q 到 0.75 及以上在三个数据集上都能起步。错标签：把 FinQA 两成答案换成错的，q 等于 1 时单次答对率相对下降 29%（21.9 到 15.6），q 等于 0.75 时任何指标最多只降 3%。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-commitment-tuning-tradeoff-v1.dark.png)
+![Google 原文柱状图：20% 标签出错时，不同 q 的准确率变化](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-commitment-tuning-4.webp)
 
-*图 2：q 大能起步，q 小不怕错标签，中间值两头兼顾。*
+*图 2：训练数据里 20% 的答案标错时：q=1 准确率掉 12% 到 29%，q=0.75 最多掉 3%。图源：Google 原文。*
 
 实验用了三个模型（Qwen 3 0.6B、Qwen 3 8B、Gemma 4 E4B）和三个问答数据集：FinQA（财务推理）、HotPotQA 和 MuSiQue（都要把几段材料串起来推理）。
 
