@@ -31,6 +31,12 @@
 
 BM25 的词频收益会饱和，并按文档长度校正，不能把同一个词重复更多次就视为同比例更相关。[Elasticsearch 的 BM25 配置说明](https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity#bm25)分别用 `k1` 控制词频饱和、`b` 控制长度归一化程度；参数、分词与字段权重应在业务查询集上一起验证，不能照抄成通用最优值。
 
+### BM25 补的是词法信号，不是严格相等保证
+
+例如用户找错误码 `PAY_1042`，向量召回可能返回语义相近的 `PAY_1043` 文档；BM25 可以利用错误码词项补回前者。这是教学 bad case，不是某个向量模型必然出错的结论。它是否有效还取决于分析器有没有保留完整错误码，必须看实际索引与查询词项。
+
+BM25 仍是按词项统计打相关性分，不承诺所有词都出现或字符严格相等。需要 SKU/版本/错误码必须一致时，可用适当的 keyword/结构化字段过滤；需要相邻词序时使用支持位置的短语查询，而不是把 BM25 高分当成业务条件已满足。前面的 [BM25 官方配置说明](https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity#bm25)支持的是相关性评分机制，精确约束仍应由查询合同表达。
+
 ### 为什么叫倒排：把“文档到词”反过来
 
 正向阅读从文档出发找它有哪些词；倒排索引从词出发找包含它的文档。假设分析器输出 `d1 → [向量, 检索]`、`d2 → [关键词, 检索]`，倒排表就是 `向量 → [d1]`、`关键词 → [d2]`、`检索 → [d1, d2]`。查询“检索”时直接读该词的文档列表，无须先逐篇扫描全文；多个词可以按查询语义对列表求交、求并，再打分。这是教学示例，不预设具体中文分词结果。[Elasticsearch 的 doc values 说明](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values)用词项找文档与文档找字段值的访问方向解释了这种区别。
@@ -226,6 +232,7 @@ BM25 分数可能是十几分，向量相似度在 0 到 1 附近。直接把两
 - [蚂蚁 Agent 开发一面：多 Agent 并发与质量保障](../../../interview/antfin/ai/antfin-ai-1.md)
 - [腾讯后台开发暑期一面：Java 内存、并发与检索](../../../interview/tencent/ai/tencent-ai-31.md)
 - [蚂蚁 Agent 实习一面：缓存、消息与 RAG](../../../interview/antfin/ai/antfin-ai-6.md)
+- [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

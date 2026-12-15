@@ -146,6 +146,22 @@ Claude Code 的 [Hooks](https://code.claude.com/docs/en/hooks) 允许在 Agent �
 
 任务做到一半上下文满了，或者换了一个会话接着做，靠模型「回忆」做到哪一步是不可靠的。更稳的做法是维护一份任务记录：目标、已读的关键文件、已做的改动、跑过的命令和结果、下一步。接手时先核对仓库当前状态（HEAD、未提交文件）和记录是否一致，不一致就以仓库为准重新确认，不按旧记录直接重放修改。检查点怎么设计见 [工作流检查点](agent-workflow-state.md)。
 
+## 提示词怎样随开发阶段变化，人工在哪里介入
+
+提示的重点是补齐仓库无法自行表达的目标、约束和验收依据。[Claude Code 的实践文档](https://code.claude.com/docs/en/best-practices)强调提供模型看不到的信息、给出可运行的检查，并用运行时机制强制不可例外的规则。下面是可复用的任务描述方式，不是某款产品专有的“神奇提示词”：
+
+```text
+目标：修复列表翻到末页后仍可点击“下一页”的行为。
+证据：给出复现步骤、相关路由与现有分页测试；先确认当前实现。
+约束：沿用已有组件与接口，只改本问题需要的文件。
+验收：末页禁用下一页；非末页仍可前进；空列表行为有依据。
+交付：说明补丁、实际检查结果、未验证项和需要人工决定的取舍。
+```
+
+探索阶段要求定位调用链和不确定处；实施阶段携带已经确认的行为合同，小步修改；验证阶段要求按验收条件检查、对照 diff，并说明失败原因。把“请检查你自己的代码”换成具体输入、预期行为和验证入口，才能让自查有可复核对象。
+
+人工主要介入需求含糊、业务规则冲突、关键接口/数据模型取舍以及最终验收；有额外授权要求的发布或敏感动作还要遵守实际权限合同。已授权的常规步骤可连续执行，不必每改一行就中断。人工看的是原始需求、关键 diff、测试覆盖与剩余风险，而不是仅接受 Agent 的完成摘要；模型自评和另一个模型的赞同都不能替代这些证据。
+
 ## 面试怎么答
 
 | 常见问题 | 回答要点 |
@@ -266,6 +282,7 @@ Coding Agent 接到一个修 bug 的任务，发现工作区里有几个用户�
 - [米哈游服务端线下直通面：合成、跨服交易与远程 Coding](../../../interview/mihoyo/base/mihoyo-base-1.md)
 - [美团 AI 全栈二面：AI Coding 复盘与测试边界](../../../interview/meituan/ai/meituan-ai-14.md)
 - [滴滴后端二面：CR Agent、Spec 与 AI Coding 场景](../../../interview/didi/ai/didi-ai-1.md)
+- [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 - [Coding Agent 项目面试：工具、上下文与记忆治理](../../../interview/common/agent/common-agent-2.md)
 - [科大讯飞 Java 开发一面：Agent 项目与 AI 编程复盘](../../../interview/iflytek/java/iflytek-java-1.md)
 - [腾讯 Agent 实习一面：RAG、工具与通信](../../../interview/tencent/ai/tencent-ai-10.md)
@@ -290,3 +307,4 @@ Coding Agent 接到一个修 bug 的任务，发现工作区里有几个用户�
 - [GitHub：Copilot inline suggestions 的过程、局限与评测](https://docs.github.com/en/copilot/responsible-use/inline-suggestions)
 - [VS Code：内联补全的文档、位置、上下文与取消接口](https://code.visualstudio.com/api/language-extensions/programmatic-language-features#show-inline-completions)
 - [本次核验的官方说明](https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode)（2026-11-29 核验）
+- [Claude Code：提供上下文、验证入口与规则](https://code.claude.com/docs/en/best-practices)（相关小节核验于 2026-12-15）。

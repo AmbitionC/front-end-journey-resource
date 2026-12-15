@@ -243,6 +243,20 @@ memory_tool.execute("consolidate",
 
 ---
 
+## 当前问题要不要检索长期记忆
+
+先分开“写什么”与“读什么”。写入侧从对话中提取候选事实、偏好、决定或经历，保存主体、来源、时间、有效期与证据；区分用户明确确认的事实、模型推断和当前任务的临时要求，通过授权与事实检查后才落长期存储。短期状态则按会话保存消息、任务进度与工具结果，需要故障恢复时使用持久检查点。LangGraph 的[记忆概念文档](https://docs.langchain.com/oss/python/concepts/memory)将线程内状态和跨线程长期存储分开，并区分响应路径写入与后台写入；这是一种实现参照，不要求所有系统使用该框架。
+
+读取侧可从三类查询开始设计路由：
+
+- “按我上次确认的格式写周报”：明确依赖历史偏好，需要检索当前用户获准的长期记忆。
+- “把下面这段话翻译成英文”：输入通常已经自足，可先不检索长期记忆，减少无关历史干扰。
+- “继续之前那个方案”：存在历史依赖但指代不清，可先在当前会话解析；仍不确定时检索相关任务或澄清，不能随意选一份旧方案。
+
+这些是教学例子，不是万能分类规则。路由可以组合显式历史指代、任务类型、当前上下文是否足够，以及受约束的模型分类；把选择记录成 `need_memory/reason/scope/query`，范围由服务端身份与授权决定。召回后仍检查主体、时效和冲突，未找到记忆就说明缺失，不能把“检索过”当成“已经记得”。
+
+用“应检索/不应检索”样本分别评估漏检、误检及端到端结果：漏检可能忽略用户已确认约束，误检可能注入过期或无关事实。对依赖历史的高风险任务，路由不确定时优先受限检索或澄清；对自足输入则比较关闭检索的基线。检索命中率高并不等于这条路由有用，最终要看答案是否采用了正确且获准的记忆。
+
 ## 记忆压缩与遗忘
 
 记忆系统如果只增不减，会带来存储膨胀和检索退化两个问题。遗忘机制是保持记忆系统健康的必要手段。
@@ -366,6 +380,7 @@ memory_tool.execute("forget", strategy="capacity_based", threshold=policy.capaci
 - [蚂蚁大模型应用秋招一面：记忆评测、事务日志与消息积压](../../../interview/antfin/ai/antfin-ai-11.md)
 - [快手二面：事务快照、缓存与 Agent 项目复盘](../../../interview/kuaishou/ai/kuaishou-ai-23.md)
 - [海康威视 AI Agent 开发一面：可靠工具与任务状态](../../../interview/hikvision/ai/hikvision-ai-1.md)
+- [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 - [科大讯飞 Java 开发一面：Agent 项目与 AI 编程复盘](../../../interview/iflytek/java/iflytek-java-1.md)
 <!-- interview-source-history:end -->
 
@@ -377,3 +392,4 @@ memory_tool.execute("forget", strategy="capacity_based", threshold=policy.capaci
 - [LangGraph — Persistence：checkpointer 与 store](https://docs.langchain.com/oss/python/langgraph/persistence)
 - [OpenClaw — Memory：笔记、加载预算与记忆工具](https://docs.openclaw.ai/concepts/memory)（滚动文档，2026-11-04 核验）。
 - [OpenClaw — Builtin memory engine：文件索引与存储后端](https://docs.openclaw.ai/concepts/memory-builtin)（滚动文档，2026-11-04 核验）。
+- [LangChain：短期、长期与记忆写入策略](https://docs.langchain.com/oss/python/concepts/memory)（相关小节核验于 2026-12-15）。

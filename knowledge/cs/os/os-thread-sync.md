@@ -105,6 +105,19 @@ POSIX mutex 与 Java ReentrantLock 等锁有持有者约束（具体错误行为
 
 [Java 25 Semaphore](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html)也明确区分这一点：初始化为1且使用中始终至多保留一个许可，才是这里的二元用法；其他线程可以释放许可。普通计数信号量仅设初值1不会自动阻止重复释放导致许可增加，所以应用仍须管理获取、归还与取消路径。不能从“同时只准一个进入”推导出所有权、公平性或与某种 mutex 完全相同的错误处理。
 
+## 并发搜索怎样确认所有任务结束
+
+互斥解决“谁能改共享数据”，汇合解决“哪些任务已经结束”。主任务并发启动多个搜索后，应给每项任务登记稳定 ID，并约定结果、失败和取消的报告方式；不能看到线程启动成功，就把它算作搜索完成。题目未指定语言时，先说这个协议，再给所用语言的实现。
+
+一种可移植的做法是保留每个任务的 Future 或等价句柄，在总截止时间内等待这组任务进入终态，再逐项收集结果。Python 的 [`wait(..., return_when=ALL_COMPLETED)`](https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.wait)会等到全部 Future 完成或取消；有超时时还会返回未完成集合。因此“全部结束”包括失败与取消，仍须读取结果或异常，才能判断是不是全部成功。Go 的 [WaitGroup](https://pkg.go.dev/sync#WaitGroup)则负责等待一组任务完成，业务结果和错误需要另行汇集；这些是实现举例，不表示来源项目使用了 Python 或 Go。
+
+```text
+登记预期任务集合 → 有界并发启动 → 每项记录结果/失败/取消
+主任务按同一总截止时间等待 → 对账预期任务与终态集合 → 汇总
+```
+
+若用计数器加条件变量实现，登记必须先于任务可能完成的时刻，递减与通知必须覆盖失败路径，等待方在锁内循环重检完成条件，避免漏通知与伪唤醒。超时后保留未完成 ID，按业务决定返回部分结果、继续查询或取消；取消请求不证明正在执行的网络请求已停止。等待者也不能占满一个有限线程池，再等待只能由同一池执行的子任务。这些是由等待关系推导的设计检查，不是“加一把锁”就自动获得的保证。
+
 ## Go 的锁：把同步原语落到 sync API
 
 前面 POSIX mutex 与 Java monitor 的持有者规则不能直接套到 Go。Go 标准库常用 `sync.Mutex` 做互斥，`sync.RWMutex` 做多读者或单写者的互斥；两者零值都是未锁定状态，可直接使用，但**首次使用后不能复制**。结构体包含这些锁时通常通过指针共享，用指针接收器操作，避免按值传参或返回造成锁副本。以下合同按 [Go sync 官方文档](https://pkg.go.dev/sync)核验。
@@ -464,6 +477,7 @@ graph LR
 - [美团后端暑期一面：RAG 消融、工具调用与并发一致性](../../../interview/meituan/ai/meituan-ai-2.md)
 - [字节 TikTok 后端一面：双 Agent 追问、MySQL 与互斥锁](../../../interview/bytedance/base/bytedance-base-85.md)
 - [快手效果营销实习一面：意图路由、模型容错与业务校验](../../../interview/kuaishou/ai/kuaishou-ai-18.md)
+- [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 - [淘天 AI 应用研发实习：后端基础、Transformer 与训练](../../../interview/alibaba/ai/alibaba-ai-32.md)
 - [腾讯 Agent 实习一面：RAG、工具与通信](../../../interview/tencent/ai/tencent-ai-10.md)
 <!-- interview-source-history:end -->
@@ -493,3 +507,5 @@ graph LR
 - [Java SE 25 Semaphore：二元用法与无所有者语义](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html)（2026-10-29 核验）
 
 - [Go sync：Mutex、RWMutex 与 TryLock API](https://pkg.go.dev/sync)（2026-12-10 核验）
+- [Python concurrent.futures：等待与结果](https://docs.python.org/3/library/concurrent.futures.html)（相关小节核验于 2026-12-15）。
+- [Go sync：WaitGroup](https://pkg.go.dev/sync#WaitGroup)（相关小节核验于 2026-12-15）。
