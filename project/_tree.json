@@ -418,5 +418,83 @@
         }
       }
     ]
+  },
+  {
+    "label": "可分叉的 Agent 沙箱",
+    "key": "project-agent-sandbox",
+    "children": [
+      {
+        "label": "这个项目做什么：能分叉的 Agent 沙箱",
+        "key": "sb-overview",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "沙箱为什么要能分叉、两个开源基座加一层控制面的架构、分几批做、做完手里有什么。"
+        }
+      },
+      {
+        "label": "沙箱是什么：隔离哪几样、分几档",
+        "key": "sb-concepts",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 1,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "Agent 为什么需要沙箱，文件、进程、网络、资源、内核五样隔离，从进程到 MicroVM 的五个档位。"
+        }
+      },
+      {
+        "label": "让它看不见外面：命名空间八步",
+        "key": "sb-namespaces",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 2,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "用 ctypes 直接调 unshare、pivot_root，搭出看不见宿主文件、进程和网卡的笼子。"
+        }
+      },
+      {
+        "label": "让它用不多：rlimit 和 cgroup",
+        "key": "sb-limits",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 3,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "fork 炸弹、吃内存、死循环怎么掐，root 下 rlimit 管不住进程数为什么要 cgroup。"
+        }
+      },
+      {
+        "label": "让它碰不到危险的内核接口：seccomp",
+        "key": "sb-seccomp",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 4,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "清空特权、禁止提权、手写 BPF 过滤器拦掉 40 多个系统调用。"
+        }
+      },
+      {
+        "label": "往笼子里递东西：执行守护和逃逸用例",
+        "key": "sb-execd",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 5,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "沙箱里常驻的执行守护、JSON 行协议，以及 15 条逃逸用例怎么验笼子没漏。"
+        }
+      }
+    ]
   }
 ]
