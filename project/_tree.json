@@ -494,6 +494,30 @@
         "quickRead": {
           "text": "沙箱里常驻的执行守护、JSON 行协议，以及 15 条逃逸用例怎么验笼子没漏。"
         }
+      },
+      {
+        "label": "接上两个开源基座：OpenSandbox 和 CubeSandbox",
+        "key": "sb-backends",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 6,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "同一套接口接容器档的 OpenSandbox 和 MicroVM 档的 CubeSandbox，装机踩的坑和三家逃逸用例对比。"
+        }
+      },
+      {
+        "label": "冷启动、并发和分叉：三家实测",
+        "key": "sb-bench",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 7,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "在 CI 里真跑出来的冷启动、并发启动和分叉耗时，数字背后各自慢在哪。"
+        }
       }
     ]
   }
