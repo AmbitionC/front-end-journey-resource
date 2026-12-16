@@ -542,6 +542,30 @@
         "quickRead": {
           "text": "控制面签短期票据，宿主代理按票放行，挡直连 IP 和 DNS 重绑定，凭证由宿主代为加上。"
         }
+      },
+      {
+        "label": "预热池：该备几个沙箱",
+        "key": "sb-pool",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 10,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "固定大小和按请求速率自适应两种策略，同一段请求回放，命中率和空闲成本一起看；补货跟不上时池子没用。"
+        }
+      },
+      {
+        "label": "接进 Agent：做成 MCP 服务",
+        "key": "sb-mcp",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 11,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "七个工具让任何支持 MCP 的 Agent 直接建沙箱、跑命令、分叉试错，工具出错和输出上限怎么处理。"
+        }
       }
     ]
   }
