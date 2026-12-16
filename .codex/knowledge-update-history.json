@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "records": [
     {
       "key": "transformer-arch",
@@ -8820,6 +8820,16 @@
       "recordedAt": "2026-12-15",
       "status": "pending",
       "reason": "完整目录和正文检索仅命中文本分类选型中的 TextCNN，已阅读完整候选正文；该文讲句子分类架构选择，不解释图像卷积、残差块和投影形状，因此新建独立主题，保留候选强正文。"
+    },
+    {
+      "key": "frontier-msr-refusal-edit-fools-gold",
+      "label": "AI 不肯答的，改几个参数就答了",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261216",
+      "recordedAt": "2026-12-16",
+      "status": "pending",
+      "reason": "Daily frontier digest (owner 2026-12-01): compiled from Microsoft Research blog 2026-12-14 per docs/frontier-daily-routine.md; source read at origin."
     }
   ],
   "deliveryEvidence": {
