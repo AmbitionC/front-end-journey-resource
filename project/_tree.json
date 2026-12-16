@@ -518,6 +518,30 @@
         "quickRead": {
           "text": "在 CI 里真跑出来的冷启动、并发启动和分叉耗时，数字背后各自慢在哪。"
         }
+      },
+      {
+        "label": "分叉树：一个岔路口同时试几条路",
+        "key": "sb-forktree",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 8,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "把沙箱分成几支并行试、按测试打分、留最好的、能回滚；mini 和 OpenSandbox 上的实测耗时。"
+        }
+      },
+      {
+        "label": "能力票据：按任务放行出网，凭证不进沙箱",
+        "key": "sb-tickets",
+        "isLeaf": true,
+        "filePath": "agent-sandbox",
+        "heat": 0,
+        "currRank": 9,
+        "updatedAt": "2026-12-16",
+        "quickRead": {
+          "text": "控制面签短期票据，宿主代理按票放行，挡直连 IP 和 DNS 重绑定，凭证由宿主代为加上。"
+        }
       }
     ]
   }
