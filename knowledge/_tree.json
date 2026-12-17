@@ -377,14 +377,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 25,
+            "heat": 26,
             "currRank": 5,
             "updatedAt": "2026-12-09",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "上下文工程决定模型此刻能看到哪些指令、工具、历史、记忆和检索证据。按任务与预算选择内容，保留来源与权限，压缩后做回归；提供更多文本并不自动让回答更可靠。"
             },
-            "interviewCount": 19,
+            "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1049,6 +1049,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "向量数据库选型",
+            "key": "vector-db-selection",
+            "isLeaf": true,
+            "filePath": "llm/rag",
+            "contentStatus": "published",
+            "heat": 13,
+            "currRank": 5,
+            "updatedAt": "2026-10-29",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "向量库选型先明确数据量、更新频率、延迟召回目标、过滤权限、事务与运维约束，再用真实数据验证。近似索引用召回权衡速度与资源，严格过滤也可能减少有效候选；应同时测更新删除、多租户隔离和成本，产品名称或无过滤基准不能代替场景测试。"
+            },
+            "interviewCount": 7,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "Embedding、检索与答案缓存",
             "key": "rag-cache",
             "isLeaf": true,
@@ -1095,22 +1111,6 @@
             "quickRead": {
               "text": "RAG 对比实验要固定语料、查询、证据标注和系统版本，用代表性、困难与无答案切片构建 Golden Set。组件指标与端到端答案共同回归，调参与最终验收隔离，一次只改变主要变量才能解释效果。"
             }
-          },
-          {
-            "label": "向量数据库选型",
-            "key": "vector-db-selection",
-            "isLeaf": true,
-            "filePath": "llm/rag",
-            "contentStatus": "published",
-            "heat": 12,
-            "currRank": 5,
-            "updatedAt": "2026-10-29",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "向量库选型先明确数据量、更新频率、延迟召回目标、过滤权限、事务与运维约束，再用真实数据验证。近似索引用召回权衡速度与资源，严格过滤也可能减少有效候选；应同时测更新删除、多租户隔离和成本，产品名称或无过滤基准不能代替场景测试。"
-            },
-            "interviewCount": 6,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "文档 Loader、Parser 与版面解析",
@@ -1349,14 +1349,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 42,
+            "heat": 43,
             "currRank": 5,
             "updatedAt": "2026-11-14",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "Skill按需组织任务说明、资源和版本，工具执行仍由运行时校验。MCP解决能力接入，Skill可使用本地或MCP工具，两者可组合；自定义YAML注册表要区分官方格式，发现不等于执行，路径、输入和权限边界也不能被配置绕过。"
             },
-            "interviewCount": 41,
+            "interviewCount": 42,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1381,14 +1381,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 35,
+            "heat": 36,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "MCP 约定宿主、客户端与服务端之间的能力发现和调用，工具、资源与提示各有合同且可按能力实现。先固定协议版本和传输，再校验参数、授权、错误与实际结果；模型提出调用、协议返回成功都不自动证明业务完成。"
             },
-            "interviewCount": 29,
+            "interviewCount": 30,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1472,6 +1472,22 @@
             }
           },
           {
+            "label": "Agent Run Loop、轮次与终止条件",
+            "key": "agent-run-loop",
+            "isLeaf": true,
+            "filePath": "llm/agent",
+            "contentStatus": "published",
+            "heat": 27,
+            "currRank": 5,
+            "updatedAt": "2026-07-16",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "Agent循环依次读取状态、决策、校验、执行、吸收结果并判断是否继续。工具调用成功不等于目标完成；每轮应保留trace、预算与进展证据，区分正常完成、超限、失败和人工介入，避免无限循环。"
+            },
+            "interviewCount": 21,
+            "interviewCountBasis": "verified-public-posts"
+          },
+          {
             "label": "Agent 工具契约、Schema 与错误语义",
             "key": "agent-tool-design",
             "isLeaf": true,
@@ -1483,22 +1499,6 @@
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "Agent 工具以窄意图、Schema、授权、预算、幂等与结果语义形成合同。新增 Action 先按业务意图查重和复用接口，再经评审、契约及场景测试，按版本限定发布并准备停用回退；回退注册不会撤销已发生副作用。"
-            },
-            "interviewCount": 20,
-            "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "Agent Run Loop、轮次与终止条件",
-            "key": "agent-run-loop",
-            "isLeaf": true,
-            "filePath": "llm/agent",
-            "contentStatus": "published",
-            "heat": 26,
-            "currRank": 5,
-            "updatedAt": "2026-07-16",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "Agent循环依次读取状态、决策、校验、执行、吸收结果并判断是否继续。工具调用成功不等于目标完成；每轮应保留trace、预算与进展证据，区分正常完成、超限、失败和人工介入，避免无限循环。"
             },
             "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"
@@ -1525,14 +1525,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 21,
+            "heat": 22,
             "currRank": 5,
             "updatedAt": "2026-12-10",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "把摘要当带来源和版本的工作视图；长期记忆另按主体、范围、证据与更新规则提炼候选，校验通过后才保存。同步压缩先校验后替换，异步提交须防迟到覆盖。"
             },
-            "interviewCount": 15,
+            "interviewCount": 16,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1589,15 +1589,31 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 15,
+            "heat": 16,
             "currRank": 5,
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
-            "interviewCount": 9,
+            "interviewCount": 10,
             "interviewCountBasis": "verified-public-posts",
             "quickRead": {
               "text": "Agent 评测同时检查任务完成、工具与轨迹约束，以及成本、延迟和鲁棒性。优先用环境终态或可执行测试判断结果，开放质量使用经人工样本校准的 Judge。冻结任务、环境与模型配置，按场景切片并保留失败证据，单个准确率不能代替整体可靠性。"
             }
+          },
+          {
+            "label": "任务规划、分解与动态重规划",
+            "key": "agent-planning",
+            "isLeaf": true,
+            "filePath": "llm/agent",
+            "contentStatus": "published",
+            "heat": 16,
+            "currRank": 5,
+            "updatedAt": "2026-07-16",
+            "interviewBaseHeat": 6,
+            "quickRead": {
+              "text": "可靠规划先固定目标、约束与完成证据，再用依赖和状态组织任务，观察经过校验的结果后有限重规划。已完成副作用、授权与预算不能被新计划悄悄改写。"
+            },
+            "interviewCount": 10,
+            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "工具发现、选择与路由",
@@ -1614,22 +1630,6 @@
             "quickRead": {
               "text": "工具选择不是把全部函数一次性塞进上下文，再让模型挑一个名字。生产系统要先按身份与策略裁剪可见集合，再做能力匹配和语义排序，只向模型暴露少量允许候选，并在真正执行前重新授权。"
             }
-          },
-          {
-            "label": "任务规划、分解与动态重规划",
-            "key": "agent-planning",
-            "isLeaf": true,
-            "filePath": "llm/agent",
-            "contentStatus": "published",
-            "heat": 15,
-            "currRank": 5,
-            "updatedAt": "2026-07-16",
-            "interviewBaseHeat": 6,
-            "quickRead": {
-              "text": "可靠规划先固定目标、约束与完成证据，再用依赖和状态组织任务，观察经过校验的结果后有限重规划。已完成副作用、授权与预算不能被新计划悄悄改写。"
-            },
-            "interviewCount": 9,
-            "interviewCountBasis": "verified-public-posts"
           },
           {
             "label": "工具结果校验、解析与反馈",
@@ -2020,6 +2020,22 @@
             "interviewCountBasis": "verified-public-posts"
           },
           {
+            "label": "线上反馈、评估集与持续改进闭环",
+            "key": "agent-feedback-loop",
+            "isLeaf": true,
+            "filePath": "llm/production",
+            "contentStatus": "published",
+            "heat": 15,
+            "currRank": 5,
+            "updatedAt": "2026-07-16",
+            "interviewBaseHeat": 6,
+            "interviewCount": 9,
+            "interviewCountBasis": "verified-public-posts",
+            "quickRead": {
+              "text": "线上反馈闭环不是收集点赞后直接改 prompt，而是把生产信号转换为可复现案例，进入版本化评估集，用离线和人工校准验证候选变更，再通过受控发布观察真实影响。每个箭头都有质量门，才能避免“修一个案例，退化一大片”。"
+            }
+          },
+          {
             "label": "Agent 单元、集成、场景与端到端测试",
             "key": "agent-test-pyramid",
             "isLeaf": true,
@@ -2049,22 +2065,6 @@
             },
             "interviewCount": 8,
             "interviewCountBasis": "verified-public-posts"
-          },
-          {
-            "label": "线上反馈、评估集与持续改进闭环",
-            "key": "agent-feedback-loop",
-            "isLeaf": true,
-            "filePath": "llm/production",
-            "contentStatus": "published",
-            "heat": 14,
-            "currRank": 5,
-            "updatedAt": "2026-07-16",
-            "interviewBaseHeat": 6,
-            "interviewCount": 8,
-            "interviewCountBasis": "verified-public-posts",
-            "quickRead": {
-              "text": "线上反馈闭环不是收集点赞后直接改 prompt，而是把生产信号转换为可复现案例，进入版本化评估集，用离线和人工校准验证候选变更，再通过受控发布观察真实影响。每个箭头都有质量门，才能避免“修一个案例，退化一大片”。"
-            }
           },
           {
             "label": "Agent 可观测性与全链路 Tracing",
@@ -5425,14 +5425,14 @@
             "isLeaf": true,
             "filePath": "data-structure/algorithm",
             "contentStatus": "published",
-            "heat": 27,
+            "heat": 28,
             "currRank": 5,
-            "updatedAt": "2026-11-15",
+            "updatedAt": "2026-12-17",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "哈希表通过哈希定位桶，再用相等性和冲突处理确定映射。Java 实现须注明版本：JDK 8 的 HashMap 结合链表、条件树化和扩容桶拆分；OpenJDK 25 的并发容器另有 CAS、桶级协调和协助扩容，容器安全不等于复合业务原子。"
+              "text": "哈希表按key定位并处理冲突，平均常数时间依赖分布与负载。解题先定义key、value和写入时机：异位词分组用保留字符次数的排序签名，前缀和按目标保存最早位置或频次；计算复杂度时计入签名构造、字符总长与输出，Java并发题另按JDK版本说明合同。"
             },
-            "interviewCount": 17,
+            "interviewCount": 18,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -6129,14 +6129,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 27,
+            "heat": 28,
             "currRank": 5,
             "updatedAt": "2026-11-04",
             "quickRead": {
               "text": "从具体用户流程、痛点、基线和风险收敛最小可验收产品。KANO 分析功能满足与满意的关系，四象限须先定义两轴，再结合成本、依赖与证据验证排序；员工反馈报告还需防小群体与自由文本重新识别。"
             },
             "interviewBaseHeat": 6,
-            "interviewCount": 21,
+            "interviewCount": 22,
             "interviewCountBasis": "verified-public-posts"
           },
           {
