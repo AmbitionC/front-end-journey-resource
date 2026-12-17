@@ -2228,6 +2228,23 @@
             ],
             "updatedAt": "2026-11-04",
             "contentFormat": "short-qa-v2"
+          },
+          {
+            "label": "阿里国际 AI 开发一面：Agent 恢复、上下文与评测",
+            "key": "alibaba-ai-41",
+            "isLeaf": true,
+            "filePath": "alibaba/ai",
+            "department": "阿里国际",
+            "role": "大模型应用开发",
+            "roleCategory": "AI 与 Agent 工程",
+            "tags": [
+              "Agent",
+              "MCP",
+              "上下文",
+              "评测"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-17"
           }
         ]
       },

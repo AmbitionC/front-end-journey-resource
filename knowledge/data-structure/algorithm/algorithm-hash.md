@@ -84,6 +84,38 @@ function twoSum(nums, target) {
 
 计数问题的 value 是频次；分组问题的 key 是规范化签名；去重只关心成员关系，使用 Set 更直接。若问题要求稳定输出、全部配对或保留重复位置，value 就可能是数组而不是单个索引。
 
+## 字母异位词分组：把等价关系变成规范化 key
+
+字母异位词要求每种字符出现的次数相同，字符顺序可以不同。分组时，key 不能是字符集合：`"ab"` 与 `"aab"` 的集合相同，次数却不同；字符编码之和也可能碰撞。应构造满足“签名相同，当且仅当两串互为异位词”的表示，再把原字符串追加到该签名对应的列表。
+
+最直接的签名是排序后的字符序列：排序只改变位置，保留所有字符及其次数；两个序列排序后相同，意味着每种字符的次数都相同，反过来也成立。
+
+| 原字符串 | 排序签名 | 归入的组 |
+| --- | --- | --- |
+| `eat` | `a,e,t` | 与 `tea`、`ate` 同组 |
+| `tea` | `a,e,t` | 与 `eat`、`ate` 同组 |
+| `tan` | `a,n,t` | 与 `nat` 同组 |
+
+下面的 Python 示例用不可变元组作字典 key，保留原字符串，不把排序结果当作输出；[`sorted`](https://docs.python.org/3/library/functions.html#sorted)返回排序后的新列表，[字典 key 的可哈希要求](https://docs.python.org/3/library/stdtypes.html#mapping-types-dict)决定这里不能直接用列表作 key。
+
+```python
+def group_anagrams(words):
+    groups = {}
+    for word in words:
+        signature = tuple(sorted(word))
+        groups.setdefault(signature, []).append(word)
+    return list(groups.values())
+
+print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
+# [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+```
+
+扫描到第 i 个字符串后，每个已处理字符串恰好出现在自己签名的列表里，这是循环不变量。追加不会删除重复项；空字符串的签名是空元组，所以多个空串也能正确成组。组与组之间的顺序通常不影响分组正确性，若业务要求特定顺序，再单独定义排序规则。
+
+设字符串数为 N、各串长度为 mᵢ、总字符数为 T、最长串长度为 L。在字典操作的平均性能模型下，排序、构造和哈希签名的总时间为 O(N + Σ mᵢ log(mᵢ + 1))，可上界为 O(N + T log(L + 1))；不能只说 O(N)，因为 key 也要构造和读取。唯一签名最坏保存 O(T) 个字符引用，返回的分组列表保存 O(N) 个原字符串引用，再加至多 O(L) 的当前排序临时空间，总额外空间上界为 O(N + T)，不复制输入字符串内容。
+
+原题若只记录“字母异位词分组”，不能自行补上字符集条件。本例按 Unicode 码点处理并区分大小写，不把视觉相同但编码不同的字符自动合并；若需求按用户感知字符、忽略大小写或做 Unicode 规范化，应先约定这些规则。[LeetCode 49 的公开题面](https://leetcode.com/problems/group-anagrams/description/)明确限定小写英文字母，在这个额外前提下才可用固定 26 维计数元组作 key，把时间降为 O(T + 26N)。计数签名仍须保留各维边界，不能把数字直接无分隔拼接；字符集不固定时，排序签名更容易解释和验证。
+
 ## 前缀和：为什么保存最早位置
 
 要求连续子数组和为 `k` 时，定义 `prefix[i]` 为下标 `0..i` 的和。若之前位置 `j` 的前缀和等于 `prefix[i] - k`，则 `j+1..i` 的和为 `k`。哈希表的 key 是前缀和，value 应保留它第一次出现的位置：对同一右端点，越早的左边界产生越长区间。
@@ -265,6 +297,7 @@ while iterator.hasNext():
 - [腾讯 AI Agent 应用开发一面：上下文、强化学习与系统基础](../../../interview/tencent/ai/tencent-ai-11.md)
 - [海康威视 AI Agent 开发一面：可靠工具与任务状态](../../../interview/hikvision/ai/hikvision-ai-1.md)
 - [字节 AML / 火山方舟 AI Infra 一面：Agent Runtime、OS 与网络（2026 年 8 月）](../../../interview/bytedance/base/bytedance-base-17.md)
+- [阿里国际 AI 开发一面：Agent 恢复、上下文与评测](../../../interview/alibaba/ai/alibaba-ai-41.md)
 - [腾讯后台开发暑期一面：Java 内存、并发与检索](../../../interview/tencent/ai/tencent-ai-31.md)
 <!-- interview-source-history:end -->
 
@@ -282,3 +315,6 @@ while iterator.hasNext():
 - [OpenJDK 25 GA — ConcurrentHashMap 实现](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java)
 - [OpenJDK 7u80-b15 — Segment 历史实现](https://github.com/openjdk/jdk7u/blob/jdk7u80-b15/jdk/src/share/classes/java/util/concurrent/ConcurrentHashMap.java)
 - [Spring 7.0.5 — Bean scopes](https://github.com/spring-projects/spring-framework/blob/v7.0.5/framework-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc)
+
+- [Python：sorted 与新排序列表](https://docs.python.org/3/library/functions.html#sorted)
+- [LeetCode 49：Group Anagrams 题面与字符集约束](https://leetcode.com/problems/group-anagrams/description/)

@@ -154,6 +154,7 @@ Agent 项目第一版，最适合自动化哪类步骤？
 - [大疆后端开发一面：用例生成 Agent 深挖、WebSocket 与上传架构](../../interview/dji/base/dji-base-1.md)
 - [阿里 AI 应用开发二面：项目验证、多智能体与记忆治理](../../interview/alibaba/ai/alibaba-ai-36.md)
 - [京东金融推荐算法实习一面：画像图谱与研究选题](../../interview/jd/ai/jd-ai-6.md)
+- [阿里国际 AI 开发一面：Agent 恢复、上下文与评测](../../interview/alibaba/ai/alibaba-ai-41.md)
 - [阿里国际 Java 二面：RAG 数据评测、微调与代码生成](../../interview/alibaba/ai/alibaba-ai-26.md)
 - [字节前端全栈实习一面：渲染、Worker 与认证](../../interview/bytedance/base/bytedance-base-38.md)
 - [科大讯飞 Java 开发一面：Agent 项目与 AI 编程复盘](../../interview/iflytek/java/iflytek-java-1.md)
