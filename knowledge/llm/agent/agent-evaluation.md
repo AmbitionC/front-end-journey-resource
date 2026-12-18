@@ -62,6 +62,28 @@ $$\text{平均推理步骤} = \frac{1}{N_{\text{正确}}} \sum_{i \in \text{正�
 
 鲁棒性差的 Agent 在测试集上表现好，但在生产中遇到真实用户的各种奇怪输入时会频繁失败。
 
+### 失败恢复率：恢复的是任务，还是某次工具调用
+
+工具重试后返回成功，只证明那次调用得到了结果；后续步骤仍可能出错。任务级恢复应要求：运行先遇到已记录的失败，随后在原任务的时间、调用与成本预算内，满足独立验收的目标和硬约束。[Anthropic 的 Agent 评测指南](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)区分任务、一次执行、轨迹与环境终态；下面据此设计统计口径，并非该指南规定的统一指标。
+
+先固定任务版本、初始环境、故障注入位置、恢复资格与预算。一次任务运行内的多次工具尝试只计一个任务；同一用例重复运行则分别记录 run ID，不能把尝试数混成任务数。建议同时报告：
+
+| 指标 | 分子与分母 | 回答的问题 |
+| --- | --- | --- |
+| 首次无故障成功率 | 未经历所定义失败且验收成功的任务运行数 / 全部合格任务运行数 | 系统本来有多稳定 |
+| 可恢复失败的任务恢复率 | 首次失败后在预算内恢复且验收成功的任务运行数 / 遇到首个失败且按预定规则允许恢复的任务运行数 | 恢复策略能救回多少合格失败任务 |
+| 最终任务成功率 | 预算内验收成功的任务运行数 / 全部合格任务运行数 | 用户最后得到多少合格结果 |
+
+恢复分母在首次失败时按错误类别、操作语义与政策确定，不能在重试失败后将样本删掉。永久错误、权限拒绝等不适用自动恢复的任务单列，同时保留在总体任务结果中；允许恢复但最终超时、预算耗尽或副作用仍未知的任务，留在恢复分母中且不计成功。需要人工接管的任务可另报人工协助后的解决率，不能算自动恢复成功。观察窗口尚未结束的运行标记进行中，公开其数量；分母为零时显示无定义。
+
+例如，教学任务集有 100 次合格运行，80 次首次无故障成功，20 次遇到失败。其中 15 次按预定规则允许恢复，最终 9 次在预算内通过验收，3 次仍失败、2 次预算耗尽、1 次副作用未知；另外 5 次不允许自动恢复。此时恢复率是 9/15＝60%，最终任务成功率是 89/100＝89%，不能把多次重试累计成多个恢复成功，也不能只用成功的 9 次作分母。这些数字仅用于解释口径。
+
+写工具超时后，先按 operation ID 或幂等键查询真实状态。已提交就取回原结果并继续验收；无法确认时保持未知并对账或升级。不能为提高恢复率盲目重发或换工具重复写入。[RFC 9110 的幂等语义](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)约束非幂等请求的自动重试；[AWS 的重试指南](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)也说明超时不代表副作用未发生，重试还可能放大过载。
+
+恢复率要和净成功增益一起看。在相同任务、初始环境和可比较预算下，逐任务比较新旧策略的最终结果：新增成功数减去由成功变失败的数量，再除以总任务数，才是成功率的净变化。上例若旧策略已有 85 次成功，新策略的净提升是 4 个百分点，不能把救回的 9 次都当成相对旧策略的收益；还应报告具体哪些任务改善或退化，并用重复运行和不确定性说明检查波动。
+
+同时统计额外模型与工具调用、退避等待、对账和人工成本，以及端到端延迟与重复副作用。单位成功任务成本应把所有合格运行的失败与重试成本计入分子。恢复更多却频繁超预算或制造重复写入，仍可能不值得上线；预算内恢复和安全约束应分别验收，不能相互抵消。
+
 ### 成本（Cost）
 
 评估**经济可行性**：
@@ -282,6 +304,7 @@ Self-Refine可以按“生成候选 → 对照任务要求给出具体反馈 →
 <!-- interview-source-history:start -->
 - [阿里国际 Accio Agent 算法一面：数据合成、任务环境与 GUI Agent](../../../interview/alibaba/ai/alibaba-ai-3.md)
 - [小红书 Agent 开发二面：结论正确性、安全边界与本地云端扩展](../../../interview/redbook/ai/redbook-ai-3.md)
+- [字节 Agent 应用开发：工具调用、记忆与评测](../../../interview/bytedance/base/bytedance-base-91.md)
 - [字节豆包 Seed Agent 开发一面：状态、容错与效果评测（2026 年 8 月）](../../../interview/bytedance/base/bytedance-base-20.md)
 - [阿里淘天 Agent 算法一面：任务构造、轨迹与训练路线](../../../interview/alibaba/ai/alibaba-ai-4.md)
 - [百度后端 Go / Agent 一面：会话恢复、记忆冲突与评测](../../../interview/baidu/ai/baidu-ai-2.md)
@@ -294,6 +317,9 @@ Self-Refine可以按“生成候选 → 对照任务要求给出具体反馈 →
 
 ## 参考资料
 
+- [Anthropic：任务、执行轨迹与环境终态](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [AWS Builders' Library：Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [RFC 9110：Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
 - [scikit-learn：分类指标与平均方式](https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics)
 - [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688)
 - [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854)
