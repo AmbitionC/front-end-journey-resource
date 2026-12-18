@@ -100,6 +100,7 @@ Canary 让少量合格用户真实使用，限制工具和预算，设置自动�
 - [快手测开二面：Agent 交接、轨迹评测与业务测试](../../interview/kuaishou/ai/kuaishou-ai-24.md)
 - [字节 AI 平台一面：Agent 评测、框架与数据结构](../../interview/bytedance/base/bytedance-base-33.md)
 - [京东推荐算法暑期一面：客服指标、记忆与意图识别](../../interview/jd/ai/jd-ai-8.md)
+- [字节 Agent 应用开发：工具调用、记忆与评测](../../interview/bytedance/base/bytedance-base-91.md)
 - [字节全栈：多智能体导购、客户端与系统评测](../../interview/bytedance/base/bytedance-base-43.md)
 - [字节 AI 全栈一面：Pipeline 质量、Doris 与消息轮播](../../interview/bytedance/base/bytedance-base-23.md)
 - [字节 Agent：幻觉、任务恢复与 Java 基础](../../interview/bytedance/base/bytedance-base-50.md)

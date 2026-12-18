@@ -1253,6 +1253,24 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-10"
+          },
+          {
+            "label": "字节 Agent 应用开发：工具调用、记忆与评测",
+            "key": "bytedance-base-91",
+            "isLeaf": true,
+            "filePath": "bytedance/base",
+            "department": "其他",
+            "role": "Agent 应用开发",
+            "roleCategory": "Agent 与后端工程",
+            "tags": [
+              "Agent",
+              "MCP",
+              "ReAct",
+              "记忆",
+              "评测"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-18"
           }
         ]
       },
