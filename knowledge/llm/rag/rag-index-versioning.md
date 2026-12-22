@@ -119,6 +119,7 @@ V2 上线后发现关键切片召回退化，该怎么回滚？
 
 <!-- interview-source-history:start -->
 - [腾讯 AI 后端实习面经：编排、重试与知识库更新](../../../interview/tencent/ai/tencent-ai-19.md)
+- [快手电商一面：RAG、技能验收与编排（2026 年 9 月）](../../../interview/kuaishou/ai/kuaishou-ai-27.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
