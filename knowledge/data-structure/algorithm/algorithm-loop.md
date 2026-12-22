@@ -298,6 +298,63 @@ def count_identical_placements(m, n):
 
 `count_identical_placements(4,2)` 为 3，对应 `[4,0]`、`[3,1]`、`[2,2]`；`(7,3)` 为 8。这里把 `(0,0)` 定义为一种空安排，零盘但有苹果则为 0。状态数至多 O(m·min(m,n))，缓存空间同阶；加法成本还取决于方案数的位数。递归深度随参数增长，受 [Python 解释器递归上限](https://docs.python.org/3.14/library/sys.html#sys.getrecursionlimit)约束，大输入可按同一依赖改写为迭代表，不能只增加缓存就宣称没有栈风险。
 
+## 从字符串推断 Tensor Shape：子数组必须返回相同结构
+
+给定序列化为字符串的多维数组，维度数量未知，返回每一维的元素个数。例如输入字符串 `"[[[7,7,7],[8,8,8]]]"`，其最外层有 1 个数组，下一层有 2 个数组，最内层各有 3 个数，所以 shape 为 `[1,2,3]`，维数为 `len(shape) = 3`。只沿第一个子数组向下数，能得到这个例子的答案，却不能验证其余分支是否也是同样的形状。
+
+原题没有说明序列化格式、空数组、锯齿数组或非法输入如何处理，先与面试官确认。**以下代码作教学约定**：输入使用 JSON 语法，根节点必须是数组，叶子必须是有限数字，各层必须构成矩形。`[]` 记为 `[0]`，`[[],[]]` 记为 `[2,0]`；空数组没有内容，不能从中推断额外的尾部维度。`[[1],[2,3]]`、`[1,[2]]` 则拒绝。这些是本实现的合同，不能当作原题已提供的保证。
+
+[RFC 8259 的数组规则](https://www.rfc-editor.org/rfc/rfc8259.html#section-5)允许同一个 JSON 数组包含不同类型的值，因此“JSON 解析成功”并不等于“矩形数值 Tensor”。用 [`json.loads`](https://docs.python.org/3/library/json.html#json.loads)解析数据，不用 `eval` 执行输入；Python 默认还接受 `NaN` 等扩展常量，下面显式拒绝，并检查数值转换后是否有限。
+
+```python
+import json
+import math
+
+
+def tensor_shape(serialized):
+    def reject_constant(value):
+        raise ValueError("non-JSON numeric constant: " + value)
+
+    root = json.loads(serialized, parse_constant=reject_constant)
+    if not isinstance(root, list):
+        raise ValueError("root must be an array")
+
+    def visit(node):
+        if not isinstance(node, list):
+            # bool 是 Python int 的子类；本教学合同不把它当数值叶子。
+            if type(node) not in (int, float):
+                raise ValueError("leaf must be a number")
+            if type(node) is float and not math.isfinite(node):
+                raise ValueError("leaf must be finite")
+            return ()                    # 标量不增加数组维度
+        if not node:
+            return (0,)
+
+        child_shape = visit(node[0])
+        for index in range(1, len(node)):
+            if visit(node[index]) != child_shape:
+                raise ValueError("ragged array")
+        return (len(node),) + child_shape
+
+    return list(visit(root))
+
+
+shape = tensor_shape("[[[7,7,7],[8,8,8]]]")
+assert shape == [1, 2, 3]
+assert len(shape) == 3
+assert tensor_shape("[1,2,3]") == [3]
+assert tensor_shape("[]") == [0]
+assert tensor_shape("[[],[]]") == [2, 0]
+```
+
+递归的不变量是：`visit(node)` 要么返回该子树完整且已经过验证的 shape，要么报告输入不符合合同。数字返回空元组；数组先得到第一个子节点的 shape，再验证所有兄弟相同，最后把自己的长度放到前面。对示例，自底向上依次得到 `()` → `(3,)` → `(2,3)` → `(1,2,3)`。若只检查第一个分支，`[[1,2],[3]]` 就会被错误地接受为 `[2,2]`；若只比较兄弟长度，深一层的结构不一致仍可能漏检。
+
+测试时至少覆盖正常矩形、空数组、不同深度、不同长度、混合标量与数组、非法 JSON 和非数值叶子。例如 `[[1],[2,3]]`、`[1,[2]]`、`[[],[1]]`、`{}`、`[true]` 与 `[NaN]` 均应拒绝。若合同允许字符串等叶子，只改叶子验证规则；若允许锯齿数组，就不能再用一个统一的 shape 向量概括所有分支。
+
+设输入长度为 `L`，解析后节点数为 `V`，最大数组深度为 `D`。普通数值输入的解析约为 `O(L)`，但上面实现的 shape 元组拼接与比较并非常数成本：总时间上界为 `O(L + V·D)`。只有一个子数组的深链也会反复复制越来越长的元组，产生 `Θ(D²)` 工作，不能直接声称整段代码是线性的。递归栈为 `O(D)`，返回结果为 `O(D)`；处理后续兄弟时，各祖先帧可能同时保留不同长度的 `child_shape`，最坏辅助空间上界为 `O(D²)`，另有解析树和原始文本的空间。超长数字的转换成本也需要单独计入。
+
+这是便于讲清结构校验的递归实现，未承诺处理任意深度输入。解析器和 `visit` 都可能碰到资源或递归限制；面对不可信输入，应先限制字节数，并根据所用解析器落实嵌套深度与节点预算。改成显式栈可以避免遍历时的 Python 调用栈限制，但不会自动消除解析阶段的资源风险。[Python JSON 的实现限制](https://docs.python.org/3/library/json.html#implementation-limitations)也提醒应限制不可信输入所消耗的资源。
+
 ## 手写 JSON 深合并：先约定冲突规则，再写递归
 
 「把两个多层嵌套的 JSON 深度合并，类型冲突怎么办」没有标准答案。[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)只定义 JSON 的值、对象与数组，不规定怎样合并，所以动手前先说清规则。这里约定：
@@ -419,8 +476,10 @@ function mergeJson(left, right, depth = 0) {
 - [字节全栈：多智能体导购、客户端与系统评测](../../../interview/bytedance/base/bytedance-base-43.md)
 - [字节 Managed Agent 校招一面：评测、运行链路与后端基础](../../../interview/bytedance/base/bytedance-base-26.md)
 - [快手商业化效果营销一面：多 Agent 协作、Netty 与限流](../../../interview/kuaishou/ai/kuaishou-ai-4.md)
+- [快手电商一面：RAG、技能验收与编排（2026 年 9 月）](../../../interview/kuaishou/ai/kuaishou-ai-27.md)
 - [字节全栈二、三面：幂等、索引与字符串匹配](../../../interview/bytedance/base/bytedance-base-32.md)
 - [字节 Agent 开发一面：上下文工程、协作与编程基础（2026 年 8 月）](../../../interview/bytedance/base/bytedance-base-19.md)
+- [字节红果后端日常实习二面：多渠道、记忆与 ReAct](../../../interview/bytedance/base/bytedance-base-92.md)
 - [字节二面：MySQL 索引、最大乘积子数组与推送重连](../../../interview/bytedance/base/bytedance-base-75.md)
 - [字节财经保险 AI 全栈实习一面：项目设计、AI Coding 与 Diff](../../../interview/bytedance/base/bytedance-base-34.md)
 - [腾讯混元 AI 后台开发暑期实习一面：数据安全、OpenClaw 与并发手写](../../../interview/tencent/ai/tencent-ai-27.md)

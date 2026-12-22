@@ -404,6 +404,12 @@ asyncio 能明显提升哪类任务的吞吐？
 
 **答案：A。** gather 按传入顺序返回全部结果，适合统一处理；wait 返回已完成和未完成两个集合，可以部分取消。
 
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [字节红果后端日常实习二面：多渠道、记忆与 ReAct](../../../interview/bytedance/base/bytedance-base-92.md)
+<!-- interview-source-history:end -->
+
 ## 参考资料
 
 - [Python asyncio documentation](https://docs.python.org/3/library/asyncio.html)

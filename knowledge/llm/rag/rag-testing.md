@@ -137,6 +137,7 @@ RAG 改版的发布门禁，下面哪种设置最合理？
 
 <!-- interview-source-history:start -->
 - [美团大模型应用算法一面：融合检索、重排与评测](../../../interview/meituan/ai/meituan-ai-6.md)
+- [快手电商一面：RAG、技能验收与编排（2026 年 9 月）](../../../interview/kuaishou/ai/kuaishou-ai-27.md)
 - [淘天 AI 应用开发暑期实习二面：RAG 评测、工具与成本控制](../../../interview/alibaba/ai/alibaba-ai-31.md)
 - [字节 Agent 暑期实习一面：摘要、工具预算与链表](../../../interview/bytedance/base/bytedance-base-27.md)
 - [京东后端一面：会话存储与 RAG 评测](../../../interview/jd/ai/jd-ai-2.md)

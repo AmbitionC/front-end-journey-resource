@@ -1345,6 +1345,31 @@
             "contentFormat": "short-qa-v2"
           }
         ]
+      },
+      {
+        "key": "bytedance-department-hongguo",
+        "label": "红果",
+        "nodeType": "department",
+        "children": [
+          {
+            "label": "字节红果后端日常实习二面：多渠道、记忆与 ReAct",
+            "key": "bytedance-base-92",
+            "filePath": "bytedance/base",
+            "department": "红果",
+            "roleCategory": "Agent 与后端工程",
+            "role": "后端开发日常实习",
+            "tags": [
+              "Agent",
+              "Python",
+              "记忆",
+              "ReAct",
+              "算法"
+            ],
+            "isLeaf": true,
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-21"
+          }
+        ]
       }
     ],
     "nodeType": "company"
@@ -3370,6 +3395,30 @@
           }
         ],
         "nodeType": "department"
+      },
+      {
+        "key": "kuaishou-department-ecommerce-wireless",
+        "label": "电商事业部·无线开发中心",
+        "nodeType": "department",
+        "children": [
+          {
+            "label": "快手电商一面：RAG、技能验收与编排（2026 年 9 月）",
+            "key": "kuaishou-ai-27",
+            "filePath": "kuaishou/ai",
+            "department": "电商事业部·无线开发中心",
+            "roleCategory": "Agent 与后端工程",
+            "role": "原文未说明岗位全称",
+            "tags": [
+              "Agent",
+              "RAG",
+              "Skill",
+              "动态规划"
+            ],
+            "isLeaf": true,
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-21"
+          }
+        ]
       }
     ],
     "nodeType": "company"

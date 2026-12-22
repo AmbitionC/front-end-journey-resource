@@ -96,6 +96,14 @@ Skill 是把「某类任务该怎么做」固化下来、供 Agent 按需加载�
 
 这套机制把“能找到一个 Skill”和“敢在生产环境运行它”分开：前者由检索与路由解决，后者由供应链校验、沙箱执行、权限控制和审计共同保证。
 
+## 让 SOP 的步骤成为可验证的准入条件
+
+把 SOP 写进 Prompt 或 Skill，能告诉模型应该怎样做；严格执行还需要宿主检查步骤能否进入、产物是否满足条件。[Agent Skills 规范](https://agentskills.io/specification)定义说明与资源的组织，并不替应用实现业务状态机；[LangGraph 的 Workflow 与 Agent 文档](https://docs.langchain.com/oss/python/langgraph/workflows-agents)也区分预定代码路径和模型动态决策。下面是应用设计，不是 Skill 格式自带的保证。
+
+例如“方案→实现→验收”可保留三个独立状态：方案阶段固定需求和验收条件；实现阶段提交具体产物及版本；验收阶段对该版本运行检查，保存实际命令、结果和仍未覆盖的条件。方案写完不代表代码已实现，模型自称完成或另一模型同意也不能替代检查证据。更完整的开发流程见 [Coding Agent](agent-coding.md)。
+
+运行时在动作前核对前置状态、允许的工具及权限，在动作后校验输出契约；条件未满足就暂停或进入明确的修复分支。通过记录要绑定需求、产物和检查版本，任一相关输入改变就重新判定，不能沿用旧产物的“通过”。外部动作结果不明时先核对副作用，避免直接重放。Skill 负责说明步骤，宿主负责执行边界，验收依据应独立于本次生成结果；两者如何组合见 [确定性 Workflow 与 Agent](agent-deterministic-workflow.md)。
+
 ## 从执行经验演进到新 Skill
 
 成功轨迹、失败复盘和人工修正先作为候选经验，经过用途检查、脱敏与语义去重，再提炼适用条件、步骤、反例和验收标准；一次成功不能直接写成永久规则。用未参与本轮编写的固定任务比较旧版与候选，观察任务成功、误触发、权限边界、延迟与成本，通过后发布新版本并保留回退。在途任务继续使用已绑定的合适版本，候选 Skill 不应自行修改线上验收规则来证明自己有效。[官方 Skill 迭代与评估说明](https://code.claude.com/docs/en/skills#evaluate-and-iterate-on-a-skill)提供测试与迭代入口；上述版本和发布门禁是应用治理设计。
@@ -169,6 +177,7 @@ MCP 组织宿主与服务器的能力发现和调用，Skill 组织按需加载�
 - [大疆创新 AI Agent 开发面经：容错、Token 与后端基础](../../../interview/dji/ai/dji-ai-1.md)
 - [腾讯 WXG 一面：转人工 Agent、Skill 与检索边界](../../../interview/tencent/ai/tencent-ai-16.md)
 - [美团 AI 全栈日常实习一面：记忆、Skill 与链表合并](../../../interview/meituan/ai/meituan-ai-11.md)
+- [快手电商一面：RAG、技能验收与编排（2026 年 9 月）](../../../interview/kuaishou/ai/kuaishou-ai-27.md)
 - [字节 Agent 实习：异步消息、上下文与容器隔离](../../../interview/bytedance/base/bytedance-base-41.md)
 - [字节 Agent 开发一面：上下文工程、协作与编程基础（2026 年 8 月）](../../../interview/bytedance/base/bytedance-base-19.md)
 - [字节 Agent 暑期实习一面：摘要、工具预算与链表](../../../interview/bytedance/base/bytedance-base-27.md)
@@ -201,3 +210,4 @@ MCP 组织宿主与服务器的能力发现和调用，Skill 组织按需加载�
 - [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [Agent Skills — Specification](https://agentskills.io/specification)：格式与渐进式披露层次。
 - [Agent Skills — Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions)：触发正负例与训练、验证分离。
+- [LangGraph — Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)：固定流程与模型动态决策的区别。
