@@ -26,27 +26,7 @@
 
 协程（Coroutine）是可以在执行中途暂停（suspend）并在之后恢复（resume）的函数。Python 用 `async def` 定义协程函数，调用它返回的是一个协程对象，而非立即执行。
 
-```mermaid
-sequenceDiagram
-    participant EL as 事件循环 (Event Loop)
-    participant C1 as 协程 A：LLM 请求
-    participant C2 as 协程 B：向量检索
-    participant C3 as 协程 C：工具调用
-
-    EL->>C1: 调度执行
-    C1->>EL: await httpx.post()（挂起）
-    EL->>C2: 调度执行
-    C2->>EL: await db.query()（挂起）
-    EL->>C3: 调度执行
-    C3->>EL: await search()（挂起）
-    Note over EL: epoll/select 检查 I/O 完成
-    EL->>C2: I/O 完成，恢复
-    C2->>EL: 返回结果
-    EL->>C1: I/O 完成，恢复
-    C1->>EL: 返回结果
-    EL->>C3: I/O 完成，恢复
-    C3->>EL: 返回结果
-```
+上方时间线以三个 Task 的 I/O 等待展示轮流推进：一个 Task 挂起后，事件循环可执行其他已就绪任务；就绪后的恢复次序取决于实际等待与调度，并非固定顺序。网络请求应使用异步客户端，例如下方 `httpx.AsyncClient` 实例的 `await client.post(...)`；模块级 `httpx.post()` 是同步调用，不能直接作为异步请求来等待。
 
 关键认知：事件循环在同一时刻只运行一段 Python 代码（单线程），协程通过 `await` 主动让出控制权，而非被强制抢占。这意味着：**协程内部如果执行了耗时的同步计算，会阻塞整个事件循环**。
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "expectedCount": 115,
+  "expectedCount": 114,
   "entries": [
     {
       "id": "context-engineering:mermaid:45",
@@ -3896,49 +3896,11 @@
       ]
     },
     {
-      "id": "python-async:mermaid:29",
+      "id": "python-async:mermaid:242",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/python-async.md",
-      "articleSha256": "1ce62259d557a39a60451971120eb702c5ded2753a13403d078ee8974ff509f0",
-      "line": 29,
-      "sourceText": "sequenceDiagram\n    participant EL as 事件循环 (Event Loop)\n    participant C1 as 协程 A：LLM 请求\n    participant C2 as 协程 B：向量检索\n    participant C3 as 协程 C：工具调用\n\n    EL->>C1: 调度执行\n    C1->>EL: await httpx.post()（挂起）\n    EL->>C2: 调度执行\n    C2->>EL: await db.query()（挂起）\n    EL->>C3: 调度执行\n    C3->>EL: await search()（挂起）\n    Note over EL: epoll/select 检查 I/O 完成\n    EL->>C2: I/O 完成，恢复\n    C2->>EL: 返回结果\n    EL->>C1: I/O 完成，恢复\n    C1->>EL: 返回结果\n    EL->>C3: I/O 完成，恢复\n    C3->>EL: 返回结果\n",
-      "sourceSha256": "de0bd89c3b4e96d5c4ac3f8e49aed5aeb96c026a59719d1a2d156e6f070e6b63",
-      "type": "sequenceDiagram",
-      "cacheKey": "2df0cd404445314dac937248b0ac146c7e5bd2436174c223049d4be13bf80bfa",
-      "renderer": {
-        "mermaid": "11.15.0",
-        "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
-        "puppeteer": "24.43.1",
-        "scale": 2,
-        "fontFamily": "PingFang SC, Arial, sans-serif",
-        "fonts": [
-          {
-            "name": "PingFang.ttc",
-            "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
-          },
-          {
-            "name": "Arial.ttf",
-            "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
-          },
-          {
-            "name": "Arial Unicode.ttf",
-            "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
-          }
-        ],
-        "browser": "Chrome/148.0.7778.97"
-      },
-      "outputPath": "images/pdf-python-async-mermaid-2df0cd404445.png",
-      "outputSha256": "e464c2c2cd57171433584d691d432992670cba2273ac2d0beaaa2a60a8b20786",
-      "width": 1974,
-      "height": 1822,
-      "renderedVectorSha256": "5ab1b96aafe63d9f888d9feada197f8512f12c881f25237f4ec00813f3654aa4"
-    },
-    {
-      "id": "python-async:mermaid:262",
-      "kind": "mermaid",
-      "articlePath": "knowledge/data/python/python-async.md",
-      "articleSha256": "1ce62259d557a39a60451971120eb702c5ded2753a13403d078ee8974ff509f0",
-      "line": 262,
+      "articleSha256": "dd5b3ab52ea3883e547e8f03fffb8da1e0a930fbd1749dbaa1041000ddbff13a",
+      "line": 242,
       "sourceText": "graph LR\n    O[Orchestrator Agent] --> A[Research Agent]\n    O --> B[Code Agent]\n    O --> C[Retrieval Agent]\n    A --> M[合并结果]\n    B --> M\n    C --> M\n    M --> R[最终响应]\n",
       "sourceSha256": "539d4ff4da4146b4c86be8a61f8988cf6cdecba31f7e62fede89822823ac709d",
       "type": "graph",
