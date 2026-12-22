@@ -3896,11 +3896,11 @@
       ]
     },
     {
-      "id": "python-async:mermaid:28",
+      "id": "python-async:mermaid:29",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/python-async.md",
-      "articleSha256": "716699d961842d527674285045c5a91bc610d51020a0a2666708029b7a53fa4b",
-      "line": 28,
+      "articleSha256": "1ce62259d557a39a60451971120eb702c5ded2753a13403d078ee8974ff509f0",
+      "line": 29,
       "sourceText": "sequenceDiagram\n    participant EL as 事件循环 (Event Loop)\n    participant C1 as 协程 A：LLM 请求\n    participant C2 as 协程 B：向量检索\n    participant C3 as 协程 C：工具调用\n\n    EL->>C1: 调度执行\n    C1->>EL: await httpx.post()（挂起）\n    EL->>C2: 调度执行\n    C2->>EL: await db.query()（挂起）\n    EL->>C3: 调度执行\n    C3->>EL: await search()（挂起）\n    Note over EL: epoll/select 检查 I/O 完成\n    EL->>C2: I/O 完成，恢复\n    C2->>EL: 返回结果\n    EL->>C1: I/O 完成，恢复\n    C1->>EL: 返回结果\n    EL->>C3: I/O 完成，恢复\n    C3->>EL: 返回结果\n",
       "sourceSha256": "de0bd89c3b4e96d5c4ac3f8e49aed5aeb96c026a59719d1a2d156e6f070e6b63",
       "type": "sequenceDiagram",
@@ -3934,11 +3934,11 @@
       "renderedVectorSha256": "5ab1b96aafe63d9f888d9feada197f8512f12c881f25237f4ec00813f3654aa4"
     },
     {
-      "id": "python-async:mermaid:261",
+      "id": "python-async:mermaid:262",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/python-async.md",
-      "articleSha256": "716699d961842d527674285045c5a91bc610d51020a0a2666708029b7a53fa4b",
-      "line": 261,
+      "articleSha256": "1ce62259d557a39a60451971120eb702c5ded2753a13403d078ee8974ff509f0",
+      "line": 262,
       "sourceText": "graph LR\n    O[Orchestrator Agent] --> A[Research Agent]\n    O --> B[Code Agent]\n    O --> C[Retrieval Agent]\n    A --> M[合并结果]\n    B --> M\n    C --> M\n    M --> R[最终响应]\n",
       "sourceSha256": "539d4ff4da4146b4c86be8a61f8988cf6cdecba31f7e62fede89822823ac709d",
       "type": "graph",

@@ -4621,7 +4621,7 @@
             "contentStatus": "published",
             "heat": 11,
             "currRank": 5,
-            "updatedAt": "2026-07-18",
+            "updatedAt": "2026-12-22",
             "quickRead": {
               "text": "协程是可暂停和恢复的执行单元；调用 async def 函数通常得到协程对象，本身不代表已并发运行。asyncio 是事件循环、Task、Future 和异步 I/O 等运行机制组成的标准库，await 在适当位置挂起当前任务以等待结果；create_task 等把协程纳入调度。它擅长等待型并发，阻塞调用和 CPU 密集计算不会自动变快。"
             },

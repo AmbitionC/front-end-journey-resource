@@ -1,5 +1,5 @@
-![asyncio 用一个事件循环在单线程里调度三个 Task，按时间从左到右画。事件循环同一时刻只运行一个 Task：先运行 A，A 在 await I/O 处挂起并让出，再运行 B，B 挂起后运行 C，C 也挂起后循环空闲等待 I/O。A 的 I/O 就绪后恢复运行，接着 C 恢复运行并抛出异常。三个 Task 都在同一个 TaskGroup 里，C 的异常会取消尚未完成的兄弟任务：A 和 B 收到取消，依次在 finally 里做清理，之后 TaskGroup 退出 async with 时以 ExceptionGroup 向外传播异常。下方两点：await 只在等待 I/O 时让出，time.sleep 或 CPU 计算会冻结整个循环，阻塞调用要用 asyncio.to_thread；要一起成功或一起失败时用 TaskGroup，需要容许局部失败、逐项返回结果时用 gather 并设置 return_exceptions=True](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-asyncio-taskgroup-timeline-anim.dark.png)
-*图：三个 Task 在 `await` I/O 时把执行权交回 event loop，I/O ready 后恢复；TaskGroup 内一个失败会触发 sibling cancellation，并在 `finally` 清理。*
+![asyncio 用一个事件循环在单线程里调度三个 Task，按时间从左到右画。事件循环同一时刻只运行一个 Task：先运行 A，A 在 await I/O 处挂起并让出，再运行 B，B 挂起后运行 C，C 也挂起后循环空闲等待 I/O。A 的 I/O 就绪后恢复运行，接着 C 恢复运行并抛出异常。三个 Task 都在同一个 TaskGroup 里，C 的异常会取消尚未完成的兄弟任务：A 和 B 收到取消，依次在 finally 里做清理，之后 TaskGroup 退出 async with 时以 ExceptionGroup 向外传播异常。下方两点：await 挂起时才让出执行权，等待未完成的 Future、锁或事件也可挂起，已完成的 awaitable 未必让出；要一起成功或一起失败时用 TaskGroup，需要容许局部失败、逐项返回结果时用 gather 并设置 return_exceptions=True](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-asyncio-taskgroup-timeline-v3.dark.png)
+*图：时间线以 I/O 等待为例；真正让出执行权的是 `await` 导致的挂起，未完成的 Future、锁和事件也可能触发挂起。TaskGroup 的取消与清理顺序见右侧。*
 
 ---
 
@@ -12,16 +12,17 @@
 | 类型 | 典型场景 | 瓶颈 | 推荐方案 |
 |------|----------|------|----------|
 | I/O 密集型（I/O-bound） | LLM API 调用、数据库查询、HTTP 请求、文件读写 | 等待网络/磁盘响应 | `asyncio` |
-| CPU 密集型（CPU-bound） | 矩阵运算、图像处理、本地模型推理、加解密 | CPU 计算时间 | `multiprocessing` / `ProcessPoolExecutor` |
-| 混合型 | 批量 embedding + 向量检索 | 两者都有 | 异步 I/O + 进程池 |
+| 受 GIL 约束的纯 Python CPU 计算 | 大量 Python 字节码计算 | CPU 计算时间 | 可用 `multiprocessing` / `ProcessPoolExecutor` 并行，计入进程通信成本 |
+| 原生扩展或 GPU 计算 | 矩阵运算、图像处理、本地模型推理 | 取决于后端是否释放 GIL、设备和内存 | 按后端线程安全与资源预算评估线程或独立服务 |
+| 混合型 | 批量 embedding + 向量检索 | 两者都有 | 异步 I/O + 适合该计算后端的隔离方式 |
 
 **为什么 LLM API 调用适合异步？** 网络请求的大部分时间在等待远端响应。同步串行代码会让后续请求一直排队；异步代码可以在一个请求等待 I/O 时推进其他任务。实际吞吐、延迟和调度开销取决于网络、限流、客户端实现与运行环境，应以压测结果为准，不能用一组固定数字外推。
 
-> Python 的 GIL（全局解释器锁）限制了多线程并行执行 Python 字节码，但不影响 I/O 等待期间的并发。`asyncio` 通过单线程协作式调度绕开了这一限制。
+> 在启用 GIL 的 CPython 中，多个线程不能同时执行 Python 字节码；I/O 等待和释放 GIL 的原生调用可以与其他工作重叠。`asyncio` 在一个事件循环线程中协作式调度等待中的任务，并没有绕过 GIL，也不会使纯 Python CPU 计算自动并行。[官方 `to_thread` 说明](https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread)区分了这些情况；关闭 GIL 的构建还需按实际运行环境评估。
 
 ## 事件循环（Event Loop）与协程（Coroutine）
 
-事件循环是 `asyncio` 的调度核心，本质是一个无限循环，持续检查"哪个任务的 I/O 已完成、可以继续执行"。
+事件循环是 `asyncio` 的调度核心，处理就绪回调、定时器和 I/O，并恢复可以继续执行的 Task。`await` 只有实际挂起当前协程时才把执行权交回循环：等待未完成的 Future、尚未就绪的锁或事件也可以挂起，并不限于 I/O；等待已经完成的 awaitable 则未必让出执行权。参见 [Task 的协作式调度规则](https://docs.python.org/3/library/asyncio-task.html#task-object)。
 
 协程（Coroutine）是可以在执行中途暂停（suspend）并在之后恢复（resume）的函数。Python 用 `async def` 定义协程函数，调用它返回的是一个协程对象，而非立即执行。
 
@@ -324,7 +325,9 @@ async def good():
 
 **误区 3：CPU 密集型任务误用 asyncio**
 
-`asyncio` 无法加速 CPU 计算，协程切换只发生在 `await` 处。本地模型推理（如 `llama.cpp`）应放在 `ProcessPoolExecutor` 中，而非直接在协程中运行。
+`asyncio` 不会让同步 CPU 计算自动并行；长时间阻塞调用直接运行在事件循环线程上，会拖住其他任务。对启用 GIL 的 CPython 中受 GIL 约束的纯 Python CPU 工作，可用 `ProcessPoolExecutor` 获得进程级并行，但要计入序列化、通信与额外内存成本。[官方阻塞代码指南](https://docs.python.org/3/library/asyncio-dev.html#running-blocking-code)要求把阻塞工作移出事件循环线程。
+
+对释放 GIL 的原生扩展或 GPU 推理，线程与事件循环可能并行推进。不能仅凭“本地模型推理”或 `llama.cpp` 的名字就一概选择进程池；应按具体绑定/后端的线程安全、模型内存、GPU 上下文和并发限制评估线程或独立推理服务。[`asyncio.to_thread`](https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread)可隔离同步阻塞调用，但不会保证所有 CPU 工作提速。
 
 **误区 4：不限并发导致 Rate Limit 或 OOM**
 
@@ -416,3 +419,5 @@ asyncio 能明显提升哪类任务的吞吐？
 - [PEP 3156: Asynchronous IO Support Rebooted](https://peps.python.org/pep-3156/)
 - [Python asyncio runners](https://docs.python.org/3/library/asyncio-runner.html)
 - [Python asyncio tasks and task groups](https://docs.python.org/3/library/asyncio-task.html)
+- [Python asyncio：运行阻塞代码](https://docs.python.org/3/library/asyncio-dev.html#running-blocking-code)
+- [Python asyncio.to_thread：线程与 GIL 边界](https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread)
