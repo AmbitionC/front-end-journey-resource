@@ -604,5 +604,131 @@
         }
       }
     ]
+  },
+  {
+    "label": "Data Agent · 一张券何时发",
+    "key": "project-data-agent",
+    "children": [
+      {
+        "label": "店里只剩一张券，该给眼前的人吗",
+        "key": "da-overview",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "三种到店顺序，三种不同结果。先把要交付的决定和账单说清楚。"
+        }
+      },
+      {
+        "label": "从进店到离开，助理每一步知道什么",
+        "key": "da-loop",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 1,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "把顾客、决策和环境分开，用一次完整会话理解三段观察、行动与反馈。"
+        }
+      },
+      {
+        "label": "这件商品到底能不能用券",
+        "key": "da-ontology",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 2,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "沿商品、类目和活动查找证据，处理授权缺失、相互矛盾的支付状态和错误的分类。"
+        }
+      },
+      {
+        "label": "从随机探索学出动作的后果",
+        "key": "da-world",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 3,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "用分组计数得到转移和结算估计，检查没有数据的分支与付款概率偏差。"
+        }
+      },
+      {
+        "label": "等一等也有价值，怎样算出来",
+        "key": "da-decision",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 4,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "手算一次眼前收益和下一步选择的差异，再拆开三种入口动作的得分。"
+        }
+      },
+      {
+        "label": "别让先到的人花光今天的机会",
+        "key": "da-capacity",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 5,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "从一次只能联系一人的反例出发，倒推剩余触达次数和优惠券的联合价值。"
+        }
+      },
+      {
+        "label": "决定发券以后，顾客已经付款了",
+        "key": "da-commit",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 6,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "用版本、联合预算和幂等回执保护本地执行，故意让两位访客争最后一张券。"
+        }
+      },
+      {
+        "label": "比一张时机表多赚了多少",
+        "key": "da-evidence",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 7,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "把到店顺序、触达成本和统计单位放回对照实验，看清优势何时消失。"
+        }
+      },
+      {
+        "label": "付款没变，净毛利怎么少了一半",
+        "key": "da-recovery",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 8,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "先用支付校准和退货结算发现失效，再验证候选模型为什么仍需复核。"
+        }
+      },
+      {
+        "label": "亲手换一条规则，再做招聘答辩",
+        "key": "da-lab",
+        "isLeaf": true,
+        "filePath": "data-agent",
+        "heat": 0,
+        "currRank": 9,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "从干净目录启动，改合成事实，交付复现记录和一段经得起追问的项目介绍。"
+        }
+      }
+    ]
   }
 ]
