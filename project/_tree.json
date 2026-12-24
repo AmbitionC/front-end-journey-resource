@@ -730,5 +730,131 @@
         }
       }
     ]
+  },
+  {
+    "label": "SRE Agent · 发布回滚演练",
+    "key": "project-sre-agent",
+    "children": [
+      {
+        "label": "任务创建失败，最近的发布该回滚吗",
+        "key": "sr-overview",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "从两分钟的告警和一张无关发布单开始，先写下可检验的判断。"
+        }
+      },
+      {
+        "label": "跟着一次失败请求走到旧版本",
+        "key": "sr-loop",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 1,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "对上一条请求、两组实例和一次冷启动，读懂调查、授权和验收三道边界。"
+        }
+      },
+      {
+        "label": "一分钟的日志，能证明两分钟的事吗",
+        "key": "sr-tape",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 2,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "把对象、参数和窗口放回同一个查询。处理缺录、部分命中、互相矛盾和替代链路。"
+        }
+      },
+      {
+        "label": "旧版一直成功，为什么还要冷启动",
+        "key": "sr-proof",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 3,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "用热缓存、不同客流、错模型和慢分区检验根因，避免把时间相邻写成因果。"
+        }
+      },
+      {
+        "label": "值班长点过同意，为什么还不发单",
+        "key": "sr-gate",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 4,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "拆解全单预检、审批摘要、影响比例和执行前占位，重放两份审批的竞争。"
+        }
+      },
+      {
+        "label": "一台已经切回，另一条回执丢了",
+        "key": "sr-ack",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 5,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "用本地持久账本区分意图、效果和回调。模拟进程退出、乱序送达和部分失败。"
+        }
+      },
+      {
+        "label": "请求全成功也不能关单",
+        "key": "sr-verify",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 6,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "逐台检查请求数、版本、报告内容和时延。让第十七分钟的单次错误推翻短窗保证。"
+        }
+      },
+      {
+        "label": "少查一千多次，代价是什么",
+        "key": "sr-bench",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 7,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "对比五种调查方式和低预算版本。把证据不足与错过恢复的代价放到同一张表里。"
+        }
+      },
+      {
+        "label": "模型适合决定先查哪一项吗",
+        "key": "sr-model",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 8,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "让本地模型只排查询顺序，反转选项并记录耗时、失败与降级。"
+        }
+      },
+      {
+        "label": "在本地接一次班，交一份故障报告",
+        "key": "sr-lab",
+        "isLeaf": true,
+        "filePath": "sre-agent",
+        "heat": 0,
+        "currRank": 9,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "从命令行到重开数据库，独立跑出一次恢复和一次接管，用证据回答追问。"
+        }
+      }
+    ]
   }
 ]
