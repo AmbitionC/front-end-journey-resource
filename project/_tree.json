@@ -856,5 +856,131 @@
         }
       }
     ]
+  },
+  {
+    "label": "售后 Agent · 在途改退",
+    "key": "project-return-agent",
+    "children": [
+      {
+        "label": "换货寄到一半，顾客又想退款",
+        "key": "rt-overview",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 0,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "两张工单、一把键盘和一辆快开走的车。先判断这一班必须交代哪几件事。"
+        }
+      },
+      {
+        "label": "从发车前一刻走到退款回执",
+        "key": "rt-loop",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 1,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "跟着 B 的两次补发，分清暂时留件、转回、仓库收妥和钱已到账。"
+        }
+      },
+      {
+        "label": "同款键盘为什么差一分钱",
+        "key": "rt-share",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 2,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "按件拆优惠，再把每一分落到余额或银行卡。用三件一分钱的反例找出错分。"
+        }
+      },
+      {
+        "label": "先问清楚，车就开走了",
+        "key": "rt-window",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 3,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "看十六种可能的现场如何随回答收缩。用一万两千笔订单挑战复杂规划。"
+        }
+      },
+      {
+        "label": "三次查询，怎么补齐四张票",
+        "key": "rt-archive",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 4,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "先查目录，再按手里的缺页重选下一份。越旧的一代越容易被漏掉。"
+        }
+      },
+      {
+        "label": "两个客服同时点同意",
+        "key": "rt-review",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 5,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "把清单版本、正式意向和剩余金额绑到审批上。用两条连接争同一份权益。"
+        }
+      },
+      {
+        "label": "余额到账，银行卡没有消息",
+        "key": "rt-money",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 6,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "在渠道入账后让子进程退出，按原号查账，验证拒绝、迟到和部分入账。"
+        }
+      },
+      {
+        "label": "回单率都一样，为什么优劣反转",
+        "key": "rt-study",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 7,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "用新的两千单对比固定顺序和按缺页查询，再把逐票缺失换成整批丢失。"
+        }
+      },
+      {
+        "label": "按件去重了，怎么还会付错",
+        "key": "rt-audit",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 8,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "穷举 180 种组合，测出只防重复的盲区。反转模型选项，核对澄清建议。"
+        }
+      },
+      {
+        "label": "接过下一班，留下能复查的账",
+        "key": "rt-lab",
+        "isLeaf": true,
+        "filePath": "return-agent",
+        "heat": 0,
+        "currRank": 9,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "手动选择三次调阅，改坏一份凭证，再给同事交一份可以从头重演的记录。"
+        }
+      }
+    ]
   }
 ]
