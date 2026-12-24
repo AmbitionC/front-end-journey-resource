@@ -416,6 +416,42 @@
         "quickRead": {
           "text": "需求文档、任务清单和项目说明文件怎么写，按里程碑推进，每一步怎么验收和检查。"
         }
+      },
+      {
+        "label": "会议已经解决的事，助理为什么还在催",
+        "key": "ee-desk-inbox",
+        "isLeaf": true,
+        "filePath": "eval-evolve",
+        "heat": 0,
+        "currRank": 13,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "用一张联调工单重放七次同步，处理迟到、撤稿、旧确认和再次受阻。"
+        }
+      },
+      {
+        "label": "让技能简介从错例里学，别抢走查看请求",
+        "key": "ee-desk-skill",
+        "isLeaf": true,
+        "filePath": "eval-evolve",
+        "heat": 0,
+        "currRank": 14,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "只动一行简介，复用已有评测拦下过宽修改，在隔离目录试用并撤回通过的版本。"
+        }
+      },
+      {
+        "label": "两次都答对 22 题，为什么有 6 条答案变了",
+        "key": "ee-desk-challenge",
+        "isLeaf": true,
+        "filePath": "eval-evolve",
+        "heat": 0,
+        "currRank": 15,
+        "updatedAt": "2026-12-25",
+        "quickRead": {
+          "text": "对比短语规则与本地模型，按题号配对，找出顺序改变和多方同错的反例。"
+        }
       }
     ]
   },
