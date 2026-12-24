@@ -72,6 +72,50 @@ print(room, per_review, max(0, room) // per_review)
 
 结果是 `28 17 1`。这批交接的每份重读都是 15 次，另加两次明细。只够完整核一份，其余七份应该明确留在待核队列，不能省略复查。这里用的是这批现场已知的账单，程序没有在生产环境调度过并发调查。换一批现场，若各单花费不同，用平均单价去承诺能办完几单就会出错。
 
+试着把上限写进回放。先让 76 个现场都完成调查，再按原顺序处理这八份交接。核第二份之前先看余额。第一份核完累计用了 617 次，只剩 11 次，下一份需要 17 次，于是停下。不要读到一半，就把缺了最后几步的材料算作交接成功。
+
+<details>
+<summary>运行带总上限的交接，四列应为 628、617、1、7</summary>
+
+```python
+from sre.assessment import SEEDS
+from sre.calls import generate
+from sre.contract import HIGH, LOW
+from sre.fixtures import CASES
+from sre.retention import record, audit_calls
+from sre.supplement import investigate, recheck
+
+used, checked, pending = 0, 0, []
+for case in CASES:
+    for seed in SEEDS:
+        tape, index, copies = record(case, seed)
+        item = investigate(tape, index, copies)
+        used += item.reads
+        if item.review:
+            pending.append((case, seed, item, tape, index, copies))
+
+limit = 524 * 120 // 100
+for case, seed, item, tape, index, copies in pending:
+    assert item.reads == 15
+    if used + item.reads + 2 > limit:
+        break
+    used += 1
+    if not audit_calls(index, generate(case.fleet, seed, LOW, HIGH)):
+        continue
+    used += item.reads
+    if not recheck(item, tape, index, copies):
+        continue
+    used += 1
+    if audit_calls(index, generate(case.fleet, seed, LOW, HIGH)):
+        checked += 1
+
+print(limit, used, checked, len(pending) - checked)
+```
+
+</details>
+
+这里重放的是同一批未变更的快照。每份材料按原路径再走一次，才能用第一次的读取数预留额度。把这段代码挪到现场时，新的错误可能让下一次花费不同，也可能有两个人同时在扣这 11 次余额。那时还需要原子地预留和结算额度。
+
 ## 两种迟到，两个不同的反例
 
 ```sh
@@ -84,6 +128,43 @@ python -m sre.retention
 前三条分别检查当时拿不到、已撤销、主记录冲突。最后一条模拟**先确认写进去了，后来才丢**。只保留落盘未确认项，常规能把副本从 376 份降到 8 份。确认后才丢时，那 8 份根本没留，`lateReview` 变成 0。这个数字不包括另存的索引，也不能换算成磁盘费用。
 
 还有一种错误，副本每个字都和原件一样。打开 `sre/retention.py` 的 `record`，在计算摘要前让山区旧版漏数一份成功请求。错的原件被完整复制，四次都走到了人工交接。现在沿业务请求号检查重复与缺失，按分钟、分区、版本重新数同一类请求，再与统计核对。`tamperedOriginal` 是 4，`tamperedAfterCheck` 是 0。原始调用和统计来自同一个模拟器。如果两边一起漏了同一批请求，这项检查就不够了。
+
+换一个丢失位置。上一段只让统计表漏数，调用明细仍然完整。这一次，先拿走一条旧版的成功请求，再从残缺的明细生成所有报表。用同一份明细复核，会发生什么？
+
+<details>
+<summary>在输入处拿走一条请求，分别用残缺明细和完整明细复核</summary>
+
+```python
+from unittest.mock import patch
+from sre.assessment import SEEDS
+from sre.calls import PREVIOUS, generate
+from sre.contract import LOW, HIGH
+from sre.fixtures import CASES
+from sre.retention import record, audit_calls
+from sre.supplement import investigate
+
+case = next(c for c in CASES if c.defect == "missing")
+for seed in SEEDS:
+    truth = generate(case.fleet, seed, LOW, HIGH)
+    lost = next(r.req.id for r in truth if r.ok and r.revision == PREVIOUS
+                and r.req.instance.startswith("hill-")
+                and (r.req.kind, r.req.tier) == ("monthly", "pro"))
+    def drop(*args, **kw):
+        return [r for r in generate(*args, **kw) if r.req.id != lost]
+
+    with patch("sre.capture.generate", drop):
+        tape, index, copies = record(case, seed)
+    same = drop(case.fleet, seed, LOW, HIGH)
+    handoff = investigate(tape, index, copies)
+    print(len(truth) - len(same), handoff.review,
+          audit_calls(index, same), audit_calls(index, truth))
+```
+
+</details>
+
+四次结果都是 `1 True True False`。第一列确认恰好少了一条。第二列表示调查仍交出一份复核单。第三列表示残缺的明细与残缺的汇总相符。最后一列改用实验开始时留下的完整明细，才发现它们不对。交接程序看不到那份答案。
+
+这四次只改了同一类合成输入。它能反驳“重数一遍就不会出错”，不能估计现实中的漏查比例。实际接入前要问，入口有没有在这次丢失之前，单独留下请求号和数量？如果也从同一份缺失的明细里抄，多留一份表也没有用。
 
 `stress` 一行来自另抽的 24 组输入，每组 19 种故障，48 次交人复核、408 次继续暂缓。再用相同种子交叉注入日志半窗、冲突或另缺一份登记等条件，216 次都没有把不完整的现场交出去。后二者共享输入，不能合称为 672 次独立调查。
 

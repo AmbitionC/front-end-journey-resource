@@ -122,6 +122,37 @@ for yuan in (120, 160, 180, 200, 240):
 
 120 元时少 93 单，160 元时少 118 单，180、200、240 元时都多 54 单。可以用 `python -m returns.backlog --all --pool 18000` 核对两种方法各自被挤出的单数。这几档是看完数据之后才追加的解释性试验，不能把 180 元写成下一家店的最低预算。
 
+180 元下的净差刚好等于撤掉上限的净差，有可能只是两边恰好挤掉了同样多的单。逐日检查两个方向，才能排除这件事。
+
+<details>
+<summary>检查 24 天有没有一笔被挤出，再算第 191 单的最低开销</summary>
+
+```python
+from json import loads
+from returns.backlog import SEEDS, replay
+from returns.archive import plans
+from returns.archive_study import batch
+
+pairs = loads(SEEDS.read_text(encoding="utf-8"))
+for method in ("greedy", "single"):
+    rows = [replay(seed, method, 96, 18000) for _, seed in pairs]
+    fees = [day["regular"]["readFen"] for day in rows]
+    assert all(day["capped"] == day["regular"] and day["lost"] == day["gained"] == 0 for day in rows)
+    print(method, min(fees), max(fees), round(sum(fees) / len(fees)))
+
+_, seed = pairs[0]
+catalog = list(batch(200, seed))[190][0]
+need = frozenset(r.ref for r in catalog.view.items)
+options = plans(catalog.menu, need, 125, 3)
+print(len(need), sum(r.fee for r in options[0]), len(plans(catalog.menu, need, 42, 3)))
+```
+
+</details>
+
+这 24 天里，低价优先不限日额时，单日调阅费在 157.20 到 167.98 元之间，逐张收尾在 165.84 到 176.66 元之间。逐日对账也确认，180 元时两边都没有被挤出的单。换一天或换一批到件，上界可能会变。
+
+最后一行打印 `6 96 0`。有六张凭证需要核对。假定每次都能拿到目录里声称覆盖的全部凭证，三查以内最低也要 96 分。给它 42 分，连一组可能查齐的方案都找不到。原低价优先已经会用 `plans` 先做这道筛选，逐张查不完时也会回到它。单独加一句“余额不够就别查”，改变不了第 191 单之前花掉的钱。
+
 ## 剩下的 42 单为什么没过
 
 拿第 0 天的 200 单逐笔分组。先看能否核清。没有核清，但放宽日限后能过，才归入「日限挤出」。其余只按眼前可见的证据，区分已发现问题和未能收齐。档案没查到的地方，即使模拟器知道有冲突，程序也不能提前下结论。
