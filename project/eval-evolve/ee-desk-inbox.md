@@ -2,6 +2,8 @@
 
 看工单，它确实写着「受阻」。看会议记录，这次依赖已经解除。两处都没写错。问题出在助理只看了其中一处，而且把一条几分钟前合理的草稿当成了现在仍然有效的决定。
 
+先试一件更小的事。你在第一轮联调时勾了「起草」，系统收到这次选择时，已经换成了第二轮的签名样包。两次工单都写着受阻。它还应该动笔吗？[先做两次判断](https://www.agent-journey.cn/project/general-agent/playground?practice=1)，再沿着本章「旧选择为什么失效」那张图查原因。
+
 打开[研发助理实验](https://www.agent-journey.cn/project/general-agent/playground?lab=desk)。先点一次「确认草稿」，再点一次「重试确认」。接着往后走两条事件，试着确认旧草稿。下面这三件事应该同时成立。
 
 - 第一轮只记一条回执，没发出消息。
@@ -59,6 +61,22 @@ while self.cursors[key] + 1 in self.pending[key]:
 
 在 `evo/desk/ledger.py` 里，`publish` 只允许接收方基于已知版本更新当前证据。确认方的 `fence` 用一次带条件的更新取得写锁，直到回执写完才提交。若换成先查询、再另开事务插入，新证据正好能从中间插进来。测试让两个连接同时确认，又试了旧页面、数据库重开和内容恢复。这个保证只覆盖同一个 SQLite 文件里已经提交的证据，尚未送达的会议决定仍然看不到，也没有验证外部投递恰好一次。
 
+<span id="practice-ee-desk-inbox"></span>
+
+## 旧选择为什么失效
+
+上面在登记「这份草稿我确认过了」。把时间再往前推一步，助理还没动笔，同事只是选了「我要一份草稿」。这两个动作要分开。左边的请求决定要做什么，右边的证据决定还能不能做。
+
+<iframe src="https://www.agent-journey.cn/archify/project-desk-consent.html" title="先选交付物，再用本轮工单和会议核对起草条件" width="100%" height="760" loading="lazy"></iframe>
+
+沿「核对这次选择」走两次。第一次，联调组还在等样包，两条记录指向同一轮。点起草会得到「关于 SDK-42 的联调样包，方便确认预计交付时间吗？」再交同一份选择，返回 `stale`。这份选择在第一次使用时就用掉了。
+
+第二次从头演，**先别用掉选择**。让第二轮签名样包的工单和会议先到，再交第一轮的选择，也会得到 `stale`。这回用来判断的是证据变化。若第一次就用掉选择，两次失败的原因会混在一起。
+
+打开 `evo/desk/intent.py` 看 `Desk.reply`。它要确认手里拿的是刚发出的那份选择，并且两份证据仍和当时一致。图中「查看或超时」在程序里由调用方明确传入未答，这里没有计时服务。选择只在这一个进程的内存里有效。跨页面保存草稿回执，仍由上面的 SQLite 事务负责。
+
+[回看自己的判断](/project/general-agent/playground?practice=1) · [核对配套命令和源码版本](/project/general-agent/source?practice=1)
+
 ## 亲自跑一遍
 
 在「源码」里下载通用 Agent 和自我改进两个包，解压到同一目录，确认 `general-agent` 与 `eval-evolve` 并列。下面用 Python 3.11 及以上版本，安装完成后这段实验不需要密钥。
@@ -69,10 +87,20 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ../general-agent -e ".[dev]"
 python -m evo.desk
-python -m pytest -q tests/test_desk.py
+python -m pytest -q tests/test_desk.py tests/test_intent.py
 ```
 
 对照最后五条模拟确认记录。结果应当依次是 `recorded`、`duplicate`、`stale`、`stale`、`recorded`，累计回执是 1、1、1、1、2。把第 3 条会议记录一直扣着，第二份草稿就不该出现。可以从 `test_gap_cancels_draft_and_unblocks_on_other_ticket` 开始改。
+
+要复算练习里的两次结果，只在第二条命令末尾追加 `--change next`。第三条让上游用同一序号送来另一段正文。试着在调用方接住报错，旧选择还能用吗？
+
+```bash
+python -m evo.desk.turn --request '请为联调组拟一句话，不要发送' --choose draft
+python -m evo.desk.turn --request '请为联调组拟一句话，不要发送' --choose draft --change next
+python -m evo.desk.turn --choose draft --change conflict
+```
+
+第三次也得拒绝。程序撤下已显示的草稿，清掉等待中的选择，暂停接收新请求。核对原始记录，重建会话，再让同事做一次选择。查看 `tests/test_intent.py` 里的 `test_conflicting_event_quarantines_old_and_new_requests`，特别留意新会话拿到旧选择的那一步。
 
 ## 换一个顺序，把自己的实现难住
 
