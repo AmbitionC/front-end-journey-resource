@@ -79,6 +79,8 @@ while self.cursors[key] + 1 in self.pending[key]:
 
 ## 亲自跑一遍
 
+如果一直看到原版演示，先刷新网页。复算前找一下 `eval-evolve/evo/desk/turn.py`。旧包里没有这个文件。本节用的自我改进包，SHA-256 以 `768c6013f762` 开头，完整值见[会员源码页](/project/general-agent/source?practice=1)。
+
 在「源码」里下载通用 Agent 和自我改进两个包，解压到同一目录，确认 `general-agent` 与 `eval-evolve` 并列。下面用 Python 3.11 及以上版本，安装完成后这段实验不需要密钥。
 
 ```bash

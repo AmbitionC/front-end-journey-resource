@@ -54,6 +54,8 @@ python -m unittest discover -s tests -p test_capacity.py -v
 
 ## 很薄的一条规则，值得换掉整张表吗
 
+准备好含 `data/reorder.py` 的发券实验包再试。若找不到，刷新[源码页](/project/data-agent/source?practice=1)后重新下载。本节所用版本的 SHA-256 以 `2e0e8c95f902` 开头。
+
 做过[第 55 人的练习](/project/data-agent/playground?practice=1)后，很容易产生一个想法。既然发券也占联系机会，能不能只留出刚够发券的名额？
 
 `data/arrivals.py` 里的 `reserve` 就做这一件事。时机表原本要给选购提示，若剩余联系次数不超过「余券张数」与「后面计划到店人数」中的较小值，这次先等。它没有改发券资格，也没有承诺把券全发掉。比如还剩 11 次联系、11 张券，后面只计划再来 3 人，就没有必要空出 11 次联系。
