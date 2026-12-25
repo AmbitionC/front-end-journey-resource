@@ -65,7 +65,9 @@ while self.cursors[key] + 1 in self.pending[key]:
 
 ## 旧选择为什么失效
 
-上面在登记「这份草稿我确认过了」。把时间再往前推一步，助理还没动笔，同事只是选了「我要一份草稿」。这两个动作要分开。左边的请求决定要做什么，右边的证据决定还能不能做。
+同事在工单 SDK-42 上点了「帮我拟一句，别发」。消息排队时，联调组改等另一份样包。还是同一个工单号，也都写着「受阻」。这次点头还能算数吗？
+
+先分清两件事。**选择起草**发生在动笔前，**确认草稿**发生在看到文字后。从「接到请求」读到「核对这次选择」。多看一眼接进来的「工单与会议」，这条线决定刚才的选择还算不算数。
 
 <iframe src="https://www.agent-journey.cn/archify/project-desk-consent.html" title="先选交付物，再用本轮工单和会议核对起草条件" width="100%" height="760" loading="lazy"></iframe>
 
@@ -79,18 +81,28 @@ while self.cursors[key] + 1 in self.pending[key]:
 
 ## 亲自跑一遍
 
-如果一直看到原版演示，先刷新网页。复算前找一下 `eval-evolve/evo/desk/turn.py`。旧包里没有这个文件。本节用的自我改进包，SHA-256 以 `768c6013f762` 开头，完整值见[会员源码页](/project/general-agent/source?practice=1)。
+只想先验一笔账，可以在[免费验算](/project/general-agent/source)里改动一个题号，再看为什么同一道题不能算两次。下载单个文件，在它所在的目录运行 `python3 verify_harness.py`。64 条模拟请求中，按上下文猜，比只列进展多答对 2 条。把误起草的代价从 1 分调到 10 分，哪种做法还划算？
 
-在「源码」里下载通用 Agent 和自我改进两个包，解压到同一目录，确认 `general-agent` 与 `eval-evolve` 并列。下面用 Python 3.11 及以上版本，安装完成后这段实验不需要密钥。
+<details>
+<summary>已有源码，怎样确认版本</summary>
+
+在[源码页](/project/general-agent/source?practice=1)核对压缩包的完整 SHA-256。自我改进包以 `53ea350040b7` 开头。旧包 `768c6013f762` 可以重放原实验，新包加了环境自检和桌面通知测试的兼容补丁。若连 `evo/desk/turn.py` 都没有，请保留自己的修改，另找空目录解压新包。
+
+</details>
+
+要查清旧确认为什么失效，需要[下载会员源码](/project/general-agent/source)中的两个包。解压后，`general-agent` 和 `eval-evolve` 要并列。下面用 macOS 或 Linux，先用 `python3 --version` 确认版本至少为 3.11。安装要下载依赖，助理回放不需要密钥。
 
 ```bash
 cd eval-evolve
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ../general-agent -e ".[dev]"
+python -m evo.doctor
 python -m evo.desk
 python -m pytest -q tests/test_desk.py tests/test_intent.py
 ```
+
+`evo.doctor` 应该提示「本地内核、pytest 与子进程解释器已对齐」。如果直接运行 `.venv/bin/python` 能启动，测试却说找不到 `python`，先重新激活环境。测试会另起进程，它也要找得到同一套 Python。Windows PowerShell 可用 `py -3.12 -m venv .venv` 创建环境，再以 `.venv\Scripts\Activate.ps1` 激活，之后执行相同的安装和自检命令。
 
 对照最后五条模拟确认记录。结果应当依次是 `recorded`、`duplicate`、`stale`、`stale`、`recorded`，累计回执是 1、1、1、1、2。把第 3 条会议记录一直扣着，第二份草稿就不该出现。可以从 `test_gap_cancels_draft_and_unblocks_on_other_ticket` 开始改。
 
@@ -103,6 +115,14 @@ python -m evo.desk.turn --choose draft --change conflict
 ```
 
 第三次也得拒绝。程序撤下已显示的草稿，清掉等待中的选择，暂停接收新请求。核对原始记录，重建会话，再让同事做一次选择。查看 `tests/test_intent.py` 里的 `test_conflicting_event_quarantines_old_and_new_requests`，特别留意新会话拿到旧选择的那一步。
+
+**对照项目卡上的故障版。** 在隔离副本里，暂时跳过 `Desk.receive` 捕获异常后清理旧选择的那一步，其余逻辑和测试保持原样。第一次交旧确认就会得到 `draft`，第二次才是 `stale`。只测重试会漏掉第一次误起草。原版两次都拒绝，三个版本都没发送消息。
+
+```sh
+python -m pytest -q tests/test_intent.py -k conflicting_event
+```
+
+在原版里应当看到 `1 passed`。如果试着改了代码，看到测试失败后，请撤回这一次改动再跑一遍。面试时可以接着解释，进程内只有一份待确认请求，换成多台机器同时接单，还要验证哪些事。
 
 ## 换一个顺序，把自己的实现难住
 
