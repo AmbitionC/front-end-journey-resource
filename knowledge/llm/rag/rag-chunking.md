@@ -18,6 +18,12 @@
 ![同一段 560 token 的文档用三种方式切分：固定 200 token 会把句子从中间切开；递归结构切分按段落切成两块并都带上标题路径，操作步骤和“仅限管理员”留在同一块；滑动窗口每块 200、重叠 40，边界附近内容出现两次。每个 chunk 带着 doc_id、标题路径、页码和权限一起向量化入库](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-chunking-boundaries-overlap-anim.dark.png)
 *图：看红线：固定窗口会把句子切开；按结构切分让操作步骤和“仅管理员”留在同一块，每块都带标题路径。*
 
+## 分块与 Embedding 分别在什么时候做
+
+常见离线摄取顺序是解析、清洗、结构分块，再对最终 chunk 编码并保存向量；在线查询则对用户问题编码，搜索兼容的文档向量。二者必须遵守模型的 query/document 输入约定与版本，维度相同本身不代表表示空间兼容。[Sentence Transformers 语义检索说明](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)区分对称与非对称任务，以及查询和文档的编码角色。
+
+分块不必调用生成式大模型：固定窗口和递归结构分块可由确定性代码完成；语义分块可能先用句向量找边界，得到最终块后再按索引协议编码；让 LLM 判断主题边界只是另一种可选方法，需要额外评估一致性、成本与延迟。不能把“分块之前做过句向量”误称为最终索引向量已生成，也不能从项目叫 Agentic RAG 推断其采用 LLM 分块。[LangChain 分块类型说明](https://docs.langchain.com/oss/python/integrations/splitters/index)
+
 ## 二、长度必须按 token 评估
 
 模型限制通常以 token 计算，而不是字符或字节。同样长度的中文、英文、代码和表格可能对应不同 token 数。
@@ -221,6 +227,8 @@ function chunkDocument(nodes: Node[], limits: ChunkLimits) {
 
 对比至少包含固定长度基线、结构感知策略和一组大小/重叠参数。一次只改变一个主要变量，否则无法判断提升来自哪里。
 
+不同分块方案产生的 chunk ID 和数量会变，不能拿某种方案自己的“相关 chunk 数”直接当作各方案共用的真值。先在原始来源的段落/span 或文档上标注必要证据，再映射各方案覆盖情况，固定语料快照、查询、模型、检索预算与过滤条件，做逐查询配对比较。块大小变化时同时报告相同 k 与相同上下文 token 预算下的结果，防止用更大块、更多文本冒充纯召回收益。目标值由业务可接受漏证据风险、基线及延迟成本共同决定，在开发集选参数，最终保留集验证关键切片与不确定性；不许凭空给出一个“行业必须达到 95%”的数字。这是实验设计建议，不是某策略已带来提升的实测结论。
+
 长上下文并不能替代检索与切块。研究显示，模型对长上下文不同位置的信息利用并不均匀；把大量无关内容塞进提示会让关键证据更难被使用。
 
 ## 十二、常见失败
@@ -293,6 +301,7 @@ function chunkDocument(nodes: Node[], limits: ChunkLimits) {
 - [美团大模型应用一面：检索、对话记忆与 Redis](../../../interview/meituan/ai/meituan-ai-18.md)
 - [京东零售后端一面：RAG 分块、证据与工具调用](../../../interview/jd/ai/jd-ai-4.md)
 - [腾讯元宝风控实习一面：内容安全评测与 RAG 切分](../../../interview/tencent/ai/tencent-ai-33.md)
+- [美团服务零售二面：RAG 评测、短链与学习复盘](../../../interview/meituan/base/meituan-base-3.md)
 - [腾讯后台开发暑期一面：Java 内存、并发与检索](../../../interview/tencent/ai/tencent-ai-31.md)
 - [携程 Java 后端二面：分块、向量检索与查询改写](../../../interview/ctrip/ai/ctrip-ai-1.md)
 - [腾讯 Agent 实习一面：RAG、工具与通信](../../../interview/tencent/ai/tencent-ai-10.md)
@@ -300,6 +309,8 @@ function chunkDocument(nodes: Node[], limits: ChunkLimits) {
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+- [Sentence Transformers：语义检索与 query/document 编码](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
 
 - [Lost in the Middle：长上下文信息利用研究](https://arxiv.org/abs/2307.03172)
 - [Retrieval-Augmented Generation 原始论文](https://arxiv.org/abs/2005.11401)

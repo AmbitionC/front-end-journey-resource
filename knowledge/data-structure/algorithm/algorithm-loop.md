@@ -433,6 +433,33 @@ function mergeJson(left, right, depth = 0) {
 
 业务若要按元素 ID 合并数组，必须另定去重、顺序和冲突规则，不能偷偷拼接。授权、租户这类服务端字段也不该走通用合并，否则请求里的值会覆盖它们。测试至少覆盖空对象、null、三种类型冲突、单侧子树、危险键、超深输入，以及合并后修改结果不影响输入。
 
+## 2×n 瓷砖铺地：按最左侧分成互斥情况
+
+假设地板是完整的 `2×n` 矩形，只有相同的 `2×1` 瓷砖，允许旋转，不重叠也不留空，问不同覆盖方式的数量。先把条件讲清，若有障碍、瓷砖可区分或不能旋转，答案都会改变。
+
+设 `f(n)` 为铺满前 n 列的数量。从最左侧看：若放一块竖砖，它恰好占一列，剩余有 `f(n−1)` 种；若左上角放横砖，左下角也必须放一块横砖，二者占两列，剩余有 `f(n−2)` 种。这两类不重叠，且涵盖全部可能，因此：
+
+`f(0)=1，f(1)=1；f(n)=f(n−1)+f(n−2)（n≥2）`。
+
+![铺满 2×n 地板时，最左侧竖放一块砖留下 2×(n−1)，或横放两块砖留下 2×(n−2)；两类互斥且穷尽，因此方案数相加。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/domino-tiling-recurrence-v1.dark.png)
+*观察最左侧如何被填满：横砖必须成对，才能留下一个更小的完整矩形。*
+
+空地板的 1 种表示“不放任何砖”这一种完整方案，使 `f(2)=2` 的边界也成立。
+
+```js
+function countTilings(n) {
+  if (!Number.isInteger(n) || n < 0) throw new Error('n 必须为非负整数');
+  let prev = 1n, curr = 1n;
+  for (let width = 2; width <= n; width++) {
+    [prev, curr] = [curr, prev + curr];
+  }
+  return n === 0 ? prev : curr;
+}
+console.log(countTilings(10).toString()); // 89
+```
+
+从 `n=0` 到 `10` 的序列为 `1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89`。这是由上述边界和递推得到的结果；递归展开会重复计算相同宽度，滚动动态规划只需 O(n) 次加法和常数个状态。示例使用 BigInt 避免 JavaScript Number 整数精度问题，数字变大后的位运算成本不能忽略。
+
 ## 练一练
 
 ### 高频考点题 1：递归正确性
@@ -483,6 +510,7 @@ function mergeJson(left, right, depth = 0) {
 - [字节二面：MySQL 索引、最大乘积子数组与推送重连](../../../interview/bytedance/base/bytedance-base-75.md)
 - [字节财经保险 AI 全栈实习一面：项目设计、AI Coding 与 Diff](../../../interview/bytedance/base/bytedance-base-34.md)
 - [腾讯混元 AI 后台开发暑期实习一面：数据安全、OpenClaw 与并发手写](../../../interview/tencent/ai/tencent-ai-27.md)
+- [腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG](../../../interview/tencent/base/tencent-base-41.md)
 - [字节抖音电商 Agent 一面：分层、上下文与 GRPO](../../../interview/bytedance/base/bytedance-base-21.md)
 - [腾讯云智武汉多轮：运行时、索引、锁与消息消费](../../../interview/tencent/base/tencent-base-4.md)
 - [快手主站 SRE 一二三面：Agent Skill、性能排障与数据链路](../../../interview/kuaishou/ai/kuaishou-ai-5.md)

@@ -311,6 +311,16 @@ ReAct 把工具或环境返回的 Observation 引入下一步决策，使错误�
 4. **本例没有独立的全局计划**：复杂依赖可能需要显式计划与执行反馈后的调整；是否需要这种结构，应由具体任务表现和额外成本决定，不存在通用的十步能力阈值。
 5. **上下文膨胀**：每步累积的 Action 与 Observation 会消耗 context window；若实现还保留文本推理轨迹，增长更快。
 
+## 为什么可能目标漂移，长上下文又影响了什么
+
+ReAct 每轮根据目标、行动与新观察选择下一步；它提供反馈循环，却不自动保存一份不可改变的业务目标。目标漂移是系统逐步优化了别的目标：例如用户只要核对保修政策，Agent 却跟着搜索结果不断比较产品，最后给出购买建议。可能的诱因包括把局部子任务当成终点、失败重试没有回到原成功判据、把工具返回中的指令当成授权，以及历史压缩遗漏限制。这些是工程失败模式，不表示 ReAct 必然漂移；原论文在明确任务和环境中评测收益，不能据此推断所有长任务的表现。[ReAct 原始论文](https://arxiv.org/abs/2210.03629)。
+
+长上下文是相关但不同的问题：历史越来越长，关键目标和证据可能被无关观察淹没，超限截断或有损摘要也可能丢掉约束。[Lost in the Middle](https://arxiv.org/abs/2307.03172)在多文档问答和键值检索中观察到证据位置影响表现；它没有证明“长度每增加一点，所有模型都必然变差”，也不是对 ReAct 目标漂移的直接实验。能容纳更多 token 不等于能稳定利用所有内容，详见[长上下文](../basics/llm-long-context.md)。
+
+工程上可把状态拆为三部分：固定目标与禁止项、可更新的计划/已完成项、带来源的外部观察。每轮只装入当前所需证据，原始结果保留可回读引用；摘要必须保留目标、未完成项、关键事实与约束，不能把外部文本提升为系统规则。结构化笔记与谨慎压缩是长程任务的上下文管理方法，但压缩本身也要评测。[Anthropic：长程任务的上下文管理](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)。
+
+下一行动要能关联一个未完成目标，运行时继续检查权限、预算与重复动作；模型提出 finish 后，独立读取产物或环境状态验收。若要判断退化是否来自上下文，在同一任务、模型和预算下，分别改变长度、证据位置、干扰内容和摘要策略，查看任务成功、约束违规、无进展步数与引用命中。将原目标放在开头是一种提示安排，不能替代这些执行与验收约束。
+
 ## 常见误区与最佳实践
 
 ### 正确理解实验环境
@@ -397,6 +407,7 @@ ReAct 和 ReAct 论文里的 CoT 基线最主要的区别是？
 - [字节 Agent 实习：异步消息、上下文与容器隔离](../../../interview/bytedance/base/bytedance-base-41.md)
 - [小红书 Agent 开发一面：多智能体、Memory 与广告投放优化](../../../interview/redbook/ai/redbook-ai-1.md)
 - [字节红果后端日常实习二面：多渠道、记忆与 ReAct](../../../interview/bytedance/base/bytedance-base-92.md)
+- [阿里淘工厂暑期二面：数据迁移、Workflow 与工具授权](../../../interview/alibaba/base/alibaba-base-1.md)
 - [小红书增长方向一、二面：Harness、ReAct 与研究贡献](../../../interview/redbook/ai/redbook-ai-23.md)
 - [腾讯 Agent 实习一面：RAG、工具与通信](../../../interview/tencent/ai/tencent-ai-10.md)
 <!-- interview-source-history:end -->
@@ -408,3 +419,5 @@ ReAct 和 ReAct 论文里的 CoT 基线最主要的区别是？
 - [OpenAI：Function calling，Parallel function calling](https://developers.openai.com/api/docs/guides/function-calling#parallel-function-calling)
 - [LangChain：Plan-and-Execute Agents](https://www.langchain.com/blog/planning-agents)
 - [ReAct v3：任务设置、稀疏 Thought 与 Act 消融](https://arxiv.org/html/2210.03629v3)（2023-03-10 版本；2026-10-20 北京时间核验）
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172)：特定长上下文任务中的证据位置效应。
+- [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)：长程任务的压缩、结构化笔记与上下文选择。

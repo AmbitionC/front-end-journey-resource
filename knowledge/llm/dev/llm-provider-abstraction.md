@@ -169,6 +169,7 @@ interface ProviderAdapter {
 ## 出现于（热度来源）
 
 <!-- interview-source-history:start -->
+- [腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG](../../../interview/tencent/base/tencent-base-41.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

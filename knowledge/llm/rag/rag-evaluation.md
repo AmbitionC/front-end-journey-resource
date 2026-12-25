@@ -74,6 +74,14 @@ $$
 
 Precision 低意味着上下文充满噪声。噪声不仅浪费 token，还可能诱导模型选错版本或混合冲突事实。
 
+### “准确率”和 F1 先确定统计口径
+
+面试中说“准确率”应先澄清是检索 Precision、分类 Accuracy，还是按量表判定的答案正确率。检索 Precision 的分母是返回候选数；分类 Accuracy 则是全部分类样本中预测正确的比例，不能把海量未返回的无关文档都算成正确负例来证明搜索很好。
+
+在同一查询、同一相关性判据下，令 $P$ 为 Precision、$R$ 为 Recall，$F_1=2PR/(P+R)$；没有命中或分母为空时先按评测协议约定处理，不把“没有相关证据”的题硬套同一 Recall 分母。例如有 3 份相关证据，返回 2 份且仅 1 份相关，则 $P=1/2$、$R=1/3$、$F_1=0.4$。F1 同时约束漏召与噪声，却不考虑排列次序，也不能证明答案正确。多题要明确逐题宏平均还是汇总计数的微平均，不把两者混报。F1 的调和平均定义和零分母处理可参照 [scikit-learn 官方 F1 文档](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html)；其示例主要按类别聚合，这里的按查询宏平均须按评测协议另行实现。
+
+从业务目标反推门槛：例如任务是否解决、证据是否完整、允许多大延迟与成本，再在开发集上选择检索参数，并在冻结样本和关键切片验收；没有统一适用于所有 RAG 的 F1 或召回目标值。
+
 ### MRR 与 nDCG：相关证据排得够不够靠前
 
 MRR 关注第一个相关结果的位置，适合“找到一个正确入口即可”的任务；nDCG 能处理多级相关性，并对靠前结果赋予更高价值。传统信息检索课程对 MAP、MRR 和 nDCG 的适用边界有系统说明。[Stanford IR：Evaluation Measures](https://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-1-per.pdf)
@@ -280,6 +288,7 @@ RAG 评估是一套诊断系统，而不是排行榜。先用检索指标判断�
 - [阿里云 AI 应用一面：并发审查、RAG 评估与海量商品](../../../interview/alibaba/ai/alibaba-ai-16.md)
 - [京东大模型应用开发实习：混合检索权重、向量索引与评测](../../../interview/jd/ai/jd-ai-5.md)
 - [阿里国际 Java 二面：RAG 数据评测、微调与代码生成](../../../interview/alibaba/ai/alibaba-ai-26.md)
+- [美团服务零售二面：RAG 评测、短链与学习复盘](../../../interview/meituan/base/meituan-base-3.md)
 - [小红书一面：检索评测、上下文压缩与任务幂等](../../../interview/redbook/ai/redbook-ai-4.md)
 - [淘天 AI 应用研发实习：后端基础、Transformer 与训练](../../../interview/alibaba/ai/alibaba-ai-32.md)
 - [腾讯 Agent 实习一面：RAG、工具与通信](../../../interview/tencent/ai/tencent-ai-10.md)
@@ -287,8 +296,10 @@ RAG 评估是一套诊断系统，而不是排行榜。先用检索指标判断�
 
 ## 参考资料
 
+- [scikit-learn：F1 定义、平均方式与零分母处理](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html)
+
 - [Es et al.：RAGAS: Automated Evaluation of Retrieval Augmented Generation](https://aclanthology.org/2024.eacl-demo.16/)
-- [Stanford CS276：Evaluation Measures in Information Retrieval](https://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-1-per.pdf)
+- [Stanford CS276 托管讲义：P@K、MAP、MRR 与 nDCG](https://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-1-per.pdf)
 - [Lewis et al.：Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 - [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [NIST：Confidence intervals for a binomial proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)

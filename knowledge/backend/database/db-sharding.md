@@ -441,6 +441,16 @@ class SnowflakeIdGen {
 
 设计时分别衡量热路径资源、冷层取回成本、查询覆盖与恢复演练。冷数据不是可以丢掉的数据；权威事实与可重建索引应区别对待。存储生命周期与取回边界可结合[对象存储](../storage/object-storage.md)理解。
 
+## 短链按分组分片：为什么跳转还要路由
+
+假设管理端最常见的是“查询某分组下的短链”，以 `group_id` 分片可让该查询落在一个分片。但公开跳转请求通常只有 `(domain, code)`，并不知道 `group_id`，所以无法直接计算分片。这里缺少的是反查路径，而不是再给跳转请求补一个客户端不可信的分组参数。
+
+一种设计是建立 `(domain, code) → shard_id / group_id` 的路由索引：先查索引，再定点查映射；索引也需唯一约束、容量与高可用设计。创建时路由和正文若跨存储，必须定义发布协议与修复任务，例如先使正文可靠落盘，路由就绪后才把短链标记为可公开访问。不能让接口先返回成功，再赌后台最终能补齐路由。
+
+另一种设计是按公开短码分片，跳转可直接定位；按分组的管理列表改用二级索引或物化查询视图，再按短码取详情。代价转为索引维护和管理列表的延迟；视图可异步时要说明一致性窗口。如果短码中编码分片位置，应为扩容保留间接路由或版本策略，避免地址格式把数据永久绑死在旧物理节点。
+
+两种方案都可行，选择取决于跳转与管理读写的比例、分组倾斜、迁移频率以及允许的索引延迟。十亿条数据先估算单条记录与索引大小、热点流量和恢复时间，再压测决定分片数量。按分组拆分还要处理一个超大租户或分组占满单片的问题，不能只看平均分布。
+
 ## 练一练
 
 ### 高频考点题 1：什么时候分库分表
@@ -484,7 +494,9 @@ class SnowflakeIdGen {
 - [字节 Agent 实习：异步消息、上下文与容器隔离](../../../interview/bytedance/base/bytedance-base-41.md)
 - [百度后端 Go / Agent 一面：会话恢复、记忆冲突与评测](../../../interview/baidu/ai/baidu-ai-2.md)
 - [快手二面：事务快照、缓存与 Agent 项目复盘](../../../interview/kuaishou/ai/kuaishou-ai-23.md)
+- [腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG](../../../interview/tencent/base/tencent-base-41.md)
 - [阿里云 AI 应用一面：并发审查、RAG 评估与海量商品](../../../interview/alibaba/ai/alibaba-ai-16.md)
+- [美团服务零售二面：RAG 评测、短链与学习复盘](../../../interview/meituan/base/meituan-base-3.md)
 - [字节后端与 Agent 开发一面：Java、数据库治理与系统设计](../../../interview/bytedance/base/bytedance-base-82.md)
 - [美团 AI 全栈一面：索引、限流与分片边界](../../../interview/meituan/ai/meituan-ai-12.md)
 <!-- interview-source-history:end -->

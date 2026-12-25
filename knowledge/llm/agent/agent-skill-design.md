@@ -54,6 +54,31 @@ Skill 是把「某类任务该怎么做」固化下来、供 Agent 按需加载�
 
 回退次数、候选数量与加载 token 应有任务预算。用单领域、跨领域、描述相近但不适用、无匹配等用例，分别评估候选覆盖、最终选中、正文遵循和任务结果；同时记载总 token、重选次数与耗时。[官方描述优化指南](https://agentskills.io/skill-creation/optimizing-descriptions)强调相近但不应触发的负例，以及固定训练与验证切分；触发正确还需继续检查输出质量。只有 token 下降而跨领域任务失败增加，不能算优化成功。目录、模型或描述更新后重新评测；给领域换名字不能修复真实能力重叠。
 
+## PDF 任务何时需要 Skill，何时直接调 Tool
+
+Tool 提供可调用的操作，例如“提取指定 PDF 的文本”；Skill 保存围绕操作的任务做法，例如先判断是否扫描件、选择文本提取或 OCR、保留页码和来源、校验表格与关键字段，最后按要求交付。Skill 可以调用 Tool，封装 Skill 不会让解析器本身更准确，也不会自动获得文件或网络权限。[Agent Skills 格式规范](https://agentskills.io/specification)允许说明附带脚本、参考资料和资源；下面的 PDF 分工是应用设计示例。
+
+| 任务 | 合适的组织方式 | 验收重点 |
+|---|---|---|
+| 输入稳定，只需调用已知解析器抽取文字 | 直接调用 Tool 或普通代码 | 页数、文字提取结果、失败状态 |
+| 扫描件、表格、图片混合，需按条件选路径并反复检查 | Skill 说明流程，调用解析、OCR 与检查工具 | 页码可追溯、关键字段未漏、失败有明确出口 |
+| 同一类 PDF 任务由多人反复执行 | 版本化 Skill 复用步骤和验收标准 | 固定样例回归、依赖兼容、升级可回退 |
+
+例如发票提取不能只以“解析器返回 200”为完成：文本提取为空时进入 OCR，金额与币种保留原页引用，必填字段缺失时返回待核对；不要让模型猜出一个数字补齐。若已有单个工具完整承担这些步骤并输出可验证结果，就无需为了名词再包一层 Skill。
+
+Skill 的收益是步骤、资源和质量标准可复用，代价是路由可能误触发、说明会过期、额外读取和执行增加成本，附带脚本还带来依赖与供应链风险。因此应分别评测“选对 Skill”“遵循步骤”“工具执行正确”“最终任务完成”。
+
+![Skill 把任务步骤与验收标准交给 Agent 按需加载，Agent 调用受控工具，运行时在执行前检查输入和权限，工具结果回来后按标准验收；Skill 本身不授予工具权限](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-skill-design-pdf-boundary-v1.dark.png)
+*图：说明书定义做法，工具完成操作，运行时负责权限与输入边界；结果仍需验收。*
+
+## 安装完成要验证宿主确实能发现和执行
+
+“安装 Skill”通常是把完整目录放到宿主支持的位置，或使用宿主提供的安装入口。格式规范规定 `SKILL.md` 及资源组织，**不统一规定安装命令和所有宿主的目录**；项目级、用户级、组织级目录及同名覆盖规则要查当前宿主文档。[官方接入指南](https://agentskills.io/client-implementation/adding-skills-support)把发现目录、解析元信息和按需加载作为独立步骤。
+
+一个安装检查顺序是：确认来源与固定版本，检查 `SKILL.md` 的名称/描述和引用文件是否齐全；按宿主规则放置目录，处理同名覆盖；单独满足脚本所需的运行环境、系统依赖及工具连接；再用一个正例确认能发现、能加载正文、能调用获准工具，并用一个负例确认不会误触发。宿主是否需要刷新或新建会话以其当前行为为准，不能把“文件已复制”当成“能力已验证”。
+
+目录可见不代表脚本可信，依赖安装也不等于取得业务权限。运行时仍按当前用户、租户、资源和动作授权；`allowed-tools` 之类声明不能扩大宿主已经授予的能力。
+
 ## 热插拔：不重启地新增、更新与下线
 
 热插拔的关键在于**索引与正文分离**——只有索引常驻，所以增删改代价小且可回滚：
@@ -153,7 +178,7 @@ MCP 组织宿主与服务器的能力发现和调用，Skill 组织按需加载�
 - C. 已发布版本不可变，任务开始时锁定使用的版本
 - D. 版本号只是装饰，不影响运行
 
-**答案：C。** 不可变版本加显式绑定，才能让历史任务可复现、升级可灰度、出问题可回退。
+**答案：C。** 不可变版本加显式绑定，可以核对历史任务使用的 Skill 制品，并支持灰度和回退；完整复现还取决于模型、依赖、输入数据与外部工具状态。
 
 ## 出现于（热度来源）
 
@@ -184,6 +209,7 @@ MCP 组织宿主与服务器的能力发现和调用，Skill 组织按需加载�
 - [阿里 AI 开发一面：项目文件职责、长期记忆与评测](../../../interview/alibaba/ai/alibaba-ai-39.md)
 - [美团后端 Agent 暑期一面：约束、工作流与 AI 开发验证](../../../interview/meituan/ai/meituan-ai-16.md)
 - [字节 Agent Infra 校招：运行时、MySQL 与 LRU](../../../interview/bytedance/base/bytedance-base-25.md)
+- [阿里淘工厂暑期二面：数据迁移、Workflow 与工具授权](../../../interview/alibaba/base/alibaba-base-1.md)
 - [字节抖音 Agent 一面：Skill、MCP 与记忆](../../../interview/bytedance/base/bytedance-base-39.md)
 - [理想汽车 IT 全栈交付培养生一面：Skill、测试与工作流](../../../interview/liauto/fullstack/liauto-fullstack-1.md)
 - [腾讯营销后端一面：Skill 加载、上下文压缩与多路归并](../../../interview/tencent/ai/tencent-ai-21.md)
@@ -195,6 +221,7 @@ MCP 组织宿主与服务器的能力发现和调用，Skill 组织按需加载�
 - [小红书大模型平台全栈一面：写边界、Harness 与意图澄清](../../../interview/redbook/ai/redbook-ai-7.md)
 - [字节中国交易与广告 AI 全栈实习一面：Skill、MCP 与回文](../../../interview/bytedance/base/bytedance-base-79.md)
 - [阿里国际 AI 开发一面：Agent 恢复、上下文与评测](../../../interview/alibaba/ai/alibaba-ai-41.md)
+- [美团服务零售二面：RAG 评测、短链与学习复盘](../../../interview/meituan/base/meituan-base-3.md)
 - [快手 AI 全栈一面：Skill 成本、Agent 链路与开发验收](../../../interview/kuaishou/ai/kuaishou-ai-9.md)
 - [快手大模型应用 Java 实习一面：Agent、SkillHub 与 Vibe Coding](../../../interview/kuaishou/ai/kuaishou-ai-1.md)
 - [字节 AI 应用开发暑期实习二面：Agent 架构、文件系统、Skills 与 Harness](../../../interview/bytedance/base/bytedance-base-88.md)
@@ -211,3 +238,4 @@ MCP 组织宿主与服务器的能力发现和调用，Skill 组织按需加载�
 - [Agent Skills — Specification](https://agentskills.io/specification)：格式与渐进式披露层次。
 - [Agent Skills — Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions)：触发正负例与训练、验证分离。
 - [LangGraph — Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)：固定流程与模型动态决策的区别。
+- [Agent Skills — Adding skills support](https://agentskills.io/client-implementation/adding-skills-support)：发现目录、解析与加载的宿主实现。
