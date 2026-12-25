@@ -70,7 +70,14 @@ ACP（Agent Client Protocol）是编辑器和 Agent 之间的一套约定，Zed 
 
 系统通知各平台做法不同：macOS 用 `osascript`，Linux 用 `notify-send`，Windows 用托盘自带的气泡。托盘图标用 `pystray`，是可选依赖；没装，或者装了但机器没有图形界面（比如服务器），就退成只发通知的命令行版。
 
-照实说没做到的：设计里的全局热键呼出小窗插话没做，它要监听整个系统的键盘，需要额外的权限和库；托盘只在 Linux 的虚拟桌面里启动过，macOS 和 Windows 还没有实测。
+这里没有做全局热键。监听系统键盘需要额外权限，日常插话仍在工作台里完成。托盘图标只在 Linux 虚拟桌面上启动过。我们在 macOS 上核过通知命令的参数，测试用记录器接收调用，没有真的弹通知。macOS 和 Windows 的整套托盘交互仍待验证。
+
+<details>
+<summary>在 macOS 上，为什么测试期望「做完了」却读到 -e？</summary>
+
+旧版 `general-agent` 的 `tests/test_web.py` 按 Linux 的命令顺序取标题。macOS 把脚本放在 `osascript -e` 后面，同一个位置自然变成了选项。先看[源码页](/project/general-agent/source)的「只修桌面通知测试」。自我改进包提供了只读检查和一个可撤回的兼容补丁，先在单独解压的副本上试。它只改测试，不改通知逻辑，也不影响工单助理实验。
+
+</details>
 
 ## 在线试用换上了新内核
 

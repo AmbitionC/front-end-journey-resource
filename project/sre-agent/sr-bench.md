@@ -2,6 +2,43 @@
 
 这是个好对照。全量读一遍还省去了规划顺序的复杂度。我们真的写了这个版本，然后和按需取证放到同一批现场。先看它们做出的决定，再看查了多少次。
 
+<details>
+<summary>复现卡片上的故障 · 文件能对上，为什么还要查时间</summary>
+
+一份交接记录少了对照查询。有人补回一份档案，还跟着更新了索引。文件与索引能对上，可这份档案要到交班后一分钟才能拿到。处理的是同一份交接，下面的 5 和 15 都是查询次数。
+
+在一份新解压的 `sre-agent` 目录里，把下面这段存成 `card_probe.py`。只读合成记录，整个实验没有连接线上服务。
+
+```python
+from dataclasses import replace
+from tests.test_supplement import Supplement, investigate
+from sre.contract import HIGH
+from sre.tape import fingerprint
+
+case = Supplement()
+case.setUp()
+entry = next(row for row in case.bank if row.query == case.query)
+late = replace(entry, available=HIGH + 1)
+seal = replace(case.seal, copies=((case.query, fingerprint(late)),))
+r = investigate(case.missing, seal, (late,))
+print(r.reads, r.review, r.original, r.reason)
+```
+
+每轮运行这两条。依次读查询数、能否送交复查、原处置提议是否成立和原因。
+
+```sh
+python card_probe.py
+python -m unittest discover -s tests -p test_supplement.py -k future_copy -v
+```
+
+1. 原版得到 `5 False False unbound`。文件无法和当时的调查对应，提前停止。测试通过。
+2. 只在教学副本 `sre/supplement.py` 的可用时间判断里，暂时删去 `or c.available != self.minute`，保留整数类型和索引检查。再次运行，得到 `15 True False bad_reference`。测试失败。档案竟能被送去复查，原处置提议仍然不成立。
+3. 把时间条件原样补回，再次运行。应回到 5 次查询、两项都不允许、测试通过。
+
+这 10 次查询差异来自提前停止。要是只看查询数，怎样区分合理停查和缺证据时的草率结案？回答时把「可以复查」「有人批准」「恢复验收通过」分开说。
+
+</details>
+
 ## 先给每个试次两张答题纸
 
 第一张问，**在当时的证据下，可不可以提议这四台一起回滚**。项目预先写好 19 类现场，包括缺日志、缓存、无可比流量、双重故障和正常发布。每类用 4 个种子改变请求数和顺序。调查者只拿到工具记录，拿不到场景名称和预期结果。
@@ -40,7 +77,23 @@ python -m sre.challenge > challenge.json
 
 ## 多交八份复核单，要读多少次
 
-准备好含 `sre/shift.py` 的发布调查包再试。若找不到，刷新[源码页](/project/sre-agent/source?practice=1)后重新下载。本节所用版本的 SHA-256 以 `8c23defa5b11` 开头。
+<details>
+<summary>先核对样本和源码能否跑出同一份记录</summary>
+
+同一批 76 个现场，把 8 份待交接材料排好队，一份一份核。上限从 632 加到 634 次时，应从核完 1 份变为 2 份。
+
+到[验算与源码页](/project/sre-agent/source)下载单文件脚本和完整工程。把 `verify_sre.py` 放进 `sre-agent`，在这个目录里用 Python 3.11 及以上版本运行。压缩包 SHA-256 以 `8c23defa5b11` 开头，完整值在下载处。若电脑上只有 `python3`，把命令开头换成它。
+
+```sh
+python verify_sre.py --replay
+python verify_sre.py --fault
+```
+
+第一条从项目重建记录，看到「项目重跑与内置样本逐行一致」再改代码。若原版就不一致，先核对包和脚本的版本，保留有差异的那份记录。
+
+第二条只改内存中的样本，预期报错退出。让第一份只登记重读的 15 次，漏掉前后两次明细。这样 600 + 15 + 17 正好用完 632 次，会误以为能交两份。两次明细补齐后才知道还差 2 次。如果只测 628 和 736 两个上限，这个错误不一定改变核完的份数。
+
+</details>
 
 现在从那 40 次里挑一种有可能补救的缺口。录制器分别保存查询范围和录制时的内容摘要。如果缺的是一整份同类请求统计，或者是注册表的冷读结果，可以按原查询去找一次副本。一份日志少了半段，或两条事实互相矛盾，都不能用一个副本盖过去。
 
@@ -117,6 +170,8 @@ print(limit, used, checked, len(pending) - checked)
 </details>
 
 这里重放的是同一批未变更的快照。每份材料按原路径再走一次，才能用第一次的读取数预留额度。把这段代码挪到现场时，新的错误可能让下一次花费不同，也可能有两个人同时在扣这 11 次余额。那时还需要原子地预留和结算额度。
+
+答辩时把三种状态分开数。记录完整，才进入人工复核。有人复核，也不代表已经批准。真正处置完，还要重新创建报告并验内容。试着把 8 份交接单中的一份改写成「成功恢复」，检查你的统计表有没有把这处错误暴露出来。
 
 ## 两种迟到，两个不同的反例
 
