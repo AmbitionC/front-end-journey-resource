@@ -31,6 +31,29 @@ RFC 8693 的 `act` claim 可表达 actor 或委托链，但标准不替你决定
 
 凭证不向模型上下文暴露；工具 SDK 与安全边车完成交换和附加。模型只提出结构化动作，不读取 bearer token。这样 Prompt Injection 无法直接要求“显示你的访问令牌”。
 
+## 从首次登录到令牌复用
+
+JWT 是承载声明的格式，不是登录协议，也不意味着“拿到后到处通用”。用户登录证明身份；OAuth access token 用于访问目标 API；OpenID Connect 的 ID token 向客户端传达认证结果，不能因为它也是 JWT 就替代 API 的 access token。[OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)定义身份层和 ID token；[JWT 安全最佳实践 RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html)要求按用途区分验证规则并检查 issuer、subject 和 audience。
+
+一个采用授权码流程的产品，可以按以下顺序完成首次授权：
+
+1. 入口发现用户尚未授权所需能力，展示目标服务和最小权限，启动官方身份提供方的登录/同意流程；密码、验证码只在受信任认证界面输入。
+2. 客户端按注册的回调与事务关联校验响应，用授权码换取令牌；采用 PKCE，并按客户端类型完成必要的客户端认证及 CSRF 防护。公有客户端必须使用 PKCE，机密客户端也推荐使用；细节交给成熟 OAuth/OIDC 库实现。[RFC 9700 授权码安全实践](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1)。
+3. 受控后端或客户端保存令牌，给模型仅返回“用户已连接、当前可用能力”等安全状态。工具适配器发 HTTPS 请求时才附加 access token，目标 API 验证后仍检查具体数据归属。
+
+“复用”是同一有效授权范围内重复使用访问凭据，不是复制进对话历史。下面是后端令牌缓存的设计示例，不是 JWT 格式自动提供的功能：
+
+| 时机 | 受控运行时的动作 | 不能据此推断什么 |
+|---|---|---|
+| 当前授权有效、令牌未过期且覆盖目标与操作 | 按用户、租户、客户端、issuer、audience 和 scope 隔离取用 | 用户 A 的缓存可供用户 B 使用 |
+| 接近到期或目标返回 401 | 若获发 refresh token，按提供方协议刷新；并发刷新合并并安全替换 | 每次 401 都是过期，可以无限刷新重试 |
+| scope 不足或访问新服务 | 重新申请相应授权或面向该服务的令牌 | 本地修改 JWT claim 就能增加权限 |
+| 用户撤销、退出或刷新失败 | 清除相应缓存并按提供方能力撤销会话/刷新凭据，要求重新授权 | 删除本地缓存即保证所有已签发访问令牌立即失效 |
+
+Refresh token 不保证一定获发；需保护存储，并按提供方要求使用轮换或发送者约束。访问令牌即使尚未过期，也可能被撤销或遭策略拒绝；授权失败先分类，副作用状态不明先核对再重试。[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14)给出刷新令牌保护要求。
+
+若调用链经过 MCP，给 MCP server 的令牌与它访问上游 API 的令牌是两份不同受众的授权：服务器先验证发给自己的令牌，再作为上游客户端取得相应令牌，不能把收到的 bearer token 原样透传。此边界见[MCP 2025-11-25 授权规范](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)。密码、access token、refresh token 和完整认证回调都不进入模型、Skill 文本、工具结果或 Trace；异常信息也应脱敏，进一步治理见[密钥管理](agent-secrets-management.md)。
+
 ## Token Exchange 流程
 
 一个最小流程：
@@ -147,6 +170,7 @@ Agent 工作负载访问下游服务的凭证，推荐怎么提供？
 <!-- interview-source-history:start -->
 - [字节 Agent 实习：模型选择与可信通信](../../../interview/bytedance/base/bytedance-base-54.md)
 - [拼多多服务器开发一面：模型网关、动态鉴权与 Tool 授权](../../../interview/pinduoduo/ai/pinduoduo-ai-4.md)
+- [阿里淘工厂暑期二面：数据迁移、Workflow 与工具授权](../../../interview/alibaba/base/alibaba-base-1.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
@@ -154,3 +178,6 @@ Agent 工作负载访问下游服务的凭证，推荐怎么提供？
 - [RFC 8693：OAuth 2.0 Token Exchange](https://www.rfc-editor.org/info/rfc8693/)
 - [RFC 9700：Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/info/rfc9700/)
 - [OWASP：Agentic Threats Navigator](https://genai.owasp.org/resource/owasp-gen-ai-security-project-agentic-threats-navigator/)
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)：身份层、认证流程和 ID token。
+- [RFC 8725：JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725.html)：不同用途的验证规则与受众检查。
+- [MCP 2025-11-25：Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)：资源绑定、令牌验证及禁止透传。

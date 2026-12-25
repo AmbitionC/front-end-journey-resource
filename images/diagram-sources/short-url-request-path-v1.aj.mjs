@@ -1,0 +1,20 @@
+export const meta = {name:'short-url-request-path-v1',article:'knowledge/backend/storage/short-url-system.md',alt:'创建路径经权限校验和数据库唯一约束后返回短链；跳转路径先查缓存，未命中时回源，再校验状态并返回重定向，点击统计异步处理。'};
+export default k => k.figure({h:650,title:'短链：创建先落库，跳转先查缓存',subtitle:'创建正确性由权威存储裁决；缓存命中也要判断状态与到期时间',body:[
+k.text({x:40,y:125,text:'创建路径',size:'heading',tone:'accent'}),
+k.box({x:40,y:155,w:180,h:70,title:'创建 API',sub:'租户身份与幂等键'}),
+k.box({x:275,y:155,w:180,h:70,title:'校验与配额',sub:'目标 URL / 权限'}),
+k.box({x:510,y:155,w:180,h:70,title:'权威数据库',sub:'唯一键：域名 + 短码',tone:'accent'}),
+k.box({x:745,y:155,w:175,h:70,title:'返回短地址',sub:'写入成功后返回'}),
+...[220,455,690].map(x=>k.arrow({points:[[x,190],[x+55,190]]})),
+k.text({x:40,y:290,text:'跳转路径',size:'heading',tone:'accent'}),
+k.box({x:40,y:320,w:180,h:70,title:'GET 短地址',sub:'域名 + 短码'}),
+k.box({x:275,y:320,w:180,h:70,title:'映射缓存',sub:'目标 / 状态 / 版本',tone:'accent'}),
+k.box({x:510,y:320,w:180,h:70,title:'有效性校验',sub:'撤销 / 过期 / 权限'}),
+k.box({x:745,y:320,w:175,h:70,title:'重定向响应',sub:'Location + 缓存策略'}),
+k.arrow({points:[[220,355],[275,355]]}),k.arrow({points:[[455,355],[510,355]]}),k.arrow({points:[[690,355],[745,355]]}),
+k.box({x:275,y:465,w:180,h:70,title:'权威数据库',sub:'未命中时受控回源'}),
+k.arrow({points:[[365,390],[365,465]],label:'未命中',labelAt:[355,435],labelAnchor:'end'}),
+k.arrow({points:[[455,500],[600,500],[600,390]],label:'读结果并回填',labelAt:[520,530]}),
+k.box({x:745,y:465,w:175,h:70,title:'点击事件队列',sub:'异步统计',tone:'info'}),
+k.arrow({points:[[832,390],[832,465]],tone:'info',dashed:true,label:'旁路上报',labelAt:[822,435],labelAnchor:'end'}),
+k.note({x:40,y:575,w:880,h:50,text:'图为成功路径；冲突、失效与回源故障必须有独立处理，不能返回虚假成功。'})].join('')});

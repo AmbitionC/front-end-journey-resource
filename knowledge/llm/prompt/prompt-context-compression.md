@@ -42,6 +42,12 @@
 
 保留最近若干原始轮次用于局部语境，更早内容进入结构化状态或分段摘要。用户纠正旧信息时，不只在摘要后追加一句，还要更新对应状态并记录旧值已失效，避免模型同时看到两个“当前值”。
 
+## 多轮摘要和流式输出怎样配合
+
+上下文维护决定下一次模型调用读到什么，流式输出决定本次结果怎样逐步交付。一个请求先固定会话版本、近期原文与已验证摘要，按预算组装输入，再消费带类型的模型增量。应用可把输出经 SSE 等协议转发，但不能把一个网络读取块当作完整事件，更不能把工具参数增量当作已完成的工具调用。[WHATWG 事件流规范](https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream)规定事件流按 UTF-8 解码、逐行解析，并在空行边界派发事件；模型事件的完成语义仍由对应供应商合同决定。
+
+一种应用层提交方案是：为请求分配稳定 ID，展示增量的同时将临时输出与已完成消息分开，收到明确完成结果后再提交会话；取消、断连与异常分别记录状态，不默认把半截答案写成完整事实。摘要任务记录覆盖游标和基准版本，迟到结果通过条件写入拒绝覆盖新消息；摘要只覆盖已提交的消息范围。这里描述的是可选工程设计，SSE 自身不提供消息幂等、事务提交或摘要并发控制。摘要状态协议可继续读[会话摘要、压缩与记忆提炼](../agent/agent-memory-summarization.md)，供应商事件适配见[模型供应商抽象层](../dev/llm-provider-abstraction.md)。
+
 ## OpenClaw 怎样控制长会话的上下文增长
 
 回答具体框架时，要把“缩小下一次请求”与“长期保存信息”分开。以下按 2026-11-04 核验的 OpenClaw 官方文档解释内置路径；模型提供商、上下文引擎、插件和版本可能改变具体行为，不能从框架名推断所有部署都使用相同策略。
@@ -203,6 +209,7 @@ usage 是提供商对这次调用的计量结果，tokenizer 的事前估算用�
 - [腾讯微信支付后台开发日常实习一面](../../../interview/tencent/ai/tencent-ai-5.md)
 - [字节全栈与测试：JVM、并发与 SQL 排查](../../../interview/bytedance/base/bytedance-base-56.md)
 - [字节剪映 AI 前端一面：Agent 运行时、MCP 与性能](../../../interview/bytedance/base/bytedance-base-30.md)
+- [腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG](../../../interview/tencent/base/tencent-base-41.md)
 - [腾讯 AI Agent 应用开发一面：上下文、强化学习与系统基础](../../../interview/tencent/ai/tencent-ai-11.md)
 - [海康威视 AI Agent 开发一面：可靠工具与任务状态](../../../interview/hikvision/ai/hikvision-ai-1.md)
 - [小红书一面：检索评测、上下文压缩与任务幂等](../../../interview/redbook/ai/redbook-ai-4.md)
@@ -211,6 +218,8 @@ usage 是提供商对这次调用的计量结果，tokenizer 的事前估算用�
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+- [WHATWG HTML：SSE 事件流的解码、行与事件边界](https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream)
 
 - [LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models](https://arxiv.org/abs/2310.05736)
 - [LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression](https://arxiv.org/abs/2310.06839)

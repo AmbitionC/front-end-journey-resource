@@ -64,6 +64,16 @@ Reactor 围绕就绪事件，应用仍调用读写并处理返回；异步完成
 
 验证应覆盖一条消息分多次读、一次读多条、部分写、慢读者、断开、任务队列饱和和迟到结果。只测试本机一次收发，容易隐藏缓冲与生命周期问题。
 
+## 一个服务到底有多少进程和线程
+
+“服务”是逻辑职责，不是固定的操作系统进程数。一次普通 Java 启动通常对应一个 JVM 进程；多个副本、独立网关、sidecar 或额外 worker 会增加进程数。线程则包括启动线程、GC/JIT 等 JVM 内部线程，以及框架的监听或 I/O 事件循环、业务池、调度池等；数量由运行时、配置和负载决定，不能从“Spring Boot 服务”推导出某个常数。虚拟线程还要区分 Java 任务线程与承载它们的操作系统线程。
+
+实际排查先确认部署副本和 PID，再检查线程名、调用栈与池配置。JDK 提供的 [`jcmd <pid> Thread.print`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)可打印线程栈；命令有采集成本，应结合运行版本、权限和线上诊断流程使用，不能只拿线程总数判断是否健康。
+
+网络与业务的通信一般是任务交接：I/O 线程完成协议解析后，把业务任务放进有界队列或提交执行器；业务完成后，把结果交回原连接的事件循环，由其修改连接状态和执行非阻塞写。必要时调用 `wakeup()` 使阻塞在选择操作的循环及时处理任务。不是两个线程同时直接操作同一连接的所有缓冲区。
+
+自己实现框架时，先守住三个边界：I/O 循环不执行阻塞数据库或下游调用；业务队列必须有容量、超时和拒绝策略；结果回写保持连接状态的单线程归属及顺序。CPU 密集任务受核心数约束，阻塞任务还受下游并发预算约束，均应以压测和尾延迟调整池大小，不能靠无限加线程解决。
+
 ## 练一练
 
 ### 高频考点题 1：读就绪意味着什么
@@ -103,6 +113,7 @@ Reactor 事件循环里遇到慢数据库查询，合理做法是？
 
 <!-- interview-source-history:start -->
 - [字节音视频一面：一致性哈希、并发与 MySQL](../../../interview/bytedance/base/bytedance-base-89.md)
+- [腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG](../../../interview/tencent/base/tencent-base-41.md)
 - [字节 Agent：任务取消、Spring 配置与并发执行](../../../interview/bytedance/base/bytedance-base-45.md)
 <!-- interview-source-history:end -->
 
@@ -120,3 +131,4 @@ Reactor 事件循环里遇到慢数据库查询，合理做法是？
 - [Netty 4.1：WriteBufferWaterMark](https://netty.io/4.1/api/io/netty/channel/WriteBufferWaterMark.html)
 - [Netty：4.x 用户指南](https://netty.io/wiki/user-guide-for-4.x.html)
 - [Netty：Native transports](https://netty.io/wiki/native-transports.html)
+- [JDK 21 jcmd：Thread.print](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)

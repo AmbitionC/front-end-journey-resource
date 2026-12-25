@@ -255,6 +255,20 @@ RabbitMQ 的 TTL 限制消息存活期，死信交换机路由过期、拒收等
 
 任务存续量可先用“提交速率 × 平均等待时长”估算：若持续每秒一万条、平均等待一小时且尚未执行，等待任务约为三千六百万条。这是稳定流量下的教学估算，尚未计入参数大小、索引开销、重试、结果与保留期；它说明延迟跨度与数据体积可能比单一 QPS 更影响选型。最后用故障试验验证受理后崩溃、到期扫描双实例、领取后崩溃、开始与取消同时到达、租约过期和副作用结果未知，不能用正常路径跑通代替恢复证据。
 
+## 为什么选 RocketMQ，而不是 Kafka
+
+应从消息合同和团队已有能力解释选型，而不是背某产品“更快”。[RocketMQ 的 Topic 模型](https://rocketmq.apache.org/docs/domainModel/02topic/)区分普通、顺序、延时和事务等消息类型；[Kafka 的官方介绍](https://kafka.apache.org/40/getting-started/introduction/)强调持久事件流、按分区顺序读取、保留历史和多消费者独立处理。两者都有持久化、重试和顺序边界，可靠性仍依赖部署与应用协议。
+
+| 主要需求 | 可优先评估的方向 | 还需验证 |
+| --- | --- | --- |
+| 订单等业务事件，需要既有延时、事务消息和失败处理流程 | 团队熟悉的 RocketMQ 消息模型与客户端 | 当前版本、投递延迟、回查与重试语义 |
+| 日志或行为事件，多个下游独立订阅，保留后重放和流处理 | Kafka 的分区日志及生态 | 分区键、保留期、消费位点、积压恢复 |
+| 两者都能满足的普通异步任务 | 优先已有成熟运维、监控和故障演练的一方 | 端到端成本与业务基准压测 |
+
+RocketMQ 事务消息协调的是本地事务结果与消息可投递状态，仍需要事务回查，不能自动原子提交所有消费者的数据库。Kafka 的事务也有自己的参与范围，不能由名称推出跨任意外部系统的 exactly-once。具体业务写入仍需幂等、outbox 或对账等机制。
+
+引入队列主要换取解耦、削峰和独立扩缩容，同时把同步失败转成需要追踪的异步状态。必须增加消息键与状态查询、失败重试和死信处理、积压告警、数据保留、容量与运维成本。对低吞吐、必须立即返回结果的简单调用，队列未必比带超时的直接调用更合适；队列积压也只是延后压力，不会凭空增加下游处理能力。
+
 ## 练一练
 
 ### 高频考点题 1：位点和落库的顺序
@@ -312,10 +326,12 @@ Worker 从 SLS 消费日志写 MySQL，应该先做哪一步？
 - [阿里国际 AI 应用研发一面：JDK 8、消息可靠性与 RAG](../../../interview/alibaba/ai/alibaba-ai-25.md)
 - [美团本地核心一面：缓存一致性、库存故障与 Agent 记忆](../../../interview/meituan/ai/meituan-ai-4.md)
 - [蚂蚁大模型应用秋招一面：记忆评测、事务日志与消息积压](../../../interview/antfin/ai/antfin-ai-11.md)
+- [腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG](../../../interview/tencent/base/tencent-base-41.md)
 - [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
 - [腾讯混元后台开发二面：推理调度、队列与缓存故障](../../../interview/tencent/ai/tencent-ai-30.md)
 - [字节 Agent：任务取消、Spring 配置与并发执行](../../../interview/bytedance/base/bytedance-base-45.md)
 - [快手效果营销实习一面：意图路由、模型容错与业务校验](../../../interview/kuaishou/ai/kuaishou-ai-18.md)
+- [美团服务零售二面：RAG 评测、短链与学习复盘](../../../interview/meituan/base/meituan-base-3.md)
 - [字节后端与 Agent 开发一面：Java、数据库治理与系统设计](../../../interview/bytedance/base/bytedance-base-82.md)
 - [蚂蚁 Agent 实习一面：缓存、消息与 RAG](../../../interview/antfin/ai/antfin-ai-6.md)
 - [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
@@ -346,3 +362,4 @@ Worker 从 SLS 消费日志写 MySQL，应该先做哪一步？
 
 - [Redis：有序集合、按分数读取与成员删除](https://redis.io/docs/latest/develop/data-types/sorted-sets/)（延迟任务候选索引补充核验于 2026-11-16）
 - [PostgreSQL：SELECT 行锁与 SKIP LOCKED 的队列表场景](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)（滚动文档，核验于 2026-11-16）
+- [Kafka 4.0 官方介绍：事件保留与分区消费](https://kafka.apache.org/40/getting-started/introduction/)

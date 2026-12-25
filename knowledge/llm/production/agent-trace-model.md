@@ -137,6 +137,12 @@ Run 是产品执行边界，Trace 是因果传播链，Span 是有持续时间�
 
 **答案：A。** 传播上下文不等于传播全部业务数据，用户输入和敏感内容不跟着 Trace 走。
 
+## 出现于（热度来源）
+
+<!-- interview-source-history:start -->
+- [阿里淘工厂暑期二面：数据迁移、Workflow 与工具授权](../../../interview/alibaba/base/alibaba-base-1.md)
+<!-- interview-source-history:end -->
+
 ## 参考资料
 
 - [OpenTelemetry：Signals](https://opentelemetry.io/docs/concepts/signals/)

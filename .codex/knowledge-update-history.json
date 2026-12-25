@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-24",
   "records": [
     {
       "key": "transformer-arch",
@@ -446,35 +446,45 @@
       "label": "文本分块策略（Chunking）",
       "filePath": "llm/rag",
       "action": "update",
-      "batch": "daily-content-20261129-b03-short",
-      "recordedAt": "2026-11-29",
-      "status": "published",
-      "reason": "原文已有固定token窗口、递归结构、表格与父子块及完整边界；新增固定记录数并不等于固定字符的前提与反例，补齐本题结构化数据为何选择固定分块的条件。长文档部分已有强内容，保留。",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
+      "status": "pending",
+      "reason": "同一既有分块主题新增公平实验协议：以原文span真值跨策略映射，固定其他变量，同时比较同k和同token预算，并据业务风险选择目标值；无需新建重复知识。",
       "previousRecord": {
         "key": "rag-chunking",
         "label": "文本分块策略（Chunking）",
         "filePath": "llm/rag",
-        "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-29",
-        "batch": "agentjourney-plus-thirty-175-20261029",
-        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "action": "update",
+        "batch": "daily-content-20261129-b03-short",
+        "recordedAt": "2026-11-29",
+        "status": "published",
+        "reason": "原文已有固定token窗口、递归结构、表格与父子块及完整边界；新增固定记录数并不等于固定字符的前提与反例，补齐本题结构化数据为何选择固定分块的条件。长文档部分已有强内容，保留。",
         "previousRecord": {
           "key": "rag-chunking",
           "label": "文本分块策略（Chunking）",
           "filePath": "llm/rag",
           "status": "pending",
           "action": "audited",
-          "recordedAt": "2026-10-28",
-          "batch": "historical-source-bindings-20261028",
-          "previousPublication": {
-            "status": "published",
-            "batch": "frontend-scenarios-and-rag-foundations-2026-07-14",
-            "recordedAt": "2026-07-14"
+          "recordedAt": "2026-10-29",
+          "batch": "agentjourney-plus-thirty-175-20261029",
+          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "previousRecord": {
+            "key": "rag-chunking",
+            "label": "文本分块策略（Chunking）",
+            "filePath": "llm/rag",
+            "status": "pending",
+            "action": "audited",
+            "recordedAt": "2026-10-28",
+            "batch": "historical-source-bindings-20261028",
+            "previousPublication": {
+              "status": "published",
+              "batch": "frontend-scenarios-and-rag-foundations-2026-07-14",
+              "recordedAt": "2026-07-14"
+            }
           }
-        }
-      },
-      "publishedByCommit": "e4de17c3d61b1b0fbe5041b0cf0e6e17b2cd0771"
+        },
+        "publishedByCommit": "e4de17c3d61b1b0fbe5041b0cf0e6e17b2cd0771"
+      }
     },
     {
       "key": "vector-db-selection",
@@ -669,28 +679,28 @@
       "label": "RAG 评估与优化",
       "filePath": "llm/rag",
       "action": "update",
-      "batch": "daily-content-20261130-original-tme",
-      "recordedAt": "2026-11-30",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "主候选已解释检索/生成/任务与统计评估，但缺微调对照及ROUGE实际计算。最小新增两节：loss与任务指标区分、n-gram截断计数、LCS、F1、手算例和中文默认分词陷阱。alignment支撑SFT验收，testing是工程回归；无需新造ROUGE专题。",
+      "reason": "保留既有分层评测，补充Precision/Recall/F1/Accuracy分母与业务门槛；将Stanford归因限定为排名指标，F1引用scikit-learn官方定义并区分按查询聚合。",
       "previousRecord": {
         "key": "rag-evaluation",
         "label": "RAG 评估与优化",
         "filePath": "llm/rag",
+        "action": "update",
+        "batch": "daily-content-20261130-original-tme",
+        "recordedAt": "2026-11-30",
         "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-11-17",
-        "batch": "daily-content-20261117-b04",
-        "reason": "Source-grounded actual processing; awaiting reviewed publication.",
+        "reason": "主候选已解释检索/生成/任务与统计评估，但缺微调对照及ROUGE实际计算。最小新增两节：loss与任务指标区分、n-gram截断计数、LCS、F1、手算例和中文默认分词陷阱。alignment支撑SFT验收，testing是工程回归；无需新造ROUGE专题。",
         "previousRecord": {
           "key": "rag-evaluation",
           "label": "RAG 评估与优化",
           "filePath": "llm/rag",
           "status": "pending",
-          "action": "audited",
-          "recordedAt": "2026-10-29",
-          "batch": "agentjourney-plus-thirty-175-20261029",
-          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "action": "updated",
+          "recordedAt": "2026-11-17",
+          "batch": "daily-content-20261117-b04",
+          "reason": "Source-grounded actual processing; awaiting reviewed publication.",
           "previousRecord": {
             "key": "rag-evaluation",
             "label": "RAG 评估与优化",
@@ -698,7 +708,7 @@
             "status": "pending",
             "action": "audited",
             "recordedAt": "2026-10-29",
-            "batch": "agentjourney-next-thirty-20261029",
+            "batch": "agentjourney-plus-thirty-175-20261029",
             "reason": "Actual source-question processing; final independent review and online release are pending.",
             "previousRecord": {
               "key": "rag-evaluation",
@@ -706,17 +716,27 @@
               "filePath": "llm/rag",
               "status": "pending",
               "action": "audited",
-              "recordedAt": "2026-10-28",
-              "batch": "agentjourney-thirty-20261028",
-              "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+              "recordedAt": "2026-10-29",
+              "batch": "agentjourney-next-thirty-20261029",
+              "reason": "Actual source-question processing; final independent review and online release are pending.",
               "previousRecord": {
                 "key": "rag-evaluation",
                 "label": "RAG 评估与优化",
                 "filePath": "llm/rag",
-                "status": "published",
-                "action": "updated",
-                "recordedAt": "2026-07-14",
-                "batch": "rag-evaluation-and-agent-foundations-2026-07-14"
+                "status": "pending",
+                "action": "audited",
+                "recordedAt": "2026-10-28",
+                "batch": "agentjourney-thirty-20261028",
+                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                "previousRecord": {
+                  "key": "rag-evaluation",
+                  "label": "RAG 评估与优化",
+                  "filePath": "llm/rag",
+                  "status": "published",
+                  "action": "updated",
+                  "recordedAt": "2026-07-14",
+                  "batch": "rag-evaluation-and-agent-foundations-2026-07-14"
+                }
               }
             }
           }
@@ -1225,41 +1245,51 @@
       "key": "prompt-context-compression",
       "label": "上下文压缩、摘要与裁剪",
       "filePath": "llm/prompt",
+      "action": "update",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-04",
-      "batch": "daily-content-20261104",
-      "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+      "reason": "全文原文保留并补充摘要覆盖版本、流式帧边界和最终消息提交，与上下文压缩机制区分。",
       "previousRecord": {
         "key": "prompt-context-compression",
         "label": "上下文压缩、摘要与裁剪",
         "filePath": "llm/prompt",
         "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-29",
-        "batch": "agentjourney-next-thirty-20261029",
-        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "action": "updated",
+        "recordedAt": "2026-11-04",
+        "batch": "daily-content-20261104",
+        "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
         "previousRecord": {
           "key": "prompt-context-compression",
           "label": "上下文压缩、摘要与裁剪",
           "filePath": "llm/prompt",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-10-28",
-          "batch": "agentjourney-thirty-20261028",
-          "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+          "action": "audited",
+          "recordedAt": "2026-10-29",
+          "batch": "agentjourney-next-thirty-20261029",
+          "reason": "Actual source-question processing; final independent review and online release are pending.",
           "previousRecord": {
             "key": "prompt-context-compression",
             "label": "上下文压缩、摘要与裁剪",
             "filePath": "llm/prompt",
             "status": "pending",
-            "action": "audited",
+            "action": "updated",
             "recordedAt": "2026-10-28",
-            "batch": "historical-source-bindings-20261028",
-            "previousPublication": {
+            "batch": "agentjourney-thirty-20261028",
+            "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+            "previousRecord": {
+              "key": "prompt-context-compression",
+              "label": "上下文压缩、摘要与裁剪",
+              "filePath": "llm/prompt",
               "status": "pending",
-              "batch": "nowcoder-agent-market-20260829032320626-7f773caa",
-              "recordedAt": "2026-08-29"
+              "action": "audited",
+              "recordedAt": "2026-10-28",
+              "batch": "historical-source-bindings-20261028",
+              "previousPublication": {
+                "status": "pending",
+                "batch": "nowcoder-agent-market-20260829032320626-7f773caa",
+                "recordedAt": "2026-08-29"
+              }
             }
           }
         }
@@ -1623,36 +1653,46 @@
       "label": "生产级文档解析、索引与增量更新",
       "filePath": "llm/rag",
       "action": "update",
-      "batch": "daily-content-20261130-original-tme",
-      "recordedAt": "2026-11-30",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "主候选已覆盖幂等事件、版本化构建、增量删除和索引门禁，但缺400万文字场景的token/批次/容量估算。chunking和embedding分别支撑边界与编码器兼容；新增一个有边界的预算小节，所有模型与窗口参数均为方法/示例，不冒充作者实际选型。",
+      "reason": "已全文阅读既有接入、版本、来源与ACL机制；补充授权公开文档/API/人工导出和来源登记。不能推断作者实际采集方式。",
       "previousRecord": {
         "key": "rag-production-ingestion",
         "label": "生产级文档解析、索引与增量更新",
         "filePath": "llm/rag",
+        "action": "update",
+        "batch": "daily-content-20261130-original-tme",
+        "recordedAt": "2026-11-30",
         "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-11-04",
-        "batch": "daily-content-20261104",
-        "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+        "reason": "主候选已覆盖幂等事件、版本化构建、增量删除和索引门禁，但缺400万文字场景的token/批次/容量估算。chunking和embedding分别支撑边界与编码器兼容；新增一个有边界的预算小节，所有模型与窗口参数均为方法/示例，不冒充作者实际选型。",
         "previousRecord": {
           "key": "rag-production-ingestion",
           "label": "生产级文档解析、索引与增量更新",
           "filePath": "llm/rag",
           "status": "pending",
           "action": "updated",
-          "recordedAt": "2026-10-29",
-          "batch": "agentjourney-next-thirty-20261029",
-          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "recordedAt": "2026-11-04",
+          "batch": "daily-content-20261104",
+          "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
           "previousRecord": {
             "key": "rag-production-ingestion",
             "label": "生产级文档解析、索引与增量更新",
             "filePath": "llm/rag",
-            "status": "published",
-            "action": "created",
-            "recordedAt": "2026-07-15",
-            "batch": "rag-production-agent-next-20-2026-07-15"
+            "status": "pending",
+            "action": "updated",
+            "recordedAt": "2026-10-29",
+            "batch": "agentjourney-next-thirty-20261029",
+            "reason": "Actual source-question processing; final independent review and online release are pending.",
+            "previousRecord": {
+              "key": "rag-production-ingestion",
+              "label": "生产级文档解析、索引与增量更新",
+              "filePath": "llm/rag",
+              "status": "published",
+              "action": "created",
+              "recordedAt": "2026-07-15",
+              "batch": "rag-production-agent-next-20-2026-07-15"
+            }
           }
         }
       }
@@ -3212,10 +3252,20 @@
       "key": "agent-identity-auth",
       "label": "Agent 身份、用户身份与委托授权",
       "filePath": "llm/production",
-      "status": "published",
-      "action": "created",
-      "recordedAt": "2026-07-16",
-      "batch": "agent-observability-security-next-20-2026-07-16"
+      "action": "update",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
+      "status": "pending",
+      "reason": "已有subject/actor委托、短期凭据、audience/scope与资源授权教学保留；新增授权码/PKCE首次登录、ID/access token区别、缓存生命周期及MCP与上游分离。第二题凭据隔离随共同正文更新，归为update。",
+      "previousRecord": {
+        "key": "agent-identity-auth",
+        "label": "Agent 身份、用户身份与委托授权",
+        "filePath": "llm/production",
+        "status": "published",
+        "action": "created",
+        "recordedAt": "2026-07-16",
+        "batch": "agent-observability-security-next-20-2026-07-16"
+      }
     },
     {
       "key": "agent-secrets-management",
@@ -3449,72 +3499,72 @@
       "label": "消息队列、异步任务与后台 Job",
       "filePath": "backend/api",
       "action": "update",
-      "batch": "daily-content-20261215-b01",
-      "recordedAt": "2026-12-15",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "既有Job状态、outbox、租约、补偿扫表很强，但未正面对比扫表与双Topic；补方案表和迟到结果对账，明确双Topic是应用协议。",
+      "reason": "队列页已有可靠消费和延迟任务机制；本批新增选型段同时归纳引入队列的收益、积压边界与运维成本，覆盖该真实追问。",
       "previousRecord": {
         "key": "async-job-queue",
         "label": "消息队列、异步任务与后台 Job",
         "filePath": "backend/api",
         "action": "update",
-        "batch": "daily-content-20261214-b02",
-        "recordedAt": "2026-12-14",
+        "batch": "daily-content-20261215-b01",
+        "recordedAt": "2026-12-15",
         "status": "pending",
-        "reason": "复用既有 Job/outbox/租约/ACK/幂等基础，实质补充阶段产物和模型动作验证，不把题设耗时当性能实测。",
+        "reason": "既有Job状态、outbox、租约、补偿扫表很强，但未正面对比扫表与双Topic；补方案表和迟到结果对账，明确双Topic是应用协议。",
         "previousRecord": {
           "key": "async-job-queue",
           "label": "消息队列、异步任务与后台 Job",
           "filePath": "backend/api",
+          "action": "update",
+          "batch": "daily-content-20261214-b02",
+          "recordedAt": "2026-12-14",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-11-16",
-          "batch": "daily-content-20261116-reviewed-cohorts",
-          "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
+          "reason": "复用既有 Job/outbox/租约/ACK/幂等基础，实质补充阶段产物和模型动作验证，不把题设耗时当性能实测。",
           "previousRecord": {
             "key": "async-job-queue",
             "label": "消息队列、异步任务与后台 Job",
             "filePath": "backend/api",
-            "status": "published",
+            "status": "pending",
             "action": "updated",
-            "recordedAt": "2026-11-06",
-            "batch": "daily-content-20261106",
-            "reason": "Actual PR74 exact-SHA synchronization, formal PDF, database/body readback and production consumer acceptance completed.",
+            "recordedAt": "2026-11-16",
+            "batch": "daily-content-20261116-reviewed-cohorts",
+            "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
             "previousRecord": {
               "key": "async-job-queue",
               "label": "消息队列、异步任务与后台 Job",
               "filePath": "backend/api",
-              "status": "pending",
+              "status": "published",
               "action": "updated",
-              "recordedAt": "2026-11-04",
-              "batch": "daily-content-20261104",
-              "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+              "recordedAt": "2026-11-06",
+              "batch": "daily-content-20261106",
+              "reason": "Actual PR74 exact-SHA synchronization, formal PDF, database/body readback and production consumer acceptance completed.",
               "previousRecord": {
                 "key": "async-job-queue",
                 "label": "消息队列、异步任务与后台 Job",
                 "filePath": "backend/api",
-                "status": "published",
+                "status": "pending",
                 "action": "updated",
-                "recordedAt": "2026-10-31",
-                "batch": "nowcoder-available-20261031",
-                "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+                "recordedAt": "2026-11-04",
+                "batch": "daily-content-20261104",
+                "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
                 "previousRecord": {
                   "key": "async-job-queue",
                   "label": "消息队列、异步任务与后台 Job",
                   "filePath": "backend/api",
-                  "status": "pending",
-                  "action": "audited",
-                  "recordedAt": "2026-10-29",
-                  "batch": "agentjourney-plus-thirty-175-20261029",
-                  "reason": "Actual source-question processing; final independent review and online release are pending.",
+                  "status": "published",
+                  "action": "updated",
+                  "recordedAt": "2026-10-31",
+                  "batch": "nowcoder-available-20261031",
+                  "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
                   "previousRecord": {
                     "key": "async-job-queue",
                     "label": "消息队列、异步任务与后台 Job",
                     "filePath": "backend/api",
                     "status": "pending",
-                    "action": "updated",
+                    "action": "audited",
                     "recordedAt": "2026-10-29",
-                    "batch": "agentjourney-next-thirty-20261029",
+                    "batch": "agentjourney-plus-thirty-175-20261029",
                     "reason": "Actual source-question processing; final independent review and online release are pending.",
                     "previousRecord": {
                       "key": "async-job-queue",
@@ -3522,50 +3572,60 @@
                       "filePath": "backend/api",
                       "status": "pending",
                       "action": "updated",
-                      "recordedAt": "2026-10-28",
-                      "batch": "agentjourney-thirty-20261028",
-                      "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                      "recordedAt": "2026-10-29",
+                      "batch": "agentjourney-next-thirty-20261029",
+                      "reason": "Actual source-question processing; final independent review and online release are pending.",
                       "previousRecord": {
                         "key": "async-job-queue",
                         "label": "消息队列、异步任务与后台 Job",
                         "filePath": "backend/api",
-                        "status": "published",
+                        "status": "pending",
                         "action": "updated",
-                        "recordedAt": "2026-10-04",
-                        "batch": "next-twenty-source-increments-20261004",
+                        "recordedAt": "2026-10-28",
+                        "batch": "agentjourney-thirty-20261028",
+                        "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
                         "previousRecord": {
                           "key": "async-job-queue",
                           "label": "消息队列、异步任务与后台 Job",
                           "filePath": "backend/api",
                           "status": "published",
-                          "action": "created",
-                          "recordedAt": "2026-07-17",
-                          "batch": "agent-platform-backend-next-20-2026-07-17"
-                        },
-                        "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
-                        "publication": {
-                          "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
-                          "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
-                          "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
-                          "syncConclusion": "success"
-                        },
-                        "publishedAt": "2026-10-05T09:27:13Z",
-                        "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-                        "publishedBySyncRun": 37289136872
+                          "action": "updated",
+                          "recordedAt": "2026-10-04",
+                          "batch": "next-twenty-source-increments-20261004",
+                          "previousRecord": {
+                            "key": "async-job-queue",
+                            "label": "消息队列、异步任务与后台 Job",
+                            "filePath": "backend/api",
+                            "status": "published",
+                            "action": "created",
+                            "recordedAt": "2026-07-17",
+                            "batch": "agent-platform-backend-next-20-2026-07-17"
+                          },
+                          "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
+                          "publication": {
+                            "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
+                            "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
+                            "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
+                            "syncConclusion": "success"
+                          },
+                          "publishedAt": "2026-10-05T09:27:13Z",
+                          "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+                          "publishedBySyncRun": 37289136872
+                        }
                       }
                     }
+                  },
+                  "publication": {
+                    "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
+                    "pullRequest": 70,
+                    "syncRunId": 41111246573
                   }
-                },
-                "publication": {
-                  "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
-                  "pullRequest": 70,
-                  "syncRunId": 41111246573
                 }
-              }
-            },
-            "publishedByCommit": "2b0f25335fec61de41d99f1cae4e29bc498b3743",
-            "publishedByPr": 74,
-            "publishedAt": "2026-11-06T08:36:18.082Z"
+              },
+              "publishedByCommit": "2b0f25335fec61de41d99f1cae4e29bc498b3743",
+              "publishedByPr": 74,
+              "publishedAt": "2026-11-06T08:36:18.082Z"
+            }
           }
         }
       }
@@ -3703,24 +3763,34 @@
       "key": "database-migration",
       "label": "数据库 Migration、回滚与兼容发布",
       "filePath": "backend/storage",
-      "status": "published",
-      "action": "updated",
-      "recordedAt": "2026-10-31",
-      "batch": "nowcoder-available-20261031",
-      "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+      "action": "update",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
+      "status": "pending",
+      "reason": "本题聚焦正确性与用户影响，本批新增版本、删除、确认顺序、对账及切写后回滚边界，避免把双写或行数相同当作不丢数据证明。",
       "previousRecord": {
         "key": "database-migration",
         "label": "数据库 Migration、回滚与兼容发布",
         "filePath": "backend/storage",
         "status": "published",
-        "action": "created",
-        "recordedAt": "2026-07-17",
-        "batch": "complete-knowledge-next-50-2026-07-17"
-      },
-      "publication": {
-        "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
-        "pullRequest": 70,
-        "syncRunId": 41111246573
+        "action": "updated",
+        "recordedAt": "2026-10-31",
+        "batch": "nowcoder-available-20261031",
+        "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+        "previousRecord": {
+          "key": "database-migration",
+          "label": "数据库 Migration、回滚与兼容发布",
+          "filePath": "backend/storage",
+          "status": "published",
+          "action": "created",
+          "recordedAt": "2026-07-17",
+          "batch": "complete-knowledge-next-50-2026-07-17"
+        },
+        "publication": {
+          "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
+          "pullRequest": 70,
+          "syncRunId": 41111246573
+        }
       }
     },
     {
@@ -4565,38 +4635,48 @@
       "key": "agent-react",
       "label": "ReAct：推理与行动框架",
       "filePath": "llm/agent",
+      "action": "update",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-10-28",
-      "batch": "historical-source-bindings-20261028",
-      "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
+      "reason": "原文循环、观察不可信、预算和工具安全内容保留；补原目标/计划/观察分区、压缩丢约束与长度位置干扰对照，明确论文的实验边界。",
       "previousRecord": {
         "key": "agent-react",
         "label": "ReAct：推理与行动框架",
         "filePath": "llm/agent",
-        "status": "published",
+        "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-10-14",
-        "batch": "title-verified6-quality-20261014",
-        "reason": "限定单工具ReAct教学循环与运行时可并发独立工具调用的适用边界。",
+        "recordedAt": "2026-10-28",
+        "batch": "historical-source-bindings-20261028",
+        "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
         "previousRecord": {
           "key": "agent-react",
           "label": "ReAct：推理与行动框架",
           "filePath": "llm/agent",
-          "status": "pending",
+          "status": "published",
           "action": "updated",
-          "recordedAt": "2026-09-01",
-          "batch": "nowcoder-partial-archive-2026-09-01"
+          "recordedAt": "2026-10-14",
+          "batch": "title-verified6-quality-20261014",
+          "reason": "限定单工具ReAct教学循环与运行时可并发独立工具调用的适用边界。",
+          "previousRecord": {
+            "key": "agent-react",
+            "label": "ReAct：推理与行动框架",
+            "filePath": "llm/agent",
+            "status": "pending",
+            "action": "updated",
+            "recordedAt": "2026-09-01",
+            "batch": "nowcoder-partial-archive-2026-09-01"
+          },
+          "publishedAt": "2026-10-14T18:28:19Z",
+          "publishedByCommit": "afbce3dd82d0e693b14d20e2b3dd02a96c6731b3",
+          "publishedBySyncRun": 38614482119,
+          "publishedByPdfRun": 38614481957
         },
-        "publishedAt": "2026-10-14T18:28:19Z",
-        "publishedByCommit": "afbce3dd82d0e693b14d20e2b3dd02a96c6731b3",
-        "publishedBySyncRun": 38614482119,
-        "publishedByPdfRun": 38614481957
-      },
-      "previousPublication": {
-        "status": "pending",
-        "batch": "interview-seven-coherent-local-20261020",
-        "recordedAt": "2026-10-20"
+        "previousPublication": {
+          "status": "pending",
+          "batch": "interview-seven-coherent-local-20261020",
+          "recordedAt": "2026-10-20"
+        }
       }
     },
     {
@@ -5472,109 +5552,119 @@
       "label": "Redis 缓存策略与一致性",
       "filePath": "backend/database",
       "action": "update",
-      "batch": "daily-content-20261213-b01",
-      "recordedAt": "2026-12-13",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "补充大key/热key诊断缓解及 Sentinel/Cluster 故障前提。",
+      "reason": "缓存页原有持久化说明缺 fork 共享页、RSS 误读和峰值边界，本批新增 COW 与 Redis 7 多部分 AOF 的版本说明。",
       "previousRecord": {
         "key": "redis-cache",
         "label": "Redis 缓存策略与一致性",
         "filePath": "backend/database",
         "action": "update",
-        "batch": "daily-content-20261202-b01",
-        "recordedAt": "2026-12-02",
+        "batch": "daily-content-20261213-b01",
+        "recordedAt": "2026-12-13",
         "status": "pending",
-        "reason": "现有redis-cache的MySQL/Redis职责比较足够q9；database-performance-diagnosis偏整体库诊断，只有缓冲池链接，二者均未直接解释q10“都命中内存为何仍可能不同”。在redis-cache相邻比较段新增Buffer Pool/工作量/刷页与同合同测量短节，保留原缓存强内容。",
+        "reason": "补充大key/热key诊断缓解及 Sentinel/Cluster 故障前提。",
         "previousRecord": {
           "key": "redis-cache",
           "label": "Redis 缓存策略与一致性",
           "filePath": "backend/database",
           "action": "update",
-          "batch": "daily-content-20261129-b01-short",
-          "recordedAt": "2026-11-29",
+          "batch": "daily-content-20261202-b01",
+          "recordedAt": "2026-12-02",
           "status": "pending",
-          "reason": "真实短源第5组提出MySQL与Redis比较，补齐模型、访问、事务和恢复职责边界。",
+          "reason": "现有redis-cache的MySQL/Redis职责比较足够q9；database-performance-diagnosis偏整体库诊断，只有缓冲池链接，二者均未直接解释q10“都命中内存为何仍可能不同”。在redis-cache相邻比较段新增Buffer Pool/工作量/刷页与同合同测量短节，保留原缓存强内容。",
           "previousRecord": {
             "key": "redis-cache",
             "label": "Redis 缓存策略与一致性",
             "filePath": "backend/database",
             "action": "update",
-            "batch": "daily-content-20261128-b002-fe49",
-            "recordedAt": "2026-11-28",
+            "batch": "daily-content-20261129-b01-short",
+            "recordedAt": "2026-11-29",
             "status": "pending",
-            "reason": "原fe49逐题真实语义研究、正文/图解补强，最终发布验收前不计完成。",
+            "reason": "真实短源第5组提出MySQL与Redis比较，补齐模型、访问、事务和恢复职责边界。",
             "previousRecord": {
               "key": "redis-cache",
               "label": "Redis 缓存策略与一致性",
               "filePath": "backend/database",
+              "action": "update",
+              "batch": "daily-content-20261128-b002-fe49",
+              "recordedAt": "2026-11-28",
               "status": "pending",
-              "action": "updated",
-              "recordedAt": "2026-10-31",
-              "batch": "nowcoder-next-twenty-20261031",
-              "reason": "New interview knowledge processing; publication pending.",
+              "reason": "原fe49逐题真实语义研究、正文/图解补强，最终发布验收前不计完成。",
               "previousRecord": {
                 "key": "redis-cache",
                 "label": "Redis 缓存策略与一致性",
                 "filePath": "backend/database",
-                "status": "published",
+                "status": "pending",
                 "action": "updated",
                 "recordedAt": "2026-10-31",
-                "batch": "nowcoder-available-20261031",
-                "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+                "batch": "nowcoder-next-twenty-20261031",
+                "reason": "New interview knowledge processing; publication pending.",
                 "previousRecord": {
                   "key": "redis-cache",
                   "label": "Redis 缓存策略与一致性",
                   "filePath": "backend/database",
-                  "status": "pending",
-                  "action": "audited",
-                  "recordedAt": "2026-10-29",
-                  "batch": "agentjourney-next-thirty-20261029",
-                  "reason": "Actual source-question processing; final independent review and online release are pending.",
+                  "status": "published",
+                  "action": "updated",
+                  "recordedAt": "2026-10-31",
+                  "batch": "nowcoder-available-20261031",
+                  "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
                   "previousRecord": {
                     "key": "redis-cache",
                     "label": "Redis 缓存策略与一致性",
                     "filePath": "backend/database",
                     "status": "pending",
                     "action": "audited",
-                    "recordedAt": "2026-10-28",
-                    "batch": "agentjourney-thirty-20261028",
-                    "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                    "recordedAt": "2026-10-29",
+                    "batch": "agentjourney-next-thirty-20261029",
+                    "reason": "Actual source-question processing; final independent review and online release are pending.",
                     "previousRecord": {
                       "key": "redis-cache",
                       "label": "Redis 缓存策略与一致性",
                       "filePath": "backend/database",
                       "status": "pending",
-                      "action": "updated",
+                      "action": "audited",
                       "recordedAt": "2026-10-28",
-                      "batch": "historical-source-bindings-20261028",
+                      "batch": "agentjourney-thirty-20261028",
+                      "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
                       "previousRecord": {
                         "key": "redis-cache",
                         "label": "Redis 缓存策略与一致性",
                         "filePath": "backend/database",
                         "status": "pending",
                         "action": "updated",
-                        "recordedAt": "2026-07-18",
-                        "batch": "complete-remaining-91-2026-07-18"
-                      },
-                      "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
-                      "publication": {
-                        "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
-                        "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
-                        "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
-                        "syncConclusion": "success"
-                      },
-                      "previousPublication": {
-                        "status": "published",
-                        "batch": "nowcoder-byte-campus-pilot-10-20261002",
-                        "recordedAt": "2026-10-02"
+                        "recordedAt": "2026-10-28",
+                        "batch": "historical-source-bindings-20261028",
+                        "previousRecord": {
+                          "key": "redis-cache",
+                          "label": "Redis 缓存策略与一致性",
+                          "filePath": "backend/database",
+                          "status": "pending",
+                          "action": "updated",
+                          "recordedAt": "2026-07-18",
+                          "batch": "complete-remaining-91-2026-07-18"
+                        },
+                        "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
+                        "publication": {
+                          "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
+                          "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
+                          "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
+                          "syncConclusion": "success"
+                        },
+                        "previousPublication": {
+                          "status": "published",
+                          "batch": "nowcoder-byte-campus-pilot-10-20261002",
+                          "recordedAt": "2026-10-02"
+                        }
                       }
                     }
+                  },
+                  "publication": {
+                    "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
+                    "pullRequest": 70,
+                    "syncRunId": 41111246573
                   }
-                },
-                "publication": {
-                  "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
-                  "pullRequest": 70,
-                  "syncRunId": 41111246573
                 }
               }
             }
@@ -5642,48 +5732,58 @@
       "key": "db-sharding",
       "label": "分库分表、读写分离与扩展",
       "filePath": "backend/database",
+      "action": "update",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-12",
-      "batch": "daily-content-20261112-three-independent-runs",
-      "reason": "Bounded factual correction to shard-local AUTO_INCREMENT identity, workload-dependent UUID index locality and deployment-dependent range-service availability; current original question and final knowledge execution revalidated.",
+      "reason": "本题是原分片页缺失的具体新角度，本批明确反查缺口、路由发布顺序及按短码分片加管理视图的替代。",
       "previousRecord": {
         "key": "db-sharding",
         "label": "分库分表、读写分离与扩展",
         "filePath": "backend/database",
-        "status": "published",
+        "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-10-31",
-        "batch": "nowcoder-available-20261031",
-        "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+        "recordedAt": "2026-11-12",
+        "batch": "daily-content-20261112-three-independent-runs",
+        "reason": "Bounded factual correction to shard-local AUTO_INCREMENT identity, workload-dependent UUID index locality and deployment-dependent range-service availability; current original question and final knowledge execution revalidated.",
         "previousRecord": {
           "key": "db-sharding",
           "label": "分库分表、读写分离与扩展",
           "filePath": "backend/database",
-          "status": "pending",
-          "action": "audited",
-          "recordedAt": "2026-10-28",
-          "batch": "historical-source-bindings-20261028",
-          "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
+          "status": "published",
+          "action": "updated",
+          "recordedAt": "2026-10-31",
+          "batch": "nowcoder-available-20261031",
+          "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
           "previousRecord": {
             "key": "db-sharding",
             "label": "分库分表、读写分离与扩展",
             "filePath": "backend/database",
             "status": "pending",
-            "action": "updated",
-            "recordedAt": "2026-07-18",
-            "batch": "complete-remaining-91-2026-07-18"
+            "action": "audited",
+            "recordedAt": "2026-10-28",
+            "batch": "historical-source-bindings-20261028",
+            "reason": "Actual bounded seven-source reconciliation; exact current independent review and publication remain pending.",
+            "previousRecord": {
+              "key": "db-sharding",
+              "label": "分库分表、读写分离与扩展",
+              "filePath": "backend/database",
+              "status": "pending",
+              "action": "updated",
+              "recordedAt": "2026-07-18",
+              "batch": "complete-remaining-91-2026-07-18"
+            },
+            "previousPublication": {
+              "status": "pending",
+              "batch": "interview-seven-coherent-local-20261020",
+              "recordedAt": "2026-10-20"
+            }
           },
-          "previousPublication": {
-            "status": "pending",
-            "batch": "interview-seven-coherent-local-20261020",
-            "recordedAt": "2026-10-20"
+          "publication": {
+            "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
+            "pullRequest": 70,
+            "syncRunId": 41111246573
           }
-        },
-        "publication": {
-          "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
-          "pullRequest": 70,
-          "syncRunId": 41111246573
         }
       }
     },
@@ -6047,10 +6147,20 @@
       "key": "pgvector-usage",
       "label": "pgvector 向量存储与检索",
       "filePath": "data/vector",
+      "action": "update",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-07-18",
-      "batch": "complete-remaining-91-2026-07-18"
+      "reason": "已对全文、SQL形状、Python事务示例和官方v1.0.0文档核对；v3图已接入并目视核验，移除冗余的错误Mermaid并保留数据流说明；没有数据库运行或性能结论。",
+      "previousRecord": {
+        "key": "pgvector-usage",
+        "label": "pgvector 向量存储与检索",
+        "filePath": "data/vector",
+        "status": "pending",
+        "action": "updated",
+        "recordedAt": "2026-07-18",
+        "batch": "complete-remaining-91-2026-07-18"
+      }
     },
     {
       "key": "ann-hnsw",
@@ -6708,67 +6818,77 @@
       "label": "递归、分治与搜索",
       "filePath": "data-structure/algorithm",
       "action": "update",
-      "batch": "daily-content-20261221-2100",
-      "recordedAt": "2026-12-21",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "全库 shape 检索后，NumPy shape 介绍不解决序列化结构验证；现有递归页最适合增加本题的返回值不变量、边界和复杂度，保留原有深合并内容。",
+      "reason": "递归页已教授边界和重复子问题，本批新增完整铺砖递推、独立枚举验证及图解；无需为同一递归方法另建语义重复页。",
       "previousRecord": {
         "key": "algorithm-loop",
         "label": "递归、分治与搜索",
         "filePath": "data-structure/algorithm",
         "action": "update",
-        "batch": "interview-binding-fix-20261125",
-        "recordedAt": "2026-11-25",
+        "batch": "daily-content-20261221-2100",
+        "recordedAt": "2026-12-21",
         "status": "pending",
-        "reason": "Moved the JSON deep-merge walkthrough here from bytedance-base-21 question 5, with runnable code and tests. Publication pending.",
+        "reason": "全库 shape 检索后，NumPy shape 介绍不解决序列化结构验证；现有递归页最适合增加本题的返回值不变量、边界和复杂度，保留原有深合并内容。",
         "previousRecord": {
           "key": "algorithm-loop",
           "label": "递归、分治与搜索",
           "filePath": "data-structure/algorithm",
+          "action": "update",
+          "batch": "interview-binding-fix-20261125",
+          "recordedAt": "2026-11-25",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-11-04",
-          "batch": "daily-content-20261104",
-          "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+          "reason": "Moved the JSON deep-merge walkthrough here from bytedance-base-21 question 5, with runnable code and tests. Publication pending.",
           "previousRecord": {
             "key": "algorithm-loop",
             "label": "递归、分治与搜索",
             "filePath": "data-structure/algorithm",
             "status": "pending",
             "action": "updated",
-            "recordedAt": "2026-10-31",
-            "batch": "nowcoder-next-twenty-20261031",
-            "reason": "New interview knowledge processing; publication pending.",
+            "recordedAt": "2026-11-04",
+            "batch": "daily-content-20261104",
+            "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
             "previousRecord": {
               "key": "algorithm-loop",
               "label": "递归、分治与搜索",
               "filePath": "data-structure/algorithm",
-              "status": "published",
+              "status": "pending",
               "action": "updated",
               "recordedAt": "2026-10-31",
-              "batch": "nowcoder-available-20261031",
-              "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+              "batch": "nowcoder-next-twenty-20261031",
+              "reason": "New interview knowledge processing; publication pending.",
               "previousRecord": {
                 "key": "algorithm-loop",
                 "label": "递归、分治与搜索",
                 "filePath": "data-structure/algorithm",
-                "status": "pending",
-                "action": "audited",
-                "recordedAt": "2026-10-28",
-                "batch": "historical-source-bindings-20261028",
-                "previousPublication": {
-                  "status": "published",
-                  "batch": "next-twenty-source-increments-20261004",
-                  "recordedAt": "2026-10-04",
-                  "publishedAt": "2026-10-05T09:27:13Z",
-                  "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-                  "publishedBySyncRun": 37289136872
+                "status": "published",
+                "action": "updated",
+                "recordedAt": "2026-10-31",
+                "batch": "nowcoder-available-20261031",
+                "reason": "Source-bounded interview knowledge processing; resource PR publication pending.",
+                "previousRecord": {
+                  "key": "algorithm-loop",
+                  "label": "递归、分治与搜索",
+                  "filePath": "data-structure/algorithm",
+                  "status": "pending",
+                  "action": "audited",
+                  "recordedAt": "2026-10-28",
+                  "batch": "historical-source-bindings-20261028",
+                  "previousPublication": {
+                    "status": "published",
+                    "batch": "next-twenty-source-increments-20261004",
+                    "recordedAt": "2026-10-04",
+                    "publishedAt": "2026-10-05T09:27:13Z",
+                    "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+                    "publishedBySyncRun": 37289136872
+                  }
+                },
+                "publication": {
+                  "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
+                  "pullRequest": 70,
+                  "syncRunId": 41111246573
                 }
-              },
-              "publication": {
-                "commit": "1b4f0baf424d87f6016e4c203ca900c28ab56fab",
-                "pullRequest": 70,
-                "syncRunId": 41111246573
               }
             }
           }
@@ -7046,43 +7166,53 @@
       "key": "redis-distributed-lock",
       "label": "Redis 分布式锁：租约、续期与故障边界",
       "filePath": "backend/database",
+      "action": "update",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-plus-thirty-175-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
+      "reason": "新增方案对照及 etcd lease 合同，明确协调系统内部顺序与外部副作用的边界，保留原有 Redis/Redlock 风险解释。",
       "previousRecord": {
         "key": "redis-distributed-lock",
         "label": "Redis 分布式锁：租约、续期与故障边界",
         "filePath": "backend/database",
         "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-10-28",
-        "batch": "historical-source-bindings-20261028",
-        "reason": "Bounded teaching addition or accuracy repair required by five selected interview records; no publication claimed.",
+        "action": "audited",
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-plus-thirty-175-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
         "previousRecord": {
           "key": "redis-distributed-lock",
           "label": "Redis 分布式锁：租约、续期与故障边界",
           "filePath": "backend/database",
           "status": "pending",
           "action": "updated",
-          "recordedAt": "2026-10-15",
-          "batch": "title-baidu-three-quality-20261015",
-          "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
+          "recordedAt": "2026-10-28",
+          "batch": "historical-source-bindings-20261028",
+          "reason": "Bounded teaching addition or accuracy repair required by five selected interview records; no publication claimed.",
           "previousRecord": {
             "key": "redis-distributed-lock",
             "label": "Redis 分布式锁：租约、续期与故障边界",
             "filePath": "backend/database",
             "status": "pending",
             "action": "updated",
-            "recordedAt": "2026-09-01",
-            "batch": "nowcoder-partial-archive-2026-09-01"
+            "recordedAt": "2026-10-15",
+            "batch": "title-baidu-three-quality-20261015",
+            "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
+            "previousRecord": {
+              "key": "redis-distributed-lock",
+              "label": "Redis 分布式锁：租约、续期与故障边界",
+              "filePath": "backend/database",
+              "status": "pending",
+              "action": "updated",
+              "recordedAt": "2026-09-01",
+              "batch": "nowcoder-partial-archive-2026-09-01"
+            }
+          },
+          "previousPublication": {
+            "status": "pending",
+            "batch": "interview-halfday-a-20261019",
+            "recordedAt": "2026-10-19"
           }
-        },
-        "previousPublication": {
-          "status": "pending",
-          "batch": "interview-halfday-a-20261019",
-          "recordedAt": "2026-10-19"
         }
       }
     },
@@ -7148,28 +7278,28 @@
       "label": "Agent Skill：渐进式披露、热插拔与版本治理",
       "filePath": "llm/agent",
       "action": "update",
-      "batch": "daily-content-20261221-2100",
-      "recordedAt": "2026-12-21",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "原文明确追问仅写 Prompt/Skill 是否足够；新增一节把运行时状态准入、产物输出契约、验收依据独立及版本绑定说清。明确属于应用设计，保留既有权限、版本和演进内容，不补产品细节。",
+      "reason": "全文保留已有渐进加载、版本、SOP门禁和MCP分工；新增PDF选择表、字段验收与按宿主安装校验，补足本批两题的新角度。",
       "previousRecord": {
         "key": "agent-skill-design",
         "label": "Agent Skill：渐进式披露、热插拔与版本治理",
         "filePath": "llm/agent",
+        "action": "update",
+        "batch": "daily-content-20261221-2100",
+        "recordedAt": "2026-12-21",
         "status": "pending",
-        "action": "updated",
-        "recordedAt": "2026-11-14",
-        "batch": "daily-content-20261114-reviewed-cohorts",
-        "reason": "Source-grounded actual semantic processing and primary-source teaching supplement; current release pending.",
+        "reason": "原文明确追问仅写 Prompt/Skill 是否足够；新增一节把运行时状态准入、产物输出契约、验收依据独立及版本绑定说清。明确属于应用设计，保留既有权限、版本和演进内容，不补产品细节。",
         "previousRecord": {
           "key": "agent-skill-design",
           "label": "Agent Skill：渐进式披露、热插拔与版本治理",
           "filePath": "llm/agent",
           "status": "pending",
-          "action": "audited",
-          "recordedAt": "2026-10-29",
-          "batch": "agentjourney-plus-thirty-175-20261029",
-          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "action": "updated",
+          "recordedAt": "2026-11-14",
+          "batch": "daily-content-20261114-reviewed-cohorts",
+          "reason": "Source-grounded actual semantic processing and primary-source teaching supplement; current release pending.",
           "previousRecord": {
             "key": "agent-skill-design",
             "label": "Agent Skill：渐进式披露、热插拔与版本治理",
@@ -7177,7 +7307,7 @@
             "status": "pending",
             "action": "audited",
             "recordedAt": "2026-10-29",
-            "batch": "agentjourney-next-thirty-20261029",
+            "batch": "agentjourney-plus-thirty-175-20261029",
             "reason": "Actual source-question processing; final independent review and online release are pending.",
             "previousRecord": {
               "key": "agent-skill-design",
@@ -7185,39 +7315,49 @@
               "filePath": "llm/agent",
               "status": "pending",
               "action": "audited",
-              "recordedAt": "2026-10-28",
-              "batch": "agentjourney-thirty-20261028",
-              "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+              "recordedAt": "2026-10-29",
+              "batch": "agentjourney-next-thirty-20261029",
+              "reason": "Actual source-question processing; final independent review and online release are pending.",
               "previousRecord": {
                 "key": "agent-skill-design",
                 "label": "Agent Skill：渐进式披露、热插拔与版本治理",
                 "filePath": "llm/agent",
                 "status": "pending",
-                "action": "updated",
+                "action": "audited",
                 "recordedAt": "2026-10-28",
-                "batch": "historical-source-bindings-20261028",
-                "reason": "Actual per-question skill execution findings: bounded factual/teaching/quickRead corrections; preserve useful content and media.",
+                "batch": "agentjourney-thirty-20261028",
+                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
                 "previousRecord": {
                   "key": "agent-skill-design",
                   "label": "Agent Skill：渐进式披露、热插拔与版本治理",
                   "filePath": "llm/agent",
-                  "status": "published",
+                  "status": "pending",
                   "action": "updated",
-                  "recordedAt": "2026-10-03",
-                  "batch": "interview-content-local-20261003",
-                  "publishedAt": "2026-10-05T09:27:13Z",
-                  "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-                  "publishedBySyncRun": 37289136872
-                },
-                "publishedByPdfRun": 38639074189,
-                "publicationAcceptanceSha256": "db119149ffa5eb1e77b36d8139d5afe3fd90bb3d4530967cd52749e28fa6b38d",
-                "previousPublication": {
-                  "status": "published",
-                  "batch": "title-body2-quality-20261014",
-                  "recordedAt": "2026-10-14",
-                  "publishedAt": "2026-10-14T22:17:17.306Z",
-                  "publishedByCommit": "0c66885813a50113c1a22e42f381cca14119b63d",
-                  "publishedBySyncRun": 38639074103
+                  "recordedAt": "2026-10-28",
+                  "batch": "historical-source-bindings-20261028",
+                  "reason": "Actual per-question skill execution findings: bounded factual/teaching/quickRead corrections; preserve useful content and media.",
+                  "previousRecord": {
+                    "key": "agent-skill-design",
+                    "label": "Agent Skill：渐进式披露、热插拔与版本治理",
+                    "filePath": "llm/agent",
+                    "status": "published",
+                    "action": "updated",
+                    "recordedAt": "2026-10-03",
+                    "batch": "interview-content-local-20261003",
+                    "publishedAt": "2026-10-05T09:27:13Z",
+                    "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+                    "publishedBySyncRun": 37289136872
+                  },
+                  "publishedByPdfRun": 38639074189,
+                  "publicationAcceptanceSha256": "db119149ffa5eb1e77b36d8139d5afe3fd90bb3d4530967cd52749e28fa6b38d",
+                  "previousPublication": {
+                    "status": "published",
+                    "batch": "title-body2-quality-20261014",
+                    "recordedAt": "2026-10-14",
+                    "publishedAt": "2026-10-14T22:17:17.306Z",
+                    "publishedByCommit": "0c66885813a50113c1a22e42f381cca14119b63d",
+                    "publishedBySyncRun": 38639074103
+                  }
                 }
               }
             }
@@ -7676,21 +7816,31 @@
       "label": "Java NIO 与 Reactor：就绪、缓冲与背压",
       "filePath": "backend/java",
       "action": "update",
-      "batch": "daily-content-20261210-b04",
-      "recordedAt": "2026-12-10",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "既有文章正确解释 Selector 就绪、半包部分写、事件循环和业务卸载，但全文没有 Netty 专有抽象，直接复用不足以回答原题。新增有界一节映射 Netty4.1公开合同，保留全部原文。Linux IO 候选解释 epoll API而非 Netty处理链，线程池候选解释接纳而非网络框架，故不新增重复叶。",
+      "reason": "本题命中 NIO 页的归属、背压和写回教学；新增段把这些约束组合为框架实现步骤，与前一题共享实际主题执行。",
       "previousRecord": {
         "key": "java-nio-reactor",
         "label": "Java NIO 与 Reactor：就绪、缓冲与背压",
         "filePath": "backend/java",
-        "status": "published",
-        "action": "created",
-        "recordedAt": "2026-10-04",
-        "batch": "next-twenty-source-increments-20261004",
-        "publishedAt": "2026-10-05T09:27:13Z",
-        "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-        "publishedBySyncRun": 37289136872
+        "action": "update",
+        "batch": "daily-content-20261210-b04",
+        "recordedAt": "2026-12-10",
+        "status": "pending",
+        "reason": "既有文章正确解释 Selector 就绪、半包部分写、事件循环和业务卸载，但全文没有 Netty 专有抽象，直接复用不足以回答原题。新增有界一节映射 Netty4.1公开合同，保留全部原文。Linux IO 候选解释 epoll API而非 Netty处理链，线程池候选解释接纳而非网络框架，故不新增重复叶。",
+        "previousRecord": {
+          "key": "java-nio-reactor",
+          "label": "Java NIO 与 Reactor：就绪、缓冲与背压",
+          "filePath": "backend/java",
+          "status": "published",
+          "action": "created",
+          "recordedAt": "2026-10-04",
+          "batch": "next-twenty-source-increments-20261004",
+          "publishedAt": "2026-10-05T09:27:13Z",
+          "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+          "publishedBySyncRun": 37289136872
+        }
       }
     },
     {
@@ -8749,27 +8899,37 @@
       "label": "确定性 Workflow 与 Agent 的组合",
       "filePath": "llm/agent",
       "action": "update",
-      "batch": "daily-content-20261209-c10",
-      "recordedAt": "2026-12-09",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
       "status": "pending",
-      "reason": "字节 AI 应用开发实习二面问 Agent Flow、ReAct 与 Multi-Agent 三者差别。原文只比较 Workflow、Supervisor 与 Agent Teams，没有把单 Agent ReAct 放进同一框架；补充按“谁决定下一步”区分三者的段落及组合建议。",
+      "reason": "已有固定控制流、结构化选择、activity、幂等和恢复教学准确；新增商品审核配置例子和低代码/代码判断表，不能仅凭泛化覆盖认定两题已复用。",
       "previousRecord": {
         "key": "agent-deterministic-workflow",
         "label": "确定性 Workflow 与 Agent 的组合",
         "filePath": "llm/agent",
+        "action": "update",
+        "batch": "daily-content-20261209-c10",
+        "recordedAt": "2026-12-09",
         "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-29",
-        "batch": "agentjourney-plus-thirty-175-20261029",
-        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "reason": "字节 AI 应用开发实习二面问 Agent Flow、ReAct 与 Multi-Agent 三者差别。原文只比较 Workflow、Supervisor 与 Agent Teams，没有把单 Agent ReAct 放进同一框架；补充按“谁决定下一步”区分三者的段落及组合建议。",
         "previousRecord": {
           "key": "agent-deterministic-workflow",
           "label": "确定性 Workflow 与 Agent 的组合",
           "filePath": "llm/agent",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-08-29",
-          "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
+          "action": "audited",
+          "recordedAt": "2026-10-29",
+          "batch": "agentjourney-plus-thirty-175-20261029",
+          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "previousRecord": {
+            "key": "agent-deterministic-workflow",
+            "label": "确定性 Workflow 与 Agent 的组合",
+            "filePath": "llm/agent",
+            "status": "pending",
+            "action": "updated",
+            "recordedAt": "2026-08-29",
+            "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
+          }
         }
       }
     },
@@ -8870,6 +9030,46 @@
       "recordedAt": "2026-12-15",
       "status": "pending",
       "reason": "完整目录和正文检索仅命中文本分类选型中的 TextCNN，已阅读完整候选正文；该文讲句子分类架构选择，不解释图像卷积、残差块和投影形状，因此新建独立主题，保留候选强正文。"
+    },
+    {
+      "key": "short-url-system",
+      "label": "短链系统：创建、跳转与可靠性设计",
+      "filePath": "backend/storage",
+      "action": "create",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
+      "status": "pending",
+      "reason": "本题是开放设计复盘，不能伪造作者实施经历；新页提供指标驱动的优化方法及验证条件，教学答复明确为编辑整理。"
+    },
+    {
+      "key": "spring-boot-auto-configuration",
+      "label": "Spring Boot 自动配置原理",
+      "filePath": "backend/java",
+      "action": "create",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
+      "status": "pending",
+      "reason": "容器页和外部配置页分别讲生命周期与配置源，不覆盖 imports 候选和条件退让；新建自动配置专页，以 Boot 3.5 固定版本边界。"
+    },
+    {
+      "key": "spring-cloud-alibaba",
+      "label": "Spring Cloud Alibaba：组件职责与集成边界",
+      "filePath": "backend/java",
+      "action": "create",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
+      "status": "pending",
+      "reason": "全库相近候选覆盖注册、配置、治理等局部机制，未提供该集成项目职责图；新页限定为组件适配和边界，避免重复基础算法。"
+    },
+    {
+      "key": "mysql-storage-engines",
+      "label": "MySQL 存储引擎：InnoDB 与 MyISAM",
+      "filePath": "backend/database",
+      "action": "create",
+      "batch": "daily-content-20261223-1500",
+      "recordedAt": "2026-12-24",
+      "status": "pending",
+      "reason": "既有事务与索引候选分别覆盖部分机制，未有两引擎完整对照；新页使用 MySQL 8.4 官方能力表并以转账与恢复说明差异。"
     }
   ],
   "deliveryEvidence": {

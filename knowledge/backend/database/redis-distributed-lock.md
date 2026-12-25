@@ -80,6 +80,22 @@ Redis 主从复制通常是异步的。主节点写入锁后、复制到从节�
 
 多数获取依然有时间与故障假设：本地时钟推进、长暂停、消息延迟、重启丢锁与网络分区都会影响能否在有效期内完成工作。没有有效租期时应停止新操作；已发出的旧写仍须由资源端版本或fencing检查防护。拿到多数租约不能自动给任意下游生成一个可验证的单调fencing序号，更不能取消业务事务与幂等边界。选型需说明业务容许的故障窗口，而不是回答“用了Redlock就没有问题”。
 
+## 锁 Key 与粒度：先找实际冲突的资源
+
+若同一租户下两次操作会修改同一条短链，可用类似 `lock:short-link:{tenantId}:{linkId}` 的规范化资源键；若操作竞争的是整个分组的配额，则应保护分组配额本身，而不只是其中一条链。租户 ID 来自可信身份，资源 ID 使用稳定标识；键拼接还要避免分隔歧义。要锁住的是业务不变量涉及的资源范围，不是随意拿请求 ID 作锁 Key。
+
+粒度太粗会使互不冲突的操作排队，太细则可能漏掉跨资源约束。先问数据库的唯一约束、条件更新或单事务能否完成目标：创建短码可直接依赖唯一约束；“仅在版本仍为 v 时修改”可用 CAS；同库的一组行修改可用数据库事务。不是所有写操作都要先拿分布式锁。跨多个资源时还应统一取锁顺序、限制等待时间，避免死锁和长时间占用。
+
+## 方案的一致性与作用范围
+
+| 方案 | 擅长保护什么 | 主要边界 |
+| --- | --- | --- |
+| 数据库事务与行锁 | 同一数据库内参与事务的记录和约束 | 锁范围受访问路径影响；长事务与跨库副作用另行处理 |
+| Redis 租约 | 多实例短期协调、重复执行成本可控的任务 | 到期、暂停和异步故障切换可能产生重叠持有者，需要资源端保护 |
+| etcd 等协调系统的租约锁 | 需要协调状态与事务校验结合的场景 | 共识服务有额外延迟与运维成本；租约过期不能停止已发出的外部操作 |
+
+[etcd v3.6 锁 API](https://etcd.io/docs/v3.6/dev-guide/api_concurrency_reference_v3/)说明锁随关联 lease 过期或撤销而释放，并返回可用于 etcd 事务校验所有权的键。这能保护在 etcd 事务内检查的更新；若真正写的是外部数据库、文件或第三方接口，拒绝陈旧写入仍需由资源端校验 fencing token 或版本条件，同一业务操作的重复则另用幂等键等机制处理。协调系统内部的顺序保证，不会自动传递到任意外部副作用。
+
 ## 生产检查清单
 
 - 锁 key 包含稳定资源 ID，临界区尽量短；
@@ -152,6 +168,7 @@ Redis 主从复制通常是异步的。主节点写入锁后、复制到从节�
 - [字节 Agent 实习：生成质量、多智能体与缓存](../../../interview/bytedance/base/bytedance-base-52.md)
 - [网易后端开发秋招一面：缓存一致性、死锁与分布式锁](../../../interview/netease/base/netease-base-1.md)
 - [字节 Agent：任务取消、Spring 配置与并发执行](../../../interview/bytedance/base/bytedance-base-45.md)
+- [美团服务零售二面：RAG 评测、短链与学习复盘](../../../interview/meituan/base/meituan-base-3.md)
 - [小红书 AI 研发一面：观测回放、多智能体与数据库](../../../interview/redbook/ai/redbook-ai-21.md)
 - [字节后端与 Agent 开发一面：Java、数据库治理与系统设计](../../../interview/bytedance/base/bytedance-base-82.md)
 - [蚂蚁后端 AI 开发一面：Agent、Redis 与短链系统](../../../interview/antfin/ai/antfin-ai-3.md)
@@ -165,3 +182,4 @@ Redis 主从复制通常是异步的。主节点写入锁后、复制到从节�
 - [Redis 官方文档：SET](https://redis.io/docs/latest/commands/set/)
 - [Redisson Reference Guide：Locks and synchronizers](https://redisson.pro/docs/data-and-services/locks-and-synchronizers/)
 - [Java SE 25：AtomicStampedReference](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicStampedReference.html)
+- [etcd v3.6：并发锁 API 与 lease](https://etcd.io/docs/v3.6/dev-guide/api_concurrency_reference_v3/)

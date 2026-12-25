@@ -34,6 +34,32 @@ WHERE id > $cursor
 
 读路径通过特性开关逐步切到新字段：先 shadow read 比较新旧结果，再小流量读新值，最后全量切换。若双写发生差异，定义哪个字段为权威以及如何修复，避免双向同步造成循环覆盖。
 
+## 十亿存量且主键有空洞：按索引游标扫描
+
+不要每次尝试 `last_id + 1000` 这样的数值区间，也不要对深页使用越来越大的 `OFFSET`。主键有大范围空洞时，区间可能大量空跑；正确的分页数量是实际返回的记录数，而不是 ID 差值。对有索引、唯一且稳定的排序键，可使用 keyset：
+
+```sql
+SELECT id, version, payload
+FROM old_table
+WHERE id > :last_id AND id <= :high_id
+ORDER BY id
+LIMIT :batch_size;
+```
+
+`:high_id` 是本次历史回填明确记录的上界，下一页的 `last_id` 取本批实际返回的最大 ID；空洞由索引范围扫描跳过，不必逐个枚举。若排序列不唯一，应增加唯一键组成游标；字符串或复合键按自身比较规则分页，不能假设它们能做整数加法。[MySQL 范围访问文档](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/range-optimization.html)解释了可利用索引的范围条件，但实际是否选中索引仍要检查执行计划。
+
+每批目标写入成功后再保存已提交游标。崩溃重跑同一批必须安全；若先记游标再写目标，可能永久跳过数据。批量大小与并发按主库负载、副本延迟和迁移耗时调节，支持暂停和恢复；不要为全量回填持有一个持续数天的事务。
+
+## 保障不丢数据：全量与增量必须有同一个边界
+
+仅记一个最大 ID 不能捕获回填期间对旧行的更新、删除，也不能捕获后来插入到较小 ID 位置的记录。应采用经验证的“一致性快照与对应日志位点”协议，或在快照前开始可靠捕获变更并处理重叠；不能先慢慢回填完，再从那一刻开始订阅增量。CDC 位点与快照如何对应，依数据库和工具的实际合同实施。
+
+目标写入按主键幂等，并用可靠的行版本或变更顺序防止慢回填覆盖新数据。删除需要传播为删除事件或 tombstone，且与更新遵循同一排序规则；否则旧快照可能把已删除记录重新写回来。增量消费者在目标提交后确认位点，崩溃重复消费靠幂等处理，不能先确认再落库。应用双写也可能只成功一边，需要 outbox、可靠日志或持续补偿与对账，不能把“双写”三个字当成可靠性证明。
+
+切流门槛同时包括分片分段行数、关键字段或业务聚合对账、删除状态、增量追平到可确认位点，以及影子读取的差异检查。行数相等不代表内容一致；抽样也不能证明完全无差异。先小流量切读再逐步放量，明确写入权威切换点和回滚方案。新库接写后若旧库未持续同步，直接切回旧库会丢新写，必须先具备反向追平或其他恢复协议。
+
+“业务无感”应具体化为接口兼容、错误率与尾延迟不越界，并通过限速、灰度、监控和暂停开关维持，而不是宣称迁移完全没有资源成本。
+
 ## Contract：删除是最后一步
 
 只有当所有旧应用实例、异步消费者、报表、脚本和回滚版本都不再依赖旧结构，才能进入 Contract。先停止旧字段写入并观察，再移除兼容代码，最后删除列、索引或触发器。销毁性 DDL 应作为独立发布，不能与新功能同一按钮执行。
@@ -93,6 +119,7 @@ WHERE id > $cursor
 
 <!-- interview-source-history:start -->
 - [蚂蚁数字支付 AI 应用研发二面：数据分层、迁移与微调](../../../interview/antfin/ai/antfin-ai-13.md)
+- [阿里淘工厂暑期二面：数据迁移、Workflow 与工具授权](../../../interview/alibaba/base/alibaba-base-1.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
@@ -100,3 +127,4 @@ WHERE id > $cursor
 - [PostgreSQL：ALTER TABLE](https://www.postgresql.org/docs/18/sql-altertable.html)
 - [Prisma Data Guide：Expand and Contract Pattern](https://www.prisma.io/dataguide/types/relational/expand-and-contract-pattern)
 - [Google SRE Workbook：Canarying Releases](https://sre.google/workbook/canarying-releases/)
+- [MySQL 8.4：Range Optimization](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/range-optimization.html)

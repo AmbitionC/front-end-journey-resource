@@ -143,6 +143,7 @@ RAG 改版的发布门禁，下面哪种设置最合理？
 - [京东后端一面：会话存储与 RAG 评测](../../../interview/jd/ai/jd-ai-2.md)
 - [字节 Agent 后端实习一面：LangGraph、评测集与混合检索](../../../interview/bytedance/base/bytedance-base-22.md)
 - [阿里国际 Java 二面：RAG 数据评测、微调与代码生成](../../../interview/alibaba/ai/alibaba-ai-26.md)
+- [美团服务零售二面：RAG 评测、短链与学习复盘](../../../interview/meituan/base/meituan-base-3.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

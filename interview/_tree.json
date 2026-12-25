@@ -1522,6 +1522,23 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-02"
+          },
+          {
+            "label": "腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG",
+            "key": "tencent-base-41",
+            "filePath": "tencent/base",
+            "department": "WXG",
+            "roleCategory": "Agent 与后端工程",
+            "role": "存储组件平台架构（原文标题）",
+            "tags": [
+              "短链",
+              "后端",
+              "RAG",
+              "暑期实习"
+            ],
+            "isLeaf": true,
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-24"
           }
         ]
       },
@@ -2460,6 +2477,24 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-15"
+          },
+          {
+            "label": "阿里淘工厂暑期二面：数据迁移、Workflow 与工具授权",
+            "key": "alibaba-base-1",
+            "filePath": "alibaba/base",
+            "department": "淘天",
+            "roleCategory": "Agent 与后端工程",
+            "role": "原文未说明岗位全称",
+            "tags": [
+              "Agent",
+              "Workflow",
+              "权限",
+              "数据迁移",
+              "暑期实习"
+            ],
+            "isLeaf": true,
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-24"
           }
         ]
       },
@@ -4841,6 +4876,23 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-02"
+          },
+          {
+            "label": "美团服务零售二面：RAG 评测、短链与学习复盘",
+            "key": "meituan-base-3",
+            "filePath": "meituan/base",
+            "department": "其他",
+            "roleCategory": "Agent 与后端工程",
+            "role": "原文未说明岗位全称",
+            "tags": [
+              "RAG",
+              "短链",
+              "评测",
+              "AI Coding"
+            ],
+            "isLeaf": true,
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-24"
           }
         ]
       },

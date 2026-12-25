@@ -255,6 +255,14 @@ aof-use-rdb-preamble yes   # AOF 文件头嵌入 RDB，加速重启
 
 ---
 
+### fork 会让内存立刻翻倍吗
+
+后台 RDB 保存和 AOF 重写会创建子进程；父进程继续处理请求，子进程写出对应持久化结果。操作系统采用写时复制（COW）：初始共享已有内存页，之后父进程修改相关页时才产生额外副本。因此不能把父、子进程各自的 RSS 直接相加，推断物理内存已完整翻倍。
+
+额外内存仍可能很大：子进程存活越久、期间被修改的页越多，COW 开销越高；还要计入页表、缓冲和其他内存。高写入、慢盘、大数据集下，峰值可以接近再复制大量数据，不能据“有 COW”就不给内存余量。`fork` 本身需要复制页表等工作，也可能暂停主线程一段时间，应观察实际持久化耗时、fork 延迟、COW 峰值及容器内存限制。
+
+[Redis 官方持久化说明](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)还区分了版本：Redis 7.0 起的多部分 AOF 在重写期间生成新 base 文件，并把新写入记录在增量 AOF 中，最后通过 manifest 切换文件集合。不要把“追加命令”“fsync 同步”和“后台重写”当成同一个动作；恢复与丢失窗口仍取决于实际配置和故障条件。
+
 ## Redis 高可用：主从 → 哨兵 → 集群
 
 ```mermaid
@@ -480,6 +488,7 @@ Redis 里的 key 已删除，进程内 L1 缓存却还是旧值。原因可能�
 - [美团本地核心一面：缓存一致性、库存故障与 Agent 记忆](../../../interview/meituan/ai/meituan-ai-4.md)
 - [百度后端二面：Agent 风险、缓存与索引](../../../interview/baidu/ai/baidu-ai-9.md)
 - [快手二面：事务快照、缓存与 Agent 项目复盘](../../../interview/kuaishou/ai/kuaishou-ai-23.md)
+- [腾讯微信支付暑期一面：短链、后端基础与 Agentic RAG](../../../interview/tencent/base/tencent-base-41.md)
 - [字节 Agent 实习：生成质量、多智能体与缓存](../../../interview/bytedance/base/bytedance-base-52.md)
 - [快手主站 SRE 一二三面：Agent Skill、性能排障与数据链路](../../../interview/kuaishou/ai/kuaishou-ai-5.md)
 - [阿里 AI 应用开发二面：项目验证、多智能体与记忆治理](../../../interview/alibaba/ai/alibaba-ai-36.md)
@@ -527,3 +536,4 @@ Redis 滚动文档，核验于 2026-10-02。本文配置、客户端片段与协
 - [Redis：UNLINK 后台内存回收](https://redis.io/docs/latest/commands/unlink/)
 - [Redis：Sentinel 部署、quorum 与故障转移](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)（2026-12-13 核验）
 - [Redis：Cluster 分片、选举与异步复制边界](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)（2026-12-13 核验）
+- [Redis 官方持久化：RDB、AOF 与重写机制](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
