@@ -1,3 +1,7 @@
+客户端用 HTTP/1.1 向 `/orders?dry_run=true` 发一条 POST，提交商品编号 `A-1`。服务器读到字段后的空行，就知道字段读完了。还要再读多少字节，才算收完这次请求？
+
+看图左侧的 `Content-Length: 13`。这里直接发送 UTF-8 编码的 `{"sku":"A-1"}`，没有末尾换行，也没有使用内容编码或传输编码。空字符串版本 `{"sku":""}` 占 10 字节，填入 `A-1` 再加 3 字节。请求行、字段和分隔用的空行都不算在这 13 字节里。
+
 ![请求和响应报文并排：都由起始行、字段区、一个空行和可选内容组成，请求例子是 POST /orders 带 13 字节 JSON，响应例子是 201 Created 带 16 字节 JSON；下方把 RFC 9110 的语义层和 RFC 9112 的 HTTP/1.1 定界层分开，并标出同时带 Content-Length 和 Transfer-Encoding 会让前后节点切出不同边界，需要拒绝或规范化](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/http-message-semantics-framing-anim.dark.png)
 *图：上半部分按 起始行 → 字段区 → 空行 → 内容 读报文；下半部分把 HTTP 语义与 HTTP/1.1 定界分开，并标出两个长度字段同时出现的后果。*
 
@@ -15,6 +19,8 @@ Content-Length: 13
 
 {"sku":"A-1"}
 ```
+
+只换商品编号试一试。`{"sku":"ab"}` 和 `{"sku":"中文"}` 都有 12 个字符。按原样发送，前者是 10 + 2 = 12 字节，后者是 10 + 3 + 3 = 16 字节。如果把一个 LF 也作为内容发出去，还要加 1 字节。[RFC 8259 §8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1) 要求不属于同一封闭生态的系统之间交换 JSON 时使用 UTF-8。实际计数要看序列化后的字节，汉字若写成转义序列，长度还会变。拿到最终的 JSON 文本 `s`，在 Python 3 里用 `len(s.encode("utf-8"))` 就能核对未压缩的字节数。
 
 请求行是 `method SP request-target SP HTTP-version`。其中 `request-target` 不是笼统的“完整 URL”，而是以下四种形式之一：
 
@@ -56,7 +62,13 @@ HTTP/1.1 不允许 `request-target` 包含空白字符；收到畸形请求行�
 
 [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) 定义方法、状态、字段与内容的语义；同一语义可以映射到不同 HTTP 版本的线格式。例如，302 只允许而不强制 POST 改为 GET，504 描述的也是等待上游响应超时，而不是“没有收到上游请求”。
 
-[RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html) 专门规定 HTTP/1.1 报文语法、连接管理和 framing；`Content-Length` 与 `Transfer-Encoding` 的冲突会造成解析差异，必须按规范拒绝或处理。
+回到图右侧，普通 `201` 响应的 `{"id":"ord_123"}` 正好占 16 字节。看到同一个 `Content-Length: 16`，也有读完空行就要停的情况。
+
+- **方法和状态决定能否有消息体。** 对 HEAD 的响应和 304 响应都没有消息体。HEAD 响应若带这个字段，值须等于同一请求改用 GET 时本会发送的内容长度。条件 GET 得到 304 时若带这个字段，值须等于同一请求得到 200 时本会发送的内容长度。两种情况都不能再等 16 字节。见 [RFC 9110 §8.6](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.6)。
+- **内容编码改变要计数的字节。** 普通带消息体的请求或响应若使用 `Content-Encoding: gzip`，且没有传输编码，填写长度时要量压缩后的字节。只拿到解压后的 JSON，推不出这个数。见 [RFC 9110 §8.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.4)。
+- **传输编码影响 HTTP/1.1 的定界。** 发送方使用 `Transfer-Encoding` 时不得再发 `Content-Length`。例如最终传输编码为 `chunked` 时，接收方按块读取，读到零长度块后还要读完可选的尾部字段和结束空行。
+
+[RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html) 的[第 6.1 至 6.3 节](https://www.rfc-editor.org/rfc/rfc9112.html#section-6.1)指出，同时收到这两个字段时，`Transfer-Encoding` 优先，应把这种冲突当作错误处理。服务器可以拒绝这种请求，或只按传输编码处理，两种情况下都必须在响应后关闭连接。中间节点若选择转发，必须先移除收到的 `Content-Length` 并处理传输编码，避免上下游把同一串字节切在不同位置。
 
 ## 从 HTTP/1.0 比较到 HTTP/2
 

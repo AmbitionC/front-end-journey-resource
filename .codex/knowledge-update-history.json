@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selectionRule": "Before selecting a batch, exclude records with status=published or pending unless the user explicitly requests an audit, refresh, or exact key/title.",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-27",
   "records": [
     {
       "key": "transformer-arch",
@@ -679,37 +679,37 @@
       "label": "RAG 评估与优化",
       "filePath": "llm/rag",
       "action": "update",
-      "batch": "daily-content-20261223-1500",
-      "recordedAt": "2026-12-24",
+      "batch": "historical-quality-v11-20261227-b01-four",
+      "recordedAt": "2026-12-27",
       "status": "pending",
-      "reason": "保留既有分层评测，补充Precision/Recall/F1/Accuracy分母与业务门槛；将Stanford归因限定为排名指标，F1引用scikit-learn官方定义并区分按查询聚合。",
+      "reason": "V1.1 历史教学复审：具体检索示例区分固定K和实际返回、召回/精确及排序变式、权威来源和读者测试。",
       "previousRecord": {
         "key": "rag-evaluation",
         "label": "RAG 评估与优化",
         "filePath": "llm/rag",
         "action": "update",
-        "batch": "daily-content-20261130-original-tme",
-        "recordedAt": "2026-11-30",
+        "batch": "daily-content-20261223-1500",
+        "recordedAt": "2026-12-24",
         "status": "pending",
-        "reason": "主候选已解释检索/生成/任务与统计评估，但缺微调对照及ROUGE实际计算。最小新增两节：loss与任务指标区分、n-gram截断计数、LCS、F1、手算例和中文默认分词陷阱。alignment支撑SFT验收，testing是工程回归；无需新造ROUGE专题。",
+        "reason": "保留既有分层评测，补充Precision/Recall/F1/Accuracy分母与业务门槛；将Stanford归因限定为排名指标，F1引用scikit-learn官方定义并区分按查询聚合。",
         "previousRecord": {
           "key": "rag-evaluation",
           "label": "RAG 评估与优化",
           "filePath": "llm/rag",
+          "action": "update",
+          "batch": "daily-content-20261130-original-tme",
+          "recordedAt": "2026-11-30",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-11-17",
-          "batch": "daily-content-20261117-b04",
-          "reason": "Source-grounded actual processing; awaiting reviewed publication.",
+          "reason": "主候选已解释检索/生成/任务与统计评估，但缺微调对照及ROUGE实际计算。最小新增两节：loss与任务指标区分、n-gram截断计数、LCS、F1、手算例和中文默认分词陷阱。alignment支撑SFT验收，testing是工程回归；无需新造ROUGE专题。",
           "previousRecord": {
             "key": "rag-evaluation",
             "label": "RAG 评估与优化",
             "filePath": "llm/rag",
             "status": "pending",
-            "action": "audited",
-            "recordedAt": "2026-10-29",
-            "batch": "agentjourney-plus-thirty-175-20261029",
-            "reason": "Actual source-question processing; final independent review and online release are pending.",
+            "action": "updated",
+            "recordedAt": "2026-11-17",
+            "batch": "daily-content-20261117-b04",
+            "reason": "Source-grounded actual processing; awaiting reviewed publication.",
             "previousRecord": {
               "key": "rag-evaluation",
               "label": "RAG 评估与优化",
@@ -717,7 +717,7 @@
               "status": "pending",
               "action": "audited",
               "recordedAt": "2026-10-29",
-              "batch": "agentjourney-next-thirty-20261029",
+              "batch": "agentjourney-plus-thirty-175-20261029",
               "reason": "Actual source-question processing; final independent review and online release are pending.",
               "previousRecord": {
                 "key": "rag-evaluation",
@@ -725,17 +725,27 @@
                 "filePath": "llm/rag",
                 "status": "pending",
                 "action": "audited",
-                "recordedAt": "2026-10-28",
-                "batch": "agentjourney-thirty-20261028",
-                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                "recordedAt": "2026-10-29",
+                "batch": "agentjourney-next-thirty-20261029",
+                "reason": "Actual source-question processing; final independent review and online release are pending.",
                 "previousRecord": {
                   "key": "rag-evaluation",
                   "label": "RAG 评估与优化",
                   "filePath": "llm/rag",
-                  "status": "published",
-                  "action": "updated",
-                  "recordedAt": "2026-07-14",
-                  "batch": "rag-evaluation-and-agent-foundations-2026-07-14"
+                  "status": "pending",
+                  "action": "audited",
+                  "recordedAt": "2026-10-28",
+                  "batch": "agentjourney-thirty-20261028",
+                  "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                  "previousRecord": {
+                    "key": "rag-evaluation",
+                    "label": "RAG 评估与优化",
+                    "filePath": "llm/rag",
+                    "status": "published",
+                    "action": "updated",
+                    "recordedAt": "2026-07-14",
+                    "batch": "rag-evaluation-and-agent-foundations-2026-07-14"
+                  }
                 }
               }
             }
@@ -6370,29 +6380,39 @@
       "key": "http-message",
       "label": "HTTP 请求、响应与报文结构",
       "filePath": "network/http",
-      "status": "pending",
       "action": "update",
-      "recordedAt": "2026-11-21",
-      "batch": "daily-content-20261120-b05",
-      "reason": "Source-grounded actual skill processing: class-loading contract / HTTP1.0 comparison; final review and publication pending.",
+      "batch": "historical-quality-v11-20261227-b01-four",
+      "recordedAt": "2026-12-27",
+      "status": "pending",
+      "reason": "V1.1 历史教学复审：POST字节实例、Content-Length/编码/消息体边界、HEAD/304和协议事实验证。",
       "previousRecord": {
         "key": "http-message",
         "label": "HTTP 请求、响应与报文结构",
         "filePath": "network/http",
         "status": "pending",
-        "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "historical-source-bindings-20261028",
-        "previousPublication": {
-          "status": "published",
-          "batch": "next-twenty-source-increments-20261004",
-          "recordedAt": "2026-10-04",
-          "publishedAt": "2026-10-05T09:27:13Z",
-          "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-          "publishedBySyncRun": 37289136872
-        }
-      },
-      "processingDate": "2026-11-21"
+        "action": "update",
+        "recordedAt": "2026-11-21",
+        "batch": "daily-content-20261120-b05",
+        "reason": "Source-grounded actual skill processing: class-loading contract / HTTP1.0 comparison; final review and publication pending.",
+        "previousRecord": {
+          "key": "http-message",
+          "label": "HTTP 请求、响应与报文结构",
+          "filePath": "network/http",
+          "status": "pending",
+          "action": "audited",
+          "recordedAt": "2026-10-28",
+          "batch": "historical-source-bindings-20261028",
+          "previousPublication": {
+            "status": "published",
+            "batch": "next-twenty-source-increments-20261004",
+            "recordedAt": "2026-10-04",
+            "publishedAt": "2026-10-05T09:27:13Z",
+            "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+            "publishedBySyncRun": 37289136872
+          }
+        },
+        "processingDate": "2026-11-21"
+      }
     },
     {
       "key": "os-ipc",
