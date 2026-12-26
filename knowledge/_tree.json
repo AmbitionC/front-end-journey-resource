@@ -366,7 +366,7 @@
             "updatedAt": "2026-12-24",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "以近期原文、结构化状态和可溯源摘要共同维护上下文，摘要标明覆盖到哪条消息并防止并发覆盖。流式输出需按协议解析事件边界，工作中的文本与最终持久化消息分开；收到供应商定义的完成信号后再提交，不能把网络分片当作完整语义消息。"
+              "text": "上下文压缩就是少带一些历史信息，不保证重要含义完整。保留近期原话、可追溯摘要和结构化状态，逐项核对日期、否定词与确认条件；执行前重新查当前授权。版本一致也可能摘错。流式输出则按协议解析事件，而非把网络分片当完整消息。"
             },
             "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
@@ -1386,7 +1386,7 @@
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "MCP 约定宿主、客户端与服务端之间的能力发现和调用，工具、资源与提示各有合同且可按能力实现。先固定协议版本和传输，再校验参数、授权、错误与实际结果；模型提出调用、协议返回成功都不自动证明业务完成。"
+              "text": "MCP 帮应用调用外部能力，A2A 让智能体间委托并跟踪任务，两者不必同时使用。MCP 2025-11-25 先初始化，2026-07-28 逐请求声明版本；按对方实际支持版本和传输接入。工具发现成功不等于获准，也不证明业务动作完成。"
             },
             "interviewCount": 31,
             "interviewCountBasis": "verified-public-posts"
@@ -1434,7 +1434,7 @@
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Agent记忆按用途管理当前状态、可恢复checkpoint、长期事实和证据，写入与检索都有来源和权限边界。LangGraph按super-step提交完整快照，并保存步内成功节点写入；挂checkpointer不会自动写入任意变量。Claude Code持久文件仅在加载后进入当前上下文，文件格式不等于通用记忆架构。"
+              "text": "Agent 记忆分当前上下文、可恢复运行状态和跨会话事实。检索命中不是有效事实，要回主记录核对来源、版本、权限；临时偏好不能自动成为长期设置。恢复旧备份要先核对之后的删除和撤销，避免重新使用已失效记忆。"
             },
             "interviewCount": 28,
             "interviewCountBasis": "verified-public-posts"

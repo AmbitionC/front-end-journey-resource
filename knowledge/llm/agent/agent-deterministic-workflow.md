@@ -1,12 +1,14 @@
-确定性 Workflow 与 Agent 不是二选一。前者擅长固定顺序、等待、重试、审批、补偿和恢复；后者擅长在信息不完整时做语义判断。稳健的组合方式是让工作流拥有控制流，让 Agent 只在明确边界内返回结构化选择与证据。
+商品审核助手给出计划“转人工复核”，提交复核单时却超时了。服务端可能还没收到请求，也可能已经建了单，只是回执没传回来。进程重启后，能直接再建一张吗？
+
+模型能建议转人工。工作流（Workflow）要记录哪些步骤已完成、哪次提交还没有结论，并决定下一步该查单、重试还是停下来等人处理。计划里写着“转人工”，证明不了队列里已经有这张单。
 
 ## 为什么工作流需要确定性
 
-长运行流程可能因部署、故障或扩缩容被多次恢复。工作流引擎通常通过历史事件重放决策代码，重建“接下来该发什么命令”。如果相同历史在重放时生成不同命令，状态就无法可靠恢复。
+长流程可能因部署或故障中断。以 Temporal 为例，引擎可以用已记录的历史重放工作流代码，重建当前状态。如果重放时发出的命令与已有历史不兼容，就不能按原来的进度安全恢复。
 
 [Temporal Workflow Definition](https://docs.temporal.io/workflow-definition)说明 Workflow Definition 需要满足确定性约束，并解释历史重放与代码变更相关的要求。墙钟时间、随机数、直接网络 I/O、迭代顺序变化或未经版本控制的分支，都可能让旧历史与新代码产生不同决定。
 
-确定性不表示业务结果永远相同，而是给定同一工作流历史，编排决策保持一致。真实世界 I/O 作为 activity/task 产生记录在历史中的结果，重放时读取旧结果，而不是再次访问世界。
+这里的确定性约束作用在编排上。已完成并记入历史的模型调用可以直接复用结果。外部调用由工作流调度的 Activity 执行，它若没能回报结果，外部系统到底做了什么还要另查。
 
 ## 固定骨架，有限决策
 
@@ -22,12 +24,12 @@ validate input
 -> verify outcome
 ```
 
-Agent 节点只接收候选、限制、可用证据和输出 schema，返回 `choiceId`、参数、证据引用、理由摘要与置信度。它不能改变审批规则、跳过验证、增加未注册工具或直接提交副作用。
+在这个设计里，Agent 返回 `choiceId`（选项编号）、参数、证据引用、理由摘要与置信度。工作流校验后才能推进。只给模型提出建议的入口，审批、提交和结果核对分别由受控步骤执行。
 
 [LangGraph 的 workflows and agents 文档](https://docs.langchain.com/oss/python/langgraph/workflows-agents)区分预先确定路径的 workflow 与动态决定过程的 agent，并展示 routing、parallelization、orchestrator-worker 等模式。具体库接口会演进，但“确定控制边界、在边界内使用模型判断”是可移植设计。
 
-![三种编排拓扑：Workflow 由代码固定步骤顺序，Supervisor 由主 Agent 动态派发给子 Agent 并收回结果，Agent Teams 由多个 Agent 互相通信协作；三者最后都要经过统一的输出校验、审批、副作用提交和评测门禁，自治程度越高，通信、状态一致性、评测和成本一起增加](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-orchestration-choice-v1.dark.png)
-*图：实线是代码固定路径，虚线是模型动态选择；自治程度提高时，通信、状态一致性、评测和成本也同步增加。*
+![示例比较三种编排拓扑：Workflow 的步骤由代码确定，Supervisor 由主 Agent 派发，Agent Teams 的多个 Agent 可互相协作；它们都需要结合任务实际校验输出与副作用，更多交接可能增加协调和评测成本，但总成本与结果须实测。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-orchestration-choice-v2.dark.png)
+*图：沿实线看哪些步骤由代码固定，沿虚线看哪些分支由模型决定。多一次交接，就要检查谁保管状态、谁负责核对结果。实际开销要在同一任务上比较。*
 
 ## Workflow、Supervisor/Subagents 与 Agent Teams 怎样选
 
@@ -65,7 +67,17 @@ Agent 节点只接收候选、限制、可用证据和输出 schema，返回 `ch
 
 [Temporal Python workflow basics 源文档](https://github.com/temporalio/documentation/blob/main/docs/develop/python/workflows/basics.mdx)给出了 workflow 代码约束与安全 API 的当前说明。不要把普通网络 SDK 偷偷放进 workflow helper；代码看起来只是函数调用，重放时却可能重复访问外部系统。
 
-写 activity 使用 operation ID：同一工作流步骤的重复 attempt 复用 key，服务端返回已有结果或进行状态查询。若第一次状态未知，工作流进入 reconcile 分支，而不是无条件再写一次。
+回到复核单。假设流程把审核对象固定为商品 A 的第 3 版，已批准转入人工队列。在调度 Activity 前，把业务操作号 `R17` 和提交参数固定为流程记录的一部分，不能在每次重试时再生成新号。复核服务支持按号查询，并在约定的重试期内原子核对操作号、参数和重复提交，保证相同操作号和参数只建一张单。这是本例的接口约定，[Temporal 的幂等说明](https://docs.temporal.io/activity-definition)解释了为什么 Activity 仍可能重复执行。
+
+上面的“提交超时”指 Worker 已开始执行或外部提交后没有可靠回执。若只是 [Schedule-To-Start Timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#schedule-to-start-timeout)，说明本次 Activity Task 没有被 Worker 领取；不能据此断定更早的尝试也未建单。对未知结果，恢复后先在获准范围内查 `R17`。接下来分三种情况。
+
+| 查到什么 | 工作流下一步 |
+| --- | --- |
+| 已建单，商品版本和队列都匹配 | 保存单号与回执，核对结果，不再创建 |
+| 服务端确认未执行且没有在途请求 | 重查商品版本、审批和当前权限。条件仍满足且未超重试预算时，沿用 `R17` 和原参数重试 |
+| 查不到可靠结果，或同号对应的参数不同 | 保持待核对，等可用的业务记录或转人工处理，不能换个操作号再建一张 |
+
+再看第二种情况。等待期间提交权限被撤销了，即使旧审批和模型建议都还在，也要停在提交前。若权限可能在检查后变化，还要由提交服务核对当前授权或批准的版本；单纯“先查再写”存在时间差。另一种情况是权限没变，商品却更新为第 4 版。此时要重新审核新内容，不能拿第 3 版的审批提交新参数。
 
 ## Agent 输出是候选，不是命令
 
@@ -83,7 +95,7 @@ Agent 节点只接收候选、限制、可用证据和输出 schema，返回 `ch
 
 确定性节点验证 choice 是否在 allowlist、参数是否符合 schema、证据是否来自当前 run、策略是否允许、置信阈值是否满足。不通过时返回结构化 diagnostics，可在预算内再次调用 Agent，或转人工；绝不能把无法解析的文本当默认批准。
 
-Agent prompt/version、模型配置、输入证据摘要和响应 hash 都要记录。恢复时已完成 Agent activity 读取历史结果，不重新询问模型；主动重新决策则创建新的 decision ID，并说明触发原因。
+把模型版本、提示词版本、决策编号和输入证据一起记录。恢复时读取已写入历史的决定。若业务要求重新判断，另建决策编号并注明原因。保存过决策只能证明当时选了什么，建单结果仍要看业务回执。
 
 ## Retry 与版本升级
 
@@ -93,9 +105,9 @@ Activity retry 针对 activity 的暂时失败，Agent repair 针对结构或决
 
 ## 等待、审批和补偿
 
-等待外部事件时，workflow 持久化挂起，不占用常驻线程。收到审批或 webhook 后先校验关联 ID、状态版本和权限，再推进。批准绑定具体 choice 和参数 hash，过期或状态变化则回到验证。
+等待审批时保存流程进度。收到审批或 webhook 后先核对关联 ID、状态版本与权限。批准要绑定具体选项和参数，实际提交时再校验一次。过期或状态变化就回到验证步骤。
 
-补偿不是数据库回滚。对已经发生的外部副作用，定义业务补偿 activity，例如退款、撤销预留或发送更正通知；它同样可能失败和重试。工作流明确记录 forward step 与 compensation step 的结果，必要时进入人工修复终态。
+假设 `R17` 已经建单，后来商品撤回，业务规则要求取消尚未受理的复核单。这时才需要[补偿操作](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)。先查是否仍可取消、是否有权操作，再用单独的操作号请求取消并核对结果。取消是一次新的业务操作，不能抹去已经建单的事实。补偿本身也可能失败，应记录进度，必要时交给人工处理。若最初是否建单还不清楚，先查明结果，不能靠取消来猜。
 
 ## 什么时候不该加入 Agent
 
