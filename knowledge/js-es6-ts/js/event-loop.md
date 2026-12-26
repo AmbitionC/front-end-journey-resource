@@ -1,8 +1,8 @@
-事件循环几乎是前端面试的必考题，最常见的形式是给一段代码让你写输出顺序。最核心的一条规则是：**每当调用栈清空（比如一个 task 执行完），就把 microtask 队列清空，然后浏览器才有机会渲染，再进入下一个 task**。抓住这条，大多数输出题都能一步步推出来。
+图里的代码先登记了一个 0 毫秒定时器 B，最后才写 `console.log('F')`。为什么 F 和执行 C 时才安排的 D 都能赶在 B 前面？读图时先看左下角的代码，试着把每次打印放到右边对应的位置。
 
-> **30 秒答法**：JS 是单线程的，浏览器用事件循环调度代码。每一轮先从任务队列取一个 task（比如 script 整体、setTimeout 回调、点击事件）执行完，接着清空所有 microtask（Promise 的 then、await 之后的代码、queueMicrotask），然后浏览器视情况渲染一帧，再开始下一轮。所以当前 task 里已经入队的 microtask（比如已 resolve 的 Promise 的 then）一定在下一个 task（比如 setTimeout 回调）之前执行；如果 microtask 不停地产生新的 microtask，页面就会卡死。
+> **30 秒答法**：在普通浏览器脚本里，同步代码先跑完。浏览器在微任务检查点按入队顺序处理微任务，包括这期间新加的微任务。给已兑现的 Promise 注册 `then`、调用 `queueMicrotask` 都能把回调排进微任务队列。定时器回调要等后续任务，所以这里 D 先于 B。微任务一直加下去，后面的任务和绘制就可能一直等。
 
-![浏览器一轮事件循环：取一个 task，执行 JavaScript 直到调用栈为空，清空 microtask 队列且期间新加入的也在本轮执行，然后宿主可能更新渲染，再进入下一轮；示例代码同步阶段输出 A F，microtask 阶段输出 C E D，下一个 task 输出 B](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/browser-event-loop-queues-anim.dark.png)
+![浏览器一轮事件循环：取一个 task，执行 JavaScript 直到调用栈为空，清空 microtask 队列且期间新加入的也在本轮执行，然后宿主可能更新渲染，再进入下一轮；示例代码同步阶段输出 A F，microtask 阶段输出 C E D，下一个 task 输出 B](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/browser-event-loop-queues-anim-v2.dark.png)
 *图：task → microtask checkpoint → possible render 是一轮关键顺序；microtask 中继续入队会延迟后续 task 与绘制。*
 
 ---
@@ -12,12 +12,14 @@
 [HTML Standard 的 event loop 算法](https://html.spec.whatwg.org/multipage/webappapis.html#event-loops)区分 task queue、microtask queue 与更新渲染的处理步骤。简化理解为：
 
 1. 从合适的 task queue 选择一个可运行 task；
-2. 执行 task 对应的 JavaScript，直到调用栈为空；
+2. 运行这个任务的步骤，其中的同步 JavaScript 按调用顺序执行；
 3. 执行 microtask checkpoint，持续处理队列中新加入的 microtask；
 4. 宿主在合适时机可能更新渲染；
 5. 开始下一轮。
 
-计时器、用户交互与网络事件可以来自不同 task source，规范不会承诺所有 task 只存在一个简单 FIFO 队列。`setTimeout(fn, 0)` 只是让回调在满足最小延迟后成为未来 task 的候选，不是立即执行。
+图里画的是这段脚本的简化过程。按 HTML 规范，脚本执行完做清理时，如果 JavaScript 执行上下文栈已空，也要执行微任务检查点。若检查点正在进行，就不会再嵌套开启一个。不能把每次函数返回都当成一次调度，也不能从日志推断浏览器一定画了一帧。
+
+计时器、用户交互与网络事件可以来自不同 task source（任务来源），规范不会承诺所有 task 共用一个先进先出队列。`setTimeout(fn, 0)` 只是让回调在满足最小延迟后成为未来 task 的候选，不是立即执行。
 
 ## Promise Job 与 microtask
 
@@ -37,9 +39,28 @@ Promise.resolve().then(() => console.log('E'));
 console.log('F');
 ```
 
-同步阶段输出 `A F`。task 结束后按入队顺序运行 `C`、`E`；C 新增的 D 仍在同一个 checkpoint 继续运行；计时器在后续 task 才运行。结果是 `A F C E D B`。
+同步阶段输出 `A F`，微任务队列里依次是 C、E。检查点先取出 C，它把 D 加到队尾，队列就变成 `E → D`。等两者都跑完，定时器回调才有机会执行，合起来是 `A F C E D B`。
 
-推导时盯住「哪段代码在什么时候进了哪个队列」，而不是背「Promise 比 setTimeout 快」：如果 Promise 是在某个 setTimeout 回调里才创建的，它的 then 自然排在那个回调之后。
+现在让两个定时器竞争。下面是同一个活动页面里单独运行的普通脚本，两个定时器都没有被取消。打印 C 的那一行写在 B 前面，C 会排在哪儿？
+
+```javascript
+console.log('A');
+setTimeout(() => {
+  Promise.resolve().then(() => console.log('C'));
+  console.log('B');
+}, 0);
+setTimeout(() => console.log('E'), 0);
+console.log('D');
+```
+
+先打印 `A D`。第一个定时器回调运行时才安排 C，随后同步打印 B。到微任务检查点，C 就能在另一个定时器 E 之前执行，结果是 `A D B C E`。
+
+只换掉安排 C 的那一行，再试两次：
+
+- 直接写 `console.log('C')`，得到 `A D C B E`。C 跟 B 同步执行，写在前面就先打印。
+- 写成 `setTimeout(() => console.log('C'), 0)`，得到 `A D B E C`。这次 C 也得等一个任务，三个定时器都在同一个窗口，延时相同，E 登记得比 C 早。
+
+去掉 E，使用 `then` 和新定时器都会让 B 先于 C，光看这两个字母就分不出来了。这里的先后依据是 [HTML 的计时器排序规则](https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers)和同一计时器任务来源。换成等待网络结果的 Promise，`then` 先登记，等它兑现才会安排成功回调，C 就未必能赶在 E 前。
 
 ## 必考题：async/await 混合输出
 
@@ -66,14 +87,14 @@ console.log('script end');
 
 一步步推：
 
-1. 整段 script 是第一个 task，同步代码按顺序执行：打印 `script start`，setTimeout 的回调进入任务队列。
-2. 调用 `async1`，打印 `async1 start`；`await async2()` 会**先同步执行** `async2`，打印 `async2`，然后把 `await` 之后的代码放进 microtask 队列。
+1. 脚本先打印 `script start`，登记定时器。满足等待条件后，浏览器才把回调排成任务。
+2. 调用 `async1`，打印 `async1 start`。`await async2()` 先调用 `async2`，同步打印 `async2`。它返回的 Promise 已兑现，恢复 `async1` 的微任务这时就能入队。
 3. `new Promise` 的执行器是同步的，打印 `promise1`；`resolve()` 后 `then` 回调进入 microtask 队列。
-4. 打印 `script end`，第一个 task 结束。
+4. 打印 `script end`，这段同步脚本结束。
 5. 清空 microtask：按入队顺序打印 `async1 end`、`promise2`。
-6. 下一个 task：打印 `setTimeout`。
+6. 稍后执行定时器任务，打印 `setTimeout`。
 
-最容易错的两点：`await` 右边的函数是同步执行的，只有 `await` **后面**的代码才变成 microtask；`new Promise` 里的代码也是同步的。
+`new Promise` 的执行器会立即运行。`await` 先求出右侧表达式的值，再暂停当前异步函数。即使 `foo` 是普通同步函数，`await foo()` 也要看返回值。返回数字时可以马上安排恢复执行的微任务，返回仍在等待网络响应的 Promise 时就要等它有了结果才安排。
 
 ## Microtask starvation
 
@@ -104,7 +125,7 @@ ECMAScript 只定义 Promise Job 这类语言层面的概念，事件循环由�
 | 渲染 | 有 requestAnimationFrame 和渲染时机 | 无渲染 |
 | 典型追问 | Promise 和 setTimeout 谁先 | setTimeout(0) 和 setImmediate 谁先 |
 
-Node 11 起，每执行完一个 timer 或 immediate 回调就会清空一次 microtask，和浏览器表现一致了。`setTimeout(0)` 和 `setImmediate` 在主模块里的先后不确定，但放在 I/O 回调里时 `setImmediate` 一定先执行，因为 poll 阶段之后紧接着就是 check 阶段。
+[Node 11](https://nodejs.org/en/blog/release/v11.0.0) 起，每个 timer 或 immediate 回调后都会处理 nextTick 队列，随后处理微任务。具体顺序还要看 [Node 的模块环境](https://nodejs.org/api/process.html#when-to-use-queuemicrotask-vs-processnexttick)和[事件循环阶段](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)。`setTimeout(0)` 和 `setImmediate` 在主模块里的先后不确定，但放在 I/O 回调里时 `setImmediate` 一定先执行，因为 poll 阶段之后紧接着就是 check 阶段。
 
 ## 排查卡顿
 
@@ -155,6 +176,8 @@ async 函数中执行 await foo()，foo 是同步函数，await 之后的代码�
 
 - [HTML Standard: Event loops](https://html.spec.whatwg.org/multipage/webappapis.html#event-loops)
 - [ECMAScript Jobs and Job Queues](https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-jobs-and-job-queues)
+- [ECMAScript：PerformPromiseThen](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-performpromisethen) 与 [Await](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-await)
+- [HTML Standard：浏览器如何调度 Promise Job](https://html.spec.whatwg.org/multipage/webappapis.html#hostenqueuepromisejob)
 
 ## 出现于（热度来源）
 

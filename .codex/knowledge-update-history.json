@@ -681,7 +681,7 @@
       "action": "update",
       "batch": "historical-quality-v11-20261227-b01-four",
       "recordedAt": "2026-12-27",
-      "status": "pending",
+      "status": "published",
       "reason": "V1.1 历史教学复审：具体检索示例区分固定K和实际返回、召回/精确及排序变式、权威来源和读者测试。",
       "previousRecord": {
         "key": "rag-evaluation",
@@ -751,7 +751,12 @@
             }
           }
         }
-      }
+      },
+      "publishedAt": "2026-12-26T17:14:28.295Z",
+      "publishedByCommit": "3c96afb0ec4fdc7b8e7db16b6f5d37b571913a8f",
+      "publishedBySyncRun": 51980317668,
+      "publishedByPdfRun": 51980317685,
+      "publicationAcceptanceSha256": "cc5fb4953aeb5a63dd6c118ec043c38fe3f10e372955a3e98e26d71c15967b79"
     },
     {
       "key": "agent-architecture",
@@ -6393,7 +6398,7 @@
       "action": "update",
       "batch": "historical-quality-v11-20261227-b01-four",
       "recordedAt": "2026-12-27",
-      "status": "pending",
+      "status": "published",
       "reason": "V1.1 历史教学复审：POST字节实例、Content-Length/编码/消息体边界、HEAD/304和协议事实验证。",
       "previousRecord": {
         "key": "http-message",
@@ -6422,7 +6427,12 @@
           }
         },
         "processingDate": "2026-11-21"
-      }
+      },
+      "publishedAt": "2026-12-26T17:14:28.295Z",
+      "publishedByCommit": "3c96afb0ec4fdc7b8e7db16b6f5d37b571913a8f",
+      "publishedBySyncRun": 51980317668,
+      "publishedByPdfRun": 51980317685,
+      "publicationAcceptanceSha256": "cc5fb4953aeb5a63dd6c118ec043c38fe3f10e372955a3e98e26d71c15967b79"
     },
     {
       "key": "os-ipc",
@@ -6981,28 +6991,38 @@
       "key": "event-loop",
       "label": "浏览器事件循环、任务与渲染时机",
       "filePath": "js-es6-ts/js",
-      "status": "pending",
       "action": "update",
-      "recordedAt": "2026-11-24",
-      "batch": "conversion-polish-20261124",
-      "reason": "Re-audit corrections after the 2026-11-20 conversion polish: factual fixes and reviewer-flagged wording. Final independent review and same-SHA publication pending.",
+      "batch": "historical-quality-v11-20261227-b01-diagrams",
+      "recordedAt": "2026-12-27",
+      "status": "pending",
+      "reason": "V1.1 历史教学复审：同一微任务检查点中追加D、可变顺序、普通HTML主线程边界；真实aj-diagrams 双主题PNG/SVG及10帧lint后修正第4/7帧原压字。",
       "previousRecord": {
         "key": "event-loop",
         "label": "浏览器事件循环、任务与渲染时机",
         "filePath": "js-es6-ts/js",
-        "action": "update",
-        "batch": "conversion-polish-20261120",
-        "recordedAt": "2026-11-20",
         "status": "pending",
-        "reason": "Hot-article readability rewrite for free-to-paid conversion: interview-ready summary up front, hedges and reviewer notes removed, current practice added; final independent review and same-SHA publication pending.",
+        "action": "update",
+        "recordedAt": "2026-11-24",
+        "batch": "conversion-polish-20261124",
+        "reason": "Re-audit corrections after the 2026-11-20 conversion polish: factual fixes and reviewer-flagged wording. Final independent review and same-SHA publication pending.",
         "previousRecord": {
           "key": "event-loop",
           "label": "浏览器事件循环、任务与渲染时机",
           "filePath": "js-es6-ts/js",
+          "action": "update",
+          "batch": "conversion-polish-20261120",
+          "recordedAt": "2026-11-20",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-07-18",
-          "batch": "complete-remaining-91-2026-07-18"
+          "reason": "Hot-article readability rewrite for free-to-paid conversion: interview-ready summary up front, hedges and reviewer notes removed, current practice added; final independent review and same-SHA publication pending.",
+          "previousRecord": {
+            "key": "event-loop",
+            "label": "浏览器事件循环、任务与渲染时机",
+            "filePath": "js-es6-ts/js",
+            "status": "pending",
+            "action": "updated",
+            "recordedAt": "2026-07-18",
+            "batch": "complete-remaining-91-2026-07-18"
+          }
         }
       }
     },
@@ -8837,13 +8857,23 @@
     },
     {
       "key": "frontier-msr-unlearning-adversarial",
-      "label": "模型说它忘了，其实只是藏起来了",
+      "label": "遗忘测试高分不代表信息无法恢复",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-daily-20261203",
-      "recordedAt": "2026-12-03",
-      "status": "published",
-      "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+      "action": "update",
+      "batch": "historical-quality-v11-20261227-b01-diagrams",
+      "recordedAt": "2026-12-27",
+      "status": "pending",
+      "reason": "按论文原表纠正整组FQ与单题、英文对抗和干净翻译的不同实验判据，并用权威aj-diagrams更新两张图；保留key/日期/来源及既有链接。",
+      "previousRecord": {
+        "key": "frontier-msr-unlearning-adversarial",
+        "label": "模型说它忘了，其实只是藏起来了",
+        "filePath": "frontier",
+        "action": "create",
+        "batch": "frontier-daily-20261203",
+        "recordedAt": "2026-12-03",
+        "status": "published",
+        "reason": "Daily frontier digest (owner 2026-12-01): picked from lab research pages per docs/frontier-daily-routine.md; source read at origin."
+      }
     },
     {
       "key": "frontier-openai-measure-alignment",
