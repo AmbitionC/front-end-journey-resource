@@ -3937,9 +3937,9 @@
             "key": "spring-boot-auto-configuration",
             "isLeaf": true,
             "filePath": "backend/java",
-            "updatedAt": "2026-12-24",
+            "updatedAt": "2026-12-27",
             "quickRead": {
-              "text": "自动配置是带条件的默认装配。Boot3.5通过AutoConfiguration.imports发现候选，结合类路径、属性、应用类型和已有Bean筛选；用户自定义Bean可使默认实现退让，不生效时先看版本、候选注册和条件报告。"
+              "text": "Boot 3.5 通过 AutoConfiguration.imports 发现候选，再按条件装配。有目标类型且没有业务 Bean 时注册默认实现；已有同类型业务 Bean 时默认值退让；缺目标类型时可跳过。条件装配测试不等同于验证候选发现或远端服务健康。"
             },
             "interviewBaseHeat": 0,
             "interviewCount": 1,

@@ -9260,11 +9260,21 @@
       "key": "spring-boot-auto-configuration",
       "label": "Spring Boot 自动配置原理",
       "filePath": "backend/java",
-      "action": "create",
-      "batch": "daily-content-20261223-1500",
-      "recordedAt": "2026-12-24",
+      "action": "update",
+      "batch": "xiaolin-competitive-education-20261227",
+      "recordedAt": "2026-12-27",
       "status": "pending",
-      "reason": "容器页和外部配置页分别讲生命周期与配置源，不覆盖 imports 候选和条件退让；新建自动配置专页，以 Boot 3.5 固定版本边界。"
+      "reason": "补可独立复跑的 NoticeClient 默认、业务替代与缺类条件实验，Spring Boot 3.5.16/JDK17 真实JUnit三组通过，区分手动加载候选与真实发现/远端连接。",
+      "previousRecord": {
+        "key": "spring-boot-auto-configuration",
+        "label": "Spring Boot 自动配置原理",
+        "filePath": "backend/java",
+        "action": "create",
+        "batch": "daily-content-20261223-1500",
+        "recordedAt": "2026-12-24",
+        "status": "pending",
+        "reason": "容器页和外部配置页分别讲生命周期与配置源，不覆盖 imports 候选和条件退让；新建自动配置专页，以 Boot 3.5 固定版本边界。"
+      }
     },
     {
       "key": "spring-cloud-alibaba",
