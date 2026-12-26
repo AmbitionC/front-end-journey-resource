@@ -910,14 +910,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 51,
+            "heat": 52,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "RAG 分离线和在线两条线：离线解析、切块、Embedding、建索引；在线改写问题、按权限过滤、混合召回、重排、按证据生成并标出处。效果不好就分段查：没召回查切块和召回，召回了答错查重排和生成。"
             },
-            "interviewCount": 45,
+            "interviewCount": 46,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -926,14 +926,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 32,
+            "heat": 33,
             "currRank": 5,
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "并行执行向量召回与关键词召回，将两个候选集按文档或分块标识去重，再用RRF等方法融合，必要时重排。词法检索需明确索引、分词和字段权重；PostgreSQL的ts_rank不能直接称为BM25，中文也不能依赖simple配置自动分词。"
             },
-            "interviewCount": 26,
+            "interviewCount": 27,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -990,14 +990,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 17,
+            "heat": 18,
             "currRank": 5,
             "updatedAt": "2026-11-06",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "Embedding 将文档和查询映射到经验证兼容的向量空间，用约定距离支持检索；维度相同不等于编码器兼容，相似不等于事实正确。聚类另需明确算法、簇数或阈值并回读原文，几何分离指标不能代替语义和业务评估。"
             },
-            "interviewCount": 11,
+            "interviewCount": 12,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -4215,14 +4215,14 @@
             "isLeaf": true,
             "filePath": "backend/database",
             "contentStatus": "published",
-            "heat": 21,
+            "heat": 22,
             "currRank": 5,
             "updatedAt": "2026-12-24",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "锁键应标识真正竞争的租户与资源，不是请求本身。先看唯一约束、CAS或数据库事务是否已足够；Redis和协调系统的租约过期都不能停止旧持有者的外部写入。拒绝陈旧写入需资源端版本条件或fencing，同一操作重复另做幂等。"
             },
-            "interviewCount": 20,
+            "interviewCount": 21,
             "interviewCountBasis": "verified-public-posts"
           },
           {

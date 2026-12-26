@@ -1271,6 +1271,24 @@
             ],
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-18"
+          },
+          {
+            "label": "字节后端一面：导购 Agent、RRF 与并发控制",
+            "key": "bytedance-base-93",
+            "filePath": "bytedance/base",
+            "department": "其他",
+            "roleCategory": "Agent 与后端工程",
+            "role": "后端开发",
+            "tags": [
+              "Agent",
+              "RAG",
+              "Embedding",
+              "RRF",
+              "并发控制"
+            ],
+            "isLeaf": true,
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-26"
           }
         ]
       },
