@@ -44,6 +44,122 @@ public class NoticeAutoConfiguration {
 
 业务自己声明一个 `NoticeClient` Bean 后，默认实现会退让。属性应通过 `@ConfigurationProperties` 等机制绑定到配置对象，再显式传给 Bean；自动配置发现与[外部配置优先级](./spring-external-config.md)是两个相关但不同的问题。
 
+### 加一个用户定义的 Bean，观察默认值退让
+
+只读条件注解，很容易以为多个 `NoticeClient` 会先被创建，再由 Spring 选出一个。事实上默认 Bean 的定义就可能没有注册。可以用 `ApplicationContextRunner` 单独拉起一个很小的 Spring 容器，看看究竟注册了什么。
+
+为了区分两个客户端，把前面示例中的 `NoticeClient` 加一个 `origin` 字段，默认配置返回 `sdk-default`，用户配置返回 `business`。先预测下面三个容器里会留下哪一个 Bean。
+
+| 场景 | 容器结果 |
+| --- | --- |
+| 有类、无业务 Bean | 1 个客户端，标记为 `sdk-default`。默认 Bean 正常注册。 |
+| 已有业务 Bean | 1 个客户端，标记为 `business`，无 `noticeClient` Bean。默认定义被跳过。 |
+| 缺目标类 | 容器不报错，无 `noticeClient` Bean。类路径条件不满足。 |
+
+前两个场景的目标类型都可见。第三个场景用 `FilteredClassLoader` 模拟该类型不在 classpath；第二个场景中没有创建两个客户端再选其中一个。
+
+这里的 `AutoConfigurations.of(...)` 直接把候选交给测试容器，所以这个实验只能证明条件装配行为，不能证明 jar 中 `AutoConfiguration.imports` 能被实际应用发现，更不能证明客户端连接的真实远端服务健康。排查实际项目时，还需检查打包产物、条件报告和服务连通状态。
+
+#### 实际运行方法
+
+在一个空目录中准备下面三个 Java 文件和 Maven 的 `pom.xml`，不需要真实数据库、网络客户端或项目服务器。
+
+`src/main/java/edu/aj/NoticeClient.java`：
+
+```java
+package edu.aj;
+public record NoticeClient(String origin) {}
+```
+
+`src/main/java/edu/aj/NoticeAutoConfiguration.java`：
+
+```java
+package edu.aj;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.context.annotation.Bean;
+
+@AutoConfiguration
+@ConditionalOnClass(NoticeClient.class)
+public class NoticeAutoConfiguration {
+    @Bean
+    @ConditionalOnMissingBean(NoticeClient.class)
+    NoticeClient noticeClient() {
+        return new NoticeClient("sdk-default");
+    }
+}
+```
+
+`src/test/java/edu/aj/NoticeAutoConfigurationTest.java`：
+
+```java
+package edu.aj;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.autoconfigure.AutoConfigurations;
+import org.springframework.boot.test.context.FilteredClassLoader;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import static org.assertj.core.api.Assertions.assertThat;
+
+class NoticeAutoConfigurationTest {
+    private final ApplicationContextRunner contextRunner =
+        new ApplicationContextRunner()
+            .withConfiguration(AutoConfigurations.of(NoticeAutoConfiguration.class));
+
+    @Test void defaultsWhenClassExistsAndNoReplacement() {
+        contextRunner.run(context -> {
+            assertThat(context).hasSingleBean(NoticeClient.class);
+            assertThat(context.getBean(NoticeClient.class).origin()).isEqualTo("sdk-default");
+        });
+    }
+
+    @Test void userBeanMakesDefaultBackOff() {
+        contextRunner.withUserConfiguration(UserConfig.class).run(context -> {
+            assertThat(context).hasSingleBean(NoticeClient.class);
+            assertThat(context.getBean(NoticeClient.class).origin()).isEqualTo("business");
+            assertThat(context).doesNotHaveBean("noticeClient");
+        });
+    }
+
+    @Test void missingClassSkipsAutoConfiguration() {
+        contextRunner.withClassLoader(new FilteredClassLoader(NoticeClient.class)).run(context -> {
+            assertThat(context).hasNotFailed();
+            assertThat(context).doesNotHaveBean("noticeClient");
+        });
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    static class UserConfig {
+        @Bean NoticeClient businessClient() {
+            return new NoticeClient("business");
+        }
+    }
+}
+```
+
+`pom.xml`（Java 17、Spring Boot 3.5.16）：
+
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.16</version><relativePath/>
+  </parent>
+  <groupId>edu.aj</groupId><artifactId>notice-conditions</artifactId><version>1.0-SNAPSHOT</version>
+  <properties><java.version>17</java.version></properties>
+  <dependencies>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-autoconfigure</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+</project>
+```
+
+执行 `mvn test`。以 Java 17、Spring Boot 3.5.16 在本地运行，三个测试均通过（3 tests, 0 failures, 0 errors）。再把 `UserConfig` 去掉并预测测试里会留下哪个客户端；可观察的证据是 Bean 的数量、名称和 `origin`，而不是 starter 是否已经引入。
+
 ## 顺序与覆盖的边界
 
 `before`、`after` 或相应排序注解用于控制自动配置的处理顺序，不能替代 Bean 的实际依赖关系。若一个 Bean 真正依赖另一个，应通过构造器或工厂方法参数表达。`@ConditionalOnMissingBean` 还受已处理的 Bean 定义影响，因此不要把它随意放进需要依赖偶然扫描顺序的普通配置中。
