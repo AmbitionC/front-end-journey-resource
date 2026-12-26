@@ -6298,7 +6298,7 @@
   "literals": [
     {
       "articlePath": "knowledge/llm/agent/agent-skill-design.md",
-      "articleSha256": "f909467362cdf1a012f2686324c58209f797232d407db4d49d8ed4638922ec6b",
+      "articleSha256": "a893baf3e71a21e6c89baf9798703cb2ba9fb03c76da63589d6479b424565dbd",
       "sourceText": ".agents/skills/<id>/"
     }
   ]

@@ -915,7 +915,7 @@
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "RAG 分离线和在线两条线：离线解析、切块、Embedding、建索引；在线改写问题、按权限过滤、混合召回、重排、按证据生成并标出处。效果不好就分段查：没召回查切块和召回，召回了答错查重排和生成。"
+              "text": "RAG 离线解析、切块、建索引，在线按当前权限取候选、重排、组装证据，再生成并核对引用。若新版规则已召回却仍答错，先查关键句是否进入生成请求，再查结论是否有证据。已撤回权限的旧缓存不能交给模型。"
             },
             "interviewCount": 46,
             "interviewCountBasis": "verified-public-posts"
@@ -1338,7 +1338,7 @@
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Plan与执行模式的区别是运行时允许产生的效果；规划阶段要限制Shell、MCP等间接写入，执行前复核计划版本和权限，Todo勾选不能代替完成证据。具体产品须核对实际版本和入口。"
+              "text": "Coding Agent 读代码、选工具、执行修改和检查，再根据回执决定下一步。项目说明给约定，运行时限制直接及间接写入，编辑成功并不代表任务完成。末页禁用下一页后，还要确认非末页照常前进、检查代码差异。"
             },
             "interviewCount": 73,
             "interviewCountBasis": "verified-public-posts"
@@ -1370,7 +1370,7 @@
             "updatedAt": "2026-11-21",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "默认用一个 Agent 加按需加载的技能，只有上下文装不下、需要并行、或要隔离权限时才拆子 Agent；按上下文切分，不按部门分工。Anthropic 的对比里，单 Agent 加技能常在质量和成本上都更好。"
+              "text": "两个查询能并行，不一定需要两个 Agent；一个 Agent 也可以并发读工具。各分支若要独立探索、消耗大量不同上下文或隔离权限，才值得考虑拆分。拆分也要约定快照、数据口径、权限和汇总证据；不能把个别实验结论当通用最优。"
             },
             "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
