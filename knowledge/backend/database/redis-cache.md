@@ -1,9 +1,26 @@
+订单 `o17` 已改成新版 `v2`，删除缓存的命令也正常返回了。下一位读者却看到了旧版 `v1`。先别急着查数据库副本有没有延迟，**只用一个数据库和一个 Redis，也能发生这件事**。
+
+这里用[旁路缓存（Cache-Aside）](https://redis.io/docs/latest/develop/use-cases/cache-aside/)。应用先查 Redis，没找到就读数据库，再把结果写回缓存，这一步叫**回填**。改订单时先提交数据库，再删除缓存。看图时留意，读请求 A 拿到的那份 `v1`，在写请求 B 删除缓存时究竟在哪里？
+
 ![Cache-aside 时序：读路径先查 Redis，未命中再读数据库并带 TTL 回填；写路径先更新数据库，提交后删除缓存。右侧说明慢读请求在删除之后回填旧值造成的不一致窗口，以及并发 miss 用 single-flight 合并成一次查库](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/redis-cache-aside-consistency-window-anim.dark.png)
-*图：读路径未命中才查库，并带 TTL 回填；写路径先改库再删缓存。删缓存挡不住慢请求把旧值回填，所以 TTL 是兜底。*
+*图：动图第 5 步，B 删除时 v1 还在 A 手里。第 6 步，A 才回填，300 秒从这里算。看静态图时，左边是分开的读写流程，右上角才是这次交错的顺序，先 DEL，后 SET。*
 
----
+沿用图中的 `o17`。下表按秒推演这一次交错。所有请求都读同一个主库，新查询能看到已经提交的版本。先只看 Redis 这一层缓存。
 
-Redis 缓存能大幅降低数据库压力，但使用不当会引发穿透、击穿、雪崩三类经典故障，甚至在 AI Agent 后端造成 LLM 调用成本失控。本文从读写策略选型、三大故障防护、持久化与高可用，到 Semantic Cache 的落地实践，重点判断缓存如何失效、何时可能读旧值以及故障后谁保存权威数据。本文使用接口中立伪代码与配置示意，未在完整服务运行；缓存读写与数据库提交的具体API由实际部署实现。
+| 秒 | 应用做的事 | 主库 | 缓存 |
+|---|---|---|---|
+| 0 | 旧缓存刚过期，A 未命中 | v1 | 空 |
+| 1 | A 读到 v1，回填前暂停 | v1 | 空 |
+| 2 | B 提交修改 | v2 | 空 |
+| 3 | B 执行 `DEL o17`，返回 0 | v2 | 空 |
+| 8 | A 执行 `SET o17 v1 EX 300` | v2 | v1 |
+| 9 | C 命中缓存，返回 v1 | v2 | v1 |
+
+[`DEL` 返回实际删除的键数](https://redis.io/docs/latest/commands/del/)。第 3 秒键本来就不存在，返回 0 是正常结果。第 8 秒才写进去的 v1 仍能被读到。按 [`SET EX`](https://redis.io/docs/latest/commands/set/) 的规则，若没有再次写入、续期、淘汰或删除，这份副本在第 `8 + 300 = 308` 秒到期。不能从第 2 秒提交时开始倒数。
+
+**只把 A 的回填提前到第 2.5 秒，C 会读到什么？** 第 3 秒 B 就能删掉 v1，返回 1。第 9 秒 C 未命中，回主库拿到 v2。在 C 查询之前，最后一次改变这个键的是 A 的回填，还是 B 的删除？排查时把同一键的读库版本、提交时间、删除结果、回填版本和命中层放在一起看。
+
+若 Redis 里还是空的，C 却能直接返回 v1，还要查进程内的一级缓存（L1）。下文先说明库与缓存各自保存什么，再给这笔订单加上 L1。表中的秒数是教学设定，读写流程是伪代码。
 
 ## 先比较 MySQL 与 Redis：数据职责决定能否替代
 
@@ -34,11 +51,15 @@ Buffer Pool 是 **InnoDB 缓存数据页与索引页的内存区域**，不是�
 
 ## 贯穿案例：Redis 删除了，为什么 L1 还会读旧值
 
-租户 A 的订单 `o17` 在 DB 为 v1，Redis 和两个进程的 L1 都缓存 v1。写请求提交 DB v2，再删除 Redis；若进程 2 的 L1 未失效，它仍会返回 v1。两级缓存意味着两套生命周期，删除 L2 不能自然通知所有 L1。
+换一种起点。租户 A 的订单 `o17` 在数据库（DB）、Redis（二级缓存 L2）和两个进程的 L1 中都是 v1。这次没有人晚回填。写请求提交 DB v2，删除 Redis 中的 v1，返回 1。若进程 2 先查自己的 L1 并命中，它连 Redis 都不会访问，依旧能返回 v1。
+
+因此，同样是“读到 v1”，开头的 C 有一次 Redis 命中，这次却只有 L1 命中。即使事后查到 Redis 为空，也要用**请求当时**的命中记录判断。
 
 Redis client-side tracking 能让服务端记住客户端读取的 key，并在对应键修改、过期或淘汰时发送失效通知。客户端收到通知后删除本地副本，再读 Redis/DB。这里的 DB 更新仍需先按应用合同使 Redis 失效；tracking 不是 DB 变更订阅。连接断开、重连或无法确认通知连续性时，应清理相关 L1，并结合 TTL/版本避免持续使用旧值。通知抵达前仍有传播窗口。
 
-反例是失效已经抵达，但一个更早读取 v1 的请求随后回填它；因此失效通知与 TTL 不会自动阻止旧版本回写。对必须验证最新状态的付款或授权，直接在权威事务中校验；对列表展示，可以明确允许短时间旧值，并记录每层命中、数据版本与失效延迟。
+若数据回复和失效通知走不同连接，失效通知可能先到，旧的读取结果反而后到。**先在 L1 为这次读取放一个唯一标记，再发 GET。** 收到失效就移除该键。回复到达时，只有原标记还在才用结果替换它。检查和替换要一起做，不能让失效操作插在中间。若先发 GET 再放标记，通知恰好在两步之间到达，就会删个空，挡不住迟到的旧回复。
+
+[Redis 客户端缓存文档](https://redis.io/docs/latest/develop/reference/client-side-caching/#avoiding-race-conditions)讨论的是这一层的竞态。这个办法不能阻止开头从 DB 到 Redis 的旧值回填。列表展示可以约定能容忍多久的旧值，并跟踪每层的数据版本与失效延迟。付款或授权仍应在权威事务内校验。
 
 ## 缓存读写策略
 
@@ -221,10 +242,9 @@ Redis 不可用时，熔断直接降级（返回默认数据或 503），不将�
 
 ## 缓存一致性：延迟双删策略
 
-[Redis client-side caching 文档](https://redis.io/docs/latest/develop/reference/client-side-caching/) 通过 tracking 向客户端发送失效通知，但一致性仍有传播窗口；缓存命中不能证明数据与主存储实时一致。
+回到开头。B 如果在第 5 秒补删，A 第 8 秒才回填，C 仍能命中 v1。只把补删改到第 8.5 秒，在这组时序下就能删掉 v1。若另一个更慢的请求在第 307 秒再次执行 `SET o17 v1 EX 300`，这次到期就是第 607 秒。任何固定的补删延迟都可能被更晚的回填赶超。
 
-
-Cache-Aside 的写操作存在短暂不一致窗口——先更新 DB、再删缓存期间，其他读请求可能刚好把旧值写回缓存。这里展示DB提交后立即删、稍后再删的**延迟双删**变体；还有先删再写再删的实现，但其旧值窗口不同，不能混用时序。补偿删除须持久调度，仍不是强一致证明：
+这里讨论的是**先提交、再删、稍后补删**。另一种做法是先删、再写库、再删。它还给了读请求在提交前查到旧数据的机会。对照这两种策略，先画出每次读库和回填的位置再判断。
 
 ```text
 databaseCommit(id, changes)
@@ -232,7 +252,9 @@ cacheDelete(key)                   # 第一次失效
 durableRetryQueue.enqueue(delete_key=key, not_before=稍后)  # 第二次失效
 ```
 
-> 注意：延迟双删只能**缩小**不一致窗口，不能完全消除。延迟时间没有通用最优值，第二次删除也可能失败或早于慢读回填。锁和 Binlog 订阅同样不自动保证跨系统强一致；强约束动作应在权威事务中验证，缓存只提供工作视图。
+删除失败要能重试，补删任务要能在进程崩溃后恢复。上面的伪代码只表示顺序，提交后、入队前崩溃仍会漏掉任务。可参考[事务发件箱模式](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)，在业务事务内同时记录待失效的键，再由后台投递和重试，处理方还要能应对重复投递。即使两次删除都成功，也挡不住更晚的回填。
+
+要拒绝旧回填，仅比较缓存里现有值的版本还不够，第 3 秒的空键没有版本可比。若采用版本校验，必须保留能识别旧值的依据，并让校验和写入不可被其他写入插队。使用锁或订阅 Binlog 同样要考虑失效延迟、故障和所有写入路径。
 
 ---
 
@@ -508,7 +530,7 @@ Redis 里的 key 已删除，进程内 L1 缓存却还是旧值。原因可能�
 
 ## 参考资料
 
-Redis 滚动文档，核验于 2026-10-02。本文配置、客户端片段与协议伪代码未在完整 Redis/DB 服务运行，无性能实验结论。
+Redis 滚动文档原核验于 2026-10-02，本次在 2026-12-27 复核旁路缓存、SET、DEL 和客户端失效通知。本文配置、客户端片段与协议伪代码未在完整 Redis/DB 服务运行，无性能实验结论。
 
 - [MySQL 8.4：关系模型与 SQL](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/what-is-mysql.html)（MySQL/Redis 比较段核验于 2026-11-29）
 - [MySQL 8.4：InnoDB 事务、约束与持久页](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-introduction.html)（2026-11-29 核验）
@@ -516,6 +538,8 @@ Redis 滚动文档，核验于 2026-10-02。本文配置、客户端片段与协
 - [MySQL 8.4：Buffer Pool 刷页](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-buffer-pool-flushing.html)（2026-12-02 核验）
 - [Redis：数据类型与访问语义](https://redis.io/docs/latest/develop/data-types/)（比较段核验于 2026-11-29）
 - [Redis：MULTI/EXEC 与无运行期回滚边界](https://redis.io/docs/latest/develop/using-commands/transactions/)（2026-11-29 核验）
+- [Redis：旁路缓存与写后失效](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
+- [Redis：DEL 返回值](https://redis.io/docs/latest/commands/del/)
 - [Redis client-side caching](https://redis.io/docs/latest/develop/reference/client-side-caching/)
 - [Redis key eviction](https://redis.io/docs/latest/develop/reference/eviction/)
 

@@ -4169,10 +4169,10 @@
             "contentStatus": "published",
             "heat": 48,
             "currRank": 5,
-            "updatedAt": "2026-12-24",
+            "updatedAt": "2026-12-27",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "数据库通常是权威，缓存回填、失效补偿与慢读竞态需单独处理。布隆假阳性只增加后续查询，覆盖不完整时阴性也不能直接拒绝。后台持久化用COW，fork不立即完整复制内存，但高写入和长重写可能产生很大峰值。"
+              "text": "先改库再删缓存，慢读仍能回填旧值。有效期从回填算，进程内缓存要单独失效。布隆过滤器覆盖不全时，阴性也不能直接拒绝。后台持久化用写时复制，高写入和长重写可能抬高内存峰值。"
             },
             "interviewCount": 38,
             "interviewCountBasis": "verified-public-posts"
@@ -5267,10 +5267,10 @@
             "contentStatus": "published",
             "heat": 25,
             "currRank": 5,
-            "updatedAt": "2026-11-28",
+            "updatedAt": "2026-12-27",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "从状态机理解建连与关闭：末ACK丢失时LAST-ACK端重传FIN，TIME-WAIT端再次ACK并重启2MSL。"
+              "text": "客户端发出第三次握手的 ACK 时，服务端可能还在等确认。常规关闭时若末次 ACK 丢失，LAST-ACK 端重传 FIN，TIME-WAIT 端再回 ACK 并重启 2MSL。"
             },
             "interviewCount": 15,
             "interviewCountBasis": "verified-public-posts"
@@ -5408,9 +5408,9 @@
             "contentStatus": "published",
             "heat": 5,
             "currRank": 4,
-            "updatedAt": "2026-10-19",
+            "updatedAt": "2026-12-27",
             "quickRead": {
-              "text": "互斥、持有等待、不剥夺与循环等待形成死锁条件，固定锁序、减少嵌套或超时尝试可打破部分条件。tryLock 失败需释放已持资源并退避，避免从死锁变成忙等或活锁。"
+              "text": "沿“等哪把锁、谁持有、持有者又在等谁”追踪。互斥、持有并等待、不可剥夺、循环等待是四个必要条件。统一锁序能阻断这组锁的环。尝试失败只释放自己已拿到的锁，并限制重试次数。"
             },
             "interviewBaseHeat": 1,
             "interviewCount": 4,
