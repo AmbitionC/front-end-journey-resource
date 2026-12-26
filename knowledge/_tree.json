@@ -2859,8 +2859,8 @@
             ]
           },
           {
-            "label": "模型说它忘了，其实只是藏起来了",
-            "subtitle": "微软研究院实验：模型「忘掉」的内容，换个问法七八成还能问出来",
+            "label": "遗忘测试高分不代表信息无法恢复",
+            "subtitle": "微软研究院实验：常规遗忘分很高，四种微调方法的英文对抗回答仍有72.8%至84.3%过泄露线",
             "key": "frontier-msr-unlearning-adversarial",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2869,9 +2869,9 @@
             "updatedAt": "2026-12-03",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "微软研究院和马萨诸塞大学用统一的测法比较六种机器遗忘方法：NPO、SimNPO、AltPO 在标准测试里遗忘分 0.919 到 0.999，几乎满分；可一个攻击模型换着 8 种问法提问，四种微调方法被攻破的比例仍有 72.8% 到 84.3%，只比没做遗忘的原模型（87.5%）低 3 到 15 个百分点。冒充权威、伪造指令最有效，换语言几乎没用。"
+              "text": "微软研究院和马萨诸塞大学在单一 Llama 3.2 3B 模型的虚构作者数据上比较六种遗忘方法。四种微调方法在 1% 遗忘档的英文对抗测试中，裁判判为泄露的回答比例是 72.8% 到 84.3%，未遗忘对照为 87.5%。另做干净翻译实验，33/1116 条超过 ROUGE-L 阈值（原文约 2.95%）；条件、评分不同，不能把差别单独归因于语言。常规遗忘高分不能证明参数擦除或法律合规。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-msr-unlearning-gap-v1.dark.png",
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-msr-unlearning-gap-v2.dark.png",
             "sources": [
               {
                 "org": "Microsoft Research",
@@ -5781,7 +5781,7 @@
             "currRank": 5,
             "updatedAt": "2026-11-20",
             "quickRead": {
-              "text": "浏览器每轮执行一个 task，接着清空所有 microtask（Promise.then、await 之后的代码），然后才可能渲染，再进入下一轮。所以当前 task 里已入队的 microtask（如已 resolve 的 Promise 的 then）一定在下一个 task（如 setTimeout 回调）之前执行；microtask 无限追加会卡死页面。"
+              "text": "在普通浏览器脚本里，同步代码先执行。浏览器在微任务检查点按入队顺序处理微任务，包括执行期间新排入的项，之后才有可能渲染及运行后续任务。已兑现 Promise 的 then 回调和 queueMicrotask 都能加入微任务队列；await 何时恢复取决于等待对象的状态。微任务无限追加会让后续任务和绘制一直等待。"
             },
             "interviewBaseHeat": 10,
             "interviewCount": 6,
