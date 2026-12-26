@@ -931,7 +931,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "并行执行向量召回与关键词召回，将两个候选集按文档或分块标识去重，再用RRF等方法融合，必要时重排。词法检索需明确索引、分词和字段权重；PostgreSQL的ts_rank不能直接称为BM25，中文也不能依赖simple配置自动分词。"
+              "text": "在相同权限和版本条件下，并行关键词与向量召回；每路按文档或分块标识去重并确定名次，同一标识的跨路名次要保留并融合。RRF 不比较原始分差，窗口外候选也不能靠重排找回。PostgreSQL ts_rank 不能直接称为 BM25，中文 simple 配置也不自动分词。"
             },
             "interviewCount": 27,
             "interviewCountBasis": "verified-public-posts"
@@ -1418,7 +1418,7 @@
             "updatedAt": "2026-12-12",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Agent 的核心是一个循环：发上下文和工具给模型，调工具前过权限，结果作为观察塞回下一轮，不再调工具或预算用完就停。生产里用原生工具调用代替文本解析，评测同时看通过率和 Token、耗时。 Eino 将组件与编排分层：Chain 也支持分支和并行，Graph 可表达循环；返回输出流不等于消费成功。"
+              "text": "Agent 的循环是模型提出动作、检查权限、执行工具并把结果作为观察交回下一轮。模型不继续调工具不代表任务成功，仍要验收结果；达到步数、时间或费用上限就报告未完成。文本正则仅便于教学，生产用结构化调用和准确关联。Eino Chain 也支持分支并行，Graph 可表达循环；输出流返回不等于消费成功。"
             },
             "interviewCount": 28,
             "interviewCountBasis": "verified-public-posts"
@@ -1498,7 +1498,7 @@
             "updatedAt": "2026-11-16",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Agent 工具以窄意图、Schema、授权、预算、幂等与结果语义形成合同。新增 Action 先按业务意图查重和复用接口，再经评审、契约及场景测试，按版本限定发布并准备停用回退；回退注册不会撤销已发生副作用。"
+              "text": "工具契约包括动作边界、Schema、授权、预算、幂等与结果语义；形状合法不等于能执行，写入超时未知先按权限查账，确认未执行或同键有效幂等时才重试。新增 Action 先查重复用、测试、按版本发布并准备停用；回退不会撤销既有副作用。"
             },
             "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"

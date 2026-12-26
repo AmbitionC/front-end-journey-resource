@@ -1,13 +1,13 @@
 ![最小 Agent 运行时：运行循环依次调用模型、权限检查、执行工具、校验结果、写回状态、装配下一轮上下文；模型只提出动作，策略决定允许、拒绝或要确认，工具注册表提供 Schema 和超时，记忆在装配上下文时按需检索，状态保存进度和恢复点，遇到完成、失败或超预算就终止](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/build-agent-framework-runtime-boundaries-anim.dark.png)
-*图：先看运行循环、工具与结果校验如何配合，再看 State、Memory 和策略输入；这是职责关系示意，预算、审批和轨迹记录仍须按正文另行实现。*
+*图：先看运行循环、工具与结果校验如何配合，再看 State、Memory 和策略输入；这是职责关系示意，校验过的结果才能推进正式业务状态，失败回执仍应作为观察或审计记录；预算、审批和轨迹记录仍须另行实现。*
 
 ---
 
-「如果不用框架，你会怎么自己写一个 Agent」是 Agent 岗的高频题，站内 25 场面经问到过。面试官想听的不是某个框架的 API，而是你清不清楚循环里每一步谁负责。
+「如果不用框架，你会怎么自己写一个 Agent」这道题，可以从一次算术调用讲起。计算器算出了 `38.0`，程序为什么还说「已达最大步数，无法得出结论」？在下面的循环里，工具算完以后，执行器还得把结果交回去，模型才有机会据此回答。
 
-> **30 秒答法**：核心是一个循环：把上下文和工具定义发给模型；模型要调工具，就先过权限检查再执行，把结果作为观察塞回下一轮；模型不再调工具或预算用完就停。外围再补四样东西：工具注册表（名字、参数 Schema、超时）、状态与进度持久化、上下文压缩、终态校验。生产里工具调用用模型原生的 function calling，不靠正则解析文本；判断改动好坏，同时看通过率和花了多少 Token、多少时间。
+> **30 秒答法**　把任务和可用工具交给模型。模型提出动作，程序检查参数和权限，执行工具，把结果放进下一轮输入。模型给出答复后，按任务目标验收。用完步数、时间或费用就停，单独报告未完成。工具注册表可以管理名字、参数 Schema 和超时，还要考虑状态保存和上下文压缩。模型支持原生工具调用时，优先用它配对请求和结果。改完循环，用同一组任务比较通过率、token 用量和耗时。
 
-下面先讲 Harness 的职责划分，再用五块积木拼出一个能跑的最小框架，最后讲从教学版走到生产版要改哪几处。（参见 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)）
+第一次动手，先看 `tool.py` 和 `executor.py`，在执行器后面用一段固定回复检查循环。这条路只用 Python 标准库。接真实模型的步骤放在拼装一节。想了解什么时候值得加这一层循环，可读 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)。
 
 ---
 
@@ -32,7 +32,7 @@ Agent Harness（也称 scaffold）是让模型作为 Agent 工作的运行支撑
 - **状态是否可观察**：检查循环、节点输入输出、恢复位置与工具事件能否追踪，而非预设框架一定是黑盒。
 - **依赖与集成**：核对实际依赖图、安全维护、许可证及现有部署约束，不以未经测量的依赖数量判断优劣。
 
-自建框架并不是为了取代它们，而是让你真正理解"框架在做什么"，从使用者跃升为构建者。
+自己写一个小循环，最容易看清两处交接。工具拿到的参数来自哪里？它返回的内容有没有真的出现在下一轮输入里？
 
 ---
 
@@ -45,11 +45,11 @@ Agent Harness（也称 scaffold）是让模型作为 Agent 工作的运行支撑
   title="最小 Agent 运行时交互架构图"
 ></iframe>
 
-*图：沿“用户目标 → Planner → Executor → 最终回复”阅读主链路；可切换上方视图观察 LLM、Memory 与 Tool Registry 的协作，也可以[单独打开交互图](https://www.agent-journey.cn/archify/build-agent-framework.html)。*
+*图：沿“用户目标 → Planner → Executor → 最终回复”阅读主链路；可切换上方视图观察 LLM、Memory 与 Tool Registry 的协作，也可以[单独打开交互图](https://www.agent-journey.cn/archify/build-agent-framework.html)。图示是一般组件关系，后文离线计算器只依赖工具与执行器，不需要 Planner 或 Memory。*
 
 ### 1. LLM 接口（Model Layer）
 
-LLM 是 Agent 的"大脑"，框架需要为它抽象一个统一入口，使切换模型提供商（OpenAI、Anthropic、本地 Ollama）不影响上层逻辑。
+这个例子把模型调用收在 `invoke(messages)` 里，执行器只读返回的文本。下面的 `llm.py` 用于联网路径。离线练习会用一个同样有 `invoke` 方法的对象替代它。
 
 ```python
 # llm.py
@@ -84,7 +84,9 @@ class HelloAgentsLLM:
                 yield delta
 ```
 
-这个适配器只覆盖已确认兼容 Chat Completions 的文本路径。`base_url` 和 `model` 是配置入口，不是跨供应商兼容保证；鉴权、消息角色、工具协议、流式事件、错误码与能力仍需逐项适配和契约测试。[openai-python 官方示例](https://github.com/openai/openai-python)说明本 SDK 的请求方式，不证明其他服务自动兼容。
+这个适配器只覆盖已确认兼容 Chat Completions 的文本路径。`base_url` 和 `model` 是配置入口。切换服务时，鉴权、消息角色、工具协议、流式事件、错误码与能力仍需逐项适配和测试。[openai-python 官方示例](https://github.com/openai/openai-python)说明本 SDK 的请求方式，不证明其他服务自动兼容。
+
+代码保留了原来的默认模型 `gpt-4o-mini`。按 [OpenAI 的停用时间表](https://developers.openai.com/api/docs/deprecations)，它已于 2026 年 10 月 14 日进入弃用期，计划在 2027 年 1 月 14 日停止服务。接这个接口前，显式把 `LLM_MODEL_ID` 设为你有权使用、支持该调用方式的模型。
 
 ---
 
@@ -130,13 +132,13 @@ class ConversationMemory:
         self._messages = [m for m in self._messages if m.role == "system"]
 ```
 
-实际框架中还会有更复杂的策略：摘要压缩（Summary Memory）、向量检索（Vector Memory）、外部持久化（数据库）。但对初学者而言，滑动窗口是最直观、最稳定的起点。
+这里 `max_turns=20` 实际按最多 40 条非 `system` 消息截取，只有一问一答时才刚好对应 20 轮。工具请求和结果可能占多条消息，接原生工具时还要成组保留。更长的任务可以另做摘要、向量检索或外部持久化。
 
 ---
 
 ### 3. Tool 工具
 
-工具是 Agent 与外部世界（API、文件系统、代码执行环境）交互的唯一通道。一个好的工具抽象应该做到：定义清晰、易于注册、执行安全。
+在这个例子里，程序只把注册过的动作交给工具执行。先注册一个计算器，就能观察它收到什么、拒绝什么、返回什么。
 
 ```python
 # tool.py
@@ -218,7 +220,7 @@ class ToolRegistry:
 
 ### 4. Planner 规划器
 
-规划器负责将复杂问题**拆解成有序的子步骤**。最经典的实现是 Plan-and-Solve：先让 LLM 输出一份计划，再逐步执行。
+规划器先给出一份计划，执行计划还需要别的代码。下面只演示生成和解析列表，解析后还需要检查列表里的每一项是否都是字符串。稍后的计算器循环不调用这个 `Planner`。可以对照 [Plan-and-Solve 论文](https://arxiv.org/abs/2305.04091)里先规划再求解的做法。
 
 ```python
 # planner.py
@@ -257,7 +259,7 @@ class Planner:
 
 执行器是框架的"发动机"，它驱动 Agent 的核心循环（Agent Loop）：**Thought → Action → Observation → 循环**。
 
-这就是著名的 **ReAct**（Reasoning + Acting）范式。
+这里借用 [ReAct](https://arxiv.org/abs/2210.03629) 中行动和观察交替的思路。先看 `history.append` 的两行，再回头看下一轮构造 `prompt` 时用了什么。
 
 ```python
 # executor.py
@@ -324,9 +326,44 @@ class ReActExecutor:
         return "已达最大步数，无法得出结论。"
 ```
 
+**先离线跑两轮。** 用 Python 3.11 或更高版本，把上面的 `tool.py` 和 `executor.py` 分别保存到同一目录。把下面这段离线示例存为 `check_loop.py`，在该目录用 Python 3.11 或更高版本执行 `python3 check_loop.py`（此例已在 Python 3.12 离线验证）。两次模型调用，中间一次 Observation 回填：第一轮给固定动作，第二轮从实际收到的提示中提取并校验结果。它只验证宿主循环的接线，不评估真实模型判别、选工具或纠错的能力。
+
+```python
+from executor import ReActExecutor
+from tool import CalculatorTool, ToolRegistry
+
+class Replay:
+    def __init__(self):
+        self.calls = 0
+
+    def invoke(self, messages):
+        self.calls += 1
+        if self.calls == 1:
+            return "Action: calculator[(15 * 8 + 32) / 4]"
+        _, marker, tail = messages[0]["content"].partition("\nObservation: ")
+        if not marker:
+            raise RuntimeError("第二轮没有收到工具结果")
+        value = tail.splitlines()[0]
+        print("第二轮读到", value)
+        if value != "38.0":
+            raise ValueError("本题的工具结果不符合预期")
+        return f"Action: Finish[{value}]"
+
+tools = ToolRegistry()
+tools.register(CalculatorTool())
+loop = ReActExecutor(Replay(), tools, max_steps=2)
+print(loop.run("(15 * 8 + 32) / 4 等于多少？"))
+```
+
+预期先看到 `第二轮读到 38.0`，下一行是 `38.0`。只把 `max_steps=2` 改成 `1` 再跑，计算器仍被调用，结果也写进了本次的 `history`，但没有第二轮去读它。你只会看到步数耗尽的提示。想核实第一步确实算过，在 `history.append` 前临时加一行 `print(observation)`。这里的步数按调用 `invoke` 的轮次计算。
+
+恢复两步，再试着去掉注册计算器的那一行（若已到最后一步，同样没有下一轮去读错误）。执行器会把「未找到工具」也写成观察，第二轮会打印错误内容，再抛出 `ValueError`。注册表只按名字查找工具，接入能改文件的工具之前，还得在实际调用前检查当前用户能否修改目标文件。
+
 ### 生产里换成原生工具调用
 
-上面的文本协议适合理解循环，但靠正则从文本里抠 `Action` 很脆：模型多写一个换行、参数里带一个 `]`，解析就错。现在主流模型都支持原生工具调用：把工具的名字、描述和 JSON Schema 作为 `tools` 传进去，模型返回结构化的调用请求，参数已经是 JSON。循环本身不变，只是不再解析文本：
+这段正则只取一行 `Action`。缺少它会直接返回未完成，写成 `Action: calculator` 又没有方括号时，不会调用工具，也没有观察写回，但仍耗掉一步。甚至 `Finish` 开头但格式不对的文本也可能原样返回，工具动作前后夹杂无关文字也可能被部分匹配。即使格式正确，`Action: Finish[99]` 也会直接返回 `99`，执行器没验算。这里的 `Thought` 没参与解析。
+
+下面是 [Chat Completions 函数调用](https://developers.openai.com/api/docs/guides/function-calling)的接口示意，不能单独运行。`arguments` 是 JSON 编码的字符串，解析可能失败。例子只展示调用和结果怎么配对，`client`、工具定义、参数校验和接收字典的注册表需要调用方提供。
 
 ```python
 import json
@@ -335,7 +372,7 @@ def run(client, model, messages, tools, registry, max_steps=8):
     for _ in range(max_steps):
         resp = client.chat.completions.create(model=model, messages=messages, tools=tools)
         msg = resp.choices[0].message
-        if not msg.tool_calls:          # 不再调工具，就是最终回答
+        if not msg.tool_calls:          # 本轮没有调用请求，仍须检查响应与任务验收条件
             return msg.content
         messages.append(msg)            # 先把模型的调用请求放回历史
         for call in msg.tool_calls:
@@ -347,7 +384,7 @@ def run(client, model, messages, tools, registry, max_steps=8):
 
 这里的 `registry` 是生产版注册表，和上文教学版不同：`execute(self, name: str, args: dict) -> str` 接收参数字典，先按该工具的 JSON Schema 校验，再做权限检查、带超时执行。上文教学版收的是字符串，两段代码不能直接拼在一起用。
 
-两处要注意：每个工具结果都要带上对应的 `tool_call_id` 放回去，否则模型对不上是哪次调用的结果；`arguments` 是模型生成的，仍然要按 Schema 校验，不能因为格式是 JSON 就当成可信输入。
+先保留模型返回的调用请求，再给每个结果带上对应的 `tool_call_id`。没有工具调用只表示这次响应没提出调用，返回前还要检查拒答、截断、空内容和实际任务结果。这里没有捕获模型请求、JSON 解析或工具抛出的异常，它们不会自动变成下一轮的观察。
 
 ---
 
@@ -356,7 +393,7 @@ def run(client, model, messages, tools, registry, max_steps=8):
 [OpenAI Agents SDK 文档](https://openai.github.io/openai-agents-python/) 把运行循环、tools、handoffs、sessions、guardrails 与 tracing 作为可组合能力；自建 runtime 也应明确这些职责由谁拥有。
 
 
-有了五块积木，组装 Agent 只需几行：
+下面组装两种入口。`SimpleAgent` 使用 `ConversationMemory`。`ReActAgent.run` 直接把这次的问题交给执行器，每次都从空的 `history` 开始，基类保存的 `system_prompt` 也没有传进去。跨轮回填只发生在同一次 `run` 里。
 
 ```python
 # agent.py
@@ -398,7 +435,7 @@ class ReActAgent(Agent):
         return self.executor.run(input_text)
 ```
 
-以下代码按上面的 llm.py、memory.py、tool.py、executor.py、agent.py 分文件组织；openai 与 python-dotenv 是额外依赖，真实模型请求还需要配置和独立验证：
+接真实模型时，把 `llm.py`、`memory.py`、`tool.py`、`executor.py`、`agent.py` 放在同一目录，下面这段另存为 `demo.py`。在隔离环境准备好 `openai` 与 `python-dotenv`，配好 `LLM_API_KEY`、`LLM_MODEL_ID`，按服务需要设置 `LLM_BASE_URL`，再运行 `python demo.py`。请求会发送给配置的服务，可能计费。真实模型未必按文本格式调用计算器，要核对调用记录，单看答案不能证明用过工具。
 
 ```python
 from llm import HelloAgentsLLM
