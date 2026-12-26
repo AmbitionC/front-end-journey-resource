@@ -610,37 +610,37 @@
       "label": "Hybrid Search 混合检索",
       "filePath": "llm/rag",
       "action": "update",
-      "batch": "daily-content-20261215-b01",
-      "recordedAt": "2026-12-15",
+      "batch": "historical-quality-v11-20261227-b05-five",
+      "recordedAt": "2026-12-27",
       "status": "pending",
-      "reason": "现有互补、倒排、RRF、重排边界很强；补错误码bad case及分析器保词条件，明确BM25并非字符严格相等保证。",
+      "reason": "实际抽原TS RRF复算、多阶段截断与同分、数值尺度反例；仅批准Q2 D选项及对应解释，原题ID答案键保留。",
       "previousRecord": {
         "key": "rag-hybrid-search",
         "label": "Hybrid Search 混合检索",
         "filePath": "llm/rag",
         "action": "update",
-        "batch": "daily-content-20261130-original-tme",
-        "recordedAt": "2026-11-30",
+        "batch": "daily-content-20261215-b01",
+        "recordedAt": "2026-12-15",
         "status": "pending",
-        "reason": "本题同时问关键词与重排，hybrid是能覆盖两段的主候选；reranking只覆盖后段，pipeline偏总览。最小补充BM25饱和/长度参数及Cross-Encoder联合评分、截断/ID对齐和详细专题链接，保留单一主绑定且不把关键词原问改成只有向量/RRF。",
+        "reason": "现有互补、倒排、RRF、重排边界很强；补错误码bad case及分析器保词条件，明确BM25并非字符严格相等保证。",
         "previousRecord": {
           "key": "rag-hybrid-search",
           "label": "Hybrid Search 混合检索",
           "filePath": "llm/rag",
+          "action": "update",
+          "batch": "daily-content-20261130-original-tme",
+          "recordedAt": "2026-11-30",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-11-14",
-          "batch": "daily-content-20261114-reviewed-cohorts",
-          "reason": "Source-grounded actual semantic processing and primary-source teaching supplement; current release pending.",
+          "reason": "本题同时问关键词与重排，hybrid是能覆盖两段的主候选；reranking只覆盖后段，pipeline偏总览。最小补充BM25饱和/长度参数及Cross-Encoder联合评分、截断/ID对齐和详细专题链接，保留单一主绑定且不把关键词原问改成只有向量/RRF。",
           "previousRecord": {
             "key": "rag-hybrid-search",
             "label": "Hybrid Search 混合检索",
             "filePath": "llm/rag",
             "status": "pending",
-            "action": "audited",
-            "recordedAt": "2026-10-29",
-            "batch": "agentjourney-plus-thirty-175-20261029",
-            "reason": "Actual source-question processing; final independent review and online release are pending.",
+            "action": "updated",
+            "recordedAt": "2026-11-14",
+            "batch": "daily-content-20261114-reviewed-cohorts",
+            "reason": "Source-grounded actual semantic processing and primary-source teaching supplement; current release pending.",
             "previousRecord": {
               "key": "rag-hybrid-search",
               "label": "Hybrid Search 混合检索",
@@ -648,7 +648,7 @@
               "status": "pending",
               "action": "audited",
               "recordedAt": "2026-10-29",
-              "batch": "agentjourney-next-thirty-20261029",
+              "batch": "agentjourney-plus-thirty-175-20261029",
               "reason": "Actual source-question processing; final independent review and online release are pending.",
               "previousRecord": {
                 "key": "rag-hybrid-search",
@@ -656,9 +656,9 @@
                 "filePath": "llm/rag",
                 "status": "pending",
                 "action": "audited",
-                "recordedAt": "2026-10-28",
-                "batch": "agentjourney-thirty-20261028",
-                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+                "recordedAt": "2026-10-29",
+                "batch": "agentjourney-next-thirty-20261029",
+                "reason": "Actual source-question processing; final independent review and online release are pending.",
                 "previousRecord": {
                   "key": "rag-hybrid-search",
                   "label": "Hybrid Search 混合检索",
@@ -666,21 +666,31 @@
                   "status": "pending",
                   "action": "audited",
                   "recordedAt": "2026-10-28",
-                  "batch": "historical-source-bindings-20261028",
-                  "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
+                  "batch": "agentjourney-thirty-20261028",
+                  "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
                   "previousRecord": {
                     "key": "rag-hybrid-search",
                     "label": "Hybrid Search 混合检索",
                     "filePath": "llm/rag",
                     "status": "pending",
-                    "action": "updated",
-                    "recordedAt": "2026-09-01",
-                    "batch": "nowcoder-partial-archive-2026-09-01"
-                  },
-                  "previousPublication": {
-                    "status": "pending",
-                    "batch": "title-baidu-three-quality-20261015",
-                    "recordedAt": "2026-10-15"
+                    "action": "audited",
+                    "recordedAt": "2026-10-28",
+                    "batch": "historical-source-bindings-20261028",
+                    "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
+                    "previousRecord": {
+                      "key": "rag-hybrid-search",
+                      "label": "Hybrid Search 混合检索",
+                      "filePath": "llm/rag",
+                      "status": "pending",
+                      "action": "updated",
+                      "recordedAt": "2026-09-01",
+                      "batch": "nowcoder-partial-archive-2026-09-01"
+                    },
+                    "previousPublication": {
+                      "status": "pending",
+                      "batch": "title-baidu-three-quality-20261015",
+                      "recordedAt": "2026-10-15"
+                    }
                   }
                 }
               }
@@ -777,23 +787,33 @@
       "key": "agent-architecture",
       "label": "智能体定义、类型、PEAS 与 Agent Loop",
       "filePath": "llm/agent",
+      "action": "update",
+      "batch": "historical-quality-v11-20261227-b05-five",
+      "recordedAt": "2026-12-27",
       "status": "pending",
-      "action": "audited",
-      "recordedAt": "2026-10-29",
-      "batch": "agentjourney-plus-thirty-175-20261029",
-      "reason": "Actual source-question processing; final independent review and online release are pending.",
+      "reason": "固定工作流/多步模型选路与经典AIMA口径区分，原题解事实纠正、题干答案保留。",
       "previousRecord": {
         "key": "agent-architecture",
         "label": "智能体定义、类型、PEAS 与 Agent Loop",
         "filePath": "llm/agent",
         "status": "pending",
         "action": "audited",
-        "recordedAt": "2026-10-28",
-        "batch": "historical-source-bindings-20261028",
-        "previousPublication": {
+        "recordedAt": "2026-10-29",
+        "batch": "agentjourney-plus-thirty-175-20261029",
+        "reason": "Actual source-question processing; final independent review and online release are pending.",
+        "previousRecord": {
+          "key": "agent-architecture",
+          "label": "智能体定义、类型、PEAS 与 Agent Loop",
+          "filePath": "llm/agent",
           "status": "pending",
-          "batch": "archify-diagram-10-2026-09-01",
-          "recordedAt": "2026-09-01"
+          "action": "audited",
+          "recordedAt": "2026-10-28",
+          "batch": "historical-source-bindings-20261028",
+          "previousPublication": {
+            "status": "pending",
+            "batch": "archify-diagram-10-2026-09-01",
+            "recordedAt": "2026-09-01"
+          }
         }
       }
     },
@@ -1278,7 +1298,7 @@
       "action": "update",
       "batch": "historical-quality-v11-20261227-b03-five",
       "recordedAt": "2026-12-27",
-      "status": "pending",
+      "status": "published",
       "reason": "有损压缩的版本一致并不等于摘要准确，否定词/时间/授权条件单独核对。",
       "previousRecord": {
         "key": "prompt-context-compression",
@@ -1333,7 +1353,12 @@
             }
           }
         }
-      }
+      },
+      "publishedAt": "2026-12-26T18:46:48.1028983Z",
+      "publishedByCommit": "9d8462179210b057bef76153d8e8d0b4009bd3b9",
+      "publishedBySyncRun": 51991531745,
+      "publishedByPdfRun": 51991531776,
+      "publicationAcceptanceSha256": "8223e3da8983f38b97d66746cf84aecd106ad960fb2771d760878b2d88a3ef5b"
     },
     {
       "key": "prompt-cache-design",
@@ -2031,41 +2056,51 @@
       "key": "agent-tool-design",
       "label": "Agent 工具契约、Schema 与错误语义",
       "filePath": "llm/agent",
+      "action": "update",
+      "batch": "historical-quality-v11-20261227-b05-five",
+      "recordedAt": "2026-12-27",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-16",
-      "batch": "daily-content-20261116-reviewed-cohorts",
-      "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
+      "reason": "实际Ajv空串空格/null验证，HTTP202与业务结果、同键有效期、撤权与未知账单分开；只原Q3解释纠正。",
       "previousRecord": {
         "key": "agent-tool-design",
         "label": "Agent 工具契约、Schema 与错误语义",
         "filePath": "llm/agent",
         "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-11-04",
-        "batch": "daily-content-20261104",
-        "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+        "recordedAt": "2026-11-16",
+        "batch": "daily-content-20261116-reviewed-cohorts",
+        "reason": "Source-grounded actual knowledge processing; pending reviewed release.",
         "previousRecord": {
           "key": "agent-tool-design",
           "label": "Agent 工具契约、Schema 与错误语义",
           "filePath": "llm/agent",
           "status": "pending",
-          "action": "audited",
-          "recordedAt": "2026-10-29",
-          "batch": "agentjourney-next-thirty-20261029",
-          "reason": "Actual source-question processing; final independent review and online release are pending.",
+          "action": "updated",
+          "recordedAt": "2026-11-04",
+          "batch": "daily-content-20261104",
+          "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
           "previousRecord": {
             "key": "agent-tool-design",
             "label": "Agent 工具契约、Schema 与错误语义",
             "filePath": "llm/agent",
             "status": "pending",
             "action": "audited",
-            "recordedAt": "2026-10-28",
-            "batch": "historical-source-bindings-20261028",
-            "previousPublication": {
+            "recordedAt": "2026-10-29",
+            "batch": "agentjourney-next-thirty-20261029",
+            "reason": "Actual source-question processing; final independent review and online release are pending.",
+            "previousRecord": {
+              "key": "agent-tool-design",
+              "label": "Agent 工具契约、Schema 与错误语义",
+              "filePath": "llm/agent",
               "status": "pending",
-              "batch": "e2dba44a-025f-4188-b6da-efdf085842e1",
-              "recordedAt": "2026-08-30"
+              "action": "audited",
+              "recordedAt": "2026-10-28",
+              "batch": "historical-source-bindings-20261028",
+              "previousPublication": {
+                "status": "pending",
+                "batch": "e2dba44a-025f-4188-b6da-efdf085842e1",
+                "recordedAt": "2026-08-30"
+              }
             }
           }
         }
@@ -2454,7 +2489,7 @@
       "action": "update",
       "batch": "historical-quality-v11-20261227-b03-five",
       "recordedAt": "2026-12-27",
-      "status": "pending",
+      "status": "published",
       "reason": "区分事实记录、会话状态、摘要，恢复前核对删除和撤销，权限不是检索过滤器自动提供。",
       "previousRecord": {
         "key": "agent-memory-architecture",
@@ -2492,7 +2527,12 @@
             }
           }
         }
-      }
+      },
+      "publishedAt": "2026-12-26T18:46:48.1028983Z",
+      "publishedByCommit": "9d8462179210b057bef76153d8e8d0b4009bd3b9",
+      "publishedBySyncRun": 51991531745,
+      "publishedByPdfRun": 51991531776,
+      "publicationAcceptanceSha256": "8223e3da8983f38b97d66746cf84aecd106ad960fb2771d760878b2d88a3ef5b"
     },
     {
       "key": "agent-memory-summarization",
@@ -4857,46 +4897,46 @@
       "label": "从零构建 Agent 运行时",
       "filePath": "llm/agent",
       "action": "update",
-      "batch": "daily-content-20261212-b03",
-      "recordedAt": "2026-12-12",
+      "batch": "historical-quality-v11-20261227-b05-five",
+      "recordedAt": "2026-12-27",
       "status": "pending",
-      "reason": "补齐Eino组件职责、Chain/Graph拓扑边界和五类回调及流消费语义。",
+      "reason": "源抽Python离线2轮/1轮/未注册三分支实跑，区分模型工具结果与宿主验收；原图/iframe保留、原注释纠错。",
       "previousRecord": {
         "key": "build-agent-framework",
         "label": "从零构建 Agent 运行时",
         "filePath": "llm/agent",
         "action": "update",
-        "batch": "conversion-polish-20261121",
-        "recordedAt": "2026-11-21",
+        "batch": "daily-content-20261212-b03",
+        "recordedAt": "2026-12-12",
         "status": "pending",
-        "reason": "Hot-article conversion polish: speakable 30-second answer up front; native tool-calling loop replaces regex parsing for production; cost tracked alongside pass rate; outdated AutoGen recommendation removed. Final independent review and same-SHA publication pending.",
+        "reason": "补齐Eino组件职责、Chain/Graph拓扑边界和五类回调及流消费语义。",
         "previousRecord": {
           "key": "build-agent-framework",
           "label": "从零构建 Agent 运行时",
           "filePath": "llm/agent",
+          "action": "update",
+          "batch": "conversion-polish-20261121",
+          "recordedAt": "2026-11-21",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-11-13",
-          "batch": "daily-content-20261113-reviewed-cohorts",
-          "reason": "Actual source-grounded Harness definition and runtime boundary supplement; final release pending.",
+          "reason": "Hot-article conversion polish: speakable 30-second answer up front; native tool-calling loop replaces regex parsing for production; cost tracked alongside pass rate; outdated AutoGen recommendation removed. Final independent review and same-SHA publication pending.",
           "previousRecord": {
             "key": "build-agent-framework",
             "label": "从零构建 Agent 运行时",
             "filePath": "llm/agent",
             "status": "pending",
             "action": "updated",
-            "recordedAt": "2026-10-29",
-            "batch": "agentjourney-next-thirty-20261029",
-            "reason": "Actual source-question processing; final independent review and online release are pending.",
+            "recordedAt": "2026-11-13",
+            "batch": "daily-content-20261113-reviewed-cohorts",
+            "reason": "Actual source-grounded Harness definition and runtime boundary supplement; final release pending.",
             "previousRecord": {
               "key": "build-agent-framework",
               "label": "从零构建 Agent 运行时",
               "filePath": "llm/agent",
               "status": "pending",
-              "action": "audited",
-              "recordedAt": "2026-10-28",
-              "batch": "agentjourney-thirty-20261028",
-              "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
+              "action": "updated",
+              "recordedAt": "2026-10-29",
+              "batch": "agentjourney-next-thirty-20261029",
+              "reason": "Actual source-question processing; final independent review and online release are pending.",
               "previousRecord": {
                 "key": "build-agent-framework",
                 "label": "从零构建 Agent 运行时",
@@ -4904,42 +4944,52 @@
                 "status": "pending",
                 "action": "audited",
                 "recordedAt": "2026-10-28",
-                "batch": "historical-source-bindings-20261028",
-                "reason": "Actual per-question skill execution findings: bounded factual/teaching/quickRead corrections; preserve useful content and media.",
-                "publishedByPdfRun": 38639074189,
-                "publicationAcceptanceSha256": "db119149ffa5eb1e77b36d8139d5afe3fd90bb3d4530967cd52749e28fa6b38d",
-                "previousPublication": {
-                  "status": "published",
-                  "batch": "title-body2-quality-20261014",
-                  "recordedAt": "2026-10-14",
-                  "publishedAt": "2026-10-14T22:17:17.306Z",
-                  "publishedByCommit": "0c66885813a50113c1a22e42f381cca14119b63d",
-                  "publishedBySyncRun": 38639074103
-                },
+                "batch": "agentjourney-thirty-20261028",
+                "reason": "Source-question processing and final independent publication review in progress; pending is not an online claim.",
                 "previousRecord": {
                   "key": "build-agent-framework",
                   "label": "从零构建 Agent 运行时",
                   "filePath": "llm/agent",
-                  "status": "published",
-                  "action": "updated",
-                  "recordedAt": "2026-10-14",
-                  "batch": "title-verified6-quality-20261014",
-                  "reason": "对本批面经已绑定知识的技术错误做有一手来源支持的限定修正。",
-                  "publishedAt": "2026-10-14T18:28:19Z",
-                  "publishedByCommit": "afbce3dd82d0e693b14d20e2b3dd02a96c6731b3",
-                  "publishedBySyncRun": 38614482119,
-                  "publishedByPdfRun": 38614481957,
+                  "status": "pending",
+                  "action": "audited",
+                  "recordedAt": "2026-10-28",
+                  "batch": "historical-source-bindings-20261028",
+                  "reason": "Actual per-question skill execution findings: bounded factual/teaching/quickRead corrections; preserve useful content and media.",
+                  "publishedByPdfRun": 38639074189,
+                  "publicationAcceptanceSha256": "db119149ffa5eb1e77b36d8139d5afe3fd90bb3d4530967cd52749e28fa6b38d",
+                  "previousPublication": {
+                    "status": "published",
+                    "batch": "title-body2-quality-20261014",
+                    "recordedAt": "2026-10-14",
+                    "publishedAt": "2026-10-14T22:17:17.306Z",
+                    "publishedByCommit": "0c66885813a50113c1a22e42f381cca14119b63d",
+                    "publishedBySyncRun": 38639074103
+                  },
                   "previousRecord": {
                     "key": "build-agent-framework",
                     "label": "从零构建 Agent 运行时",
                     "filePath": "llm/agent",
                     "status": "published",
                     "action": "updated",
-                    "recordedAt": "2026-10-04",
-                    "batch": "next-twenty-source-increments-20261004",
-                    "publishedAt": "2026-10-05T09:27:13Z",
-                    "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-                    "publishedBySyncRun": 37289136872
+                    "recordedAt": "2026-10-14",
+                    "batch": "title-verified6-quality-20261014",
+                    "reason": "对本批面经已绑定知识的技术错误做有一手来源支持的限定修正。",
+                    "publishedAt": "2026-10-14T18:28:19Z",
+                    "publishedByCommit": "afbce3dd82d0e693b14d20e2b3dd02a96c6731b3",
+                    "publishedBySyncRun": 38614482119,
+                    "publishedByPdfRun": 38614481957,
+                    "previousRecord": {
+                      "key": "build-agent-framework",
+                      "label": "从零构建 Agent 运行时",
+                      "filePath": "llm/agent",
+                      "status": "published",
+                      "action": "updated",
+                      "recordedAt": "2026-10-04",
+                      "batch": "next-twenty-source-increments-20261004",
+                      "publishedAt": "2026-10-05T09:27:13Z",
+                      "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+                      "publishedBySyncRun": 37289136872
+                    }
                   }
                 }
               }
@@ -4955,7 +5005,7 @@
       "action": "update",
       "batch": "historical-quality-v11-20261227-b03-five",
       "recordedAt": "2026-12-27",
-      "status": "pending",
+      "status": "published",
       "reason": "区分旧初始化和2026-07-28逐请求版本/方法声明，A2A task授权，动效双主题与每步实测。",
       "previousRecord": {
         "key": "mcp-protocol",
@@ -5021,7 +5071,12 @@
           }
         },
         "publishedByCommit": "e4de17c3d61b1b0fbe5041b0cf0e6e17b2cd0771"
-      }
+      },
+      "publishedAt": "2026-12-26T18:46:48.1028983Z",
+      "publishedByCommit": "9d8462179210b057bef76153d8e8d0b4009bd3b9",
+      "publishedBySyncRun": 51991531745,
+      "publishedByPdfRun": 51991531776,
+      "publicationAcceptanceSha256": "8223e3da8983f38b97d66746cf84aecd106ad960fb2771d760878b2d88a3ef5b"
     },
     {
       "key": "multi-agent",
@@ -7234,19 +7289,29 @@
       "key": "agent-project-portfolio",
       "label": "Agent 项目与作品集设计",
       "filePath": "career",
+      "action": "update",
+      "batch": "historical-quality-v11-20261227-b05-five",
+      "recordedAt": "2026-12-27",
       "status": "pending",
-      "action": "updated",
-      "recordedAt": "2026-11-04",
-      "batch": "daily-content-20261104",
-      "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+      "reason": "真实站内可追溯练习/免费脚本和会员整包区别，个人贡献与合成账本边界、可复现夹具反例。",
       "previousRecord": {
         "key": "agent-project-portfolio",
         "label": "Agent 项目与作品集设计",
         "filePath": "career",
         "status": "pending",
         "action": "updated",
-        "recordedAt": "2026-07-18",
-        "batch": "complete-remaining-91-2026-07-18"
+        "recordedAt": "2026-11-04",
+        "batch": "daily-content-20261104",
+        "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+        "previousRecord": {
+          "key": "agent-project-portfolio",
+          "label": "Agent 项目与作品集设计",
+          "filePath": "career",
+          "status": "pending",
+          "action": "updated",
+          "recordedAt": "2026-07-18",
+          "batch": "complete-remaining-91-2026-07-18"
+        }
       }
     },
     {
@@ -7256,7 +7321,7 @@
       "action": "update",
       "batch": "historical-quality-v11-20261227-b03-five",
       "recordedAt": "2026-12-27",
-      "status": "pending",
+      "status": "published",
       "reason": "以真实证据支撑简历表述、不冒认Recall@5，补充缺少平台验证的适用边界。",
       "previousRecord": {
         "key": "agent-resume-interview",
@@ -7326,7 +7391,12 @@
             }
           }
         }
-      }
+      },
+      "publishedAt": "2026-12-26T18:46:48.1028983Z",
+      "publishedByCommit": "9d8462179210b057bef76153d8e8d0b4009bd3b9",
+      "publishedBySyncRun": 51991531745,
+      "publishedByPdfRun": 51991531776,
+      "publicationAcceptanceSha256": "8223e3da8983f38b97d66746cf84aecd106ad960fb2771d760878b2d88a3ef5b"
     },
     {
       "key": "agent-skill-map",
@@ -9106,7 +9176,7 @@
       "action": "update",
       "batch": "historical-quality-v11-20261227-b03-five",
       "recordedAt": "2026-12-27",
-      "status": "pending",
+      "status": "published",
       "reason": "按超时类型、重复投递与外部操作幂等/授权区分，图替换为正确版本但旧文件留存。",
       "previousRecord": {
         "key": "agent-deterministic-workflow",
@@ -9146,7 +9216,12 @@
             }
           }
         }
-      }
+      },
+      "publishedAt": "2026-12-26T18:46:48.1028983Z",
+      "publishedByCommit": "9d8462179210b057bef76153d8e8d0b4009bd3b9",
+      "publishedBySyncRun": 51991531745,
+      "publishedByPdfRun": 51991531776,
+      "publicationAcceptanceSha256": "8223e3da8983f38b97d66746cf84aecd106ad960fb2771d760878b2d88a3ef5b"
     },
     {
       "key": "context-engineering",

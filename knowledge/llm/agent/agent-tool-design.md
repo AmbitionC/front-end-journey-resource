@@ -1,4 +1,4 @@
-Agent 工具不是“把一个函数名字告诉模型”这么简单。它是跨越模型与真实系统的契约：Schema 约束数据形状，服务端授权决定能不能做，执行预算限制怎么做，结果语义告诉 Agent 应该继续、重试、补参还是停止。任何一层含糊，模型都会用自然语言猜测填空。
+退款工具返回 HTTP `202`，还带回了一个退款单号。客服现在能告诉顾客「退款成功」吗？[HTTP 对 202 的定义](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)只说明请求已受理，处理尚未完成。工具契约要说清楚，哪个字段能证明退款完成，下一步又凭什么去查。
 
 ## 工具意图要窄而可判定
 
@@ -7,6 +7,8 @@ Agent 工具不是“把一个函数名字告诉模型”这么简单。它是�
 描述包含“何时使用、何时不用、关键限制”，不要把业务规则全塞进名称。输出字段稳定，避免有时返回字符串、有时返回对象。
 
 ## Input Schema 约束形状
+
+沿用上面的 `issue_refund`。这是教学用的整单退款接口，金额由服务端根据订单计算。调用方先为这笔退款分配并保存编号 `r7`，再把 `{"order_id":"ord_42","reason":"duplicate","request_id":"r7"}` 交给执行端。先用下面的 Schema 检查这一组参数。
 
 ```json
 {
@@ -21,12 +23,14 @@ Agent 工具不是“把一个函数名字告诉模型”这么简单。它是�
 }
 ```
 
-Schema 提供类型、必填、枚举、范围和额外字段策略。[JSON Schema 2020-12 Core](https://json-schema.org/draft/2020-12/json-schema-core)定义了描述 JSON 文档结构与验证的核心语义；具体提供商只支持其中子集时，应在适配层验证。
+Schema 提供类型、必填、枚举、范围和额外字段策略。[JSON Schema 2020-12 Core](https://json-schema.org/draft/2020-12/json-schema-core)定义了描述 JSON 文档结构与验证的核心语义。具体提供商只支持其中子集时，应在适配层验证。
 
-当前 [OpenAI Function Calling](https://developers.openai.com/api/docs/guides/function-calling)建议启用 strict mode，使函数参数遵循 schema；截至 2026-07-15，其严格模式要求对象关闭额外属性并把字段列入 required（可用 nullable 表达可选）。这些是当前 API 行为，不能替代服务端校验。
+把 `reason` 改成 `late` 会被枚举挡住，多传一个 `amount` 会被拒绝。只把 `request_id` 换成空字符串呢？它仍是字符串，字段也在，而 `null` 不是这里允许的字符串类型。这份 Schema 没有写 `minLength`；业务上不能接受空键。通用 Schema 可增加 `minLength: 1` 来拒绝空字符串，但空格和伪造编号仍需服务端规则核对。要用它对账，服务端还要核对这个编号是否由受信任的调用方分配，并且绑定了这笔请求。见 [JSON Schema 验证规范的字符串与必填约束](https://json-schema.org/draft/2020-12/json-schema-validation)。
+
+[OpenAI Function Calling](https://developers.openai.com/api/docs/guides/function-calling) 的严格模式要求每个对象都设置 `additionalProperties: false`，并把声明的字段全部列入 `required`。允许空值可用包含 `null` 的类型表达，传 `null` 和省略字段是两回事。仍要核对接口支持的 Schema 子集和实际订单状态。
 
 ![工具调用依次经过输入 Schema 校验、授权、执行预算（超时、限流、幂等键）后才执行副作用；Schema 不合格直接拒绝，授权失败直接拒权；执行结果分为成功、部分成功、可重试错误和终止错误，都带结构化输出和 trace id，契约测试覆盖每一条路径](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-tool-design-contract-anim.dark.png)
-*图：Schema 失败 REJECT，授权失败 DENY；Schema 不授予权限。*
+*图：Schema 失败 REJECT，授权失败 DENY；Schema 不授予权限。若写操作回执未知，终止本次写入、不盲重试，再按权限查账，并不意味着原操作未执行。*
 
 ## Authorization 是独立硬门禁
 
@@ -36,9 +40,9 @@ Schema 提供类型、必填、枚举、范围和额外字段策略。[JSON Sche
 
 ## 副作用语义必须显式
 
-每个工具标注：read-only、idempotent、destructive、open-world，以及是否需要确认。以 [MCP 2025-06-18 Tools 规范](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)为例，该版本定义工具名、描述、inputSchema、可选 outputSchema，并区分协议错误与执行错误；它也要求服务器验证输入、实施访问控制、限流和清理输出。
+在自己的工具目录里写清是否只读、能否安全重复、是否可能破坏数据、会不会访问外部系统和何时要确认。以 [MCP 2025-06-18 Tools 规范](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)为例，该版本定义工具名、描述、inputSchema、可选 outputSchema，并区分协议错误与执行错误。它也要求服务器验证输入、实施访问控制、限流和清理输出。
 
-写工具接受 idempotency key：相同 key 与相同参数返回原结果；相同 key 参数不同则冲突。取消本地等待不等于外部操作回滚，结果要支持后续查询。
+在这个例子里，`request_id` 也是幂等键，用来识别同一笔退款的重复请求。服务端先检查权限，再按可信租户、操作类型和这个键查原请求，核对订单、原因和金额。相同请求还在执行，就返回处理中。已经完成就查原结果。同一个键换了订单，必须拒绝。模型调用 ID 用于配对消息，除非服务端另有约定，不能拿它查退款账。
 
 ## 时间、次数与资源预算
 
@@ -54,7 +58,7 @@ type ToolPolicy = {
 };
 ```
 
-超时要说明状态未知还是确定未执行。非幂等副作用在未知状态下不得盲重试；先用 request_id 查询执行状态。
+取消本地等待不会自动撤回退款。假如请求发出后连接断了，连单号也没拿到，就先把结果记为未知。在有查询权限的前提下，用事先保存的 `r7` 查账。查不到可能是请求仍在途或账单有延迟，不能换个编号再退一次。只有服务端可靠确认原请求未执行且之后不会再生效，或服务明确保证在有效期内用同一键和相同参数重复提交只生效一次，才考虑重试。比如 [Stripe API v1 的幂等约定](https://docs.stripe.com/api/idempotent_requests)有保留期限，键被清理后再用就可能产生新请求。
 
 ## 结构化输出与错误分类
 
@@ -65,11 +69,13 @@ type ToolResult<T> =
   | { status: 'error'; code: string; retryable: boolean; message: string; traceId: string };
 ```
 
-错误码给 Agent 决策，message 给用户解释。`INVALID_ARGUMENT` 可修参一次；`RATE_LIMITED` 按 retry-after；`POLICY_DENIED` 与 `NOT_FOUND` 通常不重试；`SIDE_EFFECT_STATUS_UNKNOWN` 先查状态。
+这里 `success` 的含义要跟工具的动作对齐。查询退款单成功时，`data` 里的退款状态仍可能是 `pending`。在这个例子里，只有查到同一笔退款为 `succeeded` 才能报告退款操作成功，不能据此承诺银行卡到账时间。可对照 [Stripe 退款对象的状态字段](https://docs.stripe.com/api/refunds/object)。
+
+错误码告诉程序接下来能做什么。`INVALID_ARGUMENT` 可以提示补参，`RATE_LIMITED` 按服务端指示和剩余预算决定是否等候。`POLICY_DENIED`、`NOT_FOUND` 通常不重试。结果未知时，暂时不允许重放写操作，可以用上面的 `error` 分支，填入 `code: 'SIDE_EFFECT_STATUS_UNKNOWN'` 和 `retryable: false`，让调用方先查状态。这里失败的是确认结果这一步，退款本身仍可能已经生效。
 
 不要把栈、SQL、内部 URL 或密钥返回模型。Partial 明确已完成与未完成部分，避免 Agent 把一半结果当全部成功。
 
-参数或输出校验失败时，只修复当前调用的候选参数或结果，不要把整个任务从头重跑。重试前用 `callId` 或幂等键查询已提交副作用：确定未执行才可重放，状态未知则先对账；若收件人、金额、文件或其他高风险参数发生变化，原审批立即失效并重新确认。
+再改一个条件。查账确认 `r7` 没有执行，但等待期间客服的退款权限被撤销了。即使参数没变，服务端在实际写入路径仍要检查授权和可退余额，不能只信调用方之前的检查；重新提交因撤权被拒也不证明上次没执行。若查到原操作已经完成，撤权也不会撤销那笔退款。查询本身同样需要权限。改收件人、金额等关键参数时还要重新确认。见 [OWASP 逐请求授权原则](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)。
 
 ## MCP 工具调用的运行清单
 
@@ -82,7 +88,7 @@ MCP 解决发现与调用协议，不替代工具本身的生产契约。把一�
 - **重试可证明**：只有标记为可重试且满足幂等条件的调用才自动重试，遵守总 deadline 与 `retry-after`；
 - **高风险先确认**：确认页展示实际工具、目标资源和关键参数，批准绑定参数 hash，参数变化后重新确认。
 
-工具失败时，Agent 先读取 `retryable`、状态与证据，再选择修参、退避、替代工具、降级或转人工。不能把任意错误自由文本继续塞回模型形成无限循环，也不能因为 MCP 调用返回 `isError: false` 就跳过业务结果校验。
+工具失败时，Agent 先读取 `retryable`、状态与证据，再选择修参、退避、替代工具、降级或转人工。不能把任意错误自由文本继续塞回模型形成无限循环，也不能因为 MCP 调用返回 `isError: false` 就跳过业务结果校验。若写操作的返回值不符合约定，先保留原始回执供有权限的人核对。不能让模型把残缺的回执补成「成功」，也不能从头再做一次。
 
 ## Tool Contract Test
 
@@ -103,7 +109,7 @@ MCP 解决发现与调用协议，不替代工具本身的生产契约。把一�
 | 评审与验证 | 业务及接口 owner 的确认、契约测试、Agent 场景回归 | 正常、拒绝、未知结果、重复执行和失败恢复是否被覆盖？ |
 | 发布与回退 | 工具注册版本、限定开放范围、观测指标和停用办法 | 新旧调用方是否兼容，运行中任务继续使用哪一版？ |
 
-[MCP 2025-11-25 工具规范](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)提供发现、Schema、结果及错误的协议合同，并要求服务端校验输入与访问控制；这些能力仍需业务方落实到上述准入证据。已有接口不能满足授权、幂等或结果查询时，包装成工具并没有补齐缺口，应先修接口或缩小开放能力。
+[MCP 2025-11-25 工具规范](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)提供发现、Schema、结果及错误的协议合同，并要求服务端校验输入与访问控制。这些能力仍需业务方落实到上述准入证据。已有接口不能满足授权、幂等或结果查询时，包装成工具并没有补齐缺口，应先修接口或缩小开放能力。核对实现时要看双方使用的版本。[2026-07-28 的工具规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)也要求服务端验证输入并控制访问。
 
 发布后按版本观察误选工具、参数错误、权限拒绝、未知副作用和实际任务结果，出现退化先停用或回退注册版本。回退工具代码或目录不会撤销已发生的业务变化；已提交和状态未知的操作仍按 operation ID 对账，必要时补偿。这样新增能力的验收单位是“合同被真实兑现”，而非“工具列表多了一项”。
 
@@ -161,7 +167,7 @@ MCP 解决发现与调用协议，不替代工具本身的生产契约。把一�
 - C. 当作失败处理，告诉用户付款没成功，请他重新发起
 - D. 不盲目重试，先查执行状态，写工具要支持幂等键
 
-**答案：D。** 超时要区分「状态未知」和「确定未执行」。相同幂等键加相同参数返回原结果，相同键不同参数应报冲突。
+**答案：D。** 要区分状态未知、处理中和确定未执行。同键同参数只有在服务明确保证的幂等有效期内才可安全重放；处理中先等待或查账，已完成查原结果，同键不同参数应冲突。查询及再次写入都须经过对应授权。
 
 ## 出现于（热度来源）
 
