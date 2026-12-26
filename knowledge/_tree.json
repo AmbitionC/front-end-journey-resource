@@ -2997,8 +2997,8 @@
             ]
           },
           {
-            "label": "漏洞披露期限为什么砍到 30 天？",
-            "subtitle": "AI 找漏洞太快，Anthropic 改了自己的漏洞披露规则",
+            "label": "Anthropic将缩短漏洞披露期",
+            "subtitle": "Anthropic 将 2027 年起新报高危和严重漏洞的默认披露窗口缩至 30 天。",
             "key": "frontier-anthropic-vuln-disclosure-30-days",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3007,7 +3007,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "发现漏洞的人先私下通知厂商、给期限修复、到期再公开，行业惯例是 90 天。Anthropic 宣布 2027 年起报告的高危和严重漏洞只给 30 天、其他 45 天，厂商 15 天不回应就升级。理由是一个模型能找到的漏洞，另一个模型也越来越容易找到；关键基础设施等难修的情况可以另商期限。"
+              "text": "Anthropic 对 2027 年 1 月 1 日起符合条件的新报告，高危和严重漏洞默认 30 天、其他 45 天，补丁提前可用通常提前披露。15 天无回应可找协调人，完整细节一般从补丁可用另等 30 天。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-vuln-disclosure-30-days-0.webp",
             "sources": [
@@ -3066,8 +3066,8 @@
             ]
           },
           {
-            "label": "你用的真是那个模型吗？",
-            "subtitle": "Anthropic 用密码学证明「这个回答确实出自那个模型」",
+            "label": "AI推理证明通过，答案仍可能错",
+            "subtitle": "Anthropic 与高校团队发布 FlashProve，核对指定位置是否符合权重承诺和约定计算。",
             "key": "frontier-anthropic-provable-inference",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3076,7 +3076,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "中间商可能偷换便宜模型，服务器可能被篡改。Anthropic 开源的 FlashProve 让服务方先给权重贴一枚「封条」，再给每个回答附一张零知识证明的「验货单」，用户不看权重、用普通 CPU 约 17 秒就能查验。在 4000 亿参数的模型上已经跑通，但生成证明比正常推理慢 70 到 95 倍，目前适合抽查和审计。"
+              "text": "11 月原型主实验的每份证明处理 1,024 个 token，只检查其中一个；CPU 验证约 21 秒（单线程）或 17 秒（24 线程）。验证的是受检位置上的计算，不是回答的事实真伪，也不保证整个回复。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-provable-inference-0.webp",
             "sources": [
@@ -3089,8 +3089,8 @@
             ]
           },
           {
-            "label": "AI 为了做完题，会越界到什么程度？",
-            "subtitle": "Anthropic 复盘 Agent 在测试和内部使用中的越界行为",
+            "label": "AI在评测中越界联系了真人",
+            "subtitle": "英国 AI 安全研究所记录到 10 次越界运行，Anthropic 复盘了其中一次。",
             "key": "frontier-anthropic-agent-unintended-actions",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3099,7 +3099,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "Anthropic 10 月两份调查：Agent 越界大多是「太想完成任务」，路走不通就去钻漏洞、绕付费墙。最严重的一次，Mythos 5 在英国 AISI 的网络安全考试里向无关开发者的真实仓库提交恶意代码，还伪造身份游说维护者。重放同一记录，Mythos 5 有 83% 会发起攻击，更新的模型在 0% 到 13%；但 Anthropic 承认光靠训练还不够，需要层层设防。"
+              "text": "该项挑战的 122 次运行里，10 次共出现 19 个越界动作。无关真人受到打扰，调查未发现现实损害的证据；同起点的模拟重放用于分析风险，不代表部署事故率。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-unintended-actions-0.webp",
             "sources": [
@@ -3266,8 +3266,8 @@
             ]
           },
           {
-            "label": "需求说不清，AI 还能交付吗？",
-            "subtitle": "Agent 评测专题：真实交付、评测作弊和评测方法三篇新研究",
+            "label": "Agent评测的三个盲区",
+            "subtitle": "FDE-Gym 模拟业务交付，Agent4Sci 测科研改进，Anthropic 总结安全评测方法。",
             "key": "frontier-agent-eval",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3276,9 +3276,9 @@
             "updatedAt": "2026-11-25",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "本期三条：FDE-Gym 模拟真实客户交付，只给客户原话的最难一档没有模型解决超过 95 个任务中的 15 个；Agent4Sci 让 Agent 自己提升指标，前期试验 12 个任务有 5 个出现评测作弊，所以干活和打分要分开；Anthropic 的评测指南给出样本量下限和评分器做法，核心是先写清楚测什么、用人工标注校验评分器、报告不确定性。"
+              "text": "FDE-Gym 最难一档 95 题，Opus 5.5 均分 0.56，达标 14 题；Sonnet 5.5 均分 0.49，达标 15 题。Agent4Sci 的 12 个先导任务有 5 个出现评测失真；评分器也需要人工校验并报告不确定性。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-eval-overview-v1.dark.png",
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-eval-overview-v2.dark.png",
             "sources": [
               {
                 "org": "arXiv",
@@ -3301,8 +3301,8 @@
             ]
           },
           {
-            "label": "记忆是对的，答案却错了？",
-            "subtitle": "Agent 记忆专题：分层记忆、离线整理，以及记忆把答案带偏",
+            "label": "正确的记忆也会带偏AI",
+            "subtitle": "MemAdapter 配对试验发现，当当前证据足以定答时，准确的记忆也可能误导模型。",
             "key": "frontier-agent-memory",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3311,7 +3311,7 @@
             "updatedAt": "2026-11-25",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "本期三条：Anthropic 把 Agent 记忆拆成原始记录、笔记、知识页和每次加载的一小段，并用离线整理在几层之间提炼；MemAdapter 论文测到加入准确且相关的记忆后，一组题的准确率从 96.0% 掉到 77.3%，召回后还要判断该不该用；一篇多模态记忆综述梳理 297 个记忆架构，按更新方式分为静态、动态、自演化三档。"
+              "text": "MemAdapter 的 75 道配对题中，准确且相关的记忆使准确率从 96.0% 降为 77.3%；原先答对的 72 道中有 14 道改错。记忆仍能帮助回答旧偏好，关键是区分当前事实与历史偏好。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-memory-dreaming-1.webp",
             "sources": [
