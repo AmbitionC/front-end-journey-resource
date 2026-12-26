@@ -1,15 +1,13 @@
-![死锁的等待环与应对。两个线程两把锁：T1 持有 L1、等待 L2；T2 持有 L2、等待 L1，形成一个等待环，谁也走不下去。死锁需要四个必要条件同时成立：互斥、持有并等待、不可剥夺、循环等待，破坏任意一个就不会死锁。三种应对思路：预防，比如规定全局加锁顺序（都先拿编号小的锁），破坏循环等待；避免，分配前检查系统是否仍处于安全状态，如银行家算法；检测与恢复，找出等待环后回滚或终止其中一个，数据库就是检测到死锁后回滚一个事务。工程上最常用的是固定加锁顺序、tryLock 加超时失败后释放已持有的锁、缩小锁的范围](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deadlock-wait-for-cycle-prevention-v2.dark.png)
-*图：两个线程各持一把锁、又等对方那把，就形成等待环；四个必要条件破坏任意一个即可，工程上最常用的是固定加锁顺序。*
-
----
+两个线程都在等锁，能断定死锁吗？先查它们**各自在等谁**。如果两个线程都在等同一个忙碌的持锁者，持锁者做完就能让路。如果它们各拿着对方必需的锁，又都要等到拿齐才能释放，事情就不同了。
 
 ## 死锁是如何产生的?如何预防和避免?
 
-想象这样一个场景:你和同事都要打印一份装订好的文件,需要同时用到「打印机」和「装订机」两台设备。你先抢到了打印机,正准备去拿装订机;而同事恰好先抢到了装订机,正准备来拿打印机。于是你攥着打印机等装订机,他攥着装订机等打印机,谁都不肯先松手——两个人就这样僵在原地,永远等下去。
+两份文件都要先打印再装订。办公室只有一台打印机和一台装订机，规定开工前要占齐两台设备。你占了打印机，同事占了装订机。谁也不先归还手上的设备，谁也开不了工。这就是资源死锁。进程可以还活着，陷入这个环的任务却无法自行推进。
 
-这就是**死锁(Deadlock)**:一组进程(或线程)各自持有一部分资源,又在等待对方手里的资源,结果谁都无法推进,系统陷入永久阻塞。死锁不是程序崩溃,反而更隐蔽——进程都「活着」,只是再也不干活了。
+把你和同事换成线程 T1、T2，把两台设备换成独占锁 L1、L2。先从 T1 出发，沿着“想拿哪把锁、这把锁在谁手里”走一圈。
 
-在并发编程里,死锁是最经典也最折磨人的 bug 之一。它往往在测试环境跑得好好的,一上线遇到高并发就偶发卡死,且难以复现。理解它的成因和应对手段,是每个工程师的基本功。
+![死锁的等待环与应对。两个线程两把锁：T1 持有 L1、等待 L2；T2 持有 L2、等待 L1，形成一个等待环，谁也走不下去。死锁需要四个必要条件同时成立：互斥、持有并等待、不可剥夺、循环等待，破坏任意一个就不会死锁。三种应对思路：预防，比如规定全局加锁顺序（都先拿编号小的锁），破坏循环等待；避免，分配前检查系统是否仍处于安全状态，如银行家算法；检测与恢复，找出等待环后回滚或终止其中一个，数据库就是检测到死锁后回滚一个事务。工程上最常用的是固定加锁顺序、tryLock 加超时失败后释放已持有的锁、缩小锁的范围](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deadlock-wait-for-cycle-prevention-v2.dark.png)
+*图：T1 等 L2，持有 L2 的 T2 又在等 T1 手中的 L1。若 T2 只需 L2 就能做完并释放，等待链就停在 T2，T1 只是暂时被挡住。*
 
 ## 一、死锁产生的四个必要条件
 
@@ -22,9 +20,9 @@
 | **不可剥夺(No Preemption)** | 资源只能由持有者主动释放,不能被强行抢走 | 不能强行从同事手里夺走装订机 |
 | **循环等待(Circular Wait)** | 存在一个进程等待环:P1 等 P2 的资源,P2 等 P1 的资源,首尾相接 | 你等他、他等你,形成闭环 |
 
-为什么强调「同时满足」?因为前三个条件描述的是「资源能被独占且不肯放手」的客观属性,第四个条件描述的是「等待关系恰好构成了一个环」。只有当独占的资源恰好被环形地互相等待时,系统才真正死锁。
+两个人都想用两台设备，真正决定结果的是他们此刻已经占了什么、下一步还必须等什么。只看到“打印机忙”时，还缺少持有者下一步要做什么这条信息。
 
-我们可以用资源分配图直观表示「循环等待」。下图中,实线箭头表示「资源已分配给进程」,虚线箭头表示「进程在请求资源」:
+回到两台设备。下图按**方向和标签**读，进程指向设备表示“请求”，设备指向进程表示“已分配”。
 
 ```mermaid
 graph LR
@@ -34,7 +32,7 @@ graph LR
   R1 -->|已分配| P1
 ```
 
-可以看到 `P1 → R2 → P2 → R1 → P1` 构成了一个闭环。**当资源分配图中出现环,且环上每种资源只有一个实例时,死锁就一定发生了。**(如果资源有多个实例,有环只是死锁的「可能」而非「必然」。)
+沿着 `P1 → R2 → P2 → R1 → P1` 走，最后又回到了 P1。在这里，每类设备仅一台，请求必须满足，持有者不会超时退出，也没有外力回收资源，环足以判定死锁。**若增加一台空闲、能替代原机的装订机呢？** P1 就能取得它，做完后归还打印机，P2 也能继续。多实例时，要再查可用数量和剩余需求。[资源分配图中的环与实例数](https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html)
 
 ## 二、应对死锁的三种思路
 
@@ -53,7 +51,7 @@ graph LR
 
 ### 2. 避免(Avoidance):银行家算法的思想
 
-预防太「一刀切」,会牺牲并发度。避免则更聪明:**允许四个条件存在,但在每次分配资源前先做一次「安全性检查」,只有当分配后系统仍处于「安全状态」时才放行,否则让请求方等待。**
+预防可以事先规定锁序。避免则在每次分配前做**安全性检查**，试算分配后是否还有一条让所有进程都能完成的路径。存在这样的路径才放行，否则让请求方等待。
 
 这就是 Dijkstra 提出的**银行家算法(Banker's Algorithm)**。把操作系统想象成银行家,进程是要贷款的客户:
 
@@ -61,7 +59,7 @@ graph LR
 - 每次客户申请放款前,银行家假设放款后,检查是否还存在一种放款次序,能让**所有客户**最终都拿到所需资金并归还(即系统是否「安全」);
 - 只要存在这样一个「安全序列」,就放款;否则拒绝,让客户等待。
 
-**安全状态**的定义是:存在一个进程执行序列 `P1, P2, ..., Pn`,使得每个 `Pi` 所需的剩余资源都能由「系统当前可用资源 + 排在它前面的进程释放的资源」满足。处于安全状态就一定不会死锁;处于不安全状态则**有可能**(并非必然)死锁。
+**安全状态**的定义是:存在一个进程执行序列 `P1, P2, ..., Pn`,使得每个 `Pi` 所需的剩余资源都能由「系统当前可用资源 + 排在它前面的进程释放的资源」满足。只要最大需求可信、进程完成后归还资源，并持续按安全性检查分配，系统就能避开死锁。不安全状态表示无法保证所有进程都能完成，**不代表已经死锁**。
 
 银行家算法要求预先知道各进程的最大资源需求，真实系统中未必能够准确给出；安全性检查开销还随进程数、资源种类及实现变化。可以借鉴分配前检查可完成性的思路，但普通限流或配额控制不因此自动等于银行家算法，也不能据此证明无死锁。
 
@@ -77,25 +75,36 @@ graph LR
 
 ## 三、工程实战:写并发代码时如何避开死锁
 
-理论之外,真正落到代码里,有几条久经考验的实践原则。
+先看两次线程观测。同样是 T2 在等 L1，差别在 T1。以下是用 Java 17 的两把 `ReentrantLock` 做的本机实验，表里只列两把业务锁。
+
+| 锁序 | T1 | T2 | 谁等谁 |
+|---|---|---|---|
+| 反向 | 持 L1，等 L2 | 持 L2，等 L1 | T1 → T2 → T1 |
+| 都先拿 L1 | 持 L1，L2 空闲 | 未持锁，等 L1 | T2 → T1 |
+
+第一轮用 `CountDownLatch` 等双方各拿到第一把锁，再让它们用 `lockInterruptibly()` 申请第二把。[`ThreadMXBean.findDeadlockedThreads()`](https://docs.oracle.com/en/java/javase/17/docs/api/java.management/java/lang/management/ThreadMXBean.html#findDeadlockedThreads()) 查到了两个线程，线程信息也显示对方正是锁的持有者。这个方法能检查对象监视器和可记录持有者的同步器形成的死锁，不会自动解锁。
+
+实验最后从外部中断 T2。它正在可中断地等 L1，收到中断后退出等待，在 `finally` 中释放 L2，让 T1 完成。若把等锁改成 `ReentrantLock.lock()` 或进入 `synchronized`，单靠 `interrupt()` 就不能这样解环。
+
+第二轮让 T1 拿到 L1 后暂停，T2 也申请 L1。此时工具没有报告环。放行 T1 后，它拿到空闲的 L2，完成并释放两把锁，T2 随后也完成了。**这里不能再等两个线程各拿到第一把锁**，因为第一把已经是同一把。排查时要对照锁对象和持有者，不能只数有几个线程在等待。
 
 ### 1. 统一加锁顺序(破坏循环等待)
 
-一类常见应用层死锁来自不同线程以不同顺序获取同一组锁。可为这组锁约定全局一致的获取次序，所有相关路径共同遵守；它解决这组锁的循环获取问题，不能覆盖系统中其他等待依赖。
+例如两笔转账方向相反，一笔从账户 7 到 12，另一笔从 12 到 7。按转出方优先加锁，只有在各自拿到第一把、又相互等待时才形成上面的环。若其中一笔先做完，反向加锁的缺陷就可能躲过测试。
+
+约定每个账户只有一个共享对象，不同账户的 ID 唯一且不变。两笔都先锁 7，再锁 12。**排序只改变拿锁顺序，扣款和入账仍按原方向。** 下面两个 Java 方法对照锁序，省略账户类和业务校验。
 
 ```java
-// 反例:转账时按账户参数顺序加锁,A->B 和 B->A 并发就会死锁
-void transfer(Account from, Account to, int amount) {
+void transferByArgument(Account from, Account to, int amount) {
     synchronized (from) {
-        synchronized (to) {           // 线程1: lock(A) 等 lock(B)
-            from.debit(amount);       // 线程2: lock(B) 等 lock(A)  -> 死锁
+        synchronized (to) {
+            from.debit(amount);
             to.credit(amount);
         }
     }
 }
 
-// 正解:按账户 id 大小决定加锁顺序,任何线程顺序都一致,环无法形成
-void transfer(Account from, Account to, int amount) {
+void transferInOrder(Account from, Account to, int amount) {
     Account first  = from.id < to.id ? from : to;
     Account second = from.id < to.id ? to   : from;
     synchronized (first) {
@@ -107,17 +116,17 @@ void transfer(Account from, Account to, int amount) {
 }
 ```
 
+若两个不同对象的排序值相同，交换实参后 `<` 都会走右支，拿锁顺序就可能重新颠倒。要用能稳定区分锁的全序，所有接触这组锁的路径都要遵守。这样每次嵌套申请都只能走向更大的编号，无法再绕回起点。其他锁、线程池和任务依赖仍需另查。
+
 ### 2. tryLock / 超时:失败后释放已持资源
 
-[POSIX `pthread_mutex_lock()`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html) 规定不同 mutex 类型的阻塞、递归和错误行为；`EDEADLK` 只在相应条件下报告，不能把它当作通用死锁检测器。
+再看同一次失败能说明什么。在线程 T2 持有普通互斥锁 L2 时，T1 持着 L1 调用 [`pthread_mutex_trylock`](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread_mutex_trylock.3.html) 尝试获取 L2。本机返回 `EBUSY`，只说明这次没拿到。T1 没有阻塞在 L2 上，也没有资格解开 L2。它释放 L1 后，另一线程就可以拿到 L1。[POSIX 互斥锁规则](https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html)还区分锁类型和错误码，不能指望 `EDEADLK` 检出所有环。
 
-
-拿不到第二把锁时，释放已经持有的第一把锁，再有限次退避重试，可以避免持续持有资源等待另一资源。主动释放不等于其他线程强行剥夺锁，单独设置超时也不能证明所有等待环都被消除。[Java 21 ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)提供限时获取能力，但整体进展仍由调用方协议保证。
+[Java 21 ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) 的 `tryLock()` 立即返回，带等待时间的重载可以超时或被中断。下面是另一套加锁方案，所有路径都用同一个账户的 `lock` 字段。它与上文的对象监视器是不同的锁，不能混用来保护同一份余额。
 
 ```java
 boolean transfer(Account from, Account to, int amount) throws InterruptedException {
-    long deadline = System.currentTimeMillis() + 1000;
-    while (System.currentTimeMillis() < deadline) {
+    for (int attempt = 1; attempt <= 3; attempt++) {
         if (from.lock.tryLock(50, TimeUnit.MILLISECONDS)) {
             try {
                 if (to.lock.tryLock(50, TimeUnit.MILLISECONDS)) {
@@ -127,30 +136,32 @@ boolean transfer(Account from, Account to, int amount) throws InterruptedExcepti
                         return true;
                     } finally { to.lock.unlock(); }
                 }
-            } finally { from.lock.unlock(); } // 拿不到第二把锁就释放第一把
+            } finally { from.lock.unlock(); }
         }
-        Thread.sleep(ThreadLocalRandom.current().nextInt(10)); // 随机退避,避免活锁
+        if (attempt < 3) Thread.sleep(ThreadLocalRandom.current().nextInt(1, 11));
     }
     return false;
 }
 ```
 
-注意退避要加随机抖动,否则两个线程同步重试、同步失败、再同步重试,会陷入**活锁(Livelock)**——它们一直在动,却始终无法推进。
+**拿到第一把，第二把超时，会执行哪一次释放？** 只会执行外层的 `from.lock.unlock()`。第一把也没拿到时，两处 `unlock` 都不会执行。等待第二把时被中断，外层 `finally` 仍会释放第一把，然后把异常交给调用者。持锁线程自己退出并释放，其他线程并没有夺走它的锁。
+
+50 毫秒是单次申请一把锁的等待参数，整笔转账可能花更久。三轮都没拿齐就返回 `false`，由调用者处理失败。两个线程若总是同时让步、同时重试，就可能忙个不停却谁也做不完，这叫活锁。释放之后再随机退避可以减少这种碰撞，无法保证某一方必然成功。示例只讨论锁，扣款后入账抛错还需另做事务回滚，解锁不会撤销扣款。
 
 ### 3. 减小锁粒度、缩短持锁时间
 
-锁的范围越大、持有越久,冲突越多、死锁风险越高。常见手段:
+持锁时间越长，其他线程通常要等得越久。把一把大锁拆成多把小锁能减少不相关的等待，却也可能引入新的拿锁顺序。拆锁前先检查哪些操作必须一起完成。
 
 - **缩小临界区**:只把真正需要互斥的代码放进锁内,I/O、网络调用、日志等耗时操作移到锁外。
 - **细分锁**:用分段锁 / 分桶锁(如 `ConcurrentHashMap` 的思想)替代一把全局大锁,让不相关的操作并行。
 - **减少共享写入**：可评估不可变数据、消息传递或具有明确进展保证的并发结构；使用CAS或消息队列并不自动证明整个算法无锁、无等待或没有死锁。
 - **检查所有等待依赖**：减少嵌套加锁有帮助，但任务互相等待结果、线程池耗尽后等待同池任务、事务锁等也可能形成等待环，不能只搜索嵌套锁语句。
 
-> 在 AI Agent 工程里,这类问题也很常见。当多个 Agent 或多个工具调用并发访问共享状态(会话内存、向量库写入、限流配额),又或者编排器里 A 任务等 B 任务的产物、B 又回头等 A 的资源时,就会出现「逻辑层死锁」。应对思路与操作系统完全一致:给资源定义统一的获取顺序,对外部调用一律设置超时与重试,把共享状态的临界区压到最小。
+> 两个 Agent 若互等对方先产出结果，也可能卡住。画出任务依赖，检查谁能先完成、超时后谁负责取消和清理。外部调用可能已经生效，重试前要核对结果或确保操作可安全重放。
 
 ## 四、与数据库死锁的联系
 
-数据库里的死锁,本质和操作系统一模一样——只不过「资源」变成了**行锁、表锁、间隙锁**,「进程」变成了**事务**。
+数据库中也能画出等待环，等待者变成了事务，它们争用的资源可能是行锁、表锁或特定引擎的间隙锁。下面假设两个独立事务都已开始，分别先执行自己的第一条更新且保持未提交，再执行各自的第二条。两行都存在，按主键定位，忽略其他锁。
 
 ```sql
 -- 事务 T1
@@ -169,13 +180,13 @@ UPDATE account SET balance = balance + 50 WHERE id = 1;   -- 等待 id=1 的行�
 - **固定更新顺序**:多行更新时按主键升序操作(等价于统一加锁顺序);
 - **缩短事务**:事务越短,持锁时间越短,冲突窗口越小;
 - **按数据库与隔离级别分析锁范围**：索引、执行计划和范围条件会影响加锁；改变隔离级别也改变一致性语义，不能笼统称为“把表锁退化为行锁”；
-- **一次锁定 + 重试**:必要时用 `SELECT ... FOR UPDATE` 一次性按序锁好所需行,并对死锁异常做重试。
+- **提前锁定**。必要时在事务中用 `SELECT ... FOR UPDATE` 按一致的顺序锁定目标行，结合具体引擎与执行计划核实实际加锁顺序。遇到死锁回滚后，按业务边界重试整个事务。
 
 ## 小结
 
-死锁的核心是一句话:**一组进程因互相等待对方持有的、不可剥夺的独占资源而永久阻塞。** 它需要互斥、持有并等待、不可剥夺、循环等待四个条件同时成立。
+排查死锁时，从一个等待者出发，沿着“等哪把锁、谁持有、持有者又在等谁”追下去。独占、不可剥夺、持有并等待且形成无法自行解除的环，才是这里的死锁。
 
-应对策略有三层:**预防**(从设计上破坏某个条件,统一加锁顺序最实用)、**避免**(以银行家算法的思想做分配前的安全性评估)、**检测与恢复**(允许发生,事后找环并回滚)。落到工程里,记住三板斧足以应对大多数场景——**统一加锁顺序、tryLock 加超时、减小锁粒度**。而无论是操作系统、数据库,还是多 Agent 编排系统,这套规律都是通用的:需要把资源、获取顺序、等待依赖和失败恢复落实到实际代码与测试，才能评估哪些等待环已被阻断。
+统一锁序用于预防，分配前检查安全性用于避免，发生后还可以检测并恢复。缩小锁范围能减少冲突。采用超时方案时，还得说清谁释放、何时停止重试、失败由谁处理。
 
 ## 练一练
 
@@ -226,3 +237,7 @@ UPDATE account SET balance = balance + 50 WHERE id = 1;   -- 等待 id=1 的行�
 - [PostgreSQL explicit locking: Deadlocks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS)
 - [Java 21 ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
 - [POSIX pthread_mutex_lock](https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html)
+- [Java 17：ThreadMXBean 的死锁检测范围](https://docs.oracle.com/en/java/javase/17/docs/api/java.management/java/lang/management/ThreadMXBean.html#findDeadlockedThreads())
+- [Apple：pthread_mutex_trylock 的返回值](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread_mutex_trylock.3.html)
+- [Oracle：统一锁序与条件加锁](https://docs.oracle.com/cd/E19455-01/806-5257/sync-ex-3/index.html)
+- [UIC 操作系统课程：资源分配图、安全状态与死锁](https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html)
