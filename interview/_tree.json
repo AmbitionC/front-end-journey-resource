@@ -4911,6 +4911,23 @@
             "isLeaf": true,
             "contentFormat": "short-qa-v2",
             "updatedAt": "2026-12-24"
+          },
+          {
+            "label": "美团 AI 应用开发一二面：索引、AQS 与注册唯一性",
+            "key": "meituan-base-4",
+            "filePath": "meituan/base",
+            "department": "其他",
+            "roleCategory": "Agent 与后端工程",
+            "role": "AI 应用开发实习",
+            "tags": [
+              "MySQL",
+              "AQS",
+              "MQ",
+              "AI Coding"
+            ],
+            "isLeaf": true,
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-26"
           }
         ]
       },
