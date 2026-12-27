@@ -1,6 +1,6 @@
-「讲一下 Transformer 的结构」几乎是大模型岗的开场题，站内 11 场面经问到过，追问常落在：为什么除以 \(\sqrt{d_k}\)、为什么训练能并行而生成不能、GQA 省的是什么。
+把「我｜爱｜猫」看作三个已经切好的 Token。训练时，模型一次就能读入这三个 Token，却要用「爱」所在位置的输出预测「猫」。答案明明在同一段输入里，怎样让这个位置看不到它？
 
-> **30 秒答法**：Transformer 是一摞结构相同的层，每层两步：Self-Attention 让每个位置按相关度去读其他位置的信息，FFN 再对每个位置单独做非线性变换；两步外面都套残差和归一化，这样才能稳定堆几十层。GPT、Llama 这类生成模型只用 Decoder，靠因果掩码只看左边；Llama 等现代开源模型多用 RoPE 给 Q、K 加位置信息，用 GQA 让多个头共享 K、V 来省显存。训练时整段序列已知，多个位置可以并行算；生成时下一个 Token 还不知道，只能逐个生成，所以推理要靠 KV Cache 省掉重复计算。
+> **30 秒答法**：以 GPT、Llama 这类自回归模型为例，每层用因果自注意力（Self-Attention）读取当前位置和前文，再用前馈网络（FFN）分别变换每个位置的表示，两个子层都配有残差连接和归一化。训练时输入已知，各位置可以并行算。生成时也能并行处理已知的提示词，但要等下一个 Token 选定，才能把它当作新的输入。
 
 Transformer 可以先理解为一种“让序列中的每个位置按需读取其他位置，再逐层改写自身表示”的神经网络架构。它没有依赖 RNN 那样逐步传递隐藏状态，而是把位置间的信息交换交给 Attention，把每个位置内部的非线性变换交给 FFN，并用残差连接把许多层稳定地堆叠起来。
 
@@ -12,7 +12,7 @@ Transformer 可以先理解为一种“让序列中的每个位置按需读取�
 
 Transformer 出现前，RNN/LSTM 是处理文本等序列的主流方案。它们按时间步递归更新隐藏状态：第 \(t\) 步依赖第 \(t-1\) 步，因此难以在序列维度充分并行；较远位置的信息还需要经过多次状态传递，优化长距离依赖更困难。
 
-2017 年的论文 [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 提出了完全基于 Attention 的 Encoder-Decoder 架构。Self-Attention 让任意两个位置可以在一层内直接建立联系，训练时也能同时处理整段序列中的多个位置。需要注意：Transformer 缓解了递归结构的顺序瓶颈，但没有“彻底解决”所有长距离依赖问题；标准 Attention 的计算与显存成本会随序列长度快速增长。
+2017 年的论文 [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 提出了完全基于 Attention 的 Encoder-Decoder 架构。在没有遮挡的 Encoder 自注意力里，任意两个位置可以在一层内直接建立联系，训练时也能同时处理整段序列中的多个位置。需要注意：Transformer 缓解了递归结构的顺序瓶颈，但没有“彻底解决”所有长距离依赖问题；标准 Attention 的计算与显存成本会随序列长度快速增长。
 
 ## Transformer 不是只有 Decoder-only
 
@@ -59,7 +59,7 @@ $$
 
 ### Q、K、V 到底是什么
 
-对输入矩阵 \(X\)，模型通过三组可训练投影得到：
+先看一个头，暂时略去批次维。输入矩阵 \(X\) 的每一行对应一个 Token。对 \(n\) 个位置做三组可训练的线性投影，得到 \(n\times d_k\) 的 Q 和 K，以及 \(n\times d_v\) 的 V。这里 \(d_k\) 是每个查询和键的维度，\(d_v\) 是每个值的维度。
 
 $$
 Q=XW^Q,\qquad K=XW^K,\qquad V=XW^V
@@ -73,13 +73,13 @@ $$
 | K（Key） | 表示每个位置可以如何被匹配 | 索引 |
 | V（Value） | 匹配后真正被聚合的信息 | 内容 |
 
-Q 和 K 的点积衡量位置间的匹配程度；Softmax 把得分变成权重；再用权重对 V 求加权和。加入掩码后的缩放点积 Attention 为：
+\(QK^\top\) 的形状是 \(n\times n\)。第 \(i\) 行第 \(j\) 列是位置 \(i\) 的查询和位置 \(j\) 的键的点积。先缩放分数，再加掩码 \(M\)，逐行做 Softmax 得到权重。权重乘 V 后，每行得到一个 \(d_v\) 维向量。
 
 $$
 \operatorname{Attention}(Q,K,V)
 =
 \operatorname{softmax}\left(
-\frac{QK^\top + M}{\sqrt{d_k}}
+\frac{QK^\top}{\sqrt{d_k}} + M
 \right)V
 $$
 
@@ -99,15 +99,15 @@ M_{ij}=
 \end{cases}
 $$
 
-Softmax 后，上三角被屏蔽位置的权重变为 0。这样，即使训练时整段文本一次送入模型，每个位置也无法看到未来 Token。
+回到「我｜爱｜猫」。第二行可以读「我」和「爱」，第三列的分数要变成负无穷，Softmax 后该列权重才是 0。直接把分数改成 0 仍会分到权重，因为 \(e^0=1\)。图中严格上三角的格子都是未来位置。看第二行，只有前两个 V 参与求和。
 
-![Token 向量投影为 Q、K、V；Q 与 K 打分后经过因果掩码和 Softmax 得到下三角注意力权重，再对 V 加权求和得到每个位置的新表示](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/transformer-arch-causal-attention-anim.dark.png)
+![Token 向量投影为 Q、K、V；Q 与 K 打分后经过因果掩码和 Softmax 得到下三角注意力权重，再对 V 加权求和得到每个位置的新表示](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/transformer-arch-causal-attention-anim-v2.dark.png)
 
-*图：V 不参与 QK 相似度计算，而是在注意力权重确定后被加权聚合。*
+*图：注意分数和权重的区别。掩码把未来位置的分数设为负无穷，归一化后的权重是 0。图中第二行的权重约为 0.4 和 0.6，V 在这一步才参与加权。*
 
 ### 一个最小的 PyTorch 对照
 
-PyTorch 提供了官方的 scaled dot-product attention 实现。下面的形状约定为 \((B,H,L,D)\)：批次、头数、序列长度、每头维度。
+PyTorch 提供了官方的 scaled dot-product attention 实现。下面的形状约定为 \((B,H,L,D)\)：批次、头数、序列长度、每头维度。在安装了 PyTorch 的 Python 环境里运行（接口按 2.16 文档），断言全部成立时没有输出。先检查输出形状。再换一组比图中更容易手算的分数，让它们全为 0，看看「爱」能读到哪些值。
 
 ~~~python
 import torch
@@ -127,13 +127,23 @@ output = F.scaled_dot_product_attention(
 )
 
 assert output.shape == (B, H, L, D)
+
+q0 = torch.zeros(1, 1, 3, 1)  # 单头、三个位置，每个位置一个数
+k0 = torch.zeros_like(q0)
+v0 = torch.tensor([2., 4., 12.]).reshape_as(q0)
+masked = F.scaled_dot_product_attention(q0, k0, v0, is_causal=True)
+full = F.scaled_dot_product_attention(q0, k0, v0, is_causal=False)
+torch.testing.assert_close(masked.flatten(), torch.tensor([2., 3., 6.]))
+torch.testing.assert_close(full.flatten(), torch.tensor([6., 6., 6.]))
 ~~~
 
-在实际训练中，框架可能根据硬件和输入条件选择普通实现、内存高效实现或 FlashAttention 类内核；数学结果仍然对应同一个 Attention 定义。可参考 [PyTorch scaled_dot_product_attention 文档](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)。
+两次输出形状一样。加掩码时，第二行只读前两项，得到 `(2 + 4) / 2 = 3`。去掉掩码，第三项也参与，结果变成 `(2 + 4 + 12) / 3 = 6`。把末项 12 改成 24 再算，第二行有掩码时仍为 3，无遮挡时变为 10。此时两条断言的预期数组也要分别改为 `[2., 3., 10.]` 和 `[10., 10., 10.]`。
+
+在实际训练中，框架可能根据硬件和输入条件选择普通实现、内存高效实现或 FlashAttention 类内核；它们计算同一数学定义，浮点舍入可能不同。可参考 [PyTorch scaled_dot_product_attention 文档](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)。
 
 ## Multi-Head、MQA 与 GQA
 
-单个 Attention 头只在一个投影子空间中计算关系。Multi-Head Attention（MHA）把模型维度拆成多个头，各头独立计算 Attention，再拼接并投影：
+单个 Attention 头只在一个投影子空间中计算关系。Multi-Head Attention（MHA）用不同的投影得到各头的 Q、K、V，各头独立计算 Attention，再拼接并投影：
 
 $$
 \operatorname{MultiHead}(Q,K,V)
@@ -143,17 +153,19 @@ $$
 
 “不同头一定分别学习语法、指代、实体”只能作为直觉，不能当成固定分工。头的行为是训练中涌现的，而且可能存在冗余。
 
-自回归推理需要缓存历史 Token 的 K、V。为了减小 KV Cache 和内存带宽压力，工程上还常见：
+自回归推理可以每次重新算整个前缀，也可以把每层已经算过的 K、V 存起来复用，这块存储叫 KV Cache。固定层数、序列长度、Query 头数、每头维度和存储精度，只改变 K/V 头数，就能看出三种设计的差别。
 
-- **MHA**：每个 Query 头都有独立的 K/V 头，表达能力强，但缓存最大。
+- **MHA**：每个 Query 头都有独立的 K/V 头，这三种配置中需要存的 K/V 最多。
 - **MQA**：所有 Query 头共享一组 K/V，缓存更小，但可能影响质量。
 - **GQA**：若干 Query 头共享一组 K/V，在质量和推理效率之间折中。
 
-[GQA 论文](https://arxiv.org/abs/2305.13245) 报告了 GQA 在接近 MHA 质量的同时获得接近 MQA 的推理速度；具体收益仍取决于模型、硬件、批大小和实现。
+例如 8 个 Query 头，MHA 存 8 组 K/V，若 GQA 每 4 个 Query 头共用一组，就存 2 组，MQA 只存 1 组。这里比较的是缓存中的元素数，不能把 8∶2∶1 当成整机显存比或加速比。
+
+[GQA 论文](https://arxiv.org/abs/2305.13245) 报告，在作者用多头检查点继续训练的实验中，GQA 的质量接近 MHA，推理速度接近 MQA。具体收益仍取决于模型、硬件、批大小和实现。
 
 ## 位置信息：RoPE 为什么放在 Q、K 上
 
-如果没有位置机制，Self-Attention 本身无法仅凭输入顺序区分“猫追狗”和“狗追猫”。原始 Transformer 将正弦位置编码加到输入表示上。许多现代 Decoder-only 模型则使用 RoPE（Rotary Position Embedding）。
+先看没有位置编码、也没有因果掩码的全连接自注意力。固定同一个查询，把「猫」和「狗」对应的两行 K、V 成对交换，权重会跟着换位，加权和却不变。因果掩码会改变各位置可见的前缀，[没有显式位置编码的因果模型也可能学到顺序信息](https://arxiv.org/abs/2203.16634)。原始 Transformer 将正弦位置编码加到输入表示上。许多现代 Decoder-only 模型则使用 RoPE（Rotary Position Embedding）。
 
 RoPE 不是简单地给 Token Embedding 再加一个位置向量。它根据位置对 Attention 中的 Q、K 做旋转，使点积能够表达相对位置信息。[RoFormer 论文](https://arxiv.org/abs/2104.09864) 给出了其形式与性质。
 
@@ -247,23 +259,32 @@ BatchNorm 则按通道汇总批次等维度的统计量。例如对 `(N,C,L)` �
 
 ### 训练：序列内多个位置可同时计算
 
-训练时，完整 Token 序列已经存在。Causal Mask 保证每个位置只读取合法前缀，因此模型可以在一次前向计算中同时得到所有位置的预测，再与各自的下一个 Token 标签计算损失。相比 RNN 的逐时间步递归，这提供了更强的序列维度并行能力。
+把开头的例子写成两行。假设这段训练文本用结束标记 EOS 收尾，并且这三个预测都计入损失。
+
+| 位置 | 1 | 2 | 3 |
+|---|---|---|---|
+| 输入 | 我 | 爱 | 猫 |
+| 对应的预测目标 | 爱 | 猫 | EOS |
+
+目标和输入错开一位，第二个位置就要预测「猫」。因果掩码限制它只读到「我、爱」。同一层的三个位置都从上一层取输入，不必等第一个位置猜对「爱」才算第二个位置。
 
 ### 推理：Token 之间存在真实的数据依赖
 
-生成第 \(t+1\) 个 Token 前，必须先知道第 \(t\) 个 Token 是什么，所以 Token 与 Token 之间仍然串行。KV Cache 会保存各层历史 Token 的 K、V，避免每一步重新计算整段前缀的 K、V，但它：
+生成时，给定「我｜爱」，模型可以并行处理这段已知前缀，这一步叫预填充（prefill）。假如接下来选中「猫」，常规逐步解码就把「猫」作为新输入。在同一模型上沿用相同前缀的 [KV Cache](https://huggingface.co/docs/transformers/main/en/cache_explanation) 时，每层只需为新位置计算新的 Q、K、V，保留以前的 K、V。因此，读这块缓存时要注意三点。
 
 - 不能提前知道下一个 Token；
 - 仍要让新 Query 读取历史 K/V；
-- 会随层数、上下文长度、KV 头数和每头维度占用更多显存。
+- 全量保存时，缓存占用随层数、已存位置数、K/V 头数和每头维度增加。[滑动窗口层](https://huggingface.co/docs/transformers/main/en/kv_cache)只保留窗口内的位置。
 
-因此，“Transformer 可以并行”主要描述训练时对已知序列的处理，不代表自回归生成能一次并行产出所有未知 Token。
+此时「猫」只有一行新 Q，却有三列可读的 K（两个历史位置和自己）。[PyTorch 2.16 的 `is_causal=True`](https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html) 对非方阵按左上角对齐，直接套在 `1 × 3` 上只会放行第一列。手写缓存循环时要按实际位置构造掩码。若仅有这三个有效位置，没有填充或其他限制，这一行应当三列全开。可对照 [Llama 3 的缓存与掩码实现](https://github.com/meta-llama/llama3/blob/main/llama/model.py)。
+
+缓存省的是重复计算，下一步仍取决于已经选定的前缀。[推测解码](https://huggingface.co/docs/transformers/main/en/assisted_decoding)可以一次验证多个候选，候选通过验证后才成为输出。
 
 ### 从下一个 Token 到结束：EOS 也是预测目标
 
 对常见自回归文本生成，模型根据当前前缀计算词表上的 logits；解码器按配置取最大概率项，或从调整后的分布采样。选出的 Token 追加到前缀，再预测下一步。Temperature、Top-P 等控制的是选择过程，详见[推理参数](./llm-inference-params.md)，并不是模型一次先写好整段答案再逐字显示。
 
-EOS（End of Sequence）是约定的特殊 Token ID。在以 EOS 标记结束边界、并把该位置纳入训练目标的数据中，模型也学习在适当的前缀后预测这个 ID；推理时它和普通 Token 一样得到分数，经解码选出后，由生成循环识别并停止。对话模型的结束标记还须与聊天模板、生成配置一致，不能把所有模型的序列结束、消息结束和轮次结束当作同一种标记。[TRL 的指令微调说明](https://huggingface.co/docs/trl/sft_trainer#instruction-tuning-example)强调了 EOS 与聊天模板对齐的必要性。
+EOS（End of Sequence）是约定的特殊 Token ID。在以 EOS 标记结束边界、并把该位置纳入训练目标的数据中，模型也学习在适当的前缀后预测这个 ID；推理时它和普通 Token 一样得到分数，经解码选出后，由生成循环识别并停止。对话模型的结束标记还须与聊天模板、生成配置一致，不能把所有模型的序列结束、消息结束和轮次结束当作同一种标记。[TRL 的指令微调说明](https://huggingface.co/docs/trl/sft_trainer#instruction-tuning-example)展示了模板和特殊标记的配置，[v0.23.1 的示例](https://huggingface.co/docs/trl/v0.23.1/en/sft_trainer)还明确说明了 EOS 与聊天模板的对齐要求。
 
 **停止输出不一定意味着生成了 EOS。** 达到最大生成长度、命中停止字符串或触发其他停止条件，也可能结束生成；例如 [Transformers GenerationConfig](https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)分别提供 `eos_token_id`、`max_new_tokens` 和 `stop_strings`。判断答案是否自然完成，要结合具体配置和服务返回的结束原因，不能只凭文本最后有句号。
 
@@ -305,7 +326,7 @@ Attention 权重能显示某层某头如何加权 V，但最终输出还经过�
 
 ### “头越多越好”
 
-头数会改变每头维度、KV Cache、并行效率和模型容量。MHA、GQA、MQA 本身就是不同质量—效率权衡，不存在脱离模型规模和硬件的单调结论。
+要先说明固定了什么。例如标准 MHA 固定模型宽度、各头均分时，增加头数会减小每头维度，每个位置存的 K/V 元素总数并不随头数增加。换成 GQA 还要看有多少个 K/V 头。只看头数推不出质量和速度。
 
 ### “RoPE 直接加在 Embedding 上”
 
@@ -328,7 +349,7 @@ Attention 权重能显示某层某头如何加权 V，但最终输出还经过�
 
 ## 小结
 
-一个现代 Decoder-only Transformer Block 可以概括为：
+从一层到整个模型，图中的现代 Decoder-only 示例可以概括为：
 
 1. 对输入做归一化；
 2. 用带 RoPE 和 Causal Mask 的 Self-Attention 聚合历史上下文；
