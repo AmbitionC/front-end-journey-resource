@@ -1,54 +1,92 @@
-### 字节 Agent 开发二面（2026 年 7 月）
+## 面试记录与题序
 
-这是一份 A 级第一手二面记录。本文删除个人背景细节，保留项目、Agent 架构、规划、记忆、工具、RAG 与算法等真实问题，并补成可以复习的回答框架。
+字节跳动 Agent 开发二面，7 月 18 日。页面第 1 至 12 题与原题同号，第 13 题对应原题 14。问题按记录转述，短答为编辑整理。
 
-#### （1）怎样讲 Agent 项目和框架选型？
+## 项目背景和选型
 
-先用“业务目标—约束—架构—指标”讲项目，再解释框架选择。框架不是越全越好：简单、确定的流程可用普通代码；需要循环、分支、持久状态和人工审批时再用图式编排。比较 LangChain、LangGraph 或自研运行时时，应落到状态模型、可观测性、恢复能力、生态与迁移成本，而不是只列名称。
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）两个项目都是在学校做的吗？硕士期间实验室做了什么工作？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先把两个项目各自的时间、场景和个人分工说清。实验室工作可以按研究问题、自己负责的实验和能复核的产出讲，区分团队成果与个人贡献。</p>
 
-#### （2）Agent 由哪些部分组成，怎样运行？
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）做项目的出发点是什么？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以从原来最费时或最容易出错的步骤说起。讲清谁碰到了什么困难，已有办法缺在哪儿，以及怎样判断改动真的有用。</p>
 
-工程上的 Agent 通常包含模型、指令与上下文、状态/记忆、工具、控制循环和安全/评估层。一次运行可概括为：读取目标和状态，生成下一步决策，调用工具并校验结果，更新状态，直到成功、失败或达到预算。关键是给循环明确的终止条件、最大步数和副作用边界。
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）能介绍一下你的项目吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>沿一次真实请求讲清输入、关键处理和最后交付的结果。重点挑一处自己做过取舍的地方，说清当时的限制和验证方式。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）选 Agent 框架时考虑了什么？除了 LangChain，还调研过别的框架吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先看任务需不需要动态分支、中断恢复和工具接入，再比较维护成本。如果调研过 LangGraph，可以举一个要暂停审批再继续的流程，说明状态怎样保存。没做过对照实验就把结论限于调研。</p>
+
+## Agent、规划与记忆
+
+<details data-knowledge-key="agent-architecture">
+<summary>（5）怎么理解 Agent？它由哪些部分组成，怎样运行？</summary>
+</details>
+<p>Agent 会根据目标和环境反馈选择下一步动作。模型读任务状态，提出调用工具或给出答案，执行器校验后把结果写回。每轮都检查是否达标、是否该停，避免无限循环。</p>
 
 延伸阅读：[智能体定义、类型、PEAS 与 Agent Loop](../../../knowledge/llm/agent/agent-architecture.md)。
 
-#### （3）Planning 是框架做的还是模型做的？
-
-两者共同完成。模型擅长提出、修订计划；框架负责保存计划、约束状态转换、执行依赖和处理失败。常见方式包括 ReAct 的边推理边行动、Plan-and-Execute 的先规划后执行，以及任务图/DAG。任务较长、工具有依赖或失败代价较高时，应显式记录计划并支持动态重规划。
+<details data-knowledge-key="agent-planning">
+<summary>（6）Planning 是框架做的，还是大模型做的？</summary>
+</details>
+<p>两者都可以参与。模型能依据目标和新信息提出子任务，框架负责检查依赖、权限和预算，再调度执行。顺序固定的步骤也可以直接写进程序。</p>
 
 延伸阅读：[任务规划、分解与动态重规划](../../../knowledge/llm/agent/agent-planning.md)。
 
-#### （4）短期记忆和长期记忆有什么区别？
+<details data-knowledge-key="agent-planning">
+<summary>（7）Planning 有哪些实现方法？分别怎么做？</summary>
+</details>
+<p>一种是先拆出有依赖关系的步骤，执行中发现前提变化就更新剩余计划。另一种是每拿到一次观察就选下一步，适合路径不确定的任务，但要限制步数和重复动作。</p>
 
-短期记忆服务于当前 run 或 session，保存最近消息、工具结果和未完成步骤；长期记忆跨会话保存相对稳定的用户偏好、事实或历史摘要。长期记忆不能把所有对话原样写入，应经过提取、去重、权限校验、过期和冲突处理。
+<details data-knowledge-key="agent-memory">
+<summary>（8）开发 Agent 时用过长期记忆和短期记忆吗？</summary>
+</details>
+<p>把使用范围讲清楚。只保存这一条对话的目标和工具结果，能说明用了短期状态。要说用过长期记忆，还得能举出另一次会话怎样取回并核对先前的信息。</p>
 
-Function Call 的请求与结果通常应以结构化事件进入短期状态，否则模型看不到工具执行结果，可能重复调用或基于旧状态继续推理；体积过大时保存摘要和引用。
+<details data-knowledge-key="agent-memory">
+<summary>（9）短期记忆和长期记忆有什么区别？</summary>
+</details>
+<p>短期记忆维持这一轮任务的进度，长期记忆让有用的信息跨会话复用。判断时看作用范围，单次会话的检查点即使写进数据库，也不会自动成为跨会话偏好。</p>
 
 延伸阅读：[短期记忆、长期记忆与检索](../../../knowledge/llm/agent/agent-memory.md)。
 
-#### （5）MCP 和自己写工具怎样取舍？
+<details data-knowledge-key="agent-memory">
+<summary>（10）短期记忆里会存 Function Call 的内容吗？不放会有什么问题？</summary>
+</details>
+<p>通常要保留调用标识、工具名、必要参数和对应结果，让模型知道做过什么、结果怎样。缺了这些信息可能重复调用，也可能让请求和结果配不上。大结果可以留引用和摘要，重试写操作还要靠执行端去重。</p>
 
-单一应用内的少量工具可以直接实现函数契约；需要跨模型、跨客户端复用资源和工具时，MCP 能提供统一发现与调用协议。无论哪种方式，都要定义输入 Schema、超时、权限、幂等和错误语义。模型负责选择工具，不代表可以绕过服务端授权。
+## 工具接入和检索
+
+<details data-knowledge-key="mcp-protocol">
+<summary>（11）工具会用 MCP 接入还是直接写代码？让大模型使用工具有什么好处？</summary>
+</details>
+<p>单个应用调用固定函数，直接接入就够用。多个客户端要复用同一服务时，MCP 可以统一发现和调用方式，服务端仍要实现业务逻辑。工具让模型能查实时数据或做精确计算，能否执行要由程序核权。</p>
 
 延伸阅读：[MCP / A2A 智能体通信协议](../../../knowledge/llm/agent/mcp-protocol.md)、[工具发现、选择与路由](../../../knowledge/llm/agent/agent-tool-selection.md)。
 
-#### （6）RAG 召回阶段怎样调参？
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）怎么看 RAG？召回时调过哪些参数？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>RAG 先找能支持答案的资料，再让模型据此作答。以候选数量为例，可以固定查询和标注，比较不同 top-k 下关键证据的召回率、噪声和延迟，再看正确片段是否进了最终请求。实际调过什么要以实验记录为准。</p>
 
-先准备带答案与相关证据的评测集，再分别观察 Recall@K、MRR/nDCG、上下文精确率和最终回答质量。可以调整 chunk 大小与重叠、embedding、top-k、元数据过滤、混合检索和 rerank。不要只把 top-k 调大：更多噪声会增加延迟和上下文干扰。
+## 手写题
 
-#### （7）Python 问题怎样准备？
+原题 13 只记下 Python 这个话题，具体问法未记录。下面是原题 14。
 
-原帖只记录“Python 的一些内容”，没有公开具体题目，因此不能补造。复习重点可覆盖数据模型、可变/不可变对象、迭代器与生成器、异常与上下文管理器、线程/进程/协程，以及类型标注和测试。
-
-#### （8）合并两个有序数组怎样实现？
-
-若目标数组尾部有足够空间，可以从后往前放置较大元素，避免覆盖未处理值。双指针各自只移动一次，时间复杂度为 $O(m+n)$，额外空间为 $O(1)$。
-
-```ts
-function merge(nums1: number[], m: number, nums2: number[], n: number): void {
-  let i = m - 1, j = n - 1, write = m + n - 1;
-  while (j >= 0) {
-    nums1[write--] = i >= 0 && nums1[i] > nums2[j] ? nums1[i--] : nums2[j--];
-  }
-}
-```
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）手写合并两个有序数组，怎么做？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>以升序为例，新开数组时从两个数组的首项开始比较，每次取较小的值，最后补上没读完的部分。如果第一个数组尾部有足够空位，就从两段有效数据的末尾取较大的值倒着写，避免覆盖。两种都用 O(m+n) 时间，后者只需常数额外空间。</p>
