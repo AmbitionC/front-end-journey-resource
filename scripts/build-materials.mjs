@@ -120,6 +120,7 @@ export function preferLightDiagrams(mdText) {
 const SOE_C_PDF_ARTICLE_SHAS = new Set([
   '0177b1630510d4ecf0a66ea08efc293f7c056885151c5e0dd8d23a7bc6fd3cbf',
   '0dca81ae115e15c618ba32c2d1cd66713c63f5cb58d222099b95615d22350a27',
+  'b201b99d09a02c0d5c91f900c47d6309aa5009ae2b5cf84dcfdcbf333defb9a0',
 ]);
 const SOE_C_PDF_INITIALIZATION = '设 `int a[4] = {2, 4, 6, 8}; int *p = a + 1;`。';
 const SOE_C_PDF_IMAGE_URL = 'https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/soe-c-language-mcq-array-pointers-v1.png';
