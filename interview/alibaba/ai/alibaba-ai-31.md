@@ -1,125 +1,181 @@
-原帖自述为淘天 AI 应用开发暑期实习二面，时长约一小时；具体面试日期未披露。问题集中在实习项目、RAG 评测、多 Agent、工具调用、代码审查与成本控制。
+## 面试记录与题序
 
-以下短答为编辑整理的复习思路，原帖没有提供现场答案。实习、项目和论文的具体材料仍需本人补充；文中的召回比例仅是原帖提问背景，不是经独立验证的效果。
+淘天 AI 应用开发暑期实习二面，约一小时。原记 1 只说深入聊了实习，没有具体问句。页面第 1 至 25 题依次对应原题 2 至 26。召回率 75% 是提问中引用的数字，原记录未给出测量口径。
 
-## 问题与回答思路
+问题按记录转述，短答为编辑整理，供练习时参考。
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）请介绍实习经历。</summary><p>关联知识点待核实。</p></details>
-<p>原帖只写了“实习拷打”，未提供实习任务、个人分工或具体追问，相关条件待补。只能依据真实经历准备任务、贡献与验证材料，不能补写当事人的实施方案或成果。</p>
+## 实习中的检索评测 · 原题 2 至 5
 
-<details data-knowledge-key="rag-evaluation"><summary>（2）有没有召回准确率等过程指标？</summary></details>
-<p>先澄清“准确率”指候选精确率、召回率，还是最终答案正确率，再说明相关证据的标注、统计单位与 K。召回、排序、生成和端到端指标分开报告，避免用一个比例代替整条链路质量。</p>
+<details data-knowledge-key="rag-evaluation">
+<summary>（1）有没有统计召回的“准确率”之类的过程指标？</summary>
+</details>
+<p>先确认这里指精确率还是召回率。前 k 条里相关证据占多少是精确率，所有应找回的证据中有多少进入前 k 条是召回率。报告时还要说明标注单位和 k，最终答案对不对另算。</p>
 
-<details data-knowledge-key="rag-testing"><summary>（3）评测机制和评测集是怎样构建的？</summary></details>
-<p>从真实脱敏查询、专家边界题和历史失败中分层取样，为问题保存证据、必要事实、权限和评分规则。开发集与冻结回归集分开，自动规则、经校准的 Judge 和人工复核配合，并绑定数据与模型版本。</p>
+延伸阅读：[RAG 评估与优化](../../../knowledge/llm/rag/rag-evaluation.md)。
 
-<details data-knowledge-key="rag-evaluation"><summary>（4）如果采用人工标注，样本量大概需要多少条？</summary></details>
-<p>没有通用条数，应先说明标注单位、任务与风险切片、标注复核和允许的不确定性。比例指标可报告样本量和合适的置信区间，长尾和高风险案例另行覆盖；原帖没有给出项目实际条数，不能代填。</p>
+<details data-knowledge-key="rag-testing">
+<summary>（2）评测机制是怎么搭的？评测集是怎么建的？</summary>
+</details>
+<p>从脱敏的真实问题里分层抽样，补上没答案、易混淆和权限受限的用例。每题标出可用证据、必要事实和判分规则，分开调试集与固定回归集。程序先检查硬条件，开放问题再按量表评分并抽样复核。</p>
 
-<details data-knowledge-key="rag-failure-debugging"><summary>（5）如果报告召回率为 75%，未召回的其余 25% 可能是什么原因？</summary></details>
-<p>先固定 K、相关证据分母与语料版本，确认 75% 的统计口径；这个比例只是原帖中的提问背景。再逐例检查数据是否存在、解析与切块、索引更新、查询改写、过滤和候选深度，用单变量对照验证根因，不能把所有缺失都归为 Embedding 问题。</p>
+延伸阅读：[RAG 测试集、Golden Set 与回归测试](../../../knowledge/llm/rag/rag-testing.md)。
 
-<details data-knowledge-key="multi-agent"><summary>（6）第二段实习中涉及多 Agent 设计：单 Agent 和多 Agent 有什么差异？</summary></details>
-<p>先区分一个 Agent 的并行工具调用与多个独立决策循环，再比较上下文隔离、任务依赖、权限和结果汇合成本。可独立探索且需要局部上下文的任务才有拆分理由，需与单 Agent 在同预算下比较；原帖未披露实习的具体设计。</p>
+<details data-knowledge-key="rag-evaluation">
+<summary>（3）如果是人工标注，大概标了多少条？</summary>
+</details>
+<p>按标注记录报实际数量，先讲一条算一个问题，还是一次问题与片段的相关性判断。再说明去重后的问题数、各类样本占比和争议复核情况。没有记录就不估一个条数。</p>
 
-<details data-knowledge-key="agent-deterministic-workflow"><summary>（7）调研过哪些任务编排思路？</summary></details>
-<p>先按任务依赖和可预定程度选择固定流程、路由、并行或动态委派。将状态、重试、审批、预算和终止条件交给运行时治理，模型只在明确节点作语义选择；是否用框架由恢复与可观测性需求决定。</p>
+<details data-knowledge-key="rag-failure-debugging">
+<summary>（4）你提到召回率是 75%，剩下的 25% 是什么原因？</summary>
+</details>
+<p>先核对这个比例的分母、截断位置和平均方式，不能直接说四分之一的问题完全没召回。对漏掉的证据逐条查，区分语料缺失、切块破坏信息、索引没更新、过滤错误和排名太靠后。固定其他条件一次改一处，看证据能不能回来。</p>
 
-<details data-knowledge-key="rag-pipeline"><summary>（8）如何理解 RAG 的原理？</summary></details>
-<p>把离线的解析、切块、表示与建索引，和在线的查询、权限过滤、召回、重排、证据装配与生成分开说明。检索提供外部事实，模型依据证据作答并保留引用；证据不足时需要澄清或拒答，效果由分层评测验证。</p>
+延伸阅读：[RAG 失败诊断：数据、召回、排序与生成](../../../knowledge/llm/rag/rag-failure-debugging.md)。
 
-<details data-knowledge-key="prompt-template-design"><summary>（9）Prompt 提示词模板怎样管理？</summary></details>
-<p>将稳定规则、受类型约束的变量、不可信正文和供应商消息适配分开维护。校验输入后渲染，再检查最终消息、长度和输出契约，模板及依赖片段以不可变版本保存，便于回归与回滚。</p>
+## 实习项目与编排 · 原题 6 至 12
 
-<details data-knowledge-key="prompt-versioning"><summary>（10）Prompt 每次更新是否需要版本概念？</summary></details>
-<p>每次影响行为的修改都应能定位到不可变提示包，把模板、模型、工具 Schema、检索与输出解析版本一起记录。发布前用同一评测集比较，线上按稳定分流观察质量、延迟和成本，出现退化可切回旧版本。</p>
+<details data-knowledge-key="multi-agent">
+<summary>（5）第二段实习里做过多 Agent 设计吗？单 Agent 和多 Agent 有什么差异？</summary>
+</details>
+<p>先据实说明自己参与到哪一层。单 Agent 可以同时调多个工具，但仍由一个决策循环推进任务。多个 Agent 可以各自观察和决策，隔离上下文，也要多处理信息传递、冲突和结果汇总。</p>
 
-<details data-knowledge-key="llm-model-selection"><summary>（11）第一段实习中的自研模型，有没有与通用大模型比较？</summary></details>
-<p>应以同一任务、数据、评分规则和资源约束比较具体模型版本，报告质量、延迟、成功任务成本与失败切片。原帖未给出对比对象或结果，只能说明比较方法，不能声称自研模型胜过某个通用模型。</p>
+延伸阅读：[多智能体协作与适用边界](../../../knowledge/llm/agent/multi-agent.md)。
 
-<details data-knowledge-key="agent-project-evaluation"><summary>（12）最终用什么指标衡量项目结果？</summary></details>
-<p>从业务目标和基线出发，定义任务完成、关键错误、人工修改、延迟与总成本，并同时检查权限和安全约束。报告样本范围和不确定性，把离线质量、线上表现与业务收益分开；原项目的实际指标待补。</p>
+<details data-knowledge-key="agent-deterministic-workflow">
+<summary>（6）调研时了解过哪些任务编排方式？</summary>
+</details>
+<p>按依赖关系看，前一步产生后一步的输入就串行，独立的分支可以并行再汇总。流程明确时用固定规则调度，下一步取决于语义判断时再交给模型选择。重试次数和停止条件由程序控制。</p>
 
-<details data-knowledge-key="function-calling"><summary>（13）本地生活服务项目是你自己做的吗？请说明其中 Function Calling 的完整工作流。</summary></details>
-<p>项目归属与个人贡献需依据真实经历说明，原帖未给出答案。技术链路可以按注册工具、模型提出结构化调用、执行端校验与授权、执行、按调用 ID 回传结果、继续或结束来讲，不能把一般流程写成原项目实现。</p>
+延伸阅读：[确定性 Workflow 与 Agent 的组合](../../../knowledge/llm/agent/agent-deterministic-workflow.md)。
 
-<details data-knowledge-key="agent-parallel-tools"><summary>（14）用户一次询问涉及两个函数时，系统怎样安排调用？</summary></details>
-<p>先确认两个调用是否互相依赖或修改同一资源。输入独立、只读且满足预算时可并行，否则按依赖排序；结果按调用 ID 汇合，明确必需结果、部分失败、取消和超时策略，两个候选工具也可能只是需要先消歧的不同方案。</p>
+<details data-knowledge-key="rag-pipeline">
+<summary>（7）怎么理解 RAG 的原理？</summary>
+</details>
+<p>模型作答前先取回当前问题需要的外部证据。离线把文档切块、保留出处和权限并建索引，在线检索和重排后把相关片段放进请求。生成后要核对引用，资料不足时说明缺口。</p>
 
-<details data-knowledge-key="agent-tool-design"><summary>（15）定义了多少个供模型调用的函数，应该怎样设计？</summary></details>
-<p>原帖未披露工具数量，不能代填；数量应来自业务能力边界和真实意图评测。工具按窄意图设计，明确何时使用与不用、输入输出 Schema、权限、副作用和错误，避免一个万能函数或大量重叠能力。</p>
+延伸阅读：[RAG 完整流程实战](../../../knowledge/llm/rag/rag-pipeline.md)。
 
-<details data-knowledge-key="agent-tool-design"><summary>（16）不同函数的描述出现歧义或冲突时怎么办？</summary></details>
-<p>先比较业务意图、输入、权限和副作用，合并真正重复的能力，保留必要差异。描述应明确适用与排除场景，并用容易混淆的真实查询测误选率；参数不足时澄清，不能只给工具换名字就认为消歧完成。</p>
+<details data-knowledge-key="prompt-template-design">
+<summary>（8）你的 Prompt 模板怎么管理？</summary>
+</details>
+<p>把稳定指令、可变参数和外部文本分开存放。渲染前校验变量类型与必填项，渲染后检查消息角色、长度和输出要求。外部文本只当作数据，不能因为里面出现命令就给它权限。</p>
 
-<details data-knowledge-key="agent-architecture"><summary>（17）Function Calling 与 Agent 有什么区别？</summary></details>
-<p>Function Calling 是模型提出结构化工具调用的接口能力，实际函数由应用执行。Agent 则围绕目标维护状态，根据工具观察持续选择下一步，并具备校验和停止条件；一次函数调用可以是其组成部分，也可只处于固定流程中。</p>
+延伸阅读：[Prompt 模板、变量与复用设计](../../../knowledge/llm/prompt/prompt-template-design.md)。
 
-<details data-knowledge-key="agent-architecture"><summary>（18）若将本地生活服务项目升级为 Agent 体系，还需要增加什么？</summary></details>
-<p>先确认业务确实需要根据中间结果动态行动，再补目标与成功判据、状态、受控工具、观察反馈、失败恢复和终止预算。权限、幂等与验收由运行时落实；原帖没有项目现状，需先补现有链路，才能判断具体改造差距。</p>
+<details data-knowledge-key="prompt-versioning">
+<summary>（9）每次更新提示词，有版本的概念吗？</summary>
+</details>
+<p>每次会影响行为的修改都保留可追溯版本。一次请求同时记录模板、模型配置和工具定义的版本，出问题才能复现。改动先跑固定样本，发现退化可以切回上一版。</p>
 
-<details data-knowledge-key="agent-coding"><summary>（19）请举一个用 AI 编程工具完成的较复杂开发任务。</summary></details>
-<p>用自己真实完成的案例说明仓库背景、需求、跨模块依赖、给模型的上下文和人工负责的决策。展示最小补丁、实际测试与审查证据，再讲失败与修正；原帖没有该案例，不能补造开发成绩。</p>
+延伸阅读：[Prompt 版本管理与 A/B 测试](../../../knowledge/llm/prompt/prompt-versioning.md)。
 
-<details data-knowledge-key="agent-coding"><summary>（20）审查 AI 生成代码时，用开源框架还是其他方式？</summary></details>
-<p>先说明审查目标与实际采用的工具，再组合格式和类型检查、受影响行为测试、安全与依赖检查、人工 Diff 审查。开源框架只能承担其中一部分，模型自评或测试启动不等于通过；原帖没有披露具体审查工具。</p>
+<details data-knowledge-key="llm-model-selection">
+<summary>（10）第一段实习里的自研模型，有没有和其他通用大模型比较过？</summary>
+</details>
+<p>做过就给出参与比较的具体版本，用同一批输入、工具和评分标准解释结果。除了正确率，还要看慢请求和每个合格任务的成本。只试过少量例子，就不能把体感当作全面比较。</p>
 
-<details data-knowledge-key="chain-of-responsibility-validation"><summary>（21）AI 辅助模块设计时，用到了哪些设计模式？</summary></details>
-<p>结合真实变化点说明模式的用途，例如用工厂分离对象创建、用策略替换同一职责的算法、用责任链组织有明确终止条件的校验，再说明接口合同与测试。不能为了报出模式名增加抽象，也不能把这些教学例子当成原项目事实；实际模块和采用的模式待补。</p>
+延伸阅读：[模型能力评估与选型](../../../knowledge/llm/basics/llm-model-selection.md)。
 
-<details data-knowledge-key="multi-agent"><summary>（22）单 Agent 与多 Agent 分别适合哪些使用场景？</summary></details>
-<p>任务在一个上下文内可完成、依赖强或延迟要求紧时，优先单 Agent 加必要的确定性编排。可独立多轮探索、上下文或权限需要隔离时再评估多 Agent，并计入派发、汇总、通信与冲突处理的总成本。</p>
+<details data-knowledge-key="agent-project-evaluation">
+<summary>（11）最终衡量这个项目的结果时，用了什么指标？</summary>
+</details>
+<p>从业务目标倒推。比如希望减少人工处理，可以看无需返工且验收通过的任务占比，再比较人工耗时和总成本。把严重错误单列出来，不能只报模型离线得分。</p>
 
-<details data-knowledge-key="llm-vision-app"><summary>（23）电商商品需要图文分类时，怎样设计自动分类系统？</summary></details>
-<p>先固定类别体系、单标签或多标签规则与标注标准，再比较文本、图像及融合基线。输入经过质量检查，输出受类别 Schema 与业务规则约束，按类别评精确率、召回率和错误成本；图文冲突、未知类别和低质量输入送人工复核并进入回归集。</p>
+延伸阅读：[用业务指标证明 Agent 项目价值](../../../knowledge/career/agent-project-evaluation.md)。
 
-<details data-knowledge-key="ai-rate-limiting"><summary>（24）借鉴秒杀场景，如何限制 Agent 的大量接口调用？为控制成本，如何对不同大模型差异化限流，并考虑轻量模型与重量模型的切换？</summary></details>
-<p>入口按可信租户与工具控制请求速率，执行层分别约束并发、等待队列和调用预算，模型费用采用可幂等预留与结算。不同模型配置独立容量和成本策略，切换前验证任务能力与质量，替代调用仍受总期限、尝试次数和费用上限约束，不能无限降级重试。</p>
+## 本地生活项目与工具 · 原题 13 至 18
 
-<details data-knowledge-key="db-transaction-lock"><summary>（25）秒杀场景如何保证库存不超卖？</summary></details>
-<p>把库存非负和一单只扣一次写成业务不变量，在数据库用带充足库存条件的原子更新并检查影响行数，或在正确事务中锁定后扣减。请求幂等、订单写入、超时对账和补偿共同设计；只做限流或先查库存再无条件扣减，都不能独立保证不超卖。</p>
+<details data-knowledge-key="function-calling">
+<summary>（12）本地生活项目是你自己做的吗？其中 Function Calling 的完整工作流是什么？</summary>
+</details>
+<p>先说清独立完成和复用的部分。应用把可用函数和参数要求交给模型，模型提出结构化调用。执行端核对参数、权限和业务条件后执行，再按调用标识返回结果，模型据此继续调用或作答。</p>
 
-<details data-knowledge-key="agent-memory"><summary>（26）如何理解 Agent 的长期记忆与短期记忆？</summary></details>
-<p>短期状态服务当前任务或会话，包括消息、工具结果和未完成步骤；长期信息跨会话保存经授权的事实、偏好或经历。持久化介质与是否进入本轮上下文分开，长期内容按相关性、权限和有效期检索，并有更正、冲突与删除策略。</p>
+延伸阅读：[Function Calling 与工具调用](../../../knowledge/llm/dev/function-calling.md)。
 
-## 复习导航
+<details data-knowledge-key="agent-parallel-tools">
+<summary>（13）一次询问命中了两个函数，系统怎么调用？</summary>
+</details>
+<p>先分清两个都要用，还是它们都像是用户想要的那个。意图不明就先问清，两个都需要时再看依赖。比如先查门店编号再查该店库存要串行，两项独立只读查询可以限并发执行，最后按调用标识汇总。</p>
 
-- [RAG 评估与优化](../../../knowledge/llm/rag/rag-evaluation.md)
+延伸阅读：[并行工具调用与依赖调度](../../../knowledge/llm/agent/agent-parallel-tools.md)。
 
-- [RAG 测试集、Golden Set 与回归测试](../../../knowledge/llm/rag/rag-testing.md)
+<details data-knowledge-key="agent-tool-design">
+<summary>（14）定义了几个函数供模型调用？怎么设计的？</summary>
+</details>
+<p>数量按实际注册清单说清，还要区分总数和这次允许使用的数量。每个函数明确做什么、不做什么、参数和返回值怎么解释。涉及写入的函数还要定义授权、幂等和失败后的处理方式。</p>
 
-- [RAG 失败诊断：数据、召回、排序与生成](../../../knowledge/llm/rag/rag-failure-debugging.md)
+延伸阅读：[Agent 工具契约、Schema 与错误语义](../../../knowledge/llm/agent/agent-tool-design.md)。
 
-- [多智能体协作与适用边界](../../../knowledge/llm/agent/multi-agent.md)
+<details data-knowledge-key="agent-tool-design">
+<summary>（15）不同函数的描述会不会有歧义或冲突？</summary>
+</details>
+<p>会。比如“查订单”和“查物流”都提订单号，就要在描述里分清订单状态和运输进度。用容易混淆的问题测误选，确实重复的能力合并，无法判断时澄清。</p>
 
-- [确定性 Workflow 与 Agent 的组合](../../../knowledge/llm/agent/agent-deterministic-workflow.md)
+<details data-knowledge-key="agent-architecture">
+<summary>（16）Function Calling 和 Agent 有什么区别？</summary>
+</details>
+<p>Function Calling 让模型能提出结构化调用，真正执行的是应用程序。Agent 还会围绕目标维护状态，根据调用结果决定下一步，并判断是否完成。固定流程里调用一次函数也能用 Function Calling。</p>
 
-- [RAG 完整流程实战](../../../knowledge/llm/rag/rag-pipeline.md)
+延伸阅读：[智能体定义、类型、PEAS 与 Agent Loop](../../../knowledge/llm/agent/agent-architecture.md)。
 
-- [Prompt 模板、变量与复用设计](../../../knowledge/llm/prompt/prompt-template-design.md)
+<details data-knowledge-key="agent-architecture">
+<summary>（17）如果把本地生活项目升级成 Agent 架构，还要做哪些事？</summary>
+</details>
+<p>先找出哪些任务确实需要根据中间结果改变行动。给这些任务加目标、可恢复状态和观察反馈，约束工具权限、次数和时间。最后按实际业务结果验收，不能只看模型说完成了。</p>
 
-- [Prompt 版本管理与 A/B 测试](../../../knowledge/llm/prompt/prompt-versioning.md)
+## AI 编程与系统设计 · 原题 19 至 26
 
-- [模型能力评估与选型](../../../knowledge/llm/basics/llm-model-selection.md)
+<details data-knowledge-key="agent-coding">
+<summary>（18）能举一个用 AI 编程工具完成的比较复杂的开发任务吗？</summary>
+</details>
+<p>选一次确实跨模块的改动，先交代需求和最容易改坏的接口。再讲给了工具哪些上下文，自己做了什么取舍，最后用一个原先失败、修改后通过的用例和相关回归结果说明交付质量。</p>
 
-- [用业务指标证明 Agent 项目价值](../../../knowledge/career/agent-project-evaluation.md)
+延伸阅读：[Coding Agent 的架构与执行循环](../../../knowledge/llm/agent/agent-coding.md)。
 
-- [Function Calling 与工具调用](../../../knowledge/llm/dev/function-calling.md)
+<details data-knowledge-key="agent-coding">
+<summary>（19）审查 AI 生成的代码，用的是开源框架还是其他方式？</summary>
+</details>
+<p>先说真实用过的工具及其覆盖范围。静态检查可以找类型或规则问题，行为变化要跑针对性测试，再由人核对代码差异、边界条件和权限。模型自己说没问题不能替代这些检查。</p>
 
-- [并行工具调用与依赖调度](../../../knowledge/llm/agent/agent-parallel-tools.md)
+<details data-binding-status="pending_semantic_verification">
+<summary>（20）用 AI 设计模块时，有用到什么设计模式吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>从真实变化点说起。比如校验项需要按顺序组合、失败后停止，就可以用责任链，把每一步的通过和拒绝条件写清楚。仍要在提交时重查关键状态，不能只靠前面的校验。</p>
 
-- [Agent 工具契约、Schema 与错误语义](../../../knowledge/llm/agent/agent-tool-design.md)
+<details data-knowledge-key="multi-agent">
+<summary>（21）单 Agent 和多 Agent 分别适合哪些场景？</summary>
+</details>
+<p>步骤紧密依赖、需要共享同一份状态时，单 Agent 更容易保持一致。多个方向各自要反复查证、上下文很长或权限不同，可以拆给多个 Agent，再由主任务按统一标准验收。要把分派和汇总的开销一起算进去。</p>
 
-- [智能体定义、类型、PEAS 与 Agent Loop](../../../knowledge/llm/agent/agent-architecture.md)
+<details data-knowledge-key="llm-vision-app">
+<summary>（22）电商商品需要按图片和文字分类，怎么设计自动分类系统？</summary>
+</details>
+<p>先定类目层级和多标签规则，分别建立只看标题和只看图片的基线，再试图文融合。输出要落在允许的类目里，图文冲突或信心不足的样本送人工复核。按类目看精确率、召回率和错分代价，避免大类掩盖小类。</p>
 
-- [Coding Agent 的架构与执行循环](../../../knowledge/llm/agent/agent-coding.md)
+延伸阅读：[视觉理解与图像生成应用](../../../knowledge/llm/dev/llm-vision-app.md)。
 
-- [责任链与业务校验：顺序、短路和副作用](../../../knowledge/backend/framework/chain-of-responsibility-validation.md)
+<details data-knowledge-key="ai-rate-limiting">
+<summary>（23）借鉴秒杀场景，怎么给 Agent 的大量接口调用限流？要控制成本，如何按模型差异化限流并切换轻量和重量模型？</summary>
+</details>
+<p>入口按租户和接口限制速率，下游分别限制并发和排队。不同模型单独设请求与 Token 配额，调用前预留费用，结束后按实际使用结算。简单任务先试合格的轻量模型，升级或重试仍受总费用和截止时间限制。</p>
 
-- [视觉理解与图像生成应用](../../../knowledge/llm/dev/llm-vision-app.md)
+延伸阅读：[AI 应用限流、配额与背压](../../../knowledge/llm/production/ai-rate-limiting.md)。
 
-- [AI 应用限流、配额与背压](../../../knowledge/llm/production/ai-rate-limiting.md)
+<details data-knowledge-key="db-transaction-lock">
+<summary>（24）秒杀时用什么方案避免超卖？</summary>
+</details>
+<p>在数据库里把库存足够作为扣减条件，原子更新并检查影响行数。订单写入和扣库存放在同一事务里，用唯一业务标识防重复。库存不足就不建单，超时再来先查原订单。</p>
 
-- [事务、隔离级别与锁](../../../knowledge/backend/database/db-transaction-lock.md)
+延伸阅读：[事务、隔离级别与锁](../../../knowledge/backend/database/db-transaction-lock.md)。
 
-- [短期记忆、长期记忆与检索](../../../knowledge/llm/agent/agent-memory.md)
+<details data-knowledge-key="agent-memory">
+<summary>（25）怎么理解 Agent 的长期记忆和短期记忆？</summary>
+</details>
+<p>短期记忆让当前会话能接着做，包括近期消息、进度和工具结果。长期记忆保存经确认、可以跨会话使用的偏好和事实，读取时检查归属、权限和时效。单次任务的状态写进数据库也不自动变成长期记忆。</p>
+
+延伸阅读：[短期记忆、长期记忆与检索](../../../knowledge/llm/agent/agent-memory.md)。
+
+## 补充阅读（按页面题号）
+
+- 第 20 题的延伸阅读：[责任链与业务校验：顺序、短路和副作用](../../../knowledge/backend/framework/chain-of-responsibility-validation.md)。

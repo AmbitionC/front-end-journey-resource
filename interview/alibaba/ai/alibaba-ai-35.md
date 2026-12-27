@@ -1,36 +1,56 @@
-阿里云 AI 应用开发二面的问题整理。以下回答思路为编辑补充，不代表当事人的现场回答；实习项目的具体实现与结果仅按本人实际经历说明。
+## 面试记录与题序
 
-## 面试问题
+阿里云 AI 应用开发二面。原记 1 和 6 只写了面试环节。页面第 1 至 4 题对应原题 2 至 5，第 5、6 题对应原题 7、8。
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）实习项目深挖（具体追问未记录）。</summary><p>关联知识点待核实。</p></details>
-<p>原文没有记录具体项目、追问对象或现场回答，具体问题仍待补充。先说明业务目标、已有系统与自己负责的边界，再沿一条实际请求讲清输入、处理和交付物。用可核对的改动、用例或结果解释关键选择，区分团队成果与个人贡献，不补写未发生的上线收益。</p>
+问题按记录转述，短答为编辑整理，供练习时参考。
 
-<details data-knowledge-key="agent-eval-framework"><summary>（2）如何设计评价体系？是否搭建过相应的评测系统？</summary></details>
-<p>先确定业务任务与可判定的成功标准，再准备有代表性且与开发数据隔离的样本，分别观察最终结果和执行轨迹。说明判分方式、基线、重复试验与失败分类；若搭建过系统，再按真实实现交代任务运行、结果存储和回归流程。</p>
+开场是实习项目深挖，具体追问没有记录。
 
-<details data-knowledge-key="multi-agent"><summary>（3）项目是否使用多智能体？整体工作流是什么，为什么这样选型？</summary></details>
-<p>先按真实项目说明是否使用多智能体，再画清职责、输入输出、状态传递与汇总方式。把单流程或单智能体作为对照，解释任务独立性带来的收益，以及通信、冲突、延迟和失败恢复的代价，不能用角色数量证明方案更好。</p>
+<details data-knowledge-key="agent-eval-framework">
+<summary>（1）怎么设计评价体系？搭过相应的评测系统吗？</summary>
+</details>
+<p>先定什么算完成。比如查订单，既要答对状态，也不能读到别人的订单。把正常、缺信息和越权请求放进隔离的评测集，用同一环境比较版本。如果搭过系统，就沿一次回归讲清任务怎么跑、结果怎么判、失败样本怎么回看。</p>
 
-<details data-knowledge-key="rag-pipeline"><summary>（4）知识库如何搭建？做过哪些性能优化？</summary></details>
-<p>沿数据清洗、切分、索引、检索、重排与证据装配说明知识库链路，再先测量瓶颈和质量损失。按真实结果比较检索参数、索引或缓存等改动，同时观察召回质量、延迟与成本；原文未给具体实现，不能把这些候选方案当作作者做过的优化。</p>
+延伸阅读：[Agent 评测](../../../knowledge/llm/production/agent-eval-framework.md)。
 
-<details data-binding-status="pending_semantic_verification"><summary>（5）实践中遇到过哪些困难，如何解决？</summary><p>关联知识点待核实。</p></details>
-<p>原文没有记录具体项目、追问对象或现场回答，具体问题仍待补充。选择一次真实问题，交代预期与实际行为的差异，以及当时的约束。沿复现、证据、假设验证、修复和回归说明自己的行动，并保留尚未解决的部分，避免只报框架名称或将一次偶然成功当成修复。</p>
+<details data-knowledge-key="multi-agent">
+<summary>（2）项目里用的是多智能体吗？整体工作流是什么样的，为什么这样选？</summary>
+</details>
+<p>先说真实做法，再顺着一个任务讲谁拆分、各分支拿到什么信息、最后谁核对结果。只有分支需要独立探索或隔离上下文时，拆成多个智能体才可能合算。两个固定查询并行跑就能解决时，还要掂量额外的通信和等待成本。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（6）针对实习工作内容的询问（具体问题未记录）。</summary><p>关联知识点待核实。</p></details>
-<p>原文没有记录具体项目、追问对象或现场回答，具体问题仍待补充。按自己负责的模块、日常任务、协作接口与交付阶段说明工作，准备一两个可继续追问的具体例子。个人完成、他人指导和团队发布分别交代；涉及内部代码或业务数据时，只说明获准公开的内容。</p>
+延伸阅读：[多智能体选型](../../../knowledge/llm/agent/multi-agent.md)。
 
-<details data-binding-status="pending_semantic_verification"><summary>（7）编程任务：实现日志分析系统，计算关键指标。</summary><p>关联知识点待核实。</p></details>
-<p>原文没有给出日志格式、指标定义、输入输出或规模，完整题目条件仍待补充。可以先澄清统计对象、时间窗口、失败判据与坏数据处理，再设计解析和聚合；具体代码与结果必须以澄清后的条件为准，不能自行还原题目。</p>
+<details data-knowledge-key="rag-pipeline">
+<summary>（3）知识库是怎么搭的？做过哪些性能优化？</summary>
+</details>
+<p>文档先清洗和切块，带上版本与访问范围建索引。查询时在有权看的范围里召回、重排，再把原文片段送给模型。优化要先分段计时，比如重排最慢就试着减少候选，用同一批问题同时比较尾部延迟和关键证据召回率。</p>
 
-<details data-knowledge-key="agent-coding"><summary>（8）平时使用 AI 的频率如何，占比多少？</summary></details>
-<p>用实际任务说明在哪些环节使用 AI，例如理解代码、生成候选补丁或辅助检查，并解释自己怎样验证结果。谈占比时说明统计时段与分母，没有记录就如实说明估计范围，不能替作者补写比例，也不能把生成代码量直接当作提效证据。</p>
+延伸阅读：[RAG 知识库](../../../knowledge/llm/rag/rag-pipeline.md)。
 
-## 关联复习
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）实践中碰到过哪些困难？怎么解决的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以从一次排障讲起。比如答案引用了过期规定，就用同一条请求依次查索引版本、返回片段和模型实际收到的内容。找到旧版本混进来的第一步，修完再用新旧规定都存在的样本回归。</p>
 
-- [项目经历与面试表达](../../../knowledge/career/agent-resume-interview.md)
-- [Agent 评测](../../../knowledge/llm/production/agent-eval-framework.md)
-- [多智能体选型](../../../knowledge/llm/agent/multi-agent.md)
-- [RAG 知识库](../../../knowledge/llm/rag/rag-pipeline.md)
-- [日志与指标](../../../knowledge/backend/devops/logging-monitoring.md)
-- [AI 编程与验证](../../../knowledge/llm/agent/agent-coding.md)
+## 实习工作与编程环节
+
+原记 6 还提到对实习工作内容的询问，未记下具体问题。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（5）如何实现一个日志分析系统，计算关键指标？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先确认日志格式、统计窗口和指标定义。比如按请求统计错误率，就先按约定处理重复记录和无效行，再用失败请求数除以有效请求总数。空窗口标为无数据，坏行单独计数。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（6）平时用 AI 多吗？占比多少？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先把占比的分母说清。比如按最近一个月完成的任务统计，记录哪些环节用了 AI、哪些结果经过自己核对。没有记录就说明是估计，不能从使用比例直接推出节省了多少时间。</p>
+
+## 补充阅读（按页面题号）
+
+- 第 4 题的延伸阅读：[项目经历与面试表达](../../../knowledge/career/agent-resume-interview.md)。
+- 第 5 题的延伸阅读：[日志与指标](../../../knowledge/backend/devops/logging-monitoring.md)。
+- 第 6 题的延伸阅读：[AI 编程与验证](../../../knowledge/llm/agent/agent-coding.md)。
