@@ -1,64 +1,67 @@
-以下原题或题目类别依据候选人的公开自述整理，经历、实现效果与面试结果未经独立证明。每题后的短答是独立教学归纳，不是作者现场回答；未记录的追问不补写。
+## 面试记录与题序
 
-“open claw”未绑定版本或实现，只讨论可核实的通用机制。
+字节跳动 AI 开发实习二面，原帖发表于 2026 年 4 月，未写面试当天的日期。原文从模型选择问到智能体通信，其中几项只留下协议名。下面按原顺序列题，短答是编辑整理的练习思路。
+
+## 项目与模型
 
 <details data-knowledge-key="transformer-arch">
-<summary>（1）为什么用transformer，为什么不用其他模型比如LSTM</summary>
+<summary>（1）为什么选 Transformer，没选 LSTM 之类的其他模型？</summary>
 </details>
-
-Transformer 的注意力便于建模位置之间关系，训练可并行处理序列；LSTM 按序递归且有不同计算与归纳偏置。选型需比较数据量、长度、时延和基线，不能认为 Transformer 必然更好。
+<p>如果任务要用到相隔很远的信息，Transformer 可以让两个位置通过注意力直接建立联系，训练时也能并行处理多个位置。LSTM 逐步更新状态，适合连续到来的数据。我会用同一批样本比较误差、延迟和内存开销再选。</p>
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（2）怎么分析流量</summary>
+<summary>（2）怎么分析流量？</summary>
 <p>关联知识点待核实。</p>
 </details>
+<p>先确认这里的流量指请求数、字节量还是访问人数。拿请求数举例，我会按固定时间窗统计，跟前几周相同时段比较，再按接口和来源拆开，看峰值是普遍上涨还是个别请求反复重试。</p>
 
-先明确流量单位、时间窗口、采样与来源，再看分布、峰值、异常和特征变化。模型分析要防数据泄漏并用时间切分验证，原帖未给具体数据，不能编造业务指标。
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）可视化怎么体现？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>如果是展示流量变化，我会先画按时间排列的曲线，标清单位和统计间隔。做了预测的话，再叠上真实值和预测值，把误差最大的几段标出来，方便回到原始数据查原因。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）怎么保证模型的可解释性？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会挑一条预测，把某个特征换成合理的对照值，观察结果怎么变。再换几条相似样本，看同样的解释能不能成立。这样能解释特定样本的变化，单靠一张注意力图不能证明因果关系。</p>
 
 <details data-knowledge-key="transformer-arch">
-<summary>（3）可视化怎么体现，模型的可解释性怎么保证</summary>
+<summary>（5）注意力机制在你的项目里怎么用？</summary>
 </details>
+<p>如果输入是一段时间序列，我会把各位置的表示投影成查询、键和值。用查询和键的点积除以键维度的平方根，经过 softmax 得到权重，再对值加权求和。任务不能使用未来观测时，要在 softmax 前屏蔽未来位置。</p>
 
-图表应标明单位、窗口与样本，展示预测、误差和代表性异常；解释可结合特征影响与反例。注意力权重可提供线索，但不能直接当作因果解释。
-
-<details data-knowledge-key="transformer-arch">
-<summary>（4）讲一下注意力机制在你的项目怎么应用的</summary>
-</details>
-
-说明 query/key/value 如何形成相关性权重并聚合信息，再对应到项目的时间或序列特征。具体用了哪层与掩码应以实现为准，不把注意力图当正确性的证明。
+## 协议与可信通信
 
 <details data-knowledge-key="mcp-protocol">
-<summary>（5）A2A协议</summary>
+<summary>（6）A2A 协议（原帖只记了考点）</summary>
 </details>
-
-A2A 面向智能体之间发现能力、提交任务和交换任务状态等协作；需以选定版本定义消息和生命周期。协议不自动建立信任，身份与权限仍要单独实现。
+<p>A2A 让一个智能体把任务委托给另一个智能体。发起方可以先看对方的能力说明，再发消息。对方能直接回复，也可以给一个任务标识，让发起方继续查看进度和获取结果。</p>
 
 <details data-knowledge-key="mcp-protocol">
-<summary>（6）MCP协议</summary>
+<summary>（7）MCP 协议（原帖只记了考点）</summary>
 </details>
-
-MCP 主要连接宿主与工具/资源服务，支持发现和调用；A2A 的智能体任务协作处于另一层。不能只因都叫通信协议就认为可以直接互换。
+<p>MCP 让应用用约定的方式接入工具和资源。比如助手要查文档，客户端先发现搜索工具和参数要求，再发起调用。服务端仍要检查当前用户能访问哪些文档。</p>
 
 <details data-knowledge-key="agent-identity-auth">
-<summary>（7）智能体可信通信怎么实现的</summary>
+<summary>（8）智能体之间怎么实现可信通信？</summary>
 </details>
+<p>先建立加密通道并验证对端身份，再检查请求方代表谁、有权做什么。每次请求把有效期和唯一标识纳入完整性保护，接收方检查过期和重复，留下审计记录。即使身份可信，返回的事实也要核实。</p>
 
-先认证通信主体，再检查受委托权限、消息完整性、重放与审计。TLS、令牌与业务授权各解决一部分问题，可信通信不意味着对方返回内容一定真实。
-
-<details data-knowledge-key="http-message">
-<summary>（8）Https在项目中的应用</summary>
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）项目里怎么用 HTTPS？</summary>
+<p>关联知识点待核实。</p>
 </details>
-
-HTTPS 用 TLS 保护传输机密性与完整性并认证服务器，仍需校验证书和主机名。它不替代应用身份、对象权限或内容校验，应用内部日志也要保护。
+<p>以客户端调用后端接口为例，客户端要校验证书链和主机名，再通过 TLS 保护传输内容。如果网关终止了 TLS，还要单独确认到后端这一段怎么保护。登录和资源权限仍由应用检查。</p>
 
 <details data-knowledge-key="oauth2">
-<summary>（9）Oauth的作用</summary>
+<summary>（10）OAuth 有什么作用？</summary>
 </details>
+<p>以 OAuth 2.0 为例，用户可以只授权一个应用读取日历，不把自己的密码交给它。应用拿访问令牌去请求资源，服务端核对令牌有效期、适用对象和权限范围。如果还要确认登录身份，可以配合 OpenID Connect。</p>
 
-OAuth 2.0 是委托授权框架，访问令牌用于获准访问资源；用户登录通常还需对应身份协议。限定受众、scope 与期限，并按实际流程验证，不能把 OAuth 直接当用户密码传输。
-
-<details data-knowledge-key="agent-supply-chain">
-<summary>（10）了解新技术吗比如open claw</summary>
+<details data-binding-status="pending_semantic_verification">
+<summary>（11）了解哪些新技术，比如 open claw？</summary>
+<p>关联知识点待核实。</p>
 </details>
-
-先确认 OpenClaw 的实际仓库、版本和部署方式，再阅读能力、工具权限与依赖。原帖只给名称，不能断言其具体插件或默认安全设置；试用前以文档和隔离实验验证。
+<p>我会先确认这里指的是哪个项目和版本。如果指的是个人智能体助手，可以拿一项实际试过的任务，讲清它怎么接收请求、调用工具和交付结果。只读过资料的话，我会说明哪些能力还没验证。</p>
