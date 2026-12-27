@@ -11,7 +11,7 @@
 <details data-knowledge-key="agent-memory">
 <summary>（2）短期记忆、长期记忆和刚才说的搜索场景有什么关系？</summary>
 </details>
-<p>短期记忆保留这轮任务的进度和限制，长期记忆保存以后还用得上的信息。搜索解决的是这一次要取回哪些内容。比如按用户偏好找餐厅，先看本轮说了什么，再查有权使用、仍然有效的偏好，遇到冲突先确认。</p>
+<p>短期记忆保留这轮任务的进度和限制，长期记忆保存以后还用得上的信息。搜索解决的是这一次要取回哪些内容。比如按用户偏好找餐厅，先看本轮说了什么，再查有权使用、仍然有效的偏好，遇到冲突先确认。作用域不等于存储类型：长期记忆不必是向量库，短期恢复状态也可以存到数据库。</p>
 
 延伸阅读：<a href="../../../knowledge/llm/agent/agent-memory.md">知识详解</a>
 
@@ -58,7 +58,7 @@
 <details data-knowledge-key="agent-skill-design">
 <summary>（9）Skill 的渐进式披露是怎么实现的？</summary>
 </details>
-<p>发现阶段只读名称和描述等元信息，任务匹配后再加载对应的 SKILL.md。步骤里引用的模板和参考资料，用到时再打开。脚本还要核对路径和执行权限，不能发现一个就自动跑一个。</p>
+<p>发现阶段只读名称和描述等元信息，任务匹配后再加载对应的 SKILL.md。步骤里引用的模板和参考资料，用到时再打开。脚本还要核对路径和执行权限，不能发现一个就自动跑一个。加载后应记录所用版本、内容摘要和资源访问轨迹，便于事后重放及核查。</p>
 
 延伸阅读：<a href="../../../knowledge/llm/agent/agent-skill-design.md">知识详解</a> · <a href="https://agentskills.io/specification">格式规范</a> · [Agent Skills：格式与渐进式披露](https://agentskills.io/specification)
 
@@ -69,7 +69,7 @@
 <details data-knowledge-key="algorithm-linked-list">
 <summary>（10）LeetCode 21，合并两个有序链表。</summary>
 </details>
-<p>假设两条非降序链表无环、没有共享节点，而且允许改指针。我会设一个哑节点，每次把较小的表头接到尾部，相等时先取第一条，再推进选中的那条。一路用完就接上另一路剩余部分，时间 O(m+n)，额外空间 O(1)。</p>
+<p>假设两条非降序链表无环、没有共享节点，而且允许改指针。我会设一个哑节点，每次把较小的表头接到尾部，相等时先取第一条，再推进选中的那条。一路用完就接上另一路剩余部分，时间 O(m+n)，额外空间 O(1)。复用原节点会改变原链表拓扑，如果要求保留输入链表，应新建结果节点，额外空间随输出节点数增长。</p>
 
 延伸阅读：<a href="../../../knowledge/cs/algorithm/algorithm-linked-list.md">知识详解</a>
 
