@@ -9,6 +9,12 @@ description: Turn raw collected interview experiences (牛客/nowcoder 面经) f
 
 **项目模式**：以 `AmbitionC/front-end-journey-resource` 为内容唯一真相源。动手前先看仓库当前状态，不要依赖记忆里的路径/schema。整理发布只改本仓库，**不要**为发布去改 `fe-journey-faas` / `front-end-journey` / `front-end-journey-manager`。详见 [references/fe-journey-integration.md](references/fe-journey-integration.md)。
 
+
+## 既有面经的逐篇审查
+
+先比真实来源、原题序、原短答和实际阅读器，判断 KEEP / MINIMAL_FIX / RESTRUCTURE；完整准确且自然的旧文保留原SHA。事实/语义绑定错误局部修；原题真实缺失或多问误合组才按原序恢复。拆题保留原有专业术语、机制、工程指标、反例、成立边界、代码复杂度及准确链接，不能把专业问答降成泛泛建议。原文已合格，不新计热度、不改源/权益/更新时间、不进修改PR；原样通过独立登记，候选不算上线。自然采集质量/源绑定/审核发布不变。
+
+
 ## 输入
 
 `_inbox/<source>/<日期-ID-标题>/`（当前 `<source>` 主要是 `nowcoder`），每条含：
