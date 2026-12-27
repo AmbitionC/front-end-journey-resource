@@ -424,14 +424,14 @@
             "isLeaf": true,
             "filePath": "llm/prompt",
             "contentStatus": "published",
-            "heat": 11,
+            "heat": 12,
             "currRank": 5,
             "updatedAt": "2026-12-14",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "提示把任务、证据和输出要求组织成可测试合同，通常不更新模型参数。先诊断失败并建立提示基线，再按稳定行为缺口、可靠示范与验收结果评估微调；动态事实、工具权限和输出验证分别处理。 全栈提示先给范围、技术栈、接口和验收，缺条件先澄清；再拆前端、后端、联调和测试，估工作量区间与依赖风险。生成方案不能代替真实能力或交期证据。"
             },
-            "interviewCount": 5,
+            "interviewCount": 6,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1349,14 +1349,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 46,
+            "heat": 47,
             "currRank": 5,
             "updatedAt": "2026-12-24",
             "interviewBaseHeat": 1,
             "quickRead": {
               "text": "Skill 是可按需加载的一类任务做法，工具负责具体操作，宿主负责发现、权限和执行边界。适用于需要复用多步流程与验收标准的任务；安装后还需验证目录发现、依赖与正反例表现，不能将安装等同于授权。"
             },
-            "interviewCount": 45,
+            "interviewCount": 46,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1381,14 +1381,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 37,
+            "heat": 38,
             "currRank": 5,
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "MCP 帮应用调用外部能力，A2A 让智能体间委托并跟踪任务，两者不必同时使用。MCP 2025-11-25 先初始化，2026-07-28 逐请求声明版本；按对方实际支持版本和传输接入。工具发现成功不等于获准，也不证明业务动作完成。"
             },
-            "interviewCount": 31,
+            "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
           },
           {

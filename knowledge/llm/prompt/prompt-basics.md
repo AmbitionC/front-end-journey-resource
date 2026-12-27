@@ -211,6 +211,7 @@ Prompt 优化应与模型版本、参数、检索和工具变更一起记录。�
 - [字节 Agent：幻觉、任务恢复与 Java 基础](../../../interview/bytedance/base/bytedance-base-50.md)
 - [字节 Agent 实习：推理、微调与工具编排](../../../interview/bytedance/base/bytedance-base-51.md)
 - [松鼠 AI 一面：分片上传、Java 基础与异步大模型链路](../../../interview/songshu/ai/songshu-ai-1.md)
+- [百度架构实习一二面：C++ 基础、MCP 与 Skill](../../../interview/baidu/base/baidu-base-1.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
