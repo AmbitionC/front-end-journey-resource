@@ -1,27 +1,84 @@
-记录自述为字节中国交易与广告方向 AI 全栈实习一面，作者表示希望进入二面。帖子发表于 2026 年 11 月 7 日，实际面试日期未注明，经历未获企业独立证实。仅整理已见文字；项目实现、框架版本及 `pi` 的准确身份没有披露，相关问题保留待补。
+## 从项目架构到最长回文
 
-以下短答是编辑整理的复习思路，不代表当事人的现场回答、实际架构或面试结果。
+这份字节跳动中国交易与广告方向的 AI 全栈实习一面记录发表于 2026 年 11 月 7 日，未注明面试日期。原文有 8 组问题，从项目架构追到工具和 Skill 的开销，最后考最长回文子串。以下短答供练习，项目分工、框架版本和面试结果均未披露。
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）项目整体架构是什么？为什么选择这些技术和框架？Spring AI 和 pi 的职责有什么区别？</summary><span>关联知识点待核实。</span></details>
-<p>项目事实与关键词待补：原文没有给出实际架构、依赖版本，也没有说明 pi 是哪个项目或组件，不能替作者分配它与 Spring AI 的职责。应先补充依赖标识、模块输入输出、个人负责范围和选型证据，再比较能力与边界；本组保持未绑定，不以同名产品代填。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）项目整体架构是什么？为什么选择这些技术和框架？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以选一条真实请求，讲清输入交给谁、下一步由谁决定、状态存在哪儿，失败后从哪一步恢复。再挑一个选型，讲当时最难满足的要求、比较过的方案，以及最后接受了什么代价。</p>
 
-<details data-knowledge-key="agent-memory-architecture"><summary>（2）上下文和项目记忆做了哪些建设？多 Agent 之间如何协作？</summary></details>
-<p>先区分当前上下文、可恢复任务状态与带来源的长期记忆，按权限和预算选择需要加载的内容。多 Agent 通过明确的任务、输入输出与证据合同协作，共享可变记忆还需版本和冲突处理；原文没有记录实际建设，不能把这套教学设计说成作者项目。 <a href="../../../knowledge/llm/agent/agent-memory-architecture.md">知识详解</a> · <a href="../../../knowledge/llm/agent/multi-agent.md">协作取舍</a></p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）Spring AI 和 pi 的职责有什么区别？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先确认 pi 指的是哪个包或服务，再顺着同一次调用看谁发模型请求、谁执行工具、谁决定结束。即使两边都能调用模型，也要看项目实际用了哪一层，光凭名字分不出职责。</p>
 
-<details data-knowledge-key="mcp-protocol"><summary>（3）MCP 是怎么接入的？MCP 和 A2A 有什么区别？</summary></details>
-<p>先固定协议版本与传输，核对服务器身份、实际能力、参数和授权，再验证一次调用及错误处理。MCP 规范工具、资源等外部能力交互，A2A 面向智能体之间的任务协作，远端 Agent 内部也可以使用 MCP；协议名相同不保证版本兼容，原项目接入方式仍未披露。 <a href="../../../knowledge/llm/agent/mcp-protocol.md">知识详解</a></p>
+<details data-knowledge-key="agent-memory-architecture">
+<summary>（3）上下文和项目记忆做了哪些建设？</summary>
+</details>
+<p>可以把一次任务分成三层。当前轮只带目标和必要证据，中断后靠检查点接着做，跨会话才要保存带来源的项目事实。取回旧事实时先核对版本和访问权限，过期的决定别再传给模型。</p>
 
-<details data-knowledge-key="agent-tool-selection"><summary>（4）MCP 暴露的工具太多会带来什么问题？能否在工具注册阶段处理？</summary></details>
-<p>全部 schema 进入上下文会增加输入量和相似能力的混淆，可在受控注册表保存清晰描述、版本与适用边界，再按当前身份和任务提供少量候选。注册时校验不等于调用时授权，用户、资源和权限变化后仍须重新检查；分层发现与按需加载是宿主设计选择，不能冒充所有 MCP 服务的自动能力。 <a href="../../../knowledge/llm/agent/agent-tool-selection.md">知识详解</a></p>
+延伸阅读：<a href="../../../knowledge/llm/agent/agent-memory-architecture.md">知识详解</a>
 
-<details data-knowledge-key="agent-skill-design"><summary>（5）有了 MCP 和 A2A，为什么还需要 Skill？Skill 的实现机制是什么？</summary></details>
-<p>MCP 负责外部能力交互，A2A 负责智能体任务互操作，Skill 则封装可复用的任务做法、说明和资源，三者可以组合。以 Agent Skills 格式为教学例子，先发现名称和描述，命中后读 SKILL.md 正文，再按需取参考资料或脚本；加载说明不会自动授予工具权限，也不证明原项目采用该格式。 <a href="../../../knowledge/llm/agent/agent-skill-design.md">知识详解</a></p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）多 Agent 之间如何协作？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以让各个 Agent 在同一份数据快照上分头查证，交回结论和证据，再由一个负责人合并。若两边都能写同一份状态，提交时要检查版本，防止晚到的旧结论覆盖新决定。</p>
 
-<details data-knowledge-key="agent-skill-design"><summary>（6）如果有几百个 Skill，怎么减少上下文占用？领域划分不清、选错领域或者任务跨领域时怎么办？</summary></details>
-<p>让小目录或检索候选先进入上下文，只加载必要正文和资源，并测量目录本身的开销。领域可多标签召回，跨域任务按依赖拆分；初选不适用时保留原目标与已完成动作，在允许目录内有界重选或澄清，避免重复执行。用跨域、错域和无匹配用例同时验证任务成功、token 与延迟，不能只报告压缩比例。 <a href="../../../knowledge/llm/agent/agent-skill-design.md">知识详解</a></p>
+<details data-knowledge-key="mcp-protocol">
+<summary>（5）MCP 是怎么接入的？</summary>
+</details>
+<p>先确认客户端和服务端支持的协议版本与传输方式，再按这个版本发现可用工具。拿一个只读调用走通参数校验、授权和结果处理，再用越权参数确认会被拒绝。</p>
 
-<details data-knowledge-key="llm-cost-optimize"><summary>（7）Agent 任务轮次多、Token 消耗大，面对几百上千用户时如何降低成本？</summary></details>
-<p>先按任务记录输入、输出、缓存与重试用量，区分单任务耗费和并发总量，再处理无进展循环、重复上下文和过长工具结果。可比较模型路由、稳定前缀缓存、可追溯摘要及适合离线工作的批处理，同时计算检索和摘要的额外成本。所有方案都要在同一任务集检查质量、尾延迟和用户隔离；用户数量本身不能推出固定容量或节省幅度。 <a href="../../../knowledge/llm/production/llm-cost-optimize.md">知识详解</a></p>
+延伸阅读：<a href="../../../knowledge/llm/agent/mcp-protocol.md">知识详解</a>
 
-<details data-knowledge-key="algorithm-string"><summary>（8）求字符串中最长回文子串的长度，要求 O(N²) 时间复杂度。</summary></details>
-<p>枚举每个字符的奇数中心和相邻间隙的偶数中心，在两端相等时向外扩展，更新最大连续子串长度，最坏时间 O(N²)。原题未给字符集、长度范围和空串规则，应先确认计数单位；若教学实现先转 code point 数组，数组额外空间是 O(N)，不能把整个实现说成常数空间，也不能换成最长回文子序列。 <a href="../../../knowledge/data-structure/algorithm/algorithm-string.md">知识详解</a></p>
+<details data-knowledge-key="mcp-protocol">
+<summary>（6）MCP 和 A2A 有什么区别？</summary>
+</details>
+<p>要让应用读取资源、调用工具，可以用 MCP。要把一项工作委托给另一个智能体，由它决定怎么做、必要时回报任务进度，可以用 A2A。接到任务的智能体内部也可以再用 MCP。</p>
+
+<details data-knowledge-key="agent-tool-selection">
+<summary>（7）MCP 暴露的工具太多有什么影响？注册阶段能处理吗？</summary>
+</details>
+<p>把所有工具说明都塞给模型会占用上下文，名字和参数相近还容易选错。注册时可以标明用途、参数和权限范围，去掉重复定义，运行时再按用户权限和当前任务筛出少数候选。执行前仍要核准具体资源和操作。</p>
+
+延伸阅读：<a href="../../../knowledge/llm/agent/agent-tool-selection.md">知识详解</a>
+
+<details data-knowledge-key="agent-skill-design">
+<summary>（8）有了 MCP 和 A2A，为什么还需要 Skill？Skill 怎么实现？</summary>
+</details>
+<p>MCP 能接工具，A2A 能委托任务，具体按哪些步骤做、怎样验收，可以写进 Skill 复用。以 Agent Skills 为例，宿主先读名称和描述，命中后再读 SKILL.md 和必要资源，执行权限仍由宿主控制。</p>
+
+延伸阅读：<a href="../../../knowledge/llm/agent/agent-skill-design.md">知识详解</a>
+
+<details data-knowledge-key="agent-skill-design">
+<summary>（9）有几百个 Skill，怎么减少上下文占用？</summary>
+</details>
+<p>先在模型上下文之外检索目录，只给模型少量候选的简短说明。选定后再读正文，用到哪份参考资料才加载哪份。目录描述也会消耗 token，要一起计入预算。</p>
+
+延伸阅读：<a href="../../../knowledge/llm/agent/agent-skill-design.md">知识详解</a>
+
+<details data-knowledge-key="agent-skill-design">
+<summary>（10）领域划分不清、选错领域或任务跨领域时怎么办？</summary>
+</details>
+<p>边界模糊时给 Skill 打多个标签，让不同领域的候选一起参与选择。选错了就保留进度，在授权目录里扩大一次搜索，仍拿不准就澄清。跨域任务按依赖拆开，换 Skill 前先确认已完成的写操作，避免重复。</p>
+
+<details data-knowledge-key="llm-cost-optimize">
+<summary>（11）Agent 任务轮次多、消耗的 token 多，面对几百上千用户怎么降成本？</summary>
+</details>
+<p>先算每个成功任务花了多少钱，把重复输入、过长的工具返回和无效重试拆开看。历史反复发送就只保留关键状态和证据，循环没进展就及时停。用同一批任务复测成功率和高分位延迟，缓存也要按用户权限隔离。</p>
+
+延伸阅读：<a href="../../../knowledge/llm/production/llm-cost-optimize.md">知识详解</a>
+
+<details data-knowledge-key="algorithm-string">
+<summary>（12）怎样用 O(N²) 时间求字符串中最长回文子串的长度？</summary>
+</details>
+<p>奇数长度以字符为中心，偶数长度以相邻字符的间隙为中心。只要两端都没越界且字符相同，就更新最大长度，再向外扩一步。中心有 O(N) 个，每个最多扩 O(N) 步。字符怎么计数、空串怎么处理要先约定。</p>
+
+延伸阅读：<a href="../../../knowledge/data-structure/algorithm/algorithm-string.md">知识详解</a>
+
+## 按题号查阅的补充资料
+
+第 4 题　<a href="../../../knowledge/llm/agent/multi-agent.md">协作取舍</a>
