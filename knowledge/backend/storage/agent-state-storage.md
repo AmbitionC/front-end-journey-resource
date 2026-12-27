@@ -1,13 +1,13 @@
-Agent 状态不是一段可以无限追加的聊天记录。生产系统至少要区分 Thread、Run、Checkpoint、Event、Artifact 和 Long-term Memory：它们的身份、更新频率、一致性、保留期与重放语义不同。混进一张 JSON 表会让恢复、并发、删除和审计都变得不可解释。
+负责执行支付任务的进程（Worker） 刚发出请求就掉线。接手的 Worker 看见聊天记录里写着“正在付款”，能再付一次吗？先停下来。它得从保存的执行进度找回这笔操作的编号，再向收款方查证。查到已扣款就取回原结果，查不清就先对账。
 
-[LangGraph Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)用 thread 组织连续执行，并在图步骤边界保存 checkpoint。这是一个具体框架的实现，但它清晰展示了“会话容器”和“某次执行快照”不是同一概念。
+[LangGraph Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) 用 Thread 串起多次执行，配置[检查点存储](https://docs.langchain.com/oss/python/langgraph/checkpointers)后，在图的每个同步步骤边界保存快照。下图再加上应用自己的操作账本。沿图先看谁有权接着写，再看谁能证明钱已扣。
 
-![旧 Worker 把检查点快照、追加事件和制品、幂等账本写到容器之外；崩溃或迁移后，新 Worker 先拿新 lease 和 fencing token 挡住旧 Worker，再载入可信快照、从事件序号往后重放、逐个查询外部操作状态，已提交的取回结果、未知的先对账，验收通过后才继续](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-state-worker-migration-recovery-anim.dark.png)
-*图：运行时可以替换，任务身份、版本化状态和已提交副作用必须留在容器之外；图中的账本状态用于指导恢复，不能单独保证跨系统恰好一次。*
+![Worker 宕机迁移恢复（可逐步播放）：旧 Worker 执行时持续把检查点快照、事件和幂等账本写到容器外；执行到 step 18 时崩溃，容器里的东西全丢；新 Worker 抢到 lease 42，写端登记 42 并逐次核验，拒绝旧 token 41；随后载入快照 v19、从事件 184 往后重放、查询 op_8 的真实状态并取回已提交的结果，验收通过后从 step 19 继续](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-state-worker-migration-recovery-anim-v2.dark.png)
+*图：假设旧容器的本地数据都不可用。新 Worker 拿到第 42 号写入令牌，存储端拒绝旧的 41 号。账本里的 `op_8` 还只记着“已发出”，直到查回外部结果才确认提交。*
 
 ## 聚合与标识
 
-推荐层级：
+下面是一种应用内的归属关系。长期记忆可以跨会话使用，另按主体和用途划分。表怎么拆由存储需求决定。
 
 ~~~text
 tenant_id
@@ -16,18 +16,18 @@ tenant_id
       checkpoint_id / checkpoint_version
       event_seq
       artifact_id
-memory_id
+  memory_id
 ~~~
 
 Thread 表达一个长期交互或业务上下文，Run 是一次有开始和终态的执行。相同 Thread 可以顺序或按明确分支创建多个 Run；系统要定义是否允许并发写同一 Thread。Checkpoint 属于 Run 的某个版本，不能只用“latest”作为不可变引用。
 
-ID 使用不可猜测全局唯一值，但所有查询仍带 tenant 条件。外部 URL 中的 ID 不是授权凭据。存储主键、对象 key、Trace 和审计都使用相同逻辑身份，避免恢复时靠模糊文本匹配。
+会话 ID 应唯一且难猜，但它只负责定位记录。比如同一租户的甲、乙各有私有会话，乙拿到甲的 `thread_id`，即使租户条件匹配也无权读取。服务端从已验证的身份取得租户和主体，每次读写、恢复、下载制品时都[核对当前权限](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)。客户端给的 ID、旧授权或缓存命中都不能替代这一步。 状态表、对象路径和审计记录用同一组逻辑 ID 关联，恢复时不用猜是哪条消息。
 
 ## Thread 与 Run
 
 Thread 保存稳定元数据：所有者、标题、当前分支、策略、默认记忆作用域和最近活动时间。不要把完整消息数组每次整体覆盖；消息或事件单独追加，Thread 只引用 head version。
 
-Run 保存输入引用、release bundle、状态、deadline、预算、当前 step、终态、错误和父 Run。状态通过 compare-and-set 或版本号更新，防止两个 Worker 覆盖。取消、审批和 lease 是持久状态，不依赖进程内变量。
+Run 保存输入引用、发布版本、状态、截止时间、预算、当前步骤、终态、错误和父 Run。更新时由 Worker 带上次读到的版本，存储端检查它是否仍然有效。取消、审批和租约（限时执行权）也要持久化，才能在换 Worker 后继续生效。
 
 ### Session、Transcript、Summary 与 Checkpoint
 
@@ -37,7 +37,7 @@ Run 保存输入引用、release bundle、状态、deadline、预算、当前 st
 
 ## Checkpoint
 
-Checkpoint 是可恢复边界的版本化快照：
+看一个已收到付款确认的快照示例。`run_7` 的第 19 版快照已经包含第 184 号事件，接下来要生成答复。这里的 `op_payment_8` 已确认提交，和图中仍待查询的 `op_8` 是两个示例操作。对象地址和时间是占位值。
 
 ~~~json
 {
@@ -55,6 +55,8 @@ Checkpoint 是可恢复边界的版本化快照：
 ~~~
 
 快照先写不可变对象并校验摘要，再以事务更新 checkpoint 索引和 Run head。若只先写 head，进程崩溃会指向不存在的对象。定期快照配合追加事件，避免每步复制巨大状态，也避免恢复时重放数百万事件。
+
+这里 `eventSeq` 表示最后一条已应用事件。若收到 184、185、185、186，跳过 184，同一事件 185 只应用一次，再应用 186。若本例约定序号连续，却先看到 186，要补查 185，不能直接把进度推进到 186。
 
 ## 追加事件
 
@@ -76,9 +78,9 @@ Artifact 是文档、图片、代码、报告等可交付对象，记录 content
 
 ## Resume 与 Replay
 
-Resume 从最新可信 checkpoint 继续未完成工作；Replay 用历史 checkpoint 创建新分支，重算后续步骤。[LangGraph Time Travel](https://docs.langchain.com/oss/python/langgraph/use-time-travel)说明，从 checkpoint 重放时，checkpoint 之前的步骤可视为已记录，之后的模型和工具会重新执行。具体行为属于框架，但提醒了关键风险：重放可能再次产生非确定输出和副作用。
+Resume 从可信快照继续原任务。Replay 从历史快照重新执行后续步骤。若还要改动历史状态，另开分支并记录分支身份。[LangGraph Time Travel](https://docs.langchain.com/oss/python/langgraph/use-time-travel)说明，从 checkpoint 重放时，checkpoint 之前的步骤可视为已记录，之后的模型和工具会重新执行。具体行为属于框架，但提醒了关键风险：重放可能再次产生非确定输出和副作用。
 
-所有外部副作用通过 idempotency ledger。Checkpoint 保存 operationId 与结果引用；恢复时先查询 committed、not_started 或 unknown。已提交读取旧结果，not_started 才执行，unknown 对账。重放分支默认使用模拟工具或新业务意图，不能借历史 UI 按钮再次扣款。
+外部写入要能按 `operationId` 查账。已提交就取回原结果，状态未知先对账。本地还没记录，可能只是回执没到。即便外部当前显示 `not_started`，也要排除旧请求仍可能生效的风险，或由下游可靠去重，再检查当前授权和业务意图。历史重放默认使用模拟工具。
 
 账本与外部写入若不在同一原子边界，仍可能出现外部已经提交而本地尚未记账的窗口。跨重试复用下游认可的幂等键，并核对同键参数；无法确认的结果保留为 unknown，先查询、对账或人工处理。Checkpoint、租约或本地去重记录本身都不能证明远端效果恰好一次。[AWS 的幂等 API 设计](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)说明，幂等标识记录与相关变更需要原子边界及明确的重复请求合同。
 
@@ -88,9 +90,9 @@ Resume 从最新可信 checkpoint 继续未完成工作；Replay 用历史 check
 
 容器迁移或重启的恢复顺序是：
 
-1. 调度器为 `run_id` 获取新 lease 与 fencing token，阻止旧 Worker 继续写；
+1. 调度器为 `run_id` 获取新租约和递增的写入令牌（fencing token），权威存储登记新令牌并在每次写入时核对；
 2. 校验 release bundle 和 checkpoint checksum，恢复最近可信快照；
-3. 从 `eventSeq` 继续重放，重建派生状态和待执行节点；
+3. 只补快照尚未包含的事件，本例从 185 开始，重建派生状态和待执行节点；
 4. 对每个外部 operation 查询 `committed / not_started / unknown`，未知状态先对账；
 5. 重新建立 Trace 和流式连接，向客户端发送带序号的恢复事件；
 6. 通过不变量和验收器确认恢复结果，再继续模型决策。
@@ -101,7 +103,11 @@ Resume 从最新可信 checkpoint 继续未完成工作；Replay 用历史 check
 
 ## 一致性与并发
 
-Run 更新使用 expectedVersion；Worker 同时带 lease fencing token。Thread head 的分支合并需要领域规则，不能 last-write-wins 覆盖审批或用户消息。对象写、事件写和索引更新之间使用事务、outbox 或可恢复两阶段协议。
+图中两个 Worker 的写入令牌先后是 41、42。假设交接只更新租约，Run 的业务数据版本仍是 31。旧 Worker 拿着 31 来写，光比版本会放行。存储端还得在同一次条件更新里核对租约是否有效、令牌是否仍为当前的 42。只发新令牌却无人检查，挡不住迟到的写入。见 [Hazelcast FencedLock 的例子](https://docs.hazelcast.com/hazelcast/5.5/data-structures/fencedlock)。
+
+反过来，同一个 Worker的两次更新都带 42，都按 `expectedVersion = 31` 提交。第一笔把版本推进到 32，第二笔就匹配不到记录了。更新 0 行时停下重读，核实权限和版本后再决定。这里的 [Run 版本检查](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html)防止覆盖新数据，快照版本 19 只定位恢复点。Thread 的分支合并也不能按最后写入覆盖审批或用户消息。
+
+如果 Run 更新和待发通知在同一个数据库里，可以用一个事务同时写入新版本和[待发事件表（outbox）](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)，提交后再投递，接收方仍需去重。回滚能撤掉这两条本地变更，却撤不回收款方已经完成的扣款。
 
 读模型可以最终一致，用事件异步构建搜索和大盘；执行恢复读取权威 Run、checkpoint 和账本。缓存命中不能绕过 tenant 与授权。
 
