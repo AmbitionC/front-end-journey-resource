@@ -37,7 +37,7 @@
 <details data-knowledge-key="agent-state-storage">
 <summary>（6）Session 中断，重启后怎么恢复上下文？</summary>
 </details>
-<p>先核对会话归属，读最近一次可信的检查点，再按序补齐之后的事件，重建这一轮需要的消息。遇到已发出但没收到回执的操作，先拿操作编号查结果，避免重复执行。</p>
+<p>先核对会话归属，读最近一次可信的检查点，再按序补齐之后的事件，重建这一轮需要的消息。遇到已发出但没收到回执的操作，先拿操作编号查结果，避免重复执行。恢复时同时核对检查点与事件格式版本、当前权限，不能照搬历史已经撤销的授权。</p>
 
 <details data-knowledge-key="agent-state-storage">
 <summary>（7）Transcript 会只存原始消息、不存摘要吗？恢复时全量加载原消息，窗口不还是会超长吗？</summary>
@@ -146,7 +146,7 @@
 <details data-knowledge-key="agent-multi-agent-messaging">
 <summary>（24）Reason 和 Worker 两个 Agent 之间怎么传递信息？</summary>
 </details>
-<p>一种做法是 Reason 发任务编号、目标、输入引用和计划版本，Worker 带着同一编号回传进度、结果和证据。消息重发要能去重，旧计划的结果迟到了也不能覆盖新计划。</p>
+<p>一种做法是 Reason 发任务编号、目标、输入引用和计划版本，Worker 带着同一编号回传进度、结果和证据。消息重发要能去重，旧计划的结果迟到了也不能覆盖新计划。建议为结果加输入与输出 Schema，编排后端是任务状态的权威来源，不由两个模型分别维护最终状态。</p>
 
 延伸阅读：[多智能体消息、协议与状态同步](../../../knowledge/llm/agent/agent-multi-agent-messaging.md)。
 
@@ -190,14 +190,14 @@
 <details data-knowledge-key="agent-permission-model">
 <summary>（31）你们给 Agent 做权限控制了吗？具体怎么做？</summary>
 </details>
-<p>我会让工具服务在每次执行前核对当前用户、租户、资源和动作，只给这项任务需要的权限。高风险操作要让用户确认具体对象和参数，参数变了就重新确认。权限被撤销后，即使模型还记得原来的指令，也得拒绝执行。</p>
+<p>我会让工具服务在每次执行前核对当前用户、租户、资源和动作，只给这项任务需要的权限。高风险操作要让用户确认具体对象和参数，参数变了就重新确认。权限被撤销后，即使模型还记得原来的指令，也得拒绝执行。运行时还要按任务下发短期最小权限凭据，并记录脱敏的授权判定和真实操作回执。</p>
 
 延伸阅读：[最小权限、授权与工具调用确认](../../../knowledge/llm/production/agent-permission-model.md)。
 
 <details data-knowledge-key="agent-state-storage">
 <summary>（32）SessionMessage 存在内存里，部署成多个 Pod 后，怎样让同一用户总能访问到保存他会话的那台机器？</summary>
 </details>
-<p>可以按可信的用户标识做粘性路由，实例健康、映射稳定时尽量回到原 Pod。机器退出后没法保证还找得到它，所以关键状态得放在共享存储里，新 Pod 核对会话归属后再恢复。</p>
+<p>可以按可信的用户标识做粘性路由，实例健康、映射稳定时尽量回到原 Pod。机器退出后没法保证还找得到它，所以关键状态得放在共享存储里，新 Pod 核对会话归属后再恢复。多个 Pod 都可能尝试更新同一检查点，权威共享存储需用版本条件更新或有效租约保护，路由本身不能消除并发写入。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（33）用用户 ID 对实例数取模，扩缩容后是不是会有很多用户被重新分配？</summary>

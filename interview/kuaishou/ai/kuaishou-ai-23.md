@@ -39,7 +39,7 @@
 <details data-knowledge-key="db-transaction-lock">
 <summary>（6）快照读和当前读有什么区别？</summary>
 </details>
-<p>快照读按照可见性规则选版本，如果最新记录不可见，就沿着 undo 信息找能读的旧版本。当前读要处理当前记录，比如加锁查询会尝试取得相应的锁，遇到其他事务还没释放的冲突锁就可能等待。</p>
+<p>快照读按照可见性规则选版本，如果最新记录不可见，就沿着 undo 信息找能读的旧版本。当前读要处理当前记录，比如加锁查询会尝试取得相应的锁，遇到其他事务还没释放的冲突锁就可能等待。InnoDB 用 ReadView 按事务可见性规则选择版本；普通一致性读和锁定当前读的行为不可混为一谈。</p>
 
 <details data-knowledge-key="db-transaction-lock">
 <summary>（7）MVCC 怎么解决幻读？</summary>

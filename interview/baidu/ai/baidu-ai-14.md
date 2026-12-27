@@ -32,7 +32,7 @@
 <details data-knowledge-key="prompt-context-compression">
 <summary>（5）上下文压缩有哪些策略？</summary>
 </details>
-<p>重复的工具日志可以先去掉，金额、日期和否定条件这类容易改错的内容尽量留原话，较早的讨论可以整理成带出处的摘要。给下一轮留足输出空间，再检查模型还能不能说清任务目标和没做完的事。</p>
+<p>重复的工具日志可以先去掉，金额、日期和否定条件这类容易改错的内容尽量留原话，较早的讨论可以整理成带出处的摘要。给下一轮留足输出空间，再检查模型还能不能说清任务目标和没做完的事。真正的验收是让压缩后的 Agent 继续完成同一任务并检查约束是否保持，而不仅是复述目标或比较 Token 数。</p>
 
 <details data-knowledge-key="agent-memory-architecture">
 <summary>（6）上下文怎么存储？</summary>
@@ -44,7 +44,7 @@
 <details data-knowledge-key="redis-cache">
 <summary>（7）Cache Aside 的读写策略是什么？</summary>
 </details>
-<p>读的时候先查缓存，没命中再读库、回填。写的时候先提交数据库，再让旧缓存失效。要留意一种时序，慢查询先读出了旧值，等写请求删完缓存才把旧值填回去，所以关键判断还得查权威数据。</p>
+<p>读的时候先查缓存，没命中再读库、回填。写的时候先提交数据库，再让旧缓存失效。要留意一种时序，慢查询先读出了旧值，等写请求删完缓存才把旧值填回去，所以关键判断还得查权威数据。删除缓存失败需要可恢复的失效通知或重试；TTL 可以作为兜底，但不能保证缓存与数据库实时强一致。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（8）Redisson 有什么作用？</summary>
@@ -65,7 +65,7 @@
 <details data-knowledge-key="mysql-index">
 <summary>（11）怎么理解 MySQL 的联合索引？</summary>
 </details>
-<p>以按 a、b、c 排列的 InnoDB 联合索引为例，先按 a 排，a 相同再按 b 排，最后看 c。固定 a 和 b 后就能在这一段里按 c 找范围。只给 b 时，匹配项可能散在很多段，要看执行计划和实际扫描量。</p>
+<p>以按 a、b、c 排列的 InnoDB 联合索引为例，先按 a 排，a 相同再按 b 排，最后看 c。固定 a 和 b 后就能在这一段里按 c 找范围。只给 b 时，匹配项可能散在很多段，要看执行计划和实际扫描量。遇到范围条件后，后续列仍可能用于索引条件下推或覆盖读取，不能机械断言范围列后面全部无用。</p>
 
 ## 一面 · 候选人反问
 
@@ -128,7 +128,7 @@
 <details data-knowledge-key="llm-lora-peft">
 <summary>（21）LoRA 的原理是什么？</summary>
 </details>
-<p>经典 LoRA 冻结原来的权重，用两个较小矩阵的乘积表示要学的权重变化。输入经过这条低秩分支，结果按比例加到原层输出上。中间的秩取得较小时，需要训练的参数就少了，实际效果还得测。</p>
+<p>经典 LoRA 冻结原来的权重，用两个较小矩阵的乘积表示要学的权重变化。输入经过这条低秩分支，结果按比例加到原层输出上。中间的秩取得较小时，需要训练的参数就少了，实际效果还得测。低秩针对的是权重增量；除了参数，还要考虑冻结基座、激活和优化器等各项显存，不能直接按参数比例推算总显存节省。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（22）提到的“准确率上升 20%”是怎么测出来的？</summary>
