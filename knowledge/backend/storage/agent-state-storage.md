@@ -27,7 +27,7 @@ Thread 表达一个长期交互或业务上下文，Run 是一次有开始和终
 
 Thread 保存稳定元数据：所有者、标题、当前分支、策略、默认记忆作用域和最近活动时间。不要把完整消息数组每次整体覆盖；消息或事件单独追加，Thread 只引用 head version。
 
-Run 保存输入引用、发布版本、状态、截止时间、预算、当前步骤、终态、错误和父 Run。更新时由 Worker 带上次读到的版本，存储端检查它是否仍然有效。取消、审批和租约（限时执行权）也要持久化，才能在换 Worker 后继续生效。
+Run 保存输入引用、发布版本、状态、截止时间、预算、当前步骤、终态、错误和父 Run。更新时由 Worker 带上次读到的版本，存储端通过 compare-and-set（CAS，比较并交换）检查它是否仍然有效。取消、审批和租约（限时执行权）也要持久化，才能在换 Worker 后继续生效。
 
 ### Session、Transcript、Summary 与 Checkpoint
 
@@ -105,7 +105,7 @@ Resume 从可信快照继续原任务。Replay 从历史快照重新执行后续
 
 图中两个 Worker 的写入令牌先后是 41、42。假设交接只更新租约，Run 的业务数据版本仍是 31。旧 Worker 拿着 31 来写，光比版本会放行。存储端还得在同一次条件更新里核对租约是否有效、令牌是否仍为当前的 42。只发新令牌却无人检查，挡不住迟到的写入。见 [Hazelcast FencedLock 的例子](https://docs.hazelcast.com/hazelcast/5.5/data-structures/fencedlock)。
 
-反过来，同一个 Worker的两次更新都带 42，都按 `expectedVersion = 31` 提交。第一笔把版本推进到 32，第二笔就匹配不到记录了。更新 0 行时停下重读，核实权限和版本后再决定。这里的 [Run 版本检查](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html)防止覆盖新数据，快照版本 19 只定位恢复点。Thread 的分支合并也不能按最后写入覆盖审批或用户消息。
+反过来，同一个 Worker的两次更新都带 42，都按 `expectedVersion = 31` 提交。第一笔把版本推进到 32，第二笔就匹配不到记录了。更新 0 行时停下重读，核实权限和版本后再决定。这里的 [Run 版本检查](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html)防止覆盖新数据，快照版本 19 只定位恢复点。Thread 的分支合并也不能按最后写入（last-write-wins）覆盖审批或用户消息。
 
 如果 Run 更新和待发通知在同一个数据库里，可以用一个事务同时写入新版本和[待发事件表（outbox）](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)，提交后再投递，接收方仍需去重。回滚能撤掉这两条本地变更，却撤不回收款方已经完成的扣款。
 
