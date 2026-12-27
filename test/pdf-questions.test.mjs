@@ -298,3 +298,63 @@ for (const [reason, source] of [
     }
   });
 }
+
+const cLeaf = soe.find(group => group.children?.some(l => l.key === 'soe-c-language-mcq')).children.find(l => l.key === 'soe-c-language-mcq');
+const cArticle = readFileSync(new URL('../soe/bank-tech/soe-c-language-mcq.md', import.meta.url), 'utf8');
+const cRender = createModuleRenderer('soe', { sourceCommit: 'a'.repeat(40), bookKeys: new Set([cLeaf.key]) });
+const cImg = 'https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/soe-c-language-mcq-array-pointers-v1.png';
+const cInit = 'int a[4] = {2, 4, 6, 8}; int *p = a + 1;';
+const cHeading = '高频考点题 1：先求元素，再求距离';
+function buildC(source = cArticle, answers = 'separate', module = 'soe', leaf = cLeaf) {
+  return buildHtml({ label: '技术', children: [leaf] }, '央国企备考', () => source, cRender, { answers, module });
+}
+function cImageCount(root) {
+  return elements(root, 'img').filter(n => n.attrs.some(a => a.name === 'src' && a.value === cImg)).length;
+}
+const cKeys = node => elements(node, 'strong').map(parse5.serialize).filter(s => s.startsWith('答案：')).map(s => s[3]);
+
+test('C 语言原稿：题册留下真实初始化且不泄露图中两个答案，图和原题键移至答册', () => {
+  const { html, answersBook } = buildC();
+  const [questions] = elements(parse5.parse(html), 'article');
+  const [answers] = elements(parse5.parse(answersBook.html), 'article');
+  assert.equal(cImageCount(questions), 0);
+  assert.deepEqual(cKeys(questions), []);
+  assert.equal(elements(questions, 'code').filter(n => parse5.serialize(n) === cInit).length, 1);
+  assert.match(parse5.serialize(questions), /原图见答案与解析/u);
+  assert.equal(cImageCount(answers), 1);
+  assert.deepEqual(cKeys(answers), ['B','B','C','B','C','C','B','C']);
+  assert.equal(elements(questions, 'h3').filter(n => parse5.serialize(n) === cHeading).length, 1);
+  const answerHtml = parse5.serialize(answers);
+  assert.match(answerHtml, /图：数组对象与指针对象分开表示。/u);
+  assert.match(answerHtml, /下面把数组对象和指针对象分开画，尾后位置只用来确定范围，不是第五个可访问元素。/u);
+  assert.equal(elements(answers, 'code').filter(n => parse5.serialize(n) === cInit).length, 1);
+  assert.ok(answerHtml.indexOf(cImg) > answerHtml.indexOf(cHeading));
+});
+test('C 语言附录仍在答区显示同一原图，inline 保持完整教学原稿', () => {
+  const a = parse5.parse(buildC(cArticle, 'appendix').html);
+  assert.equal(cImageCount(elements(a, 'article')[0]), 0);
+  assert.equal(cImageCount(elements(a, 'section').find(n => n.attrs.some(x => x.name === 'class' && x.value === 'pdf-answers'))), 1);
+  assert.deepEqual(cKeys(elements(a, 'section').find(n => n.attrs.some(x => x.name === 'class' && x.value === 'pdf-answers'))), ['B','B','C','B','C','C','B','C']);
+  const inline = buildC(cArticle, 'inline');
+  assert.equal(cImageCount(parse5.parse(inline.html)), 1);
+  assert.equal(inline.answersBook, undefined);
+  assert.match(inline.html, /下面把数组对象和指针对象分开画/u);
+});
+test('C 语言已审图规则不跨模块、不跨叶子或路径', () => {
+  for (const [module, leaf] of [['civil', cLeaf], ['soe', {...cLeaf, key: 'other-c-language'}], ['soe', {...cLeaf, filePath: 'general'}]]) {
+    const built = buildC(cArticle, 'separate', module, leaf);
+    assert.equal(cImageCount(parse5.parse(built.html)), 1);
+    assert.equal(cImageCount(parse5.parse(built.answersBook.html)), 0);
+  }
+});
+test('C 语言图已审指纹漂移时必须明确停止，不静默丢图或继续泄漏', () => {
+  for (const source of [
+    cArticle.replace('下面把数组对象', '先把数组对象'),
+    cArticle.replace(cImg, cImg.replace('v1.png', 'v2.png')),
+    cArticle.replace(cImg, cImg + '?new=1'),
+    cArticle.replace(/^!\[.*?\]\(.+?\)\n/mu, ''),
+    cArticle + '\n![重复](' + cImg + ')\n',
+  ]) {
+    for (const mode of ['separate','appendix']) assert.throws(() => buildC(source, mode), /soe-c-language-mcq.*复核/u);
+  }
+});

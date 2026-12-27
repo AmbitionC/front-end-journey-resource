@@ -113,6 +113,36 @@ export function preferLightDiagrams(mdText) {
     (all, origin, path) => (RESOURCE_IMAGE_HOSTS.includes(origin) ? `${origin}${path}.light.png` : all));
 }
 
+// C 指针教学图包含第 1 题的两个计算结果以及第 2 题的边界规则。
+// 题册保留原文已有初始化；图片及原说明只移入答案区。原文漂移须重新审校，
+// 不猜测新稿段落，不对相似图片或其他文章做通用过滤。
+const SOE_C_PDF_ARTICLE_SHAS = new Set([
+  '0177b1630510d4ecf0a66ea08efc293f7c056885151c5e0dd8d23a7bc6fd3cbf',
+  '0dca81ae115e15c618ba32c2d1cd66713c63f5cb58d222099b95615d22350a27',
+]);
+const SOE_C_PDF_INITIALIZATION = '设 `int a[4] = {2, 4, 6, 8}; int *p = a + 1;`。';
+const SOE_C_PDF_IMAGE_URL = 'https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/soe-c-language-mcq-array-pointers-v1.png';
+const SOE_C_PDF_IMAGE = '![C 数组 a 的四个元素为 2、4、6、8，指针对象 p 指向 a[1]；a+4 是不可解引用的尾后位置](' + SOE_C_PDF_IMAGE_URL + ')\n'
+  + '*图：数组对象与指针对象分开表示。间距只帮助看清元素关系，不表示实际指针编码或分配器布局。*';
+const SOE_C_PDF_SOURCE_BLOCK = SOE_C_PDF_INITIALIZATION
+  + '下面把数组对象和指针对象分开画，尾后位置只用来确定范围，不是第五个可访问元素。\n\n' + SOE_C_PDF_IMAGE;
+const SOE_C_PDF_FIRST_QUESTION = '高频考点题 1：先求元素，再求距离';
+
+function splitReviewedSoeCImage(markdown, hint) {
+  const fail = () => { throw new Error('soe-c-language-mcq 题册原文或教学图变更，须重新复核题答范围'); };
+  if (!SOE_C_PDF_ARTICLE_SHAS.has(sha256(markdown))
+    || markdown.split(SOE_C_PDF_SOURCE_BLOCK).length !== 2
+    || markdown.split(SOE_C_PDF_IMAGE_URL).length !== 2) fail();
+  const input = markdown.replace(SOE_C_PDF_SOURCE_BLOCK,
+    SOE_C_PDF_INITIALIZATION + '\n\n*原图见答案与解析。*');
+  const split = splitQuestionAnswers(input, { hint });
+  if (split.body.includes(SOE_C_PDF_IMAGE_URL)
+    || split.answers.some(answer => answer.text.includes(SOE_C_PDF_IMAGE_URL))
+    || split.answers.length !== 8 || split.answers[0]?.title !== SOE_C_PDF_FIRST_QUESTION) fail();
+  split.answers[0].text += '\n\n' + SOE_C_PDF_SOURCE_BLOCK;
+  return split;
+}
+
 export function buildHtml(sub, parentLabel, readArticle=readLeafMd, renderMarkdown=(_leaf,text)=>md.render(text), {answers='inline', module}={}) {
   // 在渲染后的 HTML 上换浅色图：已固定的文章要按原文哈希核验，不能先改 Markdown
   const renderArticle = (leaf, text) => preferLightDiagrams(renderMarkdown(leaf, text));
@@ -138,7 +168,10 @@ export function buildHtml(sub, parentLabel, readArticle=readLeafMd, renderMarkdo
     if (answers !== 'inline') {
       const soeEnglishParser = (module === undefined || module === 'soe')
         && leaf.filePath === 'general' && leaf.key === 'soe-english' ? md : undefined;
-      const split = splitQuestionAnswers(mdText, { hint, soeEnglishParser });
+      const reviewedSoeC = (module === undefined || module === 'soe')
+        && leaf.filePath === 'bank-tech' && leaf.key === 'soe-c-language-mcq';
+      const split = reviewedSoeC ? splitReviewedSoeCImage(mdText, hint)
+        : splitQuestionAnswers(mdText, { hint, soeEnglishParser });
       mdText = split.body;
       if (split.answers.length) collected.push({ leaf, answers: split.answers });
     }
