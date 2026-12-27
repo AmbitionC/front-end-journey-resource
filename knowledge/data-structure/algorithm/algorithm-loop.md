@@ -1,7 +1,7 @@
-递归、分治、回溯和 memoization 不是四个互不相干的技巧。它们都在描述子问题图：怎样缩小问题、何时停止、怎样组合答案，以及是否会重复到达同一状态。
+斐波那契数列从 0、1 开始，后面每一项都是前两项之和。按 `fib(0)=0` 编号，`fib(5)=5`。同样算这一项，普通递归进了函数 15 次，加上缓存还要进 9 次。明明只用算 `fib(2)` 到 `fib(5)` 四个新值，多出的 5 次在做什么？先分清**调用了一次**和**把子问题重新算了一遍**。
 
 ![左侧归并排序把 [5,2,4,1] 一路对半拆到长度 1 的 base case，再两两合并成 [1,2,4,5]；右侧 fib(5) 的朴素递归树有 15 次调用，fib(3)、fib(2) 被重复求解，加 memo 并预置 f0、f1 后重复节点直接命中缓存，只剩 9 次调用，f2 到 f5 各算一次](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/recursion-fib-memo-anim.dark.png)
-*图：左边看分治：规模每次减半直到长度 1，再逐层合并；右边看重复子问题：fib(5) 朴素递归调用 15 次，加 memo 后只剩 9 次。*
+*图：播放时看每次调用是继续展开，还是命中缓存后直接返回。静态图左边另有归并排序的拆分与合并，右边对照 Fibonacci 的两种算法。*
 
 ---
 
@@ -13,15 +13,17 @@
 2. 每次调用的度量如何严格接近 base case；
 3. 子问题返回后如何组合为当前答案。
 
+下文的 JavaScript 示例可用 Node.js 22 运行。先试 `factorial(3)`，它会把 `3 × 2 × 1` 算成 `6`。再试 `factorial(0)`，它直接返回 `1`。
+
 ```javascript
 function factorial(n) {
-  if (!Number.isInteger(n) || n < 0) throw new RangeError('n must be a non-negative integer');
+  if (!Number.isSafeInteger(n) || n < 0 || n > 18) throw new RangeError('expected 0..18');
   if (n <= 1) return 1;
   return n * factorial(n - 1);
 }
 ```
 
-度量 n 每次减 1 且有下界 1，所以会终止。若参数可能在两个值之间循环，只有“写了 if”并不能证明终止。
+`0` 和 `1` 都是直接返回的情形。只有 `n > 1` 时才递归，每次把非负整数减 1，最终会到 1。只有 `if` 而参数在两个值之间打转，就不能保证终止。这里把输入限到 18，保证结果在 [JavaScript 安全整数范围](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-number.max_safe_integer)内。19! 已经越界，即使某些结果碰巧精确也不能依赖它。
 
 调用栈保存参数、局部变量与返回位置。时间复杂度之外要估算最大栈深；深链表或攻击者控制的嵌套输入可能导致 stack overflow，此时显式栈的迭代实现更可控。
 
@@ -35,9 +37,15 @@ function factorial(n) {
 
 ## 回溯：带撤销的深度优先搜索
 
-[NIST 的 backtracking 条目](https://xlinux.nist.gov/dads/HTML/backtrack.html)把它描述为：在 choice point 选择一条路径，失败后回退并尝试其他选择。标准状态由当前路径、候选集合和约束组成：
+[NIST 的 backtracking 条目](https://xlinux.nist.gov/dads/HTML/backtrack.html)把它描述为：在 choice point 选择一条路径，失败后回退并尝试其他选择。标准状态由当前路径、候选集合和约束组成。
+
+下面从 `[1,2,3]` 里挑两个不同的数，按从小到大的顺序写出每一对。先选 1，再选 2，记下 `[1,2]`。退回只选了 1 的状态，才轮得到 `[1,3]`。
 
 ```javascript
+function isComplete(path) { return path.length === 2; }
+function isValid(path, x) { return !path.length || x > path[path.length - 1]; }
+function nextCandidates(xs, x) { return xs.filter(y => y !== x); }
+
 function search(path, candidates, results) {
   if (isComplete(path)) {
     results.push([...path]);
@@ -51,6 +59,10 @@ function search(path, candidates, results) {
     path.pop();
   }
 }
+
+const answers = [];
+search([], [1, 2, 3], answers);
+console.log(answers); // [[1, 2], [1, 3], [2, 3]]
 ```
 
 `push` 与 `pop` 必须成对，使下一分支看到进入本层前的状态。保存答案时复制 path，否则后续撤销会修改已经加入结果集的同一数组。
@@ -59,16 +71,21 @@ function search(path, candidates, results) {
 
 ## Memoization：把树压缩成状态图
 
-不同路径若到达同一子问题，递归树包含重复计算。[NIST 对 memoization 的说明](https://xlinux.nist.gov/dads/HTML/memoize.html)使用缓存复用已计算结果。以 Fibonacci 为例，朴素递归反复求 `fib(k)`；缓存后每个 k 只求一次，时间由指数级降为 O(n)。
+不同路径可能到达同一子问题。[记忆化（memoization）](https://xlinux.nist.gov/dads/HTML/memoize.html)把结果存起来，下次直接取。回到开头，每次求第 n 项（n ≥ 2）都要先算前两项，再把这次调用本身也算上。因此朴素递归的调用次数满足 `C(0)=C(1)=1`，`C(n)=1+C(n−1)+C(n−2)`，所以从 0 到 5 依次是 1、1、3、5、9、15。
+
+预先存好 0 和 1 的结果，按代码从左到右计算。第一次进 `fib(5)`，一路展开 5、4、3、2。算 2 时命中 1、0，回到 3、4、5 时又依次命中 1、2、3。**4 次新计算 + 5 次命中 = 9 次调用**。每个新状态只展开一次，按单次查表和加法为常数成本算，时间从指数级降到 O(n)。
 
 ```javascript
 function fib(n, memo = new Map([[0, 0], [1, 1]])) {
+  if (!Number.isSafeInteger(n) || n < 0 || n > 78) throw new RangeError('expected 0..78');
   if (memo.has(n)) return memo.get(n);
   const value = fib(n - 1, memo) + fib(n - 2, memo);
   memo.set(n, value);
   return value;
 }
 ```
+
+`fib(5)` 返回 `5`。先写 `const memo = new Map([[0, 0], [1, 1]])`，连续调用两次 `fib(5, memo)`，第二次只进函数 1 次。省略第二个参数则每次顶层调用都会建新表。这里沿用 Number，`fib(78)` 还在安全整数范围内，`fib(79)` 已超过上限。
 
 缓存 key 必须完整表达结果所依赖的状态。如果函数还依赖 remaining budget、当前位置和已选集合，却只用当前位置作 key，就会错误复用。适合 memo 的函数应接近纯函数；有外部副作用时要先分离计算与动作。
 
@@ -101,7 +118,7 @@ function wildcardMatch(text, pattern) {
 }
 ```
 
-时间和表空间 O(nm)。示例按 Unicode code point 处理，“一个字符”不等于用户感知的字形簇；空串、连续星号和模式比输入长都要测试。自顶向下缓存同样的 `(i,j)` 状态也能避免重复搜索，区别是求值顺序而非匹配语义。
+表有 `(n+1)(m+1)` 格，包括空前缀。试试 `wildcardMatch("a", "a*")` 与 `wildcardMatch("a", "a?")`。前者的星号能匹配空串，后者还缺一个字符。时间和表空间均为 O((n+1)(m+1))。示例按 Unicode code point 处理，“一个字符”不等于用户感知的字形簇；空串、连续星号和模式比输入长都要测试。自顶向下缓存同样的 `(i,j)` 状态也能避免重复搜索，区别是求值顺序而非匹配语义。
 
 ## 后缀状态与路径恢复：keep、delete、add
 
@@ -131,6 +148,8 @@ function diffLines(oldLines, newLines) {
   return operations;
 }
 ```
+
+试把 `["A","B"]` 变成 `["B","A"]`。两种保留方式都只留一行，这段代码在平局时先删 A，再保留 B、添加 A。最少改动数是 `2+2−2×1=2`。
 
 每次 keep 同时消费双方相同行，delete 只消费旧行，add 只消费新行；执行后的输出必须恰好等于新数组。最少新增与删除数为 `n+m-2*dp[0][0]`。若允许替换、移动或不同权重，就变成另一份优化契约。二维表时间、空间均为 O(nm)，输出路径另占 O(n+m)；重复行可产生多个同样最优的路径，示例固定在平局时先删除，避免把唯一输出当成正确性要求。
 ## 测试清单
@@ -364,7 +383,7 @@ assert tensor_shape("[[],[]]") == [2, 0]
 - 只在一侧出现的键，深拷贝后保留；
 - null 是普通值，不表示删除。
 
-最后一条容易和 [RFC 7396 JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396)混淆：Merge Patch 也是对象递归、数组整体替换，但补丁里的 null 表示删除这个键。
+最后一条容易和 [RFC 7396 JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396) 混淆。Merge Patch 的对象补丁里，成员值为 null 表示删除目标中的同名键。如果整个补丁就是 null，结果是把整个目标换成 null。
 
 ```json
 {
@@ -426,16 +445,16 @@ function mergeJson(left, right, depth = 0) {
 
 输入按 `JSON.parse` 得到的普通数据理解，不处理 Date、Map 或循环引用。写的时候要能说清四点：
 
-1. **为什么会终止**：每次递归都进入更小的子树，有限的树最终会走到「不是两个对象」的分支。
+1. **为什么会终止**：每次递归都进入更小的子树。两个空对象没有键可遍历，直接得到空对象。遇到要整体替换的值，就按右侧内容做拷贝。
 2. **为什么要深拷贝**：只出现在一侧的子树如果直接引用，改结果就会改到输入。
-3. **复杂度**：键查找按平均常数时间算，每棵子树只处理一次，时间是两侧节点总数的线性级，输出占同级空间，递归栈是最大深度；输入太深要设上限（这里是 100），或改成显式栈。
-4. **危险键**：来自外部的 `__proto__` 等键可能造成[原型污染](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Prototype_pollution)，示例直接拒绝。也可以用 `Object.create(null)` 或 Map 存结果。
+3. **复杂度**：按键查找平均常数时间计，时间和输出空间以左右两棵输入树的节点总数为上界，递归栈随访问深度增长。代码从深度 0 算起，走到超过 100 的节点就拒绝。被整体替换的旧子树可能根本不访问，这个检查不能代替输入校验。
+4. **危险键**：来自外部的 `__proto__` 等键可能造成[原型污染](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Prototype_pollution)，示例遇到禁用键就拒绝。也可以用 `Object.create(null)` 或 Map 存结果。
 
 业务若要按元素 ID 合并数组，必须另定去重、顺序和冲突规则，不能偷偷拼接。授权、租户这类服务端字段也不该走通用合并，否则请求里的值会覆盖它们。测试至少覆盖空对象、null、三种类型冲突、单侧子树、危险键、超深输入，以及合并后修改结果不影响输入。
 
 ## 2×n 瓷砖铺地：按最左侧分成互斥情况
 
-假设地板是完整的 `2×n` 矩形，只有相同的 `2×1` 瓷砖，允许旋转，不重叠也不留空，问不同覆盖方式的数量。先把条件讲清，若有障碍、瓷砖可区分或不能旋转，答案都会改变。
+假设地板是完整的 `2×n` 矩形，只有相同的 `2×1` 瓷砖，允许旋转，不重叠也不留空，问不同覆盖方式的数量。先把条件讲清，若有障碍、瓷砖可区分或不能旋转，就得重新判断有哪些可行摆法。
 
 设 `f(n)` 为铺满前 n 列的数量。从最左侧看：若放一块竖砖，它恰好占一列，剩余有 `f(n−1)` 种；若左上角放横砖，左下角也必须放一块横砖，二者占两列，剩余有 `f(n−2)` 种。这两类不重叠，且涵盖全部可能，因此：
 
@@ -448,7 +467,7 @@ function mergeJson(left, right, depth = 0) {
 
 ```js
 function countTilings(n) {
-  if (!Number.isInteger(n) || n < 0) throw new Error('n 必须为非负整数');
+  if (!Number.isSafeInteger(n) || n < 0) throw new Error('n 必须为非负安全整数');
   let prev = 1n, curr = 1n;
   for (let width = 2; width <= n; width++) {
     [prev, curr] = [curr, prev + curr];
@@ -471,7 +490,7 @@ console.log(countTilings(10).toString()); // 89
 - C. 子问题结果能组合成当前答案
 - D. 递归深度必须小于 10
 
-**答案：D。** 深度要看栈空间，但不是正确性条件。
+**答案：D。** 数学上的递归正确性不要求深度小于10，但实际运行仍受栈空间限制。
 
 ### 高频考点题 2：分治的复杂度
 
@@ -482,7 +501,7 @@ console.log(countTilings(10).toString()); // 89
 - C. 代码行数
 - D. 变量的个数
 
-**答案：B。** 快速排序平衡时 O(n log n)，pivot 选得差会退化到 O(n²)。
+**答案：B。** 要合计递归树各层的所有子问题工作和叶子成本。快速排序各层划分均近似平衡时为 O(n log n)，持续选择极端 pivot 会退化到 O(n²)。
 
 ### 高频考点题 3：memoization 适用场景
 
@@ -493,7 +512,7 @@ console.log(countTilings(10).toString()); // 89
 - C. 没有返回值的递归
 - D. 递归深度为 1
 
-**答案：B。** 比如斐波那契，缓存子问题结果能把指数级降到线性。
+**答案：B。** 比如斐波那契，缓存键包含完整状态、缓存不提前淘汰且单个状态的处理、加法与查表均按 O(1) 成本计算时，斐波那契的 O(n) 个不同状态总时间为 O(n)。
 
 ## 出现于（热度来源）
 
