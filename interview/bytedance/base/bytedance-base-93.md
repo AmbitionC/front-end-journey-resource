@@ -46,7 +46,7 @@
 <details data-knowledge-key="rag-pipeline">
 <summary>（8）商品的 Embedding 是你写进去的，还是对方写好，你直接查？</summary>
 </details>
-<p>可以沿一条商品的更新过程说清谁准备文本、谁生成向量、谁写索引，最后由谁查。如果接的是现成索引，先确认查询编码器和商品向量兼容，再核对距离度量、版本和更新责任。</p>
+<p>可以沿一条商品的更新过程说清谁准备文本、谁生成向量、谁写索引，最后由谁查。如果接的是现成索引，先确认查询编码器和商品向量兼容，再核对距离度量、版本和更新责任。接入已有向量索引时还要核对向量维度等接口合同，不能把不同编码空间的向量直接混用。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（9）如果是你自己写入，那不就得知道商品是什么吗？</summary>
@@ -78,7 +78,7 @@
 <summary>（13）“十轮对话降低 28%”是个什么水平？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>先说降低的到底是什么、跟哪个版本比、十轮对话是怎么统计的。如果是相对下降 28%，新值就是原值的 72%。还要看样本量和其他质量指标，单凭这个数字判断不了效果。</p>
+<p>先说降低的到底是什么、跟哪个版本比、十轮对话是怎么统计的。如果是相对下降 28%，新值就是原值的 72%。还要看样本量和其他质量指标，单凭这个数字判断不了效果。明确指标定义和分子分母，尤其要说清观察窗口和比较基线，原记录未确认是哪个指标。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（14）具体是怎么治理的？</summary>
@@ -157,7 +157,7 @@
 <details data-knowledge-key="embedding-basics">
 <summary>（28）Embedding 给出的是排名吗？只有排名，没有分数吗？</summary>
 </details>
-<p>Embedding 模型通常先输出向量。检索系统再算相似度或距离，据此排出顺序，比如余弦相似度越大越接近，常见的余弦距离则越小越接近。接口可以只返回排好序的商品，也可以把分数一起返回。</p>
+<p>Embedding 模型通常先输出向量。检索系统再算相似度或距离，据此排出顺序，比如余弦相似度越大越接近，常见的余弦距离则越小越接近。接口可以只返回排好序的商品，也可以把分数一起返回。相似度或距离只衡量模型向量空间里的接近程度，不等于商品事实正确概率，也不是名次融合分。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（29）还有其他要补充的吗？</summary>
@@ -176,7 +176,7 @@
 <details data-knowledge-key="redis-distributed-lock">
 <summary>（31）直接在 MySQL 做 CAS 不行吗？为什么还需要 Redis？</summary>
 </details>
-<p>如果一条带版本条件的更新就能保证只有一个请求成功，可以先用 MySQL，检查受影响的行数。多个进程要协调一段工作时，再评估 Redis 租约能省下多少冲突。租期到了旧进程还可能继续写，落库时仍得能拒绝过期的操作。</p>
+<p>如果一条带版本条件的更新就能保证只有一个请求成功，可以先用 MySQL，检查受影响的行数。多个进程要协调一段工作时，再评估 Redis 租约能省下多少冲突。租期到了旧进程还可能继续写，落库时仍得能拒绝过期的操作。释放租约时原子比对持有者；对共享的权威资源，要登记当前有效的租约令牌并校验有效期，拒绝仍拿旧令牌写入的进程。</p>
 
 <details data-knowledge-key="redis-distributed-lock">
 <summary>（32）这里说的并发是哪个维度？</summary>
