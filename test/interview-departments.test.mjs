@@ -47,10 +47,20 @@ test('combined-company page preserves one identity and names the Baidu questions
   assert.equal(combined.length,1);
   assert.equal(combined[0].filePath,'redbook/ai');
   const markdown=await readFile(resolve(root,'interview/redbook/ai/redbook-ai-2.md'),'utf8');
-  assert.match(markdown,/第（6）至（8）题归百度/);
+  assert.match(markdown,/第（1）至（16）题归小红书/);
+  assert.match(markdown,/第（17）至（28）题归百度/);
   const questions=questionStructure(markdown).questions;
-  assert.equal(questions[5].key,'agent-tool-result-validation');
-  assert.equal(questions[6].key,'agent-failure-recovery');
+  assert.equal(questions.length,28);
+  assert.deepEqual(questions.map(q=>Number(q.summary.match(/^（(\d+)）/)?.[1])),Array.from({length:28},(_,i)=>i+1));
+  assert.ok(questions.every(q=>q.valid));
+  const baidu=markdown.indexOf('## 百度 · 实习与业务场景');
+  assert.ok(markdown.indexOf('<summary>（16）')<baidu && baidu<markdown.indexOf('<summary>（17）'));
+  assert.match(questions[15].summary,/最长递增子序列/);
+  assert.match(questions[16].summary,/自我介绍/);
+  assert.match(questions[23].summary,/文本或文件不符合预期/);
+  assert.match(questions[24].summary,/子图 Agent 跑偏/);
+  assert.equal(questions[23].key,'agent-tool-result-validation');
+  assert.equal(questions[24].key,'agent-failure-recovery');
   for(const file of ['knowledge/llm/agent/agent-tool-result-validation.md','knowledge/llm/production/agent-failure-recovery.md']) {
     const backlink=(await readFile(resolve(root,file),'utf8')).split('\n').find(line=>line.includes('/redbook-ai-2.md)'));
     assert.match(backlink,/^- \[百度部分（小红书与百度合并记录）/);
