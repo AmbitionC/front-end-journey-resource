@@ -8,20 +8,67 @@ const ANY_HEADING = /^(#{1,6})\s+(.+?)\s*$/u;
 const ANSWER_START = /^\*\*(?:答案[：:]\s*[A-H]\s*。?|答案与解析[：:]|参考答案[：:]|参考解答[：:])\*\*/u;
 const ANSWER_KEY_TITLE = /^答案速查/u;
 const FENCE = /^\s*(```|~~~)/u;
+const SOE_READING_TITLE = '高频考点题 4—5：阅读理解（短文自编）';
+
+// 只认这篇文章的已核对结构。仅替换两对答案、解析行，不能把下一题或未知正文当成解析。
+function splitSoeReading(block, inCode, hint) {
+  const rows = block.flatMap((line, i) => i > 0 && !inCode[i] && line.trim() ? [i] : []);
+  function take(pattern, part, expected) {
+    const i = rows.shift();
+    const match = i === undefined ? null : pattern.exec(block[i].trimEnd());
+    if (!match || (expected && match[1] !== expected)) {
+      throw new Error(`soe-english 阅读题组缺失或错位：${part}`);
+    }
+    return i;
+  }
+  take(/^> \S/u, '共享短文');
+  const answers = [];
+  for (const [number, key] of [['4', 'C'], ['5', 'B']]) {
+    take(/^\*\*([45])\. \S.*\*\*$/u, `第 ${number} 题题干`, number);
+    for (const option of 'ABCD') {
+      take(/^- ([A-D])\. \S/u, `第 ${number} 题选项 ${option}`, option);
+    }
+    const answer = take(/^\*\*答案：([A-D])。\*\*$/u, `第 ${number} 题答案`, key);
+    const reason = take(/^\*\*解析：\*\* \S/u, `第 ${number} 题解析`);
+    const text = [];
+    for (let i = answer; i <= reason; i++) {
+      if (inCode[i]) continue;
+      text.push(block[i]);
+      block[i] = i === answer ? `*${hint}*` : null;
+    }
+    answers.push({ title: SOE_READING_TITLE.replace('4—5', number), text: text.join('\n') });
+  }
+  if (rows.length) throw new Error('soe-english 阅读题组有未识别的正文');
+  return { body: block.filter(line => line !== null), answers };
+}
 
 /**
  * 把一篇文章拆成「题目正文」和「答案」两部分。
  * 返回 { body, answers: [{ title, text }] }；没有题目的文章 answers 为空、body 原样返回。
  * body 里每道题原答案的位置换成一行提示，告诉读者去哪里看答案。
+ * 仅 general/soe-english 传入 PDF 的 Markdown 解析器，按真实标题和围栏范围核验共享题组。
  */
-export function splitQuestionAnswers(markdown, { hint = '答案与解析见文末。' } = {}) {
+export function splitQuestionAnswers(markdown, { hint = '答案与解析见文末。', soeEnglishParser } = {}) {
   const lines = markdown.split('\n');
   const inCode = [];
-  let fence = false;
-  for (const line of lines) {
-    const isFence = FENCE.test(line);
-    inCode.push(fence || isFence);
-    if (isFence) fence = !fence;
+  let readingStart;
+  if (soeEnglishParser) {
+    inCode.length = lines.length;
+    for (const token of soeEnglishParser.parse(markdown, {})) {
+      if (token.type === 'fence' || token.type === 'code_block') inCode.fill(true, ...token.map);
+      if (token.type === 'heading_open' && lines[token.map[0]].trimEnd() === `### ${SOE_READING_TITLE}`) {
+        if (readingStart !== undefined) throw new Error('soe-english 阅读题组重复');
+        readingStart = token.map[0];
+      }
+    }
+    if (readingStart === undefined) throw new Error('soe-english 阅读题组缺失');
+  } else {
+    let fence = false;
+    for (const line of lines) {
+      const isFence = FENCE.test(line);
+      inCode.push(fence || isFence);
+      if (isFence) fence = !fence;
+    }
   }
   const body = [];
   const answers = [];
@@ -39,18 +86,27 @@ export function splitQuestionAnswers(markdown, { hint = '答案与解析见文�
       i = j;
       continue;
     }
-    if (!q) {
+    if (!q && i !== readingStart) {
       body.push(line);
       i++;
       continue;
     }
     // 题块：到下一个同级或更高级标题为止
-    const level = q[1].length;
+    const level = h[1].length;
     let end = i + 1;
     while (end < lines.length && !(!inCode[end] && (ANY_HEADING.exec(lines[end])?.[1].length ?? 99) <= level)) end++;
+    if (i === readingStart) {
+      readingStart = undefined;
+      const group = splitSoeReading(lines.slice(i, end), inCode.slice(i, end), hint);
+      body.push(...group.body);
+      answers.push(...group.answers);
+      i = end;
+      continue;
+    }
     let a = -1;
     for (let k = i + 1; k < end; k++) if (!inCode[k] && ANSWER_START.test(lines[k])) { a = k; break; }
     if (a < 0) {
+      if (soeEnglishParser) throw new Error(`soe-english 单题缺答案：${h[2]}`);
       body.push(...lines.slice(i, end));
     } else {
       body.push(...lines.slice(i, a));
@@ -60,7 +116,12 @@ export function splitQuestionAnswers(markdown, { hint = '答案与解析见文�
     }
     i = end;
   }
-  return { body: body.join('\n'), answers };
+  if (readingStart !== undefined) throw new Error('soe-english 阅读题组被其他章节覆盖');
+  const text = body.join('\n');
+  if (soeEnglishParser && soeEnglishParser.parse(text, {}).some(t => t.type === 'inline' && /\*\*(答案|解析)[：:]/u.test(t.content))) {
+    throw new Error('soe-english 题册仍有答案或解析');
+  }
+  return { body: text, answers };
 }
 
 const SYMBOLS = {
