@@ -92,6 +92,30 @@ MemTable 满后可转为不可变表，由后台 flush 生成有序 SST 文件�
 
 > 对于 Agent 后端：`FULLTEXT` 可在 MySQL 内提供关键词召回。若任务只需词法搜索，可以先评测这条较简单的路径；它不因此具备向量语义检索的能力，数据量小也不能证明可以无损替代向量检索。
 
+## 注册场景：唯一索引如何阻止重复手机号
+
+先把业务规则说清楚：下面假设同一张用户表内，一个有效手机号只能绑定一个账户，注册前已按统一规则把国家或地区码、号码格式转换为相同的规范值。手机号应按字符串处理；数据库只比较存入的键值，不会自动识别两种写法是否代表同一号码。若业务规定的是租户内唯一，则键应包含租户身份，不能把全局唯一和租户内唯一混用。
+
+在这个前提下，为完整的规范手机号建立 `NOT NULL` 唯一键。以下是**未执行的最小教学 DDL**，字段长度为示例选值，实际校验和容量按支持的号码范围确定；它没有表达换绑、号码回收或软删除后的复用规则。
+
+```sql
+CREATE TABLE registration_users (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    phone_normalized VARCHAR(32) NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_registration_phone (phone_normalized)
+) ENGINE=InnoDB;
+```
+
+[MySQL 8.4 的唯一索引合同](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/create-index.html#create-index-unique)要求重复非空键写入报错，但允许可空列出现多个 `NULL`；唯一前缀索引约束的也只是前缀。因此这里要求非空、有效的完整规范值，不能用可空列、空字符串占位或仅号码前几位表达“每个有效手机号唯一”。`NOT NULL` 本身也不负责号码格式与有效性校验。
+
+应用可以先查是否已注册，以便提前反馈，但**查不到不是写入许可**。例如 A、B 同时查询同一号码，两者都可能看到不存在。最终仍由同一个数据库唯一约束裁决：图中假设 A 插入并提交，B 随后插入相同键时收到重复键错误；这是一种教学交错，不代表 A 总会获胜。若存在未结束事务，也可能先发生锁等待或死锁，调用方仍须按实际错误处理。
+
+![两个注册请求都先查到手机号不存在，A 随后插入并提交，B 再插入相同规范手机号被数据库唯一键拒绝；查询结果不能替代写入约束](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/mysql-index-registration-unique-v1.dark.png)
+*图：先查只能改善反馈，最终唯一性由写入处的约束维持；省略其他事务与故障分支。*
+
+应用应识别所违反的手机号唯一键，按接口合同返回冲突或引导已有账户流程；不要把所有数据库错误都当成“已注册”，也不要为消除错误而覆盖既有账户。按 [InnoDB 错误处理文档](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-error-handling.html)，普通重复键错误通常回滚失败语句，死锁则回滚整个事务。注册还写入其他表时，应用应明确回滚整笔注册事务并结束事务上下文，再处理冲突，不能假定一次唯一键报错已经自动撤销全部前序写入。跨库或分片时还须另定义全局唯一性范围，本例不因此获得跨库保证。
+
 ## 最左前缀原则（Leftmost Prefix Rule）
 
 复合索引 `(a, b, c)` 在 B+ 树中以 `a → b → c` 的顺序组织排序，前导等值条件通常有利于定位连续范围；MySQL8.4在限定条件下也可能用skip scan，不能把缺前导列直接判为绝对未使用索引。
@@ -445,9 +469,12 @@ InnoDB 使用的 B+ 树，下面哪一项正确？
 - [字节 Agent 全栈一面：工具、评测与编码](../../../interview/bytedance/base/bytedance-base-40.md)
 - [58同城 Agent 开发一面：MCP、数据查询与后端基础](../../../interview/58tongcheng/ai/58tongcheng-ai-1.md)
 - [字节 Agent 实习：缓存一致性、定时任务与后端基础](../../../interview/bytedance/base/bytedance-base-47.md)
+- [美团 AI 应用开发一二面：索引、AQS 与注册唯一性](../../../interview/meituan/base/meituan-base-4.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料
+
+注册唯一性示例于 2026-12-26 对照 MySQL 8.4 唯一索引与错误处理文档核验；示例未连接数据库执行。
 
 2026-10-16 重新核验了覆盖索引与二级记录 MVCC 边界，并据此修正“完全避免回表”的断言；没有连接数据库执行示例。
 
@@ -471,3 +498,5 @@ InnoDB 使用的 B+ 树，下面哪一项正确？
 - [NIST：B+ 树定义](https://www.nist.gov/dads/HTML/bplustree.html)
 - [MySQL 8.4：LIMIT 与确定性排序](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html)
 - [MySQL 8.4：SELECT 与 LIMIT/OFFSET](https://dev.mysql.com/doc/refman/8.4/en/select.html)
+
+- [MySQL 8.4：InnoDB 重复键、锁等待与死锁的回滚范围](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-error-handling.html)

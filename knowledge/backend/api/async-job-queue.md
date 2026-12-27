@@ -336,6 +336,7 @@ Worker 从 SLS 消费日志写 MySQL，应该先做哪一步？
 - [蚂蚁 Agent 实习一面：缓存、消息与 RAG](../../../interview/antfin/ai/antfin-ai-6.md)
 - [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 - [字节 Agent 实习：缓存一致性、定时任务与后端基础](../../../interview/bytedance/base/bytedance-base-47.md)
+- [美团 AI 应用开发一二面：索引、AQS 与注册唯一性](../../../interview/meituan/base/meituan-base-4.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

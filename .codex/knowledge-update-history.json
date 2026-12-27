@@ -5528,97 +5528,107 @@
       "label": "数据库索引原理与查询优化",
       "filePath": "backend/database",
       "action": "update",
-      "batch": "daily-content-20261210-b04",
-      "recordedAt": "2026-12-10",
+      "batch": "daily-content-20261226-2100-b01",
+      "recordedAt": "2026-12-26",
       "status": "pending",
-      "reason": "正文已覆盖页式树、聚簇/二级、B 树对比与联合索引；缺三层参数化计算，新增 root×internal×r / f²r 推导及明确教学数字，并补分类维度可重叠的前提。未虚构原题缺失表/字段。",
+      "reason": "保留已有索引机制与查询优化内容，新增注册手机号唯一性实例：规范值与非空完整唯一键、并发先查竞争、重复键与事务回滚边界，配一张深浅主题图。最终独审与同SHA发布待完成。",
       "previousRecord": {
         "key": "mysql-index",
         "label": "数据库索引原理与查询优化",
         "filePath": "backend/database",
         "action": "update",
-        "batch": "daily-content-20261129-b01-long55",
-        "recordedAt": "2026-11-29",
+        "batch": "daily-content-20261210-b04",
+        "recordedAt": "2026-12-10",
         "status": "pending",
-        "reason": "主体充分讲解普通InnoDB页式B+布局、叶页、聚簇与二级及MVCC边界；末尾旧问答/练习仍有“二级只存主键/覆盖就不回表”矛盾，拟最小修正该几句，不借题重写强正文。",
+        "reason": "正文已覆盖页式树、聚簇/二级、B 树对比与联合索引；缺三层参数化计算，新增 root×internal×r / f²r 推导及明确教学数字，并补分类维度可重叠的前提。未虚构原题缺失表/字段。",
         "previousRecord": {
           "key": "mysql-index",
           "label": "数据库索引原理与查询优化",
           "filePath": "backend/database",
+          "action": "update",
+          "batch": "daily-content-20261129-b01-long55",
+          "recordedAt": "2026-11-29",
           "status": "pending",
-          "action": "updated",
-          "recordedAt": "2026-11-04",
-          "batch": "daily-content-20261104",
-          "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
+          "reason": "主体充分讲解普通InnoDB页式B+布局、叶页、聚簇与二级及MVCC边界；末尾旧问答/练习仍有“二级只存主键/覆盖就不回表”矛盾，拟最小修正该几句，不借题重写强正文。",
           "previousRecord": {
             "key": "mysql-index",
             "label": "数据库索引原理与查询优化",
             "filePath": "backend/database",
             "status": "pending",
             "action": "updated",
-            "recordedAt": "2026-10-31",
-            "batch": "nowcoder-next-twenty-20261031",
-            "reason": "New interview knowledge processing; publication pending.",
+            "recordedAt": "2026-11-04",
+            "batch": "daily-content-20261104",
+            "reason": "Actual interview-question driven teaching additions or accuracy corrections; final release and synchronization pending.",
             "previousRecord": {
               "key": "mysql-index",
               "label": "数据库索引原理与查询优化",
               "filePath": "backend/database",
               "status": "pending",
-              "action": "audited",
-              "recordedAt": "2026-10-29",
-              "batch": "agentjourney-next-thirty-20261029",
-              "reason": "Actual source-question processing; final independent review and online release are pending.",
+              "action": "updated",
+              "recordedAt": "2026-10-31",
+              "batch": "nowcoder-next-twenty-20261031",
+              "reason": "New interview knowledge processing; publication pending.",
               "previousRecord": {
                 "key": "mysql-index",
                 "label": "数据库索引原理与查询优化",
                 "filePath": "backend/database",
                 "status": "pending",
                 "action": "audited",
-                "recordedAt": "2026-10-28",
-                "batch": "historical-source-bindings-20261028",
-                "reason": "有一手来源支持的知识正文、速读与既验收静态图修订；等待精确候选独审、CI、同步与生产验收。",
+                "recordedAt": "2026-10-29",
+                "batch": "agentjourney-next-thirty-20261029",
+                "reason": "Actual source-question processing; final independent review and online release are pending.",
                 "previousRecord": {
                   "key": "mysql-index",
                   "label": "数据库索引原理与查询优化",
                   "filePath": "backend/database",
                   "status": "pending",
-                  "action": "updated",
-                  "recordedAt": "2026-10-15",
-                  "batch": "title-baidu-three-quality-20261015",
-                  "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
+                  "action": "audited",
+                  "recordedAt": "2026-10-28",
+                  "batch": "historical-source-bindings-20261028",
+                  "reason": "有一手来源支持的知识正文、速读与既验收静态图修订；等待精确候选独审、CI、同步与生产验收。",
                   "previousRecord": {
                     "key": "mysql-index",
                     "label": "数据库索引原理与查询优化",
                     "filePath": "backend/database",
-                    "status": "published",
+                    "status": "pending",
                     "action": "updated",
-                    "recordedAt": "2026-10-04",
-                    "batch": "next-twenty-source-increments-20261004",
+                    "recordedAt": "2026-10-15",
+                    "batch": "title-baidu-three-quality-20261015",
+                    "reason": "Current source-linked revision awaits exact candidate processing, independent review and production acceptance.",
                     "previousRecord": {
                       "key": "mysql-index",
                       "label": "数据库索引原理与查询优化",
                       "filePath": "backend/database",
-                      "status": "pending",
+                      "status": "published",
                       "action": "updated",
-                      "recordedAt": "2026-08-29",
-                      "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
-                    },
-                    "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
-                    "publication": {
-                      "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
-                      "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
-                      "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
-                      "syncConclusion": "success"
-                    },
-                    "publishedAt": "2026-10-05T09:27:13Z",
-                    "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
-                    "publishedBySyncRun": 37289136872
+                      "recordedAt": "2026-10-04",
+                      "batch": "next-twenty-source-increments-20261004",
+                      "previousRecord": {
+                        "key": "mysql-index",
+                        "label": "数据库索引原理与查询优化",
+                        "filePath": "backend/database",
+                        "status": "pending",
+                        "action": "updated",
+                        "recordedAt": "2026-08-29",
+                        "batch": "nowcoder-agent-market-20260829063417803-6fa42eaf"
+                      },
+                      "reason": "具体原题相关修订已独立审核；PR #33 合并后内容同步成功，本批回填终态。",
+                      "publication": {
+                        "pullRequest": "https://github.com/AmbitionC/front-end-journey-resource/pull/33",
+                        "mergeSha": "57cf8251981a779c6cf11d9cf517ca3449873768",
+                        "syncAction": "https://github.com/AmbitionC/front-end-journey-resource/actions/runs/36975394048",
+                        "syncConclusion": "success"
+                      },
+                      "publishedAt": "2026-10-05T09:27:13Z",
+                      "publishedByCommit": "b01cdfdda648a8915cfc4b7444f972852391e3c9",
+                      "publishedBySyncRun": 37289136872
+                    }
+                  },
+                  "previousPublication": {
+                    "status": "pending",
+                    "batch": "knowledge-teaching-reuse-20261016",
+                    "recordedAt": "2026-10-16"
                   }
-                },
-                "previousPublication": {
-                  "status": "pending",
-                  "batch": "knowledge-teaching-reuse-20261016",
-                  "recordedAt": "2026-10-16"
                 }
               }
             }
@@ -8697,113 +8707,113 @@
     },
     {
       "key": "frontier-weekly-2026-11-25",
-      "label": "第 1 期：Skill 进了 MCP、并行 Agent 抢资源、短上下文也够用",
+      "label": "MCP 与上下文：Skill 进了 MCP、并行 Agent 抢资源、短上下文也够用",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-weekly-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Weekly frontier digest issue 1; sources read at origin; self-checked per owner instruction, no separate independent review."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-agent-eval",
       "label": "评测专题：需求不清时的交付、评测作弊与评测方法",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-backfill-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest themed backfill requested by owner; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-agent-memory",
       "label": "记忆专题：分层记忆、离线整理与记忆带偏答案",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-backfill-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest themed backfill requested by owner; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-multi-agent-skill",
       "label": "多 Agent 与 Skill 专题：子 Agent 往回收、Skill 路由成瓶颈",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-backfill-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest themed backfill requested by owner; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-harness-long-running",
       "label": "Harness 与长任务专题：三角色分工、大脑和手分离、只改 Harness 省 token",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-backfill-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest themed backfill requested by owner; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-permission-sandbox",
       "label": "权限与沙箱专题：分类器代替弹窗、隔离强度、凭证不进沙箱",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-backfill-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest themed backfill requested by owner; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-deepseek-super-agent",
       "label": "DeepSeek Super-agent：一个 Router 带一群 Worker，让人少盯会话",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-hot-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest hot-topic issues requested by owner; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-rsi-self-improving-harness",
       "label": "RSI 递归自我改进：让 Agent 自己改自己的 Harness",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-hot-20261125",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest hot-topic issues requested by owner; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-mcp-skills-tasks-elicitation",
       "label": "MCP 两周年更新：服务器自带 Skill、后台任务、中途向用户提问",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-hot-20261125-b2",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest hot-topic issues; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-google-semantic-governance",
       "label": "Google 语义治理策略：工具调用执行前先问一句「用户要求过吗」",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-hot-20261125-b2",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest hot-topic issues; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "frontier-openai-dots-always-on-agent",
       "label": "OpenAI dot：常驻 Agent 的三层权限设计",
       "filePath": "frontier",
-      "action": "create",
-      "batch": "frontier-hot-20261125-b2",
-      "recordedAt": "2026-11-25",
+      "action": "update",
+      "batch": "frontier-covers-20261130",
+      "recordedAt": "2026-11-30",
       "status": "published",
-      "reason": "Frontier digest hot-topic issues; sources read at origin."
+      "reason": "Owner asked for list-page cover images; added one aj-diagrams overview figure to each earlier frontier article and used it as the cover."
     },
     {
       "key": "java-functional-interfaces",
