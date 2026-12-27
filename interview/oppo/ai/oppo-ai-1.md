@@ -1,61 +1,119 @@
-### OPPO AI 全栈一面：AI Coding、Skill 与数据结构
+## 项目和经历
 
-作者记述这是一轮不到半小时的 AI 全栈一面，重点涉及 AI 工具使用、Skill、项目协作和基础数据结构；具体面试日期未披露，采集元数据中的 2026 年 8 月是发帖时间。本文选录下列 8 组问题，未收录使用过哪些 Skill 的个人清单、是否读过 grill-me 原文的经历追问、爱好，以及关于业务职责/技术栈、AI 使用场景、前端转全栈趋势的三组反问。以下是教学整理；Skill 短而有效的解释不是对特定 Skill 原文或候选人阅读经历的核验。
+面试官先介绍了 AI 全栈岗位对工具使用的要求。整场一面不到半小时，没有代码题。下面按原顺序列出问题，短答供口头练习，最后三项是候选人的反问。
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（1）用过哪些 AI 开发工具，应该怎样回答？</summary>
+<summary>（1）请做个自我介绍。</summary>
 <p>关联知识点待核实。</p>
 </details>
+<p>可以用一个项目串起自己的经历，先说解决了谁的什么问题，再讲自己具体负责的那一段。选一处自己能讲清取舍的细节，留给对方继续问。</p>
 
-不要只报产品名。按需求理解、代码检索、实现、测试、Review 和文档说明各工具承担什么，再给一个真实例子：输入了哪些约束，模型产出哪里不可靠，你如何验证，最后节省了什么时间或减少了什么缺陷。重点是可控工作流，不是“AI 写了多少代码”。
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）用过哪些 AI 开发工具？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>挑实际用过的一两款，分别说它们参与了哪一步。比如补全代码时自己会核对接口，跨文件改动时会看完整差异并跑测试。只试用过的工具就说明体验到哪一步。</p>
 
 <details data-knowledge-key="agent-coding">
-<summary>（2）AI 生成代码效果不佳时怎样处理？</summary>
+<summary>（3）AI 生成的代码效果不好，你一般怎么处理？</summary>
 </details>
+<p>我会先拿一个失败输入，把实际结果和期望结果摆在一起。缺上下文就补接口和调用处，理解错需求就给反例，再让它只改出错的部分。改完把失败用例和相邻的正常用例一起跑一遍。</p>
 
-先定位失败类型：上下文缺失、需求歧义、错误 API、架构不匹配，还是测试不足。补充最小相关文件和验收标准，把大任务拆小；先写复现或失败测试，再让模型做窄修改。之后运行类型检查、单元/集成测试并审阅 diff。多轮仍失败时应回到设计或人工实现，而不是继续堆 Prompt。
+延伸阅读：[Coding Agent 的架构与执行循环](../../../knowledge/llm/agent/agent-coding.md)
 
-延伸阅读：[Coding Agent 的架构与执行循环](../../../knowledge/llm/agent/agent-coding.md)。
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）用过哪些 Skill 来提高开发效率？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>选一个确实用过的，讲清以前要手动做哪几步，现在触发它后能省掉什么，最后还得自己查什么。没有量过耗时，就用前后步骤的变化说明。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（5）刚才提到 grill-me，你看过这个 Skill 的原文吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>看过的话，可以挑一条自己记得的指令，解释它怎么影响下一步。只用过就说清观察到的行为，具体指令怎么写还需要看原文确认。</p>
 
 <details data-knowledge-key="agent-skill-design">
-<summary>（3）Skill 为什么可以很短却有效？</summary>
+<summary>（6）为什么这个 Skill 内容很少，也可能取得不错的效果？</summary>
 </details>
+<p>模型本来就会提问，一小段指令如果说清提问顺序和结束条件，就可能改变对话质量。比如先追问最影响方案的假设，能更早发现分歧。想验证这一点，可以给出同一个需求，比较使用前后漏掉的关键条件。</p>
 
-Skill 的价值不在字数，而在是否给模型正确的决策边界：何时触发、需要读哪些资源、按什么顺序执行、什么算完成、遇到风险何时停止。短 Skill 可以把稳定流程指向脚本、模板和引用资料，按需加载，避免每次把全部背景塞进上下文。若只是口号或省略验收标准，再短也没有复用价值。
-
-延伸阅读：[Agent Skill 的设计与版本治理](../../../knowledge/llm/agent/agent-skill-design.md)。
+延伸阅读：[Agent Skill 的设计与版本治理](../../../knowledge/llm/agent/agent-skill-design.md)
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（4）怎样介绍项目和自己的角色？</summary>
+<summary>（7）介绍一下这个项目。</summary>
 <p>关联知识点待核实。</p>
 </details>
-
-先用一句话说明用户与问题，再画出关键数据流。区分本人负责、共同完成和复用现成组件；选一个最难决策讲约束、备选方案、取舍和结果。项目已上线就给监控与反馈；未上线则如实说明验证环境、演示范围和下一步，不能把 demo 指标包装成生产结果。
+<p>先说用户原来在哪一步遇到困难，再沿着一次真实操作，讲输入怎么处理、结果怎么交给用户。原型可以展示跑通的流程，有真实使用数据再谈效果。</p>
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（5）团队意见不一致时怎么办？</summary>
+<summary>（8）你在其中是什么角色？</summary>
 <p>关联知识点待核实。</p>
 </details>
-
-先把争议改写成可比较的目标，例如交付时间、可靠性、维护成本或性能，而不是争论偏好。记录约束，设计小型实验或 spike，用数据和风险表决策；仍无法统一时由明确 owner 拍板并记录原因。执行后复盘结果，避免把一次让步变成永久技术债。
+<p>可以从自己交付的功能说起，讲清哪项决策由自己负责，哪个接口要跟谁一起定。挑一次亲手处理的问题，通常比报一个职位名称更清楚。</p>
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（6）常见线性数据结构怎样分类？</summary>
+<summary>（9）项目上线了吗？</summary>
 <p>关联知识点待核实。</p>
 </details>
-
-数组、链表、栈、队列、双端队列都按线性顺序组织元素，但访问和修改特性不同。数组连续存储、随机访问快；链表通过指针连接，已知节点时局部插入删除更直接；栈和队列主要约束访问顺序。工程选择还要考虑缓存局部性、内存开销和语言运行时实现。
+<p>先说当前阶段，再说明谁能用、在哪个环境用。只在测试环境跑过就交代测了什么，已经灰度上线再讲覆盖范围和观察到的问题。</p>
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（7）数组和链表分别适合什么场景？</summary>
+<summary>（10）合作时遇到过意见不一致吗？当时怎么解决的？</summary>
 <p>关联知识点待核实。</p>
 </details>
-
-频繁按下标读取、批量扫描或数据规模稳定时优先数组；需要在已定位位置频繁插入删除、节点稳定引用时可考虑链表。现实中链表并不总比数组快，因为寻找位置仍需遍历，指针和缓存未命中也有成本。
+<p>有过分歧就先说双方分别担心什么，再讲怎样用同一个标准比较方案。比如争议在性能，就用同一批输入做对照，最后说清实际怎么定的。没遇到过也可以把处理设想单独说清楚。</p>
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（8）栈、队列和 BFS 的关系是什么？</summary>
+<summary>（11）你有什么爱好？</summary>
 <p>关联知识点待核实。</p>
 </details>
+<p>挑一件最近还在做的事，说说上次做了什么、哪一点让自己愿意继续。讲一个真实小细节就够了。</p>
 
-栈后进先出，常用于调用、撤销和深度优先搜索；队列先进先出，适合任务调度与广度优先搜索。BFS 从起点逐层扩展，把未访问邻居入队，因此在无权图中第一次到达节点时即可得到最少边数距离。实现时要在入队时标记访问，避免同一节点重复进入队列。
+## 算法和数据结构
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）有哪些线性数据结构？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>常见的有顺序表、链表、栈和队列。顺序表和链表可以用不同方式存放一串元素，栈和队列则规定了从哪端放、从哪端取，两者都可以用数组或链表实现。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）数组和链表分别适合哪些场景？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>经常按下标读或顺序扫描时，我会优先选数组。已经拿到插入位置的节点，要频繁在它后面加元素，链表只需改几条指针。如果还得从头找位置，查找本身就可能花线性时间。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（14）介绍一下栈和队列。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>栈后进先出，撤销操作通常先撤最近的一步。普通队列先进先出，先到的任务先取走。用数组做队列时，可以用首尾下标循环移动，避免每次出队都搬动后面的元素。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（15）介绍一下 BFS。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>广度优先搜索从起点逐层往外找，用队列保存待处理的点。发现新点时就标记并入队，这样有环也不会反复入队。在无权图里，第一次发现一个点时走过的边数就是最少的。</p>
+
+## 候选人反问
+
+原记录只列出候选人的问题。下面给出可以当面使用的问法，部门的实际答复没有记录。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（16）部门主要做什么，技术栈是什么？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>想了解一下团队主要负责哪块业务。能结合一个近期需求，讲讲这个岗位负责的部分和日常用到的技术栈吗？</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（17）日常使用 AI 多吗，主要用在哪些场景？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>团队现在在哪些环节经常用 AI？能举一个已经在日常工作里反复使用的例子吗？</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（18）不少企业在扩大前端职责范围，部门未来也有向全栈发展的趋势吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我想了解团队对前端同学的长期期待。以后会逐步承担更多服务端工作吗？还是会按项目需要安排跨端协作？</p>
