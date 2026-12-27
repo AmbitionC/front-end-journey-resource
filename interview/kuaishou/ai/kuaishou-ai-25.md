@@ -1,55 +1,145 @@
-公司：快手。部门：业务中台-商业化。岗位：Java 开发实习生。轮次：一面、二面。原文未明确面试日期。
+## 一面 · 自我介绍和缓存
 
-原文自述一面约 30 分钟、结束后约二面，二面约 50 分钟、次日未通过。以下回答思路为编辑整理，不代表当事人现场回答。二面所用任务规格文档未公开，算法题和监控指标缺失的条件均保留待补。
+快手业务中台商业化方向，Java 开发实习生。一面约 30 分钟，按记录，结束后很快就约了二面。两轮按实际顺序连续编号，短答是编辑练习。
 
-## 一面：后端基础与 AI 使用
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）请做个自我介绍。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先简短介绍自己的方向，再选一段跟 Java 开发有关的真实经历，讲清自己写了哪一块、遇到什么问题、怎样验证改动有效。最后留一个自己讲得透的细节，方便继续交流。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）请作自我介绍。</summary><p>关联知识点待核实。</p></details>
-<p>原文没有公开具体个人经历和介绍内容，不能补写当事人的实习、项目或成果。可根据自己的真实岗位背景准备简短介绍，细节待本人提供。</p>
+<details data-knowledge-key="redis-cache">
+<summary>（2）缓存击穿是什么？</summary>
+</details>
+<p>一个热点数据刚好过期，大量并发请求同时没查到缓存，都跑去查数据库。即使只有这一个 key 失效，短时间的回源压力也可能把数据库拖慢。</p>
 
-<details data-knowledge-key="redis-cache"><summary>（2）缓存击穿是什么，如何防范？</summary></details>
-<p>缓存击穿通常指某个热点 key 失效时，大量并发请求一起回源数据库。可以按 key 合并重建，让一个请求加载，其他请求有截止时间地等待、读回填值或降级；取锁后再检查缓存，释放时原子校验所有权。允许短时旧值的业务也可采用逻辑过期并异步刷新，但要限制旧值最长寿命。TTL、等待时间和并发限制应按业务与负载选择，不能靠一把无期限锁或无限重试解决。</p>
+<details data-knowledge-key="redis-cache">
+<summary>（3）怎么防范缓存击穿？</summary>
+</details>
+<p>按 key 合并回源，同一时间尽量只让一个请求去重建，拿到重建资格后再查一次缓存。其他请求设好等待上限，业务能接受短时旧值时，也可以先返回旧值再异步刷新，但要限制能旧多久。</p>
 
-<details data-knowledge-key="redis-cache"><summary>（3）缓存雪崩是什么？</summary></details>
-<p>缓存雪崩是大量 key 集中失效，或缓存服务故障，使原本由缓存承接的请求大量回源，进而压垮数据库等下游。先区分集中到期和服务不可用：前者可分散 TTL、分批预热并限制重建并发；后者要有容量经过验证的高可用方案，以及超时、熔断、限流和按业务约定的降级。多级缓存只能在允许的旧值窗口内兜底，不能让故障时的所有请求无限直冲数据库，也不能把权限或余额校验随意交给旧缓存。</p>
+<details data-knowledge-key="redis-cache">
+<summary>（4）缓存雪崩是什么？</summary>
+</details>
+<p>很多 key 集中到期，或者缓存服务整体不可用，大量流量一起打到下游，就可能引发雪崩。分散过期时间能缓解集中到期，服务故障还得靠切换、限流和降级来保护数据库。</p>
 
-<details data-knowledge-key="redis-distributed-lock"><summary>（4）详细讲讲你用的分布式锁是什么？</summary></details>
-<p>原文没有给出作者实际使用的锁库，回答时应先说明自己的真实实现；以 Redis 租约为教学例，可用原子 SET key owner NX PX 获取带过期时间的锁，每次获取使用唯一 owner，释放时原子比较 owner 再删除，避免旧请求误删新锁。还需解释竞争等待上限、租约到期和续期失败、进程暂停及故障切换；安全释放只能保护锁键，不能阻止过期持有者继续写业务资源，关键写入仍需资源端版本或 fencing，以及合适的事务和幂等约束。</p>
+<details data-knowledge-key="redis-distributed-lock">
+<summary>（5）详细讲讲你用的分布式锁。</summary>
+</details>
+<p>以单个 Redis 实例为例，可以用 SET 配合 NX 和 PX，只有锁键不存在时才写入唯一标识，同时设置过期时间。释放时要在同一个原子操作里核对标识再删锁。旧持有者过期后仍可能继续写，所以关键数据还要在写入端检查版本，拒绝过时的修改。</p>
 
-<details data-knowledge-key="redis-distributed-lock"><summary>（5）Redis 实例只有一个，为什么需要分布式锁？分布式锁锁的是什么？</summary></details>
-<p>Redis 实例数和业务竞争者数量是两件事：一个 Redis 仍可被多个服务进程或客户端共同访问，进程内锁不能跨这些进程协调。分布式锁通过所有参与者遵守的共享锁键，协调同一订单、任务或资源 ID 对应的业务临界区，并不是把整个 Redis 服务锁住；Redis 单条命令原子执行，也不能自动让“读数据库—判断—写数据库”的多步业务原子化。先证明存在跨进程竞争和所需不变量，再比较数据库唯一约束、条件更新或单消费者；若只有一个执行进程且没有外部竞争者，未必需要 Redis 锁，题目本身不能证明作者部署了几个服务实例。</p>
+<details data-knowledge-key="redis-distributed-lock">
+<summary>（6）你的 Redis 只有一个实例，为什么还要用分布式锁？</summary>
+</details>
+<p>Redis 只有一个，竞争同一份资源的服务进程却可能有好几个，它们各自的内存锁管不到对方。如果数据库的条件更新或唯一约束就能保证正确，就不一定要再加一把锁。</p>
 
-<details data-knowledge-key="os-ipc"><summary>（6）详细讲讲进程间通信。后端服务与 MySQL 是什么方式通信的？</summary></details>
-<p>IPC 可按任务分成传数据与做同步：管道是字节流，消息队列保留消息边界，共享内存让本机进程访问共同区域但需要同步，信号适合通知，套接字可支持本机或跨机通信。服务访问 MySQL 时，JDBC 等是调用 API，要继续看驱动、连接配置和实际连接；若是 TCP 连接，传输就是 TCP socket，同机也可如此，支持并配置 Unix socket 的客户端则可走本机套接字。连接池复用连接不改变传输方式；原文没有连接配置，不能替作者断定一定使用哪条路径。</p>
+<details data-knowledge-key="redis-distributed-lock">
+<summary>（7）分布式锁锁住的是什么？</summary>
+</details>
+<p>锁键代表要互斥访问的那份业务资源。比如同一租户下同一订单的状态变更，都按租户和订单号取同一把锁，其他订单照常处理。只有遵守这套约定的操作才受它约束。</p>
 
-<details data-knowledge-key="logging-monitoring"><summary>（7）查某个日志文件中包含 error 的行数，写出命令。</summary></details>
-<p>如果口径是普通文本文件中包含小写字面量 error 的行数，可写 grep -Fc -- &#x27;error&#x27; app.log：-F 按固定字符串，-c 计匹配行，默认区分大小写；同一行出现两次仍只计一行，errorCode 等子串也会命中，ERROR 不命中。明确忽略大小写时用 grep -Fic -- &#x27;error&#x27; app.log。如果要统计 ERROR 级别的事件，应按实际日志字段和多行事件边界解析，不能直接把文本匹配行数当事件数；脚本还要区分无匹配的计数0/退出1和文件读取失败。</p>
+## 一面 · 通信、查日志和 AI 辅助开发
 
-<details data-knowledge-key="agent-coding"><summary>（8）如何用 AI 协助编写统计日志文件中 error 行数的命令？</summary></details>
-<p>先澄清匹配是否区分大小写、按字面子串还是日志级别统计，并只提供脱敏样本。让 AI 解释只读命令及其边界，再用事先人工确定行数的小样本核对；不把未检查的生成命令直接用于生产日志。</p>
+<details data-knowledge-key="os-ipc">
+<summary>（8）详细讲讲进程间通信。</summary>
+</details>
+<p>管道传字节流，消息队列能保留消息边界，共享内存让本机进程直接访问同一块数据，但得自己做好同步。信号适合发通知，信号量可以协调访问顺序。要在本机或跨机器双向传数据，还可以选相应的套接字。</p>
 
-<details data-knowledge-key="agent-coding"><summary>（9）使用 AI 做过什么？怎样检查 AI 生成代码的正确性？</summary></details>
-<p>用自己真实完成的任务说明输入约束、采用的改动和验证结果，不能把生成代码量当成果。依据需求检查 diff，运行相关类型检查和行为测试；模型自述完成、代码能编译或另一个模型赞同都不能单独证明正确。</p>
+<details data-knowledge-key="os-ipc">
+<summary>（9）你的后端服务和 MySQL 用什么方式通信？</summary>
+</details>
+<p>JDBC 说明的是 Java 怎么调用数据库接口，底下怎么传要看驱动配置和实际连接。连到远端 MySQL 的常见方式是 TCP 套接字，同机也可以走 TCP。客户端支持并配置好时，同机还能走 Unix 域套接字。</p>
 
-<details data-knowledge-key="java-runtime-memory"><summary>（10）了解 Java 中的内存泄漏吗？</summary></details>
-<p>Java 有 GC 仍会发生业务意义上的内存泄漏：已经无用途的对象被长期存活的引用链保留，仍然可达，GC 就不会把它当作垃圾。例如无界缓存、未清理的监听器或不当持有的 ThreadLocal 值都是排查候选，不能仅凭出现这些结构就定案。应在可比负载下观察回收后存活量的趋势，再用堆快照等证据检查保留路径并修正生命周期或容量；一次 OOM 或一次峰值不足以证明泄漏，文件句柄、连接和本地内存的释放也需按各自资源协议分析。</p>
+<details data-knowledge-key="logging-monitoring">
+<summary>（10）查一个日志文件中包含 error 的行数，命令怎么写？</summary>
+</details>
+<p>假设文件叫 app.log，找小写字面量可以用 grep -Fc -- 'error' app.log。同行出现两次只算一行，errorCode 也能命中，ERROR 则不会。若要忽略大小写就加 -i，若要数错误级别的事件就得按日志格式解析。</p>
 
-<details data-knowledge-key="java-runtime-memory"><summary>（11）生产环境被描述为“栈占用 90% 以上”，且常发生栈溢出，你会如何分析和优化？</summary></details>
-<p>先澄清“栈占用90%”的监控名称、分子分母、时间窗，以及是单线程还是全线程、保留还是提交内存，不能把未定义指标当作正常现象或根因。若确为 StackOverflowError，从完整异常栈和复现请求检查重复调用帧、递归终止条件与合法调用深度，必要时结合有影响评估的线程栈采样；修复错误递归，或把已确认过深的合法递归改成迭代并限制输入。再核对实际 -Xss、线程数与本地内存预算，评测后才调整容量；调大栈不能修复无界递归，GC 也不能解决调用深度，若实际是 OOM 则按对应内存区域另行取证。</p>
+<details data-knowledge-key="agent-coding">
+<summary>（11）这件事你会怎么用 AI 来做？</summary>
+</details>
+<p>先告诉 AI 要按行计数、是否区分大小写，只给脱敏样例，让它给出只读命令并解释参数。我会先手算样例结果，在重复词、大小写和没有匹配的输入上试过，再用到真实文件。</p>
 
-<details data-knowledge-key="garbage-collection"><summary>（12）详细讲讲垃圾回收机制。</summary></details>
-<p>垃圾回收按运行时能追踪的引用关系识别可回收对象：追踪式回收从根集合标记存活对象，再清扫不可达对象的空间，或通过复制、压缩移动存活对象并更新引用；根不可达的对象环不必导致泄漏。分代利用对象生命周期差异，并行、并发和增量描述不同工作安排，不能混成一个固定算法。放到 Java，要先说明 JDK、JVM 和具体收集器，JVMS 没有规定唯一 GC 算法；实际策略在吞吐、暂停和内存间取舍，并发也不保证完全无暂停，仍可达但业务不用的对象与外部资源关闭还需应用管理。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）你用 AI 做过什么？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>挑一件自己确实做过的事，说清交给 AI 的是哪一步，哪些限制是自己定的。比如用过它辅助排查，就讲一条建议是怎么被证实或排除的。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（13）算法：合并链表（具体条件待补）。</summary><p>关联知识点待核实。</p></details>
-<p>原文只给出“合并链表”的题名，没有说明链表数量、是否有序、是否允许原地修改等条件。保留待补，不把它猜成两条有序链表合并或 K 路合并，也不提供某种特定题目的解法。</p>
+<details data-knowledge-key="agent-coding">
+<summary>（13）怎么检查 AI 写的代码是否正确？</summary>
+</details>
+<p>我会先把需求改写成输入和应有的结果，再看代码差异，检查有没有碰到无关逻辑。修缺陷时先确认旧代码能暴露问题，再跑新代码，同时检查边界、失败分支和原来就正常的行为。</p>
 
-## 二面：工具调用模块与交付验收
+## 一面 · JVM 和算法
 
-<details data-knowledge-key="function-calling"><summary>（14）AI Coding：如何实现 Agent 工具调用的核心模块？原文仅说明另有目标、约束、待做功能与交付物文档，具体内容未公开。</summary></details>
-<p>先读取真实需求并澄清工具接口、输入输出和验收范围，再实现受控的调用路由、参数校验、执行及结果关联。原文未公开具体文档，不能还原某个指定实现；工具超时、未知名称与副作用等条件应按实际合同设计验证。</p>
+<details data-knowledge-key="java-runtime-memory">
+<summary>（14）了解 Java 里的内存泄漏吗？</summary>
+</details>
+<p>比如一张长期存在的 Map 一直留着已经没用的对象，只要还有强引用能从根走到这些对象，GC 就收不走。排查时先看相近负载下回收后的存活量是否持续上升，再用堆快照查是谁一直持有它们。</p>
 
-<details data-knowledge-key="agent-coding"><summary>（15）AI 两分钟就生成大量文档，应花几小时全读、扫读还是一直点击确认？怎样说明阅读的意义？</summary></details>
-<p>先从原需求固定验收条件，让生成文档提供需求、代码、测试和实际结果的定位索引，再回到对应版本核对。重点检查会改变行为的决定与失败路径；阅读时长、文档数量和扫过摘要都不能代替 diff 与执行证据。</p>
+<details data-knowledge-key="java-runtime-memory">
+<summary>（15）生产环境里栈占用常在 90% 以上，还经常栈溢出，怎么分析和优化？</summary>
+</details>
+<p>先问这个比例量的是哪个线程、用量和上限怎么算，再确认报错是不是 StackOverflowError。看异常栈里有没有反复出现的调用，递归停不下来就修终止条件，合法输入太深就考虑改成迭代。确实需要增大线程栈时，还要算线程数和可用内存。</p>
 
-<details data-knowledge-key="agent-test-pyramid"><summary>（16）怎样验收 AI 写的代码和它生成的测试？让另一个 AI 审阅后又如何校验其结论，怎样避免只在两个会话间复制粘贴？</summary></details>
-<p>先从需求与业务不变量独立定义预期，再检查生成测试是否能发现关键错误；模型之间互相同意不构成验收。结合确定性断言、边界或故障样例及必要的变异检查核对结果；记录未覆盖范围，不能用一次全绿或覆盖率数字声称完整。</p>
+<details data-knowledge-key="garbage-collection">
+<summary>（16）详细讲讲垃圾回收机制。</summary>
+</details>
+<p>追踪式 GC 从根集合沿引用找存活对象，只靠彼此引用、从根已经找不到的两个对象，也可以被回收。清扫会留下空洞，整理或复制能把存活对象放得更紧凑，但要付出搬移或额外空间的成本。具体怎样分代、哪些阶段需要暂停，还要看 JVM 和收集器。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（17）算法题“合并链表”（条件未记录）。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会先问有几条链表、输入是否有序、合并后要满足什么顺序，还能不能改原来的指针。只知道题名，没法确定是拼接还是要按某种规则归并。</p>
+
+## 二面 · 一道 AI 编程任务
+
+二面约 50 分钟。原记录说任务文档里有目标、约束、待做功能和交付物，没附上文档内容。作者自述当时缺少经验，把需求交给 AI 做计划并执行。以下先列任务，再列记录里举出的两组追问。
+
+<details data-knowledge-key="function-calling">
+<summary>（18）用 AI 辅助实现 Agent 工具调用的核心模块。</summary>
+</details>
+<p>先对照文档确定支持哪些工具、参数和返回格式。模型提出调用后，执行端核对工具名、参数和当前用户的权限，通过才执行，再用调用 ID 把结果对应回去。遇到写操作超时，先查清是否已生效，避免重试造成重复写入。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（19）AI 两分钟就能生成一大堆文档，你要花几个小时读完吗？</summary>
+</details>
+<p>我会先读原任务，把必须交付的功能和限制列出来。对照这些要求找出生成文档里涉及接口、权限和异常处理的部分仔细核对，重复介绍可以略过。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（20）还是只扫一遍？扫一遍的意义在哪里？</summary>
+</details>
+<p>扫读可以帮我找到需要验证的承诺。比如文档说不认识的工具会被拒绝，我就去找对应的代码和测试，再传一个不存在的工具名，确认执行端根本没被调用。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（21）像你这样一直点确定吗？</summary>
+</details>
+<p>每次需要我确认时，我先看它打算改什么、会影响哪些数据、能不能撤回。超出任务范围或会产生未经授权的外部写入，就先停下来。看不明白的改动，先缩小范围再判断。</p>
+
+## 二面 · 怎么验收 AI 的交付
+
+<details data-knowledge-key="agent-test-pyramid">
+<summary>（22）你怎么验收 AI 写的东西？</summary>
+</details>
+<p>我会从原需求逐条列出看得见的结果，再核对实际交付物。拿工具调用来说，可以先测参数校验，再用模拟工具检查调用次数和返回值，最后让一条完整请求跑通，核对真正改变了什么。</p>
+
+<details data-knowledge-key="agent-test-pyramid">
+<summary>（23）让 AI 自己写测试，你怎么知道它写的测试符合要求？</summary>
+</details>
+<p>预期得从需求里独立得出。比如规定参数无效时不准执行工具，除了看报错，还要断言调用次数为零。我会临时改坏这条校验，看测试能不能抓住，抓不住就检查用例和断言漏了什么。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（24）你说让另一个 AI 审阅，那它的输出也要你再审一遍吗？</summary>
+</details>
+<p>会，我对最后的判断负责。每条会影响验收的意见，都要能定位到需求、代码和可复现的输入。能复现就修复并回归，证据不够就注明还没确认。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（25）还是只当传话筒，在两个会话之间复制粘贴？</summary>
+</details>
+<p>我得自己决定哪些意见成立。比如两边对超时后能不能重试意见相反，我会查接口有没有保证重复提交只生效一次，再模拟丢回执，看最终状态和执行次数，拿结果作判断。</p>
+
+## 面试后续
+
+按作者自述，二面结束后的第二天得知未通过。
