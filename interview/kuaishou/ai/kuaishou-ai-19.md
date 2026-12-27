@@ -15,7 +15,7 @@
 <details data-knowledge-key="diffusion-basics">
 <summary>（2）讲讲你对 Diffusion 的了解。</summary>
 </details>
-<p>扩散模型可以通过学习去噪来生成样本。以预测噪声的 DDPM 为例，训练时随机选一个时间步，给真实样本加噪，再让模型预测加进去的噪声。生成时从随机噪声出发，用训练好的模型做预测，调度器根据预测逐步更新样本。</p>
+<p>扩散模型可以通过学习去噪来生成样本。以预测噪声的 DDPM 为例，训练时随机选一个时间步，给真实样本加噪，再让模型预测加进去的噪声。生成时从随机噪声出发，用训练好的模型做预测，调度器根据预测逐步更新样本。像素空间扩散直接对图像等数据加噪；潜空间扩散先编码成潜变量，在潜空间加噪和采样，最后还需要解码。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（3）最近有看什么新东西吗？</summary>

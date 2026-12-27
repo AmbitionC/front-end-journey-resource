@@ -107,7 +107,7 @@
 <details data-knowledge-key="java-runtime-memory">
 <summary>（18）JVM 运行时内存怎样划分？</summary>
 </details>
-<p>堆和方法区由线程共享，实例和数组逻辑上分配在堆里，运行时常量池属于方法区。每个线程有自己的程序计数器和虚拟机栈，栈帧里有局部变量和操作数栈。实现需要时还会用到本地方法栈。</p>
+<p>堆和方法区由线程共享，实例和数组逻辑上分配在堆里，运行时常量池属于方法区。每个线程有自己的程序计数器和虚拟机栈，栈帧里有局部变量和操作数栈。实现需要时还会用到本地方法栈。这里讲的是 JVM 运行时数据区，不是 Java 内存模型（JMM）；HotSpot 的元空间是方法区的一种实现，进程占用还可能包括直接内存等区域。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（19）JVM 的垃圾回收机制是怎样的？</summary>
@@ -118,7 +118,7 @@
 <details data-knowledge-key="mysql-index">
 <summary>（20）MySQL 有哪些索引类型？</summary>
 </details>
-<p>先说按什么分。按约束可以说主键、唯一和普通索引，按列数有单列和联合索引。以 InnoDB 为例，聚簇索引叶页放行记录，二级索引叶页带着用于定位聚簇记录的键。</p>
+<p>先说按什么分。按约束可以说主键、唯一和普通索引，按列数有单列和联合索引。以 InnoDB 为例，聚簇索引叶页放行记录，二级索引叶页带着用于定位聚簇记录的键。按底层结构还可区分 B+ 树、哈希及倒排索引（常用于全文检索）；具体支持范围要看存储引擎。</p>
 
 <details data-knowledge-key="mysql-index">
 <summary>（21）哪些情况会导致索引失效？</summary>

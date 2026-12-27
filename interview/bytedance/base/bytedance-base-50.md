@@ -64,14 +64,14 @@
 <details data-knowledge-key="llm-token-budget">
 <summary>（12）token 消耗过快怎么排查？</summary>
 </details>
-<p>先按任务统计调用次数，再看每次输入和输出分别用了多少 token。输入涨得快就查重复历史、检索片段和过长的工具返回，调用次数多就看是否在反复重试。压缩或去重后，要用原来的问题检查有没有丢掉关键条件。</p>
+<p>先按任务统计调用次数，再看每次输入和输出分别用了多少 token。输入涨得快就查重复历史、检索片段和过长的工具返回，调用次数多就看是否在反复重试。压缩或去重后，要用原来的问题检查有没有丢掉关键条件。如果接口有缓存读取或缓存写入统计，也要与实际输入、输出及计费口径分开核对。</p>
 
 ## Java 和数据库
 
 <details data-knowledge-key="java-thread-pool">
 <summary>（13）讲一下 Java 线程池。</summary>
 </details>
-<p>线程池让一组工作线程重复执行任务。以 ThreadPoolExecutor 为例，线程数少于核心数时先尝试建线程，之后优先排队，队列满了再尝试扩到最大数。仍接不下时就按拒绝策略处理。</p>
+<p>线程池让一组工作线程重复执行任务。以 ThreadPoolExecutor 为例，线程数少于核心数时先尝试建线程，之后优先排队，队列满了再尝试扩到最大数。仍接不下时就按拒绝策略处理。无界队列通常不会触发按队列已满的扩容；CPU 密集与 I/O 密集任务的容量应分别压测，不能套用同一个核数公式。</p>
 
 <details data-knowledge-key="java-thread-pool">
 <summary>（14）如果重新设计一个线程池，你会怎么设计？</summary>
@@ -81,17 +81,17 @@
 <details data-knowledge-key="java-runtime-memory">
 <summary>（15）怎么把 class 文件加载到 JVM 中？</summary>
 </details>
-<p>类加载器按类名查找，默认先查是否已经加载，再委托上级，找不到才自己查。自定义加载器可以读入 class 字节，交给 defineClass 定义类。之后还要链接，解析可以延后，读完文件不代表静态初始化已经执行。</p>
+<p>类加载器按类名查找，默认先查是否已经加载，再委托上级，找不到才自己查。自定义加载器可以读入 class 字节，交给 defineClass 定义类。之后还要链接，解析可以延后，读完文件不代表静态初始化已经执行。链接包括验证、准备和解析；准备阶段主要为静态变量分配空间并设置初始默认值，初始化阶段才执行相应的静态初始化逻辑。</p>
 
 <details data-knowledge-key="db-transaction-lock">
 <summary>（16）MySQL 的 undo log、redo log 和 binlog 有什么区别？分别用在哪些场景？</summary>
 </details>
-<p>在 InnoDB 里，undo 帮助回滚，也让一致性读能找到旧版本。redo 用于崩溃恢复，能重做还没写入数据页的变更。binlog 由 MySQL 服务层记录变更事件，可用于复制，也能配合备份恢复到指定时间点。</p>
+<p>在 InnoDB 里，undo 帮助回滚，也让一致性读能找到旧版本。redo 用于崩溃恢复，能重做还没写入数据页的变更。binlog 由 MySQL 服务层记录变更事件，可用于复制，也能配合备份恢复到指定时间点。日志写入和刷盘策略还会影响实际持久性，不能仅凭存在这些日志就承诺每次提交绝不丢失。</p>
 
 <details data-knowledge-key="db-transaction-lock">
 <summary>（17）什么是两阶段提交？</summary>
 </details>
-<p>第一阶段协调者询问各方能否提交。第二阶段由协调者统一决定，只有各方都准备好才能提交，否则决定回滚。接着上题看，MySQL 启用 binlog 时由 InnoDB 先准备，服务层写 binlog，再让引擎提交。崩溃恢复时还要核对事务标识和有效日志。</p>
+<p>第一阶段协调者询问各方能否提交。第二阶段由协调者统一决定，只有各方都准备好才能提交，否则决定回滚。接着上题看，MySQL 启用 binlog 时由 InnoDB 先准备，服务层写 binlog，再让引擎提交。崩溃恢复时还要核对事务标识和有效日志。参与者已经进入准备状态却无法得知协调者决议时，可能阻塞到恢复或查明决议，不能自行假定事务已经提交。</p>
 
 ## 手写、算法与反问
 
