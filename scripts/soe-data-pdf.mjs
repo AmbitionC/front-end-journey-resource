@@ -7,6 +7,7 @@ import { splitQuestionAnswers } from './pdf-questions.mjs';
 const ARTICLE_SHAS = new Set([
   '83bc8105c9aa232e0abd05605aa995d98897ccfdeec0b635a114be05accacbb0',
   'e9583a65081c18a42066ee9035b0c9afca083e95177a3f42ccae85365b53afc2',
+  '45707478b8d4b2aa5ada976d60ed33b056d8e58cfab87f80dc4f2cee142a603d',
 ]);
 const IMG = 'https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/soe-data-structures-mcq-huffman-v1.png';
 const HUFFMAN = '80f758b5261788d90d07e540d94f4c1653ed96173556fcdf5e04ae06e8e2c42a';

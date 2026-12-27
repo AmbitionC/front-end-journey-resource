@@ -1,4 +1,4 @@
-A 卷有 30 道单选，可以独立作答。做第 7 题时，按访问顺序记下每次缺页。做到第 22 题，再试着逐行标出实际求值的条件。对答案时，回到第一次出现分歧的那一步，比只核最后的数字更容易找出原因。
+A 卷有 30 道自编单选，可以独立作答。做第 7 题时，按访问顺序记下每次缺页。做到第 22 题，再试着逐行标出实际求值的条件。对答案时，回到第一次出现分歧的那一步，比只核最后的数字更容易找出原因。
 
 C 语言题按 C11 讨论。涉及类型大小、布局或 HotSpot 版本时，按题目给出的条件判断。A26–A30 涉及分布式系统、联邦学习和通信场景。下面的题数是本卷练习安排，不能用来预测招聘考试题量或分值。
 
@@ -488,7 +488,7 @@ Java 21 中，`list = Arrays.asList(array)`，其中 `array` 是非空 `String[]
 
 ## 参考资料
 
-复核 A21，可以对照 [Enterprise Architect《UML Models》](https://sparxsystems.com/resources/user-guides/16.0/model-domains/uml-models.pdf)第 11、31、33 页，区分类的关联、消息顺序和流程分支。A30 可对照 [ETSI TR 103 582](https://www.etsi.org/deliver/etsi_tr/103500_103599/103582/01.01.01_60/tr_103582v010101p.pdf)第 29、34–35 页，区分无线局域网、无线个域网和蜂窝物联网。原稿所列 GSMA 和 Wi-Fi Alliance 链接保留，具体页面内容待核。
+复核 A21，可以对照 [Enterprise Architect《UML Models》](https://sparxsystems.com/resources/user-guides/16.0/model-domains/uml-models.pdf)第 11、31、33 页，区分类的关联、消息顺序和流程分支。A30 可对照 [ETSI TR 103 582](https://www.etsi.org/deliver/etsi_tr/103500_103599/103582/01.01.01_60/tr_103582v010101p.pdf)第 29、34–35 页，区分无线局域网、无线个域网和蜂窝物联网。A30 的 Wi-Fi 特指题设常见 2.4/5 GHz 网络；Wi-Fi 家族还有基于 IEEE 802.11ah 的 HaLow，其[标准规定了低于 1 GHz 的频段操作](https://standards.ieee.org/ieee/802.11ah/4960/)。因此不能脱离频段、场地和设备条件，为 Wi-Fi 与 Zigbee 给出普适的距离排序或统一最大通信米数。原稿所列 GSMA 和 Wi-Fi Alliance 链接保留，具体页面内容待核。
 
 - [华盛顿大学课程：系统总线](https://courses.cs.washington.edu/courses/cse451/TLKCopy/basics/hw.html)
 - [PostgreSQL 18：分区表](https://www.postgresql.org/docs/18/ddl-partitioning.html)
