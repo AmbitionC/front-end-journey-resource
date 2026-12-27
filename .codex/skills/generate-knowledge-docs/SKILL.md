@@ -7,6 +7,14 @@ description: Research knowledge topics from supplied titles and create, audit, o
 
 Turn one or many titles into accurate, teachable Markdown documents. Research before drafting, build concepts in dependency order, and use editable diagrams only where a visual materially improves understanding. For Agent Journey, every new or redrawn diagram uses the `aj-diagrams` kit (`.claude/skills/aj-diagrams/SKILL.md`): one `.aj.mjs` source, dark + light PNG matching the site theme. Do not produce new Archify or Excalidraw static images (owner decision 2026-11-19, reaffirmed 2026-12-01 after new articles kept shipping old-style images).
 
+
+## 历史文章审查优先
+
+先逐篇判 KEEP / MINIMAL_FIX / RESTRUCTURE；原文准确可理解即原SHA通过，不因治理改字节、旧正确图、热度或 updatedAt。只有有证据的事实、推导、限制、教学及交互缺口才最小修；局部不足再重构。保留术语、机制、公式、复杂度、反例、可运行代码与原始来源，例子帮助理解但不替代原理。逐段比对原稿及保留专业信息；原样通过与修订候选/真实上线分别登记，KEEP 不进入内容PR，不改变自然采集/原热度流程。
+
+
+历史审查时，KEEP 只进入独立逐篇审证清单，不进入下文的 create/update 写稿 manifest、知识更新历史或发布后海报流程；表述、计数和文件保持不变，先前已上线的修订也必须回对历史原稿重新审查。
+
 ## Inputs
 
 Accept one title, a list of titles or keys, a subtree, or an update criterion as input. Use any audience, depth, length, language, source, or style constraints the user supplies.
@@ -180,6 +188,8 @@ Agent Journey 的知识文章是给求职者看的教材，首先是把事讲清
 - **门禁**　换一组输入，请独立读者指出哪一步使旧判断失效、仍缺哪条证据。若只能复述结论，回改那一步，再核对速读和原题入口有无漏掉同一条件。站点交付见[集成参考](references/fe-journey-integration.md)。
 
 **不同入口独立可读。** 正文详讲，站内速读按现有字段与版式独立呈现，不能塞满同义段落。面试关联短答保留逐题的真实绑定，一段自然、可说出口的话（通常两至四句），直接回答问的是什么、关键依据和必要边界；遇到技术细节把推导、图、代码和追问留在正文/原有入口，不把全文压缩成名词串，不强制无面试目的的纯查阅页新增面试话术。不得将教学推断写成原始面试回答。
+
+作者独立速读使用首个二级标题前的 `> **30 秒答法**：...` 规范引用段；实际验收知识主阅读（PC/手机）与关联知识弹框均只显示一次作者答法（目录速读仅作缺失或失败回退），保留兼容历史格式的正确原文、正文与练习。
 
 **完成前记录四项证据。** ①读者读前要解决的问题，首段实际是否回答；②从一个例子能否沿正文还原至少一个结果及原因（简单查阅记录准确识别与边界）；③独立读者/模型用原文未出现的变式答题，列其原答和证据所在段落，不在题目泄露答案；④对应代码/计算/资料与图文一致性证据。独审若未实际读取成品、未通过或未真实运行，写清状态，不得记通过。对于适用站点，核验从目录/速读/面经入口阅读时不会丢失原题或定位；校验正式发布契约意义上的完成，否则只算离线候选。真实人工反馈仍优先于代理读者结果，禁止把模型答对说成学生转化提升。文章不因结构完整即可通过，读得明白、能自己推演才是最终内容验收。
 
