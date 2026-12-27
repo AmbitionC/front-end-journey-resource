@@ -20,7 +20,7 @@
 ## 手写题 · 约 20 分钟
 
 <details data-knowledge-key="algorithm-loop"><summary>（4）按重复次数和方括号解析嵌套字符串，例如把 3[ab2[c]] 展开成 abccabccabcc，怎么实现？</summary></details>
-<p>用一个游标往后读，遇到数字就累计次数，碰到左括号就递归解析，读到右括号再返回这一层的字符串。里面的 2[c] 先变成 cc，外层再把 abcc 重复三次。要检查括号配对，并限制嵌套深度和展开后的总长度，避免很短的输入占满内存。</p>
+<p>用一个游标往后读，遇到数字就累计次数，碰到左括号就递归解析，读到右括号再返回这一层的字符串。里面的 2[c] 先变成 cc，外层再把 abcc 重复三次。要检查括号配对，并限制嵌套深度和展开后的总长度，避免很短的输入占满内存。次数累积要防整数溢出，复杂度不能只按输入长度估算，还要计入实际展开及中间字符串复制。</p>
 
 延伸阅读：[递归、分治与搜索](../../../knowledge/data-structure/algorithm/algorithm-loop.md)、[栈、队列与任务调度](../../../knowledge/cs/algorithm/algorithm-stack-queue.md)。
 
@@ -31,7 +31,7 @@
 ## AI Coding · 约 120 分钟
 
 <details data-knowledge-key="async-job-queue"><summary>（5）实现一个从阿里云 SLS 到 MySQL 的动态写入系统，怎么处理各种异常？</summary></details>
-<p>表名和列名按允许的映射配置选择，字段值用参数绑定。每个分片先在同一个 InnoDB 事务里登记事件并写业务数据，提交后只推进连续完成的消费进度。重读时按租户和事件 ID 组成的唯一键查记录，内容一致才复用结果。临时故障限次重试，坏数据可靠隔离后留待重放。</p>
+<p>表名和列名按允许的映射配置选择，字段值用参数绑定。每个分片先在同一个 InnoDB 事务里登记事件并写业务数据，提交后只推进连续完成的消费进度。重读时按租户和事件 ID 组成的唯一键查记录，内容一致才复用结果。临时故障限次重试，坏数据可靠隔离后留待重放。去重表和业务表都应使用事务表，在同一 MySQL 会话、同一事务提交；提交到保存 checkpoint 之间仍可能重读，两个系统并没有自动组成分布式原子事务。</p>
 
 延伸阅读：[消息队列、异步任务与后台 Job](../../../knowledge/backend/api/async-job-queue.md)、[ETL / ELT 流程设计](../../../knowledge/data/pipeline/etl-design.md)、[数据 Schema 演进与兼容性](../../../knowledge/data/processing/data-schema-evolution.md)、[SQL 注入与参数化查询](../../../knowledge/backend/auth/sql-injection.md)。
 

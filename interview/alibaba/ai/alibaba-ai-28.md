@@ -20,7 +20,7 @@
 <details data-knowledge-key="control-data-plane">
 <summary>（3）管控面和数据面有什么区别？</summary>
 </details>
-<p>管控面定义配置和策略，数据面按已生效的策略处理请求。比如更新限额，管理接口返回成功后还要看各执行节点用的是哪个版本，才能确认新限额生效。</p>
+<p>管控面定义配置和策略，数据面按已生效的策略处理请求。比如更新限额，管理接口返回成功后还要看各执行节点用的是哪个版本，才能确认新限额生效。控制面暂时失联时，是沿用缓存策略还是拒绝执行，要按策略有效期与授权风险设计。</p>
 
 延伸阅读：[关联知识：control-data-plane](https://www.agent-journey.cn/knowledge?activeKey=control-data-plane)。
 
@@ -265,7 +265,7 @@
 <details data-knowledge-key="llm-token-context">
 <summary>（43）KV Cache 为什么会影响请求迁移？</summary>
 </details>
-<p>迁移一个正在生成的请求，新节点要拿到相匹配的历史状态，或者用原来的前缀重新计算。上下文越长，传输量或重算量通常越大。要比较可用带宽和重算耗时，还要核对模型版本、位置和缓存布局。</p>
+<p>迁移一个正在生成的请求，新节点要拿到相匹配的历史状态，或者用原来的前缀重新计算。上下文越长，传输量或重算量通常越大。要比较可用带宽和重算耗时，还要核对模型版本、位置和缓存布局。迁移还须校验缓存属于同一请求及授权范围，不能把不同租户的缓存混用。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（44）数据并行和张量并行有什么区别？</summary>
@@ -311,7 +311,7 @@
 <details data-knowledge-key="redis-distributed-lock">
 <summary>（51）怎么避免 A 请求误删 B 请求的锁？</summary>
 </details>
-<p>A 超时后 B 拿锁，锁里的标识已经变成 B 的。A 再释放时，原子比较发现不匹配就什么也不删。若还要防 A 晚到的业务写入，资源端得检查版本或单调递增的令牌。</p>
+<p>A 超时后 B 拿锁，锁里的标识已经变成 B 的。A 再释放时，原子比较发现不匹配就什么也不删。若还要防 A 晚到的业务写入，资源端得检查版本或单调递增的令牌。权威写入端还须登记并核对当前有效令牌及租期；只比较曾见过的旧令牌无法拦住尚未观察到新令牌时的过期写。</p>
 
 <details data-knowledge-key="consistent-hashing">
 <summary>（52）什么是一致性哈希？解决什么问题？</summary>
@@ -335,7 +335,7 @@
 <details data-knowledge-key="java-dynamic-proxy">
 <summary>（55）JDK 动态代理和 CGLIB 有什么区别？</summary>
 </details>
-<p>JDK 代理生成实现指定接口的类，把方法调用交给 InvocationHandler。CGLIB 常靠生成目标类的子类，覆写可拦截的方法加入额外逻辑。先看调用方通过什么类型访问，以及调用有没有经过代理。</p>
+<p>JDK 代理生成实现指定接口的类，把方法调用交给 InvocationHandler。CGLIB 常靠生成目标类的子类，覆写可拦截的方法加入额外逻辑。先看调用方通过什么类型访问，以及调用有没有经过代理。对象内部通过 this 自调用通常不经过外部代理，因此可能绕过拦截逻辑。</p>
 
 延伸阅读：[关联知识：java-dynamic-proxy](https://www.agent-journey.cn/knowledge?activeKey=java-dynamic-proxy)。
 
