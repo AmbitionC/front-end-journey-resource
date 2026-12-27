@@ -1,17 +1,19 @@
-当请求无法在合理的 HTTP 时限内完成，API 应把它建模为异步 Job，而不是把超时调大到几分钟。客户端提交任务后收到 202 和 jobId，通过状态资源或事件流观察进度；Broker 负责可靠通知，任务数据库负责业务真相，Worker 负责有限租约下执行。
+日志已经写进 MySQL，页面却还显示「导入中」。这时再点一次提交，会不会多算一笔？拿到 `202` 和 `jobId`，先用这个编号查任务。`202` 只说明受理了请求。即使后台又读到同一条日志，只要写库时能认出它已经入账，就不用再加一次。
 
-[AsyncAPI 3.0.0](https://www.asyncapi.com/docs/reference/specification/v3.0.0)提供了与具体 Broker 无关的异步接口描述：channels、operations、messages、correlation 和 bindings。即使底层使用 RabbitMQ、Kafka 或云队列，也应先定义产品级消息与生命周期契约。
+如果一次 HTTP 请求等不完，可以把这次导入做成异步任务（Job）。消息代理（Broker）通过队列通知后台进程（Worker）来执行，任务表记录进度，Worker 在约定的时间内持有执行权，这段时间叫租约。
 
 ## 贯穿案例：SLS 日志写 MySQL，崩溃后怎么继续
 
 假设租户 A 的一条日志事件 `e17` 要写入订单分析表。先由接入系统建立稳定事件身份，例如保留的生产端 eventId，或在可复查源位置上构造身份；不能拿用户 ID 当事件 ID，因为同一用户有多条合法日志。输入同时携带 Schema 版本，表名和列名通过允许的映射决定，字段值使用参数化查询。
 
-一次日志导入Job先从HTTP受理开始：POST校验并在同库事务中建立Job与outbox；发布器投递Broker，Worker从Job Store条件获取租约后执行下列SLS导入；完成后持久化Job终态再ACK，客户端GET查询终态。Job状态记录任务执行，SLS checkpoint记录源消费位置，二者不是同一事务或同一状态。任务若持续运行，进度和取消也按Job合同保存。
+这次只导入一段日志。服务校验 POST 请求后，在同一个数据库事务中写入 Job 和一条待发送的通知（outbox）。发布器把通知发到队列，Worker 拿到租约再去读日志。通知里有任务编号，日志本身还在 SLS。任务结束后，Worker 保存终态，再向队列确认这条通知已处理（ACK）。客户端随时可以通过 GET 查任务。
 
-1. SLS 消费组分配 shard。Worker 读取批次与当前位置，校验数据，把脏记录隔离并保存可定位原因，不在无限重试中拖住整个 shard。
+1. 阿里云日志服务（SLS）的消费组把日志分片（shard）分给消费者。Worker 读取批次与当前位置，校验数据，把脏记录隔离并保存可定位的原因，避免无限重试拖住整个分片。
 2. MySQL 一个事务同时插入 `(tenant_id,event_id)` 唯一的处理账本与业务数据。只有首次插入成功才执行该事件的业务变化；重复事件按已保存结果处理。这里只说同一数据库事务内的幂等，跨库与外部调用另有边界。
-3. 事务提交后再推进 SLS 消费进度。SLS 的 checkpoint 是消费位置，不是与 MySQL 共同提交的事务。如果恰在两步之间崩溃，重启会再读 `e17`；账本的唯一键让重复输入不再次改变业务。
+3. 事务提交后，再把这个 shard 的消费位置（checkpoint）推进到连续处理完的地方。若 MySQL 刚提交就崩溃，重启时可能再读到 `e17`。账本里已有这条记录，业务计数不再加一。
 4. 如果先推进进度再写库，崩溃后就可能跳过未落库数据。若记录账本和业务写入分成两个事务，也会出现“账本已处理，业务没写入”的丢失窗口。
+
+再换个顺序。若同一 shard 中排在后面的 `e18` 先写好了，`e17` 还在等写入，此时把位点推过 `e18`，重启后就可能跳过 `e17`。应等这段缺口补齐，再一起推进。
 
 [SLS 消费组文档](https://help.aliyun.com/en/sls/developer-reference/use-consumer-groups-to-consume-data)说明消费组、shard 和 checkpoint；[更新消费进度](https://help.aliyun.com/en/sls/developer-reference/update-consumption-progress-sls)说明位置的持久记录。上面的跨系统提交顺序与事件账本是工程方案，官方 checkpoint 接口不承诺 MySQL 写入恰好一次。
 
@@ -19,7 +21,7 @@
 
 ## HTTP 提交契约
 
-提交接口验证输入、授权、幂等键和预算后创建任务：
+提交接口校验输入、权限、幂等键和预算。下面只摘出请求和响应的关键字段，省略了请求体等细节。
 
 ~~~http
 POST /jobs
@@ -30,9 +32,9 @@ Location: /jobs/job_01J...
 Retry-After: 2
 ~~~
 
-响应包含 jobId、statusUrl、eventsUrl、createdAt 和当前 state。[RFC9110§15.3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)规定202表示受理，不保证最终成功。若同一幂等键重试，返回同一 Job；同 key 不同请求指纹返回冲突。
+响应体包含 jobId、statusUrl、eventsUrl、createdAt 和当前 state。[RFC 9110 §15.3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) 规定 `202` 表示已受理，后续仍可能失败。这里还约定客户端等 2 秒再查。**同一调用方在幂等记录有效期内**用同一键重试相同请求，服务重新鉴权后返回同一 Job。若换了文件却沿用旧键，请求指纹不符，返回冲突。换新键重建 Job 时，防止 `e17` 重复入账仍要靠事件账本。
 
-大型输入写对象存储，Job 只保存引用、摘要、所有者和数据分类。提交数据库事务同时写 outbox，发布器把 outbox 送 Broker，避免任务落库后消息丢失。
+大型输入写入对象存储，Job 只保存引用、摘要、所有者和数据分类。Job 和 outbox 一起提交后，即使发布前进程崩溃，发布器重启也能找到待发通知。若消息发出后还没来得及记下已发送，恢复时可能再发一遍。
 
 ## 案例：PDF 解析后调用模型，再执行方法
 
@@ -57,23 +59,25 @@ Retry-After: 2
 
 ## 状态机
 
-稳定状态可以是 queued、running、retrying、succeeded、failed、cancelled 和 expired。状态转移通过版本或条件更新保证单调：
+下面列出常见的状态变化。遇到可恢复的错误，Worker 可以重试，所以 `running` 可以出现多次。每次更新都要检查旧状态和版本，成功写入就递增版本号。终态不能被迟到的更新覆盖。
 
 ~~~text
 queued -> running -> succeeded
                  -> retrying -> running
                  -> failed
-queued/running/retrying -> cancelled
-queued -> expired
+queued/retrying -> cancelled              （本轮尚未开始且没有待核实的动作）
+running + cancelRequested -> cancelled   （已确认安全停止）
+                          -> succeeded   （已完成，取消来晚了）
+queued/retrying -> expired                （到期且没有待核实的动作）
 ~~~
 
-进度是有证据的阶段或已完成单位，不是模型随意输出百分比。终态保存 resultRef、errorCode、finishedAt 和状态版本。客户端使用 ETag 或 sinceVersion 增量查询。
+进度用已完成的阶段或单位表示，例如 10 个文件中已有 3 个写库成功。终态保存 resultRef、errorCode、finishedAt 和状态版本。客户端可用 `ETag` 配合 `If-None-Match` 发起[条件查询](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)，内容没变时服务端可返回 `304`。如果想只取某版本之后的变化，还得另行约定 `sinceVersion` 和变更记录。
 
 ## 消息信封与关联
 
-消息只携带 jobId、tenantId、attempt、deadline、priority、messageId、trace context 和 schemaVersion。消费者从数据库读取权威 payload。correlationId 把提交、状态事件和结果关联，messageId 用于交付去重。
+通知可以携带 jobId、tenantId、attempt、deadline、priority、messageId、trace context 和 schemaVersion，Worker 按权限从数据库读任务内容。用 correlationId 关联同一次提交的状态事件和结果。同一消息重投时保留 messageId 才能据此识别重复，重新发布若换了消息编号，仍要用稳定的业务事件 ID 去重。
 
-AsyncAPI 文档描述 submit、started、progress、completed、failed 和 cancelled 消息及其 Schema；具体队列名、routing key、消费组等通过 binding 表达。领域契约不应暴露临时 Broker 拓扑给所有客户端。
+[AsyncAPI 3.0.0](https://www.asyncapi.com/docs/reference/specification/v3.0.0) 用 channels、operations、messages 和 correlationId 等描述通道、操作、消息及其关联。这里可以写明 submit、started、progress、completed、failed 和 cancelled 消息及其 Schema。具体协议支持的队列、路由等设置放在相应的 bindings 中。领域契约无需向所有客户端暴露临时的 Broker 拓扑。
 
 ## ACK 不是 exactly-once
 
@@ -95,11 +99,11 @@ AsyncAPI 文档描述 submit、started、progress、completed、failed 和 cance
 
 [Redis 脚本](https://redis.io/docs/latest/develop/programmability/)提供服务器内的原子执行边界，[Streams](https://redis.io/docs/latest/develop/data-types/streams/)提供追加日志和消费组能力；将它们组合为库存恢复协议是这里的教学设计。转发器投递成功后、保存进度前崩溃可能重发，所以消费者仍以稳定操作 ID 做同库去重与业务更新，提交后再确认。恢复器按操作记录和权威库存对账，不能仅从“当前 Redis 总库存减了多少”猜出丢失的是哪些订单。
 
-[RabbitMQ Reliability Guide](https://www.rabbitmq.com/docs/reliability)解释了生产者确认与消费者确认各自转移责任。网络故障发生在 Worker 完成业务提交后、ACK 到达 Broker 前，消息会重投；这属于正常至少一次语义。
+[RabbitMQ Reliability Guide](https://www.rabbitmq.com/docs/reliability) 解释了两种确认各自转移的责任。采用手动确认时，如果 Worker 已提交业务，连接关闭时 Broker 仍没收到 ACK，未确认消息会重新入队，其他消费者可能再收到它。
 
 [RabbitMQ Confirms](https://www.rabbitmq.com/docs/confirms)进一步说明消费者确认和重投机制。Worker 按“读取任务 → 获取租约 → 执行 → 持久化终态 → ACK”顺序。重复消息看到任务已终态便 ACK。同一数据库内的业务变更与幂等账本要在同一事务提交；外部副作用还需要对方支持幂等键、查询或补偿，单独记录 operationId 不能保证它不会重复。
 
-不要在收到消息后立即 ACK 再异步处理，那会在进程崩溃时丢任务；也不要依赖 Broker 的“恰好一次”宣传替代业务幂等。
+收到通知就 ACK、随后只靠进程内存执行，进程崩溃就可能丢掉这次执行机会。反过来，若要等整份 PDF 处理完再 ACK，也要核对[消费确认超时](https://www.rabbitmq.com/docs/consumers)。以 RabbitMQ 4.4 的 quorum 队列为例，超时后消息会重新入队，即使原 Worker 还在运行。
 
 ## 保序先定义范围，再约束提交效果
 
@@ -164,7 +168,7 @@ AsyncAPI 文档描述 submit、started、progress、completed、failed 和 cance
 
 ## 租约、重试与 DLQ
 
-Worker 用 leaseOwner、leaseUntil 和 fencingToken 表示执行权。心跳延长租约，旧 token 不能写新状态。进程崩溃后租约过期，消息被重投或扫描器重新调度。
+任务表用 leaseOwner、leaseUntil 和 fencingToken 记录谁能执行、有效期到哪、这是第几次授权。心跳为当前持有者续租。假设 A 暂停到租约过期，B 接手时把令牌从 7 升到 8。A 恢复后带 7 写结果，数据库要检查当前令牌和租约，拒绝这次写入。只在日志里记下 7，拦不住旧写入。外部调用也要单独核对下游能否拒绝旧请求或按操作 ID 去重。租约过期后，还要靠重投或扫描器找到待接管的任务。
 
 重试只用于瞬态错误，使用指数退避、jitter、maxAttempts 和总 deadline。参数、权限、策略和永久业务错误直接失败。Retry-After 超过剩余 deadline 时不再重试。每次 attempt 记录错误类别与依赖。
 
@@ -172,19 +176,21 @@ DLQ 是隔离区，不是垃圾桶。消息进入原因、原队列、最后错�
 
 ## 状态查询与事件流
 
-GET /jobs/{id} 返回当前权威快照，对完成结果可使用长期缓存；运行中状态短缓存或条件查询。[WHATWG SSE§9.2.4](https://html.spec.whatwg.org/multipage/server-sent-events.html#the-last-event-id-header)定义事件id和重连Last-Event-ID；WebSocket 要自行约定重连游标，不能直接套用 SSE 的协议字段。服务端还需要保留可重放事件，游标超过保留范围时回退到状态查询。
+每次查询 `GET /jobs/{id}` 或订阅进度都要核对调用方的权限。结果含敏感内容时可按[缓存规则](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5)返回 `Cache-Control: no-store`。允许客户端保存的状态可用条件查询。
 
-事件流是便利接口，不是唯一事实。客户端错过 progress 仍能从 Job 状态得到终态。终态事件至少一次发送，消费者按 jobId + stateVersion 去重。
+[WHATWG SSE §9.2.4](https://html.spec.whatwg.org/multipage/server-sent-events.html#the-last-event-id-header) 规定，EventSource 重连时，若记住的事件 ID 非空，会用 `Last-Event-ID` 把它传回服务端。服务端还得保留可重放的事件，游标太旧就重新查任务快照。WebSocket 需要自行约定重连游标。
+
+客户端即使错过 progress 也能查到终态。若约定终态事件至少投递一次，就得约定客户端如何确认收到事件，服务端持久保存并重发未确认的事件，消费者按 jobId + stateVersion 去重。仅靠 SSE 重连没有这项保证。
 
 ## 取消、过期与保留
 
-DELETE 或 POST cancel 写 cancelRequested，不直接删除记录。Worker 在安全点协作停止；已经提交的不可撤销副作用需要补偿或返回 cancellation_pending。终态保留足够时间让客户端获取结果和幂等重试，随后按数据策略删除 payload、结果、事件和备份。
+这里用 `POST /jobs/{id}/cancel` 请求取消，保留 Job 供客户端查结果。尚未开始时，取消和开始竞争同一条记录。已经运行时先记 `cancelRequested`，等 Worker 在安全点确认停止。已提交的业务变化要保留记录，需要撤销时再判断能否补偿。
 
-deadline 到达后任务转 expired，Worker 不再发起新副作用。保留期与执行 deadline 分开：任务可以已过执行时限但仍需保留审计记录。
+到了 deadline 就不再发起新的业务动作。还在排队的任务可以标为 `expired`。如果 PDF 流程的最后一个方法已经发出，响应却没回来，此时只能确定等待超时。先按操作 ID 查结果，查不到就转人工复核，不能靠过期或取消推断它没执行。执行时限与数据保留期分开，保留足够的查询、幂等重试和审计时间后，再按策略清理输入、结果、事件和备份。
 
 ## 测试和观测
 
-测试覆盖数据库提交后发布前崩溃、重复消息、终态保存后 ACK 前断线、双 Worker 租约竞争、429 退避、永久错误、取消竞争、事件流断线、DLQ 重放和 Broker 故障。断言状态单调、满足已约定幂等合同的效果不重复、终态可查询。以下讨论为设计说明，没有声称这些故障试验已在本系统执行。
+测试覆盖数据库提交后发布前崩溃、重复消息、终态保存后 ACK 前断线、双 Worker 租约竞争、429 退避、永久错误、取消竞争、事件流断线、DLQ 重放和 Broker 故障。断言状态版本递增、终态不被覆盖、满足已约定幂等合同的效果不重复、终态可查询。以下讨论为设计说明，没有声称这些故障试验已在本系统执行。
 
 指标包括提交率、队列深度、最老年龄、排队与执行分位数、active lease、redelivery、retry、DLQ、取消延迟和每租户公平性。通过 jobId、messageId、traceId 和 operationId 可以从 HTTP 一直追到副作用。
 
@@ -200,7 +206,7 @@ deadline 到达后任务转 expired，Worker 不再发起新副作用。保留�
 
 ## 小结
 
-异步 Job 是一份跨 HTTP、数据库、Broker 和 Worker 的协议。202 + Location 建立可查询资源，outbox 保证提交与发布衔接，租约定义执行所有权，ACK 在持久完成后发生，幂等处理重复，DLQ 和取消拥有明确生命周期。这样长任务才不依赖一条脆弱连接。
+再看开头的重复提交。同一调用方在有效期内用同一幂等键重试原请求，重新鉴权通过后，查到的仍是同一个 Job。队列重投通知时，Worker 先查 Job 的状态和租约。若 SLS 重放的是日志 `e17`，就查同库事务写入的事件账本。这三处各有自己的去重依据，任何一个 ACK 都回答不了全部问题。
 
 ## 延时消息、死信与周期任务分开设计
 
@@ -234,9 +240,9 @@ RabbitMQ 的 TTL 限制消息存活期，死信交换机路由过期、拒收等
 
 任务尚未开始时，取消接口条件更新为 `cancelled`，开始接口条件更新为 `running`；两者在同一权威状态和版本上竞争，只有一个能从同一旧版本成功。若 Worker 已领取但未开始，取消仍必须影响这份权威记录，Worker 执行前重新检查；只从 Sorted Set 移除成员，无法阻止已读取候选的 Worker。
 
-下图只展开“开始与取消”的竞争，省略到期扫描、领取和续租状态。注意运行中的取消请求与已经确认停止是两个事实，完成结果不能被后来的请求擦除。
+下图把待执行记作 `pending`，把领取后成功切到 `running` 的那一步简写成「Worker 领取」。若领取和开始分开实现，拿到租约后仍须通过开始时的条件更新。下排的停止请求也要等 Worker 确认，才知道任务最终停下了没有。
 
-![延迟任务的开始与取消：待执行时 Worker 领取和用户取消用同一个条件更新抢，只有一方成功；已经运行时取消只记录停止请求，Worker 在安全点停下并确认后才算已取消，若来不及已经做完则保留已完成，不被取消覆盖](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/async-job-queue-cancel-states-v1.dark.png)
+![延迟任务的开始与取消：待执行（含已领取未开始）时 Worker 条件开始与用户取消竞争，只有一方成功；已经运行时取消只记录停止请求，Worker 在安全点停下并确认后才算已取消，若来不及已经做完则保留已完成，不被取消覆盖](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/async-job-queue-cancel-states-v2.dark.png)
 *图：上排是正常路径；左边的取消只在任务还没开始时生效，运行中的取消要等 Worker 确认停下，来不及就保留已完成。*
 
 如果已进入 `running`，接口只能按合同请求停止，并返回“请求已记录”“停止处理中”或“已完成”等真实状态。Worker 在安全点停止新工作；外部调用已经发出时还要查询或对账，不能把中断线程、关闭连接或删除记录当成撤销副作用。租约过期可能让另一个 Worker 接管，所以条件领取只限制当前所有权，不单独保证外部效果恰好一次；稳定操作 ID 与下游幂等合同仍然必需。
@@ -291,7 +297,7 @@ Worker 从 SLS 消费日志写 MySQL，应该先做哪一步？
 - C. 一个预计完成的百分比数字
 - D. 只返回 200 OK，不带任何信息
 
-**答案：B。** 常用 202 Accepted。大型输入写对象存储，Job 只保存引用和摘要。
+**答案：B。** 常用 202 Accepted。大型输入本体单存，Job 保留引用、摘要、所有者及权限等元数据。
 
 ### 高频考点题 3：进度怎么表示
 
