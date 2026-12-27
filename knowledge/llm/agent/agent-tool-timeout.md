@@ -1,55 +1,59 @@
-工具超时只说明调用方在某个期限内没有得到可用结果，不说明远端操作失败，更不说明副作用已回滚。安全的超时设计要同时管理全局 deadline、单次 attempt、取消请求、执行状态查询、幂等重试和迟到结果对账。
+下单工具在第 4 秒超时了，页面还没拿到订单号。订单可能根本没建，也可能已经建好，只是回执没送到。**先查这笔下单操作的状态。** 如果已经提交，就取回订单号。暂时查不到结果，先标成未知，别急着再下一单。
 
 ## Deadline 与 Timeout 的层次
 
-全局 deadline 是整个用户任务最晚结束时间；attempt timeout 是单次工具等待上限；连接、首字节和读取还可有更细 timeout。所有子预算必须落在全局剩余时间内：
+全局截止时间（deadline）限定这次任务最晚何时答复用户。单次超时（attempt timeout）限定一次调用最多等多久。连接、首字节和读取还可以各自设限。先给校验和回复留出时间，再分配这次等待的预算。
 
 ```text
 remaining = globalDeadline - now
 attemptTimeout <= remaining - validationReserve - responseReserve
 ```
 
-只给每次请求固定 30 秒，却允许无限重试，会超过用户真正 deadline。每轮开始重新计算 remaining，时间不足以完成退避、调用、验证和回复时直接停止或升级。
+例如全程只有 10 秒，单次最多等 4 秒，预留 0.4 秒核实结果、0.5 秒回复。第 4.3 秒查清第一次尝试已经取消，且确认没有下单。如果允许重试，先等 0.8 秒，第二次最多还能等 `10 − 4.3 − 0.8 − 0.4 − 0.5 = 4` 秒。排队或查询多花的时间也要扣掉，发出前按当前时间重算。
 
 ## Abort 是请求，不是事实
 
 [WHATWG DOM 关于 abort ongoing activities 的规范](https://dom.spec.whatwg.org/#aborting-ongoing-activities)定义了 `AbortSignal`、abort reason 和 API 对 abort 的响应机制。它传递的是取消意图；具体 API 可能在不同阶段观察到信号，远端服务也可能已经提交或根本不支持取消。
 
-因此状态至少区分 `timeout_observed`、`cancel_requested`、`cancelled_confirmed`、`committed` 与 `unknown`。本地 Promise 抛出 `AbortError` 只能证明本地等待结束，不能把订单标为“未创建”。
+因此状态至少区分 `timeout_observed`、`cancel_requested`、`cancelled_confirmed`、`committed` 与 `unknown`。例如调用 `controller.abort()` 时不传原因，默认原因是 `AbortError`。用 `AbortSignal.timeout(4000)` 创建的信号到时则是 `TimeoutError`。即使本地 Promise 因此结束，也不能把订单标为“未创建”。看图时比较两次超时之后查到的结果。
 
-![每次尝试前先算全局剩余时间，再带稳定 operationId 调用工具；成功就校验结果后完成；超时则请求取消并查询操作状态：已提交就取回原结果校验、不重做，状态未知就隔离对账或转人工，确认已取消才进入重试闸门，暂时性错误、幂等或可去重、时间和次数都够时退避加抖动后再试，任一不满足就停止或升级](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-tool-timeout-cancel-reconcile-anim.dark.png)
-*图：取消不是回滚；已提交和迟到结果进入获取/对账，未知状态进入隔离或人工处理。*
+![工具超时处理（可逐步播放，全局 deadline 10 秒）：第 1 次尝试带 operationId op-7 调用，4 秒没拿到结果就请求取消并查询状态，确认已取消后过重试闸门，退避 0.8 秒；第 2 次尝试仍用 op-7，又超时，查询发现远端其实已提交，于是取回原结果校验后完成，用时 9.5 秒，没有重复执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-tool-timeout-cancel-reconcile-anim-v2.dark.png)
+*图：同一笔 `op-7`，第一次尝试确认无副作用，第二次却已提交。第 9.3 秒查到订单，第 9.5 秒校验完成。时间是教学设定。*
 
 ## 为副作用建立 Operation ID
 
-调用写工具时先生成稳定 `operationId/idempotencyKey`，相同业务意图的重试复用 key。服务端在原子边界内记录 key、参数 hash、状态与结果：同 key 同参数返回原状态；同 key 不同参数拒绝冲突。
+把一笔下单意图记为 `operationId = op-7`，两次尝试分别编号。幂等键让服务端认出重复请求。同一笔操作复用下游认可的键，用户另下一单才换键。服务端要在调用者和操作类型的范围内核对键和参数，把去重记录与业务变更原子地提交。同键同参数按约定返回已有状态或结果，同键不同参数拒绝。见 [AWS 的幂等 API 设计](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)。
 
-提供 `GET operation/{id}` 或等价查询，返回 `not_started`、`running`、`committed`、`cancelled`、`failed`、`unknown`。客户端超时后优先查询，而不是创建新 ID 再发一次。若服务不支持幂等和状态查询，高风险非幂等写应在超时后进入人工对账。
+例如约定 `GET operation/{id}` 可查 `not_started`、`running`、`committed`、`cancelled`、`failed` 或 `unknown`。查不到记录时，旧请求可能仍在路上。高风险写如果没有可靠的查询或去重保障，就暂停并对账，必要时转人工。
 
 ## 什么时候可以自动重试
 
-[RFC 9110 的 Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)解释了幂等语义，并限制客户端在不知道重复是否安全时自动重试非幂等请求。HTTP method 是提示，不是完整业务证明：服务端错误实现的 PUT 仍可能非幂等，带幂等键的 POST 反而可以安全重复。
+[RFC 9110 的 Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)解释了幂等语义，并限制客户端在不知道重复是否安全时自动重试非幂等请求。幂等说的是重复请求对目标资源的预期效果相同，不能靠把方法名改成 PUT 来实现。即使 POST 带了键，也要确认下游实际去重，且键仍在有效期内。例如 [Stripe 的幂等请求说明](https://docs.stripe.com/api/idempotent_requests)指出，API v1 的旧键被清除后再用，服务会按新请求处理。
 
-重试前同时满足：错误被分类为暂时性；操作幂等或有可靠 dedupe；未确认已提交；attempt 未超限；全局时间足够；策略允许。授权拒绝、schema 错误和业务冲突通常不因等待而恢复，应修参、重新授权或停止。
+只在错误确实可能恢复、业务允许安全重复、当前授权有效、次数和时间都有余量时重试。已提交就取回结果，副作用未知就先查清。授权拒绝、参数错误和业务冲突通常需要重新授权、修参或停止。
+
+还要数清各层会发几次。假设 Agent 最多调用 2 次，每次 SDK 最多尝试 3 次，网关对每次请求又最多尝试 2 次。若每层都用满次数，最下游会收到 `2 × 3 × 2 = 12` 次请求，三个上限都含首次。可以指定一层负责重试，其他层关闭重复重试，或让各层共享剩余次数和截止时间。[AWS 对多层重试的分析](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)解释了这种放大。
 
 ## Backoff、Jitter 与 Retry-After
 
-立即同步重试会放大故障。[AWS Retry with backoff 指南](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html)描述了指数退避、幂等考虑和 jitter。常见 full jitter：
+许多客户端同时重试，会给故障中的服务再添一波流量。[AWS Retry with backoff 指南](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html)介绍了指数退避。[Full Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) 在本轮上限内随机选等待时间。下面用毫秒计，第一次重试从 `attempt = 0` 算起，若随机数为 0.8，就等 800 毫秒。
 
 ```ts
+const baseMs = 1000, maxDelayMs = 8000, attempt = 0;
 const cap = Math.min(maxDelayMs, baseMs * 2 ** attempt);
 const delay = Math.random() * cap;
+console.log(delay);
 ```
 
-若服务返回可信 `Retry-After`，将其与全局 deadline、最大 delay 一起约束。Jitter 分散客户端重试波峰，但不能修复永久错误。每次等待也消耗任务预算，排队时间应计入 deadline。
+只改一个条件。若第 4.3 秒收到可信的 `Retry-After: 5`，按服务提示至少等 5 秒，就只剩 0.7 秒，连预留的 0.9 秒都不够。此时停止本轮重试，不能为了赶截止时间把 5 秒缩成 0.8 秒。[RFC 9110 §10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)还允许用 HTTP 日期表示等待到何时。
 
 ## Cancel 后的三路状态
 
-取消请求后查询状态：
+先看取消的对象。用户撤销了整笔下单意图，就停止新尝试并核清在途结果。图中只取消了超时的那一次尝试，下单意图仍有效。
 
-- **cancelled**：确认远端没有/不再产生效果，可在幂等与时间 guard 通过后重试；
-- **committed**：获取原结果并验证，不重复执行；
-- **unknown**：隔离任务，持续对账或转人工，不宣称成功/失败。
+- **cancelled** 表示已确认该次尝试没有产生效果且不会再提交。只有服务允许同一操作继续尝试、并通过上述检查，才可重试。如果取消已是整笔操作的终态，就停止。
+- **committed** 表示已经提交。获取原结果并验证，不重复执行。
+- **unknown** 表示尚未查清。隔离任务，持续对账或转人工，不宣称成功或失败。
 
 有些系统只能做到 best-effort cancel。API 应返回 cancellation receipt 或最终 operation state，而不是布尔 `cancelled=true` 掩盖竞态。工具执行到不可取消的提交点后，应明确返回 too-late/committed。
 
@@ -61,9 +65,9 @@ const delay = Math.random() * cap;
 
 ## 与 Agent 工具层结合
 
-[OpenAI Agents SDK tools 文档](https://openai.github.io/openai-agents-python/tools/)展示了当前工具调用与超时相关配置的实现入口。SDK timeout 主要约束本地调用生命周期；应用仍需为远端副作用定义 operation ID、状态查询和对账协议，不能把框架异常直接翻译成“工具没有执行”。
+[OpenAI Agents SDK tools 文档](https://openai.github.io/openai-agents-python/tools/)中，Python 的异步 `@function_tool` 可设 `timeout`。默认超时会向模型返回错误信息，设置 `timeout_behavior="raise_exception"` 则抛出 `ToolTimeoutError`。两种路径都要由应用另查远端副作用。
 
-工具契约返回稳定错误字段：`code`、`retryable`、`operationStatus`、`retryAfterMs`、`operationId`。`SIDE_EFFECT_STATUS_UNKNOWN` 必须覆盖普通网络 timeout，防止模型看到“超时”后自行再次调用。
+工具可返回 `code`、`retryable`、`operationStatus`、`retryAfterMs`、`operationId`。写入结果未知时，执行层将这笔操作标为 `SIDE_EFFECT_STATUS_UNKNOWN`，拦住重复写，只允许获准的查询与对账。即使模型再次提议下单，也不能绕过这道检查。
 
 ## 批量与并行调用
 
@@ -90,7 +94,7 @@ const delay = Math.random() * cap;
 
 ## 小结
 
-超时是观察边界，不是远端事实。全局 deadline 约束所有尝试，Abort 只发送取消意图，operation ID 与状态查询确定副作用真实状态。只有幂等、错误可恢复且时间充足才退避重试；已提交和迟到结果要获取验证，未知状态要隔离对账。这样系统才能停止等待，而不制造重复行动。
+到点先停止等待，按操作编号查状态。已提交就取回核验，结果未知就先对账。只有用户仍要下单、服务能防重复、错误可恢复且次数和时间都够，才再试。
 
 ## 练一练
 

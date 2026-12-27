@@ -1,9 +1,9 @@
-![一次用户请求同时产生 trace span、结构化日志和 RED 指标；日志和 trace 按 trace_id 关联，指标只带 service、version、route 这类有界标签；指标算出 SLI，与 SLO 允许的坏事件比例相除得到燃烧速率并触发告警，告警再回溯到同一服务、同一时段的 trace，再按 trace_id 读日志；user_id、session_id、原始 URL、IP、trace_id 这类高基数字段不能做指标标签](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/observability-signals-correlate-alert-anim.dark.png)
-*图：三类信号来自同一次请求：日志和 trace 用 trace_id 关联，指标只挂 service、version、route 这类有界标签；告警由 SLI 与 SLO 燃烧速率触发，排查时先回到同服务、同时段的 trace，再按 trace_id 读日志。*
+`/chat` 的 P95 延迟升高了，也就是把请求按耗时从短到长排，排到 95% 那里的请求比以前慢。一个请求里有两次模型调用，还有一次工具调用，究竟慢在哪一步？先用指标圈定时间和服务，再找一条留存的慢请求追踪，最后用它的编号查日志。
 
----
+![可逐步播放。一次用户请求同时产生 trace span、结构化日志和 RED 指标；日志和 trace 按 trace_id 关联，指标只带 service、version、route 这类有界标签；指标算出 SLI，与 SLO 允许的坏事件比例相除得到燃烧速率并触发告警，告警再按同服务、同时段查留存的 trace，再按 trace_id 读获准留存的日志；user_id、session_id、原始 URL、IP、trace_id 这类高基数字段不能做指标标签](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/observability-signals-correlate-alert-anim-v2.dark.png)
+*图：指标按服务、版本和路由模板聚合。找到一条追踪后，用 `trace_id` 查这次请求的日志，用 `span_id` 区分其中的操作。图中高基数字段也要按授权和必要性筛选。*
 
-可观测性通过日志、指标和追踪关联请求、状态与资源信号，帮助尽早发现和定位异常；发现速度和定位能力取决于覆盖范围、采样、关联标识和告警设计。对 AI/Agent 服务而言，除常规接口监控外，还需关注 LLM 调用延迟、token 用量、工具调用成功率等专项指标。
+以成功率为服务水平指标（SLI）。若目标（SLO）为 99.9%，允许的失败比例就是 0.1%。图右侧公式的分子是实际失败比例。某窗口成功率为 99%，失败比例就是 1%，[错误预算燃烧速率](https://sre.google/workbook/alerting-on-slos/)就是 `1% ÷ 0.1% = 10`。窗口和告警阈值需要按业务校准。
 
 ## 三大支柱：日志 / 指标 / 追踪
 
@@ -17,13 +17,13 @@ Logging、Metrics、Tracing 并称可观测性三大支柱，定位各不相同�
 | 代表工具 | ELK、SLS、Loki | Prometheus + Grafana | Jaeger、Zipkin、OpenTelemetry |
 | 查询方式 | 全文/字段检索 | PromQL 聚合 | TraceID 追溯 |
 
-三者互补：指标告警触发后，通过 TraceID 跳转到追踪链路，再从 Span 关联到详细日志——这条排障路径在 Agent 服务中尤为关键。
+仅有聚合指标时，无法反推出某次请求的 TraceID。监控系统若保存了带追踪标识的[样本（exemplar）](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#exemplars)，才可能从指标点跳到那条追踪。若追踪已被采样丢弃，日志里有 ID 也补不出缺失的 Span。
 
 ## 结构化日志（Structured Logging）
 
 ### JSON 格式 vs 纯文本
 
-缺少结构化字段的纯文本日志通常需要额外解析，才能稳定做字段过滤与聚合。生产环境可输出 JSON，并为日志平台配置解析与索引。
+相比在自由文本里猜哪些词是字段，JSON 让日志平台能按字段解析和索引。下面的 Node.js 示例依赖 Pino，开发环境另需 `pino-pretty`。[路径脱敏](https://github.com/pinojs/pino/blob/main/docs/redaction.md)区分大小写，配置 `body.password` 不能清除已经拼进 `msg` 的内容。先限制写入的字段，再做脱敏。
 
 ```ts
 // logger.ts — 使用 pino（高性能结构化日志库）
@@ -45,16 +45,16 @@ const logger = pino({
 export default logger;
 ```
 
-输出示例（生产 JSON；未配置级别或时间格式器时，`info` 默认写成数值 `30`，`time` 是 Unix epoch 毫秒。业务字段由调用日志方法时传入）：
+合成日志示例。未定制级别与时间格式时，Pino 的 `info` 写成数值 `30`，`time` 是 Unix epoch 毫秒。下面这次调用花了 2340 毫秒，稍后可以在追踪里找到它。
 ```json
 {
   "level": 30,
   "time": 1718706225123,
   "service": "agent-service",
-  "traceId": "7f3a9b2c-...",
-  "spanId": "d4e5f6a7",
+  "traceId": "7f3a9b2c0e1f4d6a8b9c0123456789ab",
+  "spanId": "d4e5f6a701234567",
   "msg": "LLM call completed",
-  "model": "claude-3-5-sonnet",
+  "model": "demo-model",
   "promptTokens": 1024,
   "completionTokens": 312,
   "durationMs": 2340
@@ -68,14 +68,14 @@ export default logger;
 | `error` | 需立即处理的故障 | LLM API 连续超时、工具调用抛出未捕获异常 |
 | `warn` | 潜在问题、降级处理 | token 用量接近上限、LLM 触发限流后重试成功 |
 | `info` | 关键业务事件 | Agent 会话开始/结束、工具调用完成 |
-| `debug` | 调试信息，生产不开启 | 每轮对话的完整 prompt/completion |
-| `trace` | 极细粒度跟踪 | 流式输出的每个 token chunk |
+| `debug` | 受控排查 | 模板版本、分支名、输入长度 |
+| `trace` | 极细粒度跟踪 | 分块序号、相邻分块的时间差 |
 
-生产环境通常设置 `LOG_LEVEL=info`，故障排查时临时调为 `debug`。
+生产可默认 `LOG_LEVEL=info`。临时开启 `debug` 时限制范围和时间，仍不要默认记录对话原文。
 
 ## 指标（Metrics）：RED 方法
 
-RED 方法是服务级指标的黄金标准：**R**ate（请求速率）、**E**rrors（错误率）、**D**uration（延迟分布）。
+RED 关注 **R**ate（每秒请求数）、**E**rrors（错误次数、速率或占比，写明单位）和 **D**uration（耗时分布）。下面是 `prom-client` 插桩片段，假设已有 Express 应用 `app`，抓取端点只对获准的采集端开放。
 
 ```ts
 // metrics.ts — Prometheus + prom-client
@@ -88,7 +88,7 @@ collectDefaultMetrics({ register });
 export const llmCallDuration = new Histogram({
   name: 'llm_call_duration_seconds',
   help: 'LLM API call latency',
-  labelNames: ['model', 'status'],          // status: success | timeout | rate_limited
+  labelNames: ['model', 'status'],          // success | timeout | rate_limited | error
   buckets: [0.5, 1, 2, 5, 10, 30, 60],     // 教学桶边界；生产中按实际链路的延迟分布调整
   registers: [register],
 });
@@ -107,14 +107,14 @@ export const agentToolCallTotal = new Counter({
   registers: [register],
 });
 
-// 暴露 /metrics 端点
+// 在已有的应用中注册 /metrics
 app.get('/metrics', async (_req, res) => {
   res.set('Content-Type', register.contentType);
   res.end(await register.metrics());
 });
 ```
 
-Grafana Dashboard 中，核心看板应包含：LLM P50/P95/P99 延迟、token 日消耗趋势、工具调用错误率热力图。
+Grafana 看板可同时展示 LLM 的 P50、P95、P99 延迟、每日 token 消耗和工具错误率。模型名来自受控配置。假设 20 次请求模型、状态都相同，只有 1 组标签。加上 20 个不同的 `traceId` 就变成 20 组，每组直方图还会有多条桶序列。
 
 ## 链路追踪（Distributed Tracing）
 
@@ -127,19 +127,19 @@ Grafana Dashboard 中，核心看板应包含：LLM P50/P95/P99 延迟、token �
 - **Span**：Trace 中的一个操作单元，记录开始/结束时间、标签、事件
 - **Context Propagation**：通过 HTTP Header（`traceparent`）在服务间传递上下文
 
-对 Agent 服务而言，一次用户请求可能产生如下 Span 树：
+在这个教学请求里，第一段模型调用耗时 2340 ms，第二段 1200 ms。用同一个 [TraceID](https://www.w3.org/TR/trace-context/#trace-id) 找到请求，再比对第一段的 SpanID，就能确认上面的日志属于哪次调用。一个慢样本还解释不了整个窗口。
 
 ```
-Trace: user-request (TraceID: abc123)
+Trace: user-request (TraceID: 7f3a9b2c0e1f4d6a8b9c0123456789ab)
 ├── Span: parse-intent (5ms)
-├── Span: llm-call-1 (2340ms)
+├── Span: llm-call-1 (2340ms, SpanID: d4e5f6a701234567)
 │   └── Span: http-post /v1/messages
 ├── Span: tool-call:search_web (800ms)
 ├── Span: llm-call-2 (1200ms)
 └── Span: format-response (12ms)
 ```
 
-以下按 OpenTelemetry JS SDK 2.x 的资源 API 示意；与其配套的实验包版本需按官方兼容矩阵锁定。2.x 已不再导出 `Resource` 构造类，改用工厂函数，见[官方迁移说明](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/upgrade-to-2.x.md)。
+以下按 OpenTelemetry JS SDK 2.x 的资源 API 示意；与其配套的实验包版本需按官方兼容矩阵锁定。2.x 已不再导出 `Resource` 构造类，改用工厂函数，见[官方迁移说明](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/upgrade-to-2.x.md)。[OTLP/HTTP 的通用端点和追踪端点](https://opentelemetry.io/docs/specs/otel/protocol/exporter/#endpoint-urls-for-otlphttp)用法不同。此例保留导出器的环境变量解析，让它给通用基址补路径。若设置专用追踪地址，要写完整路径。
 
 ```ts
 // otel.ts — OpenTelemetry 初始化示意
@@ -152,9 +152,9 @@ const sdk = new NodeSDK({
   resource: defaultResource().merge(resourceFromAttributes({
     [ATTR_SERVICE_NAME]: 'agent-service',
   })),
-  traceExporter: new OTLPTraceExporter({
-    url: process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? 'http://jaeger:4318/v1/traces',
-  }),
+  // 例如 OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318
+  // 或 OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://jaeger:4318/v1/traces
+  traceExporter: new OTLPTraceExporter(),
 });
 
 sdk.start();
@@ -178,47 +178,47 @@ Go 并非不能做链路追踪。先区分应用侧 SDK、库侧 API 和已有�
 
 ### LLM 调用追踪
 
+下面的 Node.js 片段假定已初始化追踪、上面的指标和日志，提供了 Anthropic 客户端 `anthropic` 与可用的 `model`，且埋点本身不抛错。这里关闭 SDK 自动重试，只把正常结束且含非空文本的回复计为成功。按 [Messages API](https://platform.claude.com/docs/en/api/messages/create) 读内容块和[停止原因](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)。工具请求是合法响应，仍需交给工具循环处理。这里与空结果、截断回复一样，都没拿到最终文本。耗时按一次调用记一次，输入 token 中的[缓存用量](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)也要计入。
+
 ```ts
 import { trace, SpanStatusCode } from '@opentelemetry/api';
+import Anthropic from '@anthropic-ai/sdk';
 
 const tracer = trace.getTracer('agent-service');
-
-async function callLLM(messages: Message[]): Promise<string> {
+async function callLLM(messages: Anthropic.MessageParam[]): Promise<string> {
   return tracer.startActiveSpan('llm.call', async (span) => {
-    span.setAttributes({
-      'llm.model': 'claude-3-5-sonnet',
-      'llm.prompt_tokens': countTokens(messages),
-    });
-
-    const start = Date.now();
+    const start = performance.now();
+    let status = 'error';
+    let durationMs: number | undefined;
     try {
-      const response = await anthropic.messages.create({ model, messages });
+      const r = await anthropic.messages.create(
+        { model, messages, max_tokens: 512 }, { maxRetries: 0 });
+      durationMs = performance.now() - start;
+      const u = r.usage;
+      const promptTokens = u.input_tokens + (u.cache_read_input_tokens ?? 0)
+        + (u.cache_creation_input_tokens ?? 0);
+      const completionTokens = u.output_tokens;
+      llmTokensTotal.inc({ model, type: 'prompt' }, promptTokens);
+      llmTokensTotal.inc({ model, type: 'completion' }, completionTokens);
 
-      const durationMs = Date.now() - start;
-      span.setAttributes({
-        'llm.completion_tokens': response.usage.output_tokens,
-        'llm.duration_ms': durationMs,
-      });
-
-      // Prometheus 指标
-      llmCallDuration.observe({ model, status: 'success' }, durationMs / 1000);
-      llmTokensTotal.inc({ model, type: 'prompt' }, response.usage.input_tokens);
-      llmTokensTotal.inc({ model, type: 'completion' }, response.usage.output_tokens);
-
-      // INFO 级别只记录元数据，不记录具体内容（避免 PII）
-      logger.info({ traceId: span.spanContext().traceId, durationMs,
-        promptTokens: response.usage.input_tokens,
-        completionTokens: response.usage.output_tokens }, 'LLM call completed');
-
-      return response.content[0].text;
+      const text = r.content.map(b => b.type === 'text' ? b.text : '').join('');
+      if (r.stop_reason !== 'end_turn' || !text.trim()) {
+        throw new Error('No complete text');
+      }
+      status = 'success';
+      const { traceId, spanId } = span.spanContext();
+      logger.info({ traceId, spanId, model, durationMs, promptTokens,
+        completionTokens }, 'LLM call completed');
+      return text;
     } catch (err) {
-      span.recordException(err as Error);
+      status = err instanceof Anthropic.APIConnectionTimeoutError ? 'timeout'
+        : err instanceof Anthropic.APIError && err.status === 429 ? 'rate_limited' : 'error';
       span.setStatus({ code: SpanStatusCode.ERROR });
-      const status = typeof err === 'object' && err !== null
-        && 'status' in err && err.status === 429 ? 'rate_limited' : 'error';
-      llmCallDuration.observe({ model, status }, (Date.now() - start) / 1000);
       throw err;
     } finally {
+      durationMs ??= performance.now() - start;
+      span.setAttributes({ 'llm.model': model, 'llm.status': status });
+      llmCallDuration.observe({ model, status }, durationMs / 1000);
       span.end();
     }
   });
@@ -229,13 +229,13 @@ async function callLLM(messages: Message[]): Promise<string> {
 
 用户的对话内容可能包含姓名、手机号、地址等敏感信息（PII）。生产环境应遵循最小必要原则：
 
-- **默认不记录** prompt/completion 内容；DEBUG 级别才记录，且只在受控环境启用
-- 记录时使用正则替换或 NLP 实体识别脱敏手机号、身份证、邮箱等
+- **默认不记录** prompt/completion 内容。改日志级别不会自动获得读取或保存原文的授权。
+- 只保留必要字段。异常消息、原始 URL 和请求头也可能包含敏感内容，不能靠事后正则保证清除。见 [OWASP 日志指南](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#data-to-exclude)。
 - 日志存储需与业务数据隔离，设置独立访问权限和短保留期
 
 ### 告警规则：LLM API 超时/限流
 
-以下阈值仅为教学配置，需按业务 SLO 校准。直方图先按 `le` 与模型合并实例，再计算分位；错误率的分子、分母须先聚合掉 `status`，否则默认标签匹配可能只把错误序列除以自身。[Prometheus 函数](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)与[向量匹配规则](https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching)定义了这些计算语义。
+先按最近秩手算 P95。同一模型下，实例甲 19 次成功都耗时 1 秒，乙 1 次成功耗时 9 秒。各自 P95 取平均是 5 秒。把 20 次合起来从小到大排，取第 `ceil(0.95 × 20) = 19` 项，得到 1 秒。下面用经典直方图，先对相同桶边界的各实例分别取速率，按 `le` 和模型合并后再估算分位数，桶内插值可能与最近秩不同。错误占比要先把 `status` 聚合掉，避免错误序列除以自身。见[Prometheus 函数](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)与[向量匹配规则](https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching)。阈值仅作示例。
 
 ```yaml
 # prometheus-alert-rules.yml
@@ -251,7 +251,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "LLM P95 延迟超过 10 秒"
+          summary: "该模型成功调用的 5 分钟 P95 估计值持续 3 分钟超过 10 秒"
 
       - alert: LLMRateLimited
         expr: |
@@ -260,7 +260,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: "LLM API 每分钟限流次数 > 30，需检查并发控制"
+          summary: "该模型近 5 分钟的 429 平均速率持续 1 分钟超过 0.5 次/秒"
 
       - alert: AgentToolCallErrorRate
         expr: |
@@ -288,7 +288,7 @@ groups:
 | 耗时与进度 | 完成耗时直方图、运行中数量、队列最老任务年龄 | 分开等待与执行；终态计数发现不了永久卡住的任务 |
 | 观测链路 | 抓取成功、数据新鲜度、采集/通知失败 | 区分“没有失败”与“根本没有采到数据” |
 
-`workflow_type`、`outcome`、`error_class` 使用受控集合；run ID、完整报错、用户 ID 放日志或 Trace。每个标签组合都创建时间序列，需测量基数与保留成本，见 [Prometheus 插桩指南](https://prometheus.io/docs/practices/instrumentation/#do-not-overuse-labels)。进程可能在报告前退出，重试也可能重复报告；单次逻辑执行的精确计数需要终态存储、事件去重或对账，不能仅靠本地 Counter 承诺恰好一次。
+`workflow_type`、`outcome`、`error_class` 使用受控集合。按需在获准的日志或 Trace 里保留低敏的运行编号和错误类别。每个标签组合都创建时间序列，需测量基数与保留成本，见 [Prometheus 插桩指南](https://prometheus.io/docs/practices/instrumentation/#do-not-overuse-labels)。进程可能在报告前退出，重试也可能重复报告；单次逻辑执行的精确计数需要终态存储、事件去重或对账，不能仅靠本地 Counter 承诺恰好一次。
 
 例如第一次尝试超时、第二次成功，应有两次尝试和一次成功终态，不能产生一条最终失败。候选失败原因包括输入或权限校验、依赖超时、资源不足、Worker 退出以及状态持久化错误；这只是排查分类，实际失败必须由对应状态、日志与依赖证据确认。迁移时用同一批执行对照旧规则、终态记录和新指标，检查漏计、重复、取消、重试恢复、卡住及采集断链，再决定告警窗口和阈值。
 
@@ -400,7 +400,7 @@ sequenceDiagram
 
 ## 阿里云 SLS 集成
 
-阿里云 Simple Log Service (SLS) 是生产环境常用的托管日志方案，支持 100GB/天以上的写入量：
+下面用阿里云 Simple Log Service（SLS）举例。写入能力要结合[项目与分片配额](https://www.alibabacloud.com/help/en/sls/basic-resources)、峰值和实测判断。例如业务每天写 100 GB，光靠这个日总量推不出高峰时需要多少分片。应用若要直接使用 Node.js SDK，可单独安装下列包。如果只由采集器读取日志文件，应用无需为这一步安装 SDK。
 
 ```bash
 # 安装阿里云日志 SDK
@@ -408,29 +408,33 @@ npm install @alicloud/sls20201230
 ```
 
 ```ts
-// 通过环境变量配置（推荐用 ECS 实例角色或 RAM 角色，避免硬编码 AK）
-// 实际生产中更常见的做法：应用输出 stdout JSON，
-// 由 ilogtail/Logtail Agent 采集后推送到 SLS
-
-// filebeat.yml 等效的 ilogtail 配置片段（YAML）
+// 注释内是 Kubernetes 的 AliyunPipelineConfig 系列资源 YAML 片段。
 /*
-inputs:
-  - Type: input_file
-    FilePaths:
-      - /var/log/app/*.log
-processors:
-  - Type: processor_json
-    SourceKey: content
-    KeepSource: false
-flushers:
-  - Type: flusher_sls
-    Project: my-project
-    Logstore: agent-service-logs
-    Region: cn-hangzhou
+spec:
+  project:
+    name: my-project
+  config:
+    inputs:
+      - Type: input_file
+        FilePaths:
+          - /var/log/app/*.log
+    processors:
+      - Type: processor_parse_json_native
+        SourceKey: content
+        KeepingSourceWhenParseSucceed: false
+        KeepingSourceWhenParseFail: false
+    flushers:
+      - Type: flusher_sls
+        Logstore: agent-service-logs
+        Region: cn-hangzhou
+        Endpoint: cn-hangzhou-intranet.log.aliyuncs.com
+        TelemetryType: logs
 */
 ```
 
-SLS 支持通过 SQL 语法做日志分析，例如统计 LLM 调用的 P99 延迟：
+这里假设采集器能读到每行一个 JSON 对象的文件。`stdout` 采集需要另配对应输入。这里关闭了解析失败时的原文保留，需另查解析失败计数。部署时还需选定资源类型、机器范围、目标库、授权和可达端点，见 [AliyunPipelineConfig 示例](https://www.alibabacloud.com/help/en/sls/recommend-use-aliyunpipelineconfig-to-manage-collection-configurations)和[标准 JSON 解析参数](https://help.aliyun.com/zh/sls/collect-text-logs-of-self-built-k8s-clusters-deploy-logtail-in-daemonset-mode-2)。
+
+假设 `durationMs` 已按数值建索引，`model`、`msg` 可用于分析。下面按日志时间 `__time__` 分钟分组，只估算已入库的 `LLM call completed` 日志的 [P99](https://help.aliyun.com/zh/sls/approximate-functions)。若慢请求被优先保留，样本比例就变了，不能拿这个结果代表全量调用。
 
 ```sql
 * | SELECT approx_percentile(durationMs, 0.99) AS p99_ms,
@@ -472,23 +476,23 @@ function shouldSample(statusCode: number, durationMs: number): boolean {
 
 **最佳实践**
 
-- 每个请求在入口处生成或透传 `traceId`，通过 AsyncLocalStorage 注入所有子调用的日志 context
-- Agent 会话应有 `sessionId`，便于按会话聚合多轮对话的 token 用量和工具调用统计
+- 在入口生成或按信任边界接收追踪上下文。进程内可通过 AsyncLocalStorage 传递，跨服务要显式传播。
+- 按会话统计用量时，选用获准的低敏关联标识，限定访问范围和保留时间。
 - LLM 调用单独设置超时（如 60s），并区分 `timeout` 和 `rate_limited` 错误分别告警
 
 **面试要点**
 
 - **Logging / Metrics / Tracing 的区别**：三者互补，指标告警定位问题域，追踪定位调用链，日志提供详细上下文
 - **为什么用结构化日志**：稳定字段便于配置解析、索引和聚合，减少从自由文本提取含义的歧义
-- **RED 方法**：Rate、Errors、Duration，是衡量服务健康度的最小必要指标集
-- **OpenTelemetry 的价值**：厂商中立的可观测性标准，一次埋点可同时接入 Jaeger / Zipkin / SLS / DataDog
+- **RED 方法**：Rate、Errors、Duration 是服务监控的常用起点。
+- **OpenTelemetry 的价值**：统一埋点语义后，可以按后端支持的协议配置导出器，并核对实际收到的信号。
 - **Agent 服务的监控重点**：LLM 调用延迟及其分布（在实际链路测量）、token 消耗（直接影响成本）、工具调用成功率、多轮会话中的错误传播
 
 ## 练一练
 
 ### 高频考点题 1：三大支柱
 
-指标告警触发后，想看某次慢请求在哪一步耗时，最直接的是？
+指标告警触发后，已知这次慢请求的 TraceID 且追踪已留存，想看它在哪一步耗时，最直接的是？
 
 - A. 再加一个指标
 - B. 重启服务看问题是否消失
