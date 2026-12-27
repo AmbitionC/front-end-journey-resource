@@ -2612,6 +2612,35 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "Agent 工具执行前的安全审查",
+            "subtitle": "Google 在 Agent 工具调用前拦住风险，七天实测超过 3000 万次调用",
+            "key": "frontier-google-security-oversight",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-27",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Google 在 Agent 与外部工具之间加了一层有状态的安全审查。常见操作可以由明确规则直接判断，复杂情况再交给模型分析，并在必要时询问用户。内部七天超过 3000 万次去重工具调用中，65.5% 无需调用模型即可完成审查，1.43% 被标记为需要审查。这不意味着剩下的调用都不可能有风险。"
+            },
+            "sources": [
+              {
+                "org": "DeepMind",
+                "title": "Bringing real-time security oversight to AI agents",
+                "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+                "date": "2026-12-21"
+              },
+              {
+                "org": "Google",
+                "title": "A stateful neuro-symbolic security oversight agent for autonomous coding agents",
+                "url": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf",
+                "date": "2026-12-21"
+              }
+            ],
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-security-oversight-data-v1.png"
+          },
+          {
             "label": "AI 变强的速度，翻了一倍",
             "subtitle": "Anthropic 用自家的能力指数给历代模型打分，还推算了它什么时候会强到没法比",
             "key": "frontier-anthropic-ai-acceleration",
