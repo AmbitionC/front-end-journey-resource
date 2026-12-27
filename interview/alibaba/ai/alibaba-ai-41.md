@@ -1,49 +1,89 @@
-阿里国际大模型应用开发一面，原文记录了 16 项追问，涵盖 Agent 步骤恢复、MCP、RAG、上下文、记忆与评测，并有一道字母异位词分组。面试年份与日期未说明。下文短答为编辑整理的备考思路，不代表作者实际回答或项目实现；原文缺少条件或术语不明的项目明确保留待补。
+## 面试记录与题序
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）实习拷打</summary><p>关联知识点待核实。</p></details>
-<p>原文仅写实习被追问，未记具体问题与经历；此项仅保留背景，不补项目、职责或指标。</p>
+阿里国际大模型应用开发一面。原第 1 项只记了实习经历受到追问，具体问题没有留下。下面从原第 2 项开始，按顺序排成第 1 至 15 题，同一项里的追问放在一起。短答和示例均由编辑整理，供练习参考。
 
-<details data-binding-status="pending_semantic_verification"><summary>（2）项目中agent执行一个进程有哪几种方式？</summary><p>关联知识点待核实。</p></details>
-<p>原文未说明“进程”指操作系统进程、任务流程还是其他机制，题意待补；暂不生成答案或关联知识。</p>
+## 项目里的执行与恢复
 
-<details data-binding-status="pending_semantic_verification"><summary>（3）对于项目中具体一个例子拷打：可能出现什么回答，这种回答的原因，调用什么工具，会反馈什么信息，信息代表了什么，以及agent如何自我判断出现了这个问题？</summary><p>关联知识点待核实。</p></details>
-<p>原文未给项目案例、输入输出、工具与判据，无法还原具体情境；保留追问，等待条件补全。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）项目中，Agent 执行一个“进程”有哪几种方式？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我想先确认“进程”是指系统进程，还是一次任务流程？如果是前者，可以由受限的执行器启动子进程，或者交给隔离的工作进程处理。如果说的是任务流程，我会按是否需要立即拿到结果，区分同步执行和异步提交。</p>
 
-<details data-knowledge-key="agent-run-loop"><summary>（4）agent执行step之后，问题没有解决怎么办？</summary></details>
-<p>先核对这一 step 的结构化结果和目标验收条件，工具返回成功并不代表问题已经解决。把未解决原因分为参数错误、暂时故障、证据不足与路径失效，再分别修参、有界重试、补信息或重规划；有副作用且结果未知时先对账。若连续无新证据或预算耗尽，就保存已尝试路径与阻塞原因并停止或交接，不能无限循环。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）拿项目里的具体例子说，可能出现什么回答？为什么？会调用什么工具，返回什么信息，代表什么？Agent 怎么自己判断出了问题？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>举个查订单的例子，如果回答“没有订单”，可能是把查询失败当成了空结果。我会查订单工具的状态码和结果列表，超时表示没拿到结论，只有查询成功、范围正确且列表为空，才支持“这个范围内没查到”。Agent 可以用这几个条件检查回答是否成立。</p>
 
-<details data-knowledge-key="mcp-protocol"><summary>（5）复杂场景下MCP协议应该怎么设计？</summary></details>
-<p>先固定协议版本与业务边界，把能力拆成职责清晰的 tools、resources 或 prompts，并定义输入输出 Schema、稳定错误码和可验证的业务后置条件。复杂度由宿主治理：按调用者授权发现和执行、隔离各 Server 的超时与故障，对有副作用操作设计幂等、取消和结果未知时的查询恢复。再用允许、拒绝、参数错误、超时与版本兼容用例验收；“支持 MCP”本身不能证明业务正确或权限安全。</p>
+<details data-knowledge-key="agent-run-loop">
+<summary>（3）Agent 执行完一步，问题仍没解决怎么办？</summary>
+</details>
+<p>关键是拿这一步的实际结果对照任务的完成条件。缺信息就补查，临时故障可以有限重试，有写入但结果不明时先查是否已生效。连续几步没有可验证的业务进展，或预算用完，就停下来说明卡在哪里。</p>
 
-<details data-knowledge-key="vector-db-selection"><summary>（6）RAG对于不同体量的知识库分别怎么处理，应该怎么选型设计？</summary></details>
-<p>先把体量转换成向量数量与维度、增长/更新频率、过滤分布、峰值并发、召回和延迟目标，不能只按文档数给数据库排名。小规模先做精确检索基线；单机或既有数据库仍能满足目标时复用现有能力，瓶颈出现后再评估 ANN、分区或托管扩展。用同一真实查询与 ACL 比较召回、答案质量、P95 延迟、删除可见性和总成本，所有方案仍需可靠解析、切块、权限与增量更新。</p>
+<details data-knowledge-key="mcp-protocol">
+<summary>（4）复杂场景下，MCP 协议应该怎么设计？</summary>
+</details>
+<p>先确认双方支持的协议版本，再把可读资料和可执行操作分开，给工具约定参数、返回结构和错误含义。能发现工具不等于有权调用，服务端还要按身份和资源校验。涉及写入时，我会加上请求号和结果查询，避免超时后重复执行。</p>
 
-<details data-knowledge-key="context-engineering"><summary>（7）上下文窗口怎么设计，如何降低token，怎么评测设计的质量？</summary></details>
-<p>先为指令、工具定义、当前状态、证据、近期对话和输出分别留预算，把长期历史与大工具结果留在可回读存储中。通过去重、按需加载、只暴露相关工具、带来源的摘要压缩降低 token，同时保留否定约束、未完成任务、精确字段和工具请求结果配对。固定任务集对比原始与候选策略，联合观察任务成功、事实/约束保真、引用回溯、输入输出 token、延迟和成本；更短但丢关键事实不算优化。</p>
+## 检索、上下文与记忆
 
-<details data-knowledge-key="agent-planning"><summary>（8）agent流程中执行一个step又产生了新的问题怎么处理？</summary></details>
-<p>先判断新问题是原任务的阻塞依赖、原动作造成的副作用，还是独立的新需求，并保存触发它的观察与当前状态。原范围内的依赖问题以新子任务和依赖边加入计划，只修改未完成部分；已发生的副作用需要明确对账或补偿，不能靠重写计划抹掉。新需求若改变目标或权限边界应交还确认，所有分支共享剩余预算并接受无进展终止。</p>
+<details data-knowledge-key="vector-db-selection">
+<summary>（5）RAG 面对不同体量的知识库，该怎么处理和选型？</summary>
+</details>
+<p>选型要看切块后的向量数量、更新频率、权限过滤和查询并发。小库先用精确检索做基线，单机延迟或容量吃紧再比较近似索引和分区。用同一批带权限的查询测召回、尾延迟和成本，还要检查删掉的文档会不会再被搜到。</p>
 
-<details data-knowledge-key="agent-memory-summarization"><summary>（9）agent短期记忆如何转化为长期记忆？</summary></details>
-<p>先从短期消息与工具证据中提取对后续会话仍有用的候选事实，保留主体、作用域、时间和来源，不把临时要求或推断升级为永久偏好。对照已有记忆做去重、冲突与替代判断，再由服务端核验来源、保存权限和基准版本，决定追加、替代或暂缓。长期保存后按当前任务和用户权限检索回窗口，并用错误持久化率、重复率、可追溯性与后续任务表现评估这条链路。</p>
+<details data-knowledge-key="context-engineering">
+<summary>（6）上下文窗口怎么设计？如何节省 token，又怎么评测设计质量？</summary>
+</details>
+<p>我会先给输出留空间，再放任务约束、当前状态和必要的证据。重复内容去掉，长工具结果先放摘要和出处，精确数字用到时再读原文。让新旧方案跑同一批任务，既看省了多少 token，也查成功率、漏掉的约束和引用错误。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（10）对openclaw和龙虾有了解吗？说说你的理解</summary><p>关联知识点待核实。</p></details>
-<p>原文未解释“龙虾”的指代，不能据此认定为某产品别名或构造比较；术语待补。</p>
+<details data-knowledge-key="agent-planning">
+<summary>（7）Agent 在流程里执行一步，又产生了新问题，怎么处理？</summary>
+</details>
+<p>新问题可能是缺了一步准备工作，也可能是刚才的操作带来了副作用。缺前置条件就补一步，只重排受影响的部分。已经写出去的结果先核对，确需补偿时检查权限，超出原目标的新需求先确认。</p>
 
-<details data-knowledge-key="agent-project-requirements"><summary>（11）如果用openclaw设计项目，可以改变增加哪些内容，是不是有必要？</summary></details>
-<p>先明确项目用户、任务闭环、现有基线和验收标准，再对照所用 OpenClaw 版本已有的工具、技能与插件能力找实际缺口。若只是复用任务步骤，可先封装 Skill；确需新外部操作或运行能力时再评估受控工具/插件，并核配置、权限、加载和真实调用。是否值得增加记忆、检索或审批等能力，要用真实失败样本证明它改善成功率或用户成本，同时计入维护与安全代价；原帖没有项目细节，不能断言必须增加某个模块。</p>
+<details data-knowledge-key="agent-memory-summarization">
+<summary>（8）Agent 的短期记忆怎么转成长期记忆？</summary>
+</details>
+<p>短期消息里，只有允许保存、以后还有用的事实才适合留下。“这次用英文”只管当前任务。我会给候选事实附上主体、时间、范围和出处，再和旧记忆比对，能去重的合并，冲突不明的先不覆盖。</p>
 
-<details data-knowledge-key="agent-skill-design"><summary>（12）skill，MCP，tools概念上有什么区别，实际应用有什么不同？</summary></details>
-<p>Tool 是可执行的具体操作及其输入输出合同，MCP 是宿主发现并调用外部能力的交互协议，Skill 则封装一类任务的步骤、知识和按需资源。三者可以组合：Skill 指导先检索再核验，Agent 通过 MCP 接入的工具执行，也可以调用未经过 MCP 的本地工具。Skill 可以附带脚本，却不能自动授予权限；参数、授权、副作用与结果验收仍由执行层保证。</p>
+## OpenClaw、Skill 与评测
 
-<details data-knowledge-key="agent-feedback-loop"><summary>（13）skill和harness的自我迭代本质上是在执行什么事情？</summary></details>
-<p>本质是把运行轨迹与失败反馈转成可重放案例，提出对任务说明、上下文、工具合同或控制流程的候选修改，再用独立任务与结果验证筛选版本。Skill 主要沉淀“这类任务怎么做”，Harness 还治理模型输入、工具调度、状态、预算、恢复与验收；改这些并不自动等于训练模型权重。改进集和留出集、被改系统和评分器应分开，比较成功率、安全、延迟与成本，通过后受控发布并保留回退。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）对 OpenClaw 和“龙虾”了解吗？说说你的理解。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我想先确认“龙虾”在这里指什么。OpenClaw 可以把对话请求交给 Agent，让它按需使用工具。以记忆为例，工作区的文件能保存长期事实，下一次回答能否用上，还要看系统是否检索并读到了那段内容。</p>
 
-<details data-knowledge-key="agent-skill-design"><summary>（14）大模型如何理解一个skill的好与不好，skill该如何做评测？</summary></details>
-<p>先把“好”写成外部可检查的标准：该触发时能触发、不该触发时不误用，加载后能按步骤产出正确结果并遵守权限与输出约束。固定真实任务、输入资料和运行配置，对比无 Skill、旧版与候选版，分别测触发 Precision/Recall、任务成功、输出验收、失败恢复、token、延迟与成本，补入边界和近似负例。模型可以依据 rubric 提供反馈，但自评不构成事实证明；可执行断言优先，开放质量用人工校准的 Judge，并在未参与本轮编写的样本上复核。</p>
+<details data-knowledge-key="agent-project-requirements">
+<summary>（10）如果用 OpenClaw 设计项目，可以改什么、增加什么？有必要吗？</summary>
+</details>
+<p>值不值得改，要从现有方案哪一步反复出错或费时说起。比如资料总找错，可以试加带权限过滤的检索，再和旧流程比较正确率、耗时和维护成本。原有能力已经够用，就先不加。</p>
 
-<details data-knowledge-key="agent-evaluation"><summary>（15）agent的评测需要哪些测试集，需要评测哪些指标？</summary></details>
-<p>测试集应覆盖代表性业务任务、历史失败、长尾与表述变化、信息不足/无解、工具超时或错误、权限拒绝、提示注入以及恢复场景，并把开发调参与最终留出分开。每条固定输入、初始环境、允许动作、成功属性和禁止副作用，同一任务多次运行并保留完整轨迹与环境终态。指标联合看任务成功、工具选择/参数/后置条件、事实与证据、约束违规、拒答/转人工、稳定性、延迟、成本和用户返工，按风险切片报告；不能只凭最终文本或一个总分。</p>
+<details data-knowledge-key="agent-skill-design">
+<summary>（11）Skill、MCP 和 Tools 概念上怎么区分？实际使用有什么不同？</summary>
+</details>
+<p>Skill 说明一类任务怎么做，工具执行具体操作，MCP 约定应用怎么发现和调用外部能力。比如 Skill 要求先查库存再报价，查库存可以用本地工具，也可以接入 MCP 服务。写进 Skill 的步骤不会自动带来操作权限。</p>
 
-<details data-knowledge-key="algorithm-hash"><summary>（16）手撕：字母异位词分组</summary></details>
-<p>用哈希表把规范化签名映射到原字符串列表：将每个字符串按字符排序，使用排序后的不可变序列作 key，相同签名就追加到同一组。排序保留每种字符的次数，因此签名相同当且仅当互为异位词；字符集合或字符编码和不能可靠代替它，空串与重复串也要保留。设字符串数 N、总长度 T、最长长度 L，平均哈希模型下排序方案时间上界为 O(N + T log(L + 1))、额外空间 O(N + T)；只有确认固定小写字母表时才改用 26 维计数签名，原帖未给这个条件。</p>
+<details data-knowledge-key="agent-feedback-loop">
+<summary>（12）Skill 和 Harness 的自我迭代，本质上在做什么？</summary>
+</details>
+<p>核心是把失败轨迹变成能重放的案例，用反馈筛选改法。步骤写得不清楚就改 Skill，工具调度、状态恢复或验收有漏洞就改运行框架。再用没参与修改的任务做回归，检查旧能力有没有退化，这个过程可以不动模型权重。</p>
+
+<details data-knowledge-key="agent-skill-design">
+<summary>（13）大模型怎么判断一个 Skill 好不好？Skill 该怎么评测？</summary>
+</details>
+<p>我会给模型明确的任务要求和可核对的结果，让它指出哪条标准没满足。评测时用该触发和不该触发的样本测漏选、误选，再对比不用、用旧版和用新版时的任务成功率与成本。能用测试验证的就跑测试，主观评分要和人工判断对照。</p>
+
+<details data-knowledge-key="agent-evaluation">
+<summary>（14）Agent 评测需要哪些测试集，评哪些指标？</summary>
+</details>
+<p>我会准备常见任务、历史失败、信息不足、权限拒绝和工具超时几组用例，给每条写清初始状态、成功条件和禁止动作。留一批样本不参与调试，重复运行后分组看完成率、违规率、故障恢复率、延迟和成本。结果要查环境里实际发生了什么。</p>
+
+## 手写题
+
+<details data-knowledge-key="algorithm-hash">
+<summary>（15）手写字母异位词分组。</summary>
+</details>
+<p>把每个字符串的字符排序后当作哈希表的键，原字符串追加到对应的列表。两个串只有每种字符的次数都一样，排好后才会相同，空串和重复输入也能保留。时间主要花在逐串排序上，确认全是小写英文字母时，还可以用 26 个计数作键。</p>
