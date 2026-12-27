@@ -16,6 +16,7 @@ import OSS from 'ali-oss';
 import parse5 from 'parse5';
 import { configurePdfMarkdown, createPdfStaticRenderer } from './pdf-static-images.mjs';
 import { renderPdfMath, splitQuestionAnswers } from './pdf-questions.mjs';
+import { splitReviewedSoeData } from './soe-data-pdf.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -170,8 +171,11 @@ export function buildHtml(sub, parentLabel, readArticle=readLeafMd, renderMarkdo
         && leaf.filePath === 'general' && leaf.key === 'soe-english' ? md : undefined;
       const reviewedSoeC = (module === undefined || module === 'soe')
         && leaf.filePath === 'bank-tech' && leaf.key === 'soe-c-language-mcq';
+      const reviewedSoeData = (module === undefined || module === 'soe')
+        && leaf.filePath === 'bank-tech' && leaf.key === 'soe-data-structures-mcq';
       const split = reviewedSoeC ? splitReviewedSoeCImage(mdText, hint)
-        : splitQuestionAnswers(mdText, { hint, soeEnglishParser });
+        : reviewedSoeData ? splitReviewedSoeData(mdText, hint)
+          : splitQuestionAnswers(mdText, { hint, soeEnglishParser });
       mdText = split.body;
       if (split.answers.length) collected.push({ leaf, answers: split.answers });
     }
