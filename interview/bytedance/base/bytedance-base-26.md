@@ -13,7 +13,7 @@
 <details data-knowledge-key="agent-benchmark">
 <summary>（2）怎么设计 benchmark，保证不同方案在相同环境下比较？</summary>
 </details>
-<p>固定任务集、输入快照、资源规格、并发量、工具权限和预算，每轮都把环境重置到同一起点。冷启动和预热后的请求分开测，多跑几轮，同时看成功率、延迟分布和单次成本。</p>
+<p>固定任务集、输入快照、资源规格、并发量、工具权限和预算，每轮都把环境重置到同一起点。冷启动和预热后的请求分开测，多跑几轮，同时看成功率、延迟分布和单次成本。同时固定模型、工具及代码版本，以及判分口径；费用比较要包含失败和重试，才能算每个成功任务的成本。</p>
 
 延伸阅读：[生产级 Agent 评估系统设计](../../../knowledge/llm/production/agent-eval-framework.md)、[Agent Benchmark 的设计与解读](../../../knowledge/llm/production/agent-benchmark.md)。
 
@@ -137,7 +137,7 @@
 <details data-knowledge-key="sse-server">
 <summary>（21）两者分别适合哪些通信场景？</summary>
 </details>
-<p>聊天或多人协作要频繁双向交互，适合 WebSocket。生成文本和报告进度主要从服务端往外推，用 SSE 就很自然。断线后想从上次位置继续，服务端得保留事件并能按事件 ID 补发。</p>
+<p>聊天或多人协作要频繁双向交互，适合 WebSocket。生成文本和报告进度主要从服务端往外推，用 SSE 就很自然。断线后想从上次位置继续，服务端得保留事件并能按事件 ID 补发。SSE 客户端可用 Last-Event-ID 搭配服务端可重放日志；WebSocket 本身没有这套重放合同，需要应用约定游标。连接上的进度消息也不代表业务已经成功。</p>
 
 延伸阅读：[SSE 服务端推送与连接管理](../../../knowledge/backend/api/sse-server.md)。
 
@@ -218,7 +218,7 @@
 <details data-knowledge-key="algorithm-hash">
 <summary>（34）哈希冲突怎么处理？</summary>
 </details>
-<p>用前面的桶数组，同一个桶允许放多个不同的键。查找必须比对原键，不能看下标相同就返回。删掉一项后要能继续找到同桶的其他项。</p>
+<p>用前面的桶数组，同一个桶允许放多个不同的键。查找必须比对原键，不能看下标相同就返回。删掉一项后要能继续找到同桶的其他项。另一种处理冲突的方式是开放寻址；如果用探测序列查找，删除时不能直接制造会让查找提前终止的空桶，需要相应的删除策略。</p>
 
 <details data-knowledge-key="algorithm-hash">
 <summary>（35）负载因子和扩容怎么处理？</summary>

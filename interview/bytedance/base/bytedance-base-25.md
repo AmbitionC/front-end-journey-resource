@@ -120,7 +120,7 @@
 <details data-knowledge-key="sql-index-optimize">
 <summary>（19）哪些场景可能导致查询没用上索引？</summary>
 </details>
-<p>给索引列套函数或让列发生隐式转换，可能让普通索引无法直接定位范围。即使能定位，命中大部分行时，优化器也可能选全表扫描。用执行计划核对实际选键、扫描量和过滤条件。</p>
+<p>给索引列套函数或让列发生隐式转换，可能让普通索引无法直接定位范围。即使能定位，命中大部分行时，优化器也可能选全表扫描。用执行计划核对实际选键、扫描量和过滤条件。前导模糊匹配（例如 LIKE “%abc”）也可能无法利用普通有序索引确定扫描范围；要区分未走索引、仅用部分索引和使用后仍慢。</p>
 
 延伸阅读：[索引、执行计划与查询优化](../../../knowledge/data/sql/sql-index-optimize.md)。
 
@@ -136,7 +136,7 @@
 <details data-knowledge-key="algorithm-linked-list">
 <summary>（21）怎么手写一个 LRU Cache？</summary>
 </details>
-<p>用哈希表把键映射到双向链表节点，表头放最近用过的节点。读取命中或更新旧键就把节点移到头部，新键插到头部。超过容量时摘掉尾节点，同时删掉它的哈希条目。</p>
+<p>用哈希表把键映射到双向链表节点，表头放最近用过的节点。读取命中或更新旧键就把节点移到头部，新键插到头部。超过容量时摘掉尾节点，同时删掉它的哈希条目。容量为零时应直接按约定处理而不保留节点，注意空表和链表首尾摘接；并发使用需另外定义同步合同。</p>
 
 延伸阅读：[哈希表、缓存与去重](../../../knowledge/data-structure/algorithm/algorithm-hash.md)、[链表、指针与 LRU](../../../knowledge/cs/algorithm/algorithm-linked-list.md)。
 

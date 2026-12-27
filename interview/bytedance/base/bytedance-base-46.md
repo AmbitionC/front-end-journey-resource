@@ -197,7 +197,7 @@
 <details data-knowledge-key="promise">
 <summary>（36）微任务有哪些？</summary>
 </details>
-<p>比如 Promise 上的 then、catch、finally 回调，还有 queueMicrotask 安排的函数。创建 Promise 时传入的执行函数是同步调用的，注册的回调要等条件满足才会排队。</p>
+<p>比如 Promise 上的 then、catch、finally 回调，还有 queueMicrotask 安排的函数。创建 Promise 时传入的执行函数是同步调用的，注册的回调要等条件满足才会排队。浏览器的 MutationObserver 回调也在微任务检查点处理。</p>
 
 <details data-knowledge-key="event-loop">
 <summary>（37）宏任务有哪些？</summary>
@@ -209,7 +209,7 @@
 <details data-knowledge-key="algorithm-string">
 <summary>（38）比较版本号（Compare Version Numbers，LeetCode 165）。</summary>
 </details>
-<p>按点拆开版本号，去掉每段的前导零，全零段和缺失段都当成零。逐段先比有效数字的长度，再逐位比较等长的数字串，这样不会溢出。遇到首个差异时，第一个版本较小就返回负一，较大就返回一，全部相等返回零。</p>
+<p>按点拆开版本号，去掉每段的前导零，全零段和缺失段都当成零。逐段先比有效数字的长度，再逐位比较等长的数字串，这样不会溢出。遇到首个差异时，第一个版本较小就返回负一，较大就返回一，全部相等返回零。这种逐段整数比较不包含带预发布标记的完整 SemVer 规则。</p>
 
 ## 候选人的四个反问
 
