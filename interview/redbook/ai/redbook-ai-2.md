@@ -1,95 +1,181 @@
-### 小红书与百度 Agent 面试合并记录：LangGraph 子图、Skill 与工程校验
+## 小红书 · 实习项目与子图设计
 
-同一份记录包含小红书与百度两家公司的面试。本页仅选录以下十二组技术问答：第（6）至（8）题归百度，其余题归小红书。复用已有合并记录，不增加独立面试样本；具体面试日期未写明，原文的“上周”不能据发帖月份改成确定日期。短答为教学补充，不代表现场作答。
-
-未展开小红书的项目背景、实际开发框架与语言、Claude 工具使用习惯、MySQL 索引种类和 B 树比较；未展开百度的业务受众与痛点、子图节点数量、LangGraph 与子 Agent 结合的理由、人工移除出图的具体行为、其他框架调研，以及个人实习去向等追问。下文七步流程只给教学示例，原记录没有披露作者实际七步的具体定义。
+这份记录先列小红书 Agent 开发实习生一面的题，后列百度的题。两段各有一组实习追问，下面按记录顺序排列，短答用于口述练习。
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（1）自动切题 Agent 中的七步 Pipeline 流程是什么？</summary>
+<summary>（1）请做个自我介绍。</summary>
 <p>关联知识点待核实。</p>
 </details>
+<p>可以先用一句话说清自己的方向，再挑一个亲手做过的 Agent 任务，讲清它替谁解决了什么问题。最后指出自己负责的那一步，方便接着展开。</p>
 
-先给每一步定义输入、输出、所有者和成功条件，再说明为什么有这个边界。一条典型链路可以是：请求规范化、意图路由、上下文检索、任务规划、工具执行、结果校验、交付与反馈。每一步都写入结构化状态，并记录版本、耗时和错误；只有校验通过才能进入下一步。面试官真正关心的是步骤是否可替换、可恢复和可观测。
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）讲讲实习经历和项目背景。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>从用户以前怎样做、哪里最费时间讲起，再沿一条实际请求说明项目改了哪个步骤。团队做的部分和自己接手的部分要分开讲。</p>
 
-延伸阅读：[Agent 状态机](../../../knowledge/llm/agent/agent-state-machine.md)。
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）自动切题 Agent 的七步 Pipeline 具体怎么走？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>记录没列出这七步。复盘时可以拿一份输入，按真实顺序讲每一步拿到什么、交出什么。比如遇到题目边界不清的情况，要说清哪一步能发现、接下来交给谁处理。</p>
 
 <details data-knowledge-key="agent-multi-agent-messaging">
-<summary>（2）LangGraph 子图之间怎样传递数据？</summary>
+<summary>（4）LangGraph 里的三个子图 Agent 怎么传递数据？</summary>
 </details>
+<p>如果父图和子图用同一套状态键，子图可以直接读需要的字段，结束后返回更新。字段定义不同，就在调用前后做转换。父图维护版本化状态，大文件用受权限保护的引用传递。并行子图写同字段用 reducer 或冲突处理，避免一个结果盖掉另一个；跨进程还需序列化、幂等键和检查点。</p>
 
-主图维护版本化状态，子图只读取声明过的字段，并返回有限的状态增量或领域结果。大型文件和长文本应通过对象引用传递，避免复制进每个上下文。并行子图写同一字段时，需要 reducer、优先级或冲突检测；跨进程时还要有序列化协议、幂等键和检查点。不要让子图共享任意可变对象，否则很难重放和定位错误。
-
-延伸阅读：[多 Agent 消息与状态同步](../../../knowledge/llm/agent/agent-multi-agent-messaging.md)。
+延伸阅读：[多 Agent 消息与状态同步](../../../knowledge/llm/agent/agent-multi-agent-messaging.md)
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（3）为什么拆成三个子图，而不是一条长 Pipeline？</summary>
+<summary>（5）为什么拆成三个子图？用一条 Pipeline 不行吗？</summary>
 <p>关联知识点待核实。</p>
 </details>
-
-只有在领域职责、工具权限、故障边界或生命周期明显不同的时候才拆子图。例如理解与规划、内容生产、质量校验可以独立演进和重试。拆分收益是隔离上下文、降低权限、并行执行和独立评测；代价是通信、状态一致性和观测复杂度。若步骤始终串行且共享大量状态，一条显式 Pipeline 往往更简单。
-
-<details data-knowledge-key="agent-skill-design">
-<summary>（4）Skill 知识进化流程怎样搭建？</summary>
-</details>
-
-候选经验来自成功轨迹、人工修正和失败复盘；先脱敏、去重并归纳为明确适用条件，再写成包含触发条件、步骤、工具约束、检查项和反例的 Skill。新版本必须在冻结任务集上回放，比较成功率、成本和回归；通过后灰度发布并保留版本与回滚。运行期只检索与当前任务相关的 Skill，避免技能库全部进入上下文。
+<p>我会看三个部分能不能各自验收和重试。比如只重做其中一段就能纠错，前面的合格结果还能复用，拆图才有实际收益。要是每一步都得顺着跑、改一处就要改三份接口，一条流程可能更合适。拆分还能隔离上下文和权限，却会增加通信、状态一致性与观测成本。</p>
 
 <details data-knowledge-key="agent-skill-design">
-<summary>（5）Skill 与把规则直接写进 Prompt 有什么区别？</summary>
+<summary>（6）Skills 里的知识怎样从使用经验中持续更新？</summary>
 </details>
+<p>先收集失败案例和人工修正，去掉敏感信息，从中整理出适用条件、操作步骤和反例。再拿另一批任务比较新旧版本，既看做对了多少，也看有没有用错场景。另用冻结任务集回放比较成功率、成本和回归，通过才灰度更新，旧版留着回退；运行时只加载相关 Skill。</p>
 
-Prompt 适合短小、全局且每次都适用的约束；Skill 是可独立检索、版本化、测试和组合的任务能力包，还可以绑定工具、脚本和验收流程。把大量领域规则堆进 System Prompt 会增加 Token、产生指令冲突且难以评估。Skill 的价值不只是“多一份提示词”，而是让知识具备明确的触发和交付契约。
-
-延伸阅读：[Agent Skill 设计](../../../knowledge/llm/agent/agent-skill-design.md)。
-
-<details data-knowledge-key="agent-tool-result-validation">
-<summary>（6）节点输入输出与输出校验怎样设计？</summary>
+<details data-knowledge-key="agent-skill-design">
+<summary>（7）为什么用 Skills，不把规则直接加进 Prompt？</summary>
 </details>
+<p>每次都要遵守的简短要求，放进提示词很方便。只在特定任务才用到的一长套步骤和样例，做成 Skill 就能按需加载、单独更新和测试。调用工具的权限还得由执行环境检查。Skill 还可绑定脚本、工具约束和触发条件，独立版本化和测试。</p>
 
-节点使用版本化 Schema，输入包含任务 ID、前置状态、权限和预算，输出包含结果、证据、状态码、可重试性与副作用摘要。输出先过类型、范围、路径、引用和业务规则校验。
-
-延伸阅读：[工具结果校验](../../../knowledge/llm/agent/agent-tool-result-validation.md)。
-
-<details data-knowledge-key="agent-failure-recovery">
-<summary>（7）子图跑偏后怎样重跑并恢复？</summary>
-</details>
-
-先保存失败输入、输出、证据和检查点，区分目标、上下文或路由错误与瞬态工具故障。语义跑偏先修订任务或补证据，使旧结果及依赖产物失效，再从仍可信的检查点开启新 attempt；只有瞬态错误才在总预算内限次退避重试。恢复可能重新执行检查点后的模型和 API，副作用先查账并按幂等合同处理；有检查点不代表能从任意语句继续，也不保证外部动作恰好执行一次。
-
-延伸阅读：[Agent 失败恢复](../../../knowledge/llm/production/agent-failure-recovery.md)。
+延伸阅读：[Agent Skill 设计](../../../knowledge/llm/agent/agent-skill-design.md)
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（8）LangGraph 上层怎样做路由决策，是否由 AI 判断节点？</summary>
+<summary>（8）开发 Agent 用的是什么框架？用哪种语言？</summary>
 <p>关联知识点待核实。</p>
 </details>
+<p>先说实际使用的框架、语言和版本，再说明哪些逻辑交给框架，哪些是自己写的。比如用了 LangGraph，可以接着讲状态怎样定义、节点函数怎么接入。只凭框架名还不能确定开发语言。</p>
 
-高风险、权限和确定性分支使用规则；语义模糊、长尾意图可让模型输出结构化路由与置信度。低置信度进入澄清、默认安全路径或人工处理。候选节点应先按当前权限和状态过滤，模型不能跳到未授权节点；线上记录路由、候选、理由和最终结果，用混淆矩阵与任务成功率持续评估。
+## 小红书 · MySQL
 
 <details data-knowledge-key="mysql-index">
-<summary>（9）MySQL 的 B+ 树索引怎样回答？</summary>
+<summary>（9）MySQL 索引底层是什么数据结构？有哪几种？</summary>
 </details>
+<p>要看存储引擎和用途。InnoDB 的普通有序索引可以按 B+ 树来讲，既能按键查，也能按范围扫。哈希索引适合等值查找，要看引擎是否支持。按词查文档时，还可以用 InnoDB 全文索引的倒排结构，从词找到包含它的文档。</p>
 
-B+ 树的非叶节点只存索引键和子指针，叶节点有序连接，适合范围扫描且扇出高；聚簇索引叶子保存整行，二级索引叶子保存主键，可能需要回表。
+<details data-knowledge-key="mysql-index">
+<summary>（10）MySQL 的 B+ 树索引有什么特点？</summary>
+</details>
+<p>以 InnoDB 为例，内部页靠键和指针找下一页，叶页按键有序连接，范围查询找到起点后可以顺着扫。聚簇索引叶页放行记录，二级索引叶页带聚簇键，缺少要查的列时还得回表。</p>
 
-延伸阅读：[MySQL 索引](../../../knowledge/backend/database/mysql-index.md)。
+延伸阅读：[MySQL 索引](../../../knowledge/backend/database/mysql-index.md)
+
+<details data-knowledge-key="mysql-index">
+<summary>（11）B+ 树和 B 树有什么区别？</summary>
+</details>
+<p>常见的 B 树模型允许内部节点也存记录或记录引用，点查可能中途命中。B+ 树把记录入口集中在叶子，页大小和键宽相同时，内部页通常能放更多导航项，沿叶子扫区间也方便。B 树同样能做范围查询。</p>
 
 <details data-knowledge-key="db-transaction-lock">
-<summary>（10）MySQL 的乐观锁、悲观锁与锁粒度怎样回答？</summary>
+<summary>（12）平时什么场景会用 MySQL 的乐观锁和悲观锁？能举个例子吗？</summary>
 </details>
+<p>比如两个人偶尔同时改资料，可以带旧版本号更新并递增版本，没改到就重读再处理。要是多人争同一件库存，扣减前还得做几项判断，可以在短事务里用 FOR UPDATE 锁住目标记录，核对后再扣减，记得处理等待和死锁。</p>
 
-乐观锁用版本号或条件更新检测冲突，适合冲突较少的短事务；悲观锁在事务内锁住记录或范围，适合冲突高且失败重试代价大的场景。锁到行还是范围取决于索引访问路径和隔离级别，不是由 SQL 文本直觉决定。
+延伸阅读：[事务与锁](../../../knowledge/backend/database/db-transaction-lock.md)
 
-延伸阅读：[事务与锁](../../../knowledge/backend/database/db-transaction-lock.md)。
+<details data-knowledge-key="db-transaction-lock">
+<summary>（13）一般什么时候加表锁，什么时候加行锁？</summary>
+</details>
+<p>确实要独占整张表时，可以显式申请表级写锁。InnoDB 按主键等值更新一条已有记录时，通常锁住对应的索引记录，同时拿表级意向锁。扫描范围大可能锁住很多记录，甚至锁住间隙，也不能据此断定自动升成了表锁。</p>
+
+## 小红书 · AI Coding 与手写
 
 <details data-knowledge-key="agent-coding">
-<summary>（11）AI Coding 怎样形成可复用习惯？</summary>
+<summary>（14）平时用哪些 AI Coding 工具？使用 Claude 有什么习惯？</summary>
 </details>
+<p>先说明实际用过的工具和用途。用 Claude 辅助排错时，可以只给脱敏后的报错和相关代码，让它先解释调用路径、提出验证办法。核对方向后再允许改动，用过哪些功能就讲到哪一步。</p>
 
-先让模型复述需求、列影响面和验收条件，再给最小相关上下文；用失败测试锁定行为，小步实现并检查 Diff。生成代码必须经过格式化、类型检查、测试、依赖与权限审计。把有效提示沉淀为仓库规则或 Skill，把失败案例加入回归集，但不能让模型改测试来证明自己正确。
+<details data-knowledge-key="agent-coding">
+<summary>（15）能总结一套 AI Coding 的使用经验吗？</summary>
+</details>
+<p>我会先写清验收条件，让旧代码在一个能复现问题的测试上失败。改动尽量小，一次只验证一个猜想。最后看代码差异，确认原来失败的用例通过了，旁边原本正常的功能也还能用。还需核对类型检查、依赖和权限，有效经验沉淀为仓库规则或 Skill；不能改测试来证明自己正确。</p>
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（12）最长递增子序列有哪些解法？</summary>
+<summary>（16）手写最长递增子序列。</summary>
 <p>关联知识点待核实。</p>
 </details>
+<p>先确认要长度还是序列本身。如果按严格递增求长度，就为每种长度保留最小结尾，读到一个数时二分找第一个大于等于它的结尾去替换，找不到就追加。时间是 O(n log n)，空数组返回 0。要还原序列，还得保存下标和前驱。基础动态规划定义 dp[i] 为以第 i 项结尾的最长递增子序列，枚举前驱耗时 O(n²)，作为二分法的对照。</p>
 
-动态规划定义 `dp[i]` 为以第 `i` 个元素结尾的最长递增子序列，枚举前驱，时间 `O(n²)`。更优解维护数组 `tails`：长度为 `k+1` 的递增子序列最小结尾放在 `tails[k]`，对每个数二分查找第一个大于等于它的位置替换，时间 `O(n log n)`。若需恢复具体序列，还要保存前驱与每个长度对应的下标。
+## 百度 · 实习与业务场景
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（17）请做个自我介绍。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>这次可以从最近一段实习切入。先说参与的业务，再挑一个直接负责的改动，说明自己作了什么决定、拿什么证据检查效果。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（18）聊聊上一段实习，为什么没转正？后续秋招怎么安排？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先交代当时有没有转正流程、自己是否参加，以及实际收到过什么反馈。原因没确认就坦白说还不清楚。秋招再讲目前确定的方向和时间安排，把计划和已经发生的事分开。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（19）科大讯飞实习项目面向什么业务，给谁用？是内部工具还是外部产品，解决了什么痛点？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>从实际使用者的一项日常任务讲起，说清谁发起、谁操作、谁看结果。再说明工具开放给谁，举一个改造前容易卡住的步骤，讲项目怎样解决、用什么办法确认有效。</p>
+
+## 百度 · 子图、产物与路由
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（20）这个 AI Agent 的子图里有多少个节点？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以对照实际图定义数业务节点，先约定起止标记和嵌套子图怎么算。同一个节点循环跑了三次，定义上仍然只有一个节点。记录没给出具体数量。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（21）为什么结合 LangGraph 和子 Agent？单个大 Agent 或纯脚本能做吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>如果任务有条件分支、需要暂停再恢复，图可以把状态和下一步写清楚。不同环节需要的工具和上下文差别很大时，再考虑拆给子 Agent。简单判断一个 Agent 就够，步骤和规则都固定时，脚本更容易测。</p>
+
+<details data-knowledge-key="agent-multi-agent-messaging">
+<summary>（22）AI 节点之间的输入输出怎么对接？</summary>
+</details>
+<p>先让下游说清必需字段、类型和版本，再让上游按约定返回。比如下游要读文件，可以传文件标识和版本，让接收方校验后再打开。缺了必需项就退回，别让下游猜一个值继续走。版本化 Schema 还可记录任务 ID、预算、结果证据、状态码、可重试性与副作用摘要。</p>
+
+<details data-knowledge-key="agent-multi-agent-messaging">
+<summary>（23）上下文和数据具体怎么传？</summary>
+</details>
+<p>我会按任务保存一份状态，每个节点只读当前步骤需要的字段，把新增结果写回。大文件只传有权限读取的引用，跨任务不能混用。并行分支先各自留结果，再按约定合并。</p>
+
+<details data-knowledge-key="agent-tool-result-validation">
+<summary>（24）Skill 给下游生成的文本或文件不符合预期，比如出现幻觉、写错路径，怎么办？</summary>
+</details>
+<p>文本里的关键结论要能回到原始材料核对。文件则要解析实际路径，确认在允许的目录内，再核对文件内容和版本。任一项不对就先拦住交付，缺证据时补证据，有疑问的交给人复核。</p>
+
+延伸阅读：[工具结果校验](../../../knowledge/llm/agent/agent-tool-result-validation.md)
+
+<details data-knowledge-key="agent-failure-recovery">
+<summary>（25）子图 Agent 跑偏了怎么办？这个节点会重跑吗？</summary>
+</details>
+<p>先停下依赖错误结果的步骤，查目标、输入和工具返回值。目标错了就修正目标，从最近可信的检查点重做受影响的部分。旧结果及依赖产物先标失效，恢复可能再次运行检查点后的模型和工具，不保证外部动作恰好一次。超时先确认上次有没有写入，只对暂时故障且能安全重复的动作在总预算内退避、限次重试。</p>
+
+延伸阅读：[Agent 失败恢复](../../../knowledge/llm/production/agent-failure-recovery.md)
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（26）你这个“人工移除出图”的行为是怎么做的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先确认这里的“出图”指什么，要移除的是哪个对象。对象明确后，再说明谁能操作、操作后哪些结果要失效，以及下游怎样知道该用哪个版本。记录没有交代实际操作步骤。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（27）在 LangGraph 上层做过路由决策吗？比如让 AI 判断接下来走哪个节点、跳到哪里？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先说明项目里做过哪一部分。需要模型判断时，可以让程序按当前状态和权限列出可走的节点，模型从中提议下一步，执行前再检查一次。选项不合法或信息不足时先停下澄清。高风险或确定性分支用规则，模型输出应结构化。记录路由候选与真实结果，用混淆矩阵和任务成功率评估。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（28）调研过哪些其他 AI 框架？哪一种可能更适合这种长链路场景？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>只列实际比较过的框架。要是链路经常中断、要人审批后继续，我会优先试支持检查点和恢复的方案，比如 LangGraph。用同一条任务中途打断再恢复，看会不会漏步骤、重复写入，以及排错能否定位到节点。</p>
+
+## 按题号查阅的补充资料
+
+第 3 题　[Agent 状态机](../../../knowledge/llm/agent/agent-state-machine.md)
