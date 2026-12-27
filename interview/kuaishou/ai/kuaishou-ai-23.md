@@ -1,61 +1,133 @@
-这份记录自述为快手二面，原标题标注“9.14”，未披露面试年份与具体岗位。原文中的结果判断主要是个人感受，本页不据此确认企业面试结果。
+## 自我介绍与表设计
 
-以下仅按已采集文字整理，短答是编辑补充的备考思路，不能当作当事人的现场回答或项目实现。表结构、库存规则、“三种引擎”和日志工具的完整条件均未披露，已保留待补。数据库短答以 MySQL 8.4 InnoDB 作教学范围，不推断原项目引擎或版本；原配图经核对为装饰表情，不含补充题目。
+快手二面。题单标题标有“9.14”，正文没有说明年份和具体岗位，结尾对结果的判断也只是个人估计。数据库部分以 MySQL 的 InnoDB 为例。以下短答是编辑练习，记录中的个人回答另行标出。
 
-## 问题与简答
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）做个自我介绍。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以先说自己的技术方向，再挑一个确实做过的项目，说明自己负责的模块和解决过的问题。选一个能用真实数据或测试说明的结果，给后面追问留出入口。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）项目中的数据表怎样设计？（业务需求与表结构待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录没有披露业务实体、字段、约束和访问方式。需要先取得真实需求与模型，再解释表的职责、主键和约束设计；不能从项目面试题名补造具体表结构。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）项目里的数据表是怎么设计的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先说一条记录代表什么，再说明靠哪个键唯一识别、哪些字段必须有值。接着拿最常见的读写举例，解释为什么这样拆表、哪些查询需要索引。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（2）几个表之间怎样关联？（实际关系待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录没有给出表名、关联键、基数或生命周期约束。先补充真实实体关系和查询需求，再说明关联方向、完整性与查询方式；本页不代填一对多、多对多或外键方案。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）这几张表之间是怎么关联的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>拿一条实际查询从主记录往下讲，说明关联键和一条记录能对应几条明细。举例说，多对多关系可以用中间表记录双方的键，如果同一对关系不能重复，就在组合键上加唯一约束。</p>
 
-<details data-knowledge-key="db-sharding"><summary>（3）什么是分库分表，什么场景需要引入？</summary></details>
-<p>先区分按业务或列拆分与按行分片，再根据真实容量、增长、写入压力和延迟目标判断单节点是否受限。先比较索引优化、归档、扩容或副本等方案，并考虑分片带来的路由、迁移、跨片查询和事务成本；没有通用行数门槛。</p>
+<details data-knowledge-key="db-sharding">
+<summary>（4）了解分库分表吗？什么场景需要做？</summary>
+</details>
+<p>可以按业务拆到不同库，也可以把一张表里的记录按分片键分开。先确认慢在扫描太多，还是单机的存储、写入或恢复时间真到了上限。索引优化和归档仍然不够时，再权衡分片能减轻多少压力，以及跨片查询和迁移有多麻烦。</p>
 
-<details data-knowledge-key="db-transaction-lock"><summary>（4）事务有哪些隔离级别，主要差别是什么？</summary></details>
-<p>按读未提交、读已提交、可重复读和可串行化比较可见性及并发现象。以 MySQL 8.4 InnoDB 为教学例，RC 的一致性读通常每次建立快照，RR 通常复用首次一致性读的快照；锁定读和写语句要另行分析，不能只背一张现象表。</p>
+延伸阅读：[数据库分库分表与分片设计](../../../knowledge/backend/database/db-sharding.md)
 
-<details data-knowledge-key="db-transaction-lock"><summary>（5）快照读和当前读有什么区别？</summary></details>
-<p>以 InnoDB 为例，普通一致性读依据 ReadView 与旧版本返回可见数据；锁定读和写语句处理当前数据，并按语句、索引和隔离级别取得相应锁。讨论时先明确事务边界和读取类型，不能认为所有 SELECT 都读同一快照，或所有读都互不阻塞。</p>
+## 事务、库存与缓存
 
-<details data-knowledge-key="db-transaction-lock"><summary>（6）MVCC 怎样处理幻读问题，有什么边界？</summary></details>
-<p>InnoDB RR 的普通重复一致性读通常沿用同一快照，其他事务后插入的行不会直接进入该视图；RC 每次换视图，结论不同。范围锁定读还要分析记录与间隙上的锁及索引条件，因此不能把所有防幻读行为都归给 MVCC，或断言任意读取都不会发生集合变化。</p>
+<details data-knowledge-key="db-transaction-lock">
+<summary>（5）事务有哪些隔离级别？</summary>
+</details>
+<p>读未提交可能读到其他事务还没提交的改动。普通一致性读下，读已提交通常每次读都建新快照，可重复读通常沿用第一次一致性读的快照。串行化限制更严格，遇到冲突可能需要等待或重试。</p>
 
-<details data-knowledge-key="db-transaction-lock"><summary>（7）FOR UPDATE 时还允许读吗，它是快照读还是当前读？</summary></details>
-<p>在 InnoDB 教学范围内，FOR UPDATE 本身是锁定当前读，取得相应的排他记录锁等；其他事务的普通一致性读通常仍能读取可见旧版本，冲突的锁定读或写则可能等待。必须区分“哪种读”、事务与隔离级别，并结合索引和条件判断锁范围，不能把排他锁解释成禁止一切读取。</p>
+延伸阅读：[事务隔离、MVCC 与锁](../../../knowledge/backend/database/db-transaction-lock.md)
 
-<details data-binding-status="pending_semantic_verification"><summary>（8）项目中的库存扣减逻辑是什么？（业务与一致性合同待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录未说明库存含义、扣减和释放时机、并发来源、重试或业务约束。需补齐这些条件后再讨论原子更新、锁、事务和失败恢复；不能直接指定一种实现或宣称已防止超卖。</p>
+<details data-knowledge-key="db-transaction-lock">
+<summary>（6）快照读和当前读有什么区别？</summary>
+</details>
+<p>快照读按照可见性规则选版本，如果最新记录不可见，就沿着 undo 信息找能读的旧版本。当前读要处理当前记录，比如加锁查询会尝试取得相应的锁，遇到其他事务还没释放的冲突锁就可能等待。</p>
 
-<details data-knowledge-key="redis-cache"><summary>（9）为什么使用 Redis 后仍需要 MySQL？</summary></details>
-<p>先说明两者在实际系统中的职责，不能把使用 Redis 当成已经替代所有数据存储。常见旁路缓存设计用数据库保存权威业务事实和事务状态，Redis 提供可重建的读视图；还要处理缓存失效、故障与旧值窗口，Redis 持久化本身也不证明跨系统强一致。</p>
+<details data-knowledge-key="db-transaction-lock">
+<summary>（7）MVCC 怎么解决幻读？</summary>
+</details>
+<p>在可重复读下，对同一范围做两次普通一致性读，沿用同一快照时，别的事务后来插入的行不会突然出现。读已提交会换快照，结果就可能变。要阻止别人往范围里插入，还得看锁定读走哪个索引、有没有锁住相应间隙。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（10）项目有什么亮点？（实际贡献与证据待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录只留下作者称没有明显亮点，没有公开可核验的改动或结果。复盘应以真实问题、个人贡献、关键取舍和验证证据说明价值；本页不替作者包装创新点或提升数字。</p>
+<details data-knowledge-key="db-transaction-lock">
+<summary>（8）用了 FOR UPDATE，还允许读吗？它是快照读还是当前读？</summary>
+</details>
+<p>FOR UPDATE 自己就是加锁的当前读。在读已提交或可重复读下，另一个事务做普通一致性读，通常还能读到对它可见的旧版本。如果也要给同一记录加冲突的锁，就可能等待，具体还要看锁定范围和等待选项。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（11）Agent 的“三种引擎”为什么这样设计，怎样工作？（引擎定义待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录没有给出三种引擎的名称、职责、输入输出和协作关系。需先补原项目定义与调用链，再讨论拆分理由、状态和失败边界；不能按数字猜成规划、执行或记忆等常见模块。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）项目里扣减库存的逻辑是什么样的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先说清是下单预占还是支付后实扣。假设同一库存记录由数据库管理，可以把可用量足够这个条件和扣减放在同一次更新里，再检查受影响的行数。重试要按业务单号防止重复扣减，取消时只释放确实预占过的数量。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（12）项目做了知识库吗，怎样实现？（实际方案待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录没有提供是否完成、数据来源、解析索引、权限或查询链路。先补真实实现与验证结果，再解释各阶段职责；不能从后续提到 RAG 就反推项目已经采用某种切块、向量库或检索方案。</p>
+<details data-knowledge-key="redis-cache">
+<summary>（10）为什么用了 Redis 还要 MySQL？</summary>
+</details>
+<p>比如订单状态以 MySQL 为准，事务负责把订单和库存的变更一起提交，Redis 缓存经常读取的结果。缓存丢了可以重新查库，数据库更新后也要处理缓存失效。不能接受旧值的操作要回到权威数据源核对。</p>
 
-<details data-knowledge-key="rag-evaluation"><summary>（13）RAG 召回指标有没有评估，应该怎样说明？</summary></details>
-<p>先固定查询集、相关证据标注和文档或分块口径，再报告 Recall@K 等检索指标及失败切片，并与排序、生成质量分开。原记录没有给出真实评测过程或数值，因此只能说明方法，不能声称作者已评估或取得某个召回率。</p>
+延伸阅读：[Redis 缓存与一致性](../../../knowledge/backend/database/redis-cache.md)
 
-<details data-knowledge-key="agent-memory"><summary>（14）记忆系统应该怎样设计与说明？（原实现未披露）</summary></details>
-<p>先区分当前工作上下文与跨任务长期信息，再说明哪些内容允许写入、怎样保留来源、按任务与权限召回，以及何时更新、压缩和删除。索引和存储按查询与恢复需求选择，不必把所有历史送入模型或一律放进向量库；这些是通用设计思路，不代表原项目实现。</p>
+## 项目复盘
 
-<details data-binding-status="pending_semantic_verification"><summary>（15）项目遇到过什么难点？（真实案例待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录没有披露难点、定位过程、尝试或最终结果。应补一个真实案例，说明约束、证据、取舍和验证；不能代写高并发、性能瓶颈或复杂 Agent 协作经历。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（11）这个项目有什么亮点？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>没有特别新颖的技术，也可以挑一次有依据的取舍。讲清原来有什么问题，自己改了什么，再用能复查的结果说明收益和仍然存在的局限。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（16）AI Coding：编写一个日志排查工具。（完整题面与验收条件待补）</summary><span>关联知识点待核实。</span></details>
-<p>原记录只有任务名称，没有日志格式、输入输出、排查目标、运行环境和验收标准。需先补齐题面，再确定解析、查询、展示或分析等范围并设计验证；不能凭题名编造要检测的故障、日志协议或实现结果。</p>
+## Agent 的引擎、知识库和记忆
 
-## 延伸学习
+记录中，作者对上一题的回答是觉得项目没什么亮点。接下来问到 Agent 的实现。
 
-- [数据库分库分表与分片设计](../../../knowledge/backend/database/db-sharding.md)
-- [事务隔离、MVCC 与锁](../../../knowledge/backend/database/db-transaction-lock.md)
-- [Redis 缓存与一致性](../../../knowledge/backend/database/redis-cache.md)
-- [RAG 评估：召回、生成与端到端](../../../knowledge/llm/rag/rag-evaluation.md)
-- [Agent 记忆系统](../../../knowledge/llm/agent/agent-memory.md)
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）Agent 的“三种引擎”为什么这样设计？它们怎么工作？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>要先说清项目里这三个名字各指什么，记录里没有给定义。可以沿一次请求讲各自接收什么、产出什么、怎样交给下一步，再说明分开之后解决了什么问题，以及多了哪些协作成本。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）做了知识库吗？具体怎么做的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先说明实际做到哪一步。如果有可用的知识库，就拿一份材料演示从解析、保留来源和访问范围，到建立索引、按权限查回证据的过程。最后讲材料更新或撤回后怎样防止继续用旧内容。</p>
+
+<details data-knowledge-key="rag-evaluation">
+<summary>（14）评估过 RAG 的召回指标吗？</summary>
+</details>
+<p>先说明有没有做过正式评测。比如按文档算 Recall@K，就给每个问题标出权限范围内的相关文档，数前 K 条里找回了多少份不同的相关文档，再除以全部已标相关文档数。没有相关文档的查询单独看能否正确拒答。</p>
+
+延伸阅读：[RAG 评估：召回、生成与端到端](../../../knowledge/llm/rag/rag-evaluation.md)
+
+<details data-knowledge-key="agent-memory">
+<summary>（15）记忆系统是怎么做的？</summary>
+</details>
+<p>可以把本轮要用的对话状态和下次仍然有用的长期信息分开存。长期记忆只保留获准保存的事实，带上来源和更新时间。取用时先看身份、权限和有效期，用户更正过的内容就不要再按旧值回答。</p>
+
+延伸阅读：[Agent 记忆系统](../../../knowledge/llm/agent/agent-memory.md)
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（16）项目有没有遇到什么难点？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>选一个能还原过程的问题，说清正常情况下应该发生什么、实际偏差出在哪一步。再讲自己怎么缩小范围、哪条证据排除了其他原因，最后怎样确认问题解决了。</p>
+
+## AI 编程与反问
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（17）用 AI 辅助写一个日志排查工具（完整题面未记录）。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先确认日志格式、要查的问题和验收方式。比如要从大文件里按时间和请求编号找错误，可以让 AI 起草逐行解析和筛选逻辑，再用时间边界、损坏行和没有匹配的样本检查输出，还要避免打印敏感字段。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（18）现场还确认了 HR 有没有提前通知准备开发环境。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>这种情况可以直接说有没有收到通知、现在有哪些工具能用。如果临时换环境，先和面试官确认能否使用自备工具、哪些材料允许输入，再做最小试跑。</p>
+
+## 反问
+
+原记录说此前没人联系准备环境，最后用了自己的工具。结尾只记了技术栈这一项反问。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（19）反问团队的技术栈。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以直接问“团队日常开发主要用哪些语言和框架，分别负责哪部分工作？”把范围落在实际开发上，方便了解入职后需要用到的技术。</p>
