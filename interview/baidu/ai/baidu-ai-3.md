@@ -19,14 +19,14 @@
 <details data-knowledge-key="agent-security-threat-model">
 <summary>（3）Agent 项目的安全是怎么做的？</summary>
 </details>
-<p>我会先列出它能读哪些数据、能对外执行哪些动作。比如外部文档里出现要求导出数据的文字，也只能当成文档内容。调用工具前，服务端要按当前用户、租户、资源和操作重新检查权限，敏感动作再加确认，并保留脱敏的审计记录。</p>
+<p>我会先列出它能读哪些数据、能对外执行哪些动作。比如外部文档里出现要求导出数据的文字，也只能当成文档内容。调用工具前，服务端要按当前用户、租户、资源和操作重新检查权限，敏感动作再加确认，并保留脱敏的审计记录。还要把外部内容与凭据、文件及网络权限隔离，用注入、越权和数据泄漏的对抗用例回归，避免只靠 Prompt。</p>
 
 延伸阅读：[Agent 安全威胁建模](../../../knowledge/llm/production/agent-security-threat-model.md)、[最小权限与工具确认](../../../knowledge/llm/production/agent-permission-model.md)。
 
 <details data-knowledge-key="rag-hybrid-search">
 <summary>（4）BM25 怎么做检索排序？</summary>
 </details>
-<p>先用倒排索引找出包含查询词的候选文档，再把各个查询词的贡献加起来。通常越少见的词区分度越高，同一个词在文档里反复出现，新增的分数会越来越小。还要按文档长度做校正，避免长文只靠重复次数占优。</p>
+<p>先用倒排索引找出包含查询词的候选文档，再把各个查询词的贡献加起来。通常越少见的词区分度越高，同一个词在文档里反复出现，新增的分数会越来越小。还要按文档长度做校正，避免长文只靠重复次数占优。BM25 分数反映关键词相关性，不是事实正确的概率，分词和参数设置会影响实际排序。</p>
 
 <details data-knowledge-key="rag-hybrid-search">
 <summary>（5）为什么要做混合检索？</summary>

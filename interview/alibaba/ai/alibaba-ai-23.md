@@ -32,7 +32,7 @@
 <details data-knowledge-key="transformer-arch">
 <summary>（5）Transformer 中的 Attention 具体怎么计算，为什么这么做？</summary>
 </details>
-<p>每个位置先投影出查询 Q、键 K 和值 V。用 Q 和 K 的点积衡量匹配度，除以键维度的平方根，减轻分数过大导致的饱和。屏蔽不可见位置后，用 softmax 得到权重，再对 V 加权求和，按需读取上下文。</p>
+<p>每个位置先投影出查询 Q、键 K 和值 V。用 Q 和 K 的点积衡量匹配度，除以键维度的平方根，减轻分数过大导致的饱和。屏蔽不可见位置后，用 softmax 得到权重，再对 V 加权求和，按需读取上下文。多头注意力让不同子空间并行学习关联；位置编码提供序列顺序，标准全注意力的关系矩阵随序列长度呈 O(n²) 增长。</p>
 
 <details data-knowledge-key="llm-training-overview">
 <summary>（6）LLM 训练的整体过程是怎样的？</summary>
@@ -42,7 +42,7 @@
 <details data-knowledge-key="llm-rlhf-dpo">
 <summary>（7）能介绍一下 RLHF 吗？</summary>
 </details>
-<p>经典做法是让人比较同一提示下的不同回答，依据偏好训练奖励模型。再用 PPO 等方法更新生成策略，提高预期奖励，同时限制它偏离参考策略太远。奖励模型可能有偏差，还要独立检查事实和安全性。</p>
+<p>经典做法是让人比较同一提示下的不同回答，依据偏好训练奖励模型。再用 PPO 等方法更新生成策略，提高预期奖励，同时限制它偏离参考策略太远。奖励模型可能有偏差，还要独立检查事实和安全性。直接偏好优化（DPO）与经典奖励模型加 PPO 的路径不同，不能因为都使用偏好样本就当成同一种优化。</p>
 
 <details data-knowledge-key="diffusion-basics">
 <summary>（8）DDPM 的原理是什么？</summary>
