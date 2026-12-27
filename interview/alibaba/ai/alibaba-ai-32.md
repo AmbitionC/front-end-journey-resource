@@ -1,77 +1,112 @@
-原帖自述为淘天 AI 应用研发实习面试，轮次与具体面试日期未披露。问题覆盖项目、并发与网络基础、RAG、Transformer、提示策略和模型训练。
+## 面试记录与题序
 
-以下短答为编辑整理的复习思路，原帖没有提供现场答案。原编号 11—12 属于同一连续比较句，合并保留；项目、论文和 AI 编程需求缺失处明确待补。
+淘天 AI 应用研发实习面试，记录未说明日期和轮次。页面第 1 至 10 题与原题同号。原记 11、12 连成一个比较句，合为第 11 题。第 12 至 15 题对应原题 13 至 16。
 
-## 问题与回答思路
+问题按记录转述，短答为编辑整理，供练习时参考。
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）请展开介绍项目。</summary><p>关联知识点待核实。</p></details>
-<p>原帖没有项目名称、需求、架构或个人贡献，具体内容待补。准备时可按真实目标、基线、职责、关键取舍和验证证据组织，不能替当事人编造项目实现。</p>
+## 项目与后端基础
 
-<details data-knowledge-key="algorithm-linked-list"><summary>（2）LRU 缓存通常使用什么数据结构？</summary></details>
-<p>用哈希表按 key 定位节点，用双向链表维护最近访问顺序，命中或更新时移到近期端，超容量时删除最久未用端并同步哈希表。哈希定位平均 O(1)，已知节点的局部重连 O(1)；并发访问还需要另行保护两个结构的一致性。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）能展开介绍一下项目吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以先说用户想完成什么，再沿一次具体请求介绍系统怎样处理。挑一处自己做过的设计，说明为什么这么选、怎样验证，以及还有哪些情况没解决。</p>
 
-<details data-knowledge-key="algorithm-stack-queue"><summary>（3）异步处理中的生产者—消费者模型怎样设计缓冲区，底层用什么数据结构？</summary></details>
-<p>先约定顺序、容量、满与空时的行为，以及取消、关闭和错误处理。固定容量可用环形数组，动态节点可用链表队列；多线程访问再用互斥与条件等待或成熟阻塞队列，消费速度不足时对生产者施加背压，避免无界积压。</p>
+<details data-knowledge-key="algorithm-linked-list">
+<summary>（2）LRU 缓存用什么数据结构？</summary>
+</details>
+<p>哈希表按键找到节点，双向链表维护访问顺序。读命中或更新旧键就把节点移到头部，容量超限时删尾节点，同时删哈希条目。读写平均 O(1)，并发操作时要一起保护这两个结构。</p>
 
-<details data-knowledge-key="os-thread-sync"><summary>（4）读远多于写的多线程场景，如何保证共享数据安全？</summary></details>
-<p>先判断是否能用不可变快照或消息传递减少共享写；必须共享时，按一致性要求选择读写锁、统一互斥或版本校验。读锁内不能修改受保护状态，复合操作要保持整体不变量，并评估写者饥饿和锁竞争；读多不自动证明某种锁最快。</p>
+延伸阅读：[链表、指针与 LRU](../../../knowledge/cs/algorithm/algorithm-linked-list.md)。
 
-<details data-knowledge-key="nginx-proxy"><summary>（5）浏览器输入网址后，怎样找到服务器，服务器又怎样把请求交给对应的业务服务？</summary></details>
-<p>以需要网络的新文档请求为例，先按缓存与 DNS 获得地址，再建立或复用连接并发送 HTTP 请求。服务入口根据协议、Host 与路径等规则交给反向代理或网关，由路由和负载均衡选择业务服务；缓存命中、连接复用和 HTTP/3 会改变实际步骤，不能套用每次必经的固定握手链。</p>
+<details data-knowledge-key="algorithm-stack-queue">
+<summary>（3）异步处理中的生产者、消费者怎么协作？缓冲区怎么设计，底层用什么结构？</summary>
+</details>
+<p>生产者把任务放进有界队列，消费者按约定取走。固定容量可以用环形数组，维护读写位置和元素个数。多线程下可以直接用阻塞队列，空时消费者等待，满时让生产者限时等待或明确拒绝。</p>
 
-<details data-knowledge-key="rag-evaluation"><summary>（6）RAG 知识库用于问答时，怎样评估质量？</summary></details>
-<p>检索层看正确证据的召回、候选噪声和排序，生成层看正确性、忠实度、完整性与引用，端到端再看任务成功、权限、延迟和成本。使用带证据标注的版本化任务集，按无答案、冲突、长尾与权限场景切片，不能只用答案读起来是否流畅打分。</p>
+延伸阅读：[栈、队列与任务调度](../../../knowledge/cs/algorithm/algorithm-stack-queue.md)。
 
-<details data-knowledge-key="transformer-arch"><summary>（7）Transformer 的核心思想是什么？</summary></details>
-<p>把输入转成带位置信息的向量，通过自注意力按内容聚合其他位置，再由逐位置前馈网络变换表示，多层用残差和归一化连接。不同架构的可见范围与训练目标不同，不能把所有 Transformer 都当成同一款 Decoder-only 模型。</p>
+<details data-knowledge-key="os-thread-sync">
+<summary>（4）多线程读远多于写时，怎么保证共享数据安全？</summary>
+</details>
+<p>状态能整体替换时，可以让读者读取安全发布的不可变快照。需要原地更新时，用读写锁让读者共享、写者独占，读后再改要在写锁里重新检查条件。还要观察写请求会不会长时间等不到锁。</p>
 
-<details data-knowledge-key="transformer-arch"><summary>（8）多头注意力有什么好处？</summary></details>
-<p>不同投影子空间可同时学习多种位置关系，再拼接并投影成统一表示，增加表达方式。每个头并不保证固定承担语法或指代任务，头数增加也会改变每头维度、缓存与效率，收益需结合模型与任务评测。</p>
+延伸阅读：[锁、信号量与并发同步](../../../knowledge/cs/os/os-thread-sync.md)。
 
-<details data-knowledge-key="transformer-arch"><summary>（9）为什么 Transformer 适合并行计算？</summary></details>
-<p>训练时完整序列已知，自注意力和逐位置前馈可用矩阵运算同时计算多个位置，因果掩码限制未来信息而不要求逐时间步递归。自回归生成的下一个 token 依赖上一个已生成 token，KV Cache 可减少重复计算，却不能消除这种依赖。</p>
+<details data-knowledge-key="nginx-proxy">
+<summary>（5）从浏览器输入网址开始，怎么找到服务器？服务器又怎么找到对应的业务服务？</summary>
+</details>
+<p>以新建 HTTPS 连接并用 HTTP/2 为例，浏览器通过 DNS 取得地址，建立 TCP 连接并完成 TLS 握手和协议协商。请求到达反向代理后，按域名和路径选路由，再从后端实例里选一台转发。命中缓存或复用连接时，前面的步骤可能省掉。</p>
 
-<details data-knowledge-key="prompt-few-shot"><summary>（10）为什么 Few-Shot 具体案例有时比纯文字指令更能稳定人设、风格和指令遵循？</summary></details>
-<p>示例把抽象要求落成输入输出、标签边界、措辞与格式，模型可在当前上下文中据此归纳行为而不更新权重。效果受示例正确性、覆盖、顺序和模型影响，应与 Zero-Shot 比较；不相关或冲突示例可能退化，不能承诺人设始终稳定。</p>
+延伸阅读：[Nginx 反向代理与负载均衡](../../../knowledge/backend/devops/nginx-proxy.md)。
 
-<details data-knowledge-key="agent-paradigms"><summary>（11）CoT／思维链 Prompt、Plan-and-Execute 先规划再执行、检索辅助思考的 RAG，以及原生 Thinking 模型，使用场景有什么区别？</summary></details>
-<p>这些不是互斥的同一层范式：CoT 是提示策略，Plan-and-Execute 是任务编排，RAG 提供外部证据，Thinking 则涉及模型与推理预算。多步任务可组合规划与推理，缺事实时仍需检索，简单低延迟任务先用更轻的基线；所有组合都要用可核验结果比较质量、成本与失败。</p>
+## 问答评估与模型
 
-<details data-knowledge-key="rag-reranking"><summary>（12）向量检索已经有分数，为什么还要精排？</summary></details>
-<p>向量分数主要用于快速产生候选，未必充分区分否定、适用条件和细粒度相关性；Cross-Encoder 可联合阅读问题与候选做更细比较。它只能重排已有候选，不能补回漏召回证据，需在固定候选集上比较排序、最终答案与延迟成本，收益不足时可保留单阶段基线。</p>
+<details data-knowledge-key="rag-evaluation">
+<summary>（6）RAG 知识库用于问答时，怎么评估质量？</summary>
+</details>
+<p>先给问题标出可接受答案和支持它的证据。检索阶段看前 k 条找回了多少应有证据、混进多少无关内容，生成阶段再检查结论正确性和引用支持。把没有答案、权限受限的问题单独测，看系统会不会乱答。</p>
 
-<details data-knowledge-key="llm-lora-peft"><summary>（13）LoRA 微调与全量 SFT 有什么关系和差别？</summary></details>
-<p>SFT 指用示范数据优化目标行为，LoRA 指冻结基座、训练低秩权重增量的参数化方式，可以用 LoRA 来做 SFT。与全量更新相比，它减少可训练参数和适配器存储，但基座、激活与运行开销仍在，质量和资源收益要在同条件下测量。</p>
+延伸阅读：[RAG 评估与优化](../../../knowledge/llm/rag/rag-evaluation.md)。
 
-<details data-knowledge-key="llm-rlhf-dpo"><summary>（14）已经做过 SFT，为什么还可能需要 RLHF 或其他 RL？</summary></details>
-<p>SFT 学习示范输出，偏好或奖励优化进一步利用候选相对好坏、任务成功等信号，在给定目标下调整策略。是否值得追加取决于可用反馈与剩余失败，奖励可能被投机，不能保证总比 SFT 更好；训练后仍需独立评估事实、安全、任务效果和成本。</p>
+<details data-knowledge-key="transformer-arch">
+<summary>（7）Transformer 的核心思想是什么？</summary>
+</details>
+<p>把输入表示成带位置信息的向量，让每个位置通过自注意力从允许看到的位置汇总信息，再用前馈网络做变换。多层通过残差连接和归一化配合训练，不同任务可以用不同的可见范围。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（15）请介绍论文成果。</summary><p>关联知识点待核实。</p></details>
-<p>原帖未提供论文主题、方法、数据、实验或个人贡献，成果内容待补。只能用真实材料说明问题、基线、方法差异、消融和局限，不补造发表、性能数字或研究结论。</p>
+延伸阅读：[Transformer 架构原理](../../../knowledge/llm/basics/transformer-arch.md)。
 
-<details data-binding-status="pending_semantic_verification"><summary>（16）AI 编程：基于 Qwen3.5 模型编程（题目条件待补）。</summary><p>关联知识点待核实。</p></details>
-<p>原帖仅记录这一编程环节，没有题目、输入输出、语言、代码或验收条件，具体任务待补。暂不能还原解法或代码，也不能从模型名称推导官方能力、参数或现场完成情况。</p>
+<details data-knowledge-key="transformer-arch">
+<summary>（8）多头注意力有什么好处？</summary>
+</details>
+<p>每个头用自己的投影计算匹配关系，让同一个位置可以同时从不同角度读取信息，最后再拼接并投影。各头未必分工明确，固定总维度时增加头数还会缩小每头的维度。</p>
 
-## 复习导航
+<details data-knowledge-key="transformer-arch">
+<summary>（9）为什么 Transformer 适合并行计算？</summary>
+</details>
+<p>训练时已知整段输入，可以用矩阵运算同时计算多个位置的注意力和前馈层。因果掩码能挡住未来信息，不要求逐个词循环训练。自回归生成时还得等前一个词元生成，缓存也消除不了这种依赖。</p>
 
-- [链表、指针与 LRU](../../../knowledge/cs/algorithm/algorithm-linked-list.md)
+<details data-knowledge-key="prompt-few-shot">
+<summary>（10）为什么 Few-Shot 给出具体案例，有时比纯文字指令更能让模型遵循要求、稳定人设和风格？</summary>
+</details>
+<p>“语气友好”有很多种理解，给出一组提问和回复，就能示范措辞、长度和拒答边界。模型在当前上下文里参考这些例子，权重没有更新。示例互相矛盾也会带偏输出，要用没放进提示的样本对照测试。</p>
 
-- [栈、队列与任务调度](../../../knowledge/cs/algorithm/algorithm-stack-queue.md)
+延伸阅读：[Few-Shot 与 Zero-Shot 提示](../../../knowledge/llm/prompt/prompt-few-shot.md)。
 
-- [锁、信号量与并发同步](../../../knowledge/cs/os/os-thread-sync.md)
+<details data-knowledge-key="agent-paradigms">
+<summary>（11）在模型思考、推理和自省任务里，CoT 提示、先规划再执行、边检索边思考的 RAG、原生 Thinking 模型，使用场景有什么区别？</summary>
+</details>
+<p>多步问题可以尝试用 CoT 类提示帮助分解，涉及多个有依赖的动作就显式规划和执行。缺外部事实时用 RAG 补证据，复杂且能核验结果的任务可以评估原生推理模型。几种办法能够组合，最后要比较正确率、延迟和成本。</p>
 
-- [Nginx 反向代理与负载均衡](../../../knowledge/backend/devops/nginx-proxy.md)
+延伸阅读：[Reflection、Plan-and-Execute 与 Tool-Use](../../../knowledge/llm/agent/agent-paradigms.md)。
 
-- [RAG 评估与优化](../../../knowledge/llm/rag/rag-evaluation.md)
+<details data-knowledge-key="rag-reranking">
+<summary>（12）向量检索已经打过分了，为什么还要精排？</summary>
+</details>
+<p>向量检索能快速缩小范围，却可能把“允许退货”和“不允许退货”都排在前面。精排模型把问题和候选片段放在一起读，更容易比较适用条件。漏掉的片段无法靠精排补回，还要看排序改善值不值得增加延迟。</p>
 
-- [Transformer 架构原理](../../../knowledge/llm/basics/transformer-arch.md)
+延伸阅读：[Rerank 重排序原理与实践](../../../knowledge/llm/rag/rag-reranking.md)。
 
-- [Few-Shot 与 Zero-Shot 提示](../../../knowledge/llm/prompt/prompt-few-shot.md)
+<details data-knowledge-key="llm-lora-peft">
+<summary>（13）LoRA 微调与传统全量 SFT 有什么区别？</summary>
+</details>
+<p>SFT 说明用示范数据学什么，LoRA 说明哪些参数参与更新，所以可以用 LoRA 做 SFT。全量微调更新全部模型参数，LoRA 通常冻结基座，只训练选定层的低秩增量。它能减少优化器状态和适配器存储，但仍要为基座和激活留空间。</p>
 
-- [Reflection、Plan-and-Execute 与 Tool-Use](../../../knowledge/llm/agent/agent-paradigms.md)
+延伸阅读：[LoRA 与参数高效微调：目标、增量与资源](../../../knowledge/llm/basics/llm-lora-peft.md)。
 
-- [Rerank 重排序原理与实践](../../../knowledge/llm/rag/rag-reranking.md)
+<details data-knowledge-key="llm-rlhf-dpo">
+<summary>（14）有了 SFT 监督微调，为什么还需要考虑 RLHF 或其他强化学习？</summary>
+</details>
+<p>SFT 学的是给定示范，遇到多种可接受答案时，还可以利用人的偏好或可验证的任务奖励调整策略。奖励如果漏掉重要条件，模型可能靠取巧得高分。只有新增反馈能弥补现有缺口，并通过独立评测时，才值得加这一步。</p>
 
-- [LoRA 与参数高效微调：目标、增量与资源](../../../knowledge/llm/basics/llm-lora-peft.md)
+延伸阅读：[RLHF、RLAIF 与 DPO 的差异](../../../knowledge/llm/basics/llm-rlhf-dpo.md)。
 
-- [RLHF、RLAIF 与 DPO 的差异](../../../knowledge/llm/basics/llm-rlhf-dpo.md)
+<details data-binding-status="pending_semantic_verification">
+<summary>（15）能讲讲论文成果吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先用一句话说明研究问题，再选一个关键对照讲方法改了什么、证据支持什么结论。把个人贡献和合作成果分开，指出实验没有覆盖的条件。</p>
+
+## AI 编程环节
+
+原记 17 只提到基于 Qwen3.5 编程，未披露具体任务、输入输出或验收条件。
