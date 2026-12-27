@@ -1,6 +1,6 @@
 「大模型的回答为什么能一个字一个字地出来」「SSE 和 WebSocket 有什么区别」是 AI 应用岗和前端岗的高频题。追问通常落在：为什么聊天用 fetch 而不用 EventSource、数据被切成半截怎么办、怎么中途停止生成。
 
-> **30 秒答法**：用 SSE。服务端在一个 HTTP 响应里不断写 `data: ...` 加空行这样的事件，模型每生成一段就推一段，前端边收边渲染。聊天要用 POST 带请求体和鉴权头，原生 EventSource 只支持 GET，所以一般用 `fetch` 读 `response.body` 这个流，自己按空行切事件。网络给的数据块边界是随机的，可能把一个中文字或一个事件切成两半，所以要用 TextDecoder 流式解码、攒到缓冲区里，遇到空行才算一个完整事件。用户点停止就调用 AbortController 的 `abort()`，服务端也要跟着停掉模型调用。SSE 是单向推送，真正需要双向高频通信时才用 WebSocket。
+> **30 秒答法**：服务端可以用 SSE，在一个 HTTP 响应里用 `data: ...` 加空行发送事件，前端边收边渲染。要用 POST 传聊天内容、带自定义鉴权头时，选 `fetch` 读取 `response.body`。只需 GET 订阅时，可以用原生 `EventSource`。网络分块可能把一个汉字或事件切开，先用 `TextDecoder` 增量解码，再逐行读到空行。用户点停止时，前端中止请求，服务端还得把断开信号传给上游。SSE 适合单向推送，频繁双向通信可考虑 WebSocket。
 
 ## SSE 解决什么问题
 
@@ -8,8 +8,8 @@
 
 它适合“请求一次、服务端持续向客户端推送”的场景，例如聊天回答、任务进度和日志。它不是双向协议：如果客户端和服务端都需要高频主动发送消息，WebSocket 往往更合适。
 
-![网络收到的三个 chunk 边界是随机的：第一个 chunk 在“好”字的 UTF-8 字节中间断开，第二个 chunk 才补齐并结束事件 1，又带上事件 2 的开头；解析器先做 UTF-8 增量解码、追加到缓冲区，遇到空行才切出事件，最后交给界面的是完整的三个事件](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-sse-chunk-vs-event-boundaries-anim.dark.png)
-*图：看第一行：chunk 1 停在“好”字 3 个字节中的前 2 个上，解析器要先增量解码、拼进缓冲区，遇到空行才交出完整事件。*
+![示例中的三个网络读取块不保证对齐SSE事件；第一块解出“你”，暂存“好”的前两字节；第二块补齐并产生第一条完整事件；第三块补齐第二条和带空行的done事件。UTF-8增量解码后按字段与空行处理事件。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-sse-chunk-vs-event-boundaries-anim-v2.dark.png)
+*图：第一块已能解出“你”，但“好”的 3 个字节只到了前 2 个。第二块补齐“好”并带来空行，这时才交出第一条消息。第三块里的 `done` 也有 `data: {}` 和结尾空行。*
 
 ## 一、先理解协议帧
 
@@ -61,7 +61,7 @@ source.addEventListener("done", () => source.close());
 
 ## 三、服务端：定义自己的稳定事件协议
 
-不要把某家模型提供方的原始事件直接透传给前端。BFF 应将不同提供方事件统一为业务协议，例如：
+面向前端的后端服务（BFF）可以把不同模型提供方的原始事件整理成稳定的业务事件。这里用 `start` 表示开始，用 `done` 或 `error` 结束。
 
 ```ts
 type ChatEvent =
@@ -76,32 +76,48 @@ function encodeSSE(event: ChatEvent): string {
 }
 ```
 
-以 Web 标准 `ReadableStream` 为例：
+下面的服务端片段接收一次 POST。`generateModelDeltas(body, signal)` 由应用接入模型时提供。这里约定它响应中止信号，只在确认模型正常结束后才正常返回，断流或失败要抛错。否则把上游读到末尾就发送 `done`，会把半截回答报成成功。
 
 ```ts
 export async function POST(request: Request) {
   const body = await request.json();
   const encoder = new TextEncoder();
+  const upstream = new AbortController();
+  let stopped = false;
+  let onDisconnect: () => void;
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const requestId = crypto.randomUUID();
-      controller.enqueue(encoder.encode(encodeSSE({ type: "start", requestId })));
-
-      try {
-        for await (const text of generateModelDeltas(body, request.signal)) {
-          controller.enqueue(encoder.encode(encodeSSE({ type: "delta", text })));
-        }
-        controller.enqueue(encoder.encode(encodeSSE({ type: "done" })));
-      } catch (error) {
-        if (!request.signal.aborted) {
-          controller.enqueue(encoder.encode(encodeSSE({
-            type: "error", code: "MODEL_STREAM_FAILED", retryable: true,
-          })));
-        }
-      } finally {
+      const send = (event: ChatEvent) => {
+        if (!stopped) controller.enqueue(encoder.encode(encodeSSE(event)));
+      };
+      onDisconnect = () => {
+        if (stopped) return;
+        stopped = true;
+        upstream.abort();
         controller.close();
+      };
+      if (request.signal.aborted) return onDisconnect();
+      request.signal.addEventListener("abort", onDisconnect, { once: true });
+      try {
+        send({ type: "start", requestId: crypto.randomUUID() });
+        for await (const text of generateModelDeltas(body, upstream.signal)) {
+          if (stopped) return;
+          send({ type: "delta", text });
+        }
+        send({ type: "done" });
+      } catch {
+        send({ type: "error", code: "MODEL_STREAM_FAILED", retryable: false });
+      } finally {
+        request.signal.removeEventListener("abort", onDisconnect);
+        if (!stopped) controller.close();
       }
+    },
+    cancel() {
+      // 消费者已经取消了响应流，不要再向它写入或调用 close()。
+      stopped = true;
+      request.signal.removeEventListener("abort", onDisconnect);
+      upstream.abort();
     },
   });
 
@@ -115,7 +131,7 @@ export async function POST(request: Request) {
 }
 ```
 
-真实实现还要在客户端断开时取消上游模型请求，并避免继续向已关闭的 controller 写入。部署在 Nginx 等代理后时，还要确认响应未被代理聚合；`X-Accel-Buffering: no` 是 Nginx 专用提示，不是 SSE 标准的一部分。
+读完 `start` 就取消响应流，此时 `request.signal.aborted` 仍可能为 `false`。只听请求的 `abort` 会漏掉这次取消。上例把两条路径都接到上游，即使在途的文字迟到也不会写入已取消的流。示例没有按消费者速度限制生产，实际接入还需处理背压。部署时要验证框架是否把断连传到其中一条路径、上游是否响应取消，以及代理有没有缓冲响应。`X-Accel-Buffering: no` 是 [Nginx 的缓冲控制提示](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering)，配置也可能忽略它。
 
 ## 四、前端：跨 chunk 增量解析
 
@@ -212,24 +228,49 @@ async function consumeSSE(response: Response, onEvent: (e: ParsedEvent) => void)
 
 ## 五、聊天调用与取消
 
+下面假设页面有 `#stop` 按钮，应用提供 `appendText` 和 `showError`。在等首个响应之前就绑定停止动作。这里约定服务端发出 `done` 或业务 `error` 后关闭流。
+
 ```ts
 const controller = new AbortController();
+const stopButton = document.querySelector<HTMLButtonElement>("#stop")!;
+const stop = () => controller.abort();
+stopButton.addEventListener("click", stop);
+let terminal = false;
+let problem = "REQUEST_FAILED";
 
-const response = await fetch("/api/chat", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ message: "解释事件循环" }),
-  signal: controller.signal,
-});
+try {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "解释事件循环" }),
+    signal: controller.signal,
+  });
+  const mime = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
+  if (response.status !== 200 || mime !== "text/event-stream") {
+    problem = response.status !== 200 ? "HTTP " + response.status : "NOT_SSE";
+    throw new Error(problem);
+  }
+  problem = "STREAM_FAILED";
 
-await consumeSSE(response, (event) => {
-  const payload = JSON.parse(event.data);
-  if (event.event === "delta") appendText(payload.text);
-  if (event.event === "error") showError(payload.code);
-});
-
-// 用户点击停止
-controller.abort();
+  await consumeSSE(response, (event) => {
+    if (terminal || controller.signal.aborted) return;
+    const payload = JSON.parse(event.data);
+    if (event.event === "delta") appendText(payload.text);
+    if (event.event === "done") terminal = true;
+    if (event.event === "error") {
+      terminal = true;
+      showError(payload.code);
+    }
+  });
+  if (!terminal && !controller.signal.aborted) showError("STREAM_INTERRUPTED");
+} catch {
+  if (!controller.signal.aborted) {
+    controller.abort(); // 解析或应用处理失败时，不再继续读取
+    if (!terminal) showError(problem);
+  }
+} finally {
+  stopButton.removeEventListener("click", stop);
+}
 ```
 
 UI 不宜每收到一个 token 就触发一次完整渲染。可以先累计文本，再通过 `requestAnimationFrame` 或 16～50ms 的小窗口批量刷新。这样既保留流式体感，又避免大量布局和 Markdown 解析。
@@ -238,13 +279,13 @@ UI 不宜每收到一个 token 就触发一次完整渲染。可以先累计文�
 
 流在中途断开时，客户端不知道上游是否已经产生费用或执行工具。因此“自动重试整个 POST”可能造成重复回答或重复副作用。
 
-可靠方案包括：
+假设客户端已把第 42 条文字追加到界面，保存进度前断线，重连又收到了第 42 条。直接追加会重复显示。要想安全恢复，可以这样约定：
 
-- 每次请求生成稳定的幂等键，服务端保存执行状态。
-- 每个业务事件带递增 `id`，服务端保留短期事件日志。
-- 重连时携带最后确认的事件 ID，只补发后续事件。
-- 只对明确可重试的读取操作自动重试；写操作由用户确认。
-- 区分 HTTP 建连失败、流内 `error` 事件、用户取消与正常 `done`。
+- 为同一次生成保留同一个请求幂等键和执行状态。续读已有任务时，不要重新发起生成。
+- 在同一个任务内给每条业务事件分配唯一、递增的序号，服务端短期保存事件日志。客户端按任务和序号去重，保存已连续处理的进度，重连时从该位置补读。日志已过期就明确提示无法续传。
+- 原生 `EventSource` 重连时可带上非空的 `Last-Event-ID`。它记录协议进度，不证明业务已保存。SSE 还允许多条事件沿用同一个 `id`，缺少逐条编号约定时不能见到相同 ID 就丢弃。
+- 上面的服务端没有为每条事件写入 `id`，`fetch` 也只读一次响应。要[自动重试请求](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)，先确认重试不会重复产生副作用。涉及写入时，先查原操作状态，再按权限、确认和幂等约定处理。
+- 区分 HTTP 建连失败、流内 `error`、用户取消与正常 `done`。只收到部分文字就读到 EOF，要报告中断。
 
 如果不实现续传，就应明确告诉用户“连接已中断，请重新生成”，不要假装能够无缝恢复。
 
@@ -260,7 +301,7 @@ UI 不宜每收到一个 token 就触发一次完整渲染。可以先累计文�
 
 ### 用户停止后仍然计费
 
-前端只停止渲染但没有 `abort()`，或 BFF 没把断开信号传给上游。取消必须贯穿浏览器、BFF 和模型请求。
+检查前端是否真的中止了请求、BFF 是否收到断连、模型服务有没有停止生成。已经完成的计算或工具操作不会因为关掉界面而撤销，费用要按提供方的记录核对。
 
 ### 长连接被网关切断
 
