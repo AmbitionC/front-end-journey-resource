@@ -88,7 +88,7 @@
     "key": "soe-group-english",
     "children": [
       {
-        "label": "银行与国企笔试英语：题型、方法与练习",
+        "label": "银行笔试英语练习：从时间线索到阅读主旨",
         "key": "soe-english",
         "isLeaf": true,
         "filePath": "general",
@@ -96,7 +96,7 @@
         "currRank": 0,
         "updatedAt": "2026-11-17",
         "quickRead": {
-          "text": "词汇语法、阅读、完形、写作四种题型的做法，时态、非谓语、虚拟语气和商务易混词，配一篇自编短文和五道练习题。"
+          "text": "用两句带 for two years 的例句辨认时态，再看分词和易混词。手机开户短文附两道阅读题，分别练定位原因和概括主旨。"
         }
       },
       {
