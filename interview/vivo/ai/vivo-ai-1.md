@@ -1,70 +1,90 @@
-公司：vivo；方向：Agent 开发秋招；形式：线下面试，作者记录约 22 分钟。原文日期为 9.22，日期文字未注明年份，也没有明确说明第几轮；帖子发表于 2026 年 9 月。
+## 面试记录与题序
 
-以下问题按作者可见记录归纳；答题思路是独立整理，不代表作者实际作答或企业标准答案。原文要求讲一次 Harness 故障，但没有公开具体事故或修复记录。
+vivo Agent 开发秋招线下面试，9 月 22 日，约 22 分钟。原记录未标轮次和题号。页面按对话顺序编号，短答供练习，个人经历需据实说明。
 
-## 先用一个只读订单任务定位 Harness 的职责
+## 自我介绍与方向选择
 
-以下是教学设定，不是作者经历，也没有在真实订单系统运行。用户要查租户 A 的订单 `o1`，数据库事实是 `status=paid, amount=100`；当前用户只具备查询权限。成功条件是返回有证据的订单状态，不是替用户发起退款。
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）可以先做个自我介绍吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先说明目前的学习或工作阶段，再挑一段和岗位相关的实践，讲清个人职责和能验证的结果。最后点出希望继续深入的方向。</p>
 
-模型可以提出 `get_order(o1)`，执行 Harness 根据服务端认证身份补入租户 A，检查工具是否允许、参数是否合规，再调用只读查询。工具返回订单状态和记录版本，Harness 将这份观察与调用结果关联保存，让模型据此回答“订单已支付，金额100”。会话、工具输入、结果和后续状态之间能沿同一次运行追溯；查不到或调用失败时必须保留失败状态，不能拿预期返回值替代实际返回。
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）你是本科生吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>按实际情况说清当前学段和在读或毕业状态。如果已有学位和在读阶段不同，把两者分开说。</p>
 
-设想旧实现把上一段摘要中的“允许退款”当作权限依据，将模型提出的 `refund(o1)` 发给业务服务。业务服务按当前只读身份返回 `permission_denied`，没有生成退款记录；Harness 却遗漏这个失败观察，最终答复“退款完成”。这条教学轨迹能分别定位过期权限被采信、执行器未预先拦截越权提议、失败结果未反馈和验收器只检查答复文字。修复应按边界逐一确认：摘要只作工作视图，授权由当前服务端身份和 ACL 决定；执行器拒绝越权动作；工具失败回到下一步观察；验收器查询环境终态，并检查答复是否与查到的事实一致。即便模型写出了漂亮的“成功”句子，这一试次仍然失败。
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）为什么不考研？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先说真实的升学打算。如果现阶段倾向工作，可以用一次实践解释想解决什么工程问题，以及准备怎样补足后续需要的理论基础。</p>
 
-排查时记录同一输入、运行版本、工具轨迹、权限判定与环境状态。先重放这个只读请求，再加租户 B 请求 `o1` 的反例，确认它不能读到 A 的订单。仅更换模型或多写一句提示，无法验证状态隔离、授权和验收三个环节都修好了。
+<details data-knowledge-key="agent-role-landscape">
+<summary>（4）后端和 Agent 都有接触，你的意向更偏哪边？</summary>
+</details>
+<p>先说更想长期负责哪类交付。偏后端可以举并发、数据一致性和服务稳定性的例子，偏 Agent 可以举工具选择、任务完成和效果评测的例子。再用做过的事情解释取舍。</p>
 
-## 原面试问题与答题思路
+延伸阅读：[Agent 工程师的职责与岗位方向](../../../knowledge/career/agent-role-landscape.md)。
 
-#### （1）对 Agent 和 Harness 如何理解，能否详细说明 Harness？
+## 从 Agent 到 Harness
 
-Agent 在观察后选择行动；执行 Harness 把模型提议接到可运行的工具、上下文、状态和反馈链路上。上例中模型负责提出查询，执行器负责判断能否执行及实际调用，外部系统返回事实，状态层保存结果供下一步使用。Harness 不是模型本身，也不只是提示词；不同产品的术语范围可以不同，先说明自己讨论的是哪一层。
+<details data-knowledge-key="agent-architecture">
+<summary>（5）谈谈你对 Agent 的理解？</summary>
+</details>
+<p>Agent 会围绕一个目标读取环境信息，决定下一步动作，再根据执行结果调整。模型可以提出动作，外层程序负责调用工具、维护状态并判断何时结束。</p>
 
-评测 Harness 则负责准备任务与环境、运行试次、采集轨迹和判分。两者要配合，但“提供工具可供调用”和“检查任务是否真的完成”不是同一个职责。
+延伸阅读：[智能体定义、类型、PEAS 与 Agent Loop](../../../knowledge/llm/agent/agent-architecture.md)。
 
-知识导航：[从零构建 Agent 运行时](../../../knowledge/llm/agent/build-agent-framework.md)、[智能体定义、类型、PEAS 与 Agent Loop](../../../knowledge/llm/agent/agent-architecture.md)。
+<details data-knowledge-key="build-agent-framework">
+<summary>（6）刚才提到了 Harness，能详细讲讲吗？</summary>
+</details>
+<p>Harness 是包在模型外面、让任务实际跑起来的程序。它组织输入和状态，校验工具参数与权限，把执行结果交给模型。还要限制时间和费用，用可核实的结果判断是否完成。</p>
 
-#### （2）Harness 不当导致过什么问题，怎样排查与解决？
+延伸阅读：[从零构建 Agent 运行时](../../../knowledge/llm/agent/build-agent-framework.md)、[发布质量门禁与回归阻断](../../../knowledge/llm/production/agent-quality-gates.md)。
 
-只能讲自己真实遇到的问题。选择事故时先交代输入、应该发生的状态变化和实际观察，再沿上下文、模型决策、工具参数、授权、执行结果与恢复状态追踪。摘要丢约束、工具调用失败和跨会话状态串用需要不同证据；不能仅因最后答复错误就断定都是模型能力不足。
+<details data-knowledge-key="build-agent-framework">
+<summary>（7）讲一次 Harness 没做好导致的 Agent 工程问题，怎么排查和解决？</summary>
+</details>
+<p>从亲历的故障讲清预期动作、实际动作和影响范围。沿同一条请求核对模型输入、权限判定、工具结果和最终答复，找到第一处偏差。修复后重放失败样本，再用正常请求验证修复没有误拦。</p>
 
-教学例中可以从轨迹确认退款提议被发出、业务服务拒绝，以及拒绝结果未反馈，再查为何执行器采信了摘要权限，最后检查验收器为何接受了“退款完成”。修复后保留原失败输入并增加权限变化和跨租户反例；模型、提示和输入夹具的版本一致，才更容易判断改动的作用。不把本例讲成作者实际处理的生产事故。
+延伸阅读：[工具结果校验、解析与反馈](../../../knowledge/llm/agent/agent-tool-result-validation.md)、[Agent 会话、检查点与任务状态存储](../../../knowledge/backend/storage/agent-state-storage.md)。
 
-知识导航：[发布质量门禁与回归阻断](../../../knowledge/llm/production/agent-quality-gates.md)、[工具结果校验、解析与反馈](../../../knowledge/llm/agent/agent-tool-result-validation.md)、[Agent 会话、检查点与任务状态存储](../../../knowledge/backend/storage/agent-state-storage.md)。
+## 学习和实践
 
-#### （3）做过哪些 Agent 实践？
+<details data-knowledge-key="agent-learning-roadmap">
+<summary>（8）平时怎么学习 AI 和 Agent 相关知识？</summary>
+</details>
+<p>可以从一个具体问题出发，比如中断后怎样继续任务。对照相应版本的文档做最小实验，再故意让它超时或重复执行，记录现象和适用条件。</p>
 
-原文括注的 AI pipeline 建设是候选人对自己回答的描述，不是面试官另外提出的题目。下面以实践说明的方法展开。
+延伸阅读：[从零到 Agent 工程师的学习路线](../../../knowledge/career/agent-learning-roadmap.md)。
 
-先明确用户任务和终态验收，再说明确定性节点、模型决策、工具与共享状态各自负责什么。状态带输入版本与运行身份，恢复前核对当前权限；Schema 合法只能说明结构满足接口，不能证明金额、对象或业务动作正确。个人贡献用自己实际设计、实现或验证的接口和结果说明，原文未披露的项目规模与收益不补造。
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）讲讲你在 Agent 方面做过的实践？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>选一条自己参与的处理流程，先交代输入和验收方式，再讲清哪些步骤用代码固定、哪些交给模型判断。最后用一个失败样本说明自己改了哪里、怎么验证改动有效。</p>
 
-持久化也要限定范围：LangGraph 当前文档中，checkpointer 保存 thread 图状态，store 保存跨 thread 的应用数据；这不是自动认证或授权合同。仅用内存保存器时，进程重启不会保留状态。选择恢复方案时要说清谁持有事实、哪些状态可重放，以及工具失败如何反馈。
+## 反问
 
-知识导航：[确定性 Workflow 与 Agent 的组合](../../../knowledge/llm/agent/agent-deterministic-workflow.md)、[生产级 Agent 评估系统设计](../../../knowledge/llm/production/agent-eval-framework.md)。
+最后交流了团队业务和个人发展建议。
 
-#### （4）如何学习 AI/Agent，怎样表达后端与 Agent 的方向选择？
+## 编辑练习（非面试原题）
 
-用一个真实任务建立最小循环，读对应官方文档，记录工具和状态失败，再用固定任务与反例验证理解。只有遇到当前系统解释不了的需求，再扩展框架和复杂度。方向选择依据自己愿意长期处理的问题与实际做过的工作，没有统一的标准回答；不替作者补教育背景或职业经历。
+下面用一个假设的只读查单任务练习第 7 题，原记录没有披露具体故障。
 
-知识导航：[从零到 Agent 工程师的学习路线](../../../knowledge/career/agent-learning-roadmap.md)、[Agent 工程师的职责与岗位方向](../../../knowledge/career/agent-role-landscape.md)。
+- 用户只能查租户 A 的订单。租户 B 即使复用同一会话标识，也不应读到 A 的状态。会话标识只用于定位，状态存取和业务查询都要核对已认证的身份。
+- 从旧检查点恢复时，如果退款权限已经撤销，执行器必须按当前权限拒绝退款。历史摘要里的许可不能代替重新授权。
+- 工具只返回已付款、金额 100，答复却说已退款。即使字段格式全对，也要判定失败，回查结果写入和最终答复的依据。
 
-## 面试口述迁移
+## 按页面题号查阅的补充材料
 
-可以这样说明技术依据：“我把 Harness 分成输入与状态、模型循环、工具执行和验收边界。模型只提出行动，执行器用当前身份、权限和参数合同决定能否执行；外部返回成为下一步观察，最终成功用真实环境状态检查。只读订单却答复退款完成时，我先查工具调用和失败结果，再查权限与状态来源，最后查判分依据。摘要和 checkpoint 能帮助恢复，但不能替代当前授权和业务事实。”
+- 第 9 题的延伸阅读：[确定性 Workflow 与 Agent 的组合](../../../knowledge/llm/agent/agent-deterministic-workflow.md)、[生产级 Agent 评估系统设计](../../../knowledge/llm/production/agent-eval-framework.md)。
 
-## 教学补充：改变条件再判断
+## 参考资料
 
-以下是模拟追问，不是原帖记录的题目：
-
-- **租户 B 复用同一个 thread_id，增加一个唯一会话 ID 就能解决授权吗？** 会话命名可减少状态碰撞，但不等于授权。状态存取和订单查询都要按已认证租户检查，不能信任模型或请求正文传来的租户字段。
-- **从旧 checkpoint 恢复时用户已经失去退款权限，还能用原摘要继续执行吗？** 不能。恢复可重用历史上下文，敏感动作仍需在执行时查当前权限；旧状态中的许可不是当前授权证明。
-- **工具成功返回 paid100，答复却说 refunded，Schema 校验通过算成功吗？** 不算。结构校验、调用成功和业务结论是三层判据，应分别检查，并用实际工具结果与环境终态校验答复。
-
-## 原帖记录边界
-
-原帖还包含教育与方向提问、反问、业务转述和个人面试感受。没有公开项目接口、事故轨迹或技术答案，本文不替作者填补这些事实；关于面试态度和业务建议的个人判断不视为可证实企业事实。
-
-## 参考资料与适用环境
-
-- [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)：Definitions 区分 agent harness、evaluation harness 与 outcome；Design eval harness 讨论环境隔离和终态判分。2026-01-09 原文，核验于 2026-10-02，本文采用机制说明，不移植厂商收益数字。
-- [LangGraph：Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)：Checkpointer vs. store 与 MemorySaver troubleshooting。滚动文档，核验于 2026-10-02；没有据此认定原项目使用 LangGraph。
-- [OWASP：Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)：Validate the Permissions on Every Request、Verify that Authorization Checks are Performed in the Right Location，以及对象级访问检查。支持当前服务端身份与权限检查；会话 ID、摘要和结构校验不能替代授权。滚动指南，核验于 2026-10-02。
-- 本文租户、ACL、订单状态及故障轨迹是教学合同，未在完整运行环境执行。原面试只有要求举事故的提问，不含上述事故细节。
+- [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [LangGraph：Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+- [OWASP：Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
