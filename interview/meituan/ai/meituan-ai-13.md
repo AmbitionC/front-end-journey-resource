@@ -80,7 +80,7 @@
 <details data-knowledge-key="agent-ontology-modeling">
 <summary>（13）OWL 怎么设定？</summary>
 </details>
-<p>如果用 OWL 表达本体，可以用类表示概念，用属性表示关系，再用公理约束它们。比如声明技术面试是面试的子类，就能推出某次技术面试也是一次面试。没有记录某个事实，并不自动说明它为假。</p>
+<p>如果用 OWL 表达本体，可以用类表示概念，用属性表示关系，再用公理约束它们。比如声明技术面试是面试的子类，就能推出某次技术面试也是一次面试。没有记录某个事实，并不自动说明它为假。公理可以用于推理，但 OWL 的开放世界语义不等于业务表字段校验，不能直接替代业务执行约束。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（14）Action 分为哪些种类？</summary>
@@ -174,7 +174,7 @@
 <details data-knowledge-key="distributed-saga-consistency">
 <summary>（27）除了成本和维护复杂，Saga 还有什么问题？</summary>
 </details>
-<p>各步会单独提交，别的请求可能看到中间状态。失败时的补偿也是一次新操作，可能失败，也没法收回已经发出去的通知。像扣款超时这种结果不明的情况，先查原操作，再决定补偿还是重试。</p>
+<p>各步会单独提交，别的请求可能看到中间状态。失败时的补偿也是一次新操作，可能失败，也没法收回已经发出去的通知。像扣款超时这种结果不明的情况，先查原操作，再决定补偿还是重试。Saga 需要持久化每步及补偿状态，并按业务标识幂等执行；没有内建全局事务隔离，不能把补偿重试当成回滚原子性。</p>
 
 <details data-knowledge-key="distributed-saga-consistency">
 <summary>（28）Saga 适合什么场景？一致性方案怎么选？</summary>

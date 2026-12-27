@@ -72,7 +72,7 @@
 <details data-knowledge-key="rag-pipeline">
 <summary>（11）知识库怎么设计？</summary>
 </details>
-<p>先确定文档来源和访问范围，解析时按权限边界切块，给每块稳定 ID、原文位置和版本，再分别构建倒排索引和向量索引。增量更新要去掉失效的旧块、撤权及时生效；查询时才按当前权限召回、融合、核对引用。</p>
+<p>先确定文档来源和访问范围，解析时按权限边界切块，给每块稳定 ID、原文位置和版本，再分别构建倒排索引和向量索引。增量更新要去掉失效的旧块、撤权及时生效；查询时才按当前权限召回、融合、核对引用。索引的租户与访问策略必须由可信来源继承，而不是从文档文本或模型推断取得。</p>
 
 延伸阅读：<a href="../../../knowledge/llm/rag/rag-pipeline.md">知识详解</a>
 
@@ -128,7 +128,7 @@
 <details data-knowledge-key="prompt-context-compression">
 <summary>（19）压缩上下文时，怎么降低信息丢失的概率？</summary>
 </details>
-<p>先把目标、数字单位、否定条件和未完成事项单独保存。重复日志可以删，长讨论再做带出处的摘要。压缩后逐项核对关键事实，尤其检查“暂不发布”有没有被压成“发布”。</p>
+<p>先把目标、数字单位、否定条件和未完成事项单独保存。重复日志可以删，长讨论再做带出处的摘要。压缩后逐项核对关键事实，尤其检查“暂不发布”有没有被压成“发布”。摘要也应保留授权范围及工具请求与结果的配对关系，避免只保留调用而把尚未拿到的证据当作已确认。</p>
 
 延伸阅读：<a href="../../../knowledge/llm/prompt/prompt-context-compression.md">知识详解</a>
 
@@ -185,7 +185,7 @@
 <details data-knowledge-key="mcp-protocol">
 <summary>（27）具体传数据时用什么协议和格式？</summary>
 </details>
-<p>以 MCP 2025-11-25 版为例，消息用 UTF-8 编码的 JSON，标准传输有 stdio 和 Streamable HTTP。前者走标准输入输出，逐行传消息。后者走 HTTP 端点，针对请求可以返回 JSON，也可以用 SSE 发送事件。</p>
+<p>以 MCP 2025-11-25 版为例，消息用 UTF-8 编码的 JSON，标准传输有 stdio 和 Streamable HTTP。前者走标准输入输出，逐行传消息。后者走 HTTP 端点，针对请求可以返回 JSON，也可以用 SSE 发送事件。在 stdio 模式下 stdout 只承载协议消息，日志应分流；SSE 是 Streamable HTTP 可用的事件方式，不是本版第三个并列的标准传输。</p>
 
 <details data-knowledge-key="mcp-protocol">
 <summary>（28）Agent 调用 MCP 有哪些隐患？</summary>

@@ -26,7 +26,7 @@
 <details data-knowledge-key="redis-distributed-lock">
 <summary>（5）详细讲讲你用的分布式锁。</summary>
 </details>
-<p>以单个 Redis 实例为例，可以用 SET 配合 NX 和 PX，只有锁键不存在时才写入唯一标识，同时设置过期时间。释放时要在同一个原子操作里核对标识再删锁。旧持有者过期后仍可能继续写，所以关键数据还要在写入端检查版本，拒绝过时的修改。</p>
+<p>以单个 Redis 实例为例，可以用 SET 配合 NX 和 PX，只有锁键不存在时才写入唯一标识，同时设置过期时间。释放时要在同一个原子操作里核对标识再删锁。旧持有者过期后仍可能继续写，所以关键数据还要在写入端检查版本，拒绝过时的修改。资源的权威写入端需登记并检查当前有效令牌及租期，避免客户端过期后尚未观察到新版本就继续写；释放锁原子性不能保护这类业务写入。</p>
 
 <details data-knowledge-key="redis-distributed-lock">
 <summary>（6）你的 Redis 只有一个实例，为什么还要用分布式锁？</summary>
@@ -53,7 +53,7 @@
 <details data-knowledge-key="logging-monitoring">
 <summary>（10）查一个日志文件中包含 error 的行数，命令怎么写？</summary>
 </details>
-<p>假设文件叫 app.log，找小写字面量可以用 grep -Fc -- 'error' app.log。同行出现两次只算一行，errorCode 也能命中，ERROR 则不会。若要忽略大小写就加 -i，若要数错误级别的事件就得按日志格式解析。</p>
+<p>假设文件叫 app.log，找小写字面量可以用 grep -Fc -- 'error' app.log。同行出现两次只算一行，errorCode 也能命中，ERROR 则不会。若要忽略大小写就加 -i，若要数错误级别的事件就得按日志格式解析。脚本还要区分无匹配时的计数0、退出码1与文件读取失败（错误退出），不能把报错误当无匹配。</p>
 
 <details data-knowledge-key="agent-coding">
 <summary>（11）这件事你会怎么用 AI 来做？</summary>
@@ -81,12 +81,12 @@
 <details data-knowledge-key="java-runtime-memory">
 <summary>（15）生产环境里栈占用常在 90% 以上，还经常栈溢出，怎么分析和优化？</summary>
 </details>
-<p>先问这个比例量的是哪个线程、用量和上限怎么算，再确认报错是不是 StackOverflowError。看异常栈里有没有反复出现的调用，递归停不下来就修终止条件，合法输入太深就考虑改成迭代。确实需要增大线程栈时，还要算线程数和可用内存。</p>
+<p>先问这个比例量的是哪个线程、用量和上限怎么算，再确认报错是不是 StackOverflowError。看异常栈里有没有反复出现的调用，递归停不下来就修终止条件，合法输入太深就考虑改成迭代。确实需要增大线程栈时，还要算线程数和可用内存。实际线程栈大小可查 JVM 的 -Xss 配置；盲目调大不能修复无限递归，GC 也不能减少合法调用深度。</p>
 
 <details data-knowledge-key="garbage-collection">
 <summary>（16）详细讲讲垃圾回收机制。</summary>
 </details>
-<p>追踪式 GC 从根集合沿引用找存活对象，只靠彼此引用、从根已经找不到的两个对象，也可以被回收。清扫会留下空洞，整理或复制能把存活对象放得更紧凑，但要付出搬移或额外空间的成本。具体怎样分代、哪些阶段需要暂停，还要看 JVM 和收集器。</p>
+<p>追踪式 GC 从根集合沿引用找存活对象，只靠彼此引用、从根已经找不到的两个对象，也可以被回收。清扫会留下空洞，整理或复制能把存活对象放得更紧凑，但要付出搬移或额外空间的成本。具体怎样分代、哪些阶段需要暂停，还要看 JVM 和收集器。并行和并发 GC 描述不同的工作安排，并发收集仍可能有暂停；选收集器要权衡吞吐、停顿和内存。</p>
 
 <details data-binding-status="pending_semantic_verification">
 <summary>（17）算法题“合并链表”（条件未记录）。</summary>

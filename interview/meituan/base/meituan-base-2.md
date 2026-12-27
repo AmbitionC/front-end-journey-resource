@@ -227,7 +227,7 @@
 <details data-knowledge-key="java-collections">
 <summary>（38）自定义对象本身怎么实现排序？</summary>
 </details>
-<p>有公认的自然顺序时，可以实现 Comparable，在 compareTo 里返回负数、零或正数表示先后。比较整数用 Integer.compare，直接相减可能溢出。规则要传递，按不同业务切换顺序时用外部 Comparator 更方便。</p>
+<p>有公认的自然顺序时，可以实现 Comparable，在 compareTo 里返回负数、零或正数表示先后。比较整数用 Integer.compare，直接相减可能溢出。规则要传递，按不同业务切换顺序时用外部 Comparator 更方便。比较期间不要修改参与比较的字段；List.sort 的稳定性是比较结果为零的元素保留原相对次序。</p>
 
 <details data-knowledge-key="java-functional-interfaces">
 <summary>（39）Lambda 表达式背后的接口是什么？</summary>
@@ -252,7 +252,7 @@
 <details data-knowledge-key="os-thread-sync">
 <summary>（43）加锁之后，锁标记放在哪儿？</summary>
 </details>
-<p>要看虚拟机和锁模式。比如 OpenJDK 25 GA 的 HotSpot 轻量级快锁用对象头里的锁位表示状态。锁膨胀后还有 ObjectMonitor 参与管理，不能只看对象头就确定谁持有锁。</p>
+<p>要看虚拟机和锁模式。比如 OpenJDK 25 GA 的 HotSpot 轻量级快锁用对象头里的锁位表示状态。锁膨胀后还有 ObjectMonitor 参与管理，不能只看对象头就确定谁持有锁。对象头和监视器的关联方式还会受具体锁模式、monitor-table 配置影响，JLS 只规定监视器语义，不规定物理布局。</p>
 
 <details data-knowledge-key="os-thread-sync">
 <summary>（44）怎么保证互斥？</summary>
@@ -272,17 +272,17 @@
 <details data-knowledge-key="java-thread-pool">
 <summary>（47）Java 线程池里用 execute 和 submit 提交任务有什么区别？</summary>
 </details>
-<p>execute 接收 Runnable，不返回结果。submit 也能接收 Callable，会返回 Future。以 ThreadPoolExecutor 为例，默认 submit 把任务异常保存在 Future 里，用 get 就能发现。两者都可能被拒绝。</p>
+<p>execute 接收 Runnable，不返回结果。submit 也能接收 Callable，会返回 Future。以 ThreadPoolExecutor 为例，默认 submit 把任务异常保存在 Future 里，用 get 就能发现。两者都可能被拒绝。JDK21 的默认 submit 路径会把任务包装成 FutureTask 再调用 execute，任务异常由 Future.get 以 ExecutionException 报告；直接 execute 的未捕获异常可由 afterExecute 或线程异常处理器观察。</p>
 
 <details data-knowledge-key="java-runtime-memory">
 <summary>（48）从你了解的层次讲讲 volatile 的实现原理。</summary>
 </details>
-<p>对同一 volatile 变量的写和后续读建立了同步关系。比如只有一个写者，先写数据，再把标志从假改为真，此后不再修改。读者看到这个 volatile 标志为真，就能看到此前写的数据。但自增分好几步，还需要额外保证原子性。</p>
+<p>对同一 volatile 变量的写和后续读建立了同步关系。比如只有一个写者，先写数据，再把标志从假改为真，此后不再修改。读者看到这个 volatile 标志为真，就能看到此前写的数据。但自增分好几步，还需要额外保证原子性。JMM 把这种同步关系与程序顺序结合成 happens-before，保证相应可见性及有序性，不是把全部内存变量都刷新一遍。</p>
 
 <details data-knowledge-key="java-runtime-memory">
 <summary>（49）volatile 的这些功能，JVM 和操作系统分别怎么支持？</summary>
 </details>
-<p>JVM 要限制会破坏读写顺序的优化，再按目标处理器的内存顺序选择指令和必要的屏障。操作系统提供线程调度和地址空间，普通的 volatile 访问不需要每次进内核，也不能靠线程切换保证可见性。</p>
+<p>JVM 要限制会破坏读写顺序的优化，再按目标处理器的内存顺序选择指令和必要的屏障。操作系统提供线程调度和地址空间，普通的 volatile 访问不需要每次进内核，也不能靠线程切换保证可见性。具体机器指令依 JDK 后端及 CPU 而异，例如 x86 与 AArch64 的内存顺序和所需屏障并不相同，不能用一种固定指令解释所有实现。</p>
 
 <details data-knowledge-key="strategy-template-method">
 <summary>（50）策略模式和模板方法模式有什么区别？</summary>
@@ -342,7 +342,7 @@
 <details data-knowledge-key="tcp-udp">
 <summary>（60）怎么用 UDP 实现 TCP 那样的可靠传输？</summary>
 </details>
-<p>如果要有序字节流，我会给数据标偏移量，接收端去重、按序拼接并确认已经收到的范围。发送端根据确认和计时器判断丢失，重传缺口并退避，还要按接收窗口和网络拥塞情况限制发送速度。工程里可以用 QUIC 的可靠流，网络长期中断时仍要报告失败。</p>
+<p>如果要有序字节流，我会给数据标偏移量，接收端去重、按序拼接并确认已经收到的范围。发送端根据确认和计时器判断丢失，重传缺口并退避，还要按接收窗口和网络拥塞情况限制发送速度。工程里可以用 QUIC 的可靠流，网络长期中断时仍要报告失败。还要确定连接身份、关闭语义和 MTU，避免数据报分片等因素破坏可靠传输设计。</p>
 
 ## MySQL 与 Redis
 
@@ -364,7 +364,7 @@
 <details data-knowledge-key="redis-cache">
 <summary>（64）了解 Redis 的内存淘汰策略吗？</summary>
 </details>
-<p>触发淘汰时，allkeys 在所有键里挑，volatile 只选设了过期时间的键。两类都有近似 LRU、LFU 和随机策略，volatile-ttl 优先淘汰快过期的键。noeviction 不淘汰，内存不足时相应写入会失败。</p>
+<p>触发淘汰时，allkeys 在所有键里挑，volatile 只选设了过期时间的键。两类都有近似 LRU、LFU 和随机策略，volatile-ttl 优先淘汰快过期的键。noeviction 不淘汰，内存不足时相应写入会失败。volatile 策略没有带 TTL 的候选键时，相应写入可能表现得像 noeviction；TTL 过期删除与容量压力下的淘汰是两套机制。</p>
 
 <details data-knowledge-key="redis-cache">
 <summary>（65）LRU 和 LFU 各有什么不足？</summary>
