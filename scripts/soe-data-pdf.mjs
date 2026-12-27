@@ -4,7 +4,10 @@
 import { sha256 } from './content-review.mjs';
 import { splitQuestionAnswers } from './pdf-questions.mjs';
 
-const ARTICLE_SHA = '83bc8105c9aa232e0abd05605aa995d98897ccfdeec0b635a114be05accacbb0';
+const ARTICLE_SHAS = new Set([
+  '83bc8105c9aa232e0abd05605aa995d98897ccfdeec0b635a114be05accacbb0',
+  'e9583a65081c18a42066ee9035b0c9afca083e95177a3f42ccae85365b53afc2',
+]);
 const IMG = 'https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/soe-data-structures-mcq-huffman-v1.png';
 const HUFFMAN = '80f758b5261788d90d07e540d94f4c1653ed96173556fcdf5e04ae06e8e2c42a';
 const RECURRENCE = '4803142a1420fa9602ef6b0e3a5993bbd4f04d838ddaa678d47aae9923d45c06';
@@ -27,7 +30,7 @@ function exactRange(markdown, start, end, digest) {
 }
 
 export function splitReviewedSoeData(markdown, hint) {
-  if (sha256(markdown) !== ARTICLE_SHA || markdown.split(IMG).length !== 2) fail();
+  if (!ARTICLE_SHAS.has(sha256(markdown)) || markdown.split(IMG).length !== 2) fail();
   const huffman = exactRange(markdown, '下面使用权重', '\n\n交换任一内部结点', HUFFMAN);
   const recurrence = exactRange(markdown, '| 编号 | 递推式 | 手算依据 | 紧确渐近阶 |', '\n\n分治不意味着', RECURRENCE);
   const rows = recurrence.split('\n');
