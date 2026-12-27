@@ -1,43 +1,78 @@
-### 百度北京后端秋招一面：Agent 安全、检索与存储
+## 面试记录与题序
 
-以下内容依据候选人自述整理，未经独立证实。原帖记录百度北京后端开发秋招一面约 43 分钟，面试日期写作 8.10，未注明年份；内容从 Agent 项目和检索延伸到 Redis 与 MySQL 索引。
+据记录者自述，这场百度北京后端开发秋招一面在 8 月 10 日，约 43 分钟，年份未注明。前 9 题按原来的 7 个编号整理，最后两题是候选人的反问。短答是编辑整理的练习思路。
 
-问题依原帖整理；下方短答为教学补充，不代表候选人的实际回答或项目成果。
+## 实习、Agent 项目与检索
 
-开场提到了介绍实习与 Agent 项目，原帖未给出具体方案。
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）介绍一下你的实习经历。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会按自己负责的任务来讲，先说接手时有什么问题，再挑一次具体改动，说明我做了哪一步、怎么检查结果。涉及别的同事时，把我的工作跟团队已有的成果分开。</p>
 
-<details data-knowledge-key="agent-security-threat-model"><summary>（1）Agent 项目的安全怎样做？</summary></details>
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）讲讲你的 Agent 项目。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以拿一条真实请求来讲。用户想完成什么，模型在哪一步做决定，需要调用什么工具，最后怎么知道任务成功了。再选一次失败说明自己改了哪一段，别只报框架名。</p>
 
-先识别资产、外部内容和工具权限形成的信任边界；模型只提出调用，服务端在执行前校验身份、资源范围、参数与副作用。再结合隔离、审计与对抗测试控制注入、越权和泄露，不能承诺单靠 Prompt 消除攻击。
+<details data-knowledge-key="agent-security-threat-model">
+<summary>（3）Agent 项目的安全是怎么做的？</summary>
+</details>
+<p>我会先列出它能读哪些数据、能对外执行哪些动作。比如外部文档里出现要求导出数据的文字，也只能当成文档内容。调用工具前，服务端要按当前用户、租户、资源和操作重新检查权限，敏感动作再加确认，并保留脱敏的审计记录。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（2）BM25 是怎样做关键词检索排序的？</summary><p>关联知识点待核实。</p></details>
+延伸阅读：[Agent 安全威胁建模](../../../knowledge/llm/production/agent-security-threat-model.md)、[最小权限与工具确认](../../../knowledge/llm/production/agent-permission-model.md)。
 
-BM25 结合词频、词项在语料中的稀有程度和文档长度计算相关性；词频收益会饱和，长度归一化用于减轻长文档的天然优势。具体分词、参数与统计口径取决于实现，分数不是事实正确概率；知识关联仍待语义核验。
+<details data-knowledge-key="rag-hybrid-search">
+<summary>（4）BM25 怎么做检索排序？</summary>
+</details>
+<p>先用倒排索引找出包含查询词的候选文档，再把各个查询词的贡献加起来。通常越少见的词区分度越高，同一个词在文档里反复出现，新增的分数会越来越小。还要按文档长度做校正，避免长文只靠重复次数占优。</p>
 
-<details data-knowledge-key="rag-hybrid-search"><summary>（3）为什么要做混合检索？</summary></details>
+<details data-knowledge-key="rag-hybrid-search">
+<summary>（5）为什么要做混合检索？</summary>
+</details>
+<p>比如搜一条报错，关键词能准确抓住错误码，向量检索能补回措辞不同的故障说明。两路漏掉的内容有差异，合起来才可能更全。我会在同一批查询、同一权限范围和返回条数下比较命中率和延迟，看收益值不值得。</p>
 
-词法检索便于保留错误码、型号等精确词项，向量检索可补充同义改写和语义近似，两路错误有互补时能改善候选覆盖。是否有收益仍需在相同查询集上对比质量、延迟和成本；融合、重排和评测可以教学展开，但不是原帖记录的额外追问。
+延伸阅读：[混合检索与 RRF 融合](../../../knowledge/llm/rag/rag-hybrid-search.md)。
 
-<details data-knowledge-key="redis-distributed-lock"><summary>（4）单机节点为什么还可能使用 Redis 锁？</summary></details>
+## Redis 与 MySQL
 
-单机不等于单进程：多个 Worker 仍可能竞争同一任务或外部资源。先比较进程内锁、本机进程间协调、数据库约束与 Redis 租约的部署和故障边界；需要共享协调才评估 Redis，不能把跨进程等同于必须用 Redis。
+<details data-knowledge-key="redis-distributed-lock">
+<summary>（6）为什么单机节点还要用 Redis 锁？</summary>
+</details>
+<p>同一台机器上也可能跑几个独立进程，各自的内存锁管不到别人。它们要互斥地改同一资源时，可以用共享的 Redis 租约协调。若数据库唯一约束已经能解决重复写，就未必需要额外加锁，租约过期后的旧写入还得靠资源端拦住。</p>
 
-<details data-knowledge-key="redis-data-structure"><summary>（5）Redis ZSet 的结构是什么？</summary></details>
+延伸阅读：[分布式锁与租约](../../../knowledge/backend/database/redis-distributed-lock.md)。
 
-ZSet 的 member 唯一，按 score 排序；相同 score 再按 member 的字典序排列。以 Redis 8.4 为例，小集合可用 listpack，超过相应编码条件后以字典查 member 对应分数、以跳表维护顺序；具体编码受版本、数据和配置影响，不能笼统说始终只有跳表。
+<details data-knowledge-key="redis-data-structure">
+<summary>（7）Redis 的 ZSet 是什么结构？</summary>
+</details>
+<p>成员唯一，按分数排序，同分时再按成员的字节顺序排。以 Redis 8.4 为例，满足紧凑编码条件的小集合可以用 listpack。非紧凑编码用字典按成员查分数，用跳表维护顺序，改分后要保证两个视图一致。</p>
 
-<details data-knowledge-key="redis-data-structure"><summary>（6）承接 ZSet：怎样解释 Redis 没有采用 B+ 树这一选择？</summary></details>
+延伸阅读：[Redis 数据结构](../../../knowledge/backend/database/redis-data-structure.md)。
 
-这里结合前题限定为 ZSet，比较的是相关有序编码：跳表与字典分别支持分数顺序和 member 查分，页式多路 B+ 树有另一组布局与维护取舍。可从内存访问、范围遍历和实现复杂度解释，不应宣称跳表在所有负载更快，也不能把工程推理当作已核实的官方历史决策。
+<details data-knowledge-key="redis-data-structure">
+<summary>（8）为什么 Redis 不用 B+ 树？</summary>
+</details>
+<p>接着上一题，我会先确认指的是 ZSet。要在内存里按分数找一段成员，跳表可以先定位起点，再沿底层顺着读，插入时调整相关层的连接。B+ 树也能做范围查询，但按页组织、分裂和合并的维护方式不同，具体快慢得看数据和负载。</p>
 
-<details data-knowledge-key="mysql-index"><summary>（7）MySQL 为什么不用跳表？</summary></details>
+<details data-knowledge-key="mysql-index">
+<summary>（9）为什么 MySQL 不用跳表？</summary>
+</details>
+<p>以 InnoDB 常见的有序索引为例，数据库按页读写。B+ 树一个内部页能指向很多子页，层数少，范围查询还能沿相邻叶页扫描。普通跳表沿指针走时，节点可能分散在许多页上，所以要比较读了多少页，不能只比查找复杂度。</p>
 
-以下以常见 InnoDB 普通有序索引为例；原帖未注明存储引擎。InnoDB 按页管理索引，高扇出的树降低层数，叶子有序便于范围扫描。比较跳表时应同时讨论页局部性、访问和维护成本；这是一组工程取舍，不能仅凭平均复杂度断言优劣，也不能把结论扩展到所有 MySQL 索引。
+延伸阅读：[数据库索引原理与查询优化](../../../knowledge/backend/database/mysql-index.md)。
 
-背景记录：反问涉及业务性质、增量业务与部门 AI 应用；原帖没有记录对方回答。
+## 候选人反问
 
-#### 延伸阅读
+<details data-binding-status="pending_semantic_verification">
+<summary>（10）部门主要做什么业务？是增量业务吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会请面试官结合一个近期需求，讲讲团队服务谁、负责哪个环节，再了解新增业务和既有系统迭代各占多大比重。这样能判断入职后主要面对哪一类任务。</p>
 
-[Agent 安全威胁建模](../../../knowledge/llm/production/agent-security-threat-model.md)、[混合检索与 RRF 融合](../../../knowledge/llm/rag/rag-hybrid-search.md)、[分布式锁与租约](../../../knowledge/backend/database/redis-distributed-lock.md)、[Redis 数据结构](../../../knowledge/backend/database/redis-data-structure.md)、[数据库索引原理与查询优化](../../../knowledge/backend/database/mysql-index.md)。
-
-[最小权限与工具确认](../../../knowledge/llm/production/agent-permission-model.md)。
+<details data-binding-status="pending_semantic_verification">
+<summary>（11）部门的 AI 覆盖率怎么样？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会先对齐覆盖率的口径，是看多少同事在用 AI 工具，还是看多少业务流程接入了 AI。再请对方举一个已经在用的场景，了解做到了哪一步。记录里没有部门给出的数字。</p>

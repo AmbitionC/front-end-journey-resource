@@ -1,95 +1,242 @@
-作者自述参加百度搜索框架部门的 Agent 智能体研发日常实习面试。一面为 1 月 6 日、约 40 分钟，二面为 1 月 16 日、约 1 小时；原文没有注明面试年份，两轮按同一流程合并记录。
+## 面试记录与题序
 
-面试经历为个人自述，未获企业独立确认。本页依据已采集到的文字整理，未核验作者身份或实时页面展开状态。以下短答为编辑教学思路，不代表当事人的现场回答、项目实现或实验结果；缺失题干、歧义术语和产品规则分别保留待补。
+百度搜索框架部门，Agent 智能体研发日常实习。记录者说，12 月 30 日投递，1 月 6 日一面约 40 分钟，1 月 16 日二面约 1 小时，没写年份。两轮按原顺序连续编号，题后的短答是编辑整理的练习思路。面试过程和交流内容来自个人回忆。
 
-## 一面：算法、上下文与后端基础
+## 一面 · 两道算法题和 Agent 项目
 
-<details data-binding-status="pending_semantic_verification"><summary>（1）二叉树的右视图怎样做？（题干与约束待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文只有题名，没有输入表示、规模、空树与输出要求。先补齐完整题干和 ACM 输入输出协议，再讨论算法与复杂度；本页不复原常见平台版本，也不把主观完成描述当作测试通过证据。</p>
+两题都要求按 ACM 格式读写，自己准备测试样例。记录只留下题名，具体输入输出和规模待补。
 
-<details data-binding-status="pending_semantic_verification"><summary>（2）最长递增子序列怎样做？（题干与约束待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文没有说明输入规模、是否严格递增、返回长度还是序列，以及重复值规则。待完整条件确认后再比较动态规划或其他候选方案；这里只保留题名，不补造原题用例与验收结果。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）二叉树的右视图怎么求？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>如果题意是从上到下列出每层最右边的节点，我会用队列逐层遍历。每层开始记下队列长度，孩子按左、右的顺序入队，只记录这一层最后出队的节点。空树就没有可见节点。每个节点只看一次，队列空间跟最大层宽同阶。</p>
 
-<details data-knowledge-key="multi-agent"><summary>（3）Multi-Agent 怎么做？</summary></details>
-<p>先解释为什么任务需要独立执行者，再说明职责、输入输出、各自上下文和结果归并规则，并与单 Agent 或固定流程比较。共享事实应有明确所有者，返回结果需带任务、版本与证据，不能把角色增加当作效果提升；原文未披露当事人项目的具体实现。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）最长递增子序列怎么求？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先确认要长度还是序列，重复值算不算递增。求严格递增的长度时，给每种长度记下最小的结尾值，二分找第一个大于等于当前数的位置替换，找不到就追加。最后表长就是答案，时间 O(n log n)。要还原序列还得记下每个元素接在谁后面。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（4）“共享上下文哈希冲突”怎么解决？（含义待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文没有说明这里的哈希用于什么、冲突发生在哪个数据结构或操作，以及如何复现。先补充键和值、冲突样例与读写路径，再判断问题；不能把它自动解释为一致性哈希、并发覆盖或摘要冲突。</p>
+<details data-knowledge-key="multi-agent">
+<summary>（3）多 Agent 是怎么做的？</summary>
+</details>
+<p>可以让主 Agent 拆出能独立推进的子任务，把目标、数据范围和权限交代清楚。每个子 Agent 在自己的上下文里处理，只把结论和证据交回来。主 Agent 再核对口径，碰上矛盾就回查原始材料。</p>
 
-<details data-knowledge-key="prompt-context-compression"><summary>（5）上下文压缩有哪些策略？</summary></details>
-<p>先按任务保护目标、约束、关键事实、来源和未完成动作，再选择裁剪、抽取或摘要，并为输入与输出安排预算。保留原始记录的回读路径，检查否定、数字和关系是否失真，再比较继续任务的质量与总成本；原文没有披露具体压缩实现。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）共享上下文里的“哈希冲突”怎么解决？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先请对方举两个冲突的键，说明哈希用在哪一步。如果是不同键落到同一个桶，查找时要比较完整的键。如果是两个写入者改了同一个键，就要查版本和写入顺序，处理办法不同。</p>
 
-<details data-knowledge-key="agent-memory-architecture"><summary>（6）上下文怎样存储？</summary></details>
-<p>先区分当前模型输入、可恢复的运行状态、跨会话事实与原始证据，再按用途选择存储及加载方式。持久化后仍需版本、来源、权限、冲突和删除规则，存下来的内容不等于本轮已经加载；原项目的存储组件与数据结构未披露。</p>
+<details data-knowledge-key="prompt-context-compression">
+<summary>（5）上下文压缩有哪些策略？</summary>
+</details>
+<p>重复的工具日志可以先去掉，金额、日期和否定条件这类容易改错的内容尽量留原话，较早的讨论可以整理成带出处的摘要。给下一轮留足输出空间，再检查模型还能不能说清任务目标和没做完的事。</p>
 
-<details data-knowledge-key="redis-cache"><summary>（7）Cache-Aside 策略怎样组织读写？</summary></details>
-<p>以数据库为权威来源：读时先查缓存，未命中再回源并按规则回填；写入提交后使缓存失效。继续说明失效失败、旧读晚回填及过期兜底等窗口，关键业务条件仍在权威存储中校验，不能把一次删除说成强一致。</p>
+<details data-knowledge-key="agent-memory-architecture">
+<summary>（6）上下文怎么存储？</summary>
+</details>
+<p>当前一轮只装需要的消息，原始对话和工具结果按会话留存，任务进度单独做检查点。需要跨会话使用的偏好再按用户和用途保存。下一次读取时先查授权和版本，避免把已撤回的内容带回来。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（8）Redisson 的作用是什么？（项目用途待补）</summary><p>关联知识点待核实。</p></details>
-<p>先补充项目所用版本、实际调用的组件、要解决的问题和约束，再解释它承担的作用。原文只给出名称，不能据此断言使用了分布式锁、看门狗或某种缓存方案；待真实调用证据补齐后再关联具体知识。</p>
+## 一面 · 黑马点评项目与 MySQL
 
-<details data-knowledge-key="async-job-queue"><summary>（9）为什么选择 RocketMQ？</summary></details>
-<p>先给出需要异步解耦、缓冲或消息投递的真实需求，再比较可靠性、顺序粒度、延时、重复处理与运维成本。所需消息合同要与实际版本和配置对应，业务完成仍靠状态与幂等验证；原帖没有披露当事人的选型依据、容量和配置。</p>
+<details data-knowledge-key="redis-cache">
+<summary>（7）Cache Aside 的读写策略是什么？</summary>
+</details>
+<p>读的时候先查缓存，没命中再读库、回填。写的时候先提交数据库，再让旧缓存失效。要留意一种时序，慢查询先读出了旧值，等写请求删完缓存才把旧值填回去，所以关键判断还得查权威数据。</p>
 
-<details data-knowledge-key="redis-cache"><summary>（10）多级缓存怎么做？</summary></details>
-<p>先定义各层保存什么、谁是权威来源和允许的陈旧窗口，再说明读取、失效传播与回填顺序。本地缓存和共享缓存各有生命周期，要处理通知中断、晚回填和热点失效；原项目层数、组件和参数仍未披露。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（8）Redisson 有什么作用？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>它让 Java 程序能通过对象和并发工具的接口使用 Redis。比如确实用到了分布式锁，就说清哪段操作需要互斥、锁过期后旧请求还能不能写。具体用了哪个组件，要回到项目里的调用点看。</p>
 
-<details data-knowledge-key="mysql-index"><summary>（11）怎样理解 MySQL 的联合索引？</summary></details>
-<p>从真实查询的过滤、排序与输出字段出发解释复合键的有序组织，再讨论最左前缀、范围、覆盖与回表成本。用对应版本的执行计划和实际工作量验证选择，不能机械断言范围后的列全部无用，或缺前导列就绝对不使用索引。</p>
+<details data-knowledge-key="async-job-queue">
+<summary>（9）为什么用 RocketMQ？</summary>
+</details>
+<p>我会从业务能不能异步处理讲起。比如下游一时处理不过来，可以先把消息可靠接住，再按消费能力处理。选 RocketMQ 还要说清有没有顺序或延时投递的要求、团队能否维护，以及重复投递时消费端怎么去重。</p>
 
-## 二面：项目实现与效果验证
+<details data-knowledge-key="redis-cache">
+<summary>（10）多级缓存怎么做？</summary>
+</details>
+<p>比如先查进程内缓存，再查 Redis，都没命中才读库并逐层回填。改库后让共享缓存失效，再通知各实例清理本地副本。通知断开时要清理可能过期的本地条目。给正在回填的请求做个标记，收到失效通知就撤掉，标记失效的旧结果不能再写回来。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（12）项目中的 Multi-Agent 怎么实现，为什么直接采用 Claude Agent SDK？（实现与选型依据待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文没有给出 SDK 版本、实际能力调用、编排逻辑或替代方案对比。先补齐职责、数据流、权限、失败恢复及自己的代码边界，再说明 SDK 提供什么、项目仍需负责什么；本页不替作者编造选型结论。</p>
+<details data-knowledge-key="mysql-index">
+<summary>（11）怎么理解 MySQL 的联合索引？</summary>
+</details>
+<p>以按 a、b、c 排列的 InnoDB 联合索引为例，先按 a 排，a 相同再按 b 排，最后看 c。固定 a 和 b 后就能在这一段里按 c 找范围。只给 b 时，匹配项可能散在很多段，要看执行计划和实际扫描量。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（13）任务调度器怎样实现？（原项目调度合同待补）</summary><p>关联知识点待核实。</p></details>
-<p>先补充调度的是模型回合、依赖任务、定时任务还是后台 Job，以及并发、优先级和恢复要求。没有这些条件，不能直接指定 DAG、队列、线程池或某个框架；原文未披露实现，保留待补。</p>
+## 一面 · 候选人反问
 
-<details data-binding-status="pending_semantic_verification"><summary>（14）项目里的 MCP 是怎么做的？（接入实现待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文未披露协议版本、客户端与服务端角色、传输、工具清单或实际调用。复盘应提供真实接口与回执，分别说明参数、授权、错误和结果校验；本页不据一个协议名补造项目架构。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）这个岗位平时做什么工作？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>按记录里的答复，团队做搜索框架，工作方向可能和 Perplexity 一类产品相近。这里说的是大致方向，具体负责检索、生成还是系统工程，还得结合团队实际分工确认。</p>
 
-<details data-knowledge-key="prompt-context-compression"><summary>（15）二面继续追问：上下文怎样压缩？</summary></details>
-<p>可沿保护信息、分配预算、选择裁剪或摘要、保存来源、验证继续任务这条顺序回答，并解释压缩失败如何回源。压缩率、单轮 token 变少都不能单独证明总体收益，还要计入摘要与重试成本；原文没有给出二面的具体方案和参数。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）我还有什么需要提升的地方？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>记录里，一面面试官给了肯定的反馈，没点出具体短板。想拿到更有用的建议，可以请对方挑刚才的一道题，说说哪一步还值得讲深一点。</p>
 
-<details data-knowledge-key="agent-debugging"><summary>（16）Agent 出现 Bug 时，只有重试这一种办法吗？</summary></details>
-<p>先定义失败现象，保存输入、版本、状态和轨迹，再在隔离环境复现并定位最早偏差。代码或决策缺陷要修复并回归，只有安全且暂时的故障才考虑有界重试；涉及未知副作用时先查状态，原文没有披露当事人的恢复实现。</p>
+## 二面 · 第一个项目
 
-<details data-knowledge-key="agent-coding"><summary>（17）给 Agent 一个代码重构任务，应怎样组织完成与验收？</summary></details>
-<p>先澄清重构目标、允许改动范围和必须保持的行为，固定仓库状态并读取相关代码与测试，再形成小范围补丁。按风险运行静态检查与受影响测试，审查 diff 和剩余限制；这是教学流程，原文没有提供具体重构输入、代码或执行结果。</p>
+1 月 15 日电话约二面时，对方还问了为什么没再关注这个岗位。记录者提到，自己在官网看不到那次投递。下面是 1 月 16 日的项目问题。
 
-<details data-knowledge-key="llm-lora-peft"><summary>（18）LoRA 的原理是什么？</summary></details>
-<p>在经典 LoRA 中冻结基座权重，用两个较小矩阵表示可训练的低秩权重增量，并把该增量与原层输出组合。低秩针对增量，参数节省不等于固定比例的显存节省或任务准确率提升；实际效果需要独立评测。</p>
+<details data-knowledge-key="multi-agent">
+<summary>（14）这个项目里的多 Agent 是怎么实现的？</summary>
+</details>
+<p>我会选一个实际任务，讲清谁决定拆分、每个执行者能读哪些信息、结果交给谁。两个分支都要改同一份状态时，可以先让它们分别交回建议，再由负责写入的一方核对版本后合并，避免互相覆盖。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（19）所谓“准确率上升 20%”是怎么测出来的？（测量证据待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文没有数据集、基线、样本分母、指标定义或可复查结果，作者还承认不了解测量过程，因此这个数字不能作为实测收益。待补充独立保留集、同条件基线与完整记录后，才能判断“20%”指相对变化还是百分点；仅记得 ROUGE、BLEU 名称无法补齐证据。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（15）为什么直接用 Claude Agent SDK？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会拿项目里实际调用的一段流程来比。比如需要反复调工具、读回结果再决定下一步，就看所用版本的 SDK 能替我们维护哪些步骤，哪些权限检查和失败恢复还得自己写。再和自己实现的维护成本、迁移难度一起比较。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（20）Mem0 的架构怎样说明？（版本与项目证据待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文没有所用版本、部署和组件资料，作者也承认不清楚架构。先核对对应版本的官方设计与实际代码，再解释写入、检索、更新和图关系如何组合；不能把关于付费版或图记忆的模糊回忆当成当前产品事实。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（16）任务调度器怎么实现？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先问清调度的是定时任务，还是有依赖关系的步骤。若是后者，我会记录每一步还缺哪些前置结果，就绪后才入队，按并发上限分派。执行者失联后，先确认步骤有没有产生外部影响，再决定能不能重新派发。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（21）“长期上下文”在什么条件下触发？（机制含义待补）</summary><p>关联知识点待核实。</p></details>
-<p>先确认“触发”指长窗口调用、历史回读、压缩，还是长期记忆的读写，并补充业务条件和观测证据。原文没有说明机制，不能据此指定阈值、自动摘要或语义检索，也不能声称原项目已经实现。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（17）项目里是怎么做 MCP 的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>如果是接入一个工具服务，我会从客户端和服务端各自负责什么讲起。双方初始化并协商能力，客户端获取工具清单，按声明的参数发起调用。服务端还得校验调用者对目标资源的权限，客户端要区分调用失败和工具返回的业务错误。</p>
 
-<details data-knowledge-key="agent-eval-framework"><summary>（22）Agent 的评估体系中，Function Calling 应评调用时机还是调用结果？</summary></details>
-<p>两者分别评：轨迹层检查是否需要调用、工具与参数是否合适、是否满足顺序和权限约束，结果层检查真实环境状态与任务是否完成。固定任务、版本、环境和评分规则，允许有效的替代调用路径，并同时报告失败切片、延迟与成本；格式正确或工具返回成功都不能替代任务验收。</p>
+<details data-knowledge-key="prompt-context-compression">
+<summary>（18）这个项目怎么做上下文压缩？</summary>
+</details>
+<p>我会先给指令、工具定义和回答留出预算。把旧消息压成有来源的摘要，保留近期对话和成对的工具请求、结果。替换前对照原文检查用户改过的要求和没完成的操作，再拿同一个后续任务比较压缩前后的表现与总耗时。</p>
 
-<details data-knowledge-key="rag-pipeline"><summary>（23）RAG 怎样通过查询改写、多路召回与重排优化？</summary></details>
-<p>先用失败样本判断问题发生在查询表达、召回还是排序，再选择必要的改写、扩展或多路检索，并去重、融合和重排。改写必须保留实体与约束，重排不能找回完全漏召回的证据；用固定问题集分别评召回、排序、答案支持、延迟和成本，不能只堆步骤。</p>
+<details data-knowledge-key="agent-debugging">
+<summary>（19）出现 Bug 怎么办？只有重试这一种办法吗？</summary>
+</details>
+<p>先保存出错的输入、版本和调用记录，在隔离环境找出第一步偏离预期的地方。逻辑错了就修代码、补回归用例。临时故障才考虑有限次重试，写请求超时了要先查是否已经生效。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（24）“RAG 怎么分”具体指什么？（关键词待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文没有说明“分”的对象，只提到思路和语义相似度。先补充完整问法，再区分是否涉及分块、分类、路由或其他处理；不能替原文补成 Chunking 题，更不能增加块长、重叠和边界条件。</p>
+<details data-knowledge-key="agent-coding">
+<summary>（20）给你的 Agent 一个代码重构任务，它会怎么完成？</summary>
+</details>
+<p>先定清哪些行为必须保持不变，读调用方和已有测试，必要时先补能锁定当前行为的测试。让 Agent 小步改动，每步都看差异、跑相关检查。最后再核对边界输入和外部接口，说明还有哪些行为没验证。</p>
 
-<details data-knowledge-key="embedding-basics"><summary>（25）你知道哪些 Embedding 模型？</summary></details>
-<p>编辑示例可以举 Qwen3-Embedding-0.6B 与 OpenAI text-embedding-3-small，再说明语言、任务、输入约定、维度、部署和评测条件。查询与文档编码器需使用经验证兼容的组合，同维度不等于同一向量空间；这两个型号用于教学，原文只记得两个系列，未披露现场或项目的具体型号。</p>
+## 二面 · 第二个项目
 
-<details data-binding-status="pending_semantic_verification"><summary>（26）交流中提到的“Opus 4.5 五小时限制”是什么意思？（产品规则待核验）</summary><p>关联知识点待核实。</p></details>
-<p>原文只记录了一段未经核验的问答，没有账户套餐、规则页面或使用记录。额度窗口、重置方式和连续运行时长不是同一概念，具体含义需按对应产品、时间与账户规则核对；本页不把这段回忆写成厂商限制事实。</p>
+<details data-knowledge-key="llm-lora-peft">
+<summary>（21）LoRA 的原理是什么？</summary>
+</details>
+<p>经典 LoRA 冻结原来的权重，用两个较小矩阵的乘积表示要学的权重变化。输入经过这条低秩分支，结果按比例加到原层输出上。中间的秩取得较小时，需要训练的参数就少了，实际效果还得测。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（27）最长回文子串怎样做？（题干与约束待补）</summary><p>关联知识点待核实。</p></details>
-<p>原文仅有题名及屏幕共享、关闭代码补全的形式要求，没有输入范围、字符规则、并列答案与输出协议。先补齐完整题干再比较方案，并独立验证边界用例；不根据熟悉题名补造实现或成功测试记录。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（22）提到的“准确率上升 20%”是怎么测出来的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>得先拿到基线和新模型在同一份独立测试集上的逐条结果，明确什么算答对。举个算例，从 50% 到 60% 是提高 10 个百分点，相对提高 20%。ROUGE、BLEU 衡量的文本重合程度不能直接当作准确率，这里的 20% 缺少可复核的记录。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（23）Mem0 的架构是怎样的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会先核对用的是哪个版本和部署方式，再沿着一条记忆讲。写入时从消息里提取候选事实，和已有记忆比较，决定新增还是更新。读取时按用户范围和相关性检索，具体用了哪些存储、有没有图记忆，要看那套实现。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（24）“长期上下文”什么时候触发？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会先确认说的是把以前的记忆读回来，还是对太长的对话做压缩。如果是前者，要看当前任务是否需要历史信息、有没有读取权限。如果是后者，就估算下一次调用能否放下输入和预留输出。</p>
+
+<details data-knowledge-key="agent-eval-framework">
+<summary>（25）Agent 的评估体系怎么设计？</summary>
+</details>
+<p>先为每类任务定好初始状态、成功条件和禁止动作。跑完后检查环境里到底发生了什么，再看过程有没有违反约束。比较版本时用同一套用例和预算，分场景看成功率、耗时、成本和反复出错的地方。</p>
+
+<details data-knowledge-key="agent-eval-framework">
+<summary>（26）Function Calling 的调用准确性怎么评？看调用时机还是看调用结果？</summary>
+</details>
+<p>我会把轨迹和结果分开评。先用该调用和不该调用的样本查漏调、误调和时机，再看工具选得对不对、参数是否有效。最后查环境里的结果，比如该建的记录有没有建好、有没有重复建。不同的调用路径只要满足约束，都可以算成功。</p>
+
+<details data-knowledge-key="rag-pipeline">
+<summary>（27）RAG 怎么优化？</summary>
+</details>
+<p>先拿答错的问题查证据丢在哪一步。候选里就没有时，试着保留实体和限制条件改写查询，或者合并关键词和向量两路召回。证据找到了却排得靠后，再试重排。用同一批问题逐步比较证据命中、答案质量和延迟。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（28）RAG 怎么分？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>这里得先问清分的对象。如果是分文档，可以先按标题和段落找边界，用语义变化辅助判断，再查一个完整答案会不会被切断。如果是分查询，重点就变成怎么选检索路径。记录没写清指的是哪一种。</p>
+
+<details data-knowledge-key="embedding-basics">
+<summary>（29）你知道哪些 Embedding 模型？</summary>
+</details>
+<p>比如 Qwen3-Embedding-0.6B 和 OpenAI 的 text-embedding-3-small。实际选的时候，我会用自己的查询和相关文档比较召回效果、延迟和成本。换模型前还要检查新查询和旧文档向量能不能配套，维度一样也未必能直接比较。</p>
+
+## 二面 · 日常工具与手写
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（30）平常使用哪些 AI 工具？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>记录者提到主要用 Claude Code，也用过 Gemini CLI、Codex CLI 和 Cursor，网页端主要用 Perplexity 和 Gemini。面试时可以挑一次真实使用来讲，比如让工具解释一段代码后，自己怎样对照调用点和测试结果核实。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（31）Claude Code 用的是什么模型？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>这次交流里，记录者说自己用的是 Opus 4.5。要说清某一次请求实际用了什么，我会核对当时的会话设置和可查的调用记录，工具名称本身没法确定模型。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（32）听说过 Opus 4.5 有“5 小时强制限制”这个说法吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先要分清说的是用量统计窗口、额度重置，还是一次任务能连续跑多久。即使额度按某个时段统计，也推不出单次运行到点就会停止。记录里没有对应的套餐和规则，具体限制还得核实。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（33）屏幕共享，用本地 IDE 写最长回文子串，不能用代码补全。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>如果按字符比较并返回一个最长的连续回文，我会分别从每个字符和每个相邻间隙向两边扩展，遇到不同字符或越界就停。只记最长区间，最后一次截取。最坏时间 O(n²)，空串和并列时怎么返回要先确认。</p>
+
+## 二面 · 手写时的沟通与实习安排
+
+手写时，候选人问能不能用记事本，对方表示用 VS Code 就可以。记录没有说明取消了禁用补全的要求。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（34）大二就出来实习，学校不用上课吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会对着课表说清哪些课必须到场，学校对校外实习有什么规定。还没确认的安排就先留出来，不能把有课的时间直接算作能到岗。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（35）可以实习多久？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>按确定的到岗日和最晚结束日算能连续实习的时间，再说明每周能来几天。考试周或下学期的安排还没定，就把能承诺的时间和可能延长的部分分开讲。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（36）你很想做 Agent 吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会先说明自己的意愿，再举一件确实愿意继续研究的事。比如对搜索里的 Agent 感兴趣，就可以讲自己为什么想研究系统什么时候该继续查资料、什么时候已经有足够证据给出答案。</p>
+
+## 二面 · 候选人反问
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（37）我还有什么地方需要提升？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>记录者得到的建议是补一补 AI 基础设施。作为练习，可以从一次模型请求入手，量一量排队、推理各花了多久，再比较不同并发下的延迟。</p>
+
+## 后续记录
+
+记录者说，过了约两周仍未收到回复，后来看到岗位已撤销。文中没有给出正式的录用或淘汰通知。
 
 ## 相关资料
 
-以下官方资料用于核对教学思路与编辑示例，不证明原项目曾采用这些实现。
+以下资料供查阅技术原理和练习示例，项目实际使用的版本与实现还需另行确认。
 
 - [Anthropic：Agent 架构与工作流取舍](https://www.anthropic.com/research/building-effective-agents)
 - [Anthropic：上下文压缩与信息保留](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
