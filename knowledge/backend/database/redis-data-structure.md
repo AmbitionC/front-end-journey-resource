@@ -1,11 +1,11 @@
+一次会话已用 10 个 token。两个请求又分别用了 2 个和 3 个，为什么最后只记了 13 个？先看图中 String 和 Hash 两行，分清操作的对象是整个值还是其中一个字段。再看会话例子中两个请求各自读到了什么。
+
 ![按顺序性、唯一性、典型命令和适合场景比较 Redis 六种类型：String 存单个值，INCR 和 GET 为 O(1)，适合计数和缓存值；Hash 字段唯一，HSET 和 HGET 为 O(1)，适合对象的多个字段；List 保持插入顺序且可重复，单元素 LPUSH 和 RPOP 为 O(1)，适合队列和最近 N 条；Set 无序且成员唯一，SADD 和 SISMEMBER 为 O(1)，适合去重和标签；Sorted Set 按 score 排序且成员唯一，单元素 ZADD 和 ZRANK 为 O(log N)，适合排行榜和优先级队列；Stream 按 ID 追加，用 XADD 和 XREADGROUP，适合消息日志和消费组](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/redis-data-types-order-uniqueness-anim.dark.png)
 *图：逐行读：顺序、唯一性和典型命令决定这种类型适合的访问模式；表中复杂度只对所列的单元素命令成立，批量和范围命令另算。*
 
 ---
 
-Redis 提供多种具有不同顺序性、唯一性和访问操作的数据类型。选型匹配访问模式时可以减少额外转换并简化逻辑，但延迟和内存仍取决于数据规模、编码、命令复杂度和部署方式。本文按命令语义比较这些类型。
-
-内部编码与配置示例以 Redis 8.4 分支为核验范围（2026-10-15）；默认值不等于部署配置，先用实际版本与 `OBJECT ENCODING` 核对。下列 TypeScript 片段为伪代码，未连接 Redis，也未在固定客户端版本下运行；不提供吞吐或可靠投递保证。
+内部编码与配置示例以 Redis 8.4 分支为核验范围（2026-10-15）；默认值不等于部署配置，先用实际版本与 `OBJECT ENCODING` 核对。下列 TypeScript 片段为伪代码，未连接 Redis，也未在固定客户端版本下运行；不提供吞吐或可靠投递保证。下文大写命令按 Redis 客户端交互语法读，`redis.conf` 段落是配置示例，都不能直接当作 Shell 脚本运行。
 
 ## Redis 6.0：线程化网络 I/O 不等于并行执行常规命令
 
@@ -27,16 +27,15 @@ Redis 提供多种具有不同顺序性、唯一性和访问操作的数据类�
 
 ## String（字符串）——最通用的瑞士军刀
 
-[Redis data types](https://redis.io/docs/latest/develop/data-types/) 按 string、hash、list、set、sorted set、stream 等类型定义顺序性、唯一性和访问模式；选型应从操作语义出发。
-
+[Redis data types](https://redis.io/docs/latest/develop/data-types/) 按 string、hash、list、set、sorted set、stream 等类型定义顺序性、唯一性和访问模式。选型从要做的操作出发，延迟和内存还取决于数据量、编码、命令成本和部署方式。
 
 ### 底层实现：SDS（Simple Dynamic String）
 
-Redis String 是对外的数据类型，不等于一种固定内部编码。可表示为整数的值可能采用整数编码；需要保存字节串时使用 SDS 等表示。SDS（简单动态字符串）保留长度与容量信息，下面仅示意其目的：
+Redis String 是对外的类型。可表示为整数的值可能采用整数编码，保存字节串时则可用 SDS（简单动态字符串）。SDS 能直接取长度，多数头部还单独记录分配容量。下面只示意这两个量的用途。
 
 ```c
 // 概念示意，不是 Redis 8.4 的真实内存布局。
-// 当前实现按长度范围选择 sdshdr5/8/16/32/64 等头部。
+// SDS 有 5/8/16/32/64 型。5 型直接从标志字节取长度，没有独立的容量字段。
 struct ConceptualString {
     size_t used;      // 已用字节
     size_t capacity;  // 可分配容量
@@ -45,8 +44,8 @@ struct ConceptualString {
 ```
 
 SDS 相比 C 字符串的优势：
-- `O(1)` 获取字符串长度（存了 `len`，不需遍历）
-- 预分配空间，追加操作不频繁 `malloc`
+- `O(1)` 获取字符串长度，直接读头部或标志位，不需遍历
+- 追加时可预留空间，减少后续重新分配的次数
 - 二进制安全（可存任意字节，包括 `\0`）
 
 Redis 8.4 示例配置中的 `proto-max-bulk-len` 默认限制协议中的单个 bulk string 为 512 MB，并可配置；这不是推荐业务值大小。业务上限应按操作成本、网络、内存和延迟预算确定，不存在通用的 1 MB 最佳界线。
@@ -65,7 +64,7 @@ GET user:1:profile
 ```bash
 INCR page:home:pv          # 本次自增是原子的；读取、判断再扣减仍不是同一个原子操作
 INCRBY order:2024:count 1  # 订单计数
-DECR stock:item:42         # 库存扣减
+DECR stock:item:42         # 单次减一，不检查库存是否充足。键不存在时结果为 -1
 ```
 
 **3. 分布式锁**
@@ -136,7 +135,7 @@ async function flushTokenBuffer(sessionId: string): Promise<string[]> {
 
 ```bash
 hash-max-listpack-entries 512   # Redis 8.4 示例默认值，可配置
-hash-max-listpack-value   64    # 单个字段的最大字节数
+hash-max-listpack-value   64    # 普通 Hash 的 field 名和值都要检查字节长度
 ```
 
 ### Hash vs. JSON String 对比
@@ -145,8 +144,8 @@ hash-max-listpack-value   64    # 单个字段的最大字节数
 |---|---|---|
 | 读取单个字段 | `HGET key field`，`O(1)` | `GET` 后客户端解析，传输整个对象 |
 | 更新单个字段 | `HSET key field value`，`O(1)` | 读-改-写全量覆盖，存在并发风险 |
-| 内存占用（小对象） | listpack 紧凑存储，更省内存 | 额外 JSON 语法开销（`{}`、`""`） |
-| 数值原子操作 | `HINCRBY` 直接原子递增 | 需要 Lua 脚本或事务 |
+| 内存占用（小对象） | 满足条件时可用 listpack，仍有条目和编码开销 | 有括号、引号等开销，整体占用要用相同数据实测 |
+| 数值原子操作 | `HINCRBY` 直接原子递增整数字段 | 更新 JSON 内的数字可用脚本，或 `WATCH` 后读值再有条件地提交事务 |
 | 适合场景 | 字段频繁独立读写的结构化对象 | 对象整体读写，结构复杂或嵌套深 |
 
 ### 实战：AI 会话（Session）管理
@@ -184,6 +183,10 @@ async function getSessionModel(sessionId: string): Promise<string | null> {
 }
 ```
 
+回到开头，把计数放在同一个 Hash 的 `tokenUsed` 字段里。两个请求都用 `HGET` 读到 10，各自算出 12 和 13，再依次 `HSET` 写回，最终只剩 13。保持字段不变，改用 `HINCRBY` 分别加 2 和 3。会话一直有效、每条命令都成功执行一次时，`10 → 12 → 15` 和 `10 → 13 → 15` 都得到 15。关键在于把读、加、写交给一条命令。若只存一个整数，用 String 的 `INCRBY` 也能做到。
+
+现在只改一个条件。第二次加 3 前，会话已经过期。[HINCRBY](https://redis.io/docs/latest/commands/hincrby/) 会新建 Hash，从 0 加到 3，原来的用户、模型和过期时间都没了。示例的 `HSET` 与 `EXPIRE` 也分两次发送，中途失败可能留下没有过期时间的新键。若业务禁止恢复过期会话，就要把会话存在性、版本检查和递增放在同一原子操作里，创建时也要一起处理有效期。
+
 ---
 
 ### 四个分项和一个总数，原子自增够不够
@@ -196,9 +199,7 @@ async function getSessionModel(sessionId: string): Promise<string | null> {
 
 最后区分一致性与重复处理：提交成功但客户端超时后重试，仍可能重复加数。需要按稳定事件 ID 去重，并使去重与计数更新共享同一提交合同；复制延迟、持久化丢失窗口和跨系统对账也不由一条脚本消除。上述是设计选择，没有连接 Redis 验证或声称端到端恰好一次。
 
-
 ## Set（集合）——去重与关系运算
-
 
 ### 底层实现
 
@@ -217,15 +218,15 @@ SCARD user:1:tags                # 3（标签数量）
 # 社交关系：共同关注
 SADD follow:alice "bob" "carol" "dave"
 SADD follow:bob   "carol" "dave" "eve"
-SINTER follow:alice follow:bob   # ["carol", "dave"]——共同关注
+SINTER follow:alice follow:bob   # 共同关注 carol 和 dave，返回顺序不保证
 
 # 并集：推荐系统扩散
 SUNIONSTORE recommend:alice follow:alice follow:bob
 
 # 随机抽奖（不删除）
-SRANDMEMBER lucky:pool 3   # 随机取 3 人
+SRANDMEMBER lucky:pool 3   # 最多取 3 个不同成员，池中只有 2 个就只返回 2 个
 # 随机抽奖（删除）
-SPOP lucky:pool 1          # 抽走 1 人，不可重复中奖
+SPOP lucky:pool 1          # 抽走 1 个成员。只要不重新加入，就不会再次抽到该成员
 ```
 
 对于 AI Agent 平台，Set 可用于**工具集合（Tool Registry）去重**：同一个 Tool 被多个 Agent 引用时，用 Set 存储各 Agent 的可用工具列表，`SINTER` 快速计算两个 Agent 共有的工具。
@@ -236,9 +237,9 @@ SPOP lucky:pool 1          # 抽走 1 人，不可重复中奖
 
 ### 底层实现：跳表（Skip List）+ 哈希表
 
-ZSet 是 Redis 中实现最精妙的数据结构：
+看排行榜时要分清两种查法。查 Alice 的分数要按成员找，查前十名要按分数顺序找。Redis 可以用不同编码来支持它们。
 
-- Redis 8.4 示例默认 `zset-max-listpack-entries 128`、`zset-max-listpack-value 64`，满足对应条件的小集合用 listpack。
+- Redis 8.4 示例默认 `zset-max-listpack-entries 128`、`zset-max-listpack-value 64`，满足对应条件的小集合可用 listpack。
 - 超出条件时，核验实现用 **skiplist（跳表）+ hashtable 双索引**；阈值可配置。
 
 ```
@@ -307,7 +308,7 @@ async function popHighestPriorityTask(): Promise<string | null> {
 }
 ```
 
-上例仅说明优先级排序；payload 可能过期，Worker 弹出后也可能崩溃，所以它没有 ACK、重投或可靠任务恢复保证。生产设计须选择原子认领、处理状态、确认与幂等合同；若要求同优先级 FIFO，另定义稳定序号与排序规则。
+两个 `high` 任务的提交时间相差 1 毫秒，后者的分数就高 1，`ZPOPMAX` 先取后者。同一 `taskId` 再入队会更新原成员。若要求同优先级 FIFO，需另定稳定序号和排序规则。上例仅说明排序。payload 可能过期，Worker 弹出后也可能崩溃，生产中还要设计原子认领、处理状态、确认、重投和业务幂等。
 
 ZSet 也可用执行时间戳筛选到期任务，但 `ZRANGEBYSCORE` 只是读取；多个 Worker 还需原子认领，不能读到即视为独占执行。
 
@@ -316,7 +317,6 @@ ZSet 也可用执行时间戳筛选到期任务，但 `ZRANGEBYSCORE` 只是读�
 ## 时间复杂度对比速查
 
 [Redis commands 参考](https://redis.io/docs/latest/commands/) 为命令记录参数、返回值和复杂度；同一种数据类型里的不同命令也可能有完全不同的成本。
-
 
 | 命令与操作 | 官方复杂度模型 |
 |---|---|
@@ -343,13 +343,13 @@ ZSet 也可用执行时间戳筛选到期任务，但 `ZRANGEBYSCORE` 只是读�
 listpack 存储（元素少）：
 [总字节数:4B][元素数量:2B][field1条目][value1条目]...[结束标记]
 每个条目包含编码后的值与用于反向定位的 backlen；没有 ziplist 式尾部偏移字段。
-连续内存，无指针，CPU Cache 友好
+条目连续存放，减少逐项指针开销，插删可能要搬移字节
 
 hashtable 存储（元素多）：
-桶数组 → 链表节点（含指针），随机内存，Cache Miss 增加
+桶数组 → 可能分散的链表节点，访问局部性取决于实际布局和负载
 ```
 
-调整阈值参数可以在内存与性能之间权衡：
+比较同一会话存 Hash 和 JSON String 各占多少内存，可以在同一实例用等长键名保存相同字段和值。先用 `OBJECT ENCODING` 记录编码，再看每个键的 [MEMORY USAGE](https://redis.io/docs/latest/commands/memory-usage/) 字节数。对嵌套值默认抽样估算，小样本对照可用 `SAMPLES 0` 取全部嵌套值。改长一个字段再测，就能检查编码和占用有没有变化。下面的配置影响编码选择，调整前还要权衡操作成本。
 
 ```bash
 # redis.conf
@@ -372,12 +372,12 @@ Big Key 没有跨业务通用的 10 KB 或数千元素界线。先按字节、�
 
 推荐做法：
 - 拆分大 Key：将 Hash 按范围拆成多个子 Key
-- 异步删除：`UNLINK` 代替 `DEL`，后台线程异步回收内存
-- 定期用 `redis-cli --bigkeys` 或 `SCAN` + `OBJECT ENCODING/IDLETIME` 巡检
+- 删除时按释放成本选择命令。`UNLINK` 先让键从键空间消失，[Redis 8.4 的释放逻辑](https://github.com/redis/redis/blob/8.4/src/lazyfree.c)会根据估算工作量和引用计数决定是否交给后台处理。
+- 用 `redis-cli --bigkeys` 看各类型的大键线索，或限速 `SCAN` 配合类型对应的长度命令和 `MEMORY USAGE`。`OBJECT ENCODING` 看编码，`OBJECT IDLETIME` 看空闲时长，两者都不能直接量出字节数。
 
 ### 2. List 当消息队列的 ACK 缺失
 
-`LPUSH/BRPOP` 模式消费者 `RPOP` 后消息即刻消失，若消费者崩溃则消息永久丢失，没有 ACK/重试机制。
+用 `LPUSH` 入队，`RPOP` 或 `BRPOP` 成功取出就会把元素从 List 移除。消费者随即崩溃时，单靠这个 List 无从知道任务尚未处理，也没有自动重投。
 
 ```
 生产者               Redis List              消费者
@@ -418,7 +418,7 @@ ZSet 可用 score 表达优先级，`ZPOPMAX` 原子移除最高分成员；同�
 
 ## Streams 消费恢复与字典渐进迁移
 
-[Redis XREADGROUP](https://redis.io/docs/latest/commands/xreadgroup/)在消费组中分派消息；通常用 `>` 读取未分派的新消息，已分派未确认的消息保存在 PEL。处理成功后 `XACK` 移除 pending 记录，不等于删除 stream 正文。消费者崩溃时消息仍可能 pending；读自身历史或由其他消费者按策略接管，而不是一律重新读新消息。
+[Redis XREADGROUP](https://redis.io/docs/latest/commands/xreadgroup/)在消费组中分派消息；通常用 `>` 读取未分派的新消息，未用 `NOACK` 时，已分派但未确认的消息 ID 等信息记在待确认列表（PEL）里。处理成功后 `XACK` 移除 pending 记录，不等于删除 stream 正文。消费者崩溃时消息仍可能 pending；读自身历史或由其他消费者按策略接管，而不是一律重新读新消息。
 
 [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/)从 Redis 6.2 起可按空闲时间和游标转移 pending 所有权，适合恢复失联消费者。接管不能证明旧处理没有完成，业务写入仍需幂等，重试次数超限另设隔离与人工处理。PEL、正文裁剪及持久化策略一起影响恢复能力，Streams 不是自动实现端到端恰好一次处理的系统。
 
