@@ -204,7 +204,7 @@
         "currRank": 0,
         "updatedAt": "2026-11-07",
         "quickRead": {
-          "text": "链接现有进程、分页和死锁文章，新增 FCFS、SJF、SRTF、RR、HRRN 及 FIFO、LRU、OPT 的计算练习。"
+          "text": "画时间线计算周转、等待和响应时间，再逐页追踪 FIFO、LRU、OPT 的缺页与实际淘汰次数。"
         }
       },
       {
