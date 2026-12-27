@@ -1,50 +1,86 @@
-### 快手 Agent 开发实习一面：MySQL、Kafka 与 RAG
+## MySQL 与事务
 
-这份个人记录自述为快手 Agent 开发日常实习一面，只列出技术话题与一项职业开放问，未披露面试日期、部门、具体项目、现场回答或结果。以下按已见文字整理；秒杀与 RAG 场景缺少具体条件，保留待补。
+快手 Agent 开发日常实习一面。记录列了 15 项，先问数据库和消息队列，再聊知识库、长期记忆和职业选择。面试日期和现场作答没有记录，以下短答是编辑练习。
 
-以下问题是对原话题的规范化表述，短答为编辑整理的回答思路，不代表原面试的完整提问或当事人现场回答。
+<details data-knowledge-key="mysql-index">
+<summary>（1）讲讲 MySQL 的索引。</summary>
+</details>
+<p>索引让数据库能沿着排好序的键缩小查找范围。以 InnoDB 常见的 B+ 树为例，聚簇索引的叶子保存行记录，二级索引的叶子带有定位行的聚簇键。要的列不在二级索引里时，通常还要回到聚簇索引取数据。</p>
 
-<details data-knowledge-key="mysql-index"><summary>（1）MySQL 的索引怎样工作？</summary></details>
-<p>以 InnoDB 为例，从有序树结构、聚簇索引与二级索引说明数据定位和回表。结合查询条件、排序与覆盖列分析候选索引，再用执行计划验证；索引是否被采用及是否更快，还取决于实际数据与查询。</p>
+<details data-knowledge-key="db-transaction-lock">
+<summary>（2）事务有哪些特性？</summary>
+</details>
+<p>用转账举例，扣款和入账要一起提交或撤销，这是原子性。隔离性约束并发事务之间能看到什么，持久性要求已提交的结果能在约定的故障范围内恢复。一致性要求事务前后都满足约束，像金额守恒这样的业务规则还得正确实现。</p>
 
-<details data-knowledge-key="db-transaction-lock"><summary>（2）事务有哪些特性？</summary></details>
-<p>围绕原子性、一致性、隔离性与持久性解释事务边界：多步操作怎样共同提交或回滚，并发访问怎样受约束，已提交结果怎样恢复。数据库机制需要与应用的业务不变量配合，不能仅凭开启事务就保证所有业务规则成立。</p>
+<details data-knowledge-key="db-transaction-lock">
+<summary>（3）MySQL 有哪些事务隔离级别？</summary>
+</details>
+<p>读未提交可能看到别人没提交的修改。对 InnoDB 的普通一致性读，读已提交通常每条语句取新快照，可重复读通常沿用本事务第一次一致性读时的快照。串行化的约束更强，冲突时可能需要等待或重试。</p>
 
-<details data-knowledge-key="db-transaction-lock"><summary>（3）MySQL 有哪些事务隔离级别？</summary></details>
-<p>先区分脏读、不可重复读和幻读，再说明读未提交、读已提交、可重复读与串行化的可见性差异。讨论具体行为时补充存储引擎、普通一致性读或锁定读等前提，不把某种读取方式推广到所有语句。</p>
+<details data-knowledge-key="db-transaction-lock">
+<summary>（4）MVCC 是怎么实现的？</summary>
+</details>
+<p>以 InnoDB 为例，记录里有修改它的事务信息和指向旧版本的线索。一致性读用 ReadView 判断这个版本能不能看，不能看就沿着 undo 记录还原更早的版本继续判断。这样读快照时通常不用等写事务结束，更新时仍要处理锁冲突。</p>
 
-<details data-knowledge-key="db-transaction-lock"><summary>（4）MVCC 怎样实现？</summary></details>
-<p>以 InnoDB 为例，用记录版本信息、undo 与 ReadView 串起一致性读：当前版本不可见时，尝试重建并判断旧版本。说明快照建立时机与隔离级别有关；MVCC 不等于所有读写都不需要锁。</p>
+## Kafka、缓存与秒杀
 
-<details data-knowledge-key="kafka-core"><summary>（5）Kafka 的执行原理是什么？</summary></details>
-<p>沿生产者将事件追加到分区日志、消费者按消费组分配拉取记录、处理后保存消费位置说明链路。区分日志中的记录与消费进度，消息被读取不会立即删除，能否重放仍受保留与清理策略约束。</p>
+<details data-knowledge-key="kafka-core">
+<summary>（5）Kafka 是怎么运行的？</summary>
+</details>
+<p>生产者把消息写入主题的某个分区，分区日志里的记录有各自的位置。普通消费组把分区分给消费者，消费者拉取消息，处理后提交下一次从哪里读。消息被读过还可以在保留范围内重放。</p>
 
-<details data-knowledge-key="kafka-core"><summary>（6）Kafka 分区有什么好处？</summary></details>
-<p>分区让数据和读写负载能够分布，并为普通消费组提供并行处理单位。顺序保证限定在分区内，消费者数量、热点分布和后续并行处理都会影响效果；不能推导为全局有序或吞吐随分区数线性增长。</p>
+<details data-knowledge-key="kafka-core">
+<summary>（6）Kafka 分区有什么好处？</summary>
+</details>
+<p>分区可以把数据和读写压力分到多台机器，也让同一消费组的多个消费者并行处理。比如只有两个分区，普通消费组里加到三个消费者，也不会有三个消费者同时各领一个分区。顺序要在分区内看，有热点时还会分得不均。</p>
 
-<details data-knowledge-key="kafka-core"><summary>（7）Kafka 怎样保证可靠性？</summary></details>
-<p>分别检查生产确认与重试、Broker 副本和选主、消费处理与 offset 提交。幂等生产减少协议重试的重复追加，消费端仍要协调业务效果与进度；Kafka 内部事务的保证不能直接等同于任意外部业务只执行一次。</p>
+<details data-knowledge-key="kafka-core">
+<summary>（7）Kafka 怎么保证可靠性？</summary>
+</details>
+<p>生产端可以开启幂等并配合 acks=all 重试，服务端要配置足够的副本和最小同步副本数，避免只剩单副本还继续接收写入。消费端先完成业务再提交进度。如果业务写完、进度还没提交就宕机，消息可能重放，外部写入仍要能去重。</p>
 
-<details data-knowledge-key="redis-cache"><summary>（8）缓存穿透怎样解决？</summary></details>
-<p>先识别请求的数据在缓存和权威存储中都不存在，再结合输入校验、负缓存与布隆过滤减少重复回源。负缓存要管理有效期与容量，布隆过滤的拒绝依据依赖集合装载和新增同步完整，不能把同步遗漏当成数据不存在。</p>
+<details data-knowledge-key="redis-cache">
+<summary>（8）缓存穿透怎么解决？</summary>
+</details>
+<p>反复查询不存在的键会让请求穿过缓存打到数据库。可以先校验输入，确认数据不存在时短暂缓存空值，数据新建后及时失效。也可以用布隆过滤器，前提是新增数据已同步，判定不存在才拦截，判定可能存在还得继续查。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（9）描述一下秒杀的场景（具体题意与条件待补）？</summary>关联知识点待核实。</details>
-<p>原帖没有提供进一步的场景条件，无法确定所问是业务描述还是某个具体设计问题。需补齐原题后再分析，当前不补写系统约束或实现方案。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）描述一下秒杀场景。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>典型情况是少量商品在同一时刻开放购买，很多人同时争同一份库存。要先分清请求已收到、库存已经占住和订单已成功这几个状态。如果接着讨论设计，还得确认重复请求和超时未支付时库存怎么处理。</p>
 
-<details data-knowledge-key="rag-chunking"><summary>（10）RAG 知识库递归切分的过程是什么，有什么好处？</summary></details>
-<p>按从较大结构到较小边界逐层拆分超长内容，并检查最终块是否满足所用模型的长度限制。这样有助于保留相邻语义与可解释边界，但仍要评测证据完整性、重复召回和成本，不能把固定大小或重叠比例当作通用最优值。</p>
+## 知识库、长期记忆和向量模型
 
-<details data-knowledge-key="agent-memory-architecture"><summary>（11）长期记忆怎样设计？</summary></details>
-<p>先区分会话运行状态与跨会话长期事实，再定义写入筛选、来源、存储隔离、按需检索及更新删除流程。记忆内容应保留证据和版本，检索前校验权限；跨会话保存并不自动证明内容可靠。</p>
+<details data-knowledge-key="rag-chunking">
+<summary>（10）RAG 知识库怎么做递归切分？有什么好处？</summary>
+</details>
+<p>先按标题或章节分，太长的再按段落、句子往下拆，最后检查每块有没有超过模型能接收的长度。这样能尽量让一条规则和它的条件待在一起。要验证效果，可以拿同一批问题和同样的上下文预算，看找回的片段能不能给全证据。</p>
 
-<details data-knowledge-key="embedding-basics"><summary>（12）向量嵌入模型怎样选型？</summary></details>
-<p>按语料语言、检索任务与部署约束筛选候选，再用固定查询和相关片段比较召回、排序、延迟与成本。核对查询和文档编码器的兼容组合、预处理、维度及距离约定，并评估升级重建索引的代价。</p>
+<details data-knowledge-key="agent-memory-architecture">
+<summary>（11）长期记忆怎么设计？</summary>
+</details>
+<p>先分清哪些信息只对当前任务有效，哪些经过同意能留到下次。长期记录要带用户范围、来源和版本。检索到一条记忆后，再查它有没有被更正或删除，避免把过期偏好当成当前要求。</p>
 
-<details data-knowledge-key="rag-pipeline"><summary>（13）RAG 是什么，基本流程是什么？</summary></details>
-<p>RAG 在生成前检索外部证据，以支撑回答。先说明离线解析、切块与索引，再说明在线召回、上下文组装、生成和引用校验；证据不足时应明确说明，不能认为接入知识库就自动消除幻觉。</p>
+<details data-knowledge-key="embedding-basics">
+<summary>（12）怎么选择向量嵌入模型？</summary>
+</details>
+<p>拿实际查询和标过相关性的文档做一组对照，固定切分、候选数和过滤条件，比较各模型找回多少相关片段，再看延迟和成本。换模型时要核对查询端和文档端是否兼容。即使维度一样，也可能要重新给文档编码建索引。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（14）RAG 场景题（具体场景与要求待补）？</summary>关联知识点待核实。</details>
-<p>原帖只列出“RAG 场景题”，未记录输入、约束和验收条件。需补齐原题后再推导方案，当前不替它选择技术路径。</p>
+<details data-knowledge-key="rag-pipeline">
+<summary>（13）RAG 是什么？基本流程是什么？</summary>
+</details>
+<p>RAG 就是检索增强生成，回答前先找能支撑结论的材料。离线把文档解析、切块并建索引，在线按提问和访问权限取回候选，必要时重排，再把证据交给模型。最后还要核对回答有没有依据，证据不够就说明缺口。</p>
 
-<details data-knowledge-key="agent-role-landscape"><summary>（15）AI 的发展对你有什么挑战和机会？</summary></details>
-<p>结合自己的能力与目标，说明哪些工作环节可能受益，以及验证结果、系统设计和持续学习方面的挑战。用可核验的实践与学习计划支撑判断，区分个人选择与未经证实的行业预测，不虚构经历或就业结论。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（14）RAG 场景题，具体场景未记录。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先问清用户要解决什么问题、能查哪些资料、怎样才算答对。拿到一条实际样例后，再逐步查需要的证据有没有入库、有没有被检索出来、最后有没有用于回答。</p>
+
+## 职业选择
+
+<details data-knowledge-key="agent-role-landscape">
+<summary>（15）AI 的发展给你带来了什么挑战和机会？</summary>
+</details>
+<p>以 Agent 应用开发为例，机会是能把原来要人逐步查资料、调接口的事串起来，挑战是模型一旦判断错，可能触发错误操作。可以挑自己试过的一项任务，讲清哪些步骤节省了时间，哪些地方仍要加检查或保留人工确认。</p>

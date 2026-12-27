@@ -1,50 +1,202 @@
-> 个人面试自述；以下短答为编辑整理，不代表候选人的现场回答。
+## 自我介绍与方向确认
 
-> 本页仅整理已见文字中的技术与项目问题。原始采集未覆盖附件，补充图片检查不改变这一限制；具体项目材料、实际模型及部分追问条件未提供，保留待补。
+华为秋招 AI 应用方向三面，线上交流。原文先分节回顾，再列完整问题清单。这里沿用清单的顺序，把回顾里另记的项目追问放回相应段落。记录从自我介绍和方向确认开始，没写自我介绍的具体内容。以下短答为编辑练习。
 
-## 项目工程化与 AI 编程
+<details data-knowledge-key="agent-role-landscape">
+<summary>（1）在学校主要做模型训练吗？有没有固定课题？</summary>
+</details>
+<p>可以先说有没有固定课题，再说平时做得最多的工作。训练方向可以讲怎么准备数据、更新参数和比较实验结果，应用方向可以讲怎么接入模型、验证功能。两边都做过，就说明各自做到哪一步。</p>
 
-<details data-knowledge-key="agent-role-landscape"><summary>（1）在学校主要做模型训练吗，有没有固定课题？</summary></details>
-<p>先说明学习或研究任务、自己的工作及可核验产物，再区分模型训练、数据处理和应用工程。没有参与训练时如实说明，避免用调用模型接口代替训练经历。</p>
+<details data-knowledge-key="agent-role-landscape">
+<summary>（2）实习主要做模型训练，还是 AI 工程开发？</summary>
+</details>
+<p>用交付物来区分最直观。交付的是训练配置、模型权重和评测结果，就说明参与了哪些训练步骤。如果主要交付接口、业务流程和测试，就讲工程开发，调用现成模型不能算自己训练过它。</p>
 
-<details data-knowledge-key="agent-role-landscape"><summary>（2）实习主要做模型训练，还是 AI 工程开发？</summary></details>
-<p>用实际交付物区分职责：训练侧说明数据、实验与模型结果，工程侧说明接口、工具、状态、权限和验证。可以存在交叉，但需要指出自己负责的模块与验收边界。</p>
+<details data-knowledge-key="agent-project-portfolio">
+<summary>（3）选一个真正工程化落地的例子介绍一下。</summary>
+</details>
+<p>从一个实际使用者的需求讲起，沿一次请求说明数据从哪里来，系统做了什么，结果交给谁。再讲怎么验收，哪些环节有人真正用过，哪些还只在试运行。</p>
 
-<details data-knowledge-key="agent-project-portfolio"><summary>（3）选择一个真正工程化落地的例子介绍。</summary></details>
-<p>选一个确实完成过的需求，按业务目标、输入输出、关键设计和验证结果组织。说明从原型到实际使用走过哪些步骤，未上线的部分按真实阶段介绍。</p>
+## 京东项目与简历
 
-<details data-knowledge-key="agent-resume-interview"><summary>（4）为什么当前简历附件没有提到这段实习经历？</summary></details>
-<p>先确认面试官看到的是哪版简历，再解释经历时间线和附件更新情况。只陈述真实职责与当前状态，不补造未提交的项目或成果。</p>
+<details data-knowledge-key="agent-resume-interview">
+<summary>（4）为什么当前简历附件里没有京东这段经历？</summary>
+</details>
+<p>先核对对方看到的是哪次投递的附件，再按投递时间和经历的实际起止时间解释。没确认是哪一版时，可以先说明需要核对，之后按对方允许的方式补充材料。</p>
 
-<details data-knowledge-key="agent-project-portfolio"><summary>（5）项目的主要难点是什么？</summary></details>
-<p>从一个可复现问题切入，交代约束、备选方案、自己的决策和验证。把已解决的问题与仍存在的限制分开，避免只说项目复杂或模型不稳定。</p>
+<details data-knowledge-key="agent-project-portfolio">
+<summary>（5）把业务材料整理成结构化总结，业务目标是什么？你负责哪一块？</summary>
+</details>
+<p>先说这份总结给谁用、要帮对方做什么决定，再讲使用者会怎样判断它合不合格。然后把自己负责的模块放进去，说明接收哪些材料、交出什么结果。</p>
 
-<details data-knowledge-key="agent-eval-framework"><summary>（6）是模型本身准确度不够，还是业务输出要求没有满足？</summary></details>
-<p>先把业务期望写成可验收条件，例如必填字段、事实与证据一致、输出结构和时延要求；再对照失败样本逐层检查输入材料、模型生成、工具执行和最终产物。用轨迹定位是哪一环偏离，并在同一任务集上验证改动，不能只凭一次不满意就归因为模型准确率。</p>
+<details data-knowledge-key="agent-deterministic-workflow">
+<summary>（6）输入已经正确了，为什么还要让代码和大模型分工？</summary>
+</details>
+<p>输入正确只说明拿到的材料没错，后面仍要理解内容并满足业务规则。比如让模型从不同说法里归纳同一个事实，让代码检查必填项、数值范围和引用位置。归纳结果没有原文支撑时，就留给人核实。</p>
 
-<details data-knowledge-key="llm-long-context"><summary>（7）一次模型处理能支持多大上下文？</summary></details>
-<p>要先确认实际使用的模型版本、接口窗口和最大输出限制，再按该模型的 tokenizer 计算系统指令、历史、工具定义、材料及输出预算，留出余量。回答项目实测能稳定处理的范围，并说明关键证据在不同位置、存在干扰时的效果；最大窗口不等于有效上下文，原文没有给出可引用的具体数值。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（7）你做的主要是输入前处理吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先直接说主要工作是不是在模型调用之前。比如解析、清洗材料属于前处理，检查生成结果和写入数据库发生在调用之后。按自己真正负责的部分说明，参与过联调和负责整个环节要分开讲。</p>
 
-<details data-knowledge-key="prompt-structured-output"><summary>（8）材料中的信息怎样获取、抽取？</summary></details>
-<p>先依据业务要求定义要抽取的字段、缺失值和来源标识，再把材料整理成可追溯的输入。规则明确的处理交给代码，需要语义判断的部分由模型生成结构化候选，随后校验响应完整性、字段结构及事实证据；缺证据就保留缺失或返回待确认。具体文件解析和模型方案按实际项目说明，格式正确不能替代内容正确。</p>
+<details data-knowledge-key="agent-project-portfolio">
+<summary>（8）项目的主要难点是什么？</summary>
+</details>
+<p>挑一个能复现的问题，先给出期望结果和实际结果的差别。再讲哪个约束让常规做法行不通，自己比较过什么方案，最终用什么样本验证改动。</p>
 
-<details data-binding-status="pending_semantic_verification"><summary>（9）不同类型的维度、规则和流程怎样变化（原文未说明具体对象，待补）？</summary><p>关联知识点待核实。</p></details>
-<p>原文没有交代“类型”“维度”所指的材料和业务对象，无法据此确定规则或流程。需要先补充具体输入、输出及变化条件，再讨论适用的设计；此题暂不绑定知识点。</p>
+<details data-knowledge-key="agent-eval-framework">
+<summary>（9）是模型本身准确度不够，还是输出没有满足业务要求？</summary>
+</details>
+<p>先把验收要求拆开，分别检查事实、字段和格式。拿同一条失败记录，核对材料有没有送全，再对比模型原始回答和最后交付的内容。如果原始回答正确、转换后才丢字段，就该先查后处理。</p>
 
-<details data-knowledge-key="agent-project-portfolio"><summary>（10）自己负责数据、编排、后处理和落库中的哪些工作？</summary></details>
-<p>按数据、编排、后处理和落库逐段界定自己的责任、模块接口与实际验证。区分团队已有平台能力和个人实现，不把整个项目成果都算作个人贡献。</p>
+<details data-knowledge-key="llm-long-context">
+<summary>（10）模型一次能处理多大的上下文？</summary>
+</details>
+<p>要先看实际模型版本和接口的窗口限制，按它的分词方式计算指令、历史和材料占用，再给输出留空间。能放进去也未必读得准，可以把同一条证据放在开头、中间和结尾，逐步加长材料，看多长时还能稳定提取。</p>
 
-<details data-knowledge-key="agent-architecture"><summary>（11）有没有内部 Agent 平台，使用什么模型？</summary></details>
-<p>先如实说明是否使用内部平台、平台承担哪些功能，以及实际调用的模型和接口；再区分底层模型与 Agent 运行层。运行层负责组织工具、状态、控制循环和结果校验，应用层对接业务需求。只说明自己使用或实现的模块，不把接入模型说成自研模型。</p>
+<details data-knowledge-key="prompt-structured-output">
+<summary>（11）材料里的信息是怎样获取和抽取的？</summary>
+</details>
+<p>先说材料从哪个获准访问的入口来，怎样解析并保留原文位置。抽取时给每个字段定好含义和缺失时的写法，再从原文找出候选值，逐一核对出处。字段格式通过了，值也可能和原文不符。</p>
 
-<details data-knowledge-key="agent-coding"><summary>（12）代码主要手写还是使用 AI？</summary></details>
-<p>先说清任务拆分、模型辅助的环节和人工承担的判断，再举一个实际开发例子。对生成代码进行必要检查、测试和 diff 审查，不能把生成比例当作质量证明。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）换到不同领域时，哪些做法可以复用？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以先对两类材料各走一遍流程，找出相同的步骤。比如记录来源和校验字段类型可以共用，字段含义和业务判断要按领域单独定义，再用各自的样本验收。</p>
 
-<details data-knowledge-key="agent-coding"><summary>（13）真实需求开发中怎样使用 AI，怎样分工和 Review？</summary></details>
-<p>以一个真实需求说明如何提供代码背景、约束和验收条件，再展示小步修改、测试反馈与人工审查的过程。说明哪些结果确实通过验证，失败时如何定位和回退。</p>
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）不同类型的维度、规则和流程会怎么变？（具体类型和维度未说明）</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会先请对方举两种要比较的对象，确认这里的维度指什么。再对照要提取的内容、判断条件和处理步骤，分清哪些只要换参数，哪些会改变后续走法。</p>
 
-<details data-knowledge-key="agent-deterministic-workflow"><summary>（14）整体 AI 辅助开发框架和流程是否已经固化？</summary></details>
-<p>区分已经固化的步骤、权限与验收门禁，以及仍需人工判断的例外。流程可复用不代表可以跳过状态、失败处理与结果验证，应以实际执行记录说明成熟度。</p>
+<details data-knowledge-key="agent-project-portfolio">
+<summary>（14）数据、编排、后处理和落库中，哪些是你负责的？</summary>
+</details>
+<p>沿一次请求按这四步说，逐步分清自己实现、同事负责和直接复用的部分。挑自己负责最多的一步，说明接口怎么定，出错了由谁处理，怎样确认结果写对了。</p>
 
-<details data-knowledge-key="agent-coding"><summary>（15）对 AI Coding 发展、下一阶段方向有哪些了解？</summary></details>
-<p>先区分代码补全、交互辅助和能调用工具并验证结果的 Coding Agent，再结合公开资料说明可观察的变化。对未来方向给出假设、验证方式和限制，不把预测说成既定事实。</p>
+## 平台、模型与 AI 编程
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（15）内部有没有自己的 Agent 平台和模型？实际用的是哪个模型？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先分开讲平台和模型。平台可能负责把资料、工具和调用串起来，实际运行的模型可能是自研的，也可能是接入现成服务。只说自己能确认且允许披露的部分，模型来源和版本不清楚就说明。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（16）代码主要手写，还是用 AI 生成？</summary>
+</details>
+<p>可以选一次改动来讲，先说明哪部分自己写，哪部分让工具起草。再举一处采纳或改掉生成代码的例子，说明为什么这样判断，最后是谁检查过结果。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（17）做真实需求时，怎样用 AI，怎样分工和 Review？</summary>
+</details>
+<p>先由人确认需求、影响范围和验收用例，再把允许提供的代码和约束交给 AI，请它生成小范围改动。审查时对照需求逐段看差异，重点检查边界输入、错误处理和越权风险。最后跑原有测试和这次新增的用例。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（18）整个 AI 辅助开发框架和流程已经固化了吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以拿两次不同的需求对照，看看哪些步骤每次都会执行，哪些还得人临时决定。比如模板写了要跑测试，还要确认检查有没有实际运行，失败时能不能阻止合并。</p>
+
+<details data-knowledge-key="agent-coding">
+<summary>（19）你怎么看 AI Coding 的发展和下一阶段方向？</summary>
+</details>
+<p>从能力看，代码补全给出局部建议，对话工具可以解释和修改代码，编程 Agent 还能调用工具跑测试，再根据结果继续改。我更关注下一步能否可靠地完成跨文件修改，可以用同一批任务比较测试通过情况、误改范围和人工返工量。</p>
+
+## 学校、毕业与考研
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（20）现在人在南京吗？还在实习吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以分两句说清目前所在的城市和实习状态。如果还在实习，再说明已经确认的结束时间，别把预计时间当成定下来的安排。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（21）预计什么时候答辩、毕业？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>把答辩和毕业两个节点分开讲，先说学校已经公布的安排，再说自己还有哪些要求没完成。时间没定下来就给预计范围，并说明要等哪一步确认。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（22）本科在北京，为什么选择到南京读研？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以说当时最看重的一两个条件，比如研究方向、培养方式或生活安排。再讲实际比较过什么，哪一点最后影响了选择。</p>
+
+<details data-knowledge-key="agent-resume-interview">
+<summary>（23）两次考研以及毕业到入学之间的空档是怎么回事？</summary>
+</details>
+<p>按时间顺序讲两次备考、毕业和入学，说明这段时间具体做了什么。再选一项第二次调整过的做法，讲清为什么改、有哪些收获。没有实习或项目的时段也可以照实说。</p>
+
+## 工作地点、家庭与考公
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（24）家乡在哪里，以后希望在哪个城市工作？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>家乡说到自己愿意分享的范围就够了。工作城市可以给出首选和能接受的范围，再说明工作内容、生活安排等因素怎样影响选择。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（25）父母在哪里工作，主要从事什么职业？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>可以只介绍自己愿意分享的大致地区和职业类别，具体单位和地址不必展开。如果对方想了解能否异地工作，直接说明自己的地点选择和实际限制就好。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（26）有没有考虑过毕业后考公？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先说有没有考虑过，再说明现在把什么方向放在前面，以及做这个判断的依据。还在比较就说清考虑的条件，不用给出做不到的承诺。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（27）近两年实际参加过公务员考试吗？情况怎么样？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>把了解过、报过名和参加过考试分开讲。如果参加过，可以简要交代大致时间、进展和现在的打算，没有参加就直接说明。</p>
+
+## 工作节奏与岗位理解
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（28）怎么看待公司加班？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>我会先分清是突发故障、阶段性交付，还是长期排期都靠延长工时。遇到紧急任务可以说明自己能怎样配合，持续出现时也要讨论优先级、人员安排和可承受的范围。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（29）京东实习项目组实际的工作节奏和强度怎么样？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>选一段自己经历过的开发周期，分开讲平时的安排和临近交付时的变化。确实遇到过临时任务，就说它出现得多不多、团队怎么协调，别用一个高峰周概括整段实习。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（30）如果长期维持这种强度，你怎么看？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先确认讨论的是哪种节奏，再说自己能持续承担的范围和对交付质量的影响。如果超出负荷，可以具体说明会怎样同步风险、调整范围或争取支持。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（31）对华为产品和应聘部门有哪些了解？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>从自己真正了解的一款产品讲起，说清用户和使用场景。再把能确认的部门职责与岗位要求联系起来，没核实的分工单独留作交流。</p>
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（32）前面的面试官是怎么介绍岗位业务的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>先复述自己确实听到的内容，比如服务对象、岗位要完成的工作。再把自己的理解单独说出来，记不准的细节请对方确认。</p>
+
+## 交流与反问
+
+<details data-knowledge-key="agent-resume-interview">
+<summary>（33）实际工作节奏怎样？工作地点是否考虑上海？</summary>
+</details>
+<p>聊工作节奏时，可以请对方分别介绍日常安排和交付高峰。说到上海，就表明自己的真实意向，有需要确认的地点条件也一起说明。</p>
+
+<details data-knowledge-key="agent-resume-interview">
+<summary>（34）候选人反问，这轮大概什么时候能知道结果？</summary>
+</details>
+<p>可以在交流结束前直接问“请问这轮大概多久会有反馈？”如果对方只给了一个时间范围，就按这个范围理解，不把它当成确定的通知日期。</p>
