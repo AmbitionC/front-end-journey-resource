@@ -1,42 +1,53 @@
-### 阿里淘天 AI 应用研发一面：RAG、限流 Top-K 与优惠策略
+## 面试记录与题序
 
-这轮淘天 AI 应用研发一面包括模型调优与 RAG 项目、限流和实时 Top10，以及 30 分钟商品计价 AI Coding。记录写明 8 月 26 日，未注明年份。优惠策略任务与 AI Coding 使用心得分别保留；计价专题尚未完成知识关联。
+8 月 26 日，淘天 AI 应用研发一面。原记录按时段写，未逐题编号。页面第 1、2 题对应约 30 分钟的自我介绍和项目交流，第 3、4 题是约 5 分钟的业务题，第 5、6 题是约 30 分钟的 AI Coding 环节。短答为编辑整理，供练习参考。
 
-<details data-knowledge-key="rag-pipeline">
-<summary>（1）模型调优和 RAG 项目应该怎样介绍？</summary>
-</details>
-
-先说明不用纯模型回答的原因，再按数据清洗、切分、索引、召回、重排、上下文组装和生成讲清链路。模型调优要明确改的是 Prompt、检索参数、重排、微调还是推理配置，并用固定评测集比较答案正确率、引用命中率、拒答、延迟和成本。项目贡献应落到具体模块与可复现的消融结果。
-
-<details data-knowledge-key="rate-limit-circuit">
-<summary>（2）某个 URL 一秒内涌入大量请求但只能处理 100 个，怎样选择数据结构与限流方式？</summary>
-</details>
-
-先确认100指每秒吞吐、窗口配额还是并发容量，以及超额请求能否等待。若是每秒配额，可比较时间戳队列、滑动窗口桶和令牌桶；若是并发上限，应限制运行槽位。令牌桶允许受控突发，不能直接宣称任意一秒严格不超过100。
-
-<details data-knowledge-key="algorithm-heap">
-<summary>（3）怎样维护实时商品销量 Top10？</summary>
-</details>
-
-若销量持续增量更新且商品很多，可维护商品到销量的映射，并用大小为 10 的最小堆保存当前候选，堆顶是 Top10 中最小值。不过已在堆内商品频繁更新时，需要索引堆、TreeMap 有序集合，或采用 Redis Sorted Set 才能高效调整。精确全局 Top10 在分布式环境还需合并分片候选，并定义同销量的稳定排序。
+## 自我介绍和项目交流
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（4）30 分钟 AI Coding：怎样实现可更新会员价、满减等优惠策略的商品计价系统？</summary>
+<summary>（1）请做个自我介绍，再介绍一下项目。</summary>
 <p>关联知识点待核实。</p>
 </details>
+<p>我会从自己的技术方向讲到一个具体项目，先说用户要解决什么问题，再说明我负责哪一段。拿一条真实请求走一遍，讲清我改了什么、怎样验证，团队做的部分单独交代。</p>
 
-题意已知：把计价输入、规则接口与策略装配分开，并允许优惠策略更新；金额与结果要可验证。优惠顺序、互斥叠加、舍入和历史版本应先澄清或作为示例约定。关联知识点待核实：原题含义已知，现库缺完整匹配专题。
+<details data-knowledge-key="rag-pipeline">
+<summary>（2）华为项目中追问了模型调优和 RAG（具体问法未记录）。</summary>
+</details>
+<p>拿一个答错的例子，先检查正确材料有没有被召回，关键句有没有送进模型。材料齐了还答错，再固定这批材料，对比改提示词和调模型参数各自的效果。最后在没参与调优的样本上核对答案和引用，把收益对到具体改动。</p>
+
+延伸阅读：[RAG 检索增强生成全流程](../../../knowledge/llm/rag/rag-pipeline.md)、[RAG 评测体系](../../../knowledge/llm/rag/rag-evaluation.md)。
+
+## 限流与销量排行
+
+<details data-knowledge-key="rate-limit-circuit">
+<summary>（3）某个 URL 一秒内涌入大量请求，但只能处理 100 个，选什么数据结构？</summary>
+</details>
+<p>100 指一秒内最多放行的数量，还是同时处理的数量？要限制任意一秒，就按 URL 用队列存放行时间，移除已满一秒的记录，不足 100 条才放行入队。清理、判断和入队要原子执行，多实例共享配额。若限制在途并发，就用 100 个许可的信号量。</p>
+
+延伸阅读：[AI 系统限流与并发控制](../../../knowledge/llm/production/ai-rate-limiting.md)。
+
+<details data-knowledge-key="algorithm-heap">
+<summary>（4）要实时维护商品销量 Top 10，适合用什么数据结构？</summary>
+</details>
+<p>销量只增时，可以用哈希表汇总销量，再用带位置索引的小顶堆保留前十。榜内更新后调堆，榜外商品在堆未满时直接入堆，满了就和堆顶比，排得更高才替换。如果退货会扣销量，我会用全量有序集合，方便榜外递补，同销量按约定的商品 ID 顺序排。</p>
+
+延伸阅读：[堆与优先队列](../../../knowledge/cs/algorithm/algorithm-heap.md)。
+
+## AI Coding 与工具使用
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（5）写一个商品计价系统，能随时更新会员价、满减等优惠策略。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>会员价和满减各写成独立规则，先定计算顺序、能否叠加和舍入方式。规则可以随时发新版，但同一次计价只读一个版本，返回实付金额和逐项优惠。金额用分表示时，刚好满额、差一分和途中切换版本都要测。</p>
 
 <details data-knowledge-key="agent-coding">
-<summary>（5）平时使用 AI Coding 有哪些心得，遇到过什么问题？</summary>
+<summary>（6）平时用 AI Coding 有什么心得，遇到过哪些问题？</summary>
 </details>
+<p>我喜欢先写能验收的例子，再让工具小步改代码。比如计价程序即使能跑，也可能把“满额”写成“超过门槛”，用刚好达标的订单就能发现。修完我还会看代码差异，确认没顺带改变其他优惠的计算顺序。</p>
 
-结合自己的实际任务说明 AI 帮了哪一步、出现过哪些错误，以及如何发现和修正。先澄清接口与业务规则，让 AI 分步改动，再运行测试并检查关键代码；可举边界遗漏、依赖或 API 猜测、需求理解偏差等教学例子，但不能编造为本人经历。最终正确性和验收仍由开发者负责。
+延伸阅读：[Agent Coding](../../../knowledge/llm/agent/agent-coding.md)。
 
-#### 延伸阅读
+## 反问业务
 
-- [RAG 检索增强生成全流程](../../../knowledge/llm/rag/rag-pipeline.md)
-- [RAG 评测体系](../../../knowledge/llm/rag/rag-evaluation.md)
-- [AI 系统限流与并发控制](../../../knowledge/llm/production/ai-rate-limiting.md)
-- [堆与优先队列](../../../knowledge/cs/algorithm/algorithm-heap.md)
-- [Agent Coding](../../../knowledge/llm/agent/agent-coding.md)
+最后聊到团队的业务，涉及把商家平台和用户侧的需求做成 Agent 应用。
