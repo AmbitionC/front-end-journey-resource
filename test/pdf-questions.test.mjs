@@ -148,8 +148,12 @@ test('soe-english 公开原文分册：题册无直接答案，五题按原序�
   const keys = node => elements(node, 'strong').map(parse5.serialize).filter(s => s.startsWith('答案：'));
   assert.deepEqual(keys(question), []);
   assert.deepEqual(keys(answer), ['答案：C。', '答案：B。', '答案：B。', '答案：C。', '答案：B。']);
-  const link = elements(question, 'a').find(a => parse5.serialize(a) === '公告原文');
-  assert.equal(link.attrs.find(a => a.name === 'href').value, publicEnglish.match(/\[公告原文\]\(([^)]+)\)/u)[1]);
+  const officialNotice = '建设银行 2027 年度校园招聘统一笔试及性格测评公告';
+  const officialHref = 'https://job.ccb.com/cn/job/announcement.html?annoId=20261020092404778535';
+  assert.ok(publicEnglish.includes(`[${officialNotice}](${officialHref})`));
+  const link = elements(question, 'a').find(a => parse5.serialize(a) === officialNotice);
+  assert.ok(link, 'reviewed official notice link is retained in the questions booklet');
+  assert.equal(link.attrs.find(a => a.name === 'href').value, officialHref);
 
   // 以原文独立核对两侧的完整 HTML，防止只移走答案行、吞掉下一题或把短文复制到答册。
   const blocks = /^\*\*答案：[A-D]。\*\*\n\n\*\*解析：\*\* .+$/gmu;
