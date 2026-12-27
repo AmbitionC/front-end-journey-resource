@@ -113,7 +113,7 @@ export function preferLightDiagrams(mdText) {
     (all, origin, path) => (RESOURCE_IMAGE_HOSTS.includes(origin) ? `${origin}${path}.light.png` : all));
 }
 
-export function buildHtml(sub, parentLabel, readArticle=readLeafMd, renderMarkdown=(_leaf,text)=>md.render(text), {answers='inline'}={}) {
+export function buildHtml(sub, parentLabel, readArticle=readLeafMd, renderMarkdown=(_leaf,text)=>md.render(text), {answers='inline', module}={}) {
   // 在渲染后的 HTML 上换浅色图：已固定的文章要按原文哈希核验，不能先改 Markdown
   const renderArticle = (leaf, text) => preferLightDiagrams(renderMarkdown(leaf, text));
   const out = [];
@@ -136,7 +136,9 @@ export function buildHtml(sub, parentLabel, readArticle=readLeafMd, renderMarkdo
     }
     let mdText = readArticle(leaf);
     if (answers !== 'inline') {
-      const split = splitQuestionAnswers(mdText, { hint });
+      const soeEnglishParser = (module === undefined || module === 'soe')
+        && leaf.filePath === 'general' && leaf.key === 'soe-english' ? md : undefined;
+      const split = splitQuestionAnswers(mdText, { hint, soeEnglishParser });
       mdText = split.body;
       if (split.answers.length) collected.push({ leaf, answers: split.answers });
     }
@@ -345,7 +347,7 @@ export function planBooks(module, tree, { read, render, answers }) {
       const books = [];
       for (const sub of cat.children ?? []) {
         safeKey(sub.key);
-        const built = buildHtml(sub, cat.label, read, render, { answers });
+        const built = buildHtml(sub, cat.label, read, render, { answers, module });
         if (built) books.push({ key: sub.key, label: sub.label, built });
         else console.log(`skip ${cat.key}/${sub.key}: 无已发布文章`);
       }
@@ -356,7 +358,7 @@ export function planBooks(module, tree, { read, render, answers }) {
   const books = [];
   for (const node of tree) {
     safeKey(node.key);
-    const built = buildHtml(node, MATERIAL_MODULES[module], read, render(node), { answers });
+    const built = buildHtml(node, MATERIAL_MODULES[module], read, render(node), { answers, module });
     if (!built) { console.log(`skip ${module}/${node.key}: 无已发布文章`); continue; }
     books.push({ key: node.key, label: node.label, built });
     if (built.answersBook) books.push({ key: `${node.key}-answers`, label: built.answersBook.label, kind: 'answers', built: built.answersBook });
