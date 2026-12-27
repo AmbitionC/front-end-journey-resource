@@ -686,7 +686,7 @@
       "kind": "archify",
       "articlePath": "knowledge/llm/agent/agent-planning.md",
       "articleSha256": "2fc5cd03b59fecda168a41a1d61feb1a7f62e0b34970910522785f944b707f90",
-      "line": 38,
+      "line": 40,
       "sourceText": "<iframe\n  src=\"/archify/agent-planning.html\"\n  title=\"Agent 任务规划与有限重规划交互架构图\"\n></iframe>",
       "sourceSha256": "9fdaaa49aac637aa40ad0e4daa5cb613114f23c4d6dd47eb1985c59f68cb0ed2",
       "url": "/archify/agent-planning.html",
