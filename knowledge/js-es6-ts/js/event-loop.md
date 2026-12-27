@@ -1,6 +1,6 @@
 图里的代码先登记了一个 0 毫秒定时器 B，最后才写 `console.log('F')`。为什么 F 和执行 C 时才安排的 D 都能赶在 B 前面？读图时先看左下角的代码，试着把每次打印放到右边对应的位置。
 
-> **30 秒答法**：在普通浏览器脚本里，同步代码先跑完。浏览器在微任务检查点按入队顺序处理微任务，包括这期间新加的微任务。给已兑现的 Promise 注册 `then`、调用 `queueMicrotask` 都能把回调排进微任务队列。定时器回调要等后续任务，所以这里 D 先于 B。微任务一直加下去，后面的任务和绘制就可能一直等。
+> **30 秒答法**：在普通浏览器脚本里，同步代码先跑完。浏览器在微任务检查点按入队顺序处理微任务，包括这期间新加的微任务。给已兑现的 Promise 注册 `then`、调用 `queueMicrotask` 都能把回调排进微任务队列。定时器回调要等后续任务，所以这里 D 先于 B。等待的 Promise 敲定（fulfilled 或 rejected）后，恢复执行或抛错的后续代码通过微任务调度；微任务检查点后浏览器才可能获得渲染机会，不保证每轮绘制。微任务一直加下去，后面的任务和绘制就可能一直等。
 
 ![浏览器一轮事件循环：取一个 task，执行 JavaScript 直到调用栈为空，清空 microtask 队列且期间新加入的也在本轮执行，然后宿主可能更新渲染，再进入下一轮；示例代码同步阶段输出 A F，microtask 阶段输出 C E D，下一个 task 输出 B](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/browser-event-loop-queues-anim-v2.dark.png)
 *图：task → microtask checkpoint → possible render 是一轮关键顺序；microtask 中继续入队会延迟后续 task 与绘制。*

@@ -106,7 +106,7 @@ type EventHandlers<T> = {
 
 ## Variance 与回调
 
-假设猫和狗都是动物。能照顾任意动物的函数，也能接手一只狗，反过来却未必。这是参数的逆变。返回值方向相反，需要一个返回动物的函数时，可以传入返回狗的函数，这叫协变。`strictFunctionTypes` 对普通函数参数做严格检查，方法和构造器声明有[例外](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html#strict-function-types)。
+假设猫和狗都是动物。能照顾任意动物的函数，也能接手一只狗，反过来却未必。这是参数的逆变。返回值方向相反，需要一个返回动物的函数时，可以传入返回狗的函数，这叫协变。同时读写同一 T 的接口通常需要不变性（invariance）；TypeScript 的实际可赋值性仍取决于结构类型及编译选项。`strictFunctionTypes` 对普通函数参数做严格检查，方法和构造器声明有[例外](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html#strict-function-types)。
 
 可变数组要格外小心。把 `Array<Dog>` 交给接收 `Array<Animal>` 的函数，它可能写入一只 `Cat`。只需要读取时，让接收方声明 `ReadonlyArray<Animal>`，它就不能通过这个参数调用 `push`。
 
