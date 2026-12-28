@@ -3020,6 +3020,23 @@
             "updatedAt": "2026-10-31",
             "contentFormat": "short-qa-v2",
             "role": "AI 测试开发"
+          },
+          {
+            "label": "百度架构实习一二面：C++ 基础、MCP 与 Skill",
+            "key": "baidu-base-1",
+            "isLeaf": true,
+            "filePath": "baidu/base",
+            "department": "其他",
+            "role": "架构实习",
+            "roleCategory": "后端与系统工程",
+            "tags": [
+              "C++",
+              "MCP",
+              "Skill",
+              "Prompt"
+            ],
+            "contentFormat": "short-qa-v2",
+            "updatedAt": "2026-12-27"
           }
         ]
       }
