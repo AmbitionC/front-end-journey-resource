@@ -2612,6 +2612,35 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "漏掉所有有害评论，模型也能拿高分",
+            "subtitle": "Google Research 让 AI 先检查数据和评分方法，再帮研究者微调模型或改提示词",
+            "key": "frontier-google-model-specializer",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-28",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "有害评论很少时，把每条都判成无害也能拿到很高的准确率。Google Research 的研究原型 Model Specializer 先查重复记录和类别分布，选好指标，测出原模型的分数，再微调模型或改提示词。每次实验中，新旧版本用同一批留出的测试样本比较，新版没赢就保留原版。五项主任务共跑了 50 次，其中 38 次超过各自的基线，占 76%。因测试成绩参与了版本选择，真实上线效果仍需独立验证。"
+            },
+            "sources": [
+              {
+                "org": "Google",
+                "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+                "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+                "date": "2026-12-18"
+              },
+              {
+                "org": "arXiv",
+                "title": "Model Specializer: An Agentic System to Democratize LLM Fine-Tuning",
+                "url": "https://arxiv.org/html/2612.25603v2",
+                "date": "2026-12-17"
+              }
+            ],
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-model-specializer-0.webp"
+          },
+          {
             "label": "Agent 工具执行前的安全审查",
             "subtitle": "Google 在 Agent 工具调用前拦住风险，七天实测超过 3000 万次调用",
             "key": "frontier-google-security-oversight",
