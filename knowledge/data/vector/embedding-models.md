@@ -74,7 +74,9 @@ import numpy as np
 
 def l2_normalize(vec: np.ndarray) -> np.ndarray:
     norm = np.linalg.norm(vec)
-    return vec / norm if norm > 0 else vec
+    if not np.isfinite(norm) or norm <= 0:
+        raise ValueError("zero/nonfinite vector has no cosine")
+    return vec / norm
 
 # 归一化后，dot product == cosine similarity
 vec_a = l2_normalize(np.array([1.2, -0.5, 3.0]))
@@ -135,7 +137,7 @@ for passage, score in zip(passages, scores):
 
 - 按段落或句子分块，保留语义完整性，避免在句中硬截断。
 - chunk 之间保留一定重叠（overlap），防止跨块的上下文信息丢失。
-- 分块前先估算 token 数，可用 `tokenizers` 库快速检测，而不是简单按字符数估算（中文每个字约 1–1.5 token，但专有名词可能更高）。
+- 分块前先估算 token 数，可用 `tokenizers` 库快速检测，而不是简单按字符数估算（不同模型、语言、字符及文本形态差异大；以实际 tokenizer 为准）。
 
 ```python
 from transformers import AutoTokenizer
@@ -144,6 +146,8 @@ tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-base-zh-v1.5")
 
 def chunk_text(text: str, max_tokens: int = 450, overlap: int = 50) -> list[str]:
     """按 token 数分块，保留重叠窗口。"""
+    if max_tokens <= 0 or not 0 <= overlap < max_tokens:
+        raise ValueError("require 0 <= overlap < max_tokens")
     tokens = tokenizer.encode(text, add_special_tokens=False)
     chunks = []
     start = 0
@@ -177,7 +181,10 @@ def embed_texts(texts: list[str], model: str = "text-embedding-3-small",
         kwargs["dimensions"] = dimensions
     response = client.embeddings.create(**kwargs)
     # 按原始顺序返回，API 保证 index 与输入顺序对应
-    return [item.embedding for item in sorted(response.data, key=lambda x: x.index)]
+    items = sorted(response.data, key=lambda x: x.index)
+    if [item.index for item in items] != list(range(len(texts))):
+        raise ValueError("missing or duplicate embedding index")
+    return [item.embedding for item in items]
 
 vecs = embed_texts(["向量数据库是什么", "RAG 的原理"], dimensions=512)
 print(f"维度: {len(vecs[0])}")  # 512
@@ -259,12 +266,12 @@ import httpx
 
 def embed_ollama(text: str, model: str = "nomic-embed-text") -> list[float]:
     resp = httpx.post(
-        "http://localhost:11434/api/embeddings",
-        json={"model": model, "prompt": text},
+        "http://localhost:11434/api/embed",
+        json={"model": model, "input": text},
         timeout=30.0,
     )
     resp.raise_for_status()
-    return resp.json()["embedding"]
+    return resp.json()["embeddings"][0]
 ```
 
 生产环境若需更高吞吐，可换用 vLLM 或 Text Embeddings Inference（TEI）以支持连续批处理。
@@ -278,6 +285,8 @@ from sentence_transformers import SentenceTransformer
 from itertools import islice
 
 def batch_iter(iterable, size: int):
+    if size <= 0:
+        raise ValueError("size must be positive")
     it = iter(iterable)
     while chunk := list(islice(it, size)):
         yield chunk
@@ -286,13 +295,13 @@ model = SentenceTransformer("BAAI/bge-base-zh-v1.5")
 
 all_texts: list[str] = [...]  # 数以万计的文档片段
 
-all_vecs = []
 for batch in batch_iter(all_texts, size=256):
     vecs = model.encode(batch, batch_size=256, normalize_embeddings=True)
-    all_vecs.extend(vecs.tolist())
+    # 逐批交给持久化写入/消费方；不要继续积攒全部向量。
+    persist_batch(batch, vecs)  # 业务适配器示意，非模型库 API
 ```
 
-对于热点文本（如高频 query），可在 Redis 中缓存 `(model_name, text_hash) -> vector`，避免重复计算。
+对于热点文本（如高频 query），可在 Redis 中缓存 `(授权范围, 编码契约及精确版本, 已规范化输入摘要) -> vector`，避免重复计算。
 
 ## 对比学习与微调
 
@@ -300,7 +309,7 @@ for batch in batch_iter(all_texts, size=256):
 
 现代嵌入模型几乎都通过对比学习（Contrastive Learning）训练。其核心思想是：给定一个锚点文本（anchor），将语义相近的正样本对（positive pair）的向量拉近，同时将随机抽取或难负样本挖掘得到的负样本（negative）推远。常用的损失函数有 InfoNCE 和 Triplet Loss。
 
-这种训练方式的优势在于不需要人工标注类别标签，只需构造（anchor, positive, negative）三元组——搜索日志中的点击数据、问答对、平行翻译语料都可以作为天然的正样本来源。
+这种训练方式的优势在于不需要人工标注类别标签，可以构造有质量控制的（anchor, positive, negative）三元组；并非所有损失都要求显式三元组——搜索日志中的点击数据、问答对、平行翻译语料都可以作为天然的正样本来源。
 
 ### 何时触发微调
 
@@ -353,11 +362,11 @@ def recall_at_k(query_vecs, doc_vecs, relevant_doc_ids: list[list[int]], k: int 
 3. 将这些（查询, 正样本文档 id）对作为评估集，计算候选模型的 recall@K。
 4. 同时计算 MRR（Mean Reciprocal Rank）以衡量相关文档的排名质量。
 
-这个评估集同时可以作为微调数据集的基础。
+微调数据与最终留出评估集必须独立，按文档/主题等防止泄漏；不能把同一评估集加入训练再报告其得分。合成查询也需人工核验相关性与多正例。
 
 ## 常见误区
 
-**误区一：维度越高效果越好。** 维度是模型架构的固有属性，不能独立决定质量。训练数据质量和对比学习目标对效果的影响远大于维度本身，盲目追求高维度只会增加存储和索引开销。
+**误区一：维度越高效果越好。** 维度是模型架构的固有属性，不能独立决定质量。训练数据质量和对比学习目标也会显著影响效果，贡献大小需实际对照，盲目追求高维度只会增加存储和索引开销。
 
 **误区二：维度相同就能混用。** 未配套训练或对齐的编码器不能随意混用；兼容的 Query/Document 双编码器可以不同权重。若更换文档编码器或破坏原编码契约，应重新生成受影响文档向量并重建索引；只改查询侧且经验证仍兼容时，不能机械地断言必须重算全部文档。
 
@@ -370,8 +379,8 @@ def recall_at_k(query_vecs, doc_vecs, relevant_doc_ids: list[list[int]], k: int 
 - 选型时先在目标数据上运行 recall@K 离线评估，而不是直接以排行榜为准。
 - 按模型约定选择归一化和相似度度量；目标是余弦检索时，可将查询与文档都归一化后用内积保持排序，性能在目标数据库上实测。
 - 分块策略要与模型的 token 上限匹配，保留语义完整性并设置合理的 overlap（10–15% 的 chunk 长度）。
-- 批量入库时使用 `batch_encode`，batch_size 设为显存允许的最大值，避免逐条调用浪费吞吐。
-- 对高频 query 建立缓存层，相同文本（以模型名 + 文本哈希为键）不重复计算。
+- 批量入库时使用 `batch_encode`，batch_size 按延迟、峰值内存、吞吐与并发实测选择，不强求最大，避免逐条调用浪费吞吐。
+- 对高频 query 建立缓存层，相同文本（缓存键包含授权范围、模型/编码角色/版本、预处理及文本摘要）不重复计算。
 - 模型确定后，向量数据库的 HNSW 参数（`M`、`ef_construction`）需要结合向量维度和数据规模重新调优。
 - 领域专属场景（金融、法律、医疗、代码）若通用模型召回率不达标，优先考虑用对比学习在领域数据上微调，而不是无限堆叠更大的通用模型。
 
@@ -444,3 +453,5 @@ RAG 系统入库和查询时用的嵌入模型，应该怎样？
 - [BAAI：bge-reranker-v2-m3 模型卡](https://huggingface.co/BAAI/bge-reranker-v2-m3)
 - [DPR 官方实现：配套 Query 与 Context 编码器](https://github.com/facebookresearch/DPR/blob/main/dpr/models/hf_models.py)
 - [Sentence Transformers：InformationRetrievalEvaluator](https://sbert.net/docs/package_reference/sentence_transformer/evaluation.html#informationretrievalevaluator)
+
+- [Ollama Embeddings API](https://docs.ollama.com/api/embed)

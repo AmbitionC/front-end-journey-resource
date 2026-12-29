@@ -74,7 +74,7 @@ http {
 
 ## 反向代理基础配置
 
-`proxy_set_header` 是反向代理中最容易被忽视的关键点——不正确透传会导致后端无法获取真实客户端信息：
+`proxy_set_header` 是反向代理中最容易被忽视的关键点——不正确透传会导致后端无法获取可靠客户端信息。以下配置假设 Nginx 直接面向客户端；多层可信代理要另外配置 realip 与信任链。：
 
 ```nginx
 location /api/ {
@@ -86,8 +86,8 @@ location /api/ {
     # 真实客户端 IP（单层代理用此字段）
     proxy_set_header X-Real-IP         $remote_addr;
 
-    # 多层代理时追加的 IP 链（如 CDN → Nginx → 后端）
-    proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+    # 单层直连入口覆盖用户任意提供的转发链
+    proxy_set_header X-Forwarded-For   $remote_addr;
 
     # 告知后端原始协议是 HTTP 还是 HTTPS
     proxy_set_header X-Forwarded-Proto $scheme;
@@ -103,7 +103,7 @@ Express 默认依据直接连接地址计算 `req.ip`。需要使用代理头时
 server {
     listen 80;
     server_name api.example.com;
-    return 301 https://$host$request_uri;
+    return 301 https://api.example.com$request_uri; # 跳已配置域名，不回显任意 Host
 }
 
 server {
@@ -132,7 +132,7 @@ server {
         proxy_set_header Connection "";
         proxy_set_header Host              $host;
         proxy_set_header X-Real-IP         $remote_addr;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For   $remote_addr;
         proxy_set_header X-Forwarded-Proto https;
     }
 }
@@ -163,7 +163,7 @@ upstream agent_api {
     server 10.0.0.2:8080 weight=1;
     server 10.0.0.3:8080 backup;    # 备用节点，主节点全故障时启用
 
-    # ip_hash; # 同 IP 始终路由到同一节点
+    # ip_hash; # 另选此策略时应移除 backup，节点故障/变更可能重分配同 IP
     # least_conn; # 优先路由到当前连接数最少的节点
 
     keepalive 32; # 每 worker 缓存的空闲上游连接上限，不是总连接数
@@ -213,7 +213,7 @@ location /v1/chat/completions {
 
     proxy_set_header Host              $host;
     proxy_set_header X-Real-IP         $remote_addr;
-    proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-For   $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 ```
@@ -238,7 +238,7 @@ location /ws/ {
 
     proxy_set_header Host            $host;
     proxy_set_header X-Real-IP       $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-For $remote_addr;
 }
 ```
 
@@ -299,7 +299,7 @@ gzip_vary on;
 ## 面试要点
 
 - **正向代理与反向代理的区别**：前者代表客户端访问目标服务，后者代表服务入口选择后端；是否隐藏来源或拓扑，还取决于协议和信息暴露。
-- **`X-Forwarded-For` 的作用**：记录请求经过的代理链路，后端通过此字段获取真实客户端 IP，用于日志、限流、风控。多层代理时值为逗号分隔的 IP 链。
+- **`X-Forwarded-For` 的作用**：记录请求经过的代理链路，后端只按受控可信代理链解析该字段，不能信任原始用户传入的值，再用于日志、限流、风控。多层代理时值为逗号分隔的 IP 链。
 - **为什么 SSE 常关闭响应缓冲**：减少事件被积攒后发送的延迟，并结合上游输出、其他代理与客户端作端到端验证。
 - **WebSocket 握手原理**：客户端发送 `Upgrade: websocket` + `Connection: Upgrade` 头，服务端返回 `101 Switching Protocols`，之后连接升级为全双工 WebSocket 协议。Nginx 需要透传这两个头并使用 HTTP/1.1。
 - **`keepalive` 在 upstream 中的意义**：缓存可复用的空闲上游连接，减少重复建连；它不是活动连接或请求总量限制，实际收益要测量。
