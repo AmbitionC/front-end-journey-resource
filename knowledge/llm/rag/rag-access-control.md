@@ -52,10 +52,10 @@ const results = await vectorStore.search(queryVector, decision.compiledFilter);
 查询 embedding、检索结果、重排结果和最终答案缓存都可能泄漏。缓存键至少包含租户、主体/权限集合摘要、策略版本、数据集版本、查询和模型/检索版本：
 
 ```text
-tenant:{tenantId}:authz:{policyHash}:dataset:{version}:query:{queryHash}
+tenant:{tenantId}:authz:{effectiveScopeDigest}:policy:{policyVersion}:dataset:{version}:retrieval:{retrievalVersion}:model:{modelVersion}:query:{queryHash}
 ```
 
-若资源是用户私有，不能仅用 group 摘要。缓存值也保存来源 ID，撤权或删除时按反向索引失效。不要在共享 CDN 缓存带私有上下文的回答；HTTP `Vary` 也无法替代业务级授权隔离。
+若资源是用户私有，不能仅用 group 摘要。缓存值也保存来源 ID，撤权或删除时按反向索引失效。在直接返回缓存答案前也要核对现行允许范围及有效版本/删除状态，不能把旧缓存命中视作继续授权。不要在共享 CDN 缓存带私有上下文的回答；HTTP `Vary` 也无法替代业务级授权隔离。
 
 ## 上下文、工具与日志继续执行同一策略
 

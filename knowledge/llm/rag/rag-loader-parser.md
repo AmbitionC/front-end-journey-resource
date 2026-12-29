@@ -19,7 +19,7 @@ type LoadedAsset = {
 
 它负责下载超时、大小限制、校验和、MIME sniffing、压缩包边界、字符集和解密，但不应该凭文件名把 `.pdf` 当作可信格式。声明 MIME、扩展名和内容探测结果不一致时，应记录冲突并进入策略判断。
 
-Loader 也不应把所有输入一次读入内存。[Apache Tika Parser 接口](https://tika.apache.org/2.6.0/parser.html) 的设计强调流式解析，避免巨大文档必须整体驻留内存；这个原则同样适用于下载与解压层。压缩包要限制文件数量、展开大小和嵌套深度，防止 zip bomb。
+上面的 Uint8Array 是适合已限制大小的小对象类型；大输入应使用 `ReadableStream` 或 `AsyncIterable<Uint8Array>` 一类的受限流，并在完整读取和校验后确认最终指纹与状态。Loader 不应把所有输入一次读入内存。[Apache Tika Parser 接口](https://tika.apache.org/2.6.0/parser.html) 的设计强调流式解析，避免巨大文档必须整体驻留内存；这个原则同样适用于下载与解压层。压缩包要限制文件数量、展开大小和嵌套深度，防止 zip bomb。
 
 ## Parser：从内容流恢复结构
 
