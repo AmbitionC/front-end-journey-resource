@@ -185,7 +185,7 @@
       "id": "mcp-protocol:mermaid:25",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/agent/mcp-protocol.md",
-      "articleSha256": "f72baf42ce8428c87153ebfca9bfd2aa7774b74eb54f52a5659ca8faac312723",
+      "articleSha256": "883a53e10211e7cdf483bc3666440fda4ec7adb2d3f6de2279e78b34fc3ab56e",
       "line": 25,
       "sourceText": "sequenceDiagram\n    participant User as 用户\n    participant Host as Host (Claude Desktop / 你的应用)\n    participant Client as MCP Client\n    participant Server as MCP Server (文件系统/GitHub/数据库)\n\n    User->>Host: \"我桌面上有哪些文档？\"\n    Host->>Client: 激活 MCP Client\n    Client->>Server: 初始化、协商能力与 tools/list\n    Server-->>Client: [read_file, list_directory, ...]\n    Client->>Host: 将工具描述注入 LLM 上下文\n    Host->>Client: call_tool(\"list_directory\", {path: \"~/Desktop\"})\n    Client->>Server: tools/call（校验后的参数）\n    Server-->>Client: [\"report.pdf\", \"notes.md\", ...]\n    Client-->>Host: 工具结果\n    Host-->>User: \"你桌面上有 report.pdf 和 notes.md...\"\n",
       "sourceSha256": "169b15661b2709afc1bb13bbe4c10089615058590eb0b3a6fb2c97a7a9f3b555",
