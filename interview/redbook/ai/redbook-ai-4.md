@@ -1,11 +1,81 @@
 ### 小红书一面：检索评测、上下文压缩与任务幂等
 
-公司：小红书；轮次：一面。原记录标题标注“10.21”，未明确面试年份。原文讨论 Agent 平台项目，没有明确正式岗位名称。本文选录原题 11–25，合并为检索评测、上下文压缩、工具执行边界与消息任务可靠性四组；未展开原题 1–7 的个人介绍与项目交付经历、8–10 的 Service 共享字段并发异常及 26 的反问。
+公司：小红书；轮次：一面。原记录标题标注“10.21”，未明确面试年份。原文讨论 Agent 平台项目，没有明确正式岗位名称。按原帖25个面试官问题记录；26是候选人的反问。以下短答为编辑补充，不能视为现场回答或实测收益。
 
-以下答案、小例子和设计取舍均为编辑补充，不能视为候选人的现场回答、项目实现或实测收益。原文中“recall”没有给出指标定义，本文按检索召回效果解释，并说明标注口径。
+## 原始提问
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）先介绍你自己的工作。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+说明本人实际工作、职责和可验证结果。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）你这里的 Agent 平台包括哪些功能？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+按真实平台模块、用户、输入输出及接口列功能，未披露内容不补。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）选一个你独立完成的模块，从需求、方案、验收讲一下。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+选真实负责模块，需求约束、备选、实现和验收，保失败与结果证据。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）你怎么评估这套流程是合理、准确的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+定义可验证目标和不变量、代表输入、预期结果与独立评测；真实业务成功≠模型分数。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（5）如果让你设计边界，你会怎么设计？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+说明任务、工具、数据及副作用边界；授权最小、范围和参数由可信服务检查。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（6）哪些功能已经投入使用？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+按真实已投入使用的功能、版本和证据答，不能把demo当上线。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（7）哪些真实功能已上线？收集到什么反馈？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+真实上线证据、反馈采集及统计分母；未公开数据不编。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（8）还原一下那个并发异常问题。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+原文未公开并发异常具体场景，需复现输入、并发顺序、共享对象与错误日志，最小反例验证假设。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）Service 里哪些字段被共享了？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+原帖未给具体字段；查看单例Service可变实例字段、缓存或共享集合，是否跨请求复用，不能猜实际字段名。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（10）怎样的执行顺序最终导致什么报错？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+用并发时序证明共享字段交错如何错误，并对照日志/测试；原始报错未知不补。
 
 <details data-knowledge-key="rag-evaluation">
-<summary>（1）混合检索与 recall 的结果怎样验真，换一批题还有效吗？</summary>
+<summary>（11）混合检索与 recall 的结果是否可信？</summary>
 </details>
 
 先由领域人员标注相关证据与必要事实，再分别评估召回、排序和最终答案。把调参题与冻结测试题隔离，换题时检查查询类型、代码版本和权限分布；100 道题上的好结果不能直接证明泛化。
@@ -18,8 +88,29 @@
 
 知识导航：[RAG 评估与优化](../../../knowledge/llm/rag/rag-evaluation.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）每道题大概涉及哪些相关文件？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+依据真实题目关联文件及标注规则，记录文件版本、必要证据跨度；原帖没给数量。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）正确答案谁来标注？怎么标注？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+领域人员独立标注所需证据与正确答案，必要双核冲突、冻结评测集，未知或多解标注规则明确。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（14）现在有 100 道题，换一批题这个机制还有效吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+留出从未调参的题集、不同难度/来源切片，比较召回、排序、答题忠实与质量；不只在原100训练/调参题测试。
+
 <details data-knowledge-key="prompt-context-compression">
-<summary>（2）上下文压缩省了多少 token，usage 怎样计量，换模型后摘要怎样保持正确？</summary>
+<summary>（15）上下文压缩降低 token 消耗是怎么统计的？</summary>
 </details>
 
 usage 是具体供应商、具体调用的用量记录。应汇总业务调用、摘要、重试及其他模型步骤，在同任务与质量约束下比较净消耗；摘要保留来源和覆盖区间，用版本校验防止迟到旧摘要覆盖新决定。
@@ -34,8 +125,43 @@ usage 是具体供应商、具体调用的用量记录。应汇总业务调用�
 
 知识导航：[上下文压缩、摘要与裁剪](../../../knowledge/llm/prompt/prompt-context-compression.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（16）你怎么理解实际返回的 usage 字段？它代表什么？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+API usage通常报告输入/输出及提供方定义的缓存、推理等Token字段；按实际版本字段和收费口径区分，不能直接当字数。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（17）节省的量包括哪些？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+同任务与同配置基础线，分输入历史、系统/工具、运行轮数、输出和缓存计量，报告总合格任务成本而不是只看某一轮。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（18）用户先用模型 A，后切到模型 B，摘要如何避免保留旧内容？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+摘要是带版本和来源的工作视图，不保存某模型临时控制配置；切模型后重建工具/系统及当前条件，核旧摘要事实、未完成副作用和当前任务。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（19）省了这么多 token 后，问答质量有没有下降？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+用固定任务评估回答正确/证据/关键约束保留、失败回放和成本；节省Token不证明质量不降。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（20）工具调用里的用户确认，也就是 human-in-the-loop 是怎么做的？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+Human-in-the-loop要绑定明确动作、对象、参数指纹、身份和有效期，并在服务端实际执行时再次校验，审批不能由模型代签。
+
 <details data-knowledge-key="agent-intent-clarification">
-<summary>（3）“用上次那个模型处理这张图”怎样补参，HITL 与服务端校验怎样配合？</summary>
+<summary>（21）用户说“用上次那个模型处理这张图”，但没说清模型和处理内容，Agent 如何补齐参数？</summary>
 </details>
 
 先从有来源的历史查找模型与操作候选，缺少关键槽位就澄清。形成确定参数后按动作风险决定是否审批；批准绑定具体调用快照，执行端仍独立检查类型、范围、资源归属、权限和有效期。
@@ -48,8 +174,22 @@ usage 是具体供应商、具体调用的用量记录。应汇总业务调用�
 
 知识导航：[意图识别、澄清反问与对话路由](../../../knowledge/llm/agent/agent-intent-clarification.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（22）服务端是否要做类型、范围、资源存在性、权限等校验？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+是。服务端验证类型、数值范围、资源真实存在与当前授权，再执行；JSON Schema只覆盖结构，不能证明业务权限。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（23）你用 MQ，并通过任务 ID 和状态判断命令幂等；如果发送端一个、接收端多个，会怎样？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+多消费者可竞争任务，消息可能重复/重新投递；对稳定业务ID记录状态/唯一约束，采用原子领取和有界租期，写入事务维护业务幂等。
+
 <details data-knowledge-key="agent-queue-worker">
-<summary>（4）MQ 多消费者怎样取得执行权，写 MySQL 后 ACK 前崩溃会怎样？</summary>
+<summary>（24）两个消费者同时接到待执行任务，如何避免多个消费者同时处理？</summary>
 </details>
 
 不要先读状态再无条件执行。用业务任务 ID 和原子条件更新取得执行权，结果与终态在同一事务提交后再 ACK。提交后 ACK 前崩溃可能重投，后续消费者读取已完成结果并确认，不重做副作用。
@@ -63,3 +203,15 @@ usage 是具体供应商、具体调用的用量记录。应汇总业务调用�
 如果业务结果和 `completed` 已在一个 MySQL 事务提交，随后进程在 ACK 前崩溃，新消费者应按任务 ID 读出完成状态与已有结果，然后确认这次投递。若业务写库、状态更新分成两步，或副作用在外部服务，则存在“效果发生、状态未记录”的窗口，需业务唯一约束、贯穿下游的操作 ID 或对账协议；不能宣称 MQ + 状态字段就实现跨系统严格只执行一次。也不能在发现 running 后直接丢掉唯一通知而没有可靠租约恢复扫描器。
 
 知识导航：[队列、Worker 与长任务执行](../../../knowledge/llm/production/agent-queue-worker.md)。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（25）任务结果已写 MySQL，但 ACK 前消费者进程崩了，会怎样？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+结果已落库但ACK丢失会导致再次投递；消费者按同业务请求/幂等记录返回既有结果，业务写与去重状态最好同事务；不重复执行。
+
+## 其他环节
+
+原帖反问后自述约1小时收到二面邀约，非正式二面结果。
+
