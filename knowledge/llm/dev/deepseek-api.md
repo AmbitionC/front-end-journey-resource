@@ -5,9 +5,9 @@
 DeepSeek 同时提供 OpenAI 与 Anthropic 风格的兼容入口。这里的“兼容”主要指请求结构和 SDK 使用方式相近，并不意味着模型名称、扩展参数、错误行为和能力边界完全相同。迁移时必须重新检查这些差异。
 
 ![DeepSeek API 的请求、思考与工具闭环。业务服务在服务端保存密钥，通过 OpenAI 或 Anthropic 风格的兼容入口请求，请求发往哪里由 baseURL 决定，但模型名、扩展参数和错误行为仍要核对。模型可以用非思考模式或思考模式；思考模式会返回 reasoning_content 和 content 两部分，content 才是给用户的最终回答，部分采样参数会被忽略。如果模型发起工具调用，业务服务校验参数后执行工具，再把工具结果交回；思考模式下继续会话时，必须回传上一条 assistant 消息里的 reasoning_content，否则可能得到 400。模型名用环境变量配置，上线前核对官方模型与计费页](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/deepseek-api-thinking-tools-v4.dark.png)
-*图：思考模式返回推理文本和最终回答两部分，只把 content 展示给用户；继续会话时要回传上一条 reasoning_content。*
+*图：思考模式可返回协议衔接字段与最终回答，只把 content 用于用户可见回答。图中工具回填仅展示相邻回合交接；当前携带 tools 的请求要保留此前各轮协议所需 reasoning_content，不携带 tools 时不需回传，见下文。*
 
-截至 2026 年 7 月，官方文档列出的主力模型是 `deepseek-v4-flash` 与 `deepseek-v4-pro`。历史别名 `deepseek-chat`、`deepseek-reasoner` 已进入弃用窗口，不应继续写进新项目。模型和价格会变，生产代码应通过环境变量配置，并在上线前核对官方模型与计费页。
+截至 2026 年 7 月，官方文档列出的主力模型曾是 `deepseek-v4-flash` 与 `deepseek-v4-pro`。2026-12-29 重新核验官方模型价格页：推荐 Flash API 名 `deepseek-flash` 对应 DeepSeek-V4.1-Flash-1214；`deepseek-v4-pro` 对应 DeepSeek-V4-Pro-0813；旧 Flash 名仍可调用但已转到新 Flash 服务。更早的 `deepseek-chat`、`deepseek-reasoner` 不作为新项目默认。模型和价格会变，生产代码应通过环境变量配置，并在上线前核对官方模型与计费页。
 
 ## 一、最小可用接入
 
@@ -64,7 +64,7 @@ const result = await client.chat.completions.create({
 需要注意：
 
 - 思考模式下，部分采样参数可能被忽略，不能把旧的温度调参经验直接套用。
-- 当一轮思考产生工具调用时，继续会话必须按官方协议回传上一条 assistant 消息中的 `reasoning_content`；丢失它可能得到 `400`。
+- 当前 Chat Completion 思考模式下，若后续请求携带 tools 参数，须按官方协议回传此前各轮所需 reasoning_content；丢失可能返回 400。若请求不携带 tools，则无需回传，该字段即便传入也会被忽略、不进入上下文。其他协议按对应接口约定。
 - 推理更长通常意味着延迟和费用更高。只有复杂规划、数学推理、代码诊断等任务才值得默认开启。
 - 不要依赖内部推理文本作为稳定接口。业务决策应依赖结构化输出、工具结果和独立校验。
 
@@ -74,7 +74,7 @@ const result = await client.chat.completions.create({
 
 ```ts
 const stream = await client.chat.completions.create({
-  model: process.env.DEEPSEEK_MODEL ?? "deepseek-v4-flash",
+  model: process.env.DEEPSEEK_MODEL ?? "deepseek-flash",
   messages: [{ role: "user", content: "分步骤解释 HTTP 缓存。" }],
   stream: true,
 });
@@ -115,11 +115,11 @@ const tools = [{
 1. 模型返回 `tool_calls`。
 2. 服务端按 JSON Schema 校验参数，并验证当前用户是否有权访问该订单。
 3. 对写入、付款、发送消息等副作用操作要求用户确认。
-4. 设置超时、并发限制和幂等键，执行真实函数。
+4. 设置超时、并发限制，写操作按稳定幂等键由执行端原子去重并确认未知结果后再决定是否重试，执行真实函数。
 5. 将工具结果与对应 `tool_call_id` 一起回传。
 6. 重复直到模型给出最终文本，或达到最大循环次数。
 
-`strict` 只能提高参数结构符合 Schema 的概率，不能替代业务权限、金额范围、资源归属和输入净化。工具输出同样可能包含恶意内容，送回模型前仍需按不可信输入处理。
+DeepSeek 当前 Tool Calls 的 strict Beta 模式需要 beta base URL、所有函数 strict:true 以及支持的 Schema 子集，可约束生成参数符合 Schema；普通模式不能保证这一点。结构约束仍不能替代业务权限、金额范围、资源归属和输入净化。工具输出同样可能包含恶意内容，送回模型前仍需按不可信输入处理。
 
 ## 五、JSON 输出
 
@@ -127,20 +127,24 @@ const tools = [{
 
 ```ts
 const result = await client.chat.completions.create({
-  model: process.env.DEEPSEEK_MODEL ?? "deepseek-v4-flash",
+  model: process.env.DEEPSEEK_MODEL ?? "deepseek-flash",
   messages: [{
     role: "user",
-    content: "请只返回 JSON，字段为 summary:string、risks:string[]。分析这段发布计划……",
+    content: '请只返回 JSON，格式示例：{"summary":"概要","risks":["风险"]}。分析这段发布计划……',
   }],
   response_format: { type: "json_object" },
   max_tokens: 1_000,
 });
 
-const raw = result.choices[0]?.message.content ?? "{}";
+const choice = result.choices[0];
+const raw = choice?.message.content;
+if (choice?.finish_reason !== "stop" || !raw?.trim()) {
+  throw new Error("JSON 输出为空或未完整结束");
+}
 const value = JSON.parse(raw); // 随后使用 Zod/Ajv 校验
 ```
 
-提示词必须明确要求 JSON，并预留足够的输出 token，避免对象被截断。即使 JSON 能解析，也不代表字段值在业务上有效。
+提示词必须明确要求 JSON 并提供目标 JSON 示例，预留足够输出 token。官方说明非 JSON 输出可能被替换成空格，即便 stop 也可能空白；不能把缺失或空白默认为 {}。即使 JSON 能解析，也不代表字段值在业务上有效。
 
 ## 六、错误、重试与可观测性
 
@@ -194,10 +198,10 @@ const value = JSON.parse(raw); // 随后使用 Zod/Ajv 校验
 
 - A. 把 `reasoning_content` 作为最终回答的一部分展示给用户
 - B. 旧的温度调参经验可以直接套用
-- C. 出现工具调用时，按协议回传 `reasoning_content`
+- C. 后续请求携带 tools 时，按协议回传此前各轮所需 `reasoning_content`
 - D. 所有请求都默认开启思考模式，质量最好
 
-**答案：C。** 丢失 `reasoning_content` 可能得到 400。思考模式下部分采样参数可能被忽略；推理更长意味着更高延迟和费用，只在复杂任务上值得开启。
+**答案：C。** 携带 tools 时丢失协议所需 reasoning_content 可能得到 400；不携带 tools 时无需回传。思考模式下部分采样参数可能被忽略；推理更长意味着更高延迟和费用，只在复杂任务上值得开启。
 
 ### 高频考点题 3：错误码处理
 
