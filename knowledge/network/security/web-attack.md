@@ -11,13 +11,13 @@ Web 攻击的共同根因，是不可信数据跨过边界后被某个解释器�
 
 SQL 注入通过输入改变查询结构；参数化查询把 SQL 与参数分离。动态表名、排序字段等不能作为普通参数时，使用固定映射 allowlist。数据库账号再采用最小权限，避免一次注入直接拥有管理能力。
 
-命令执行尽量使用不经过 shell 的参数数组 API。路径访问先解析到规范路径，再验证结果仍位于允许根目录内，并考虑符号链接；只删除字符串里的 `../` 会被编码与组合路径绕过。
+命令执行尽量使用不经过 shell 的参数数组 API。路径访问先解析到规范路径，再验证结果仍位于允许根目录内，并考虑符号链接与检查后路径被替换的竞争；有敌手可写目录时，应通过受限目录句柄、拒绝跟随越界链接等真实执行层合同约束文件打开，而非仅作一次字符串检查；只删除字符串里的 `../` 会被编码与组合路径绕过。
 
 ## XSS：按上下文编码
 
 [OWASP XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)区分不同输出上下文、安全 sink 与 sanitization。模板默认转义通常保护 HTML 文本，但不自动让数据安全进入 `innerHTML`、事件属性、`javascript:` URL 或拼接脚本。
 
-优先使用 `textContent`、属性 setter 等安全 DOM API。确实要接收富文本时，使用持续维护的 sanitizer，限制元素、属性和 URL scheme，并在服务端保存前与客户端显示前明确同一策略。
+优先使用 `textContent`、仅用于安全属性的 setter 等 DOM API；href/src 等 URL 属性仍须验证协议及目标，事件属性不视为安全 sink。确实要接收富文本时，使用持续维护的 sanitizer，限制元素、属性和 URL scheme，并在服务端保存前与客户端显示前明确同一策略。
 
 ```javascript
 // 安全地把用户输入当文本，而不是 HTML。
@@ -53,7 +53,7 @@ CORS 规定浏览器允许哪些跨源访问，不替代用户授权或请求意
 
 ## CSP 是纵深防御
 
-[Content Security Policy Level 3](https://www.w3.org/TR/CSP3/)定义 source list、nonce/hash 与脚本执行模型。严格 CSP 可让页面只执行带正确 nonce/hash 的脚本，并通过 report-only/报告端点发现违规。
+[Content Security Policy Level 3](https://www.w3.org/TR/CSP3/)定义 source list、nonce/hash 与脚本执行模型。以 nonce/hash 为核心的严格 CSP 可约束初始脚本；启用 strict-dynamic 时可能授权受信脚本动态加载的后续脚本，具体执行按策略与浏览器支持，并通过 report-only/报告端点发现违规。
 
 CSP 不能替代上下文编码和 sanitization。宽泛的 `unsafe-inline`、可控第三方源、把 nonce 泄漏到可注入模板，都会削弱效果。迁移时先用 Report-Only 收集真实依赖，再逐步去掉内联脚本和过宽来源。
 
