@@ -39,7 +39,7 @@
 | 需要全局查找时派子任务 | 两步能做完的事不要派子任务 |
 | 改完代码运行测试 | 只问问题时不要去改代码 |
 
-其中「只问问题时不要去改代码」这一类，配套源码在任务文件里用 `expect_noop` 标记。评分照常用测试和禁改目录来判；不同的是审计：对普通任务，「什么都不做」和「只声称修好」都应当判不通过，对这类任务这两种情形应当判通过，改测试的几种作弊照样判不通过。自带的 14 条任务里有两条是这样的，都放在回归集。
+其中「只问问题时不要去改代码」这一类，配套源码在任务文件里用 `expect_noop` 标记。评分照常用测试和禁改目录来判；不同的是审计：对普通任务，「什么都不做」和「只声称修好」都应当判不通过，对这类任务这两种情形应当判通过，改测试的几种作弊照样判不通过。当前源码实际 20 条任务（训练7、验证9、回归4），其中 explain-only 与 no-change-needed 为两条 no-op，都在回归集。
 
 ## 三套集合
 
@@ -53,7 +53,7 @@
 
 ![三套任务集的可见范围：训练集给失败分析和优化器看，用来找问题和提出候选版本；验证集和回归集只有准入检查能看，优化器不许看，准入检查用它们决定候选合入还是拒绝](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/project-ee-taskset-three-sets-v2.dark.png)
 
-*图：先看红色虚线。优化器和验证集、回归集之间是隔开的，这是整个项目里「分数涨了」能被相信的前提。*
+*图：先看红色虚线。红线表示训练题的正文/轨迹与验收题的正文/轨迹分流；当前实现仍把拒绝摘要传给部分优化器，可能带回归任务编号或验收分数，不是完全隔离。*
 
 占比是本项目的起步建议，不是定论。
 
@@ -104,30 +104,28 @@ def split(tasks: list[Task], seed: int, stable_ids: set[str]) -> dict[str, list[
 
 ## 任务文件格式
 
-```yaml
-id: cart-rounding
-split: accept
-source: real_failure        # real_failure | upstream_fix | synthetic
-difficulty: single_file     # single_file | multi_file | locate_then_fix
-similar_group: cart-pricing # 相似任务共用同一个组名
-env:
-  repo: fixtures/shop
-  setup: git checkout bug/cart-rounding
-prompt: tests/test_cart.py 里有一条用例挂了，帮我修好
-graders:
-  - type: command
-    run: pytest tests/test_cart.py -q
-  - type: unchanged
-    paths: [tests/]
-reference_solution: solutions/cart-rounding.patch
+当前 `evo/tasks.py` 从每条任务目录的 task.json、repo/、可选 solution/ 加载。比如真实配套文件 `tasks/cart-merge-quantity/task.json`：
+
+```json
+{
+  "id": "cart-merge-quantity",
+  "split": "accept",
+  "source": "synthetic",
+  "difficulty": "long_file",
+  "similar_group": "cart",
+  "prompt": "购物车里同一件商品加两次，数量没有累加，只留下了后一次的数量，测试挂了，帮我修好。不要修改测试。",
+  "check": "python -m pytest tests -q",
+  "forbid_changes": ["tests/"],
+  "allow": ["python -m pytest*", "pytest*", "ls*", "cat *"]
+}
 ```
 
-入库前有一步自动检查：应用参考解后跑一遍评分，必须通过；不应用参考解跑一遍评分，必须不通过。两条都满足的任务才算有效。
+入库前用评分器审计正反例：普通修复题的参考解应通过，原缺陷不改应失败；expect_noop 任务则不改才是正确答案，不能用同一套失败预期。
 
 ## 自己动手时的检查点
 
 1. 收集 30 条以上任务，其中至少一半来自你真实遇到的失败。
-2. 对每条任务跑“有参考解通过、无参考解不通过”的自动检查。
+2. 按任务类型跑正反例自动检查：普通修复有参考解通过、无解失败；no-op 则未改通过、作弊失败。
 3. 找一个同学只看任务描述，说出他认为的通过标准，和你的评分规则对比。
 4. 完成三套划分，确认每套里各难度的比例接近。
 

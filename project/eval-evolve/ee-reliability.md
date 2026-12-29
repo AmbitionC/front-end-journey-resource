@@ -4,7 +4,7 @@
 
 ## 同一条任务要跑多次
 
-模型输出有随机性。一条任务跑 5 次，可能过 3 次。只跑一次时，你看到的是通过还是失败纯属运气。
+模型输出有随机性。一条任务跑 5 次，可能过 3 次。只跑一次时，结果同时受任务、配置和随机波动影响，无法估计重复运行稳定性。
 
 每条任务跑 k 次之后，可以算出两个含义完全不同的数：
 
@@ -15,6 +15,8 @@
 
 ```python
 def reliability(runs: dict[str, list[bool]]) -> dict:
+    if not runs or any(not r for r in runs.values()):
+        raise ValueError("需要至少一条任务且每条有实际运行")
     n = len(runs)
     return {
         "pass_any": sum(any(r) for r in runs.values()) / n,
@@ -29,7 +31,7 @@ def reliability(runs: dict[str, list[bool]]) -> dict:
 
 两个数之间的差距就是不稳定的部分。差距很大时，改进的重点是稳定性而不是能力。对用户来说，一个十次里错三次的助手和一个不会做的助手差别不大。
 
-k 取多少取决于预算。本项目默认 5 次，这是在成本和稳定之间取的起步值。
+k 取多少取决于预算。本章示例设5次；当前 CLI 默认每条3次，可用 -n 5 调整。
 
 ## 把不稳定的任务找出来
 
@@ -78,7 +80,7 @@ flaky = [t for t, r in runs.items() if 0 < sum(r) < len(r)]
 
 总分上涨而有任务明显变差时，要先弄清楚变差的原因。
 
-**同一版本自己和自己比。** 把同一个版本完整跑两遍，两遍的通过率之差就是纯随机波动的大小。新版本带来的提升如果没有明显超过这个差值，就不能下结论。这个办法不需要统计知识，而且非常直观。
+**同一版本自己和自己比。** 把同一个版本完整跑两遍，两遍的通过率差可作为重复波动的粗略观测，但也可能含模型、运行负载与环境漂移，不能只凭一次差值估计全部噪声。新版本带来的提升如果没有明显超过这个差值，就不能下结论。这个办法不需要统计知识，而且非常直观。
 
 **配对的重采样。** 想要一个更正式的判断时，对任务做有放回的重采样：
 
@@ -86,7 +88,9 @@ flaky = [t for t, r in runs.items() if 0 < sum(r) < len(r)]
 def paired_bootstrap(a: dict, b: dict, n_boot: int = 10000, seed: int = 0) -> float:
     """返回“b 的平均通过率高于 a”在重采样中出现的比例。"""
     rng = random.Random(seed)
-    tasks = list(a)
+    if set(a) != set(b) or not a or any(not a[t] or not b[t] for t in a):
+        raise ValueError("两版本需有相同非空任务及真实运行")
+    tasks = sorted(a)
     wins = 0
     for _ in range(n_boot):
         sample = [rng.choice(tasks) for _ in tasks]
@@ -95,7 +99,7 @@ def paired_bootstrap(a: dict, b: dict, n_boot: int = 10000, seed: int = 0) -> fl
     return wins / n_boot
 ```
 
-这个比例接近 1 时，差距比较可信；在一半附近时，两者没有可分辨的差别。任务数很少时这个估计本身也粗糙，它是辅助判断，不是裁决。
+这个比例是对已观测任务的配对重采样差值为正的频率，不是“新版本真实更好”的后验概率。在任务样本、独立性及重复运行条件合适时可作辅助；接近1也不能代替置信区间、配对设计和独立验证。当前实现按交集比较，正式对照前还要确认任务集和评价口径完全一致。
 
 ## 报告长什么样
 
