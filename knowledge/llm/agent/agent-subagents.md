@@ -40,7 +40,7 @@ type SubagentContract<I, O> = {
 
 ## 状态与命名空间
 
-默认把子 Agent 视为单次、无状态调用：输入决定输出，结束后只保留结果和 trace。确实需要跨调用记忆时，必须使用独立命名空间和显式生命周期，避免两个专家因调用顺序变化而读到对方状态。
+默认把子 Agent 视为单次、无状态调用：不隐式沿用上次会话，以本次合同和输入为依据；即使输入相同，模型输出也不一定确定。结束后按策略只保留必要结果与 trace。确实需要跨调用记忆时，必须使用独立命名空间和显式生命周期，避免两个专家因调用顺序变化而读到对方状态。
 
 [LangGraph 的 Subgraphs 文档](https://docs.langchain.com/oss/python/langgraph/use-subgraphs)说明子图可以作为多智能体和团队分工的模块，并强调稳定命名空间与接口 schema。工程上还应把 `agentId`、`contractId`、`attempt`、`threadId` 分开：同一合同的重试不应意外创建新长期身份。
 
