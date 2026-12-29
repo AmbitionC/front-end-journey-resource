@@ -31,7 +31,7 @@ Anthropic 2026 年 3 月 24 日发文 [Harness design for long-running applicati
 
 每一轮开工前，生成者和评估者先谈好一份「冲刺合约」，写明这一轮做完的标准是什么。
 
-上下文方面，文章区分了两种做法：压缩是在原对话里做摘要，重置是带着交接文档开一个全新的对话。Claude Sonnet 4.5 需要重置才能克服上下文焦虑，Claude Opus 4.5 则不需要。
+上下文方面，文章区分了两种做法：压缩是在原对话里做摘要，重置是带着交接文档开一个全新的对话。在该团队测试中，Claude Sonnet 4.5 需要重置才能克服上下文焦虑，而 Claude Opus 4.5 无此明显现象。
 
 **关键数字**
 
@@ -51,7 +51,7 @@ Anthropic 2026 年 3 月 24 日发文 [Harness design for long-running applicati
 
 被问「怎么让 Agent 完成几个小时的长任务」时：
 
-> 我会从三方面入手。一是把规划、执行、验收分给不同角色，验收方要真的去操作产物，按事先约定的标准判，不能让执行方自评。二是管上下文，跑久了要么压缩要么带着交接文档重开对话，有的模型快到上限会急着收尾，必须重开才行。三是每一轮开工前先约定做完的标准。Anthropic 公布过对比，同一个任务单 Agent 20 分钟花 9 美元但核心功能是坏的，带 Harness 跑 6 小时花 200 美元，核心功能能用了。还有一点，Harness 的每个部件都是在补模型的短板，换了更强的模型要重新评估哪些可以拆掉。
+> 我会从三方面入手。一是把规划、执行、验收分给不同角色，验收方要真的去操作产物，按事先约定的标准判，不能让执行方自评。二是管上下文，跑久了要么压缩要么带着交接文档重开对话，有的模型快到上限会急着收尾，需要结合实测决定是否重开。三是每一轮开工前先约定做完的标准。Anthropic 公布过对比，同一个任务单 Agent 20 分钟花 9 美元但核心功能是坏的，带 Harness 跑 6 小时花 200 美元，核心功能能用了。还有一点，Harness 的每个部件都是在补模型的短板，换了更强的模型要重新评估哪些可以拆掉。
 
 **对应知识点**：[Agent Run Loop、轮次与终止条件](https://www.agent-journey.cn/knowledge?activeKey=agent-run-loop)、[上下文工程（Context Engineering）](https://www.agent-journey.cn/knowledge?activeKey=context-engineering)、[上下文压缩、摘要与裁剪](https://www.agent-journey.cn/knowledge?activeKey=prompt-context-compression)、[多智能体协作与适用边界](https://www.agent-journey.cn/knowledge?activeKey=multi-agent)
 
@@ -79,13 +79,13 @@ Anthropic 2026 年 4 月 8 日发文 [Scaling Managed Agents: Decoupling the bra
 
 **和以前有什么不同**
 
-以前谈 Agent 的容灾，重点是「定期存检查点」。这篇把状态直接从运行环境里拿了出去：日志是唯一的事实来源，大脑和手都可以随时换。这样恢复不是一个特殊流程，而是常规操作。
+以前谈 Agent 的容灾，重点是「定期存检查点」。这篇把状态直接从运行环境里拿了出去：会话日志是会话状态的恢复依据，大脑和手可以独立替换；外部副作用是否已提交，仍需对账。这样恢复不是一个特殊流程，而是常规操作。
 
 **面试里怎么用**
 
 被问「Agent 服务怎么做高可用」或「执行环境挂了怎么办」时：
 
-> 我会把三样东西分开：跑模型循环的部分、执行工具的沙箱、会话日志。日志只追加、独立存储，是唯一的事实来源。循环那层不存状态，挂了按会话编号读日志重新拉起；沙箱挂了就当成一次工具调用失败返回给模型，由它决定重试还是换路。凭证放在保险库里通过代理用，不进沙箱。Anthropic 的托管 Agent 就是这样拆的，拆完后首 token 延迟的中位数降了大约六成，因为不用等容器起来就能开始推理。
+> 我会把三样东西分开：跑模型循环的部分、执行工具的沙箱、会话日志。日志只追加、独立存储，是会话恢复依据，不保证外部操作的结果已记录。循环那层不存状态，挂了按会话编号读日志重新拉起；沙箱挂了就当成一次工具调用失败返回给模型，由它决定重试还是换路。凭证放在保险库里通过代理用，不进沙箱。Anthropic 的托管 Agent 就是这样拆的，拆完后首 token 延迟的中位数降了大约六成，因为不用等容器起来就能开始推理。
 
 **对应知识点**：[失败分类、重试、补偿与恢复](https://www.agent-journey.cn/knowledge?activeKey=agent-failure-recovery)、[状态备份、灾难恢复与任务重放](https://www.agent-journey.cn/knowledge?activeKey=agent-disaster-recovery)、[工作流状态、检查点与断点续跑](https://www.agent-journey.cn/knowledge?activeKey=agent-workflow-state)、[从零构建 Agent 运行时](https://www.agent-journey.cn/knowledge?activeKey=build-agent-framework)
 
@@ -98,13 +98,13 @@ NVIDIA、NTU、MIT 的论文 [SoL-Pi](https://arxiv.org/abs/2609.20519)（arXiv�
 最终留下的改动有四类：
 
 - 把连续的几个动作合并成一次调用。
-- 运行中随时压缩上下文。
-- 把工具返回的观察结果打包精简。
-- 压缩时专门保留证据类的内容。
+- 子任务完成时估算压缩收益，只有节省足以抵扣重写缓存等成本或接近窗口限制时才压缩。
+- 大结果先保留原件，两轮后用稳定句柄与摘录代替，可按需取回原文。
+- 把读取结果交给低成本模型精简，并对证据做确定性校验，失败时回退原件。
 
 **关键数字**
 
-在 EdgeBench 上，相对原来的 Pi：
+在 EdgeBench 已公开的 51 道任务上（共 134 道中公开的部分），相对原来的 Pi：
 
 | 模型 | token 用量 | 成本 | 得分保留 |
 | --- | --- | --- | --- |

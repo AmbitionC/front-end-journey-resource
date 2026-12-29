@@ -2,7 +2,7 @@
 
 *题图：来自 OpenAI 原文。*
 
-12 月 11 日，OpenAI 发布了新的旗舰模型 GPT-6.3 Astra。API 价格和上一代 GPT-6.2 Astra 一样，ChatGPT 付费用户的用量上限是上一代的 3 倍。
+12 月 11 日，OpenAI 发布了新的旗舰模型 GPT-6.3 Astra。API 价格和上一代 GPT-6.2 Astra 一样，发布时 OpenAI 宣布 ChatGPT Plus、Pro、Business 的 GPT-6.3 Astra 用量较上一代增至三倍。
 
 发布文章很长，大部分在讲跑分。下面只挑和做 Agent、大模型应用有关的部分。
 
@@ -37,7 +37,7 @@ OpenAI 在两个内部最难的评测上做了对比：
 
 ## 直接听、直接看：不再靠转写稿
 
-以前 OpenAI 的模型处理录音和视频，要先借助工具：把语音转成文字，从视频里抽出几张图，再交给模型。
+按这次发布说明，旧 Astra 模型分析录音和视频时要先借助工具：把语音转成文字，从视频里抽出几张图，再交给模型。
 
 这样做会丢东西。转写稿里没有语气，也没有背景里的声音；几张截图里，看不出两帧之间的细小动作。
 
@@ -98,7 +98,7 @@ OpenAI 说，这些退步主要出现在后果不严重的行为上。系统卡�
 
 **被问「多模态模型直接处理音视频，和先转写再处理有什么区别」：**
 
-> 先转写会丢信息，语气、背景音、帧和帧之间的动作都没了。GPT-6.3 Astra 把声音直接当 token 读，视频多帧合在一起编码，还能自己决定回头重看某几秒。和只读转写稿相比，token 用量和延迟会更高，选方案时要看业务需不需要这些细节。
+> 先转写会丢信息，语气、背景音、帧和帧之间的动作都没了。GPT-6.3 Astra 把声音直接当 token 读，视频多帧合在一起编码，还能自己决定回头重看某几秒。相较于只读转写稿，直接处理音视频可能增加输入量和时延；实际差值需按编码、采样和业务测量。
 
 **相关知识点**：[最小权限、授权与工具调用确认](https://www.agent-journey.cn/knowledge?activeKey=agent-permission-model)、[Human-in-the-loop 审批与人工接管](https://www.agent-journey.cn/knowledge?activeKey=agent-human-in-loop)、[多模态模型基础：文本 / 图像 / 音频](https://www.agent-journey.cn/knowledge?activeKey=llm-multimodal-basics)、[Coding Agent 的架构与执行循环](https://www.agent-journey.cn/knowledge?activeKey=agent-coding)
 
