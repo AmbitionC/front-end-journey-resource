@@ -2612,6 +2612,35 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "不用向量，也能看懂购物意图",
+            "subtitle": "Google 用大模型发现购物主题，再用小模型分类，并为公开统计加上隐私约束",
+            "key": "frontier-google-calliope",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-29",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "Google Research 先用大模型从每条长查询抽出文字线索，再对关键词聚合计数加噪、筛选，生成可读的主题目录，并给原始查询分类。论文公开实验中，CALLIOPE 在按主题描述选组的任务上优于对照，但使用更多 Token。购物产品使用蒸馏出的轻量分类器承担全量标注，论文实验不代表线上准确率和成本。"
+            },
+            "sources": [
+              {
+                "org": "Google",
+                "title": "Embedding-free topic discovery in Google Shopping",
+                "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+                "date": "2026-12-22"
+              },
+              {
+                "org": "arXiv",
+                "title": "CALLIOPE: Private Insights into AI Use, Without Embeddings",
+                "url": "https://arxiv.org/html/2610.28797v1",
+                "date": "2026-10-20"
+              }
+            ],
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-calliope-cover-v1.png"
+          },
+          {
             "label": "漏掉所有有害评论，模型也能拿高分",
             "subtitle": "Google Research 让 AI 先检查数据和评分方法，再帮研究者微调模型或改提示词",
             "key": "frontier-google-model-specializer",
