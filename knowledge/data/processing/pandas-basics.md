@@ -42,7 +42,7 @@ print(s['bob'])      # 92.0  —— 按标签访问
 print(s.iloc[1])     # 92.0  —— 按位置访问
 ```
 
-索引的意义在于：做 `merge`、`join`、`align` 时，pandas 会自动按索引对齐，避免因行序不同而产生错位。理解这一点能解释很多"结果行数不对"的 Bug。
+索引的意义在于：做 `join`、`align` 或 Series 运算时按相关索引标签对齐；`merge` 通常按显式键列匹配，避免因行序不同而产生错位。理解这一点能解释很多"结果行数不对"的 Bug。
 
 ### dtype 与内存
 
@@ -61,7 +61,7 @@ df.dtypes
 # embedded      bool
 ```
 
-`object` dtype 本质是 Python 字符串的指针数组，内存开销高；对重复值多的类别列（如来源文件名、标签），改用 `category` dtype 可节省 50–90% 内存。
+`object` dtype 可存任意 Python 对象，字符串只是其中一种；pandas 3.0 默认推断独立 str dtype，内存开销高；对重复值多的类别列（如来源文件名、标签），在低基数场景可节省内存，具体用 memory_usage(deep=True) 对照，不保证固定比例。
 
 ## 数据读取
 
@@ -129,7 +129,7 @@ df[(df['tokens'] > 256) & (df['embedded'] == False)]
 df.query("tokens > 256 and embedded == False")
 ```
 
-> **原则**：优先用 `loc` + 布尔索引，避免 `iloc` 依赖位置顺序；动态条件拼接用 `query`，它内部会编译为 numexpr 表达式，比布尔索引稍快。
+> **原则**：优先用 `loc` + 布尔索引，避免 `iloc` 依赖位置顺序；动态条件拼接用 `query`，支持的表达式可能由 numexpr 加速，视规模与 dtype 实测；不要把用户输入直接拼进 query。
 
 ## 数据变换
 
@@ -141,7 +141,7 @@ df = (
     .rename(columns={'chunk': 'content', 'tokens': 'token_count'})
     .assign(
         char_count=lambda d: d['content'].str.len(),
-        token_ratio=lambda d: d['token_count'] / d['char_count']
+        token_ratio=lambda d: d['token_count'] / d['char_count'].where(d['char_count'] != 0)
     )
     .astype({'token_count': 'int32'})
 )
@@ -155,8 +155,9 @@ df = (
 
 
 ```python
-df['source'].fillna('unknown', inplace=True)          # 类别列补占位符
-df['token_count'].fillna(df['token_count'].median())  # 数值列补中位数
+# 若 source 是 category，先显式增加 unknown 类别或转为 string
+df['source'] = df['source'].astype('string').fillna('unknown')
+df['token_count'] = df['token_count'].fillna(df['token_count'].median())  # 显式回写，确认业务允许填补
 df.dropna(subset=['content'], inplace=True)           # 内容为空的行直接删除
 ```
 
@@ -228,7 +229,7 @@ df_features = df_tfidf.join(df_embedding, how='inner')
 | `concat` | 不对齐，直接追加 | UNION ALL |
 | `join` | 行索引 | JOIN ON index |
 
-**陷阱**：`merge` 默认 inner join，键列有重复值时会产生笛卡尔积，合并后立即检查 `len(result)` 是否合理。
+**陷阱**：`merge` 默认 inner join，同一键在双方都重复会形成该键的匹配组合增殖；先检查键和空值规则，按业务在 merge 中使用 validate="many_to_one" 等约束。pandas 对两侧空键可相互匹配，与 SQL NULL 不同。
 
 ## 性能优化
 
@@ -285,26 +286,33 @@ chunks_df = pd.DataFrame({
     'embedded':   [False] * 1000,
 })
 
-# 找出尚未 embedding 的 chunk，按 token 数排序（小的先处理，节省 API 费用）
+# 找出尚未 embedding 的 chunk，按 token 数排序（按长度组织批次，成本按实际 token 和计费合同，不是小的先处理就省钱）
 pending = (
     chunks_df[~chunks_df['embedded']]
     .sort_values('token_count')
     .reset_index(drop=True)
 )
 
-# 批量构造 embedding 请求（batch_size=32）
-batch_size = 32
-for i in range(0, len(pending), batch_size):
-    batch = pending.iloc[i:i+batch_size]
-    texts = batch['content'].tolist()
-    # embeddings = embed_model.encode(texts)
-    # 回写状态
-    chunks_df.loc[
-        chunks_df['chunk_id'].isin(batch['chunk_id']), 'embedded'
-    ] = True
+# 授权的嵌入服务、持久化存储由调用方注入；此处不发真实网络或计费请求
+# write_vectors(ids, vectors) 的合同：逐项验证ID与内容版本，并原子提交，失败抛异常
+# 本例状态是已确认提交的派生缓存，实际重启后从持久化账本恢复
+
+def process_pending(chunks_df, embed, write_vectors, batch_size=32):
+    if batch_size <= 0 or not chunks_df['chunk_id'].is_unique:
+        raise ValueError("invalid batch size or duplicate chunk IDs")
+    pending = chunks_df.loc[~chunks_df['embedded']].sort_values('token_count')
+    for i in range(0, len(pending), batch_size):
+        batch = pending.iloc[i:i+batch_size]
+        ids = batch['chunk_id'].tolist()
+        vectors = list(embed(batch['content'].tolist()))
+        if len(vectors) != len(ids):
+            raise ValueError("embedding count mismatch")
+        write_vectors(ids, vectors)  # 只有实际提交完成，才更新展示状态
+        chunks_df.loc[chunks_df['chunk_id'].isin(ids), 'embedded'] = True
+    return chunks_df
 
 # 查询某文档的 embedding 覆盖率
-coverage = chunks_df.groupby('doc_id')['embedded'].mean()
+coverage = chunks_df.groupby('doc_id')['embedded'].mean()  # 未执行 process_pending 时仍为 0
 print(coverage)
 ```
 
@@ -313,7 +321,7 @@ print(coverage)
 ## 常见误区
 
 **误区 1：inplace=True 更高效**
-`inplace=True` 并不会节省内存，pandas 内部仍会创建中间对象；且 Copy-on-Write（Pandas 2.0+）下行为更复杂。推荐始终使用赋值写法：`df = df.dropna()`。
+inplace 不保证节省内存。pandas 3.0 默认且唯一 CoW 模式，链式对临时对象的修改不能传播回原 DataFrame；明确对父对象赋值。推荐始终使用赋值写法：`df = df.dropna()`。
 
 **误区 2：链式索引赋值**
 ```python
@@ -336,7 +344,7 @@ df.loc[df['age'] > 30, 'score'] = 0
 - **尽早过滤**：在读取阶段用 `usecols`、`nrows` 或条件过滤减小 DataFrame 体积，后续操作都会更快。
 - **生产格式用 Parquet**：类型保真、压缩高效，配合 `pyarrow` 读写速度比 CSV 快 5–10 倍。
 - **超大数据考虑 Polars/DuckDB**：pandas 的内存占用约为数据本身的 5–10 倍；GB 级数据推荐切换到 Polars（lazy evaluation）或 DuckDB（SQL on Parquet）。
-- **开启 Copy-on-Write**：`pd.options.mode.copy_on_write = True`，消除链式赋值歧义，Pandas 3.0 将默认启用。
+- **开启 Copy-on-Write**：pandas 3.0 已默认且仅支持 Copy-on-Write；旧版迁移可先启 CoW 检查路径。链式赋值不再更新父对象，统一使用 `.loc` 或显式回写。
 
 ## 面试常问
 

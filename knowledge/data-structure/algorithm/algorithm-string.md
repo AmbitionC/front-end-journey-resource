@@ -34,7 +34,7 @@ function snakeToCamel(value) {
 }
 ```
 
-若目标是替换字面量，优先 `replaceAll(search, replacement)`；把用户输入拼进 `new RegExp(search)` 会让 `.`、`[` 等改变模式语义，除非先正确转义且确实需要正则。
+若目标是替换字面量，匹配端用 `replaceAll(search, replacement)` 的字符串 search；replacement 字符串仍解释 $& 等替换模式，若也需原样插入则传函数 `replaceAll(search, () => replacement)`；把用户输入拼进 `new RegExp(search)` 会让 `.`、`[` 等改变模式语义，除非先正确转义且确实需要正则。
 
 ## 滑动窗口
 
@@ -252,7 +252,7 @@ function editDistance(source, target) {
 ```javascript
 function compareVersions(a, b) {
   const valid = /^\d+(\.\d+)*$/;
-  if (!valid.test(a) || !valid.test(b)) throw new TypeError('Invalid version');
+  if (typeof a !== 'string' || typeof b !== 'string' || !valid.test(a) || !valid.test(b)) throw new TypeError('Invalid version');
   const x = a.split('.'), y = b.split('.');
   for (let i = 0; i < Math.max(x.length, y.length); i++) {
     const left = (x[i] ?? '0').replace(/^0+/, '') || '0';
@@ -299,7 +299,7 @@ JavaScript 里 `'😀'.length` 是多少？
 - C. 只枚举字符串中点
 - D. 只枚举首尾两个字符作为中心
 
-**答案：A。** 奇数长度以字符为中心，偶数长度以空隙为中心，总共 2n−1 个中心。
+**答案：A。** 奇数长度以字符为中心，偶数长度以空隙为中心，非空串共 2n−1 个中心。
 
 ## 出现于（热度来源）
 

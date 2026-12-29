@@ -21,11 +21,11 @@ API 的消费方是多样且分散的：移动端 App、第三方集成商、内
 
 | 变更类型 | 示例 | 是否需要新版本 |
 |---|---|---|
-| 新增响应字段（可选） | `{ "name": "..." }` → 增加 `"avatar"` 字段 | 否 |
+| 新增响应字段（可选） | `{ "name": "..." }` → 增加 `"avatar"` 字段 | 通常否（开放响应 Schema 时） |
 | 新增可选请求参数 | `POST /users` 新增可选 `locale` 字段 | 否 |
 | 新增 API 端点 | `GET /api/v1/reports` 全新路由 | 否 |
-| 新增枚举值 | `status: "PENDING" \| "PAID"` 增加 `"REFUNDED"` | 否（客户端需容错） |
-| Bug 修复（行为趋正确） | 修正了错误的计算逻辑 | 否 |
+| 新增枚举值 | `status: "PENDING" \| "PAID"` 增加 `"REFUNDED"` | 视合同；封闭枚举与穷尽分支会打破兼容 |
+| Bug 修复（行为趋正确） | 修正了错误的计算逻辑 | 视既有公开行为合同 |
 | 删除或重命名字段 | `username` → `name` | **是** |
 | 修改字段类型 | `"count": "10"` → `"count": 10`（string → number） | **是** |
 | 修改业务语义 | 相同参数返回含义不同的结果 | **是** |
@@ -215,7 +215,7 @@ export class UsersService {
 
 ### Sunset Header 与废弃通知
 
-`Deprecation` 和 `Sunset` 是 IETF 草案标准响应头，SDK 和监控工具可自动感知：
+`Deprecation` 由 [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745.html) 标准化，值为 Structured Fields 日期 `@` 加 Unix 秒；`Sunset` 按 RFC 8594 使用 HTTP-date 表示预期不再服务的时间。SDK 需要按这两种实际格式解析。
 
 ```typescript
 // 在废弃版本的响应中注入标准头
@@ -224,7 +224,7 @@ export class UsersService {
 async findAllV1(
   @Res({ passthrough: true }) res: Response,
 ): Promise<UserV1ResponseDto[]> {
-  res.setHeader('Deprecation', 'true');
+  res.setHeader('Deprecation', '@' + Math.floor(Date.parse('2026-09-01T00:00:00Z') / 1000));
   res.setHeader(
     'Sunset',
     new Date('2026-12-31T23:59:59Z').toUTCString(),
@@ -240,21 +240,22 @@ async findAllV1(
 
 ### NestJS 废弃拦截器（统一注入）
 
-针对整个 v1 模块批量注入废弃头，避免每个路由手写：
+在 v1 的 Controller 或方法上绑定拦截器；Nest APP_INTERCEPTOR 即使注册在 v1 模块也作用于整个应用，不能用它假装模块隔离。
 
 ```typescript
 // deprecation.interceptor.ts
 @Injectable()
 export class DeprecationInterceptor implements NestInterceptor {
   constructor(
-    private readonly sunsetDate: string,
+    private readonly deprecationDate: Date,
+    private readonly sunsetDate: Date,
     private readonly successorUrl: string,
   ) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const response = context.switchToHttp().getResponse<Response>();
-    response.setHeader('Deprecation', 'true');
-    response.setHeader('Sunset', this.sunsetDate);
+    response.setHeader('Deprecation', '@' + Math.floor(this.deprecationDate.getTime() / 1000));
+    response.setHeader('Sunset', this.sunsetDate.toUTCString());
     response.setHeader(
       'Link',
       `<${this.successorUrl}>; rel="successor-version"`,
@@ -263,20 +264,14 @@ export class DeprecationInterceptor implements NestInterceptor {
   }
 }
 
-// users-v1.module.ts — 在模块级绑定拦截器
-@Module({
-  controllers: [UsersV1Controller],
-  providers: [
-    {
-      provide: APP_INTERCEPTOR,
-      useValue: new DeprecationInterceptor(
-        'Wed, 31 Dec 2026 23:59:59 GMT',
-        '/api/v2/users',
-      ),
-    },
-  ],
-})
-export class UsersV1Module {}
+// users-v1.controller.ts：只在旧版本 Controller 上启用
+@Controller({ path: 'users', version: '1' })
+@UseInterceptors(new DeprecationInterceptor(
+  new Date('2026-09-01T00:00:00Z'),
+  new Date('2026-12-31T23:59:59Z'),
+  '/api/v2/users',
+))
+export class UsersV1Controller { /* 沿用前面的 v1 handlers */ }
 ```
 
 ## API 版本与 SDK 版本的协同
@@ -416,7 +411,7 @@ API 版本背后往往涉及数据模型变更。数据库迁移（Migration）�
 - **什么时候需要发新版本？** 有破坏性变更时才需要新版本；非破坏性变更（加字段、加接口）直接在当前版本上叠加发布。
 - **如何判断一个变更是否破坏性？** 以消费方视角验证：老客户端不做任何改动，调用新接口是否会出错？会出错则是破坏性变更。
 - **旧版本何时可以下线？** 监控旧版本请求量降至极低（低于 1%），且完成对外公告并给出充足迁移期（通常 3–6 个月）之后。
-- **Deprecation 与 Sunset header 的区别？** `Deprecation` 表示"此版本已进入废弃状态"，`Sunset` 指定具体的下线日期时间，两者配合使用，SDK 可自动感知并告警。
+- **Deprecation 与 Sunset header 的区别？** `Deprecation` 指示过去或将来的废弃时间（structured @秒）；`Sunset` 指资源预计将不再响应的时间（HTTP-date），两者是迁移提示，不保证资源按计划停止。SDK 可显式解析后告警。
 - **GraphQL 需要 API 版本管理吗？** 通常不需要，通过 `@deprecated` 字段指令逐步演进 Schema，保持单一端点；发生重大破坏性重构时可引入新端点（`/graphql/v2`）。
 - **Agent 工程中 API 版本管理的特殊性？** Agent 的 tool schema 硬编码在 prompt 中，API 破坏性变更后 LLM 会按旧 schema 调用新接口导致静默错误；需要将 tool definition 纳入版本控制，并在迁移期提供兼容适配层。
 
