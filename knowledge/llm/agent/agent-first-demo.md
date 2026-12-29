@@ -45,6 +45,7 @@ interface Model {
     task: string;
     trace: TraceItem[];
     tools: ToolName[];
+    signal: AbortSignal; // 真实适配器将取消信号传给 SDK
   }): Promise<Decision>;
 }
 ~~~
@@ -74,7 +75,7 @@ const tools = {
       throw new Error("ABORTED");
     }
 
-    if (!args.city.trim()) {
+    if (typeof args.city !== "string" || !args.city.trim()) {
       throw new Error("CITY_REQUIRED");
     }
 
@@ -88,7 +89,7 @@ const tools = {
 };
 ~~~
 
-工具函数不直接信任模型参数。即使只有一个 city，也要校验空值、超时和取消信号。真实写操作还应校验身份、权限、幂等键和审批状态。
+工具函数不直接信任模型参数。即使只有一个 city，也要校验类型、空值、超时和取消信号。真实写操作还应校验身份、权限、幂等键和审批状态。
 
 ## 五、写一个可运行的 Demo Model
 
@@ -111,7 +112,12 @@ const demoModel: Model = {
       };
     }
 
-    const weather = lastObservation.result as WeatherResult;
+    const weather = lastObservation.result as Partial<WeatherResult> | null;
+    if (!weather || typeof weather.city !== "string" ||
+        !Number.isFinite(weather.temperatureC) ||
+        (weather.condition !== "sunny" && weather.condition !== "rainy")) {
+      return { type: "final", answer: "目前无法获取天气，请核对城市后再试。" };
+    }
     const advice =
       weather.condition === "rainy"
         ? "记得带伞，并预留通勤时间。"
@@ -132,6 +138,17 @@ const demoModel: Model = {
 ## 六、实现 Agent Loop
 
 ~~~ts
+function withAbort<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const onAbort = () => { cleanup(); reject(new Error("AGENT_TIMEOUT")); };
+    const cleanup = () => signal.removeEventListener("abort", onAbort);
+    signal.addEventListener("abort", onAbort, { once: true });
+    // 即使已超时，仍接收底层 Promise 的最终结果或异常，避免未处理拒绝。
+    work.then(value => { cleanup(); resolve(value); }, error => { cleanup(); reject(error); });
+    if (signal.aborted) onAbort();
+  });
+}
+
 async function runAgent(params: {
   task: string;
   model: Model;
@@ -157,11 +174,13 @@ async function runAgent(params: {
         throw new Error("AGENT_TIMEOUT");
       }
 
-      const decision = await model.decide({
+      const decision = await withAbort(model.decide({
         task,
         trace,
         tools: ["getWeather"],
-      });
+        signal: controller.signal,
+      }), controller.signal);
+      if (controller.signal.aborted) throw new Error("AGENT_TIMEOUT");
 
       if (decision.type === "final") {
         return {
@@ -172,7 +191,7 @@ async function runAgent(params: {
         };
       }
 
-      if (!(decision.tool in tools)) {
+      if (!Object.prototype.hasOwnProperty.call(tools, decision.tool)) {
         throw new Error(`UNKNOWN_TOOL: ${decision.tool}`);
       }
 
@@ -185,11 +204,12 @@ async function runAgent(params: {
       let result: unknown;
 
       try {
-        result = await tools[decision.tool](decision.args, {
+        result = await withAbort(tools[decision.tool](decision.args, {
           userId,
           signal: controller.signal,
-        });
+        }), controller.signal);
       } catch (error) {
+        if (controller.signal.aborted) throw error;
         result = {
           ok: false,
           error:
@@ -232,7 +252,7 @@ console.log(result);
 1. 模型返回 final，正常结束。
 2. 模型返回 action，程序校验并执行工具。
 3. 工具成功或失败，都形成 Observation 回到轨迹。
-4. 达到超时或最大步骤，强制停止。
+4. 达到超时或最大步骤，停止本轮等待与后续调度。取消信号需要 SDK/工具配合；等待结束不表示底层第三方请求必然已撤销，写操作仍须对账。final 表示循环收尾，也可能是明确的无法完成。
 
 ## 七、为什么工具失败也要进入 Observation
 
