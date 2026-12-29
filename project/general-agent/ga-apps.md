@@ -12,13 +12,18 @@
 ## Python SDK：几行代码起一个 Agent
 
 ```python
+import asyncio
 from agent.sdk import open_agent
 
-async with open_agent(".", model="deepseek:deepseek-chat", allow=["python -m pytest*"]) as a:
-    async for ev in a.stream("跑一下测试，修好挂掉的用例"):
-        if ev.kind == "text_delta":
-            print(ev.data["text"], end="")
-    print(a.outcome.stopped, a.outcome.usage)
+async def main():
+    async with open_agent(".", model="deepseek:deepseek-chat", allow=["python -m pytest*"]) as a:
+        async for ev in a.stream("跑一下测试，修好挂掉的用例"):
+            if ev.kind == "text_delta":
+                print(ev.data["text"], end="")
+        print(a.outcome.stopped, a.outcome.usage)
+
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
 
 `agent/sdk.py` 一百二十多行，没有新能力，只做三件事：
@@ -62,7 +67,7 @@ ACP（Agent Client Protocol）是编辑器和 Agent 之间的一套约定，Zed 
 
 主 Agent 派出子任务、子 Agent 时，以前工作台只能看到「派子 Agent」「合并子 Agent」两行，中间它们干了什么全看不见。这一批在装配处加了一处：子任务和子 Agent 的事件也转给上层，带上「是谁」（`子任务 #1`、`子 Agent #2`）。终端里只打印它们用了什么工具；工作台里每一步前面有一个标签；它们说的话不进主对话，它们的结论会作为工具结果交回来。
 
-几个 Agent 的工具调用编号可能撞车（大家都从 `call_0` 数起），页面事件里把编号改成「谁:编号」。每条事件还带上时间，工作台多了一个「时间线」页签：每个 Agent 一条泳道，每次工具调用是一段，从开始到结束，被拦下的标红。泳道之间的空白就是在等模型。看一眼就知道哪几步是并行的、慢在跑测试还是慢在模型。
+几个 Agent 的工具调用编号可能撞车（大家都从 `call_0` 数起），页面事件里把编号改成「谁:编号」。每条事件还带上时间，工作台多了一个「时间线」页签：每个 Agent 一条泳道，每次工具调用是一段，从开始到结束，被拦下的标红。泳道中的空白表示未记录工具执行；可能等待模型、权限确认、队列或其他步骤，要结合事件记录才能归因。看一眼就知道哪几步是并行的、慢在跑测试还是慢在模型。
 
 ## 桌面托盘：做完了叫你一声
 
