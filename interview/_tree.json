@@ -2363,7 +2363,8 @@
             "updatedAt": "2026-10-19",
             "department": "淘天",
             "roleCategory": "Agent 与全栈工程",
-            "role": "Agent开发"
+            "role": "Agent开发",
+            "contentFormat": "short-qa-v2"
           },
           {
             "label": "阿里淘天 Agent 算法一面：任务构造、轨迹与训练路线",

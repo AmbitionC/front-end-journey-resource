@@ -1,9 +1,9 @@
 ### 阿里淘宝闪购 Agent 算法实习一面：框架、记忆与线上排障
 
-原记录为淘宝闪购 Agent 算法工程师 27 届实习一面，约 60 分钟，主要围绕框架选型、人工介入、记忆与工程排障。AUC 92%、89%、62% 是文中 AI Coding 压轴题给定的场景，不作为作者的线上业绩；产品实现与版本细节需另行核查。
+原记录为淘宝闪购 Agent 算法工程师 27 届实习一面，约 60 分钟，自我介绍后主要围绕框架选型、人工介入、记忆与工程排障。AUC 92%、89%、62% 是文中 AI Coding 压轴题给定的场景，不作为作者的线上业绩；产品实现与版本细节需另行核查。
 
-<details data-knowledge-key="build-agent-framework">
-<summary>（1）为何选用 OpenAI Agents SDK，怎样与其他 Agent 框架比较选型与部署边界？</summary>
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）为何选用 OpenAI Agents SDK，怎样与其他 Agent 框架比较选型与部署边界？</summary><p>关联知识点待核实。</p>
 </details>
 
 比较实际版本的模型接入、工具编排、状态恢复、部署和数据流向，再看维护成本与依赖审计；SDK、开源许可、模型服务和私有化部署是不同维度。用项目证据说明选择，不从产品名称推断安全或数据不出域。
@@ -56,8 +56,8 @@ Markdown可以表达停止规则，但真正暂停需要运行时在动作前检
 
 模型和框架相同不代表系统效果相同。差异通常来自受控工具集合、严格输入输出校验、任务状态与恢复、权限、安全门禁、领域检索和评测闭环。任何“降低成本”或“减少轮次”的结论都应给出相同任务集、基线、样本量和统计口径，不能用单次演示证明。
 
-<details data-knowledge-key="agent-resume-interview">
-<summary>（10）怎样说明区块链方向的真实工作经历？</summary>
+<details data-binding-status="pending_semantic_verification">
+<summary>（10）怎样说明区块链方向的真实工作经历？</summary><p>关联知识点待核实。</p>
 </details>
 
 选择真实项目说明目标、约束、本人负责模块、关键决策和可验证结果，区分团队成果与个人贡献；未披露的项目、数字和实现不补造。
@@ -78,3 +78,8 @@ Markdown可以表达停止规则，但真正暂停需要运行时在动作前检
 - [工具结果校验、解析与反馈](../../../knowledge/llm/agent/agent-tool-result-validation.md)
 - [Agent 失败恢复](../../../knowledge/llm/production/agent-failure-recovery.md)
 - [Feature Store](../../../knowledge/data/analysis/feature-store.md)
+
+
+## 延伸阅读（非原题主绑定）
+
+原有复习入口：[从零构建 Agent 运行时](../../../knowledge/llm/agent/build-agent-framework.md)、[AI / Agent 岗位简历与面试](../../../knowledge/career/agent-resume-interview.md)。两条仅泛化复习，不据未经核验的具体框架经验和区块链个人项目建立主绑定。
