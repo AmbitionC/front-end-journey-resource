@@ -76,7 +76,9 @@ const stream = await qwen.chat.completions.create({
   stream_options: { include_usage: true },
 });
 
+let finishReason: string | null = null;
 for await (const chunk of stream) {
+  if (chunk.choices[0]?.finish_reason) finishReason = chunk.choices[0].finish_reason;
   const delta = chunk.choices[0]?.delta?.content;
   if (delta) process.stdout.write(delta);
 
@@ -84,9 +86,10 @@ for await (const chunk of stream) {
     console.log("\nusage:", chunk.usage);
   }
 }
+if (finishReason !== "stop") throw new Error("文本回答未正常完成");
 ```
 
-官方示例说明，启用 `stream_options.include_usage` 后，用量可能在最后一个没有 `choices` 的 chunk 中返回，所以不能只处理 `choices[0]`。不同模型对“流式 + 工具”的组合支持可能不同，必须查看所选模型的当前说明。[OpenAI-compatible Chat 文档](https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope)
+官方示例说明，启用 `stream_options.include_usage` 后，用量可能在最后一个没有 `choices` 的 chunk 中返回，所以不能只处理 `choices[0]`。纯文本示例用 stop 作为正常终止；length 或缺少终止原因不能当完整答案，若有工具则另按工具状态处理。用量末块缺失也不能伪造费用。不同模型对“流式 + 工具”的组合支持可能不同，必须查看所选模型的当前说明。[OpenAI-compatible Chat 文档](https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope)
 
 ## 工具调用
 

@@ -95,6 +95,10 @@ export async function POST(request: Request) {
     input: message,
   });
 
+  if (response.status !== "completed" || !response.output_text) {
+    return Response.json({ code: "MODEL_INCOMPLETE" }, { status: 502 });
+  }
+
   return Response.json({
     text: response.output_text,
     requestId: response._request_id,
@@ -116,19 +120,22 @@ const stream = await openai.responses.create({
   stream: true,
 });
 
+let completed = false;
 for await (const event of stream) {
   if (event.type === "response.output_text.delta") {
     process.stdout.write(event.delta);
   }
   if (event.type === "response.completed") {
+    completed = true;
     console.log("\n完成");
   }
 }
+if (!completed) throw new Error("未收到成功完成事件");
 ```
 
 真实网站中，服务端应把这些提供方事件转换为自己的 `start`、`delta`、`done`、`error` 协议，再通过 SSE 传给浏览器。这样以后更换模型或增加工具时，前端无需理解每家提供方的事件结构。
 
-流中途断开不等于请求从未执行。自动重试要结合幂等和副作用语义；客户端取消也必须通过 `AbortController` 传到服务端和 SDK。
+流中途断开不等于请求从未执行。自动重试要结合幂等和副作用语义；客户端取消也必须通过 `AbortController` 传到服务端和 SDK；本地停止不等于供应商已确认取消或停止计费。
 
 ## 六、多轮对话
 
@@ -149,7 +156,7 @@ const second = await openai.responses.create({
 });
 ```
 
-需要特别注意：`instructions` 只作用于当前请求，不会因为设置 `previous_response_id` 自动继承，因此每轮都要提供仍然生效的规则。
+需要特别注意：顶层 `instructions` 只作用于当前请求，不会因为设置 `previous_response_id` 自动继承；它适合本轮规则。首次请求通过 input 传入的 developer 消息属于链式历史，可用于跨轮复用的稳定指令。
 
 另一种方式是由应用保存消息并显式发送。它更容易实现数据留存控制、跨模型迁移和对话编辑，但应用要自己做 token 预算、历史裁剪与摘要。无论哪种方式，都不要完全信任浏览器传来的历史记录。
 
@@ -206,7 +213,7 @@ try {
 - `401/403` 检查服务端密钥、项目权限与环境配置。
 - `429` 使用指数退避和随机抖动，同时限制自身并发。
 - `5xx` 可有限重试；超过上限后降级并显示友好错误。
-- 对写操作或工具副作用，只有具备幂等键时才可自动重试。
+- 对写操作或工具副作用，仅稳定业务幂等键还不够；执行端必须在有效窗口内原子去重。结果未知且无法确认去重时先查状态或对账，不自动重试。
 
 不要把 SDK 原始错误、堆栈、请求体或密钥返回给浏览器。对外只暴露稳定错误码和可重试标志。
 

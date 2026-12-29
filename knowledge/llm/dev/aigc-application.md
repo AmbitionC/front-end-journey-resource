@@ -38,7 +38,7 @@ type Message = {
   id: string;
   role: "user" | "assistant";
   content: string;
-  status: "pending" | "streaming" | "done" | "error";
+  status: "pending" | "streaming" | "done" | "error" | "cancelled";
   requestId?: string;
 };
 ```
@@ -63,6 +63,7 @@ export async function POST(request: Request) {
   const { message, conversationId } = await request.json();
 
   validateInput(message);
+  if (conversationId) await requireConversationAccess(session.userId, conversationId);
   await enforceQuota(session.userId);
 
   const requestId = crypto.randomUUID();
@@ -84,10 +85,15 @@ export async function POST(request: Request) {
 
       send("start", { requestId });
       try {
+        let completed = false;
         for await (const item of upstream) {
           if (item.type === "text") send("delta", { text: item.text });
           if (item.type === "tool") send("tool", item.publicStatus);
+          // 适配器仅在供应商成功终态和结果校验通过时发 completed
+          if (item.type === "completed") { completed = true; break; }
+          if (item.type === "failed") throw new Error("UPSTREAM_FAILED");
         }
+        if (!completed) throw new Error("UPSTREAM_INCOMPLETE");
         send("done", {});
       } catch (error) {
         if (!request.signal.aborted) {
@@ -108,16 +114,21 @@ export async function POST(request: Request) {
 }
 ```
 
-`request.signal` 很重要：浏览器停止生成或关闭页面后，BFF 应取消上游，避免无用计算继续消耗配额。
+`request.signal` 很重要：浏览器停止或断开后，BFF 应停止本地读取并尝试取消上游。不同部署可能还需在响应流 cancel 中传播取消并清理 reader；只有供应商确认停止后才知道远端执行状态，不能保证取消一定停止计费。
 
 ## 四、前端消费流
 
 聊天通常是 POST，因此使用 `fetch` 与 `ReadableStream`。解析器必须跨网络 chunk 缓冲 SSE 帧，不能把一次 `read()` 当作一个事件。
 
 ```ts
-const controller = new AbortController();
+let activeController: AbortController | undefined;
+
+function stopGeneration() { activeController?.abort(); }
 
 async function sendMessage(message: string) {
+  if (activeController) return;
+  const controller = new AbortController();
+  activeController = controller;
   setState("submitting");
   const assistantId = createAssistantPlaceholder();
 
@@ -129,13 +140,21 @@ async function sendMessage(message: string) {
       signal: controller.signal,
     });
 
+    if (!response.ok) throw new Error(`HTTP_${response.status}`);
+    let terminal = false;
     await consumeSSE(response, (event) => {
+      if (terminal) return;
       const data = JSON.parse(event.data);
       if (event.event === "start") setState("streaming");
       if (event.event === "delta") queueText(assistantId, data.text);
-      if (event.event === "done") markDone(assistantId);
-      if (event.event === "error") markError(assistantId, data);
+      if (event.event === "done") {
+        terminal = true; markDone(assistantId); setState("completed");
+      }
+      if (event.event === "error") {
+        terminal = true; markError(assistantId, data); setState("error");
+      }
     });
+    if (!terminal) throw new Error("STREAM_INCOMPLETE");
   } catch (error) {
     if ((error as DOMException).name === "AbortError") {
       markCancelled(assistantId);
@@ -144,6 +163,8 @@ async function sendMessage(message: string) {
       markError(assistantId, { code: "NETWORK_ERROR" });
       setState("error");
     }
+  } finally {
+    if (activeController === controller) activeController = undefined;
   }
 }
 ```
@@ -200,7 +221,7 @@ type PublicToolEvent = {
 - 流中断：保留已经生成的文字，明确标记不完整。
 - 用户取消：属于正常状态，不显示成系统故障。
 
-重试时应生成新的 assistant 消息版本，并保留原用户输入。对可能产生副作用的工具不能自动重放；服务端需用幂等键去重。
+重试时应生成新的 assistant 消息版本，并保留原用户输入。对可能产生副作用的工具不能自动重放；执行端必须按稳定业务键在有效窗口内原子去重，未知写结果先对账。
 
 ## 九、监控真正影响体验的指标
 
