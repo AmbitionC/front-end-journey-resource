@@ -1,4 +1,4 @@
-![三条细节不同的购物搜索经过关键词统计，归入可辨认的购物主题](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-calliope-cover-v1.png)
+![三条细节不同的购物搜索经过关键词统计，归入可辨认的购物主题](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-calliope-cover-v1.png)
 *题图：原创示意，技术事实来自 Google Research 12 月 22 日的[原文](https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/)。*
 
 假设周末要陪朋友跑第一次半程马拉松，你在购物网站搜「跑完 21 公里脚不疼的鞋」。另一位用户搜的是「第一次半马应该买什么跑鞋」，还有人关心雨天防滑。
@@ -58,7 +58,7 @@ CALLIOPE 在汇总前限制每份文档贡献的关键词数，对聚合计数�
 
 不过这两个方案的隐私预算分配并不完全相同，不能仅凭实验曲线断言任意预算下都更好。新的方法还更费 Token。
 
-![非隐私实验中 MASSIVE 数据集的 Token 使用量，Urania 123M，CALLIOPE 576M](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-google-calliope-cost-v1.png)
+![非隐私实验中 MASSIVE 数据集的 Token 使用量，Urania 123M，CALLIOPE 576M](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-google-calliope-cost-v1.png)
 *图 1：据论文附录 G 表 1 原始数据重新制图。非隐私配置、最大实验深度、Gemini 3.5 Flash；MASSIVE 数据集，单位百万 Token。不代表线上请求量或收费。*
 
 在这组同口径实验中，CALLIOPE 使用了 5.76 亿 Token，Urania 则用了 1.23 亿。前者约为后者的 4.68 倍。这只是论文中的特定配置，不是产品线上成本。
