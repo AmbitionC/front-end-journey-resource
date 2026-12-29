@@ -2,29 +2,36 @@
 
 字节抖音电商 AI Agent 开发一面，原帖发表于 2026 年 9 月。候选人讲了自己做的风控归因 Agent（三级架构），面试官顺着项目连续追问：三级有没有必要、上下文怎么交接和压缩、RAG 怎么提升召回、Agent benchmark 怎么搭、多 Agent 怎么隔离，中间插了一道 JSON 深度合并的手写题，最后问到 GRPO 和 PPO 的区别。候选人自述类型冲突、丢字段、状态隔离和 GRPO/PPO 这几题没答好，这几题也是下面重点展开的。
 
-<details data-knowledge-key="multi-agent"><summary>（1）三级 Agent 是否必要，编排层为何也要用 Agent</summary></details>
+<details data-binding-status="pending_semantic_verification"><summary>（1）先自我介绍，挑一个你主导的 Agent 项目讲。</summary>
+<p>关联知识点待核实。</p>
+</details>
+<p>用一两句话讲清项目目标，再说自己的设计、实现和验证。候选人提到风控归因 Agent 的三级架构，原文没有给出完整实现或量化效果，不能替其补写。</p>
+
+<details data-knowledge-key="multi-agent"><summary>（2）三级 Agent 是否必要，编排层为何也要用 Agent</summary></details>
 <p>不一定必要，我会先证明它有用再加。能用固定流程表达的步骤交给代码编排，比再放一个模型更稳、更便宜；只有某个分支需要自己多轮探索、或者需要独立的上下文和权限时，才值得拆成子 Agent。验证方法是在同样的任务、数据和预算下做对照：去掉中间那一层，看成功率、漏约束、延迟和成本怎么变。现在业界的经验也是默认一个主循环加按需加载的技能，拆层的收益要能覆盖交接丢信息和协调的成本。</p>
 
-<details data-knowledge-key="agent-memory-summarization"><summary>（2）主子上下文怎样交接，摘要丢字段怎么办</summary></details>
+<details data-knowledge-key="agent-memory-summarization"><summary>（3）主子上下文怎样交接，摘要丢字段怎么办</summary></details>
 <p>交接时不能只给一段摘要，要传一份结构化的任务合同：目标、不能变的约束（租户、时间范围、是否排除退款）、指标版本、证据引用和预算。这些关键字段存在服务端的权威状态里，摘要只是帮模型理解来龙去脉的工作视图。子 Agent 收到的任务缺了必填字段，运行时就拒绝执行、回去查原始记录，而不是让模型猜。</p>
 
-<details data-knowledge-key="context-engineering"><summary>（3）超长上下文、长 query 怎样压缩</summary></details>
+<details data-knowledge-key="context-engineering"><summary>（4）超长上下文、长 query 怎样压缩</summary></details>
 <p>分三步：先删掉跟任务无关的内容；再把大的工具结果存到外面，上下文里只留引用；最后才对旧对话做摘要，最近几轮和工具调用的请求、结果要成对保留。长 query 先把实体、否定词、时间、单位这些硬约束抽出来单独保存，再压缩说明性的部分，因为把「不要查店铺 B」压成「查店铺」任务就变了。压缩好不好，要看压缩后任务结果还对不对，而不是看压了多少字。</p>
 
-<details data-knowledge-key="rag-parent-child"><summary>（4）RAG 召回怎样提升，父子索引解决什么</summary></details>
+<details data-knowledge-key="rag-parent-child"><summary>（5）RAG 召回怎样提升，父子索引解决什么</summary></details>
 <p>先定位漏在哪一层：数据有没有采到、解析是否完整、切块是不是把定义切断了、权限和版本过滤对不对、查询的术语能不能匹配上。父子索引解决的是其中一种情况：用小块检索定位准，但小块缺上下文，所以命中后再按父 ID 取回整段章节给模型。它解决不了数据本来就缺、或者权限过滤错的问题。取父块时也要重新校验租户和权限，不能因为子块可读就把整份文档读出来。</p>
 
-<details data-knowledge-key="algorithm-loop"><summary>（5）两个多层 JSON 深度合并，异类型冲突怎样处理</summary></details>
+<details data-knowledge-key="algorithm-loop"><summary>（6）两个多层 JSON 深度合并，异类型冲突怎样处理</summary></details>
 <p>先和面试官约定规则，因为 JSON 标准没有规定深度合并怎么做。我的约定是：两边都是对象就递归合并，其他情况（数组、数字、null、类型不一样）都用右边的值替换；只出现在一边的键直接深拷贝过来，保证结果不和输入共享对象。每次递归都进入更小的子树，所以一定会结束；输入太深要设上限或改成显式栈。如果业务要按元素合并数组，或者把 null 当删除，都需要另外约定。</p>
 
-<details data-knowledge-key="agent-benchmark"><summary>（6）怎样搭 Agent benchmark</summary></details>
+<details data-knowledge-key="agent-benchmark"><summary>（7）怎样搭 Agent benchmark</summary></details>
 <p>每条用例要定义清楚：输入、初始环境、允许的动作、什么算合法的最终结果、怎么判分。能用程序判的（金额对不对、有没有越权、有没有只读）都用程序判，说明写得好不好再交给模型评分，模糊的地方人工校准。用例要分切片：正常任务、缺字段、跨租户诱导、工具失败。模型、提示词、工具和数据版本都要冻结，同一条用例跑多次看稳定性，同时记录成本和延迟。</p>
 
-<details data-knowledge-key="agent-state-storage"><summary>（7）多 Agent 上下文和状态怎样隔离</summary></details>
+<details data-knowledge-key="agent-state-storage"><summary>（8）多 Agent 上下文和状态怎样隔离</summary></details>
 <p>session 只是划分会话，不等于权限。租户、会话、运行和分支这些标识要贯穿到每一处存储：数据库查询、缓存 key、证据对象和检查点都要带上，而且租户由服务端从登录态绑定，不能让模型改写。每次读写都要校验权限，并发更新用版本号防止覆盖，从检查点恢复时也要重新验证所有者。常见的坑是缓存 key 只用了「支付金额加日期」，另一个租户就可能读到这份结果。</p>
 
-<details data-knowledge-key="agentic-rl"><summary>（8）GRPO/PPO 的奖励归因与 critic 有何区别</summary></details>
+<details data-knowledge-key="agentic-rl"><summary>（9）GRPO/PPO 的奖励归因与 critic 有何区别</summary></details>
 <p>PPO 通常是 actor-critic 结构，用一个价值函数（critic）估计每个状态的期望回报作为基线，再用 GAE 算每一步的优势。GRPO 不训练 critic，而是对同一个问题采样一组输出，用组内奖励的均值和标准差做归一化，得到每条输出的相对优势，省掉了价值模型。代价是只用最终结果打分时，一条轨迹里每个 token 拿到同样的优势，分不出是哪次工具调用起了作用；组内奖励全一样时标准差为零，也要单独处理。</p>
+
+候选人的反问是团队当前使用 RL 还是 SFT 较多；原文未给出技术答复，只记录面试反馈与一面未通过。此处不把反问当作技术追问。
 
 ## 贯穿案例：一次只读风控归因怎样跑完
 

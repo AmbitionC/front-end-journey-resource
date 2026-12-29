@@ -143,6 +143,7 @@
           {
             "label": "字节 Agent：任务取消、Spring 配置与并发执行",
             "key": "bytedance-base-45",
+            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "中国交易与广告",
@@ -261,6 +262,7 @@
           {
             "label": "字节全栈与测试：JVM、并发与 SQL 排查",
             "key": "bytedance-base-56",
+            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "TikTok",
