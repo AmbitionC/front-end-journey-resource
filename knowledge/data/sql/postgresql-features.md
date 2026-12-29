@@ -76,13 +76,13 @@ SELECT * FROM agent_calls WHERE metadata->'tags' ?| ARRAY['rag','coding'];
 
 ### GIN 索引（广义倒排索引）
 
-对 `jsonb` 列建 GIN（Generalized Inverted Index，广义倒排索引）后，`@>`、`?`、`?|`、`?&` 均可走索引，避免全表扫描。
+默认 jsonb_ops GIN 支持 @>、?、?|、?& 和现代版本中的 @?、@@；查询表达式必须匹配索引键且成本估计合适，不能保证总会选择索引。
 
 ```sql
--- 全列 GIN 索引：支持所有 jsonb 操作符
+-- 默认 GIN jsonb_ops：支持指定的包含、存在、jsonpath 查询
 CREATE INDEX idx_agent_calls_meta ON agent_calls USING GIN (metadata);
 
--- jsonb_path_ops 操作符类：索引体积更小，仅支持 @> 操作符
+-- jsonb_path_ops：支持 @>、@?、@@，不支持键存在操作符；通常更小
 CREATE INDEX idx_agent_calls_meta_path
     ON agent_calls USING GIN (metadata jsonb_path_ops);
 ```
@@ -185,7 +185,7 @@ SELECT * FROM agent_logs
 WHERE log_time BETWEEN '2025-01-10' AND '2025-01-20';
 ```
 
-新项目应优先选择声明式分区，它支持全局索引、外键约束，且分区管理更直观。
+新项目可优先评估声明式分区。父表索引是虚拟定义，实际为各子表索引，没有一般意义的单一全局索引；跨分区 UNIQUE/主键须包含全部分区键，外键等能力按实际 PostgreSQL 版本和约束核对。
 
 ---
 
@@ -207,7 +207,7 @@ CREATE TABLE kg_edges (
     rel     TEXT NOT NULL  -- 关系类型，如 'relates_to' / 'part_of'
 );
 
--- 从节点 1 出发，遍历所有可达节点（防止循环：depth < 8）
+-- 从节点 1 出发，沿简单路径最多遍历 8 层；path 去环，深度限制控制扩展
 WITH RECURSIVE reachable AS (
     -- 锚点（Anchor）：起始节点
     SELECT id, name, 0 AS depth, ARRAY[id] AS path
@@ -225,6 +225,7 @@ WITH RECURSIVE reachable AS (
       AND r.depth < 8
 )
 SELECT id, name, depth, path FROM reachable ORDER BY depth, id;
+-- 可能同一节点有多个不同路径；若只要去重节点，另按语义聚合。
 ```
 
 PostgreSQL 14 起支持 `CYCLE` 子句，可声明式检测并中断循环：
@@ -252,18 +253,18 @@ SELECT * FROM reachable WHERE NOT is_cycle;
 LISTEN agent_task_done;
 
 -- 工具执行层（Tool Runner）完成任务后发送通知
--- payload 最大 8000 字节，建议存 JSON 引用 ID 而非完整数据
-NOTIFY agent_task_done, '{"task_id":"t_42","status":"ok","session":"sess_001"}';
+-- 默认 payload 必须小于 8000 字节；仅传非敏感任务引用，不传凭据或原文
+NOTIFY agent_task_done, '{"task_id":"t_42"}';
 
+-- 本节示例扩展前文 agent_calls 表；实际迁移按项目 schema
+ALTER TABLE agent_calls ADD COLUMN status TEXT;
 -- 触发器自动通知：工具调用状态变更时触发
 CREATE OR REPLACE FUNCTION notify_tool_done() RETURNS TRIGGER AS $$
 BEGIN
     PERFORM pg_notify(
         'agent_task_done',
         json_build_object(
-            'task_id',  NEW.id,
-            'status',   NEW.status,
-            'session',  NEW.session_id
+            'task_id', NEW.id
         )::text
     );
     RETURN NEW;
@@ -273,7 +274,7 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trg_tool_done
 AFTER UPDATE OF status ON agent_calls
 FOR EACH ROW
-WHEN (NEW.status IN ('ok', 'error'))
+WHEN (OLD.status IS DISTINCT FROM NEW.status AND NEW.status IN ('ok', 'error'))
 EXECUTE FUNCTION notify_tool_done();
 ```
 
@@ -285,7 +286,7 @@ Node.js 中使用 `pg` 库接收通知：
 -- client.on('notification', msg => handleTaskDone(msg.payload))
 ```
 
-适用场景：Agent 子任务完成后通知编排层推进下一步、数据库写入后触发缓存失效、低吞吐任务队列。不适用于高吞吐（> 数千条/秒）或需要持久化的消息场景，彼时应使用专用消息队列。
+适用场景：Agent 子任务完成后通知编排层推进下一步、数据库写入后触发缓存失效、低吞吐任务队列。没有普适吞吐界线；默认通知对能监听该数据库频道的连接可见，不能携带敏感内容。可靠业务需要持久任务/Outbox 与断线补查，通知只作唤醒信号。
 
 ---
 
@@ -323,7 +324,7 @@ CREATE TABLE agent_memory (
     created_at   TIMESTAMPTZ DEFAULT now()
 );
 
--- 向量 ANN 索引（IVFFlat：构建快，适合中等规模）
+-- IVFFlat 应先装入具有代表性的非空向量再建索引；lists 按真实数据和实验设置
 CREATE INDEX idx_memory_vec
     ON agent_memory USING ivfflat (embedding vector_cosine_ops)
     WITH (lists = 100);
@@ -390,7 +391,7 @@ flowchart TD
 ## 常见误区
 
 **误区一：在需要索引的列上使用 `json` 类型。**
-`json` 类型不支持 GIN 索引，所有 `@>`、`?` 操作符都会退化为全表扫描。应始终选用 `jsonb`。
+`json` 类型不支持 GIN 索引，`json` 不提供这组 jsonb 包含/存在操作符；需要时转换到 jsonb，并选匹配的索引。若要保持原文本格式，json 仍有用途。
 
 **误区二：混淆 `->` 与 `->>` 的返回类型。**
 `->` 返回 `jsonb`，在 `WHERE` 中直接与字符串比较会报类型错误或行为不符预期。应使用 `->>` 返回 `text` 后再做比较，或显式转型：`(metadata->>'age')::int > 25`。
@@ -399,7 +400,7 @@ flowchart TD
 `@>` 是"超集"语义：左侧必须包含右侧所有内容。`'["a","b"]'::jsonb @> '["a"]'` 为真，但 `'["a"]'::jsonb @> '["a","b"]'` 为假。对数组而言，是子集关系，而非元素存在性检测。
 
 **误区四：对 pgvector IVFFlat 索引在冷启动时不准确。**
-IVFFlat 索引基于聚类，`lists` 参数建议设为记录数 / 1000（最小 10）。插入数据后需执行 `VACUUM ANALYZE` 使统计信息生效；数据量 < 10 万行时，顺序扫描（SeqScan）反而更快，不必强制走索引。
+IVFFlat 先用有代表性的向量装载后建索引。pgvector 文档建议 lists 起点为不超过100万行 rows/1000、更多时 sqrt(rows)，并调 probes。ANALYZE 更新 planner 统计不替代聚类训练；近似检索的召回、过滤后的结果数和延迟用真实数据测，少量数据或强选择性过滤可优先精确检索。
 
 **误区五：LISTEN/NOTIFY 当作持久化消息队列使用。**
 通知在连接断开期间会丢失，不具备持久性。适合低频、容忍丢失的实时通知，不适合需要 At-Least-Once 保证的任务队列。
@@ -415,11 +416,11 @@ IVFFlat 索引基于聚类，`lists` 参数建议设为记录数 / 1000（最小
 
 2. **RAG 表结构三合一设计。** 将 `chunk_text`、`metadata JSONB`、`embedding vector` 放在同一张表，避免 JOIN。索引分三层：IVFFlat/HNSW 用于向量召回，GIN 用于全文搜索，JSONB GIN 用于元数据过滤。
 
-3. **向量索引与数据量匹配。** 数据量 < 5 万行时无需建向量索引，直接顺序扫描；5 万–100 万行用 IVFFlat（`lists = sqrt(row_count)`）；> 100 万行用 HNSW（`m=16, ef_construction=64`）。
+3. **向量索引与数据量匹配。** 按延迟、召回、构建时间、内存和过滤选择性基准对比精确检索、IVFFlat、HNSW，不能仅按行数选。ANN 通常先近似扫描再过滤，可能少于 LIMIT；可按所用 pgvector 版本使用 iterative scans、增大搜索预算或纯精确分区检索。
 
 4. **分区表管理时序日志。** Agent 调用日志按月 RANGE 分区，历史分区可通过 `DETACH PARTITION` 后归档，不影响在线查询性能。
 
-5. **LISTEN/NOTIFY payload 保持轻量。** 只传递 ID 或事件类型，完整数据从数据库按需读取，避免超过 8000 字节限制。
+5. **LISTEN/NOTIFY payload 保持轻量。** 只传递 ID 或事件类型，完整数据从数据库按需读取，默认必须小于 8000 字节，不发敏感内容。
 
 6. **使用 `pg_stat_statements` 监控慢查询。** 在生产环境启用该扩展，定期查询 `pg_stat_statements` 视图找出高频慢查询，有针对性地加索引或重写 SQL。
 
@@ -433,19 +434,19 @@ IVFFlat 索引基于聚类，`lists` 参数建议设为记录数 / 1000（最小
 A：`json` 以原始文本存储，每次查询重新解析，不支持 GIN 索引；`jsonb` 以二进制分解格式存储，查询直接读取，支持 GIN 索引，会去除重复键并对键排序。除需精确保留原始格式外，所有场景应选 `jsonb`。
 
 **Q：JSONB GIN 索引的两种操作符类有什么区别？**
-A：默认操作符类支持 `@>`、`?`、`?|`、`?&` 全部操作符，索引较大；`jsonb_path_ops` 仅支持 `@>`，但索引体积更小、构建更快，适合只需包含查询的场景。
+A：jsonb_ops 支持包含、存在、jsonpath 的相关操作符；jsonb_path_ops 支持 @>、@?、@@ 而不支持键存在，通常更紧凑高效，但取决于数据与查询。
 
 **Q：pgvector 的 IVFFlat 和 HNSW 索引如何选择？**
 A：IVFFlat 基于倒排文件（Inverted File），构建快、内存占用小，但查询需要扫描多个聚类（`probes` 参数控制精度与速度权衡），适合中等规模；HNSW（Hierarchical Navigable Small World）是图索引，查询更快、精度更高，但构建慢、内存占用大，适合大规模生产环境。
 
 **Q：PostgreSQL 全文搜索与向量搜索如何配合？**
-A：两者互为补充。向量搜索（pgvector）负责语义相似性召回，能找到语义相关但关键词不同的文档；全文搜索（`tsvector`/`tsquery`）负责精确关键词匹配，作为回退或补充。混合检索使用 RRF（Reciprocal Rank Fusion）融合两路排序结果，综合召回率优于任何单一方式。
+A：两者互为补充。向量搜索（pgvector）负责语义相似性召回，能找到语义相关但关键词不同的文档；全文搜索（`tsvector`/`tsquery`）负责精确关键词匹配，作为回退或补充。混合检索使用 RRF（Reciprocal Rank Fusion）融合两路排序结果，可能改善召回但不保证，应在标注集上与两路单独召回对照。
 
 **Q：WITH RECURSIVE 有哪些风险点？**
 A：主要风险是循环引用导致无限递归。应对措施：① 在递归部分维护已访问节点数组（`path`），用 `WHERE id <> ALL(path)` 剪枝；② PostgreSQL 14+ 使用 `CYCLE id SET is_cycle` 声明式检测；③ 始终加 `depth < N` 作为兜底深度限制。
 
 **Q：LISTEN/NOTIFY 适合用于 Agent 事件总线吗？有什么限制？**
-A：适合低吞吐、容忍消息丢失的场景，优势是零额外依赖、与事务集成（在事务提交后才发送通知）。主要限制：① 通知不持久化，连接断开期间的通知丢失；② payload 上限 8000 字节；③ 不支持消息确认（ACK）和重试。需要可靠性保障时，应升级为 pg_boss 或外部消息队列。
+A：适合低吞吐、容忍消息丢失的场景，优势是零额外依赖、与事务集成（在事务提交后才发送通知）。主要限制：① 通知不持久化，连接断开期间的通知丢失；② 默认 payload 必须小于 8000 字节；③ 不支持消息确认（ACK）和重试。需要可靠性保障时，应升级为 pg_boss 或外部消息队列。
 
 ## 练一练
 
