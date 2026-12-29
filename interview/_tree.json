@@ -410,6 +410,7 @@
           {
             "label": "字节 AI 全栈实习：记忆提炼、群聊搜索与 AI Coding",
             "key": "bytedance-base-48",
+            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "抖音",
@@ -456,6 +457,7 @@
         "children": [
           {
             "key": "bytedance-base-59",
+            "contentFormat": "short-qa-v2",
             "label": "字节 Agent 暑期一面：优化证据、指令偏差与长上下文",
             "isLeaf": true,
             "filePath": "bytedance/base",
@@ -512,7 +514,7 @@
               "随机采样"
             ],
             "updatedAt": "2026-10-03",
-            "contentFormat": "short-qa-v1",
+            "contentFormat": "short-qa-v2",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
             "role": "Agent"
@@ -546,7 +548,7 @@
               "链表"
             ],
             "updatedAt": "2026-10-03",
-            "contentFormat": "short-qa-v1",
+            "contentFormat": "short-qa-v2",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
             "role": "Ai应用开发"
@@ -851,7 +853,7 @@
               "训练"
             ],
             "updatedAt": "2026-10-03",
-            "contentFormat": "short-qa-v1",
+            "contentFormat": "short-qa-v2",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
             "role": "后端开发"
