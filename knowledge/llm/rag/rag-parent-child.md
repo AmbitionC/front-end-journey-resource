@@ -50,7 +50,8 @@ for (const child of ranked) {
 }
 
 const parentIds = allocateByBudget(parentScores);
-const parents = await parentStore.getMany(parentIds);
+// 教学接口：按可信当前租户、来源版本和授权条件再次筛父块。
+const parents = await parentStore.getManyAuthorized(parentIds, acl);
 ```
 
 用最高 child 分数、多个 child 的加权聚合或覆盖不同子问题的配额给 parent 排序，都需要在标注集上验证。不要让一个 parent 因包含许多普通 child 而无条件占满上下文。
@@ -85,7 +86,7 @@ Parent-Child 更适合结构明确、需要整段语境的内容；Adjacent Wind
 
 文档更新后，parent 文本、child 切分和 embedding 可能同时改变。影子构建新 sourceVersion，确认所有 child 的 parentId 可解析后再切换索引。[GraphRAG 输入文档](https://microsoft.github.io/graphrag/index/inputs/)用内容哈希生成稳定 document ID，体现了版本化检索中“身份必须可重建”的同一原则。删除 parent 时同步删除 child；孤儿 child 是发布阻断错误。
 
-Parent 权限不能比 child 更宽。检索前在 child index 过滤 ACL，回填时 parent store 再验证相同租户、sourceVersion 和授权摘要，防止 ID 猜测或缓存串租户。
+能查到某个 child 不代表它的 parent 全部可见；父级内容可能混合不同权限的区段，回填只能提供当前主体获准的范围。检索前在 child index 过滤 ACL，回填时 parent store 再验证相同租户、sourceVersion 和授权摘要，防止 ID 猜测或缓存串租户。
 
 ## 评测 Small-to-Big
 
@@ -129,11 +130,11 @@ top-k 里有 4 个 child 都属于同一个 parent，该怎么处理？
 
 ### 高频考点题 3：parent 的权限
 
-parent 和 child 的权限关系应该是怎样的？
+命中的 child 获准查看，但其 parent 可能包含其他受限区段。回填时应该怎么做？
 
 - A. parent 可以比 child 宽，这样回填时能带出更多有用的上下文
 - B. 只需要在 child 上检查权限
-- C. parent 权限不能比 child 宽，回填时还要再校验一次
+- C. 按当前权限只回填获准的父块或区段，不能继承 child 的授权
 - D. 权限只在最终答案生成后检查一次，中间环节不需要过滤
 
 **答案：C。** 如果 parent 包含 child 之外的受限段落，只检查 child 就会在回填时泄露。两处都要验证。

@@ -47,10 +47,10 @@ Query Rewrite 通常把原问题改成一个更适合检索的版本，例如补
 不同检索器的原始分数不可直接比较。Reciprocal Rank Fusion 使用排名位置：
 
 ```text
-RRF(d) = Σ 1 / (k + rank_i(d))
+RRF(d) = Σ_{i: d in list_i} 1 / (k + rank_i(d))
 ```
 
-[RRF 原始论文](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)提出用倒数排名组合多个信息检索系统，并用常数减弱异常高排名的影响。`k` 是待验证参数，不应照抄为永久值。
+[RRF 原始论文](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)提出用倒数排名组合多个信息检索系统，并用常数减弱异常高排名的影响。每份列表内同一文档只计一次，未召回它的列表贡献 0，排名通常从 1 开始；`k` 是待验证参数，不应照抄为永久值。
 
 [RAG-Fusion](https://arxiv.org/abs/2402.03367)把多查询生成与 RRF 结合。论文报告的准确性和全面性结果只适用于其评测；它也指出生成查询偏离原问题时，答案可能跑题。
 
@@ -64,7 +64,7 @@ RRF(d) = Σ 1 / (k + rank_i(d))
 
 ## 预算与降级
 
-Multi-Query 会放大生成调用、检索 QPS、候选数和 rerank 成本。建立查询预算：最大变体数、单路 top-k、总候选、总字符、超时和费用。简单精确 ID 问题直接单路检索；只有低召回风险或多意图问题才 fan-out。
+Multi-Query 会放大生成调用、检索 QPS、候选数和 rerank 成本。建立查询预算：最大变体数、单路 top-k、总候选、总字符、超时和费用。简单精确 ID 问题直接单路检索；只有存在明显漏召回风险或多意图时才按实际评测考虑 fan-out。
 
 执行策略可以是：先跑原查询，若高置信命中且通过阈值则早停；否则并行补充变体。超时时使用已完成列表融合，记录 `partial: true`，不无限等待最慢一路。
 
