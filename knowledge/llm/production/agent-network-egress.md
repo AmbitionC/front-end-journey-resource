@@ -1,6 +1,6 @@
 网络出口决定 Agent 能把请求和数据发送到哪里。默认允许互联网的工作负载一旦被 Prompt Injection、恶意工具或依赖控制，就能访问攻击者域名、云元数据或未知 API。可靠架构让所有出站流量经过统一 egress gateway，逐步验证 DNS、目的地、TLS 身份、工作负载和数据分类，默认拒绝未知路径。
 
-[Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/)可以在支持的网络插件上控制 Pod 的 L3/L4 流量，并明确指出 Pod 默认对 egress 是非隔离的；只有适用 `Egress` 策略后，才只允许规则列出的连接。创建 YAML 但网络插件不执行，策略没有效果。
+[Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/)可以在支持的网络插件上控制 Pod 的 L3/L4 流量，并明确指出 Pod 默认对 egress 是非隔离的；Pod 被适用的 `Egress` 策略隔离后，在 NetworkPolicy 可控制的范围内允许规则取并集；节点通信、hostNetwork 与地址转换等边界还要按所用网络插件实际验证。创建 YAML 但网络插件不执行，策略没有效果。
 
 ![Agent 网络出口的策略路径。Agent Pod 没有直连互联网的路径，路由和网络策略保证它只能连出口网关，防止自定义 DNS、DoH、代理、IPv6 或裸 IP 绕过。出口默认拒绝，工作负载没有声明需求就不能出站。网关依次检查：DNS 与域名允许列表（规范化完整域名，谨慎用通配符，未知域名阻断）；目的地（裸 IP、私网、云元数据地址阻断）；TLS 与服务身份（证书链、主机名、高风险内部工具用 mTLS）；请求限制（方法、路径、Content-Type、body 大小、速率，超大载荷阻断）；数据分类与目的绑定（受限数据只到批准的服务和区域，密钥永不出站）。模型 API、工具和浏览器走不同路径，浏览器面对开放 Web 用更强隔离。批准的流量也写审计，记录工作负载、Run 和 Trace、域名、解析 IP、TLS 身份、数据分类、字节数和策略版本，不记录敏感 body。策略服务不可用时高风险出口失败即关闭](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-network-egress-policy-path-v3.dark.png)
 *图：出站流量只能经过网关，五个检查点各自可以阻断并告警。*
@@ -27,7 +27,7 @@
 
 ## DNS 与域名允许列表
 
-规则存规范化完整域名或受控后缀，谨慎使用通配符。`*.example.com` 是否包含根域、国际化域名、尾点、大小写和 CNAME 链要定义一致。解析器验证响应，记录最终 IP 与 TTL，防止 DNS rebinding 将允许域名指向私网。
+规则存规范化完整域名或受控后缀，谨慎使用通配符。`*.example.com` 是否包含根域、国际化域名、尾点、大小写和 CNAME 链要定义一致。网关校验解析结果并记录最终 IP 与 TTL，同时将本次连接绑定到经过目的地址策略验证的实际 IP，禁止解析与连接之间再次无约束解析；否则仅记录域名或 TTL 仍不足以阻止 DNS rebinding。
 
 应用不能直接信任 URL 中的用户名、重定向和编码。每次重定向重新做策略，限制次数；URL parser 使用标准库，避免 `allowed.example@evil.invalid` 等混淆。
 

@@ -1415,7 +1415,7 @@
       "id": "agent-handoff:archify:27",
       "kind": "archify",
       "articlePath": "knowledge/llm/agent/agent-handoff.md",
-      "articleSha256": "451ea0ba2e36d88ca217d3ec1b344334b827163faec1ec1cad750c6fcd6d779f",
+      "articleSha256": "18bb10baf410ff12a84d729271f1381633a4bcb81c139e197673468e2b7330db",
       "line": 27,
       "sourceText": "<iframe\n  src=\"/archify/agent-handoff.html\"\n  title=\"Router、Agent-as-Tool 与 Handoff 控制权对比交互架构图\"\n></iframe>",
       "sourceSha256": "c59d4f6bdeab903c12600b604f6555f9740f78d2567b3c18960f977ea6d3ee39",
