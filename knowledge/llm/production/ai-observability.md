@@ -13,7 +13,7 @@ LLM 应用上线后，调用链不透明、成本失控、质量无从评估是�
 
 **多步调用链**：一次用户请求可能触发意图识别、RAG 检索、多轮 LLM 调用和工具执行。仅追踪 HTTP 延迟不足以回答某次模型或工具调用如何影响最终结果，因此还要把业务允许记录的模型、用量和质量元数据关联到同一 Trace。
 
-**以 token 计费的成本模型**：Agent 的重试和循环可能放大 token 消耗。记录每一步 usage、模型版本和价格快照，才能把异常请求与账单变化对应起来。
+**常见的按 token 计费成本模型**：Agent 的重试和循环可能放大 token 消耗。记录每一步 usage、模型版本和价格快照，才能把异常请求与账单变化对应起来。
 
 **Prompt 迭代与回归**：修改一个 Prompt 可能在某类问题上提升效果，却在另一类问题上退步。需要系统化的评估闭环，而非依赖工程师的人工感知。
 
@@ -22,8 +22,8 @@ LLM 应用上线后，调用链不透明、成本失控、质量无从评估是�
 | 维度 | 传统服务监控 | LLM 应用可观测性 |
 |------|-------------|----------------|
 | 核心关注点 | 延迟、错误率、吞吐量 | 上述指标 + token 消耗、输出质量、Prompt 版本 |
-| 成功判断标准 | HTTP 200、业务异常码 | 语义正确性、任务完成率、用户满意度 |
-| 调试方式 | 查日志、看堆栈 | 回放完整 Prompt、重现对话上下文 |
+| 成功判断标准 | HTTP 状态码与业务后置条件 | 语义正确性、任务完成率、用户满意度 |
+| 调试方式 | 查日志、看堆栈 | 在授权和脱敏边界内回放必要上下文 |
 | 成本单位 | 机器资源（CPU/内存） | 每次调用的 token 数量 × 模型单价 |
 | 质量保障 | 单元测试、集成测试 | 数据集评估、LLM-as-Judge、人工标注 |
 
@@ -34,13 +34,13 @@ LLM 应用上线后，调用链不透明、成本失控、质量无从评估是�
 
 LLM 可观测平台借鉴了分布式追踪的 Trace/Span 模型，并针对 LLM 做了扩展。
 
-**Trace（追踪）**：代表一次完整的用户请求生命周期，从用户输入到最终输出。每个 Trace 有全局唯一的 `trace_id`，可挂载元数据（userId、sessionId、环境标签等）。
+**Trace（追踪）**：是一组以共同 `trace_id` 关联的操作 Span；一次请求可以形成一个 Trace，也可能通过 Span Links 关联异步或跨边界的新 Trace。允许附加环境标签等经过数据治理的元数据。
 
-**Span（跨度）**：Trace 内的单个操作节点，记录起止时间和输入/输出。Span 之间可以形成父子关系，反映调用的嵌套结构。
+**Span（跨度）**：Trace 内的单个操作节点，记录起止时间及允许采集的属性、事件、状态；原始输入/输出不是必需字段。Span 之间可以形成父子关系，反映调用的嵌套结构。
 
 **模型调用记录**：部分平台称为 Generation，用于承载 LLM 调用特有字段；这不是 OpenTelemetry 所有 Span 通用的子类型。可按平台约定记录：
 - 模型名称与版本（model）
-- 输入 Prompt 与输出内容（input / output）
+- 输入 Prompt 与输出内容（input / output，仅在明确授权、脱敏和留存策略允许时采集）
 - token 用量（prompt_tokens / completion_tokens / total_tokens）
 - 计算成本（cost，由平台根据模型单价换算）
 - 首 token 延迟（time_to_first_token，流式场景关键指标）
@@ -50,7 +50,7 @@ LLM 可观测平台借鉴了分布式追踪的 Trace/Span 模型，并针对 LLM
 | 指标 | 含义 | 监控价值 |
 |------|------|---------|
 | P50/P95 TTFT | Time to First Token 的分位数 | 流式体验的感知延迟 |
-| Token/请求 | 每次调用的平均 token 消耗 | 成本趋势、Prompt 效率 |
+| Token/请求 | 每个用户请求内所有模型调用 token 用量之和的平均值 | 成本趋势、Prompt 效率 |
 | Cost/会话 | 每个对话的平均费用 | 按用户/功能拆分成本 |
 | 错误率 | LLM 调用失败或超时比例 | 稳定性基线 |
 | 评分分布 | 自动或人工评估分数分布 | 输出质量趋势 |
@@ -144,18 +144,18 @@ LangSmith 是 LangChain 团队提供的可观测与评估平台。当前接入�
 
 ### Python SDK 接入（自动追踪 LangChain）
 
-使用 LangChain 的项目只需设置环境变量，框架会自动 hook 所有 LLM 调用：
+按 LangSmith 当前文档配置环境变量，可自动追踪受支持的 LangChain 链式调用。下面各 SDK 代码使用合成输入演示；真实数据启用导出前须验证实际输入、输出、元数据的脱敏与留存配置，不应将自动采集当作默认授权：
 
 ```python
 import os
-os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_API_KEY"] = "ls__your_api_key"
-os.environ["LANGCHAIN_PROJECT"] = "production-agent"
+os.environ["LANGSMITH_TRACING"] = "true"
+# LANGSMITH_API_KEY 由安全环境注入，不写进源码
+os.environ["LANGSMITH_PROJECT"] = "synthetic-agent-demo"
 
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
-# 以下所有调用自动上报到 LangSmith，无需修改业务逻辑
+# 受支持的链式调用由集成自动追踪
 llm = ChatOpenAI(model="gpt-4o")
 prompt = ChatPromptTemplate.from_messages([
     ("system", "你是一个专业的技术问答助手"),
@@ -201,14 +201,15 @@ def qa_pipeline(question: str) -> str:
 import { Client } from "langsmith";
 
 const client = new Client({
-  apiKey: process.env.LANGCHAIN_API_KEY,
+  apiKey: process.env.LANGSMITH_API_KEY,
 });
 
 // 使用 wrapOpenAI 自动追踪 OpenAI 调用
 import OpenAI from "openai";
 import { wrapOpenAI } from "langsmith/wrappers";
 
-const openai = wrapOpenAI(new OpenAI());
+const tracedOpenAI = wrapOpenAI(new OpenAI()); // 用于单独自动追踪的调用
+const openai = new OpenAI(); // 以下手动 RunTree 示例用原始客户端，避免同次调用重复记录
 
 // 手动创建 run tree 管理复杂链路
 import { RunTree } from "langsmith";
@@ -227,19 +228,23 @@ async function agentRun(userInput: string) {
     inputs: { query: userInput },
   });
   await retrievalRt.postRun();
-  const docs = await retrieveDocuments(userInput);
+  const docs: string[] = await retrieveDocuments(userInput); // 本例教学辅助函数返回文档文本数组
   await retrievalRt.end({ outputs: { docs } });
   await retrievalRt.patchRun();
 
+  const messages = [
+    { role: "system" as const, content: "基于以下资料回答：" + docs.join("\n") },
+    { role: "user" as const, content: userInput },
+  ];
   const llmRt = await rt.createChild({
     name: "llm-generate",
     run_type: "llm",
-    inputs: { messages: [{ role: "user", content: userInput }] },
+    inputs: { messages },
   });
   await llmRt.postRun();
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
-    messages: [{ role: "user", content: userInput }],
+    messages,
   });
   await llmRt.end({ outputs: { response } });
   await llmRt.patchRun();
@@ -423,7 +428,7 @@ results = evaluate(
 
 **误区五：只看平均值，不看分位数**。P95/P99 延迟往往才是用户体验的真实反映。LLM 调用存在明显长尾效应（偶发性的重试或超长生成），仅看 P50 会漏掉严重的慢请求。
 
-**误区六：LLM-as-Judge 的偏差问题**。使用 GPT-4 评估 GPT-4 的输出，存在自我偏好（self-preference）问题。应混合人工标注校验 LLM-as-Judge 的评分质量，或使用与目标模型不同厂商的模型做评估。
+**误区六：LLM-as-Judge 的偏差问题**。使用 GPT-4 评估 GPT-4 的输出，存在自我偏好（self-preference）问题。应以独立人工标注校准 LLM-as-Judge 的评分质量；可以比较不同模型，但不同厂商本身不保证消除偏差。
 
 ## 最佳实践
 
@@ -431,7 +436,7 @@ results = evaluate(
 
 **打标签（Tags）区分环境**：生产、预发、开发的 Trace 应打不同标签，避免测试流量污染生产评估数据。
 
-**关联用户 ID 和会话 ID**：在 Trace 上记录 `userId` 和 `sessionId`，支持按用户维度分析成本和质量，并能在出现投诉时快速还原完整会话。
+**关联用户 ID 和会话 ID**：按授权在 Trace 上关联必要的假名化用户与会话标识，支持可追溯的成本和质量分析；不要把高基数身份标识直接做通用指标标签，也不要默认保留完整会话。
 
 **设置成本告警**：分别监控单 Trace token、费用和工具轮数。阈值来自历史分布、模型价格、用户预算与异常损失，并按模型或业务切片配置；不要复制固定金额。
 
@@ -491,13 +496,13 @@ LLM 应用和传统 Web 服务相比，可观测性多出了哪些难点？
 - C. 首 token 延迟
 - D. 服务启动耗时
 
-**答案：C。** 用户看到第一个字的时间决定「快不快」的感受，总耗时还要配合分位数一起看。
+**答案：C。** 用户收到首个可见内容的延迟尤其影响感知速度；后端模型的 TTFT 还应与前端首内容时间、输出间隔及总耗时分位数分开衡量。
 
 ### 高频考点题 3：Trace 和 Span
 
 在 LLM 可观测平台里，Trace 和 Span 分别是什么？
 
-- A. Trace 是一次完整请求，Span 是其中一个操作
+- A. Trace 是共享 trace ID 的关联 Span 集合，Span 表示一个操作
 - B. Trace 是一次模型调用，Span 是一个 token
 - C. Trace 是一个用户，Span 是一次会话
 - D. 两者都只是日志的另一种叫法

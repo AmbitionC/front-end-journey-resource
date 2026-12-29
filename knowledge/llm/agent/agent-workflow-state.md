@@ -18,7 +18,7 @@ type WorkflowEvent = {
 
 状态可以重建，事件不可静默改写。runId 标识一次工作流，stepId 标识逻辑步骤，attemptId 区分重试。对话消息只是状态的一部分，不应承担所有业务进度。
 
-[Temporal Workflow Execution](https://docs.temporal.io/workflow-execution)将工作流描述为持久、可靠的函数执行；失败后通过 Event History replay 从最近记录位置恢复。这揭示核心：恢复依赖确定事件，而不是恢复某个进程内存快照。
+[Temporal Workflow Execution](https://docs.temporal.io/workflow-execution)将工作流描述为持久、可靠的函数执行；失败后根据持久 Event History 重演工作流决策；已完成 Activity 的记录结果由历史提供，而不是恢复进程内存或重新执行外部效果。这揭示核心：恢复依赖确定事件，而不是恢复某个进程内存快照。
 
 ![一个带副作用的工作流步骤按五步推进：先写意图，记录操作、参数 hash、授权和目标；再生成 runId、stepId 加逻辑操作的幂等键；然后执行付款、发信等外部效果；接着把结果提交到 operation 表；最后 checkpoint 下一节点、版本和事件序号。最危险的崩溃点在效果已发生、结果还没提交之间。恢复时先按幂等键查外部系统或 operation 表：已存在就复用结果，确定未执行才重试，状态未知转人工或补偿；同一个 run 用带 fencing token 的 lease 保证只有一个 worker 推进，过期 worker 不能覆盖。Retry 是重新执行某个失败操作，Resume 是从持久状态继续未完成流程，Replay 是按事件历史重建状态，不重做真实副作用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-workflow-side-effect-checkpoint-anim.dark.png)
 *图：上排是一个副作用步骤的五步顺序，红色虚线是最危险的崩溃点；恢复时先按幂等键查结果，再决定复用、重试还是转人工，lease 保证同一个 run 只有一个 worker 推进。*
@@ -36,9 +36,9 @@ write intent → derive idempotency key → execute effect
              → commit result → checkpoint next state
 ```
 
-Intent 记录操作、参数 hash、授权与目标；幂等键例如 `runId:stepId:logicalOperation`。外部系统支持 key 时直接使用；不支持时建立本地 operation table 与唯一约束。
+Intent 记录操作、参数 hash、授权与目标；幂等键例如 `runId:stepId:logicalOperation`。外部系统支持约定的幂等键时直接使用；不支持时，本地 operation table 与唯一约束只协调本地状态，无法独自防止外部执行后回执丢失造成的重复，仍需权威对账或人工确认。
 
-崩溃可能发生在效果成功但结果未提交之间。恢复先用 idempotency key 查询外部或 operation table：已存在则复用结果，确定未执行才重试，状态未知则进入人工/补偿流程。
+崩溃可能发生在效果成功但结果未提交之间。恢复先用 idempotency key 查询权威外部状态或 operation table 中已确认的结果：已证实提交才复用结果，仅存在 intent/pending 记录不证明成功或失败；确认未执行且当前授权与幂等条件仍满足才重试，状态未知则进入对账或人工/补偿流程。
 
 [Temporal Python error handling](https://docs.temporal.io/develop/python/best-practices/error-handling)说明 Activity 采用 at-least-once 执行，建议保持幂等，并用 workflow run ID 与 activity ID 组成幂等键。这比声称“exactly once”更诚实：系统通过可重试执行与幂等副作用获得等效结果。
 
