@@ -29,9 +29,9 @@
 
 ## 创建受限会话
 
-应用验证身份、配额、文件大小、业务用途和允许类型，再调用对象存储 initiate。返回 uploadSessionId、partSize、part 数上限、过期时间和按需签发 part URL 的接口。预签名限制 bucket/key、partNumber、uploadId、方法、内容长度和较短有效期。
+应用验证身份、配额、文件大小、业务用途和允许类型，再调用对象存储 initiate。返回 uploadSessionId、partSize、part 数上限、过期时间和按需签发 part URL 的接口。预签名应绑定 bucket/key、partNumber、uploadId、方法和较短有效期；内容长度及 checksum 约束须由该供应商签名合同实际覆盖并验证，不能只相信客户端声明。
 
-不要一次生成数万个长期 URL；客户端按窗口获取，既降低泄露面也便于撤销。会话取消或用户权限撤回后，应用停止签发新 URL，并调用 abort。
+不要一次生成数万个长期 URL；客户端按窗口获取，既降低泄露面也便于撤销。会话取消或用户权限撤回后，应用停止签发新 URL，并按会话状态调用 abort；单纯停止签发不会立即使已签 URL 失效，正在上传的 part 仍需对账。
 
 ## 分片规划
 
@@ -73,7 +73,7 @@ Complete API 使用上传会话版本和幂等键。服务端先把状态从 upl
 
 Multipart 上传在 complete 或 abort 前会持续占用已上传 parts。[Multipart Upload Overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)明确指出需要完成或停止上传，生命周期规则也可清理不完整 multipart。
 
-应用定时扫描 expiresAt，条件更新为 expired，再 abort；对象存储配置更长的兜底生命周期，避免扫描器故障造成永久费用。清理延迟指标与存储账单对账。客户端主动取消走同一路径，操作幂等。 以S3分片上传为例，Abort终止的是当前uploadId，不能再用该ID续传或Complete；重新上传需新建会话，不能把Abort当暂停。只有仍有效的未完成上传，才可查询已确认parts并补传缺失块。 在途分片可能与Abort发生竞争，应按供应商契约查询并确认清理完成，必要时重复停止操作。
+应用定时扫描 expiresAt，仅将尚未进入 Complete 的 pending/uploading 会话条件更新为 expired，再 abort；processing 应先对账已有对象/完成状态，不能与完成者竞争后误删已发布对象；对象存储配置更长的兜底生命周期，避免扫描器故障造成永久费用。清理延迟指标与存储账单对账。客户端主动取消走同一路径，操作幂等。 以S3分片上传为例，Abort终止的是当前uploadId，不能再用该ID续传或Complete；重新上传需新建会话，不能把Abort当暂停。只有仍有效的未完成上传，才可查询已确认parts并补传缺失块。 在途分片可能与Abort发生竞争，应按供应商契约查询并确认清理完成，必要时重复停止操作。
 
 ## 下载与访问控制
 

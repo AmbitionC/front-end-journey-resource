@@ -1,7 +1,7 @@
 模型输出必须视为不可信输入。Markdown、代码高亮和图表渲染会把文本送入不同解析器与 DOM 上下文，任何一个允许任意 HTML、URL 或脚本，都可能把“回答内容”升级为页面权限。安全管线应是 parse → policy → sanitize → render，并让代码保持 inert。
 
 ![Agent 输出的安全渲染管线：parse、policy、sanitize、render。模型输出是不可信输入，先交给 CommonMark 解析器生成 AST，而不是用正则替换；AST 节点带稳定 ID；节点策略按类型执行白名单，允许段落、列表、表格和代码，拒绝原始 HTML。之后分四条线处理：代码块当文本渲染，复制按钮复制原始代码，运行代码只能进 sandbox 并经用户审批，不能在页面 origin 里 eval；Mermaid 图表用 strict 安全级别，禁用 HTML 标签和点击回调，限制节点数和布局时间，失败时显示原文；链接和图片用标准 URL API 比较规范化 host，禁止 javascript: 和 data:text/html 等协议，远程图片默认点击加载或经受控代理；原始 HTML 尽量不进 innerHTML，确实需要时在写 DOM 前用 sanitizer 白名单，并加 CSP 和 Trusted Types 做纵深防御。最终目标：无论模型输出什么文本，都拿不到应用脚本、会话凭据或任意网络能力。流式输出时，已完成的 block 固化，只重新解析最后一个未完成的 block，高亮和图表等 fence 结束后再异步渲染](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-markdown-code-ui-safe-render-pipeline-anim.dark.png)
-*图：模型输出先解析成 AST、按节点类型过白名单，再分四条线处理代码、图表、链接图片和原始 HTML；目标是无论模型写什么，都拿不到应用脚本、会话凭据或网络能力。*
+*图：模型输出先解析成 AST、按节点类型过白名单，再分四条线处理代码、图表、链接图片和原始 HTML；目标是无论模型写什么，都拿不到应用脚本、会话凭据或任意网络能力。图示的固化策略适用于无跨块依赖的流式子集，完整语法的例外见下文。*
 
 ## 解析不是字符串替换
 
@@ -21,23 +21,23 @@ fenced code 的内容不应再作为 Markdown/HTML 解析。语法高亮器输�
 
 复制按钮复制原始代码，而不是 DOM text 被行号和折叠符污染的内容。显示语言、换行、横向滚动和“展开”，大代码块延迟高亮并限制长度，防止单条输出阻塞主线程。
 
-“运行代码”绝不能在页面 origin 直接 eval。使用独立 sandbox/worker/远端环境，明确权限、网络、文件和资源限制，并先让用户审批。渲染与执行是两个完全不同的能力。
+“运行代码”绝不能在页面 origin 直接 eval。使用真正独立、受限的 sandbox（例如受限 origin 的隔离 iframe 或隔离远端执行环境），普通同源 Worker 不是安全权限边界，明确权限、网络、文件和资源限制，并先让用户审批。渲染与执行是两个完全不同的能力。
 
 ## Mermaid 与图表边界
 
-[Mermaid securityLevel](https://mermaid.js.org/config/usage.html#securitylevel)提供不同安全模式。对不可信图表使用严格模式，禁用 HTML label、click callback 和任意链接；最好在 worker 或隔离 iframe 渲染 SVG，再按 SVG 白名单消毒。
+[Mermaid securityLevel](https://mermaid.js.org/config/usage.html#securitylevel)提供不同安全模式。对不可信图表使用严格模式，禁用 HTML label、click callback 和任意链接；优先在受限隔离环境渲染 SVG，再按 SVG 白名单消毒；普通 Worker 缺少 DOM，不能假设 Mermaid 的 DOM 型渲染 API 可直接工作。
 
 限制节点数、文本长度、布局时间和输出尺寸，防止复杂图造成 CPU/内存 DoS。渲染失败显示原始 fenced text 和可复制错误，不让整条消息崩溃。图表还需文字说明，不能把关键信息只放在视觉关系中。
 
 ## 图片、附件与 URL
 
-远程图片会泄露用户 IP、referer 和查看时机，也可能成为追踪像素。可默认点击加载、通过受控代理取回，限制协议、MIME、大小、重定向和私网地址，防止 SSRF。上传附件使用平台 artifactId，不直接信任模型拼出的内部 URL。
+远程图片会泄露用户 IP、查看时机以及按 Referrer-Policy 实际发送的引用来源，也可能成为追踪像素。可默认点击加载、通过受控代理取回，限制协议、MIME、大小、重定向和私网地址，防止 SSRF。上传附件使用平台 artifactId，不直接信任模型拼出的内部 URL。
 
 链接显示来源域名，文本与 href 分离；模型写“官方文档”并不代表目标可信。URL 解析使用标准 API，比较规范化 host，而非字符串前缀。
 
 ## 流式渲染性能
 
-把已完成 block 固化，只重解析最后未完成 block。批量应用 delta，代码高亮和图表在 fence 完成后异步执行。对长消息虚拟化时保留 anchor，渲染失败使用 error boundary 局部降级。
+流式子集明确禁止跨 block 引用定义时，可固化已完成 block，仅重解析最后未完成 block；完整 CommonMark 的后置链接引用定义等能影响前文，应重解析受影响节点并在结束时做权威全量校验。批量应用 delta，代码高亮和图表在 fence 完成后异步执行。对长消息虚拟化时保留 anchor，渲染失败使用 error boundary 局部降级。
 
 DOMPurify 等 sanitizer 配置和 Markdown 插件视为安全依赖，锁定版本并订阅公告。插件能扩展语法也扩大攻击面，每个扩展都需说明 AST、输出节点和 URL 行为。
 
