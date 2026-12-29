@@ -22,22 +22,23 @@ MCP 规定了客户端和工具服务之间怎么对话。对本项目来说只�
 
 *实线是 Agent 发出的请求，虚线是服务的应答；登记进注册表之后，外部工具和内置工具走同一条路。*
 
-连接方式有两种：本地服务用标准输入输出通信，客户端负责把它作为子进程拉起来；远程服务走 HTTP。两种都用官方 SDK 处理底层细节，你写的部分是把它接进自己的注册表。
+连接方式有两种：本地服务用标准输入输出通信，客户端负责把它作为子进程拉起来；远程服务走 HTTP。本项目教学实现直接使用 JSON-RPC：本地 stdio 与远程可流式 HTTP 分别实现会话；没有使用官方 SDK。更完整的资源、通知、采样等能力可考虑官方 SDK。
 
 ### 接进工具注册表
 
 MCP 工具和内置工具对内核来说没有区别。接入就是做一次适配：
 
 ```python
-async def mount_mcp_server(name: str, session: ClientSession, registry: ToolRegistry):
+async def mount_mcp_server(name: str, session, registry: ToolRegistry):
     listed = await session.list_tools()
-    for t in listed.tools:
+    for t in listed:
         registry.register(Tool(
-            name=f"mcp__{name}__{t.name}",          # 加前缀，避免和内置工具重名
-            description=t.description or "",
-            parameters=t.inputSchema,
-            run=lambda _t=t, **args: call_and_flatten(session, _t.name, args),
-            read_only=False,                          # 默认当作会改东西，见下文
+            name=f"mcp__{name}__{t['name']}",          # 加前缀，避免和内置工具重名
+            description=t.get("description") or "",
+            parameters=t.get("inputSchema") or {"type": "object", "properties": {}},
+            run=lambda _name=t["name"], **args: session.call_tool(_name, args),
+            read_only=False,                          # 保守地按写操作处理
+            untrusted=True,                           # 外部结果不当成指令
         ))
 ```
 
@@ -62,7 +63,7 @@ async def mount_mcp_server(name: str, session: ClientSession, registry: ToolRegi
 
 ### 工具太多怎么办
 
-每接一个服务，工具定义就多占一截上下文。接了五六个服务之后，工具定义可能比对话本身还长，模型选错工具的情况也会变多。本项目的处理办法是延迟加载：
+每接一个服务，工具定义就多占一截上下文。接了五六个服务之后，工具定义可能比对话本身还长，模型选错工具的情况也会变多。当前 `mount_all` 会将连接成功的工具全部注册；工具过多时可扩展为延迟加载，下面是设计方案，不是已经实现的功能：
 
 1. 启动时只把每个服务的名称和一行简介放进上下文。
 2. 提供一个“查找工具”的内置工具，模型用关键词查到需要的工具后，再把它的完整定义加入本次会话。
@@ -81,8 +82,8 @@ MCP 服务是别人写的代码，它带来两类风险：
 | 做法 | 说明 |
 |---|---|
 | MCP 工具一律过权限校验 | 架构一章的第二条约束。默认按会改东西处理，每次调用先询问，由用户决定是否对某个服务放行 |
-| 首次接入时展示工具清单 | 让用户看到这个服务会带来哪些工具和它们的说明全文 |
-| 说明变了要重新确认 | 记下每个工具说明的摘要值，下次启动发现变化时提醒用户 |
+| 首次接入时展示工具清单 | 这是接入审查建议；当前自动挂载流程不包含逐个清单确认 |
+| 说明变了要重新确认 | 当前已提供 description_digest 辅助函数，尚未在启动流程接线做持久对比和重新确认，应作为扩展练习 |
 | 研究模式不挂载 | 研究员读的是不可信网页，工具集保持最小 |
 
 ## 技能
@@ -134,7 +135,7 @@ description: 为本仓库写提交说明。用户要求提交代码或写提交�
 好：为本仓库写提交说明。用户要求提交代码或写提交说明时使用。
 ```
 
-技能写了却从来不被触发，绝大多数情况是这一行没写好。
+技能写了却从来不被触发，可以先核技能发现、简介匹配与加载调用记录，再判断是不是描述不清。
 
 ### 技能和项目说明文件怎么分工
 
