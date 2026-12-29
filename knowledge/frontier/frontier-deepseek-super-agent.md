@@ -118,7 +118,7 @@ Agent 不是等人发消息才动，而是由事件触发：群消息、邮件�
 
 被问「主动型 Agent 怎么设计」或「多 Agent 一定更快吗」时：
 
-> 不一定。DeepSeek 的 Super-agent 文章里有一组初步实验：单会话配子 Agent 工具，如果提示词不强调，模型 5 次运行都没去委派；提示词写明优先委派后，完成时间的中位数就接近专门的 Router 加 Worker 架构了，差距主要在最慢的那部分请求。而 Router 架构读缓存的 token，按表推算约为这两种单会话方案的 2.1 倍和 3.8 倍。所以在这组合成负载上，和会委派的单会话比，专门的调度层买到的主要是稳定性，不是平均速度。主动性方面，它的开源原型对主动揽的活默认只记录本来会做什么而不执行，确认判断靠谱了再打开，这是主动型 Agent 上线的合理顺序。
+> 不一定。DeepSeek 的 Super-agent 文章里有一组初步实验：单会话配子 Agent 工具，如果提示词不强调，模型 5 次运行都没去委派；提示词写明优先委派后，完成时间的中位数就接近专门的 Router 加 Worker 架构了，差距主要在最慢的那部分请求。而 Router 架构读缓存的 token，按表推算约为这两种单会话方案的 2.1 倍和 3.8 倍。所以在这组合成负载上，和会委派的单会话比，专门的调度层主要改善尾延迟（95 分位），并没有测出可靠性或任务成功率的普遍提升。主动性方面，它的开源原型对主动揽的活默认只记录本来会做什么而不执行，先观察判断质量，再结合用户授权、最小权限和执行门禁决定是否放开自动执行。
 
 **对应知识点**：[多智能体协作与适用边界](https://www.agent-journey.cn/knowledge?activeKey=multi-agent)、[Human-in-the-loop 审批与人工接管](https://www.agent-journey.cn/knowledge?activeKey=agent-human-in-loop)、[最小权限、授权与工具调用确认](https://www.agent-journey.cn/knowledge?activeKey=agent-permission-model)
 

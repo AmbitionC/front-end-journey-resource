@@ -2,7 +2,7 @@
 
 *题图：来自 OpenAI 原文。*
 
-凌晨三点，监控告警响了：ChatGPT 某类请求突然变慢。
+设想凌晨三点，监控告警响了：ChatGPT 某类请求突然变慢。
 
 以前这时候，值班工程师要爬起来，打开三十多个工具，一个个翻指标、日志和链路记录，猜到底是哪次上线惹的祸。
 
@@ -72,7 +72,7 @@ OpenAI 的说法是，**Agent 写代码的速度上来之后，代码上线得�
 
 原文没有给出节省了多少工时、故障恢复时间缩短了多少这类数字，所以别把它理解成「效率提升 X 倍」。
 
-更有意思的是瓶颈的转移：**现在整个流程里最慢的一步，是等工程师审核、合并修复。** Agent 查得比人审得快了。
+更有意思的是瓶颈的转移：**原文认为当前瓶颈可能是等待工程师审核、合并修复，并未公布各阶段耗时对比。** Agent 查得比人审得快了。
 
 ## 经验：怎么让 Agent 工厂越跑越稳
 
@@ -103,7 +103,7 @@ OpenAI 总结了几条做法，对搭 Agent 系统的人很有参考价值：
 
 **被问「Agent 上线后，团队的瓶颈会变成什么」：**
 
-> 往往变成人的审核。OpenAI 三个多月自动排查了 1700 多次，平均每天 17 次，最慢的一步反而是等工程师审核和合并。所以设计时要护住人的注意力：把相关事件合并、按影响排序，再推给人看。
+> 往往变成人的审核。OpenAI 三个多月自动排查了 1700 多次，平均每天 17 次，作者认为等待工程师审核和合并可能已成为瓶颈。所以设计时要护住人的注意力：把相关事件合并、按影响排序，再推给人看。
 
 **相关知识点**：[Coding Agent 的架构与执行循环](https://www.agent-journey.cn/knowledge?activeKey=agent-coding)、[事件驱动 Agent 与异步编排](https://www.agent-journey.cn/knowledge?activeKey=agent-event-driven)、[多智能体协作与适用边界](https://www.agent-journey.cn/knowledge?activeKey=multi-agent)、[Human-in-the-loop 审批与人工接管](https://www.agent-journey.cn/knowledge?activeKey=agent-human-in-loop)、[Agent 评测原理：任务、轨迹与环境结果](https://www.agent-journey.cn/knowledge?activeKey=agent-eval-framework)
 
