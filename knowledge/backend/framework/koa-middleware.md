@@ -1,5 +1,5 @@
-![Koa 洋葱模型。中间件一层包一层：最外层 A 负责计时和错误捕获，中间 B 负责鉴权，内层 C 负责路由，最里面的处理函数写 ctx.body。请求向内时按 A、B、C 的顺序执行各自 await next() 之前的代码；处理函数返回后，响应向外按 C、B、A 的顺序执行 await next() 之后的代码。同一个 ctx 贯穿请求和响应。A 包住一切，它的 try/catch 能接住内层抛出的所有异常，计时也能覆盖整个处理过程。如果不写 await，外层就拿不到内层的结果和异常](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/koa-onion-middleware-unwind-v2.dark.png)
-*图：请求按 A → B → C 向内执行 await next() 之前的代码，响应按 C → B → A 向外执行之后的代码；最外层能接住内层所有异常。*
+![Koa 洋葱模型。中间件一层包一层：最外层 A 负责计时和错误捕获，中间 B 负责鉴权，内层 C 负责路由，最里面的处理函数写 ctx.body。请求向内时按 A、B、C 的顺序执行各自 await next() 之前的代码；处理函数返回后，响应向外按 C、B、A 的顺序执行 await next() 之后的代码。同一个 ctx 贯穿请求和响应。A 包裹等待链，它的 try/catch 能接住通过 await next() 传播的内层拒绝，计时也能覆盖整个处理过程。如果不写 await，外层就拿不到内层的结果和异常](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/koa-onion-middleware-unwind-v3.dark.png)
+*图：请求按 A → B → C 向内执行 await next() 之前的代码，响应按 C → B → A 向外执行之后的代码；最外层能接住等待链传播的异常。*
 
 ---
 
@@ -11,11 +11,11 @@ Koa 刻意保持极简内核，不内置任何路由、Body 解析等功能，�
 
 | 维度 | Koa | Express |
 |------|-----|---------|
-| **异步模型** | 原生 `async/await`，`next()` 返回 Promise | 回调为主，需额外包装支持 async |
+| **异步模型** | 原生 `async/await`，`next()` 返回 Promise | Express 4 需显式转发异步拒绝，Express 5 自动转发返回 Promise 的拒绝 |
 | **错误处理** | `try/catch` + 顶层中间件统一捕获 | 需要四参数 `(err, req, res, next)` 中间件 |
 | **内置功能** | 极简，无路由、无 Body 解析 | 内置路由、静态文件服务 |
 | **Context 对象** | 统一 `ctx`（融合 `req`/`res` 并扩展） | 分离的 `req`/`res` |
-| **中间件执行** | 洋葱模型：`next()` 前 + `next()` 后均执行 | 线性：`next()` 前执行，后续逻辑不会回溯 |
+| **中间件执行** | 洋葱模型：`next()` 前 + `next()` 后均执行 | 线性调度：`next()` 不是等待下游完成的 Promise，不能借它实现 Koa 式回溯 |
 | **体积** | ~600 行核心代码 | ~几千行 |
 | **生态** | 社区中间件（`@koa/router`、`koa-body`） | 更丰富的官方/社区中间件 |
 
@@ -152,17 +152,22 @@ export async function errorMiddleware(ctx: Context, next: Next): Promise<void> {
   try {
     await next();
   } catch (err: unknown) {
-    const error = err as { status?: number; message?: string; expose?: boolean };
+    const error = (err instanceof Error ? err : new Error("Unexpected failure")) as Error & { status?: number; expose?: boolean };
 
-    ctx.status = error.status ?? 500;
+    if (ctx.headerSent) {
+      ctx.app.emit('error', error, ctx);
+      ctx.res.destroy();
+      return;
+    }
+    ctx.status = Number.isInteger(error.status) && error.status! >= 400 && error.status! <= 599 ? error.status! : 500;
     ctx.body = {
-      error: ctx.status < 500 || error.expose
+      error: error.expose === true
         ? error.message
         : 'Internal Server Error',
     };
 
     // 将错误事件转发给 app，触发 app.on('error') 回调
-    ctx.app.emit('error', err, ctx);
+    ctx.app.emit('error', error, ctx);
   }
 }
 
@@ -172,7 +177,7 @@ app.use(timingMiddleware);
 app.use(router.routes());
 ```
 
-洋葱模型的优势在此体现：`errorMiddleware` 通过 `try/catch` 包裹 `await next()` 即可捕获**整个中间件链**中抛出的任何错误，无论错误发生在第几层。（参见 [Koa official documentation](https://koajs.com/)）
+洋葱模型的优势在此体现：`errorMiddleware` 通过 `try/catch` 包裹 `await next()` 即可捕获通过 `await next()` 传播的错误；脱离等待链的异步任务、事件监听和已开始发送的流需单独处理。（参见 [Koa official documentation](https://koajs.com/)）
 
 ## 常用中间件生态
 
@@ -204,67 +209,59 @@ app.use(router.allowedMethods()); // 自动处理 OPTIONS 和 405
 Koa 非常适合为 AI Agent 服务构建 SSE（Server-Sent Events）流式端点，因为它对响应流的控制比 Express 更直接：
 
 ```typescript
-import { PassThrough } from 'stream';
+import { Readable } from 'node:stream';
 import Anthropic from '@anthropic-ai/sdk';
 
 const anthropic = new Anthropic();
 
 router.post('/agent/stream', async (ctx: Context) => {
-  const { messages } = ctx.request.body as { messages: MessageParam[] };
-
-  ctx.set({
-    'Content-Type':  'text/event-stream',
-    'Cache-Control': 'no-cache',
-    'Connection':    'keep-alive',
-  });
+  // messages 已由上游中间件验证身份、大小和结构
+  const { messages } = ctx.request.body as { messages: Anthropic.MessageParam[] };
+  const controller = new AbortController();
+  const onClose = () => {
+    if (!ctx.res.writableFinished) controller.abort();
+  };
+  ctx.res.once('close', onClose);
+  ctx.set('Content-Type', 'text/event-stream');
+  ctx.set('Cache-Control', 'no-cache');
   ctx.status = 200;
-
-  const passThrough = new PassThrough();
-  ctx.body = passThrough;
-
-  // 启动 LLM 流式调用，不阻塞中间件链
-  (async () => {
+  async function* events() {
     try {
       const stream = anthropic.messages.stream({
-        model: 'claude-opus-4-5',
-        max_tokens: 2048,
-        messages,
-      });
-
+        model: process.env.AGENT_MODEL!, max_tokens: 2048, messages,
+      }, { signal: controller.signal });
       for await (const chunk of stream) {
+        if (controller.signal.aborted) return;
         if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {
-          passThrough.write(`data: ${JSON.stringify({ text: chunk.delta.text })}\n\n`);
+          yield 'data: ' + JSON.stringify({ text: chunk.delta.text }) + '\n\n';
         }
       }
+      if (!controller.signal.aborted) yield 'data: [DONE]\n\n';
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        ctx.app.emit('error', error instanceof Error ? error : new Error('Upstream failed'), ctx);
+        yield 'event: error\ndata: {"code":"UPSTREAM_FAILED"}\n\n';
+      }
     } finally {
-      passThrough.write('data: [DONE]\n\n');
-      passThrough.end();
+      ctx.res.off('close', onClose);
     }
-  })();
+  }
+  ctx.body = Readable.from(events());
 });
 ```
 
-Koa 的 `ctx.body = stream` 模式使流式响应写法简洁，配合 `PassThrough` 可以在异步 LLM 流和 HTTP 响应之间做桥接。
+Koa 的 `ctx.body = stream` 把异步生成器和 HTTP 响应连接起来；Readable 按消费速度拉取数据。headers 已发送后无法再改普通 HTTP 错误码，用约定的 SSE error 帧或终止流，只有正常上游完成才发 DONE。示例假设模型配置已在启动时验证。
 
 ## 处理客户端断连与取消
 
-AI Agent 的流式响应往往持续数十秒，用户可能中途关闭页面。如果服务端不感知客户端断连，LLM 调用会继续消耗 Token 配额、白白产生费用。Koa 可以监听底层 `req` 的 `close` 事件，结合 `AbortController` 中止下游 LLM 请求：
+AI Agent 的流式响应往往持续数十秒，用户可能中途关闭页面。如果服务端不感知客户端断连，LLM 调用会继续消耗 Token 配额、白白产生费用。Node.js 16 起 `req` 的 close 表示请求消息已完成（例如 POST body 收完），不等于响应断连。监听 `res.close` 并判断 `writableFinished`，再用 AbortController 尽力取消下游；已消耗的用量不能承诺退回：
 
 ```typescript
-router.post('/agent/stream', async (ctx: Context) => {
-  const controller = new AbortController();
-
-  // 客户端断开连接时触发
-  ctx.req.on('close', () => {
-    controller.abort(); // 中止 LLM 调用，停止计费
-  });
-
-  const stream = anthropic.messages.stream(
-    { model: 'claude-opus-4-5', max_tokens: 2048, messages },
-    { signal: controller.signal }, // 传入取消信号
-  );
-  // ... 转发 stream 到 ctx.body
+const controller = new AbortController();
+ctx.res.once('close', () => {
+  if (!ctx.res.writableFinished) controller.abort();
 });
+// 把 controller.signal 传给支持取消的 SDK；流结束时清理监听。
 ```
 
 这种"断连即取消"的模式是生产级 Agent 服务必须考虑的细节，否则恶意或频繁刷新的客户端会导致后端资源和 LLM 费用失控。
@@ -297,7 +294,7 @@ router.use('/public', loggingMiddleware);
 - 错误处理中间件始终注册为第一个中间件，用 `try/catch` 包裹 `await next()`。
 - 中间件间共享数据统一使用 `ctx.state`，避免污染 `ctx` 顶层命名空间。
 - 路由文件通过 `@koa/router` 模块化，按业务域拆分（`agentRouter`、`authRouter`），用 `app.use(router.routes())` 挂载。
-- 流式 Agent 响应用 `PassThrough` 桥接 LLM SDK 和 HTTP 响应流，避免在中间件内部 `await` 完整响应。
+- 流式 Agent 响应用可读流桥接 LLM SDK 和 HTTP 响应流，避免在中间件内部 `await` 完整响应。
 - 为 `ctx.state` 声明 TypeScript 接口，获得全链路类型提示。
 - `app.on('error')` 注册全局错误日志，捕获 `ctx.app.emit('error')` 转发的错误。
 
@@ -313,7 +310,7 @@ router.use('/public', loggingMiddleware);
   A：在应用顶层注册一个用 `try/catch` 包裹 `await next()` 的中间件，捕获后通过 `ctx.app.emit('error', err, ctx)` 将错误传给 `app.on('error')` 回调，同时设置合适的 HTTP 状态码和响应体。
 
 - **Q：为什么 Koa 适合 AI Agent 流式接口？**  
-  A：Koa 对 Node.js Stream 有原生支持（`ctx.body` 可以直接赋值为可读流），配合 `async/await` 可以干净地编写异步流处理逻辑，避免了 Express 中需要手动调用 `res.write`/`res.end` 并管理各种生命周期事件的复杂度。
+  A：Koa 对 Node.js Stream 有原生支持（`ctx.body` 可以直接赋值为可读流），配合异步生成器可以组织流处理逻辑；错误、断连、上游取消和背压仍需按合同处理，Express 也支持 Node.js 流。
 
 ## 练一练
 
