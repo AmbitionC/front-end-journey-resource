@@ -1,4 +1,4 @@
-![SQL 注入与参数化查询对比。危险路径：用户输入像 \' OR 1=1 -- 这样的内容，被字符串拼接直接嵌进 SQL，改变了语法树，条件恒为真、后半句被注释掉，结果是越权读取、修改或删除数据。安全路径：先写固定模板 WHERE name = ?，数据库先确定语法结构，再把输入绑定为参数，输入永远只被当作数据，结构不会变。另外三点：表名、列名、排序方向这类结构没法参数化，必须走固定 allowlist；数据库账号最小权限，即使被注入也只能查不能删；Text-to-SQL Agent 里模型生成的 SQL 同样不可信，用只读账号并做校验。根源是数据库分不清指令和数据，参数化让两者从结构上分开](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-injection-data-code-separation-v2.dark.png)
+![SQL 注入与参数化查询对比。危险路径：用户输入像 \' OR 1=1 -- 这样的内容，被字符串拼接直接嵌进 SQL，改变了语法树，条件恒为真、后半句被注释掉，结果是越权读取、修改或删除数据。安全路径：先写固定模板 WHERE name = ?，数据库先确定语法结构，再把输入绑定为参数，输入永远只被当作数据，结构不会变。另外三点：表名、列名、排序方向这类结构没法参数化，必须走固定 allowlist；数据库账号最小权限，限制注入后的读写范围；只读账号仍须防越权读取；Text-to-SQL Agent 里模型生成的 SQL 同样不可信，用只读账号并做校验。根源是数据库分不清指令和数据，参数化让两者从结构上分开](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-injection-data-code-separation-v3.dark.png)
 *图：上路展示字符串拼接让输入进入 SQL 语法树，下路展示固定模板与参数绑定保持代码/数据分离；动态标识符另走 allowlist。*
 
 ---
@@ -32,7 +32,7 @@ password = anything
 SELECT * FROM users WHERE username = '' OR '1'='1' -- ' AND password = 'anything'
 ```
 
-`'1'='1'` 恒为真，`--` 注释掉后续条件，查询返回所有用户，攻击者以第一条记录（通常是 admin）登录。
+`'1'='1'` 恒为真，`--` 注释掉后续条件，查询可能返回不应返回的记录；是否绕过登录还取决于应用有没有进一步验证身份和密码。
 
 ## 注入类型对比
 
@@ -43,7 +43,7 @@ SELECT * FROM users WHERE username = '' OR '1'='1' -- ' AND password = 'anything
 | **布尔盲注（Boolean-based blind）** | 页面响应随条件真假变化 | 无报错，靠差异推断 | `' AND SUBSTRING(password,1,1)='a' --` |
 | **时间盲注（Time-based blind）** | 注入 SLEEP/BENCHMARK 控制延迟 | 无任何响应差异，靠延时推断 | `'; IF(1=1, SLEEP(3), 0) --` |
 
-盲注类攻击无法直接从响应读到数据，但攻击者可以用自动化工具（如 `sqlmap`）逐字节枚举，几分钟内拖走整个数据库。
+盲注无法直接从响应读到数据，仍可能通过可观测差异泄露信息；耗时与数据量、网络、权限及防护相关，不应假定固定速度。
 
 ## 攻击影响
 
@@ -87,14 +87,17 @@ Prepared Statements 将 SQL 结构与数据严格分离——语句在编译阶�
 ```ts
 import mysql from 'mysql2/promise';
 
+import argon2 from 'argon2';
 const pool = mysql.createPool({ host: 'localhost', user: 'app', database: 'mydb' });
 
 async function login(username: string, password: string) {
   const [rows] = await pool.execute(
-    'SELECT id, username FROM users WHERE username = ? AND password_hash = ?',
-    [username, password] // 占位符 ?，永不拼接
+    'SELECT id, username, password_hash FROM users WHERE username = ?',
+    [username] // 参数绑定，不拼接
   );
-  return (rows as any[])[0] ?? null;
+  const user = (rows as {id:number; username:string; password_hash:string}[])[0];
+  if (!user || !await argon2.verify(user.password_hash, password)) return null;
+  return { id: user.id, username: user.username }; // 不返回哈希
 }
 ```
 
@@ -169,7 +172,7 @@ function buildOrderClause(column: string, direction: string): string {
 
 ### 方案四：最小权限原则
 
-即使注入发生，也要让攻击者"能查不能删"：
+即使注入发生，也要靠最小权限限制可读写范围；只读账号也必须限制越权读取：
 
 ```sql
 -- 只读账号，适合数据报表服务
@@ -202,21 +205,19 @@ const agentPool = mysql.createPool({
   database: 'mydb',
 });
 
-// 方案 B：SQL 语法白名单沙盒，执行前校验
-function validateAgentSql(sql: string): boolean {
-  const normalized = sql.trim().toUpperCase();
-  const ALLOWED_PREFIXES = ['SELECT'];
-  if (!ALLOWED_PREFIXES.some(prefix => normalized.startsWith(prefix))) {
-    throw new Error(`Agent SQL blocked: only SELECT is allowed, got: ${sql}`);
+// 方案 B：授权过的查询目录 + 参数绑定，而不是直接执行模型字符串
+// tenantId 来自已验证的服务端身份，不接受模型自行声明
+async function executeAgentQuery(tenantId: string, input: unknown) {
+  if (!input || typeof input !== 'object') throw new Error('Invalid query');
+  const q = input as { operation?: unknown; orderId?: unknown };
+  if (q.operation !== 'order-status' || typeof q.orderId !== 'string' || !q.orderId) {
+    throw new Error('Unsupported query');
   }
-  // 进一步检测危险关键词
-  const DANGEROUS_KEYWORDS = ['DROP', 'DELETE', 'INSERT', 'UPDATE', 'ALTER', 'TRUNCATE', 'EXEC'];
-  for (const kw of DANGEROUS_KEYWORDS) {
-    if (normalized.includes(kw)) {
-      throw new Error(`Agent SQL blocked: dangerous keyword "${kw}" detected`);
-    }
-  }
-  return true;
+  const [rows] = await agentPool.execute(
+    'SELECT order_id, status FROM orders WHERE tenant_id = ? AND order_id = ?',
+    [tenantId, q.orderId],
+  );
+  return rows;
 }
 
 // 方案 C：在 System Prompt 中明确约束 LLM
@@ -229,7 +230,7 @@ const systemPrompt = `
 `;
 ```
 
-最佳实践是**三层叠加**：只读数据库账号（权限层）+ SQL 白名单校验（代码层）+ System Prompt 约束（LLM 层）。
+三层叠加：最小数据库权限（包括只读、必要的表列和租户隔离）、预定义授权查询或经实际方言 AST 校验与预算的查询（代码层）、System Prompt（生成质量提示，不是安全边界）。模型生成的任意 SQL 不能仅凭 SELECT 前缀或关键词判断可执行。
 
 ## WAF 作为补充防线
 
@@ -243,9 +244,9 @@ const systemPrompt = `
 | 输入层 | 白名单校验动态表名/列名，过滤危险字符 |
 | 数据库层 | 最小权限账号，禁止应用账号执行 DDL |
 | 错误处理 | 不向客户端暴露数据库错误详情，服务端记录完整日志 |
-| Agent 层 | Text-to-SQL 强制只读账号 + SQL 白名单沙盒 + System Prompt 约束 |
+| Agent 层 | Text-to-SQL 最小只读权限 + 授权查询目录/严格 AST + 时间、行数预算；Prompt 仅提示 |
 | 网络层 | WAF 拦截已知注入特征 |
-| 测试层 | 定期使用 `sqlmap` 等工具做渗透测试 |
+| 测试层 | 在明确授权的隔离测试环境验证输入与 SQL 结构分离 |
 
 ## 常见误区 / 最佳实践 / 面试要点
 
@@ -268,7 +269,7 @@ const systemPrompt = `
 - **参数化查询为什么安全**：SQL 语句结构在预编译阶段已固定，用户输入作为独立参数传递，数据库不会将其解析为 SQL 指令，特殊字符失去语义。
 - **UNION 注入的前提**：攻击者需要猜到原始查询的列数和数据类型，通常先用 `ORDER BY` 枚举列数。
 - **时间盲注的检测难点**：无任何响应内容差异，只能通过响应时延判断，且网络抖动会干扰判断，自动化工具通过多次重试统计平均延迟来确认。
-- **如何测试是否存在注入**：在参数中输入 `'`，观察是否返回数据库报错；使用 `sqlmap -u "http://..." --forms` 自动检测。
+- **如何测试是否存在注入**：在授权环境对固定模板、绑定参数和动态标识符白名单做测试，确认特殊字符只影响数据而非 SQL 结构；不应只看有没有报错。
 
 ## 练一练
 
