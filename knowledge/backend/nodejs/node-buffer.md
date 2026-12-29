@@ -7,7 +7,7 @@ Buffer 是 Node.js 处理二进制数据的核心类，它是 `Uint8Array` 的�
 
 ## Buffer 是什么
 
-JavaScript 语言本身只处理 Unicode 字符串，没有处理二进制数据的原生机制。Node.js 引入 Buffer 类填补这一空缺：
+现代 JavaScript 已有 ArrayBuffer、TypedArray 与 DataView 处理二进制；Node.js 的 Buffer 是为文件、网络和编码等 I/O 场景提供的 Uint8Array 扩展：
 
 - **固定大小**：创建后长度不可改变（类似 C 的数组）
 - **外部字节内存**：数据可以位于 V8 heap 之外，但仍绑定到受 GC 追踪的 JavaScript 对象
@@ -45,8 +45,7 @@ console.log(buf2); // <Buffer ff ff ff ff ff ff ff ff ff ff>
 
 ```typescript
 const buf = Buffer.allocUnsafe(10);
-// 内容未定义，可能包含任意旧数据
-console.log(buf); // <Buffer xx xx xx xx xx xx xx xx xx xx>（x 为随机值）
+// 内容未初始化，禁止直接读取或打印，可能包含旧数据
 
 // 必须先写入再读取
 buf.fill(0); // 手动清零后才安全
@@ -80,7 +79,7 @@ const copy = Buffer.from(original);
 | `Buffer.alloc(n)` | 全零填充 | 慢 | 高 | 默认选择，存敏感数据 |
 | `Buffer.allocUnsafe(n)` | 不初始化 | 快 | 低 | 高性能场景，写后立即覆盖 |
 | `Buffer.allocUnsafe(n)` + `fill` | 手动填充 | 中 | 中 | 需要特定初始值 |
-| `Buffer.from(data)` | 复制数据 | 中 | 高 | 从已有数据创建 |
+| `Buffer.from(data)` | 字符串、数组或 Buffer 会复制；ArrayBuffer 共享 | 取决于输入 | 取决于输入与生命周期 | 从已有数据创建 |
 
 ## 编码：utf8、base64、hex、binary
 
@@ -131,9 +130,9 @@ classDiagram
         +多类型视图
     }
 
-    ArrayBuffer <|-- TypedArray : 共享内存视图
+    TypedArray --> ArrayBuffer : 持有底层字节视图
     TypedArray <|-- Buffer : 继承（Node.js v6+）
-    ArrayBuffer <|-- DataView : 共享内存视图
+    DataView --> ArrayBuffer : 持有底层字节视图
 ```
 
 ```typescript
@@ -198,6 +197,8 @@ export function serializeEmbedding(embedding: Float32Array): Buffer {
  * 从 Buffer 反序列化为 Float32Array
  */
 export function deserializeEmbedding(buf: Buffer): Float32Array {
+  if (buf.length % 4 !== 0) throw new RangeError("Invalid float32 byte length");
+  // 本例两端采用同一原生端序；跨架构须显式规定端序并转换
   // 确保字节对齐（Float32Array 需要 4 字节对齐）
   if (buf.byteOffset % 4 !== 0) {
     // 如果不对齐，创建副本
@@ -209,9 +210,9 @@ export function deserializeEmbedding(buf: Buffer): Float32Array {
 }
 
 // Redis 存储示例
-import { createClient } from 'redis';
+import { createClient, RESP_TYPES } from 'redis';
 
-const redis = createClient();
+const redis = createClient().withTypeMapping({ [RESP_TYPES.BLOB_STRING]: Buffer }); // node-redis v5
 
 export async function storeEmbedding(
   key: string,
@@ -224,7 +225,7 @@ export async function storeEmbedding(
 }
 
 export async function loadEmbedding(key: string): Promise<Float32Array | null> {
-  const raw = await redis.getBuffer(key);
+  const raw = await redis.get(key);
   if (!raw) return null;
   return deserializeEmbedding(raw);
 }
@@ -234,11 +235,16 @@ async function example() {
   // 模拟 OpenAI text-embedding-3-small 返回的 1536 维向量
   const embedding = new Float32Array(1536).fill(0).map(() => Math.random());
 
-  await storeEmbedding('doc:123:embedding', embedding);
+  await redis.connect();
+  try {
+    await storeEmbedding('doc:123:embedding', embedding);
 
   const loaded = await loadEmbedding('doc:123:embedding');
   console.log('Dimensions:', loaded?.length); // 1536
-  console.log('First value:', loaded?.[0]);   // 与原始值一致
+    console.log('First value:', loaded?.[0]);   // 与原始值一致
+  } finally {
+    redis.destroy();
+  }
 }
 ```
 
@@ -277,7 +283,7 @@ const b = Buffer.allocUnsafe(1);
 console.log(a.buffer === b.buffer); // 可能为 true（同一池）
 ```
 
-**性能建议**：频繁创建小 Buffer（如解析网络数据包）时使用 `allocUnsafe`，利用池化提升性能；存储密码、Token 等敏感数据时必须用 `alloc` 或写入后立即清零。
+**性能建议**：频繁创建小 Buffer（如解析网络数据包）时使用 `allocUnsafe`，利用池化提升性能；敏感数据默认安全初始化，按生命周期最小化复制及留存；清零仅清除自己持有的缓冲区，不保证擦掉 SDK 或运行时复制。
 
 ## 常见误区
 
@@ -290,7 +296,7 @@ console.log(a.buffer === b.buffer); // 可能为 true（同一池）
 ## 最佳实践
 
 - 创建新 Buffer 时**默认使用 `Buffer.alloc`**，只在明确需要性能优化且立即覆盖内容时改用 `allocUnsafe`。
-- 处理 Embedding 向量时，用 `Float32Array` + `Buffer.from(arr.buffer)` 的零拷贝方式，避免 JSON 序列化带来的类型转换开销。
+- 处理 Embedding 向量时，用 `Float32Array` + `Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength)` 的零拷贝视图，避免 JSON 序列化带来的类型转换开销。
 - 对 Buffer 执行切片操作时，明确区分"需要视图"（`slice`/`subarray`）和"需要副本"（`Buffer.from`），避免意外的数据污染。
 - 在 Agent 服务的向量检索热路径上，预分配固定大小的 Buffer 池，复用内存减少 GC 压力。
 - 使用 TypeScript 时，为 Buffer 相关函数添加明确的类型标注，避免将 `Buffer`、`Uint8Array`、`ArrayBuffer` 混用导致的运行时错误。
@@ -338,7 +344,7 @@ Node.js 的 Buffer 和 JavaScript 标准类型是什么关系？
 
 Node.js 为什么需要 Buffer？
 
-- A. JS 缺少原生二进制类型
+- A. 为 Node 文件、网络等 I/O 提供标准字节类型之上的编码和便捷操作
 - B. 为了让字符串运算更快
 - C. 为了替代所有数组
 - D. 为了在浏览器页面里显示图片和视频

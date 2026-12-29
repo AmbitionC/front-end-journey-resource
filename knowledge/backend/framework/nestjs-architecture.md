@@ -9,7 +9,7 @@ NestJS 是一个受 Angular 启发、基于 TypeScript 构建的 Node.js 服务�
 
 NestJS 将 Angular 的三大设计理念移植到 Node.js 服务端：
 
-1. **装饰器驱动**：路由、权限、日志全部通过装饰器声明，业务代码零配置
+1. **装饰器驱动**：路由与生命周期绑定常由装饰器声明，业务依赖、配置和权限规则仍需明确实现
 2. **IoC 容器**：依赖关系由框架管理，开发者只声明"需要什么"而非"如何创建"
 3. **强制模块化**：每个业务领域封装为独立 Module，明确依赖边界，避免"大泥球"架构
 
@@ -23,9 +23,9 @@ NestJS 应用由以下核心构建块组成，各司其职：
 |--------|--------|------|
 | Module | `@Module()` | 封装一个业务域，声明依赖关系 |
 | Controller | `@Controller()` | 处理 HTTP 请求，路由入口，不含业务逻辑 |
-| Provider / Service | `@Injectable()` | 业务逻辑载体，可被注入任意地方 |
+| Provider / Service | `@Injectable()` | 业务逻辑载体，按模块导出边界和注入 token 可被注入 |
 | Middleware | `@Injectable()` + `implements NestMiddleware` | 请求预处理，类似 Express 中间件 |
-| Guard | `@Injectable()` + `implements CanActivate` | 鉴权/授权，返回 boolean 决定是否放行 |
+| Guard | `@Injectable()` + `implements CanActivate` | 鉴权/授权，可返回 boolean、Promise 或 Observable 决定是否放行 |
 | Interceptor | `@Injectable()` + `implements NestInterceptor` | 环绕请求，可修改请求和响应 |
 | Pipe | `@Injectable()` + `implements PipeTransform` | 数据验证与转换 |
 | ExceptionFilter | `@Catch()` + `implements ExceptionFilter` | 统一异常处理 |
@@ -55,7 +55,7 @@ export class AgentsModule {}
 
 - **Feature Module**：封装单一业务域（如 `AgentsModule`、`UsersModule`）
 - **Shared Module**：被多个 Feature Module 导入，通过 `exports` 暴露 Provider
-- **Global Module**：用 `@Global()` 标注，无需 imports 即可在全局使用，适合配置、日志等基础设施
+- **Global Module**：用 `@Global()` 标注，在应用中至少注册一次后，其导出的 provider 可全局消费，适合配置、日志等基础设施
 - **Dynamic Module**：通过 `forRoot()` / `forFeature()` 接受配置参数，适合数据库连接、第三方 SDK 初始化
 
 ### Controller 与路由装饰器
@@ -64,7 +64,7 @@ export class AgentsModule {}
 // agents/agents.controller.ts
 import {
   Controller, Get, Post, Body, Param, Query,
-  UseGuards, UseInterceptors,
+  UseGuards, UseInterceptors, DefaultValuePipe, ParseIntPipe,
 } from '@nestjs/common';
 import { AgentsService } from './agents.service';
 import { ApiKeyGuard } from '../guards/api-key.guard';
@@ -81,8 +81,8 @@ export class AgentsController {
   @Get(':agentId/tools')
   listTools(
     @Param('agentId') agentId: string,
-    @Query('page') page = 1,
-    @Query('limit') limit = 10,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
   ) {
     return this.agentsService.listTools(agentId, { page, limit });
   }
@@ -156,11 +156,11 @@ export class ServiceB {
 
 ### Provider 作用域与自定义 Provider
 
-NestJS 的 Provider 默认是单例（`DEFAULT` Scope），整个应用生命周期内只实例化一次、所有注入点共享同一对象。这对无状态的 Service 是最优选择，但当 Provider 需要持有"每次请求独立"的状态时（如当前请求的 Trace 上下文），就要切换作用域：
+NestJS 的 Provider 默认是单例（`DEFAULT` Scope），同一容器内同一 provider 注册通常共享单例；同一类重复注册到独立模块不保证全应用唯一。这对无状态的 Service 是最优选择，但当 Provider 需要持有"每次请求独立"的状态时（如当前请求的 Trace 上下文），就要切换作用域：
 
 | Scope | 实例数量 | 适用场景 |
 |-------|---------|---------|
-| `DEFAULT`（单例） | 全应用 1 个 | 无状态 Service、LLM 客户端、连接池 |
+| `DEFAULT`（单例） | 每个单例 provider 注册 1 个 | 无状态 Service、LLM 客户端、连接池 |
 | `REQUEST` | 每个请求 1 个 | 需要请求级上下文（当前用户、Trace ID） |
 | `TRANSIENT` | 每次注入 1 个 | 每个消费者需独立实例的工具类 |
 
@@ -203,7 +203,7 @@ export class LlmModule {}
 flowchart TD
     A[HTTP 请求到达] --> B[Middleware\n全局 → 模块级]
     B --> C{Guard\n全局 → Controller → Route}
-    C -- "canActivate() = false" --> X[401 / 403 拒绝]
+    C -- "canActivate() = false" --> X[默认 403 拒绝]
     C -- "canActivate() = true" --> D[Interceptor Before\n全局 → Controller → Route]
     D --> E[Pipe\n参数验证与转换]
     E --> F[Route Handler\n业务逻辑]
@@ -214,7 +214,9 @@ flowchart TD
     I --> H
 ```
 
-执行顺序口诀：**中间件 → 守卫 → 拦截器前 → 管道 → 处理器 → 拦截器后 → 异常过滤器**
+Guard 返回 false 时 Nest 默认抛出 ForbiddenException（403）；若 Guard 主动抛出 UnauthorizedException 才对应 401。拦截器可以处理 downstream 异常，只有未捕获的异常才进入异常过滤器。
+
+执行顺序口诀：**中间件 → 守卫 → 拦截器前 → 管道 → 处理器 → 拦截器后；未被捕获的异常交给异常过滤器（不是正常请求固定最后一步）**
 
 ## Guard、Middleware、Interceptor 对比
 
@@ -222,13 +224,13 @@ flowchart TD
 |------|-----------|-------|-------------|
 | 执行时机 | 路由匹配之前 | 路由匹配之后，Handler 之前 | Handler 前后都可介入 |
 | 访问路由元数据 | 否 | 是（通过 `ExecutionContext` + `Reflector`） | 是 |
-| 典型用途 | 日志、请求体解析、CORS | API Key 验证、JWT 解码、RBAC 权限 | 响应格式统一、LLM 调用计时、缓存 |
-| 可修改响应 | 否 | 否（只能放行或拒绝） | 是 |
-| 返回值 | 无 | `boolean \| Observable<boolean>` | `Observable` |
+| 典型用途 | 日志、请求体解析、CORS | API Key 验证、JWT 验签及 claims 校验、RBAC 权限 | 响应格式统一、LLM 调用计时、缓存 |
+| 可修改响应 | 是，可直接结束或写响应 | 通常用于放行/拒绝，不应承担响应转换 | 是 |
+| 返回值 | 调用 next 或结束响应 | boolean / Promise / Observable | `Observable` |
 
 ## 完整示例：Agent 工具端点（Guard + Interceptor）
 
-下面展示一个完整的 Agent tool 端点，包含 API Key 鉴权 Guard 和 LLM 延迟日志 Interceptor：
+下面展示 Agent tool 端点的 API Key 鉴权 Guard 和延迟日志 Interceptor。Controller/Service 沿用前例；全局 APP_GUARD 和 APP_INTERCEPTOR 为 Controller 装饰器方式的替代装配，在同一应用不必重复注册同一逻辑：
 
 ```typescript
 // guards/api-key.guard.ts
@@ -268,7 +270,7 @@ export class LatencyInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     const req = context.switchToHttp().getRequest();
     const start = Date.now();
-    const label = `${req.method} ${req.url}`;
+    const label = `${req.method} ${req.route?.path ?? 'unknown-route'}`; // 避免把 query 等敏感信息作为日志标签
 
     return next.handle().pipe(
       tap({
@@ -310,14 +312,14 @@ export class AgentsModule {}
 NestJS 的模块化架构与 Agent 系统的多工具设计天然契合：
 
 - 每个 Agent Tool 实现为独立的 Feature Module（`WebSearchModule`、`CodeExecModule`、`DatabaseQueryModule`），可按需动态加载
-- Guard 统一处理 API Key / JWT 认证，Agent Orchestrator 调用各工具端点时鉴权一致
+- Guard 统一处理 API Key / JWT 验签、claims 校验和认证，Agent Orchestrator 调用各工具端点时鉴权一致
 - Interceptor 集中记录每次 LLM 调用的 token 用量和延迟，为 Agent 性能分析提供数据
 - Dynamic Module（`AgentModule.forRoot({ maxParallelTools: 5 })`）支持按部署环境注入不同配置
 - NestJS 内置 `@nestjs/microservices` 可将工具函数以消息队列方式驱动，实现 Agent 工具的异步并行调度
 
 ## 常见误区
 
-- **误区 1：Middleware 能替代 Guard**。Middleware 在路由匹配前执行，无法读取路由上的自定义元数据（如 `@Roles('admin')`），做权限控制必须用 Guard。
+- **误区 1：Middleware 能替代 Guard**。Middleware 在路由匹配前执行，无法读取路由上的自定义元数据（如 `@Roles('admin')`），路由元数据驱动的权限控制适合 Guard；普通 middleware 也能基于自身上下文认证或拒绝，但不能直接替代 Guard 的 ExecutionContext。
 - **误区 2：所有逻辑都写进 Controller**。Controller 只应负责参数解析和调用 Service，业务逻辑、数据库操作应在 Service 层，否则丧失可测试性。
 - **误区 3：循环依赖用 forwardRef 解决就好了**。forwardRef 是临时补丁，循环依赖通常意味着需要提取公共 Service 或重新划分模块边界。
 - **误区 4：全局 Module 越多越方便**。`@Global()` 模块破坏了显式依赖声明原则，应仅用于真正全局的基础设施（Logger、Config、EventBus）。
@@ -333,7 +335,7 @@ NestJS 的模块化架构与 Agent 系统的多工具设计天然契合：
 ## 面试关键点
 
 - **NestJS 模块体系解决了什么问题？** 通过强制模块化明确了依赖边界，`exports` 字段控制依赖可见性，避免 Express 项目中常见的全局依赖混乱（"大泥球"架构）。
-- **Guard 和 Middleware 的核心区别？** Middleware 在路由匹配前执行，无法访问路由元数据；Guard 在路由匹配后执行，可通过 `Reflector` 读取 `@SetMetadata` 注入的路由级元数据，因此 RBAC 等复杂权限必须用 Guard。
+- **Guard 和 Middleware 的核心区别？** Middleware 在路由匹配前执行，无法访问路由元数据；Guard 在路由匹配后执行，可通过 `Reflector` 读取 `@SetMetadata` 注入的路由级元数据，因此使用路由元数据的 RBAC 更适合 Guard；权限仍应由可信身份和策略实际判定。
 - **Interceptor 的 `next.handle()` 返回什么？** 返回 RxJS `Observable`，代表 Handler 执行流，可用 `tap`/`map`/`catchError` 等操作符在 Handler 前后注入逻辑或修改响应数据。
 - **`@Module` 的 `exports` 字段作用？** 控制本模块哪些 Provider 对外可见；未 export 的 Provider 仅在本模块内可注入，是依赖封装的关键机制。
 - **如何在全局注册 Guard/Interceptor？** 两种方式：`main.ts` 中 `app.useGlobalGuards(new Guard())` （无法注入依赖），或在 Module 中用 `{ provide: APP_GUARD, useClass: Guard }` （可享受 DI，推荐）。
