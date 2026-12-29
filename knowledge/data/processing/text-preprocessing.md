@@ -1,4 +1,4 @@
-![文本预处理管线和过度处理的风险。管线依次是：编码校验，统一为 UTF-8 并修复乱码；Unicode 规范化，比如 NFKC 统一全角半角；清洗，去掉 HTML 标签但保留代码块；分词，中文用 jieba，英文按词；分块，按文档结构或递归切分并带重叠。过度处理会改掉语义：全部转小写，US 变成 us，专名和缩写混淆；去掉标点，代码和版本号 v1.2 变成 v12；去停用词，否定词「不」被去掉，意思反了。每一步之后抽样对照原文和结果，规则要版本化以便回溯](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/text-preprocessing-normalization-tokenization-v2.dark.png)
+![文本预处理管线和过度处理的风险。管线依次是：编码校验，按已知编码解码并记录错误，统一为 UTF-8；无法确定原字节时不声称修复乱码；Unicode 规范化，比如 NFKC 统一全角半角；清洗，去掉 HTML 标签但保留代码块；分词，中文用 jieba，英文按词；分块，按文档结构或递归切分并带重叠。过度处理会改掉语义：全部转小写，US 变成 us，专名和缩写混淆；去掉标点，代码和版本号 v1.2 变成 v12；去停用词，否定词「不」被去掉，意思反了。每一步之后抽样对照原文和结果，规则要版本化以便回溯](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/text-preprocessing-normalization-tokenization-v3.dark.png)
 *图：编码校验、Unicode 规范化、清洗、分词、分块依次进行；全部小写、去标点、去停用词都可能悄悄改掉语义。*
 
 ---
@@ -30,7 +30,9 @@ from bs4 import BeautifulSoup
 # 推荐：BeautifulSoup，正确处理嵌套标签和 HTML 实体
 def strip_html(html: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
-    return soup.get_text(separator=" ", strip=True)
+    for node in soup(["script", "style"]):
+        node.decompose()
+    return soup.get_text(separator=" ", strip=True)  # 文本抽取，不是安全HTML sanitizer；代码文档另保结构
 
 # 去除控制字符（保留换行符 \n）
 def remove_control_chars(text: str) -> str:
@@ -65,7 +67,7 @@ def normalize_unicode(text: str) -> str:
     return converter.convert(text)
 ```
 
-`NFKC` 是中文文本预处理的起手式：它能把全角字母 `Ａ` 转为半角 `A`，统一各类空格字符，也能处理同一汉字的多种 Unicode 编码形式（如 CJK 兼容区字符）。
+在专门的搜索规范化副本中，可按任务评估使用 NFKC：原文、代码、大小写敏感实体和引用位移必须保留；它能把全角字母 `Ａ` 转为半角 `A`，统一各类空格字符，也能处理同一汉字的多种 Unicode 编码形式（如 CJK 兼容区字符）。
 
 ---
 
@@ -136,9 +138,14 @@ def remove_stopwords(tokens: list[str]) -> list[str]:
 
 ```python
 def fixed_chunk(text: str, chunk_size: int = 512, overlap: int = 64) -> list[str]:
+    if chunk_size <= 0 or not 0 <= overlap < chunk_size:
+        raise ValueError("require chunk_size > 0 and 0 <= overlap < chunk_size")
     chunks, start = [], 0
     while start < len(text):
-        chunks.append(text[start : start + chunk_size])
+        end = min(len(text), start + chunk_size)
+        chunks.append(text[start:end])
+        if end == len(text):
+            break
         start += chunk_size - overlap
     return chunks
 ```
@@ -150,7 +157,7 @@ def fixed_chunk(text: str, chunk_size: int = 512, overlap: int = 64) -> list[str
 LangChain 中最常用的通用分割器，按优先级尝试分隔符列表：`["\n\n", "\n", "。", ".", " ", ""]`，优先从语义边界断开。
 
 ```python
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=500,        # 单位：字符数（中文）或 token 数（配合 length_function）
@@ -160,7 +167,7 @@ splitter = RecursiveCharacterTextSplitter(
 )
 
 chunks = splitter.split_text(long_text)
-# 返回 list[str]，自动保持语义边界
+# 返回 list[str]，优先结构/分隔符但不能保证语义完整
 ```
 
 ### 基于文档结构分块（Markdown / Header Splitter）
@@ -168,7 +175,7 @@ chunks = splitter.split_text(long_text)
 对于结构化文档（技术手册、Wiki、API 文档），按标题层级分块能保留文档语义层次，并自动提取元数据。
 
 ```python
-from langchain.text_splitter import MarkdownHeaderTextSplitter
+from langchain_text_splitters import MarkdownHeaderTextSplitter
 
 headers_to_split_on = [
     ("#", "h1"),
@@ -194,7 +201,7 @@ from langchain_openai import OpenAIEmbeddings
 chunker = SemanticChunker(
     embeddings=OpenAIEmbeddings(),
     breakpoint_threshold_type="percentile",  # 或 "standard_deviation"
-    breakpoint_threshold_amount=95,          # 相似度跌破第 95 百分位时切割
+    breakpoint_threshold_amount=95,          # 相邻组句向量的距离超过距离分布第95百分位时设断点
 )
 docs = chunker.create_documents([long_text])
 ```
@@ -238,7 +245,7 @@ docs = chunker.create_documents([long_text])
 flowchart TD
     A[原始文档\nPDF / HTML / Markdown / TXT] --> B[文件解析\npdfplumber / BeautifulSoup / unstructured]
     B --> C[基础清洗\n去 HTML · 控制字符 · 空白规范化]
-    C --> D[Unicode 标准化\nNFKC · 繁简转换 · 小写化]
+    C --> D[按任务规范化副本\n原文保留 · NFKC等可选]
     D --> E{文档类型判断}
     E -->|结构化 Markdown/HTML| F[Header/结构分割\nMarkdownHeaderTextSplitter]
     E -->|非结构化纯文本| G[递归字符分割\nRecursiveCharacterTextSplitter]
@@ -260,11 +267,13 @@ flowchart TD
 元数据是 RAG 系统实现**精准过滤和来源溯源**的基础。每个 chunk 在入库时应携带足够的上下文信息。
 
 ```python
-from langchain.schema import Document
+from langchain_core.documents import Document
 
 def build_document_with_metadata(
     chunk: str,
     source_file: str,
+    source_version: str,
+    chunk_id: str,  # 入库时按可信来源、版本与稳定原文 span 计算
     page: int,
     section: str,
     chunk_index: int,
@@ -272,12 +281,14 @@ def build_document_with_metadata(
     return Document(
         page_content=chunk,
         metadata={
-            "source": source_file,        # 文件路径或 URL
+            "source": source_file,        # 授权来源标识
+            "source_version": source_version,
+            "chunk_id": chunk_id,
             "page": page,                 # 页码（PDF 场景）
             "section": section,           # 所属章节标题
             "chunk_index": chunk_index,   # chunk 在文档中的序号
             "char_count": len(chunk),     # 字符数（便于调试）
-            "indexed_at": "2026-06-19",   # 入库时间戳
+            # 入库时间戳由真实持久化过程记录，不用常量代替
         }
     )
 ```
@@ -286,7 +297,7 @@ def build_document_with_metadata(
 
 - **过滤检索**：`filter={"source": "product_manual_v2.pdf"}` 限制检索范围，避免跨文档噪声。
 - **来源引用**：LLM 回答时可附带 `source + page`，提升可信度。
-- **增量更新**：通过 `indexed_at` 判断文档是否需要重新向量化。
+- **增量更新**：通过内容/源版本、分块配置与 embedding 模型版本判断是否重算；时间戳只辅助追踪，不等同内容变化。
 - **调试诊断**：`chunk_index` 帮助快速定位检索失败的 chunk 在原文中的位置。
 
 ---
@@ -303,13 +314,18 @@ eval_dataset = [
 ]
 
 def recall_at_k(retriever, dataset: list[dict], k: int = 5) -> float:
-    hits = 0
+    if k <= 0 or not dataset:
+        raise ValueError("nonempty dataset and positive k required")
+    per_query = []
     for item in dataset:
-        results = retriever.get_relevant_documents(item["query"])[:k]
-        retrieved_ids = [r.metadata.get("chunk_id") for r in results]
-        if item["relevant_chunk_id"] in retrieved_ids:
-            hits += 1
-    return hits / len(dataset)
+        # 完整评估集应给每个查询相关 chunk ID 集合；此玩具例每个仅一个
+        relevant = set(item.get("relevant_chunk_ids", [item.get("relevant_chunk_id")]))
+        if not relevant or None in relevant:
+            raise ValueError("missing relevance judgments")
+        results = retriever.invoke(item["query"])[:k]
+        retrieved = {r.metadata.get("chunk_id") for r in results}
+        per_query.append(len(relevant & retrieved) / len(relevant))
+    return sum(per_query) / len(per_query)
 
 # 典型评估流程
 print(f"Recall@5: {recall_at_k(retriever, eval_dataset, k=5):.3f}")
@@ -319,9 +335,9 @@ print(f"Recall@5: {recall_at_k(retriever, eval_dataset, k=5):.3f}")
 
 | 指标 | 含义 | 典型目标 |
 |------|------|---------|
-| Recall@K | 前 K 个结果中包含相关 chunk 的比例 | ≥ 0.80 |
-| MRR（Mean Reciprocal Rank） | 相关结果排名的倒数均值，衡量排序质量 | ≥ 0.70 |
-| NDCG@K | 考虑位置权重的排序质量指标 | ≥ 0.75 |
+| Recall@K | 前 K 中召回的相关项数 / 全部已标相关项数，逐查询求均值 | 任务与标注口径决定 |
+| MRR（Mean Reciprocal Rank） | 各查询首个相关结果排名的倒数均值，未命中计0 | 任务决定 |
+| NDCG@K | 折损增益除以同一相关标注下的理想折损增益 | 任务决定 |
 
 工程上常用 [RAGAS](https://github.com/explodinggradients/ragas) 框架自动生成评估集并计算上述指标，可直接集成到 CI/CD 流程中。
 
@@ -330,10 +346,10 @@ print(f"Recall@5: {recall_at_k(retriever, eval_dataset, k=5):.3f}")
 ## 常见误区
 
 **误区一：chunk_size 越大，上下文越完整**
-chunk 过大会引入噪声，稀释 embedding 的语义焦点，导致相似度计算不准。实测中 256–512 token 的 chunk 在大多数问答场景下检索效果优于 1024 token 的 chunk。
+chunk 过大会引入噪声，稀释 embedding 的语义焦点，导致相似度计算不准。256–512 或 1024 token 可作为对照候选，需用同语料与相关标注验证，没有通用最优区间。
 
 **误区二：停用词过滤对所有任务都有益**
-停用词过滤对 BM25 等稀疏检索有效，但对 embedding 检索几乎无影响。更危险的是：情感分析中的"不"、"没"是高信息量词，删掉会直接反转语义。
+停用词过滤对 BM25 等稀疏检索有效，但对 embedding 检索也可能破坏模型依赖的原始语言结构。更危险的是：情感分析中的"不"、"没"是高信息量词，删掉会直接反转语义。
 
 **误区三：分块策略一次设定永久有效**
 文档类型变化（新增 PDF、API 文档）、embedding 模型升级、业务问题分布变化，都需要重新评估分块参数。把 Recall@K 纳入定期监控。
@@ -373,7 +389,7 @@ chunk 过大会引入噪声，稀释 embedding 的语义焦点，导致相似度
 前者是通用兜底方案，按分隔符优先级递归切割，适合任意纯文本；后者专为结构化 Markdown 设计，能提取标题层级作为元数据，适合技术文档、Wiki 等有明确结构的内容。两者可以组合：先用 Header Splitter 按章节切割，再用 Recursive Splitter 对过长章节二次切割。
 
 **Q：为什么 overlap 对 RAG 很重要？**
-检索是基于向量相似度匹配的，如果关键信息横跨两个 chunk 的边界，两个 chunk 都只包含半段信息，都无法被精确召回。overlap 确保边界处的内容在相邻 chunk 中都有完整表达，提升边界区域的召回率。
+检索是基于向量相似度匹配的，如果关键信息横跨两个 chunk 的边界，两个 chunk 都只包含半段信息，都无法被精确召回。overlap 可降低部分边界事实被切断的概率，不能保证完整表达，提升边界区域的召回率。
 
 **Q：如何评估分块策略的好坏？**
 构造"查询 → 标准相关 chunk"的评估集（可手工标注或用 LLM 自动生成），计算 Recall@K（K=5 是常用值）。如果条件允许，同时计算 MRR 评估排序质量。RAGAS 框架提供了端到端的 RAG 评估工具链，包括 faithfulness、answer relevancy、context recall 等多维指标。

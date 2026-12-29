@@ -3525,12 +3525,12 @@
       "id": "cicd-pipeline:mermaid:32",
       "kind": "mermaid",
       "articlePath": "knowledge/backend/devops/cicd-pipeline.md",
-      "articleSha256": "c55c2963c3f63089a784112ab5a2cfd3d219b274b154f985611b69f45c0bbbb8",
+      "articleSha256": "7438509e6880320cbc5bf0f940aa825e7e16e46d2b78d0fc789de3a267abec0e",
       "line": 32,
-      "sourceText": "flowchart LR\n    A[git push / PR] --> B[lint & typecheck]\n    B --> C[unit tests]\n    C --> D{Agent 评测\\nEvals}\n    D -- pass --> E[docker build & push]\n    D -- fail --> X[❌ 阻断]\n    E --> F[deploy staging]\n    F --> G[smoke test]\n    G --> H{人工审批\\nRequired Reviewer}\n    H -- approved --> I[deploy production]\n    H -- rejected --> Y[回滚]\n",
-      "sourceSha256": "abde7491c5c0c3803e8be3fba19e9391ed567c6bc31e7b4265845ff9d87a9811",
+      "sourceText": "flowchart LR\n    A[git push / PR] --> B[lint & typecheck]\n    B --> C[unit tests]\n    C --> D{Agent 评测\\nEvals}\n    D -- pass --> E[docker build & push]\n    D -- fail --> X[❌ 阻断]\n    E --> F[deploy staging]\n    F --> G[smoke test]\n    G --> H{人工审批\\nRequired Reviewer}\n    H -- approved --> I[deploy production]\n    H -- rejected --> Y[不晋级，保留现网]\n",
+      "sourceSha256": "598f0976f55e10de2be9d091d84e024364f4fc6e9dbbfc05c08db8a02cab4293",
       "type": "flowchart",
-      "cacheKey": "604403c241775103c19914c8e01156672827647e518193d389935139ce295a9b",
+      "cacheKey": "23762720b1f3cf069acf05d4160074a0cbbb09d5cf2584bbdbc1b5cbc98a4404",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -3551,56 +3551,56 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-cicd-pipeline-mermaid-604403c24177.png",
-      "outputSha256": "58c6d0a138bcb01d572952ac65a71057db7e60aaf903e428df458b9459e26437",
-      "width": 4236,
-      "height": 592,
-      "renderedVectorSha256": "fc5938de52e7e1da9a0f2bd53d0b5edd1c84f9aa6ad3f752bb007a9d0f5de9d2",
+      "outputPath": "images/pdf-cicd-pipeline-mermaid-23762720b1f3.png",
+      "outputSha256": "83de7ca3d4d7f95eadce126fe850e7be970472c7e8e513ad8a326c670290d298",
+      "width": 4220,
+      "height": 576,
+      "renderedVectorSha256": "43d5e6d7eb9d6c2f23a633058401bd64096c86a86acb5159a8aed65bfeea5589",
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "sourceVectorSha256": "fc5938de52e7e1da9a0f2bd53d0b5edd1c84f9aa6ad3f752bb007a9d0f5de9d2",
+          "sourceVectorSha256": "43d5e6d7eb9d6c2f23a633058401bd64096c86a86acb5159a8aed65bfeea5589",
           "rect": [
             0,
             0,
             1000,
             255.78125
           ],
-          "outputPath": "images/pdf-cicd-pipeline-mermaid-604403c24177-detail-1-1.png",
-          "outputSha256": "7cbe3006a4cf199047aa1d813ec4de6365596f8c571a34d8b3dff35919663e1f",
+          "outputPath": "images/pdf-cicd-pipeline-mermaid-23762720b1f3-detail-1-1.png",
+          "outputSha256": "d538e3a0e9339c670b137a98b13a22b72ca6ea8efa82bffd2197996c44351c69",
           "width": 2000,
           "height": 512
         },
         {
           "row": 1,
           "column": 2,
-          "sourceVectorSha256": "fc5938de52e7e1da9a0f2bd53d0b5edd1c84f9aa6ad3f752bb007a9d0f5de9d2",
+          "sourceVectorSha256": "43d5e6d7eb9d6c2f23a633058401bd64096c86a86acb5159a8aed65bfeea5589",
           "rect": [
             900,
             0,
             1000,
             255.78125
           ],
-          "outputPath": "images/pdf-cicd-pipeline-mermaid-604403c24177-detail-1-2.png",
-          "outputSha256": "8bcdb44a549030a5a0b073bc9f103f2da43548b3b740370fabe6bb4626b02199",
+          "outputPath": "images/pdf-cicd-pipeline-mermaid-23762720b1f3-detail-1-2.png",
+          "outputSha256": "9d5d56da38c24e7df47ea837db8ef48f4f63bf81d5b66d662d0e8831a3453e91",
           "width": 2000,
           "height": 512
         },
         {
           "row": 1,
           "column": 3,
-          "sourceVectorSha256": "fc5938de52e7e1da9a0f2bd53d0b5edd1c84f9aa6ad3f752bb007a9d0f5de9d2",
+          "sourceVectorSha256": "43d5e6d7eb9d6c2f23a633058401bd64096c86a86acb5159a8aed65bfeea5589",
           "rect": [
             1800,
             0,
             278.1875,
             255.78125
           ],
-          "outputPath": "images/pdf-cicd-pipeline-mermaid-604403c24177-detail-1-3.png",
-          "outputSha256": "69c2591ab2298b1a15180b7377d1a921900ca15b47949d4372efcb91c03b7f98",
+          "outputPath": "images/pdf-cicd-pipeline-mermaid-23762720b1f3-detail-1-3.png",
+          "outputSha256": "8a116fcbf4e16f6757162d3b1f8b3cce3cf03eb7795ca8517e93990dd24da939",
           "width": 556,
           "height": 512
         }
@@ -3653,12 +3653,12 @@
       "id": "password-encrypt:mermaid:139",
       "kind": "mermaid",
       "articlePath": "knowledge/backend/auth/password-encrypt.md",
-      "articleSha256": "e42d0651d683503d2e0f490ad1d34d9bf2942deadeb828192f9eb78572207ab2",
-      "line": 139,
-      "sourceText": "flowchart TD\n    subgraph 注册流程\n        A[用户提交密码] --> B{基础校验\\n长度/复杂度}\n        B -->|不合格| C[返回错误提示]\n        B -->|合格| D[HaveIBeenPwned 泄露检测\\n可选]\n        D --> E[Argon2id / bcrypt 哈希\\n自动生成 salt]\n        E --> F[存入数据库\\n仅存 hashedPassword]\n        F --> G[注册成功]\n    end\n\n    subgraph 登录流程\n        H[用户提交密码] --> I[查询数据库\\n根据用户名/邮箱]\n        I --> J{用户是否存在}\n        J -->|不存在| K[执行假哈希比对\\n防止时序攻击/用户枚举]\n        J -->|存在| L[verify 哈希比对]\n        K --> M[返回统一错误\\n用户名或密码错误]\n        L -->|不匹配| M\n        L -->|匹配| N[登录成功\\n颁发 Token]\n    end\n",
-      "sourceSha256": "be84e01a3130cd499896ddbfa7da79a782ccda964b22d5dde909a97f67eec0d4",
+      "articleSha256": "c6609497b4b71afa160bf810e64d5b5d8cd776ff497dd4e58df4b221009614f2",
+      "line": 126,
+      "sourceText": "flowchart TD\n    subgraph 注册流程\n        A[用户提交密码] --> B{基础校验\\n长度/策略}\n        B -->|不合格| C[返回错误提示]\n        B -->|合格| D[泄露/常用密码阻断]\n        D --> E[Argon2id / bcrypt 哈希\\n自动生成 salt]\n        E --> F[存入数据库\\n仅存 hashedPassword]\n        F --> G[注册成功]\n    end\n\n    subgraph 登录流程\n        H[用户提交密码] --> I[查询数据库\\n根据用户名/邮箱]\n        I --> J{用户是否存在}\n        J -->|不存在| K[执行假哈希比对\\n防止时序攻击/用户枚举]\n        J -->|存在| L[verify 哈希比对]\n        K --> M[返回统一错误\\n用户名或密码错误]\n        L -->|不匹配| M\n        L -->|匹配| N[登录成功\\n颁发 Token]\n    end\n",
+      "sourceSha256": "e38679f9f1223200f19cb0a16aa771b6c7ab65be45ca911a7c99962be5b96b3e",
       "type": "flowchart",
-      "cacheKey": "31ed0d540907fdfc61e95cd221bec1aad6dc32fc7491eba8ee39980b3f774aac",
+      "cacheKey": "e6155572963395c6c470d198717acf3d70d8ce1af400eaafde213d236bd35789",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -3679,72 +3679,72 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-password-encrypt-mermaid-31ed0d540907.png",
-      "outputSha256": "5d76833b3275b291d8d2a44ce76113df748de38937da8b2081cbb27de12d2c93",
-      "width": 6266,
-      "height": 800,
-      "renderedVectorSha256": "cb131a02efd867eddaba75b8c3946a357ad1b48ee4deed16a8d195cf079ee43b",
+      "outputPath": "images/pdf-password-encrypt-mermaid-e61555729633.png",
+      "outputSha256": "9d121c36907716ac908e12a9f326af96013d7c962d6bef459aa93e14bba2a697",
+      "width": 6096,
+      "height": 784,
+      "renderedVectorSha256": "61b3fd7a6b18adf760746c81308a8ef70f269ddb0159d1eb708d3fd826ae9f2c",
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "sourceVectorSha256": "cb131a02efd867eddaba75b8c3946a357ad1b48ee4deed16a8d195cf079ee43b",
+          "sourceVectorSha256": "61b3fd7a6b18adf760746c81308a8ef70f269ddb0159d1eb708d3fd826ae9f2c",
           "rect": [
             0,
             0,
             1000,
             360
           ],
-          "outputPath": "images/pdf-password-encrypt-mermaid-31ed0d540907-detail-1-1.png",
-          "outputSha256": "b07c1443bf3fc16e1191eea1cc8eed882825b27dd3ee2471884937d4494cdefe",
+          "outputPath": "images/pdf-password-encrypt-mermaid-e61555729633-detail-1-1.png",
+          "outputSha256": "be9601d6fcc947944ceeb336367bb3fb92d28026ff0b3cb78ed279b246f175a0",
           "width": 2000,
           "height": 720
         },
         {
           "row": 1,
           "column": 2,
-          "sourceVectorSha256": "cb131a02efd867eddaba75b8c3946a357ad1b48ee4deed16a8d195cf079ee43b",
+          "sourceVectorSha256": "61b3fd7a6b18adf760746c81308a8ef70f269ddb0159d1eb708d3fd826ae9f2c",
           "rect": [
             900,
             0,
             1000,
             360
           ],
-          "outputPath": "images/pdf-password-encrypt-mermaid-31ed0d540907-detail-1-2.png",
-          "outputSha256": "26c1a2a8d378448e2f07035437ca3d76f6735250e1ad9ae0e9dbfa8352f50246",
+          "outputPath": "images/pdf-password-encrypt-mermaid-e61555729633-detail-1-2.png",
+          "outputSha256": "aeb56f45ccfbe887337490eb464728f0423fe84b85229186d0db1f8e24fc40c6",
           "width": 2000,
           "height": 720
         },
         {
           "row": 1,
           "column": 3,
-          "sourceVectorSha256": "cb131a02efd867eddaba75b8c3946a357ad1b48ee4deed16a8d195cf079ee43b",
+          "sourceVectorSha256": "61b3fd7a6b18adf760746c81308a8ef70f269ddb0159d1eb708d3fd826ae9f2c",
           "rect": [
             1800,
             0,
             1000,
             360
           ],
-          "outputPath": "images/pdf-password-encrypt-mermaid-31ed0d540907-detail-1-3.png",
-          "outputSha256": "eab3c68e765362996de2e7a3629f168de54f2be5c3ba525a8e204a8fb875862c",
+          "outputPath": "images/pdf-password-encrypt-mermaid-e61555729633-detail-1-3.png",
+          "outputSha256": "41374b428cd7f5f717a90527cdb4350d0e1ff582ba54cb421fdc9d360d990954",
           "width": 2000,
           "height": 720
         },
         {
           "row": 1,
           "column": 4,
-          "sourceVectorSha256": "cb131a02efd867eddaba75b8c3946a357ad1b48ee4deed16a8d195cf079ee43b",
+          "sourceVectorSha256": "61b3fd7a6b18adf760746c81308a8ef70f269ddb0159d1eb708d3fd826ae9f2c",
           "rect": [
             2700,
             0,
-            392.875,
+            315.609375,
             360
           ],
-          "outputPath": "images/pdf-password-encrypt-mermaid-31ed0d540907-detail-1-4.png",
-          "outputSha256": "9bc829ab39bff228b5b817e8ac46618d47c57db30f24c7ba79887a011fe94124",
-          "width": 786,
+          "outputPath": "images/pdf-password-encrypt-mermaid-e61555729633-detail-1-4.png",
+          "outputSha256": "71800a3eb786824f2894e17c259e27b9b9cf22dad9e58b8aef692ca1abae9a08",
+          "width": 631,
           "height": 720
         }
       ]
@@ -3791,7 +3791,7 @@
       "id": "python-env:mermaid:216",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/python-env.md",
-      "articleSha256": "37f299a32c7ae12a324277c0fa545385d25df0f9761e5c4143b23fb48d96a248",
+      "articleSha256": "72c2ae009945a21c99afd99ccb87b64f43fa40857477d026f02ed86ddd3fc450",
       "line": 216,
       "sourceText": "graph LR\n    A[pip + venv + pip-tools] -->|replaced by| B[uv]\n    B --> C[极速安装（Rust + 并发）]\n    B --> D[内置虚拟环境管理]\n    B --> E[精确锁文件 uv.lock]\n    B --> F[Python 版本管理]\n    B --> G[兼容 pyproject.toml]\n",
       "sourceSha256": "0745ea10f0ef4c3eab29384bfa71778c1b026d455141416f4e0ad2892b92bb2e",
@@ -3829,12 +3829,12 @@
       "id": "python-env:mermaid:302",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/python-env.md",
-      "articleSha256": "37f299a32c7ae12a324277c0fa545385d25df0f9761e5c4143b23fb48d96a248",
+      "articleSha256": "72c2ae009945a21c99afd99ccb87b64f43fa40857477d026f02ed86ddd3fc450",
       "line": 302,
-      "sourceText": "flowchart TD\n    A[确认服务器 CUDA Driver 版本] --> B{是否需要多 CUDA 版本}\n    B -- 是 --> C[使用 conda 管理 cudatoolkit]\n    B -- 否 --> D[使用 pip 安装对应 CUDA 版本的 PyTorch wheel]\n    C --> E[conda install pytorch-cuda=12.1 -c pytorch -c nvidia]\n    D --> F[pip install torch --index-url https://download.pytorch.org/whl/cu121]\n",
-      "sourceSha256": "3289d418727a16d6f18b85051d778b3edd0df26ef4b67c68ada9d26ccfbb78ce",
+      "sourceText": "flowchart TD\n    A[确认服务器驱动和目标 PyTorch 版本] --> B{官方安装矩阵支持什么制品}\n    B -- 旧版已授权复现 --> C[使用已锁 Conda 环境]\n    B -- 当前支持 wheel 或容器 --> D[安装已锁 CUDA wheel 或镜像]\n    C --> E[核对包/驱动兼容与设备]\n    D --> E\n",
+      "sourceSha256": "ae127713f8620c957ed44d4f4e8d555e6aa07c5c0c3fe23319cdf53cf7ce76c0",
       "type": "flowchart",
-      "cacheKey": "75a4b370bebbd437a9a89c2164b4e7aa9057ccacec316b7f808965c6444a23d3",
+      "cacheKey": "3ddc001a844518efbf3a856ca4f19525f76a422965a33caf9698b8c1067bb693",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -3855,13 +3855,13 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-python-env-mermaid-75a4b370bebb.png",
-      "outputSha256": "dffd4d9ce87aefe78763f65bea5d23c569a3806215deec3bdeddb6ac6172b9cf",
-      "width": 1450,
-      "height": 1420,
-      "renderedVectorSha256": "2c433de9da4b8664367482cd09b0562f8ef18582ff191aa7564191d7e8c09c73"
+      "outputPath": "images/pdf-python-env-mermaid-3ddc001a8445.png",
+      "outputSha256": "04217b07630a7c59ee9e2aeed53de539b55a85bbdd64994fa3368db93e2df0b1",
+      "width": 1146,
+      "height": 1356,
+      "renderedVectorSha256": "459f50498a12003eb100b214afdf494a2b88ac3dca56519034a96585c5b67016"
     },
     {
       "id": "python-typing:mermaid:294",
@@ -3937,12 +3937,12 @@
       "id": "python-oop:mermaid:143",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/python-oop.md",
-      "articleSha256": "3e5d713d3faa2a8ae0370cc1952c139ace7774622ef42d8ab8f44578aee93128",
-      "line": 145,
-      "sourceText": "graph TD\n    A[object] --> B[LogMixin]\n    A --> C[CacheMixin]\n    B --> D[ChatAgent]\n    C --> D\n",
-      "sourceSha256": "147c7d2b2ee804a1228534288466408c4052c3c35725cbd92d3ef74b26e6ab43",
+      "articleSha256": "2efcc0a5d765042c0e94ad01e73625f4ba480a1f150cc7bc5a5254332168aab9",
+      "line": 151,
+      "sourceText": "graph TD\n    A[object] --> B[LogMixin]\n    A --> C[CacheMixin]\n    A --> E[BaseAgent]\n    B --> D[ChatAgent]\n    C --> D\n    E --> D\n",
+      "sourceSha256": "158687cd836d0fdd158192e04ca01ae8cfeb87597de2f42e568c5382d5c9794a",
       "type": "graph",
-      "cacheKey": "95976dcf0f478059adc1432cbfcf67240044367b205b3b022f7af106eb9930d8",
+      "cacheKey": "c22f18266beac73f7e3a7661add82a05ba48afd48bef30aeb4058e40a8af9aef",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -3963,20 +3963,20 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-python-oop-mermaid-95976dcf0f47.png",
-      "outputSha256": "98e2e5f5b24e9daea9f36d8829a35e65655aa022e2f54ea5011c0917cd476471",
-      "width": 760,
-      "height": 636,
-      "renderedVectorSha256": "522a490dbe0a95bfa92b6e7635c87e58558ce9bd1fc9d83687539abdf4c73479"
+      "outputPath": "images/pdf-python-oop-mermaid-c22f18266bea.png",
+      "outputSha256": "3306627908cb8199a7eacad4db16ef1e248ecb3c173efd40bc170f60f21c6113",
+      "width": 1124,
+      "height": 620,
+      "renderedVectorSha256": "417cf2d2726ca5fbdc1d16b13b7341c38d82e7c0b51e32390ec2b12b1ea1ae3e"
     },
     {
       "id": "python-oop:mermaid:355",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/python-oop.md",
-      "articleSha256": "3e5d713d3faa2a8ae0370cc1952c139ace7774622ef42d8ab8f44578aee93128",
-      "line": 357,
+      "articleSha256": "2efcc0a5d765042c0e94ad01e73625f4ba480a1f150cc7bc5a5254332168aab9",
+      "line": 370,
       "sourceText": "classDiagram\n    class BaseAgent {\n        +name: str\n        +memory: BaseMemory\n        +register_tool(tool)\n        +step(input)* \n        +__call__(input)\n    }\n    class ReActAgent {\n        +step(input)\n    }\n    class BaseMemory {\n        +add(message)*\n        +get_history()*\n        +__len__()\n    }\n    class InMemoryMemory {\n        -_history: list\n        +add(message)\n        +get_history()\n    }\n    BaseAgent <|-- ReActAgent\n    BaseMemory <|-- InMemoryMemory\n    BaseAgent --> BaseMemory\n",
       "sourceSha256": "84bde25fb42951e7c6046d6fb7903a65f390e7ab75bd6e9db21fdb95b822b251",
       "type": "classDiagram",
@@ -4089,12 +4089,12 @@
       "id": "data-quality:mermaid:301",
       "kind": "mermaid",
       "articlePath": "knowledge/data/processing/data-quality.md",
-      "articleSha256": "594ff1b8ecdd857bde40a9a1ab69b7efd031bcacacef92f938dbc7eb6432c8f9",
-      "line": 301,
-      "sourceText": "flowchart TD\n    A[原始数据输入] --> B{格式/类型校验}\n    B -- 不合法 --> B1[类型修复 / 拒绝记录]\n    B -- 合法 --> C{完整性检查}\n    C -- 缺失率 > 阈值 --> C1[根据 MCAR/MAR/MNAR\\n选择填充/删除/标记]\n    C -- 通过 --> D{唯一性检查}\n    D -- 发现重复 --> D1[精确去重\\n业务键去重]\n    D -- 通过 --> E{异常值检测}\n    E -- IQR/Z-score 超阈值 --> E1[截断/删除/标记异常]\n    E -- 通过 --> F{一致性校验}\n    F -- 规则违反 --> F1[修复或拒绝]\n    F -- 通过 --> G{RAG 专项\\n近重复 / 低质量过滤}\n    G -- 过滤 --> G1[从知识库移除]\n    G -- 通过 --> H[写入下游\\n特征库 / 向量库 / 训练集]\n    H --> I[持续监控\\n告警]\n",
-      "sourceSha256": "61e571e2217b71dd608f6cd0a69c77d399ac676d404ea7556b42cd5a01212b5a",
+      "articleSha256": "c56153f45e635c3796e758c2dd013174f5966167a68c9e1014dea73f5480c5a4",
+      "line": 313,
+      "sourceText": "flowchart TD\n    A[原始数据输入] --> B{格式/类型校验}\n    B -- 不合法 --> B1[类型修复 / 拒绝记录]\n    B -- 合法 --> C{完整性检查}\n    C -- 缺失率 > 阈值 --> C1[根据 MCAR/MAR/MNAR\\n选择填充/删除/标记]\n    C -- 通过 --> D{唯一性检查}\n    D -- 发现重复 --> D1[精确去重\\n业务键去重]\n    D -- 通过 --> E{异常值检测}\n    E -- IQR/Z-score 超阈值 --> E1[标记异常后审查]\n    E -- 通过 --> F{一致性校验}\n    F -- 规则违反 --> F1[修复或拒绝]\n    F -- 通过 --> G{RAG 专项\\n近重复 / 低质量过滤}\n    G -- 过滤 --> G1[隔离候选，保来源与审查]\n    G -- 通过 --> H[写入下游\\n特征库 / 向量库 / 训练集]\n    H --> I[持续监控\\n告警]\n",
+      "sourceSha256": "a00b0e1e1361a53388130d36d1c3cc8861fbe42d5781aa0572d6459cad7b0bfb",
       "type": "flowchart",
-      "cacheKey": "122ad5dd9fdf7dd03d84c625c6c68704bf51a3b42d925f5bc28a6b050ae90ef2",
+      "cacheKey": "2dd9a21db6e89ab7cf8d18558c9bfb4daf34f93aea5942593ae11d23f17548c2",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -4115,73 +4115,73 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-data-quality-mermaid-122ad5dd9fdf.png",
-      "outputSha256": "3c6d584ddf41b6b7db11d30ab8aa64b71468b9b486cce279cd44a2dbed6f40bf",
-      "width": 2126,
-      "height": 3458,
-      "renderedVectorSha256": "4e02a55ed089676a4cacc8d385ac9859db23e02eab177fa978f23b142e916d6f",
+      "outputPath": "images/pdf-data-quality-mermaid-2dd9a21db6e8.png",
+      "outputSha256": "b96a944c0a2c309f6e34ed3e0f26f19107c1ab69b2dd666c77fe0d7fc0a47743",
+      "width": 2134,
+      "height": 3442,
+      "renderedVectorSha256": "c8033c2d8c0ce993977c234cc9cf5289e28ce1cd549009ddc008219cae5bc66f",
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "sourceVectorSha256": "4e02a55ed089676a4cacc8d385ac9859db23e02eab177fa978f23b142e916d6f",
+          "sourceVectorSha256": "c8033c2d8c0ce993977c234cc9cf5289e28ce1cd549009ddc008219cae5bc66f",
           "rect": [
             0,
             0,
             1000,
             1300
           ],
-          "outputPath": "images/pdf-data-quality-mermaid-122ad5dd9fdf-detail-1-1.png",
-          "outputSha256": "e51e02227788ce9728eb76dae8c318aebcf7020d2f4106e1134e33bf55364377",
+          "outputPath": "images/pdf-data-quality-mermaid-2dd9a21db6e8-detail-1-1.png",
+          "outputSha256": "f99a5a58acce1b60c46aa470dace678077a2808b2e301fad8510043c3dc9beed",
           "width": 2000,
           "height": 2600
         },
         {
           "row": 1,
           "column": 2,
-          "sourceVectorSha256": "4e02a55ed089676a4cacc8d385ac9859db23e02eab177fa978f23b142e916d6f",
+          "sourceVectorSha256": "c8033c2d8c0ce993977c234cc9cf5289e28ce1cd549009ddc008219cae5bc66f",
           "rect": [
             900,
             0,
-            123.0078125,
+            135.0078125,
             1300
           ],
-          "outputPath": "images/pdf-data-quality-mermaid-122ad5dd9fdf-detail-1-2.png",
-          "outputSha256": "c015ec92ab7e2c326edaccc65ce4410dfcddebd413af2ab8311b1825e35fd270",
-          "width": 246,
+          "outputPath": "images/pdf-data-quality-mermaid-2dd9a21db6e8-detail-1-2.png",
+          "outputSha256": "c7a70b6d571c243bbb846de32360797eb6296773888f944ed263a97a97ce7118",
+          "width": 270,
           "height": 2600
         },
         {
           "row": 2,
           "column": 1,
-          "sourceVectorSha256": "4e02a55ed089676a4cacc8d385ac9859db23e02eab177fa978f23b142e916d6f",
+          "sourceVectorSha256": "c8033c2d8c0ce993977c234cc9cf5289e28ce1cd549009ddc008219cae5bc66f",
           "rect": [
             0,
             1200,
             1000,
             488.65625
           ],
-          "outputPath": "images/pdf-data-quality-mermaid-122ad5dd9fdf-detail-2-1.png",
-          "outputSha256": "213395e1ebc2329528573ebf9f15fc004352a5adf1b6ce86b36dd3359bda973d",
+          "outputPath": "images/pdf-data-quality-mermaid-2dd9a21db6e8-detail-2-1.png",
+          "outputSha256": "13a9a7986e101f7553c3f6eec4db596b70afec574f63d4a845e8c9b6526ad6b6",
           "width": 2000,
-          "height": 978
+          "height": 977
         },
         {
           "row": 2,
           "column": 2,
-          "sourceVectorSha256": "4e02a55ed089676a4cacc8d385ac9859db23e02eab177fa978f23b142e916d6f",
+          "sourceVectorSha256": "c8033c2d8c0ce993977c234cc9cf5289e28ce1cd549009ddc008219cae5bc66f",
           "rect": [
             900,
             1200,
-            123.0078125,
+            135.0078125,
             488.65625
           ],
-          "outputPath": "images/pdf-data-quality-mermaid-122ad5dd9fdf-detail-2-2.png",
-          "outputSha256": "8773e69fafe43e0f77a9953c61f3067f0c913fd7c9e823a64356f0cd7389327e",
-          "width": 246,
-          "height": 978
+          "outputPath": "images/pdf-data-quality-mermaid-2dd9a21db6e8-detail-2-2.png",
+          "outputSha256": "f59f16bca4a16bb0ab3268792544d5074b5135f004ae56c7d31c77be0510d5eb",
+          "width": 270,
+          "height": 977
         }
       ]
     },
@@ -4297,17 +4297,17 @@
       "id": "text-preprocessing:mermaid:237",
       "kind": "mermaid",
       "articlePath": "knowledge/data/processing/text-preprocessing.md",
-      "articleSha256": "37c4c056cc7a5f649e35b6739075ad6b2c17b57215363026ab45f33a5841eac9",
-      "line": 237,
-      "sourceText": "flowchart TD\n    A[原始文档\\nPDF / HTML / Markdown / TXT] --> B[文件解析\\npdfplumber / BeautifulSoup / unstructured]\n    B --> C[基础清洗\\n去 HTML · 控制字符 · 空白规范化]\n    C --> D[Unicode 标准化\\nNFKC · 繁简转换 · 小写化]\n    D --> E{文档类型判断}\n    E -->|结构化 Markdown/HTML| F[Header/结构分割\\nMarkdownHeaderTextSplitter]\n    E -->|非结构化纯文本| G[递归字符分割\\nRecursiveCharacterTextSplitter]\n    E -->|高质量语料| H[语义分块\\nSemanticChunker]\n    F --> I[元数据注入\\nsource · page · section · timestamp]\n    G --> I\n    H --> I\n    I --> J[Token 计数验证\\ntiktoken · 过滤空/超长 chunk]\n    J --> K[向量化\\nEmbedding Model]\n    K --> L[写入向量数据库\\nChroma / Milvus / Weaviate]\n    L --> M[\"检索质量评估\\nRecall@K · MRR · NDCG\"]\n    M -->|指标不达标| D\n",
-      "sourceSha256": "8547912ec8621562bfa42a0f0e9bc8cabf853ed2dd79ffa764fcb6621b171f7a",
+      "articleSha256": "6a40d651c2b699a4f5d8c08c078067030b7b332149cc0f9394548a8ca67f2e4e",
+      "line": 244,
+      "sourceText": "flowchart TD\n    A[原始文档\\nPDF / HTML / Markdown / TXT] --> B[文件解析\\npdfplumber / BeautifulSoup / unstructured]\n    B --> C[基础清洗\\n去 HTML · 控制字符 · 空白规范化]\n    C --> D[按任务规范化副本\\n原文保留 · NFKC等可选]\n    D --> E{文档类型判断}\n    E -->|结构化 Markdown/HTML| F[Header/结构分割\\nMarkdownHeaderTextSplitter]\n    E -->|非结构化纯文本| G[递归字符分割\\nRecursiveCharacterTextSplitter]\n    E -->|高质量语料| H[语义分块\\nSemanticChunker]\n    F --> I[元数据注入\\nsource · page · section · timestamp]\n    G --> I\n    H --> I\n    I --> J[Token 计数验证\\ntiktoken · 过滤空/超长 chunk]\n    J --> K[向量化\\nEmbedding Model]\n    K --> L[写入向量数据库\\nChroma / Milvus / Weaviate]\n    L --> M[\"检索质量评估\\nRecall@K · MRR · NDCG\"]\n    M -->|指标不达标| D\n",
+      "sourceSha256": "5421c05c6172c99debd9055c8dc2273cb4a958e28ec5bc4479ad1c8055cbcf94",
       "type": "flowchart",
       "normalization": {
         "kind": "quote-metric-label-v1",
         "normalizedSource": "flowchart TD\n    A[原始文档\\nPDF / HTML / Markdown / TXT] --> B[文件解析\\npdfplumber / BeautifulSoup / unstructured]\n    B --> C[基础清洗\\n去 HTML · 控制字符 · 空白规范化]\n    C --> D[Unicode 标准化\\nNFKC · 繁简转换 · 小写化]\n    D --> E{文档类型判断}\n    E -->|结构化 Markdown/HTML| F[Header/结构分割\\nMarkdownHeaderTextSplitter]\n    E -->|非结构化纯文本| G[递归字符分割\\nRecursiveCharacterTextSplitter]\n    E -->|高质量语料| H[语义分块\\nSemanticChunker]\n    F --> I[元数据注入\\nsource · page · section · timestamp]\n    G --> I\n    H --> I\n    I --> J[Token 计数验证\\ntiktoken · 过滤空/超长 chunk]\n    J --> K[向量化\\nEmbedding Model]\n    K --> L[写入向量数据库\\nChroma / Milvus / Weaviate]\n    L --> M[\"检索质量评估\\nRecall@K · MRR · NDCG\"]\n    M -->|指标不达标| D\n",
         "normalizedSha256": "8547912ec8621562bfa42a0f0e9bc8cabf853ed2dd79ffa764fcb6621b171f7a"
       },
-      "cacheKey": "c1074b436e3eafc6d64f2d2e53444cb0ee5a812f020945fa03165c88c0581039",
+      "cacheKey": "4e0cfc5094927edcee204aa4dabc5583c1215608c0f7d6b88820cd4aff4a8ade",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -4328,71 +4328,71 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-text-preprocessing-mermaid-c1074b436e3e.png",
-      "outputSha256": "040f9968ab3049b818bfa1d636962dcd590787fc3b4d4a77f42b2a673204571c",
-      "width": 1980,
-      "height": 3404,
-      "renderedVectorSha256": "e586bacc55ecdd1a26f9420657a80f48257d8a77754382a023c686ca8f66bfb9",
+      "outputPath": "images/pdf-text-preprocessing-mermaid-4e0cfc509492.png",
+      "outputSha256": "29397451849fc3aa76f8e1c87a69ec0df2ce02980d113f676c72228ae6c5627f",
+      "width": 1964,
+      "height": 3388,
+      "renderedVectorSha256": "a072b354fb733e044104563f06503c915367fdce53d59077264d4b736807ffaa",
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "sourceVectorSha256": "e586bacc55ecdd1a26f9420657a80f48257d8a77754382a023c686ca8f66bfb9",
+          "sourceVectorSha256": "a072b354fb733e044104563f06503c915367fdce53d59077264d4b736807ffaa",
           "rect": [
             0,
             0,
             949.828125,
             1300
           ],
-          "outputPath": "images/pdf-text-preprocessing-mermaid-c1074b436e3e-detail-1-1.png",
-          "outputSha256": "2c43f2a9387c85a92fb85668288a82b3c6eadc70ee0a5b77054fe1f0df5e3f6d",
+          "outputPath": "images/pdf-text-preprocessing-mermaid-4e0cfc509492-detail-1-1.png",
+          "outputSha256": "a2b7dddf599b0c9af7b4eeefd8decf691bc48eeadb5819c729cf419709f04165",
           "width": 1900,
           "height": 2600
         },
         {
           "row": 1,
           "column": 2,
-          "sourceVectorSha256": "e586bacc55ecdd1a26f9420657a80f48257d8a77754382a023c686ca8f66bfb9",
+          "sourceVectorSha256": "a072b354fb733e044104563f06503c915367fdce53d59077264d4b736807ffaa",
           "rect": [
             900,
             0,
             49.828125,
             1300
           ],
-          "outputPath": "images/pdf-text-preprocessing-mermaid-c1074b436e3e-detail-1-2.png",
-          "outputSha256": "78ef676c9be8c92dadb9f6867d924d13030bf0cfed28407a3a87b8fb4fa8ae1f",
+          "outputPath": "images/pdf-text-preprocessing-mermaid-4e0cfc509492-detail-1-2.png",
+          "outputSha256": "b2c98a317301e8f61dc45db5a96553b02a42cb394a72c5a1997a652b9d5b96af",
           "width": 100,
           "height": 2600
         },
         {
           "row": 2,
           "column": 1,
-          "sourceVectorSha256": "e586bacc55ecdd1a26f9420657a80f48257d8a77754382a023c686ca8f66bfb9",
+          "sourceVectorSha256": "a072b354fb733e044104563f06503c915367fdce53d59077264d4b736807ffaa",
           "rect": [
             0,
             1200,
             949.828125,
             462
           ],
-          "outputPath": "images/pdf-text-preprocessing-mermaid-c1074b436e3e-detail-2-1.png",
-          "outputSha256": "1f153454b0a3851ae861a09b4bbf9b005b33130abe6278153fe9b6c0bcceb599",
+          "outputPath": "images/pdf-text-preprocessing-mermaid-4e0cfc509492-detail-2-1.png",
+          "outputSha256": "b3eb8ec12d35141a7c889188b455a1e6bd13f9129be4b2fb32fa8f7bc3a2a41a",
           "width": 1900,
           "height": 924
         },
         {
           "row": 2,
           "column": 2,
-          "sourceVectorSha256": "e586bacc55ecdd1a26f9420657a80f48257d8a77754382a023c686ca8f66bfb9",
+          "sourceVectorSha256": "a072b354fb733e044104563f06503c915367fdce53d59077264d4b736807ffaa",
           "rect": [
             900,
             1200,
             49.828125,
             462
           ],
-          "outputPath": "images/pdf-text-preprocessing-mermaid-c1074b436e3e-detail-2-2.png",
-          "outputSha256": "2f3bbb5d5fd7a7c111b97038abc2a864dabfe076e837378eba55acae035aad62",
+          "outputPath": "images/pdf-text-preprocessing-mermaid-4e0cfc509492-detail-2-2.png",
+          "outputSha256": "24bc0db3aa84fa227f400db9e6d78e63ad1ba3619384a305fe11c6c0eb7bd7cc",
           "width": 100,
           "height": 924
         }
@@ -4639,12 +4639,12 @@
       "id": "sql-window-function:mermaid:15",
       "kind": "mermaid",
       "articlePath": "knowledge/data/sql/sql-window-function.md",
-      "articleSha256": "9836ad13b8d1f6ad9b1e95ba6d1299825b8731152f2e9493b440828114186c8c",
+      "articleSha256": "533bd05c81974d4c44db4764b75beced5fb89c33be55aa8e438dd981e76f72e2",
       "line": 15,
-      "sourceText": "flowchart TD\n    subgraph GB[\"GROUP BY 处理流程\"]\n        direction TB\n        A1[扫描原始行] --> B1[按分组列分桶]\n        B1 --> C1[\"组内聚合（折叠多行为 1 行）\"]\n        C1 --> D1[输出：每组一行，原始列丢失]\n    end\n\n    subgraph WF[\"窗口函数处理流程\"]\n        direction TB\n        A2[扫描原始行] --> B2[\"按 PARTITION BY 逻辑分区（不折叠）\"]\n        B2 --> C2[\"按 ORDER BY 排序 + 确定窗口帧\"]\n        C2 --> D2[\"对帧内行执行函数计算，结果附加到当前行\"]\n        D2 --> E2[输出：行数不变，保留所有原始列]\n    end\n\n    style GB fill:#fef3c7,stroke:#d97706\n    style WF fill:#dbeafe,stroke:#2563eb\n",
-      "sourceSha256": "9c62167746ca220288db39000ae6234dd86abfb481f53d07bc3dc1acf40703d4",
+      "sourceText": "flowchart TD\n    subgraph GB[\"GROUP BY 处理流程\"]\n        direction TB\n        A1[扫描原始行] --> B1[按分组列分桶]\n        B1 --> C1[\"组内聚合（折叠多行为 1 行）\"]\n        C1 --> D1[输出：每组一行，原始列丢失]\n    end\n\n    subgraph WF[\"窗口函数处理流程\"]\n        direction TB\n        A2[扫描原始行] --> B2[\"按 PARTITION BY 逻辑分区（不折叠）\"]\n        B2 --> C2[\"按 ORDER BY 排序 + 确定窗口帧\"]\n        C2 --> D2[\"按各函数定义计算（聚合等使用帧），结果附加到当前行\"]\n        D2 --> E2[输出：行数不变，保留所有原始列]\n    end\n\n    style GB fill:#fef3c7,stroke:#d97706,color:#17202a\n    style WF fill:#dbeafe,stroke:#2563eb,color:#17202a\n",
+      "sourceSha256": "92d874076a751eb302c69fc59c3d50e3e62d7081b2781624d5202c78695192f4",
       "type": "flowchart",
-      "cacheKey": "011463a258ce6faea52613665602bbe9f9940ab0d81d5c3aeb40d26ce6c1ce64",
+      "cacheKey": "287464e349af83e4026f62870e1222b80cae9112a2ae0bd27fdb5948206d9bed",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -4665,13 +4665,13 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-sql-window-function-mermaid-011463a258ce.png",
-      "outputSha256": "115fa49084baf264291ef975997a9817adb2071bce03576212c4fd10b2f44bc1",
-      "width": 1532,
-      "height": 1594,
-      "renderedVectorSha256": "d6287e8c165966245ba32272545a2de5cff7a11a751c5baeb9ed18fbfa78d657"
+      "outputPath": "images/pdf-sql-window-function-mermaid-287464e349af.png",
+      "outputSha256": "4c86b53cd84de1801d0f5675b9e9d722117d999afd7d0a712b72b13fff4b9875",
+      "width": 1516,
+      "height": 1578,
+      "renderedVectorSha256": "a5ce9176a8b6f4dd81bf579d3f4ec1d7f22d868ed4fe4e6c9aea2d957e4c65ef"
     },
     {
       "id": "postgresql-features:mermaid:358",
@@ -4747,7 +4747,7 @@
       "id": "clickhouse-intro:mermaid:48",
       "kind": "mermaid",
       "articlePath": "knowledge/data/sql/clickhouse-intro.md",
-      "articleSha256": "29d06ccbe3a04f14627229e5f94412be9995bfe517cbbefb37a809c9cd4536d6",
+      "articleSha256": "dcc895216cc9a77339cb605b7dee9c01dbd2c4f5c58a1d9e6d0ee2bc9c310d1d",
       "line": 48,
       "sourceText": "flowchart TD\n    A[客户端 INSERT] --> B[写入内存缓冲区]\n    B --> C[落地为 part_1\\n按 ORDER BY 排序]\n    A2[新 INSERT] --> D[落地为 part_2]\n    A3[新 INSERT] --> E[落地为 part_3]\n    C & D & E --> F{后台 Merge 进程}\n    F --> G[合并为更大的 part\\n重新排序 + 重建稀疏索引]\n    G --> H[旧 part 异步删除]\n    C & D & E --> I[读取已提交 parts\\n稀疏索引跳过范围]\n    G --> I\n\n    style F fill:#f0a500,color:#fff\n    style G fill:#2d8a4e,color:#fff\n",
       "sourceSha256": "24c85439d6cd3829eb5e73215687716234129aea2006eae32307cc385afa7791",
@@ -4782,7 +4782,7 @@
       "id": "clickhouse-intro:mermaid:245",
       "kind": "mermaid",
       "articlePath": "knowledge/data/sql/clickhouse-intro.md",
-      "articleSha256": "29d06ccbe3a04f14627229e5f94412be9995bfe517cbbefb37a809c9cd4536d6",
+      "articleSha256": "dcc895216cc9a77339cb605b7dee9c01dbd2c4f5c58a1d9e6d0ee2bc9c310d1d",
       "line": 247,
       "sourceText": "graph LR\n    A[业务需求] --> B{查询模式}\n    B -->|点查 / 事务写入 / 频繁更新 / 多表 JOIN| C[行式数据库\\nMySQL / PostgreSQL\\nOLTP]\n    B -->|大范围扫描 / 聚合统计 / 日志分析 / LLM 调用链路分析| D[列式数据库\\nClickHouse\\nOLAP]\n\n    style C fill:#4a90d9,color:#fff\n    style D fill:#e05c00,color:#fff\n",
       "sourceSha256": "5c78cadecb82e0556d2503d7ef1959bfe2969c9125702151a5e57d6b1d5ccb1e",
@@ -4820,7 +4820,7 @@
       "id": "etl-design:mermaid:68",
       "kind": "mermaid",
       "articlePath": "knowledge/data/pipeline/etl-design.md",
-      "articleSha256": "7e674ff43f05ce98758fe6a2d70c54c9802b7079e1b4d919b1d97fd80b4a799c",
+      "articleSha256": "82db1cea95ec6f4fd9f99eb61628174d472c25803c78a670ac758f8c66de5b6f",
       "line": 68,
       "sourceText": "flowchart TD\n    subgraph Batch[\"Batch ETL（定时触发）\"]\n        B1[数据源] -->|T+1 全量/增量| B2[Extract]\n        B2 --> B3[Transform]\n        B3 --> B4[Load]\n        B5[调度器 Airflow/Cron] -->|触发| B1\n    end\n\n    subgraph Stream[\"Streaming ETL（实时推送）\"]\n        S1[数据源 CDC/Kafka] -->|毫秒级事件| S2[Extract]\n        S2 --> S3[Transform]\n        S3 --> S4[Load]\n        S3 -->|处理失败| S5[Dead Letter Queue]\n    end\n\n    B4 -->|T+1 报表| R1[数据仓库]\n    S4 -->|实时| R2[特征存储 / 监控系统]\n",
       "sourceSha256": "c23fecb81bee133eabcaa2b3991ad441cdfcb30bde346876a5d6a231279c0cb9",
