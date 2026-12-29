@@ -1,6 +1,183 @@
 公司：腾讯；岗位：Agent 开发实习；轮次：一面。帖子发表于 2026-03-30，原文没有给具体面试日期。
 
-以下原题范围来自候选人自述，未独立证实；28 条提问按相近主题合并，括号标明对应原题序号。答题思路、贯穿例子与模拟追问为独立整理，不代表作者实际作答或企业标准答案。本文要解决的是：怎样把资料问答的导入、检索、工具调用、流式输出与恢复连成可解释的运行过程。
+以下原题范围来自候选人自述，未独立证实；28 条提问按原帖顺序保留，主题讲解和模拟追问另列。答题思路、贯穿例子与模拟追问为独立整理，不代表作者实际作答或企业标准答案。本文要解决的是：怎样把资料问答的导入、检索、工具调用、流式输出与恢复连成可解释的运行过程。
+
+## 原始提问
+
+<details data-knowledge-key="agent-resume-interview">
+<summary>（1）实习拷打</summary>
+</details>
+
+原帖未公布具体实习追问，不补题；复习时按真实业务、职责、实现、取舍与验证描述。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）项目拷打</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+原帖未给第二组具体题目，不补猜；说明自己的真实贡献、边界及运行证据，别把团队整体成果算给个人。
+
+<details data-knowledge-key="rag-pipeline">
+<summary>（3）检索是否基于向量，完整 RAG 系统涉及哪些核心部分？</summary>
+</details>
+
+完整链分离导入和在线查询：解析、切块、索引与版本；查询改写/召回、权限过滤、重排、上下文装配和生成引用。向量仅是召回方式之一，实际方案以项目为准。
+
+<details data-knowledge-key="rag-production-ingestion">
+<summary>（4）RAG 项目的文档上传和分块怎么实现？</summary>
+</details>
+
+上传鉴权、类型和大小检查、保存原件并生成可查询导入任务；解析保留章节/页码，分块按语义与标注查询验证，索引按版本原子切换，准备不足继续读旧完整版本。
+
+<details data-knowledge-key="rag-reranking">
+<summary>（5）向量召回单次耗时多久，有没有用 Rerank？</summary>
+</details>
+
+区分 embedding、向量查询和重排的时钟区间，报告语料量、候选数、并发、缓存与 P95/P99；重排只处理已召回候选，无法弥补候选外遗漏。原帖未提供真实延迟或模型。
+
+<details data-knowledge-key="rag-evaluation">
+<summary>（6）如何评估检索召回与问题匹配度，有无效果评估？</summary>
+</details>
+
+固定标注查询和相关文档，比较 Recall@K、MRR/nDCG、引用支持和最终任务成功；高向量相似不等于业务相关，应同时观察延迟与成本。原帖无实际评估结果。
+
+<details data-knowledge-key="agent-architecture">
+<summary>（7）怎样理解 Agent，包含哪些核心模块？</summary>
+</details>
+
+运行时保存目标、计划与当前状态，模型提出下一步，工具由授权执行，观察反馈给后续决策，并通过终止条件、检查点和预算控制循环。固定检索问答不一定需要 Agent。
+
+<details data-knowledge-key="agent-react">
+<summary>（8）是否了解 ReAct 设计范式？</summary>
+</details>
+
+ReAct 把推理与行动交替，工具/环境观察影响下一步选择；工程记录可审计的动作、参数、结果和状态，不要求公开模型内部思维。
+
+<details data-knowledge-key="agent-run-loop">
+<summary>（9）Agent 循环一般几步完成，是否达到最大步数仍不能完成？</summary>
+</details>
+
+无通用步数，先定义一次模型调用还是工具动作，按真实轨迹报告分布；限制轮次、时间、Token 和工具预算，耗尽且证据不足时标未完成或人工接管，不显示成功。
+
+<details data-knowledge-key="agent-tool-selection">
+<summary>（10）Agent 接了哪些工具？</summary>
+</details>
+
+按本人真实工具契约说明用途、输入、权限、返回、超时与副作用。原帖无工具清单，不能把资料检索教学例当成实际接入。
+
+<details data-knowledge-key="agent-tool-design">
+<summary>（11）如何约定和约束大模型工具调用？</summary>
+</details>
+
+Schema 约束调用结构，运行时重新核参数、身份、资源权限和风险；合法 JSON 不等于许可，对有副作用的动作还要幂等与未知结果对账。
+
+<details data-knowledge-key="sse-server">
+<summary>（12）项目推流是否使用 SSE？</summary>
+</details>
+
+以真实实现作答；SSE 使用 text/event-stream 持续传输服务端事件，客户端重连需后端保留事件游标和服务端 run 状态，断线或流结束并不等于完成。
+
+<details data-knowledge-key="agent-planning">
+<summary>（13）Agent 编排流程有无 Plan 阶段？</summary>
+</details>
+
+任务依赖、预算或子任务较复杂时显式规划，执行中按观察检查并修订，简单固定链路可不引入独立 Plan；保存可恢复的步骤状态而不是只记录文本计划。
+
+<details data-knowledge-key="websocket">
+<summary>（14）从协议层面说明 SSE、WebSocket、HTTP 的区别与关联</summary>
+</details>
+
+SSE 是 HTTP 响应中的单向事件流，WebSocket 通常完成握手后提供双向消息通道；HTTP 本身也支持响应流式传输。按交互方向、代理超时、鉴权、背压与恢复成本选择。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（15）项目为什么限制每个用户只能上传单个文件？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+真实原因可能是产品范围、配额或实现限制，原帖未披露，不能代填。扩展多文件需处理跨文件索引、资源配额、重复和版本权限。
+
+<details data-knowledge-key="rag-image-retrieval">
+<summary>（16）图像识别怎样实现，为什么用传统识别模型而不是多模态大模型？</summary>
+</details>
+
+按实际任务区分固定标签/OCR 与开放图文语义，使用同一测试集比较精度、时延、成本、权限和维护。原帖未披露模型细节，不能断言升级一定好。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（17）项目用了哪些大语言模型？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+只报告本人实际型号、版本、调用时间与任务表现；原帖无名单或结果，不以宣传基准替代应用实测。
+
+<details data-knowledge-key="os-process-thread">
+<summary>（18）Go 并发和其他语言的区别？</summary>
+</details>
+
+Go 运行时将 goroutine 复用到 OS 线程；并发不等于并行。其他语言需指定运行时和负载，在相同 I/O/CPU 工作与硬件下比较性能和资源；不泛称 Go 更快。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（19）Goroutine 是什么，核心原理？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+G 是 goroutine，M 是 OS 线程，P 是执行 Go 代码需要的运行时调度资源，数量由 GOMAXPROCS 决定，不等于物理核。调度、阻塞和网络轮询使等待可重叠，但仍需控制在途量。
+
+<details data-knowledge-key="os-thread-sync">
+<summary>（20）锁是什么，解决什么问题？</summary>
+</details>
+
+锁协调竞争访问共享状态，例如预算扣减不能由两个执行者各自读旧余额后都放行；范围覆盖所有写者，临界区短且保护同一不变量。
+
+<details data-knowledge-key="os-thread-sync">
+<summary>（21）日常常用什么锁，其他后台开发常用锁有哪些？</summary>
+</details>
+
+只报告真实经验；互斥锁保护排他临界区，读写锁允许多个读者或一个写者，选择取决于竞争、持锁时间和读写分布，避免无谓长时间持锁。
+
+<details data-knowledge-key="redis-distributed-lock">
+<summary>（22）多机、多进程有哪些锁，是否了解分布式锁？</summary>
+</details>
+
+进程内锁不能协调其他机器；事务和条件版本更新常可保护数据库不变量，分布式租约必须处理超时旧持有者恢复，下游每次关键写验证可信 fencing token/业务版本。
+
+<details data-knowledge-key="mcp-protocol">
+<summary>（23）MCP、Function Call、A2A 分别是什么？</summary>
+</details>
+
+Function Call 是模型接口表达结构化调用意图，应用运行时执行工具；MCP 是应用连接能力服务的协议；A2A 是独立 Agent 发现能力、交换消息、协调任务和产物的协议，三者可组合，能力发现不等于权限。
+
+<details data-knowledge-key="mcp-protocol">
+<summary>（24）项目接入哪些 MCP 服务，有无本地手写服务？</summary>
+</details>
+
+只报告真实服务、transport、协议版本、权限和工具合同。可用一个只读工具例说明发现、Schema 校验、调用和错误处理，但原帖未披露实际服务。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（25）日常开发用哪些 AI 工具？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+只列真实使用的工具和工作环节，如检索代码、边界变更或生成测试，交代自己验证与拒绝的例子，原帖未披露名单。
+
+<details data-knowledge-key="agent-skill-design">
+<summary>（26）使用心得，有没有写过 command/skill？</summary>
+</details>
+
+命令可封装重复动作，Skill 可组织使用场景、可渐进读取的规则、样例和验收，工程上需版本更新和实际测试；个人是否写过以真实经历为准。
+
+<details data-knowledge-key="agent-coding">
+<summary>（27）Claude Code 的实现原理？</summary>
+</details>
+
+依据公开官方文档：循环组装上下文，使模型选择工具，由运行时执行及授权并返回观察，持续更新会话和输出；工具权限、Skill 和恢复边界独立验证，不推断未公开内部实现。
+
+<details data-knowledge-key="build-agent-framework">
+<summary>（28）是否了解 OpenClaw 及其原理？</summary>
+</details>
+
+根据公开文档，Gateway 管理持续连接渠道、控制端与节点；Agent loop 处理会话、上下文、模型调用、工具、流式事件和持久状态。路由层不替代模型与工具授权，按实际版本和场景判断。
+
+## 延伸阅读（非原题主绑定）
 
 ## 先走通一次资料问答（教学补充）
 
@@ -10,21 +187,11 @@
 
 SSE 可以持续传递检索进度与文本增量，前端看到半句话时，r1 仍可能是 running。预算耗尽要记录原因并结束或暂停，不能展示为成功；连接断开后，客户端查询 r1 的状态和已保存结果，按约定的事件游标恢复展示。这个恢复能力由应用的状态与事件存储提供，不能仅凭“用了 SSE”推定存在。下面的原题都可以用这条过程说明状态归谁、下一步为何发生。
 
-## 原始提问归纳与答题思路
+## 按主题进一步复习
 
-同一原问涉及多个既有专题时，下方分列复习入口；它们不代表新增独立题目或面试流程。题后的回答均为整理教学，不是候选人现场作答。
+以下为教学解释，不是新增面试题或候选人现场答案。
 
-#### （1）实习和项目怎样介绍，检索是否基于向量，完整 RAG 系统有哪些组成？（原题 1–3）
-
-<details data-knowledge-key="rag-pipeline">
-<summary>（1）实习和项目怎样介绍，检索是否基于向量，完整 RAG 系统有哪些组成？（原题 1–3）</summary>
-</details>
-
-从业务目标和自己的贡献进入，沿 d3 说明两条链：导入链把原始资料变成有来源与版本的索引；问答链将用户问题变成候选片段，再组织上下文生成答案。Spring AI 的 ETL 官方章节将读取、变换、写入分开，可用来理解导入职责，但不能据此认定原项目采用了 Spring AI。[Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html)
-
-<details data-knowledge-key="agent-resume-interview">
-<summary>（2）同一原问的复习入口（AI / Agent 岗位简历与面试）：实习和项目怎样介绍，检索是否基于向量，完整 RAG 系统有哪些组成？（原题 1–3）</summary>
-</details>
+### 实习和项目怎样介绍，检索是否基于向量，完整 RAG 系统有哪些组成？（原题 1–3）
 
 从业务目标和自己的贡献进入，沿 d3 说明两条链：导入链把原始资料变成有来源与版本的索引；问答链将用户问题变成候选片段，再组织上下文生成答案。Spring AI 的 ETL 官方章节将读取、变换、写入分开，可用来理解导入职责，但不能据此认定原项目采用了 Spring AI。[Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html)
 
@@ -34,23 +201,7 @@ SSE 可以持续传递检索进度与文本增量，前端看到半句话时，r
 
 知识导航：[RAG 完整流程实战](../../../knowledge/llm/rag/rag-pipeline.md)、[AI / Agent 岗位简历与面试](../../../knowledge/career/agent-resume-interview.md)。
 
-#### （2）文档上传和分块怎样实现，为什么每个用户只能上传一个文件？（原题 4、15）
-
-<details data-knowledge-key="rag-production-ingestion">
-<summary>（3）文档上传和分块怎样实现，为什么每个用户只能上传一个文件？（原题 4、15）</summary>
-</details>
-
-上传入口先检查授权、文件类型与大小，保存原文件并创建可查询的导入任务；后续解析、切块和索引写入记录任务与资料版本。以 d3 为例，章节标题和来源页码应随片段保留，否则生成引用时无法说明证据来自哪里。新版本未准备好时继续读取旧的完整版本，是本例避免半成品暴露的设计选择。
-
-<details data-knowledge-key="rag-chunking">
-<summary>（4）同一原问的复习入口（文本分块策略（Chunking））：文档上传和分块怎样实现，为什么每个用户只能上传一个文件？（原题 4、15）</summary>
-</details>
-
-上传入口先检查授权、文件类型与大小，保存原文件并创建可查询的导入任务；后续解析、切块和索引写入记录任务与资料版本。以 d3 为例，章节标题和来源页码应随片段保留，否则生成引用时无法说明证据来自哪里。新版本未准备好时继续读取旧的完整版本，是本例避免半成品暴露的设计选择。
-
-<details data-knowledge-key="file-upload-service">
-<summary>（5）同一原问的复习入口（文件上传、分片与对象存储）：文档上传和分块怎样实现，为什么每个用户只能上传一个文件？（原题 4、15）</summary>
-</details>
+### 文档上传和分块怎样实现，为什么每个用户只能上传一个文件？（原题 4、15）
 
 上传入口先检查授权、文件类型与大小，保存原文件并创建可查询的导入任务；后续解析、切块和索引写入记录任务与资料版本。以 d3 为例，章节标题和来源页码应随片段保留，否则生成引用时无法说明证据来自哪里。新版本未准备好时继续读取旧的完整版本，是本例避免半成品暴露的设计选择。
 
@@ -60,23 +211,7 @@ SSE 可以持续传递检索进度与文本增量，前端看到半句话时，r
 
 知识导航：[生产级文档解析、索引与增量更新](../../../knowledge/llm/rag/rag-production-ingestion.md)、[文本分块策略（Chunking）](../../../knowledge/llm/rag/rag-chunking.md)、[文件上传、分片与对象存储](../../../knowledge/backend/api/file-upload-service.md)。
 
-#### （3）单次向量召回耗时、Rerank 与匹配度评测怎样说明？（原题 5–6）
-
-<details data-knowledge-key="rag-reranking">
-<summary>（6）单次向量召回耗时、Rerank 与匹配度评测怎样说明？（原题 5–6）</summary>
-</details>
-
-先给测量口径：一次请求从哪里开始、在哪里结束，语料量、候选数、并发、缓存情况与延迟分位是什么。拆开 embedding、检索、重排与生成的耗时，避免把整次问答延迟叫向量检索耗时。Rerank 对已经召回的候选重新排序；若有关片段根本没进入候选集，重排不能从集合外找回它。因此是否使用重排，要比较同一候选与查询下的排序质量和额外成本。[Elasticsearch Text similarity reranker](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/text-similarity-reranker-retriever)
-
-<details data-knowledge-key="rag-evaluation">
-<summary>（7）同一原问的复习入口（RAG 评估与优化）：单次向量召回耗时、Rerank 与匹配度评测怎样说明？（原题 5–6）</summary>
-</details>
-
-先给测量口径：一次请求从哪里开始、在哪里结束，语料量、候选数、并发、缓存情况与延迟分位是什么。拆开 embedding、检索、重排与生成的耗时，避免把整次问答延迟叫向量检索耗时。Rerank 对已经召回的候选重新排序；若有关片段根本没进入候选集，重排不能从集合外找回它。因此是否使用重排，要比较同一候选与查询下的排序质量和额外成本。[Elasticsearch Text similarity reranker](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/text-similarity-reranker-retriever)
-
-<details data-knowledge-key="rag-latency-cost">
-<summary>（8）同一原问的复习入口（RAG 延迟、吞吐与成本优化）：单次向量召回耗时、Rerank 与匹配度评测怎样说明？（原题 5–6）</summary>
-</details>
+### 单次向量召回耗时、Rerank 与匹配度评测怎样说明？（原题 5–6）
 
 先给测量口径：一次请求从哪里开始、在哪里结束，语料量、候选数、并发、缓存情况与延迟分位是什么。拆开 embedding、检索、重排与生成的耗时，避免把整次问答延迟叫向量检索耗时。Rerank 对已经召回的候选重新排序；若有关片段根本没进入候选集，重排不能从集合外找回它。因此是否使用重排，要比较同一候选与查询下的排序质量和额外成本。[Elasticsearch Text similarity reranker](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/text-similarity-reranker-retriever)
 
@@ -88,17 +223,7 @@ SSE 可以持续传递检索进度与文本增量，前端看到半句话时，r
 
 知识导航：[Rerank 重排序原理与实践](../../../knowledge/llm/rag/rag-reranking.md)、[RAG 评估与优化](../../../knowledge/llm/rag/rag-evaluation.md)、[RAG 延迟、吞吐与成本优化](../../../knowledge/llm/rag/rag-latency-cost.md)。
 
-#### （4）怎样理解 Agent 的核心模块与 ReAct 范式？（原题 7–8）
-
-<details data-knowledge-key="agent-architecture">
-<summary>（9）怎样理解 Agent 的核心模块与 ReAct 范式？（原题 7–8）</summary>
-</details>
-
-先从行为定义：运行时保存目标和当前状态，调用模型决定下一步，执行被授权的工具，将观察结果带入后续决策，并判断是否停止。本例中检索返回“条件只适用于线上订单”，下一步才决定是否补查线下规则；如果第一轮证据已经完整，就直接生成答案而不是为了循环而循环。
-
-<details data-knowledge-key="agent-react">
-<summary>（10）同一原问的复习入口（ReAct：推理与行动框架）：怎样理解 Agent 的核心模块与 ReAct 范式？（原题 7–8）</summary>
-</details>
+### 怎样理解 Agent 的核心模块与 ReAct 范式？（原题 7–8）
 
 先从行为定义：运行时保存目标和当前状态，调用模型决定下一步，执行被授权的工具，将观察结果带入后续决策，并判断是否停止。本例中检索返回“条件只适用于线上订单”，下一步才决定是否补查线下规则；如果第一轮证据已经完整，就直接生成答案而不是为了循环而循环。
 
@@ -108,17 +233,7 @@ ReAct 原论文研究将推理与行动交替，让行动带来的观察帮助�
 
 知识导航：[智能体定义、类型、PEAS 与 Agent Loop](../../../knowledge/llm/agent/agent-architecture.md)、[ReAct：推理与行动框架](../../../knowledge/llm/agent/agent-react.md)。
 
-#### （5）一般几步完成，达到最大步数仍未完成怎么办，是否设置 Plan？（原题 9、13）
-
-<details data-knowledge-key="agent-run-loop">
-<summary>（11）一般几步完成，达到最大步数仍未完成怎么办，是否设置 Plan？（原题 9、13）</summary>
-</details>
-
-只报告自己任务分布中的真实轨迹，并定义“步”是一次模型调用还是一次工具动作；没有通用最优步数。r1 同时限制轮次、时间、token 和工具调用预算，工具返回后更新剩余预算，决定继续、完成或停止。达到上限但证据不足时，保存已取得的资料、停止原因和可恢复位置，明确告知未完成，再按策略澄清或交给人工处理。
-
-<details data-knowledge-key="agent-planning">
-<summary>（12）同一原问的复习入口（任务规划、分解与动态重规划）：一般几步完成，达到最大步数仍未完成怎么办，是否设置 Plan？（原题 9、13）</summary>
-</details>
+### 一般几步完成，达到最大步数仍未完成怎么办，是否设置 Plan？（原题 9、13）
 
 只报告自己任务分布中的真实轨迹，并定义“步”是一次模型调用还是一次工具动作；没有通用最优步数。r1 同时限制轮次、时间、token 和工具调用预算，工具返回后更新剩余预算，决定继续、完成或停止。达到上限但证据不足时，保存已取得的资料、停止原因和可恢复位置，明确告知未完成，再按策略澄清或交给人工处理。
 
@@ -128,17 +243,7 @@ Plan 可把依赖复杂的任务拆成步骤，但工具观察可能否定计划
 
 知识导航：[Agent Run Loop、轮次与终止条件](../../../knowledge/llm/agent/agent-run-loop.md)、[任务规划、分解与动态重规划](../../../knowledge/llm/agent/agent-planning.md)、[工作流状态、检查点与断点续跑](../../../knowledge/llm/agent/agent-workflow-state.md)。
 
-#### （6）接入了哪些工具，怎样约定并约束模型调用？（原题 10–11）
-
-<details data-knowledge-key="agent-tool-design">
-<summary>（13）接入了哪些工具，怎样约定并约束模型调用？（原题 10–11）</summary>
-</details>
-
-逐个说实际工具的用途、输入 Schema、权限、超时、错误和副作用。本例只读工具接受资料 ID 与检索词，租户和用户身份由受信任的服务端上下文取得，不能由模型传入另一个租户就获得访问。模型提议 get_passage(d3)，运行时先校验参数和调用者授权，再执行查询，外部服务返回结果后才交回模型。
-
-<details data-knowledge-key="agent-tool-selection">
-<summary>（14）同一原问的复习入口（工具发现、选择与路由）：接入了哪些工具，怎样约定并约束模型调用？（原题 10–11）</summary>
-</details>
+### 接入了哪些工具，怎样约定并约束模型调用？（原题 10–11）
 
 逐个说实际工具的用途、输入 Schema、权限、超时、错误和副作用。本例只读工具接受资料 ID 与检索词，租户和用户身份由受信任的服务端上下文取得，不能由模型传入另一个租户就获得访问。模型提议 get_passage(d3)，运行时先校验参数和调用者授权，再执行查询，外部服务返回结果后才交回模型。
 
@@ -150,17 +255,7 @@ Plan 可把依赖复杂的任务拆成步骤，但工具观察可能否定计划
 
 知识导航：[Agent 工具契约、Schema 与错误语义](../../../knowledge/llm/agent/agent-tool-design.md)、[工具发现、选择与路由](../../../knowledge/llm/agent/agent-tool-selection.md)。
 
-#### （7）项目推流是否用 SSE，SSE、WebSocket 与 HTTP 怎样关联？（原题 12、14）
-
-<details data-knowledge-key="sse-server">
-<summary>（15）项目推流是否用 SSE，SSE、WebSocket 与 HTTP 怎样关联？（原题 12、14）</summary>
-</details>
-
-先如实说明自己推流实现。SSE 用 HTTP 响应承载 text/event-stream 事件，适合服务器持续向客户端发消息；浏览器 EventSource 规范提供重连与 Last-Event-ID，但服务端必须自己保留并按游标补发事件。WebSocket 在 RFC 6455 描述的握手后提供双方独立发送消息的通道。SSE 并不独立于 HTTP，也不能把 HTTP 简化为只能一次返回完整内容。[WHATWG Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)、[RFC 6455：双向消息通道](https://www.rfc-editor.org/rfc/rfc6455.html#section-1.2)
-
-<details data-knowledge-key="websocket">
-<summary>（16）同一原问的复习入口（WebSocket 实时通信）：项目推流是否用 SSE，SSE、WebSocket 与 HTTP 怎样关联？（原题 12、14）</summary>
-</details>
+### 项目推流是否用 SSE，SSE、WebSocket 与 HTTP 怎样关联？（原题 12、14）
 
 先如实说明自己推流实现。SSE 用 HTTP 响应承载 text/event-stream 事件，适合服务器持续向客户端发消息；浏览器 EventSource 规范提供重连与 Last-Event-ID，但服务端必须自己保留并按游标补发事件。WebSocket 在 RFC 6455 描述的握手后提供双方独立发送消息的通道。SSE 并不独立于 HTTP，也不能把 HTTP 简化为只能一次返回完整内容。[WHATWG Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)、[RFC 6455：双向消息通道](https://www.rfc-editor.org/rfc/rfc6455.html#section-1.2)
 
@@ -172,17 +267,7 @@ r1 的 running、completed 或 budget_exhausted 是应用状态，文本增量�
 
 知识导航：[SSE 服务端推送与连接管理](../../../knowledge/backend/api/sse-server.md)、[WebSocket 实时通信](../../../knowledge/backend/api/websocket.md)。
 
-#### （8）图像识别为什么选传统模型而非多模态大模型，项目用了哪些 LLM？（原题 16–17）
-
-<details data-knowledge-key="rag-image-retrieval">
-<summary>（17）图像识别为什么选传统模型而非多模态大模型，项目用了哪些 LLM？（原题 16–17）</summary>
-</details>
-
-把比较放在同一输入和验收条件下：任务是固定标签识别、OCR，还是开放的图文解释？看领域精度、延迟、成本、数据治理与维护条件。若专用方案已满足固定标签目标，就需要说明升级多模态方案能解决什么未满足的问题；若任务需要开放语义描述，再用同一数据集比较。这里是选型判断方法，没有断言哪类模型普遍更好。
-
-<details data-knowledge-key="llm-model-selection">
-<summary>（18）同一原问的复习入口（仅原题16：传统识别与多模态方案选择）：图像识别为什么选传统模型而非多模态大模型？</summary>
-</details>
+### 图像识别为什么选传统模型而非多模态大模型，项目用了哪些 LLM？（原题 16–17）
 
 把比较放在同一输入和验收条件下：任务是固定标签识别、OCR，还是开放的图文解释？看领域精度、延迟、成本、数据治理与维护条件。若专用方案已满足固定标签目标，就需要说明升级多模态方案能解决什么未满足的问题；若任务需要开放语义描述，再用同一数据集比较。这里是选型判断方法，没有断言哪类模型普遍更好。
 
@@ -194,11 +279,7 @@ r1 的 running、completed 或 budget_exhausted 是应用状态，文本增量�
 
 原题对应阅读（仅原题 16 的传统识别与多模态方案选择）：[模型能力评估与选型](../../../knowledge/llm/basics/llm-model-selection.md)。原题 17 所用模型名单不作为此关联依据；本文不声称原项目已完成这些对照实验。
 
-#### （9）Go 并发与其他语言怎样比较，goroutine 的核心原理是什么？（原题 18–19）
-
-<details data-knowledge-key="os-process-thread">
-<summary>（19）Go 并发与其他语言怎样比较，goroutine 的核心原理是什么？（原题 18–19）</summary>
-</details>
+### Go 并发与其他语言怎样比较，goroutine 的核心原理是什么？（原题 18–19）
 
 并发表示多个任务推进，CPU 并行表示同一时刻实际执行多个计算任务，两者不能混用。Go 官方 FAQ 将 goroutine 描述为由运行时复用到线程上的执行单元；runtime 的调度说明中，G 是 goroutine，M 是 OS 线程，P 是执行 Go 代码所需的调度资源，P 的数量由 GOMAXPROCS 决定。这是当前实现模型，不能把 P 直接等同于物理 CPU 核。[Go FAQ：Why goroutines](https://go.dev/doc/faq#goroutines)、[Go runtime：Gs, Ms, Ps](https://go.dev/src/runtime/HACKING)
 
@@ -208,17 +289,7 @@ r1 的 running、completed 或 budget_exhausted 是应用状态，文本增量�
 
 知识导航：[进程、线程与协程](../../../knowledge/cs/os/os-process-thread.md)。
 
-#### （10）锁解决什么问题，日常常用什么锁，多机多进程如何选择？（原题 20–22）
-
-<details data-knowledge-key="os-thread-sync">
-<summary>（20）锁解决什么问题，日常常用什么锁，多机多进程如何选择？（原题 20–22）</summary>
-</details>
-
-锁协调对共享状态的访问，例如并发更新 r1 的预算与状态时，不能让两个执行者各自看到旧余额后都放行。进程内可用互斥锁保护短临界区，读写锁允许多个读者或一个写者；是否有收益还要看实际竞争、持锁时间与读写负载。网络调用不应仅为图省事放进长时间持锁区。日常使用哪种锁只报告真实经验。[Go sync：Mutex 与 RWMutex](https://pkg.go.dev/sync)
-
-<details data-knowledge-key="redis-distributed-lock">
-<summary>（21）同一原问的复习入口（Redis 分布式锁：租约、续期与故障边界）：锁解决什么问题，日常常用什么锁，多机多进程如何选择？（原题 20–22）</summary>
-</details>
+### 锁解决什么问题，日常常用什么锁，多机多进程如何选择？（原题 20–22）
 
 锁协调对共享状态的访问，例如并发更新 r1 的预算与状态时，不能让两个执行者各自看到旧余额后都放行。进程内可用互斥锁保护短临界区，读写锁允许多个读者或一个写者；是否有收益还要看实际竞争、持锁时间与读写负载。网络调用不应仅为图省事放进长时间持锁区。日常使用哪种锁只报告真实经验。[Go sync：Mutex 与 RWMutex](https://pkg.go.dev/sync)
 
@@ -228,17 +299,7 @@ r1 的 running、completed 或 budget_exhausted 是应用状态，文本增量�
 
 知识导航：[锁、信号量与并发同步](../../../knowledge/cs/os/os-thread-sync.md)、[Redis 分布式锁：租约、续期与故障边界](../../../knowledge/backend/database/redis-distributed-lock.md)。
 
-#### （11）MCP、Function Call 与 A2A 怎样区分，接入和手写 MCP 服务如何说明？（原题 23–24）
-
-<details data-knowledge-key="mcp-protocol">
-<summary>（22）MCP、Function Call 与 A2A 怎样区分，接入和手写 MCP 服务如何说明？（原题 23–24）</summary>
-</details>
-
-先区分三个层次。Function Call/Tool Use 是模型接口表达结构化调用意图的能力；对于应用自定义工具，运行时执行后把结果返回给模型。MCP 是应用与能力服务交换工具、资源等的协议；A2A 是独立 Agent 系统发现能力、交换消息、跟踪任务和结果的协作协议。它们可以组合，不应仅用“谁能处理长任务”区分。[Anthropic 自定义工具执行流程](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)、[A2A 1.0.0：Introduction 与 Relationship to MCP](https://a2a-protocol.org/v1.0.0/specification/)
-
-<details data-knowledge-key="agent-tool-design">
-<summary>（23）同一原问的复习入口（Agent 工具契约、Schema 与错误语义）：MCP、Function Call 与 A2A 怎样区分，接入和手写 MCP 服务如何说明？（原题 23–24）</summary>
-</details>
+### MCP、Function Call 与 A2A 怎样区分，接入和手写 MCP 服务如何说明？（原题 23–24）
 
 先区分三个层次。Function Call/Tool Use 是模型接口表达结构化调用意图的能力；对于应用自定义工具，运行时执行后把结果返回给模型。MCP 是应用与能力服务交换工具、资源等的协议；A2A 是独立 Agent 系统发现能力、交换消息、跟踪任务和结果的协作协议。它们可以组合，不应仅用“谁能处理长任务”区分。[Anthropic 自定义工具执行流程](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)、[A2A 1.0.0：Introduction 与 Relationship to MCP](https://a2a-protocol.org/v1.0.0/specification/)
 
@@ -254,23 +315,7 @@ r1 的 running、completed 或 budget_exhausted 是应用状态，文本增量�
 
 知识导航：[MCP / A2A 智能体通信协议](../../../knowledge/llm/agent/mcp-protocol.md)、[Agent 工具契约、Schema 与错误语义](../../../knowledge/llm/agent/agent-tool-design.md)。
 
-#### （12）日常 AI 工具与 command/skill 经验，Claude Code 和 OpenClaw 原理怎样讲？（原题 25–28）
-
-<details data-knowledge-key="agent-coding">
-<summary>（24）日常 AI 工具与 command/skill 经验，Claude Code 和 OpenClaw 原理怎样讲？（原题 25–28）</summary>
-</details>
-
-先给自己实际用过的产品、版本、任务与一次可复查结果，不把“听过工具名”说成使用经验。command/skill 可以封装重复的指令和流程，但权限、执行与验收仍由运行时及使用者的约束决定。当前 Claude Code 文档说明自定义 commands 已合并到 skills，已有命令文件继续工作；SKILL.md 提供指令，可按相关性加载或用命令调用。这是滚动产品文档的现状，不回填作者当时的配置。[Claude Code Skills](https://code.claude.com/docs/en/skills)
-
-<details data-knowledge-key="agent-skill-design">
-<summary>（25）同一原问的复习入口（Agent Skill：渐进式披露、热插拔与版本治理）：日常 AI 工具与 command/skill 经验，Claude Code 和 OpenClaw 原理怎样讲？（原题 25–28）</summary>
-</details>
-
-先给自己实际用过的产品、版本、任务与一次可复查结果，不把“听过工具名”说成使用经验。command/skill 可以封装重复的指令和流程，但权限、执行与验收仍由运行时及使用者的约束决定。当前 Claude Code 文档说明自定义 commands 已合并到 skills，已有命令文件继续工作；SKILL.md 提供指令，可按相关性加载或用命令调用。这是滚动产品文档的现状，不回填作者当时的配置。[Claude Code Skills](https://code.claude.com/docs/en/skills)
-
-<details data-knowledge-key="build-agent-framework">
-<summary>（26）同一原问的复习入口（从零构建 Agent 运行时）：日常 AI 工具与 command/skill 经验，Claude Code 和 OpenClaw 原理怎样讲？（原题 25–28）</summary>
-</details>
+### 日常 AI 工具与 command/skill 经验，Claude Code 和 OpenClaw 原理怎样讲？（原题 25–28）
 
 先给自己实际用过的产品、版本、任务与一次可复查结果，不把“听过工具名”说成使用经验。command/skill 可以封装重复的指令和流程，但权限、执行与验收仍由运行时及使用者的约束决定。当前 Claude Code 文档说明自定义 commands 已合并到 skills，已有命令文件继续工作；SKILL.md 提供指令，可按相关性加载或用命令调用。这是滚动产品文档的现状，不回填作者当时的配置。[Claude Code Skills](https://code.claude.com/docs/en/skills)
 
@@ -286,13 +331,13 @@ OpenClaw 官方架构描述一个持续运行的 Gateway 管理消息渠道，�
 
 以下不是原帖提问。
 
-1. **单文件只读问答改为多租户多文件，并允许模型删除资料，哪些边界必须重做？**要点：索引版本与删除传播、服务端身份绑定、实际调用鉴权和写操作授权都要落实；不能只把 Schema 加一个 delete 字段。对应第（1）–（2）、（6）、（11）题。
-2. **客户端在文本流第 20 个事件断线，后台恰好预算耗尽，重连能直接显示成功吗？**要点：先查询 r1 的权威状态，再从保留游标补展示；区分部分文本、未完成原因与最终结果。EventSource 重连不自动提供事件日志；前端断线与 MCP 请求取消也不是同一合同。对应第（5）、（7）、（11）题。
-3. **固定退款资料检索改成跨组织委托专业 Agent，是否只新增一个 MCP 工具就够？**要点：若只调用一个受控能力，MCP 工具可能足够；若对方独立维护长任务、需追踪协作状态与产物，可评估 A2A。无论哪种，能力发现不等于授权，仍需接口版本与恢复合同。对应第（4）–（6）、（11）题。
+1. **单文件只读问答改为多租户多文件，并允许模型删除资料，哪些边界必须重做？**要点：索引版本与删除传播、服务端身份绑定、实际调用鉴权和写操作授权都要落实；不能只把 Schema 加一个 delete 字段。对应原问3、4、10、11、23、24。
+2. **客户端在文本流第 20 个事件断线，后台恰好预算耗尽，重连能直接显示成功吗？**要点：先查询 r1 的权威状态，再从保留游标补展示；区分部分文本、未完成原因与最终结果。EventSource 重连不自动提供事件日志；前端断线与 MCP 请求取消也不是同一合同。对应原问9、12、13、14、23、24。
+3. **固定退款资料检索改成跨组织委托专业 Agent，是否只新增一个 MCP 工具就够？**要点：若只调用一个受控能力，MCP 工具可能足够；若对方独立维护长任务、需追踪协作状态与产物，可评估 A2A。无论哪种，能力发现不等于授权，仍需接口版本与恢复合同。对应原问7–11、13、23、24。
 
 ## 原帖记录边界
 
-原始 28 条问题全部映射到上述 12 组，未把模拟追问列为原题。只能确认帖子发表于 2026-03-30；实际面试日、识别与 LLM 型号、工具清单、检索耗时、步数和效果配置均未披露。本文无可运行代码；示例与恢复过程为教学设计，未在完整环境执行，未提供实测成绩。
+原始 28 条问题已按原序列在正文，上述 12 组是主题复习，未把模拟追问列为原题。只能确认帖子发表于 2026-03-30；实际面试日、识别与 LLM 型号、工具清单、检索耗时、步数和效果配置均未披露。本文无可运行代码；示例与恢复过程为教学设计，未在完整环境执行，未提供实测成绩。
 
 ## 参考资料与版本
 
@@ -302,3 +347,15 @@ OpenClaw 官方架构描述一个持续运行的 Gateway 管理消息渠道，�
 - [ReAct 原论文](https://arxiv.org/abs/2210.03629)、[WHATWG SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html)、[RFC 6455](https://www.rfc-editor.org/rfc/rfc6455.html)、[Go FAQ](https://go.dev/doc/faq)、[runtime 调度](https://go.dev/src/runtime/HACKING)、[sync](https://pkg.go.dev/sync)、[Redis 分布式锁](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)。
 - [工具调用执行](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)、[MCP 架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)、[工具合同](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)、[版本兼容](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)、[发现](https://modelcontextprotocol.io/specification/2026-07-28/server/discover)、[Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)、[A2A 1.0.0](https://a2a-protocol.org/v1.0.0/specification/)。
 - [Claude Code 循环](https://code.claude.com/docs/en/how-claude-code-works)、[Skills](https://code.claude.com/docs/en/skills)、[OpenClaw Gateway](https://docs.openclaw.ai/concepts/architecture)、[Agent loop](https://docs.openclaw.ai/concepts/agent-loop)。
+
+
+### 分组原引用导航
+
+- [Spring AI ETL](https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html)
+- [候选重排](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/text-similarity-reranker-retriever)（原分组重复引用） · [候选重排](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/text-similarity-reranker-retriever)
+- [WHATWG SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+- [RFC 6455：双向消息通道](https://www.rfc-editor.org/rfc/rfc6455.html#section-1.2)
+- [sync](https://pkg.go.dev/sync)
+- [工具调用执行](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [A2A 1.0.0](https://a2a-protocol.org/v1.0.0/specification/)
+- [Skills](https://code.claude.com/docs/en/skills)（原分组重复引用） · [Skills](https://code.claude.com/docs/en/skills)
