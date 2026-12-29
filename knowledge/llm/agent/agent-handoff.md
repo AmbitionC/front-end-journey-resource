@@ -33,7 +33,7 @@ Specialist 返回结构化结果或错误，manager 决定下一步和最终答�
 
 ## Handoff：显式转移所有权
 
-Handoff 的语义是：当前 agent 选择目标 agent，并把会话控制转交，目标 agent 继续面向用户。当前 [OpenAI Agents Handoffs 文档](https://openai.github.io/openai-agents-python/handoffs/)支持配置 handoff 输入类型与 input filter；默认会话历史可传递，因此生产系统必须主动最小化。
+Handoff 的语义是：当前 agent 选择目标 agent，并把会话控制转交，目标 agent 继续面向用户。当前 [OpenAI Agents Handoffs 文档](https://openai.github.io/openai-agents-python/handoffs/)支持配置 handoff 输入类型与 input filter；默认会话历史可传递，因此生产系统必须主动最小化。服务端管理的会话若不支持 handoff input filter，应开启独立 run，仅传经明确筛选的输入，不能以为过滤客户端消息就隔离了既有服务端历史。
 
 适合目标 agent 需要连续追问、长期领域上下文或直接承担用户关系的场景，例如售后 agent 转给退款专家。一次性计算通常用 Agent-as-Tool 更清楚。
 
@@ -61,7 +61,7 @@ type HandoffEnvelope = {
 
 Capability 表示 specialist 会做什么，permission 表示当前主体允许它做什么。Handoff 前求交集：用户授权、来源 agent 可委派范围、目标 agent 工具 scope 和资源 ACL。
 
-目标 agent 不继承更高权限；若目标需要新增外部写入，重新审批。Envelope 中的 `allowedTools` 是上限，工具服务仍独立授权。
+目标 agent 不继承更高权限；若外部写入超出当前批准范围，重新审批。Envelope 中的 `allowedTools` 是上限，工具服务仍独立授权。
 
 ## 控制返回与最终责任
 
@@ -138,10 +138,10 @@ Router 决定去哪，Agent-as-Tool 委派子任务但 manager 保持最终责�
 
 ### 高频考点题 3：Handoff 后的权限
 
-目标 Agent 在 handoff 后需要执行一次新的外部写入，下面说法正确的是？
+目标 Agent 在 handoff 后需要执行一次超出当前批准范围的外部写入，下面说法正确的是？
 
 - A. 来源 Agent 有权限，目标 Agent 自动继承
-- B. 不继承更高权限，新增写入要重新审批
+- B. 不继承更高权限，超出已批准范围的写入要重新审批
 - C. envelope 里列在 allowedTools 中的工具，目标 Agent 就一定能执行
 - D. 被拒绝后可以换一个权限更宽的 Agent 重试
 
