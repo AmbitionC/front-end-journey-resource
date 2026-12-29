@@ -50,7 +50,7 @@ type RouteContext = {
 
 ## 单路、Fan-out 与组合计划
 
-单路适合目标明确的问题；低置信或跨域问题可以 fan-out。组合计划不是盲目广播，而是有依赖的子查询：
+单路适合目标明确的问题；中等置信且目标已足够明确、多个已授权索引可能共同提供证据时，可以有界 fan-out。低置信、解释有根本歧义或没有安全路径时，先 abstain 或澄清。组合计划不是盲目广播，而是有依赖的子查询：
 
 ```json
 {
@@ -75,7 +75,7 @@ GraphRAG 当前 [Query Engine](https://microsoft.github.io/graphrag/query/overvi
 - 实时库存不可用，不能用昨日文档假装实时结果；
 - 授权拒绝、数据域不允许，不存在 fallback。
 
-返回中标记 `degraded: true`、原因与证据时间。Fallback 后仍沿用原 policyDecisionId，不能重新扩大 allowedIndexes。
+返回中标记 `degraded: true`、原因与证据时间。Fallback 保留原 policyDecisionId 供审计，同时在执行前复查其有效性、当前授权与数据新鲜度；若权限已撤回或策略过期，必须重新授权并只取原范围与当前允许范围的交集，不能扩大 allowedIndexes。
 
 ## Abstain 是正确输出
 
