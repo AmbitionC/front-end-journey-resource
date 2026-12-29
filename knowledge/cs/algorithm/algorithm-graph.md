@@ -43,11 +43,14 @@ DFS 的完成时间可用于拓扑排序和强连通算法，但遍历结果依�
 
 ```javascript
 function countIslands(grid) {
+  if (!Array.isArray(grid)) throw new TypeError("Expected a rectangular 0/1 grid");
   const rows = grid.length;
   if (rows === 0) return 0;
+  if (!Array.isArray(grid[0])) throw new TypeError("Expected a rectangular 0/1 grid");
   const cols = grid[0].length;
-  if (!grid.every(row => Array.isArray(row) && row.length === cols &&
-      row.every(cell => cell === 0 || cell === 1))) {
+  const valid = Array.from(grid).every(row => Array.isArray(row) && row.length === cols &&
+      Array.from(row).every(cell => cell === 0 || cell === 1));
+  if (!valid) {
     throw new TypeError('Expected a rectangular 0/1 grid');
   }
   const seen = Array.from({ length: rows }, () => Array(cols).fill(false));
@@ -78,7 +81,7 @@ function countIslands(grid) {
 
 例如 `[[1,0],[0,1]]` 在四邻接下是 2 座岛，八邻接下则是 1 座；`[[1,1],[1,1]]` 为 1，全部是水时为 0。一次遍历只能进入同一分量，又会访问其中所有可达陆地，因此之后只会在另一个分量首次加一，不会漏数或重复计数。
 
-对非空的 $m\times n$ 网格，每格至多入栈一次、检查四个方向，时间为 $O(mn)$；访问表和栈的额外空间为 $O(mn)$。允许原地把陆地改成水时可省去访问表，但显式栈仍可能占 $O(mn)$，且调用后输入已改变，不能宣称整个算法变成常数额外空间。
+对有至少一列的 $m\times n$ 网格，每格至多入栈一次、检查四个方向，时间为 $O(mn)$；零列时仅扫描行形状为 $O(m)$；访问表和栈的额外空间为 $O(mn)$。允许原地把陆地改成水时可省去访问表，但显式栈仍可能占 $O(mn)$，且调用后输入已改变，不能宣称整个算法变成常数额外空间。
 
 ## 拓扑排序只属于 DAG
 
