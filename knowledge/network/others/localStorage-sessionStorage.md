@@ -7,7 +7,7 @@
 
 ## Web Storage 的作用域
 
-[HTML Standard 的 Web Storage 章节](https://html.spec.whatwg.org/multipage/webstorage.html)定义了 Storage API。localStorage 按 origin 隔离；origin 包含 scheme、host 与 port，不能简化为“协议 + 域名”。同源页面共享相应 local storage。
+[HTML Standard 的 Web Storage 章节](https://html.spec.whatwg.org/multipage/webstorage.html)定义了 Storage API。localStorage 按 origin 隔离；origin 包含 scheme、host 与 port，不能简化为“协议 + 域名”。同源且处于同一存储分区的页面共享相应 local storage；第三方嵌入场景可能受浏览器存储分区或访问策略限制。
 
 sessionStorage 除 origin 外还与顶层浏览上下文的页面会话相关。同源的新标签页通常有独立会话，复制标签页或 opener 关系可能影响初始副本，不能把它概括为“同一浏览器窗口全部共享”。关闭对应页面会话后，session storage 可被清除。
 
@@ -46,7 +46,7 @@ localStorage/sessionStorage 没有 HttpOnly 属性，任何成功运行在该 or
 | --- | --- | --- |
 | 可分享、可书签、支持前进/后退的筛选 | URL | 导航本身就是状态契约 |
 | 当前组件瞬时交互 | 内存 state | 生命周期与 UI 一致 |
-| 当前标签页的短期草稿 | sessionStorage 或 IndexedDB | 需要恢复但不跨长期会话 |
+| 当前标签页的短期草稿 | sessionStorage；较大数据可用 IndexedDB 配合会话键、显式清理与 TTL | IndexedDB 本身不保证随标签页关闭而清除 |
 | 非敏感用户偏好 | localStorage | 简单持久化，需版本与失败处理 |
 | 大量离线结构化数据 | IndexedDB | 异步、事务、索引 |
 | 服务器会话标识 | Secure + HttpOnly Cookie | 服务器控制，脚本不能直接读取 |
@@ -70,7 +70,8 @@ export function loadPreferences() {
 
 export function savePreferences(preferences) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ version: 2, ...preferences }));
+    const theme = preferences?.theme === 'dark' ? 'dark' : 'system';
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, theme }));
   } catch {
     // 存储不可用时仍允许页面工作，只失去持久化偏好。
   }

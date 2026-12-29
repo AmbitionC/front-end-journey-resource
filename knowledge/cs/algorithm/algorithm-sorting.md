@@ -100,14 +100,14 @@ function quickSortInPlace(values) {
 
 ### 自定义比较器：拼接后的最大数字
 
-先声明教学合同：输入是非空数组，每项为无前导零的非负十进制整数字符串，单独的 `"0"` 合法；输出为字符串，空数组、负数、小数和其他格式拒绝。实际面试没给这些条件时先问清，不能把这里的约定当作原题完整题面。
+先声明教学合同：输入是非空数组，每项为无前导零的非负十进制整数字符串，单独的 `"0"` 合法；输出为字符串，空数组、稀疏数组、负数、小数和其他格式拒绝。实际面试没给这些条件时先问清，不能把这里的约定当作原题完整题面。
 
 两个字符串 `a`、`b` 应比较 `a+b` 与 `b+a`，较大拼接排前。例如 `"9"` 在 `"34"` 前，`"3"` 在 `"30"` 前，不能简单按整数大小或字典序排列原字符串。交换一对相邻逆序项会让完整结果不变或变大，因此可以用该比较器排序。对非负整数值 A、B、位数 m、n，关系等价于 `A*(10^n-1) >= B*(10^m-1)`，也就是比较 `A/(10^m-1)` 与 `B/(10^n-1)`，由此可解释其传递性；实现无需计算这些可能很大的数。
 
 ```javascript
 function largestConcatenation(values) {
   if (!Array.isArray(values) || values.length === 0 ||
-      !values.every(v => typeof v === "string" && /^(0|[1-9][0-9]*)$/.test(v))) {
+      !Array.from(values).every(v => typeof v === "string" && /^(0|[1-9][0-9]*)$/.test(v))) {
     throw new TypeError("expected nonempty canonical decimal strings");
   }
   const ordered = [...values].sort((a, b) => {
