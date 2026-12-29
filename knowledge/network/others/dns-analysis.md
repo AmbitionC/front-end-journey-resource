@@ -17,7 +17,7 @@ CNAME 链增加查询和失败点，且 apex 使用受 DNS 规则限制；云厂
 
 ## TTL 与多层缓存
 
-TTL 是缓存记录可复用的时间上限，不是“全球必定在该秒更新”。权威修改后，已有递归缓存会保留旧值至 TTL；操作系统、浏览器、JVM、代理和连接池还可能有自己的缓存/复用。
+TTL 是正常有效缓存记录的可复用时间上限，不是“全球必定在该秒更新”；RFC 8767 的 serve-stale 是解析失败时按额外策略暂时返回过期数据的例外。权威修改后，已有递归缓存会保留旧值至 TTL；操作系统、浏览器、JVM、代理和连接池还可能有自己的缓存/复用。
 
 变更前提前至少一个旧 TTL 降低 TTL，等待旧缓存过期，再切记录；稳定后恢复合理 TTL。低 TTL 增加权威查询、成本和对故障敏感度，也不保证零停机。蓝绿切换应让新旧地址在传播窗口都可服务。
 
@@ -67,14 +67,14 @@ DNS 的可靠性来自委派正确、缓存可预测、多个权威真实独立�
 
 ### 高频考点题 1：TTL 的含义
 
-DNS 记录 TTL 为 3600 秒，修改记录后会怎样？
+按正常 TTL 缓存规则、不启用 serve-stale 时，DNS 记录 TTL 为 3600 秒，修改记录后会怎样？
 
 - A. 全球所有解析器会在 3600 秒后同时更新
 - B. TTL 只影响权威服务器
 - C. 修改立刻全球生效
 - D. 缓存旧值的解析器最多再用一小时
 
-**答案：D。** TTL 是缓存可复用的时间上限；切换前提前把 TTL 调低，等旧缓存过期后再切。
+**答案：D。** 正常 TTL 是有效缓存的可复用时间上限；切换前提前把 TTL 调低，等旧缓存过期后再切。
 
 ### 高频考点题 2：负缓存
 
@@ -110,3 +110,5 @@ DNS 查询只用 UDP 吗？
 - [RFC 1035：Domain Names—Implementation and Specification](https://www.rfc-editor.org/rfc/rfc1035.html)
 - [RFC 2308：Negative Caching of DNS Queries](https://www.rfc-editor.org/rfc/rfc2308.html)
 - [RFC 9520：Negative Caching of DNS Resolution Failures](https://www.rfc-editor.org/rfc/rfc9520.html)
+
+- [RFC 8767：Serving Stale Data to Improve DNS Resiliency](https://www.rfc-editor.org/rfc/rfc8767.html)

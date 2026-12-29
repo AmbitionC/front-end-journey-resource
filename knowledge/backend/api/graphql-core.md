@@ -3,7 +3,7 @@
 
 ---
 
-GraphQL 是 Facebook 开源的 API 查询语言与运行时，让客户端精确声明所需数据结构，从根本上解决 REST API 中长期存在的过度获取（over-fetching）和获取不足（under-fetching）问题。对 AI/Agent 后端而言，GraphQL 的强类型 Schema 与精确查询能力，可以让前端精细控制 Agent 状态字段的订阅范围，显著减少无效数据传输。
+GraphQL 是 Facebook 开源的 API 查询语言与运行时，让客户端精确声明所需数据结构，在客户端字段需求不同、Schema支持对应选择时，可减少过度获取（over-fetching）及多请求拼装；不是 REST 无法通过字段选择或组合端点实现。对 AI/Agent 后端而言，GraphQL 的强类型 Schema 与精确查询能力，可以让前端精细控制 Agent 状态字段的订阅范围，显著减少无效数据传输。
 
 ## GraphQL vs REST：一张表说清核心差异
 
@@ -12,9 +12,9 @@ GraphQL 是 Facebook 开源的 API 查询语言与运行时，让客户端精确
 | 数据获取 | 固定字段，多端共用同一接口，易过/欠获取 | 客户端精确声明字段，服务端按需返回 |
 | 请求次数 | 多资源往往需多次串行请求 | 单次请求可跨多资源聚合 |
 | 端点数量 | 多端点（`/users`, `/posts`, ...） | 单端点（通常 `/graphql`） |
-| 类型系统 | 无强制约束，靠文档约定 | SDL 强类型，自描述，可自动生成客户端类型 |
-| 版本管理 | 需 v1/v2 版本号 | 通过 `@deprecated` 指令平滑演进，无需版本号 |
-| HTTP 缓存 | GET 请求天然可缓存 | 通常 POST，需借助 APQ（Persisted Query）或客户端缓存 |
+| 类型系统 | HTTP不固定应用数据模型，可采用 OpenAPI 等合同 | SDL 强类型，自描述，可自动生成客户端类型 |
+| 版本管理 | 可按兼容性演进或显式版本 | `@deprecated` 辅助演进，破坏性变更仍需治理 |
+| HTTP 缓存 | GET 按响应缓存策略可缓存 | 查询可经 GET，需安全的授权与缓存键；APQ/客户端缓存是选项 |
 | 学习曲线 | 低，基于 HTTP 语义 | 较高，需理解 SDL、Resolver、DataLoader 等概念 |
 | 适用场景 | 简单 CRUD、公开 API、移动流量敏感场景 | 复杂关联数据、多端需求差异大、强类型优先场景 |
 
@@ -76,7 +76,7 @@ type Subscription {
 input CreateUserInput {
   name: String!
   email: String!
-  role: UserRole = VIEWER
+  # 不接受客户端直接指定管理角色，服务端按授权分配
 }
 ```
 
@@ -87,7 +87,7 @@ input CreateUserInput {
 [GraphQL September 2025 Specification](https://spec.graphql.org/September2025/) 将解析、验证、执行、响应和 nullable 错误传播分开定义；resolver 的返回值必须放在这套执行与完成值规则中理解。
 
 
-GraphQL 运行时收到请求后，按字段树逐级调用对应的 Resolver 函数解析数据。每个字段都有一个 Resolver，未显式定义则使用默认行为（从父对象取同名属性）。
+前面的 SDL、下列 Resolver 和后文代码均是独立片段，未列出的类型、授权函数及数据服务需由工程项目实现。GraphQL 运行时收到请求后，按字段树逐级调用对应的 Resolver 函数解析数据。每个字段都有一个 Resolver，未显式定义则使用默认行为（从父对象取同名属性）。
 
 ```mermaid
 flowchart TD
@@ -107,57 +107,60 @@ flowchart TD
 
 ### Context：贯穿整个请求的认证上下文
 
-每次请求创建一个 `context` 对象，所有 Resolver 共享。这是传递认证信息、DataLoader 实例、服务依赖的标准方式：
+一次普通请求的解析执行共享请求 context；长订阅要额外定义凭据失效、逐事件授权和缓存生命周期。这是传递认证信息、DataLoader 实例、服务依赖的标准方式：
 
 ```typescript
-// Apollo Server 配置 context
-const server = new ApolloServer({
-  typeDefs,
-  resolvers,
+// Apollo Server 4+ standalone 集成配置 context（typeDefs/resolvers 为已定义示意）
+import { ApolloServer } from "@apollo/server";
+import { startStandaloneServer } from "@apollo/server/standalone";
+import { GraphQLError } from "graphql";
+// Resolver 中访问 context
+const resolvers = {
+  Query: {
+    me: (_parent, _args, context: AppContext) => {
+      if (!context.currentUser) throw new GraphQLError('未登录', { extensions: { code: 'UNAUTHENTICATED' } });
+      return context.currentUser;
+    },
+  },
+  User: {
+    posts: async (parent: User, _args, context: AppContext) => {
+      // 使用 DataLoader 批量加载
+      await authorizeUserPosts(context.currentUser, parent.id);
+      return context.loaders.postsByUserId.load(parent.id);
+    },
+  },
+};
+
+const server = new ApolloServer<AppContext>({ typeDefs, resolvers });
+await startStandaloneServer(server, {
   context: async ({ req }): Promise<AppContext> => {
     const token = req.headers.authorization?.replace('Bearer ', '');
     const user = token ? await verifyJWT(token) : null;
     return {
       currentUser: user,
       // DataLoader 实例必须在每次请求时新建，避免跨请求缓存污染
-      loaders: createLoaders(),
+      loaders: createLoaders(user),
     };
   },
 });
-
-// Resolver 中访问 context
-const resolvers = {
-  Query: {
-    me: (_parent, _args, context: AppContext) => {
-      if (!context.currentUser) throw new AuthenticationError('未登录');
-      return context.currentUser;
-    },
-  },
-  User: {
-    posts: (parent: User, _args, context: AppContext) => {
-      // 使用 DataLoader 批量加载
-      return context.loaders.postsByUserId.load(parent.id);
-    },
-  },
-};
 ```
 
 ## N+1 问题与 DataLoader 批量解决方案
 
 这是 GraphQL 最常见的性能陷阱。查询 100 个用户及其文章时，`User.posts` Resolver 会被触发 100 次，每次独立查一次数据库，共 101 次查询。
 
-**DataLoader** 利用 Node.js 的事件循环（microtask queue）将同一 tick 内的所有 `.load()` 调用收集起来，合并为一次批量查询：
+**DataLoader** 利用 Node.js 的事件循环（microtask queue）在同一批次调度窗口内收集 `.load()` 调用，按 batch function 合并读取；实际批次数受调度、maxBatchSize 与依赖链影响：
 
 ```typescript
 import DataLoader from 'dataloader';
 import { In } from 'typeorm';
 
 // 创建 DataLoader：key 为 userId，返回对应 Post[]
-function createPostsByUserIdLoader() {
+function createPostsByUserIdLoader(principal: AppContext["currentUser"]) {
   return new DataLoader<string, Post[]>(async (userIds: readonly string[]) => {
     // 1 次 IN 查询替代 N 次单独查询
     const posts = await postRepository.find({
-      where: { userId: In([...userIds]) },
+      where: authorizedPostWhere(principal, { userId: In([...userIds]) }), // 服务端资源范围
     });
 
     // 关键：返回结果顺序必须与 userIds 顺序一一对应
@@ -173,20 +176,20 @@ function createPostsByUserIdLoader() {
 }
 
 // 每个请求创建新实例（request-scoped）
-function createLoaders() {
+function createLoaders(principal: AppContext["currentUser"]) {
   return {
-    postsByUserId: createPostsByUserIdLoader(),
+    postsByUserId: createPostsByUserIdLoader(principal),
   };
 }
 ```
 
-DataLoader 同时提供**请求级缓存**：同一请求内对同一 key 的第二次 `.load()` 直接返回缓存值，不再重复查询。
+DataLoader 同时提供**请求级缓存**：默认按实例缓存同一 key；突变更新后可能需 clear/prime，同一实例不能跨身份或长期订阅无界复用。
 
 ## 变量（Variables）与片段（Fragments）
 
 ### 变量
 
-将动态参数从查询字符串中抽离，避免字符串拼接（SQL 注入类似风险），同时支持查询预编译（APQ）：
+将动态参数从查询字符串中抽离，避免字符串拼接（SQL 注入类似风险），也有利于复用稳定查询文本；APQ 缓存的是查询文档标识，不自动预编译或授权：
 
 ```graphql
 # 声明变量 $input，类型必须与 Schema 匹配
@@ -258,7 +261,7 @@ query GetSearchResults($query: String!) {
 代码优先（Code First）方案用装饰器从 TypeScript 类自动生成 SDL，类型安全，与 NestJS 生态高度契合：
 
 ```typescript
-import { ObjectType, Field, ID, InputType, Resolver, Query, Mutation, Args, ResolveField, Parent } from 'type-graphql';
+import { ObjectType, Field, ID, InputType, Resolver, Query, Mutation, Arg, FieldResolver, Root, Ctx } from 'type-graphql';
 
 // 对象类型：SDL 中的 type
 @ObjectType()
@@ -273,7 +276,7 @@ class User {
   email: string;
 
   @Field(() => [Post])
-  posts: Post[];  // 由 @ResolveField 填充，不在 DB 列
+  posts: Post[];  // 由 @FieldResolver 填充，不在 DB 列
 }
 
 // 输入类型：SDL 中的 input
@@ -295,24 +298,27 @@ class UserResolver {
   ) {}
 
   @Query(() => User, { nullable: true })
-  async user(@Args('id', { type: () => ID }) id: string): Promise<User | null> {
+  async user(@Arg('id', () => ID) id: string, @Ctx() ctx: AppContext): Promise<User | null> {
+    await authorizeUserRead(ctx.currentUser, id);
     return this.usersService.findById(id);
   }
 
   @Mutation(() => User)
-  async createUser(@Args('input') input: CreateUserInput): Promise<User> {
+  async createUser(@Arg('input') input: CreateUserInput, @Ctx() ctx: AppContext): Promise<User> {
+    await authorizeCreateUser(ctx.currentUser);
     return this.usersService.create(input);
   }
 
   // 字段解析器：仅在客户端查询了 posts 字段时才触发
-  @ResolveField(() => [Post])
-  async posts(@Parent() user: User, @Ctx() ctx: AppContext): Promise<Post[]> {
+  @FieldResolver(() => [Post])
+  async posts(@Root() user: User, @Ctx() ctx: AppContext): Promise<Post[]> {
+    await authorizeUserPosts(ctx.currentUser, user.id);
     return ctx.loaders.postsByUserId.load(user.id);
   }
 }
 ```
 
-## Subscription：基于 WebSocket 的实时推送
+## Subscription：通过 WebSocket 或 SSE 推送事件
 
 Subscription 用于 AI Agent 场景中的状态实时同步（如 Agent 执行进度、流式输出），底层基于 WebSocket 或 Server-Sent Events。
 
@@ -338,7 +344,7 @@ type Subscription {
 }
 ```
 
-**服务端使用 PubSub 发布事件**：
+**服务端使用 PubSub 发布事件**（graphql-subscriptions v3 接口示意；默认内存 PubSub不适合跨实例恢复，授权辅助函数需由实际业务实现，长订阅需按授权变化暂停或关闭）：
 
 ```typescript
 import { PubSub } from 'graphql-subscriptions';
@@ -348,16 +354,22 @@ const pubSub = new PubSub();
 const resolvers = {
   Subscription: {
     agentStatusChanged: {
-      // asyncIterator 返回事件流
-      subscribe: (_parent, { agentId }) =>
-        pubSub.asyncIterator(`AGENT_STATUS_${agentId}`),
+      subscribe: async (_parent, { agentId }, ctx) => {
+        await authorizeAgentRead(ctx.currentUser, agentId);
+        return pubSub.asyncIterableIterator(`AGENT_STATUS_${ctx.tenantId}_${agentId}`);
+      },
+      resolve: async (event, { agentId }, ctx) => {
+        await authorizeAgentRead(ctx.currentUser, agentId);
+        return event.agentStatusChanged;
+      },
     },
   },
   Mutation: {
-    runAgent: async (_parent, { agentId }) => {
+    runAgent: async (_parent, { agentId }, ctx) => {
+      await authorizeAgentRun(ctx.currentUser, agentId);
       // 触发 Agent 执行，异步推送状态
       runAgentJob(agentId, (status) => {
-        pubSub.publish(`AGENT_STATUS_${agentId}`, { agentStatusChanged: status });
+        pubSub.publish(`AGENT_STATUS_${ctx.tenantId}_${agentId}`, { agentStatusChanged: status });
       });
       return { agentId, state: 'PENDING' };
     },
@@ -379,7 +391,7 @@ subscription WatchAgent($agentId: ID!) {
 
 ## 分页：Relay Cursor Pagination 规范
 
-Relay 规范（也称 Connections 规范）是业界主流的 GraphQL 分页标准，支持前向/后向翻页，比 offset 分页在大数据量下性能更好：
+Relay 规范（也称 Connections 规范）是业界主流的 GraphQL 分页标准，支持前向/后向翻页，采用稳定总序和可走索引的游标条件时，可避免大 OFFSET 的扫描成本；游标本身不保证性能或一致性：
 
 ```graphql
 # 标准 Connection 类型结构
@@ -486,7 +498,7 @@ const server = new ApolloServer({
 
 ### 误区三：在生产环境开启 GraphQL Introspection
 
-Introspection 会暴露完整的 Schema 结构，等同于给攻击者一份 API 文档。生产环境应关闭：
+Introspection 会暴露完整的 Schema 结构，等同于给攻击者一份 API 文档。私有 API 可按威胁模型限制 introspection，但不能把关闭它当作权限边界；公开 API 可能有意开放：
 
 ```typescript
 new ApolloServer({
@@ -500,10 +512,10 @@ new ApolloServer({
 |------|------|
 | DataLoader 批量加载 | 每个一对多关系都应配置 DataLoader，避免 N+1 |
 | Request-scoped DataLoader | DataLoader 实例每次请求新建，防止跨请求缓存污染 |
-| 查询深度限制 | 设置 `maxDepth`，推荐不超过 7 层 |
+| 查询深度限制 | 依业务 Schema 和负载确定 maxDepth，不套固定阈值 |
 | 查询复杂度限制 | 为列表字段配置复杂度权重，防止大查询攻击 |
 | DTO 隔离 | GraphQL Type 与 DB Entity 分离，显式映射 |
-| 关闭生产环境 Introspection | 防止 Schema 结构泄露 |
+| 按访问策略配置 Introspection | 可限制非预期目录发现，但逐字段/对象授权仍必需 |
 | 错误码扩展 | 在 `extensions.code` 中返回业务错误码，便于客户端分类处理 |
 | APQ（自动持久化查询） | 减少重复传输查询字符串，提升缓存命中率 |
 
@@ -519,13 +531,13 @@ new ApolloServer({
 各有适用场景。SDL 优先（Schema First）合同清晰，前后端可并行开发；代码优先（Code First，如 type-graphql/NestJS）类型安全，避免 SDL 与实现不同步，TypeScript 项目推荐代码优先。
 
 **Resolver 的执行顺序是什么？**
-根 Resolver 先执行返回父对象，子字段 Resolver 并行执行（同层）；DataLoader 利用并行特性在单 tick 内收集所有批量请求。Mutation 字段顺序执行（串行），Query 字段并行执行。
+根 Resolver 先执行返回父对象，子字段 Resolver 并行执行（同层）；DataLoader 利用并行特性在单 tick 内收集所有批量请求。Mutation 的顶层字段按规范串行执行；其子字段及普通 Query 字段可并行，不保证实际调度或 I/O 都同时完成。
 
 **如何防止 GraphQL 查询复杂度攻击（DoS）？**
-双重防护：`graphql-depth-limit` 限制最大嵌套深度（推荐 ≤7），`graphql-query-complexity` 为每个字段配置复杂度权重并设置总上限，超出则拒绝执行。
+双重防护：`graphql-depth-limit` 按业务查询形状限制最大嵌套深度，`graphql-query-complexity` 为每个字段配置复杂度权重并设置总上限，超出则拒绝执行。
 
 **GraphQL Subscription 与 REST SSE 如何选择？**
-Subscription 适合双向通信需求、客户端需精确控制订阅字段（如 Agent 状态）；SSE 实现更简单，适合单向服务端推送、无需字段精细控制的场景（如日志流）。在 Agent 后端中，若已有 GraphQL 服务，优先使用 Subscription 保持架构一致性。
+Subscription 定义服务器事件与字段选择，可通过 WebSocket 或 SSE 承载，本身不是双向通信协议；SSE 直接事件流通常更简单，适合单向服务端推送、无需字段精细控制的场景（如日志流）。在 Agent 后端中，若已有 GraphQL 服务，优先使用 Subscription 保持架构一致性。
 
 **Fragment 与 Inline Fragment 区别？**
 Fragment（命名片段）是可跨查询复用的字段集合，定义在查询外部；Inline Fragment（内联片段）用 `... on TypeName` 语法在查询内部对接口/联合类型做条件字段展开，不可复用。
@@ -569,3 +581,7 @@ SDL 里 `[Post!]!` 表示什么？
 
 - [GraphQL Specification September 2025](https://spec.graphql.org/September2025/)
 - [GraphQL Learn: Schemas and Types](https://graphql.org/learn/schema/)
+
+- [Apollo Server: standalone context](https://www.apollographql.com/docs/apollo-server/api/standalone)
+- [TypeGraphQL: Resolvers](https://typegraphql.com/docs/resolvers.html)
+- [graphql-subscriptions](https://github.com/apollographql/graphql-subscriptions)
