@@ -1871,12 +1871,12 @@
       "id": "llm-cost-optimize:mermaid:346",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/production/llm-cost-optimize.md",
-      "articleSha256": "11d13de1e55fd8d46fcd6d0cec7a34d493f4119c8b6c633fc6e8d9d6699c9b29",
-      "line": 353,
-      "sourceText": "flowchart TD\n    A[用户请求] --> B{规则预筛\\n关键词/长度}\n    B -->|简单规则命中| C[路由到小模型]\n    B -->|需要 LLM 分类| D[轻量分类器\\nclaude-haiku]\n    D -->|Simple| C\n    D -->|Medium| E[中等模型]\n    D -->|Complex| F[强模型]\n\n    C --> G{语义缓存\\n查询}\n    E --> G\n    F --> G\n\n    G -->|超过已校准阈值| H[返回缓存结果\\n跳过本次模型生成]\n    G -->|未命中| I[Prompt 压缩\\n去冗余 + 结构化]\n\n    I --> J{实时 or 离线?}\n    J -->|离线任务| K[评估 Batch API\\n核对当前契约]\n    J -->|实时请求| L[上下文裁剪\\n滑动窗口 + 摘要]\n\n    L --> M[LLM 调用]\n    K --> M\n    M --> N[写入语义缓存]\n    N --> O[返回结果]\n    H --> O\n\n    style H fill:#d4edda,stroke:#28a745\n    style K fill:#cce5ff,stroke:#004085\n    style M fill:#fff3cd,stroke:#856404\n",
-      "sourceSha256": "85e4c968d622870f7597eb55c65826c49938932f1cad9c7e69af14d222c7cfb7",
+      "articleSha256": "01f778fa8dd30bf108c18fc56e9d78279684c3f287200dd99c6c15d90d9daf18",
+      "line": 360,
+      "sourceText": "flowchart TD\n    A[用户请求] --> B{规则预筛\\n关键词/长度}\n    B -->|简单规则命中| C[路由到小模型]\n    B -->|需要 LLM 分类| D[轻量分类器\\n按配置选择]\n    D -->|Simple| C\n    D -->|Medium| E[中等模型]\n    D -->|Complex| F[强模型]\n\n    C --> G{授权语境内\\n查询语义缓存}\n    E --> G\n    F --> G\n\n    G -->|阈值+版本有效+逐项授权| H[返回缓存结果\\n跳过本次模型生成]\n    G -->|未命中| I[Prompt 压缩\\n去冗余 + 结构化]\n\n    I --> J{实时 or 离线?}\n    J -->|离线任务| K[评估 Batch API\\n核对当前契约]\n    J -->|实时请求| L[上下文裁剪\\n滑动窗口 + 摘要]\n\n    L --> M[LLM 调用]\n    K --> M\n    M --> N{经审核可安全缓存?}\n    N -->|是，写入授权分区| O[返回结果]\n    N -->|否| O\n    H --> O\n\n    style H fill:#d4edda,stroke:#28a745,color:#17202a\n    style K fill:#cce5ff,stroke:#004085,color:#17202a\n    style M fill:#fff3cd,stroke:#856404,color:#17202a\n",
+      "sourceSha256": "611f13c31b767ded28f7e43ffe44da06849013ec6f2d37eec7f9911a9676ead4",
       "type": "flowchart",
-      "cacheKey": "45775697216fc309864abae9415bc98d9a63fda2380d8e9b6ee04de40a1b679a",
+      "cacheKey": "922cd6a8eb24d8b673a38215ffd4e525b9507a65ee212169fb3c89e54f339598",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -1897,43 +1897,43 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-llm-cost-optimize-mermaid-45775697216f.png",
-      "outputSha256": "726bd179498e0fbe9dd34c8aa09e9ce6ff30c93274c33635203fea6c0e6186d8",
-      "width": 1266,
-      "height": 3280,
-      "renderedVectorSha256": "3919805fae7f946ddcab05a388320b21ab1dae91261d675c14b5d89bbe70004a",
+      "outputPath": "images/pdf-llm-cost-optimize-mermaid-922cd6a8eb24.png",
+      "outputSha256": "4080e6ceed7f3430459dac29bcaeede4c01a6900c683919da2bf525c8fb065a5",
+      "width": 1288,
+      "height": 3602,
+      "renderedVectorSha256": "1a98d7d36a5ba8afaf44c00281b2c8d52bee69fa96c65dfef4c120ec8ec9d690",
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "sourceVectorSha256": "3919805fae7f946ddcab05a388320b21ab1dae91261d675c14b5d89bbe70004a",
+          "sourceVectorSha256": "1a98d7d36a5ba8afaf44c00281b2c8d52bee69fa96c65dfef4c120ec8ec9d690",
           "rect": [
             0,
             0,
-            592.6015625,
+            612.0078125,
             1300
           ],
-          "outputPath": "images/pdf-llm-cost-optimize-mermaid-45775697216f-detail-1-1.png",
-          "outputSha256": "a9c1322f8f02f2520b2ce5b0a66faf74307d68949dc9c3d055d89ecfa3192229",
-          "width": 1186,
+          "outputPath": "images/pdf-llm-cost-optimize-mermaid-922cd6a8eb24-detail-1-1.png",
+          "outputSha256": "89bdea424cc2a5f539327144734d8da8e8257598794e05d57bf3c40f58383bd3",
+          "width": 1224,
           "height": 2600
         },
         {
           "row": 2,
           "column": 1,
-          "sourceVectorSha256": "3919805fae7f946ddcab05a388320b21ab1dae91261d675c14b5d89bbe70004a",
+          "sourceVectorSha256": "1a98d7d36a5ba8afaf44c00281b2c8d52bee69fa96c65dfef4c120ec8ec9d690",
           "rect": [
             0,
             1200,
-            592.6015625,
-            400.46875
+            612.0078125,
+            569.0625
           ],
-          "outputPath": "images/pdf-llm-cost-optimize-mermaid-45775697216f-detail-2-1.png",
-          "outputSha256": "8e7d9150c6b60564a044ebbb5e8397a629a410524f3efae1c6469d3c1d83fcc1",
-          "width": 1186,
-          "height": 800
+          "outputPath": "images/pdf-llm-cost-optimize-mermaid-922cd6a8eb24-detail-2-1.png",
+          "outputSha256": "35afd5556abfe59ded6efd9c2be0a35d914a43f8bf2c31d2064facea9f33e761",
+          "width": 1224,
+          "height": 1138
         }
       ]
     },
@@ -2320,12 +2320,12 @@
       "id": "fastapi-basics:mermaid:298",
       "kind": "mermaid",
       "articlePath": "knowledge/data/python/fastapi-basics.md",
-      "articleSha256": "887864a6c7bbb8393c67c52536c41507c39bdbc0eb8a0754b710e9079fa5d9ed",
-      "line": 297,
-      "sourceText": "graph TD\n    Client[\"客户端 (Browser / App)\"]\n    MW[\"中间件层<br/>(CORS / 鉴权 / 限流)\"]\n    Router[\"FastAPI Router<br/>(路由 + Pydantic 校验)\"]\n    Dep[\"依赖注入层<br/>(Depends: 配置 / DB / 鉴权)\"]\n    LLM[\"LLM Service<br/>(OpenAI / Claude / 本地模型)\"]\n    VDB[\"Vector DB<br/>(Chroma / Pinecone / PgVector)\"]\n    Cache[\"Cache<br/>(Redis)\"]\n    BG[\"BackgroundTasks<br/>(Embedding / 日志)\"]\n\n    Client -->|\"HTTP / WebSocket\"| MW\n    MW --> Router\n    Router --> Dep\n    Dep --> LLM\n    Dep --> VDB\n    Dep --> Cache\n    Router -->|\"StreamingResponse / WS\"| Client\n    Router --> BG\n    BG --> VDB\n",
-      "sourceSha256": "106e0e0cdf0be51c347173c8b6e42d98adbe355a43b2952ad5e8d34aa44759f1",
+      "articleSha256": "c4adaba62a35e0ecc1fc39fcb9d883b4573ba7199102fa689018b6d96c267a9e",
+      "line": 298,
+      "sourceText": "graph TD\n    Client[\"客户端 (Browser / App)\"]\n    MW[\"中间件层<br/>(CORS / 鉴权 / 限流)\"]\n    Router[\"FastAPI Router<br/>(路由 + Pydantic 校验)\"]\n    Dep[\"依赖注入层<br/>(Depends: 配置 / DB / 鉴权)\"]\n    LLM[\"LLM Service<br/>(OpenAI / Claude / 本地模型)\"]\n    VDB[\"Vector DB<br/>(Chroma / Pinecone / PgVector)\"]\n    Cache[\"Cache<br/>(Redis)\"]\n    BG[\"BackgroundTasks<br/>(短任务 / 非关键日志)\"]\n\n    Client -->|\"HTTP / WebSocket\"| MW\n    MW --> Router\n    Router --> Dep\n    Dep --> LLM\n    Dep --> VDB\n    Dep --> Cache\n    Router -->|\"StreamingResponse / WS\"| Client\n    Router --> BG\n",
+      "sourceSha256": "18b945d95f25122cfbdf6a85d77f85ea92b89c01bfab56f7fd78c6789f699713",
       "type": "graph",
-      "cacheKey": "7e3aa4b340da743806f89b8dc67915c3173012cfae34eef6d0ceab32e17e999a",
+      "cacheKey": "4b3e2c38645a9855e70c0aacadb5d7486d1aba9b88623350746ec0843a6bab93",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -2346,13 +2346,13 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-fastapi-basics-mermaid-7e3aa4b340da.png",
-      "outputSha256": "2176e8c6a5352cc178f42834cf19858da80d3262d452b4c9b8adc149284c3f16",
-      "width": 1648,
-      "height": 1388,
-      "renderedVectorSha256": "d3577acca9412d41ea2909738831f07c990ff1247bdeecc6750fd2cc8905b7b9"
+      "outputPath": "images/pdf-fastapi-basics-mermaid-4b3e2c38645a.png",
+      "outputSha256": "ef467925475688949dd8c86b344a303028b07d530c8d50d6573e2f9910a7d6aa",
+      "width": 1718,
+      "height": 1372,
+      "renderedVectorSha256": "10e3eb779c8c079ddc06474fcf94453b255a191420b3fece83f1da1db9c4e6c1"
     },
     {
       "id": "koa-middleware:mermaid:26",
@@ -3417,12 +3417,12 @@
       "id": "docker-compose:mermaid:141",
       "kind": "mermaid",
       "articlePath": "knowledge/backend/devops/docker-compose.md",
-      "articleSha256": "74b88084bfc7c6e03b1272cc276e6303e5be1a663d6acee95fe32841eadad8b5",
-      "line": 141,
-      "sourceText": "graph TD\n    A[agent-api<br/>:3000] -->|DATABASE_URL| B[(postgres<br/>:5432)]\n    A -->|REDIS_URL| C[(redis<br/>:6379)]\n    A -->|QDRANT_URL| D[(qdrant<br/>:6333)]\n\n    B -->|healthcheck<br/>pg_isready| B\n    C -->|healthcheck<br/>redis-cli ping| C\n    D -->|healthcheck<br/>curl /healthz| D\n\n    style A fill:#4A90D9,color:#fff\n    style B fill:#336791,color:#fff\n    style C fill:#DC382D,color:#fff\n    style D fill:#FF6B35,color:#fff\n",
-      "sourceSha256": "b38f1707d1df9ed1ff87c3397948e437ff03d28f2fb720a16dd39cce0f3041f7",
+      "articleSha256": "b6fc7590e66131ac197d0797894b08ea252ccd47d87bd555d21d9251c7b3079b",
+      "line": 142,
+      "sourceText": "graph TD\n    A[agent-api<br/>:3000] -->|DATABASE_URL| B[(postgres<br/>:5432)]\n    A -->|REDIS_URL| C[(redis<br/>:6379)]\n    A -->|QDRANT_URL| D[(qdrant<br/>:6333)]\n\n    B -->|healthcheck<br/>pg_isready| B\n    C -->|healthcheck<br/>redis-cli ping| C\n    D -->|healthcheck<br/>Qdrant readiness| D\n\n    style A fill:#4A90D9,color:#fff\n    style B fill:#336791,color:#fff\n    style C fill:#DC382D,color:#fff\n    style D fill:#FF6B35,color:#fff\n",
+      "sourceSha256": "3ea57db1d3ae39a45b55ff1b762d3992953e38049f513987997a5e21b9668fd8",
       "type": "graph",
-      "cacheKey": "770c3fe0ea17a924ef31447d8eef6f598fabbb423a6f66bd88e0eb3cf0fc2498",
+      "cacheKey": "58c74a1f14f1689e8757cbe61664eb440fc4432721f32ac7d1f5925a822c41c4",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -3443,13 +3443,13 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-docker-compose-mermaid-770c3fe0ea17.png",
-      "outputSha256": "f95a902a3ac506d8f5791f1708510ee9eab5434d41d1cd42907a40c077be5374",
-      "width": 916,
-      "height": 896,
-      "renderedVectorSha256": "5b842c579eb521022689f591c43d040a6e965911fc6421243388ed2a171288bf"
+      "outputPath": "images/pdf-docker-compose-mermaid-58c74a1f14f1.png",
+      "outputSha256": "b20589e1b1acc9bc8f711f0e148173855bbbbc1bcb0a805c64480a596b184370",
+      "width": 950,
+      "height": 880,
+      "renderedVectorSha256": "1de880c44bcb11af4432f4e98dfd85d08da6b1df925d9f63b62c946ec34a5136"
     },
     {
       "id": "docker-basics:mermaid:128",
@@ -4943,12 +4943,12 @@
       "id": "dvc-basics:mermaid:28",
       "kind": "mermaid",
       "articlePath": "knowledge/data/pipeline/dvc-basics.md",
-      "articleSha256": "a3a0f2812548b777f6b6bc30b94fa7a0ec127cb68940d9fa9efe937b33c9a00c",
+      "articleSha256": "7d1d86a0ee4552ab84d522c80b6e80f5fd3f869cefde5f9746149173c5eeb2ee",
       "line": 28,
-      "sourceText": "flowchart LR\n    subgraph Local[\"本地工作区\"]\n        G[Git 仓库\\n代码 + .dvc 文件]\n        C[DVC Cache\\n.dvc/cache/\\n哈希寻址存储]\n        W[工作区文件\\ndata/train.csv\\nhardlink → cache]\n    end\n\n    subgraph Remote[\"远端存储\"]\n        R[DVC Remote\\nS3 / GCS / Azure]\n        GR[Git Remote\\nGitHub / GitLab]\n    end\n\n    G <-->|git push/pull| GR\n    C <-->|dvc push/pull| R\n    W -.->|hardlink / symlink| C\n",
-      "sourceSha256": "470e1552cdf83d9f43a4074e62a588bd30aed65454dc4c3da843f0c2c64cfa96",
+      "sourceText": "flowchart LR\n    subgraph Local[\"本地工作区\"]\n        G[Git 仓库\\n代码 + .dvc 文件]\n        C[DVC Cache\\n.dvc/cache/\\n哈希寻址存储]\n        W[工作区文件\\ndata/train.csv\\n按 cache.type 恢复]\n    end\n\n    subgraph Remote[\"远端存储\"]\n        R[DVC Remote\\nS3 / GCS / Azure]\n        GR[Git Remote\\nGitHub / GitLab]\n    end\n\n    G <-->|git push/pull| GR\n    C <-->|dvc push/pull| R\n    W -.->|reflink / copy / link| C\n",
+      "sourceSha256": "a0783e7959f7c9616c4a6e2aee7ca17ba6926619d6563d09722203160a86013e",
       "type": "flowchart",
-      "cacheKey": "3005e94d3e7f73ecbc17204e38fe9db524b90b7e366775561ea86d2878d22786",
+      "cacheKey": "83b9cfaeee616f240dbe79013f3043577f81d644b490e4bddad1dadc01916449",
       "renderer": {
         "mermaid": "11.15.0",
         "bundleSha256": "70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de",
@@ -4969,19 +4969,51 @@
             "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
           }
         ],
-        "browser": "Chrome/148.0.7778.97"
+        "browser": "Chrome/159.0.8154.113"
       },
-      "outputPath": "images/pdf-dvc-basics-mermaid-3005e94d3e7f.png",
-      "outputSha256": "a189420c853209d6e1f3e7edbdfcdfdc2ee7df6ae8f9678bc7aad0d9bd41b16d",
-      "width": 2100,
-      "height": 712,
-      "renderedVectorSha256": "9557909aa172eb0e5f30f819a74f23b1e51c0aa66393130e32139f08b4f6e59b"
+      "outputPath": "images/pdf-dvc-basics-mermaid-83b9cfaeee61.png",
+      "outputSha256": "77d06deb26909f6993f991ce026eafa9329525fb407323a74374ae8c0cff8627",
+      "width": 2128,
+      "height": 696,
+      "renderedVectorSha256": "f175e42d7ee300ed8f3557d4e79cd172176d0189eb8b1831f5827e599f38c93c",
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "sourceVectorSha256": "f175e42d7ee300ed8f3557d4e79cd172176d0189eb8b1831f5827e599f38c93c",
+          "rect": [
+            0,
+            0,
+            1000,
+            316
+          ],
+          "outputPath": "images/pdf-dvc-basics-mermaid-83b9cfaeee61-detail-1-1.png",
+          "outputSha256": "bbe68bb926488c1f60b1dc04bbbd5d91e30aeacaa40200fd4dd318d4d77f94cd",
+          "width": 2000,
+          "height": 632
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "sourceVectorSha256": "f175e42d7ee300ed8f3557d4e79cd172176d0189eb8b1831f5827e599f38c93c",
+          "rect": [
+            900,
+            0,
+            131.78125,
+            316
+          ],
+          "outputPath": "images/pdf-dvc-basics-mermaid-83b9cfaeee61-detail-1-2.png",
+          "outputSha256": "62df0f00ee03ca2125eccc70509a5a8432f30a8b7c717d3d731865707e72f1e2",
+          "width": 264,
+          "height": 632
+        }
+      ]
     },
     {
       "id": "dvc-basics:mermaid:243",
       "kind": "mermaid",
       "articlePath": "knowledge/data/pipeline/dvc-basics.md",
-      "articleSha256": "a3a0f2812548b777f6b6bc30b94fa7a0ec127cb68940d9fa9efe937b33c9a00c",
+      "articleSha256": "7d1d86a0ee4552ab84d522c80b6e80f5fd3f869cefde5f9746149173c5eeb2ee",
       "line": 243,
       "sourceText": "flowchart LR\n    A[data/raw] --> B[prepare stage]\n    P1[params.yaml\\nprepare.*] --> B\n    B --> C[data/prepared]\n    C --> D[featurize stage]\n    D --> E[data/features/\\ntrain.pkl + test.pkl]\n    E --> F[train stage]\n    P2[params.yaml\\ntrain.*] --> F\n    F --> G[models/model.pkl]\n    F --> H[metrics/train_metrics.json]\n    G --> I[evaluate stage]\n    E --> I\n    I --> J[metrics/eval_metrics.json]\n",
       "sourceSha256": "b4f4da467cde004b8b002b2cf32747aa2519f186f031ce86dd92b213b9680780",

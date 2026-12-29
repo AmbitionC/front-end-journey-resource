@@ -30,7 +30,7 @@ flowchart LR
     subgraph Local["本地工作区"]
         G[Git 仓库\n代码 + .dvc 文件]
         C[DVC Cache\n.dvc/cache/\n哈希寻址存储]
-        W[工作区文件\ndata/train.csv\nhardlink → cache]
+        W[工作区文件\ndata/train.csv\n按 cache.type 恢复]
     end
 
     subgraph Remote["远端存储"]
@@ -40,13 +40,13 @@ flowchart LR
 
     G <-->|git push/pull| GR
     C <-->|dvc push/pull| R
-    W -.->|hardlink / symlink| C
+    W -.->|reflink / copy / link| C
 ```
 
 **关键机制**：
 - `.dvc` 指针文件通过 MD5 哈希精确指向某版本数据，提交到 Git 即完成版本锁定
-- DVC Cache 是本地的内容寻址存储，文件以 `ab/cdef1234...` 格式按哈希存储，切换版本开销极小
-- 工作区文件是 Cache 中对应文件的**硬链接（hardlink）**，避免存储两份副本
+- DVC Cache 是本地的内容寻址存储，现代 DVC（3.x 常见布局）文件按 `.dvc/cache/files/md5/ab/cdef...` 存储；实际切换成本依赖缓存是否完整和链接策略
+- 工作区由配置决定用 reflink、copy、hardlink 或 symlink；默认优先 reflink、不可用时 copy，不能保证零拷贝
 
 ## DVC vs Git：职责划分
 
@@ -79,17 +79,17 @@ outs:
 
 ### DVC Cache：内容寻址存储
 
-DVC Cache 默认位于 `.dvc/cache/`，文件按 MD5 哈希分目录存储：
+DVC Cache 默认位于 `.dvc/cache/`，现代 DVC 默认本地内容缓存按算法/摘要分目录存储（旧版布局不同）：
 
 ```
-.dvc/cache/
+.dvc/cache/files/md5/
 ├── a1/
 │   └── b2c3d4e5f67890abcdef1234567890  # 实际数据文件
 └── fe/
     └── dcba9876543210fedcba9876543210
 ```
 
-工作区中的 `data/train.csv` 是指向 cache 中对应文件的硬链接，切换版本时只需更新硬链接，不需要复制文件，速度极快。
+默认优先 reflink，其次 copy；只有符合配置与文件系统时才用链接。链接方式还需避免在工作区直接修改共享缓存。
 
 ### Remote Storage：团队共享中心
 
@@ -159,7 +159,7 @@ git checkout v1.0.0
 
 # 根据新的 .dvc 文件恢复对应版本的数据
 dvc checkout
-# 此时工作区的 data/train.csv 已自动切换为 v1.0.0 对应的数据
+# 只有目标数据在本地缓存且 checkout 成功才恢复；缺缓存用 dvc pull 下载并恢复
 ```
 
 ## DVC Pipelines：可复现的 ML 工作流
@@ -322,6 +322,8 @@ dvc repro      # 验证 pipeline 可复现
 ```yaml
 # .github/workflows/ml-pipeline.yml
 name: ML Pipeline CI
+permissions:
+  contents: read
 
 on:
   push:
@@ -344,25 +346,23 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install dvc[s3] -r requirements.txt
+        run: python -m pip install --require-hashes -r requirements.txt  # 锁中包含 dvc[s3]
 
-      - name: Configure DVC remote credentials
+      # 不给任意 PR 代码生产远端凭证。PR 使用合成夹具；受审保护分支发布才读远端。
+      - name: Reproduce isolated fixtures
+        if: github.event_name == 'pull_request'
+        run: python -m pytest tests/  # 测试自己的合成数据，不拉真实远端
+
+      - name: Pull trusted data and reproduce
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        run: dvc remote modify myremote access_key_id $AWS_ACCESS_KEY_ID
-
-      - name: Pull data from remote
-        run: dvc pull --run-cache   # --run-cache 同时拉取已缓存的 stage 结果
-
-      - name: Reproduce pipeline
-        run: dvc repro              # 只重新运行有变化的 stage
-
-      - name: Show metrics
-        run: dvc metrics show
-
-      - name: Push results to remote
-        run: dvc push
+        run: |
+          dvc pull --run-cache
+          dvc repro
+          dvc metrics show
+      # 真正发布结果另走已审核授权的发布流程；CI 这里不默认写远端。
 ```
 
 ## 常见陷阱
@@ -380,7 +380,7 @@ git filter-repo --path data/large_file.csv --invert-paths
 ```
 
 **陷阱 2：DVC Cache 无限膨胀**
-每个追踪版本的数据都保留在 `.dvc/cache/`，长期不清理会耗尽磁盘空间。
+本地累计缓存可能耗尽磁盘；GC 可能删掉其它历史版本依赖的唯一副本，只能在独立缓存、确认所有要保留的 refs 和远端存在及备份后使用，不能对共享缓存盲删。
 
 ```bash
 # 清理不再被任何 .dvc / dvc.lock 文件引用的 cache（保留当前工作区使用的版本）
@@ -391,7 +391,7 @@ dvc gc --all-branches --all-tags
 ```
 
 **陷阱 3：dvc.lock 频繁 merge conflict**
-多人并行修改同一个 pipeline 时，`dvc.lock` 容易产生 merge conflict（它是自动生成的二进制混合文件，手动解决冲突容易出错）。解决方式：保持 stage 职责单一，将一个大 pipeline 按功能拆分，减少多人同时修改同一 `dvc.yaml` 的情况。conflict 出现时，接受一方的 `dvc.lock` 后执行 `dvc repro --force` 重新生成。
+多人并行修改同一个 pipeline 时，`dvc.lock` 容易产生 merge conflict（它是自动生成的 YAML 锁文件；应核各 stage 的 inputs、params 与实际 outputs，再决定如何重算，不能盲选任意一边）。解决方式：保持 stage 职责单一，将一个大 pipeline 按功能拆分，减少多人同时修改同一 `dvc.yaml` 的情况。冲突时先合并并审查 pipeline 和参数，按受信数据重新执行受影响 stage，核指标和输出哈希后提交生成的新 lock；不要默认强制全量训练。
 
 **陷阱 4：混淆 dvc push/pull 与 git push/pull**
 `dvc push` 只同步数据到 DVC remote，不影响 Git。`git push` 只同步代码和指针文件，不影响数据。两者必须配合使用，且顺序很重要：先 `dvc push`（确保数据已上传）再 `git push`（上传指针），否则他人 `git pull` + `dvc pull` 时会找不到对应版本的数据。

@@ -1,5 +1,5 @@
-![FastAPI AI 服务的请求生命周期。Uvicorn 作为 ASGI 服务器运行事件循环；请求先经过中间件（CORS、统一错误处理）；Pydantic 校验请求体，失败直接返回 422；Depends 注入鉴权和数据库会话；async 路由 await 远端模型调用，等待网络时不阻塞事件循环；最后按 response_model 裁剪字段返回，或用 StreamingResponse 流式推送。路由里要处理三件事：CPU 密集的工作移到 worker 或进程池，别堵住事件循环；BackgroundTasks 在响应发出后执行，适合入库和统计，重任务交给任务队列；客户端断开或超时要停掉上游模型调用。在 async def 里调用 requests、同步 ORM、time.sleep 这类阻塞操作会卡住整个服务；普通 def 路由由 FastAPI 放进线程池执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/fastapi-ai-service-request-lifecycle-v2.dark.png)
-*图：请求依次经过中间件、Pydantic 校验、依赖注入、async 路由到响应；CPU 密集工作移到 worker，断开和超时要停掉上游调用。*
+![FastAPI AI 服务的请求生命周期。Uvicorn 作为 ASGI 服务器运行事件循环；请求先经过中间件（CORS、统一错误处理）；Pydantic 校验与 Depends 解析依赖在进入路由前完成，依赖失败可能先结束请求；async 路由 await 远端模型调用，等待网络时不阻塞事件循环；最后按 response_model 裁剪字段返回，或用 StreamingResponse 流式推送。路由里要处理三件事：CPU 密集的工作移到 worker 或进程池，别堵住事件循环；BackgroundTasks 在响应发出后执行，适合可丢失的短任务和统计，需要可靠入库交给持久队列；客户端断开或超时应尝试取消上游调用并关闭本地连接，不保证提供方已停止。在 async def 里调用 requests、同步 ORM、time.sleep 这类阻塞操作会卡住该 worker 的事件循环；普通 def 路由由 FastAPI 放进线程池执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/fastapi-ai-service-request-lifecycle-v3.dark.png)
+*图：请求经中间件、请求校验及依赖解析进入 async 路由再返回响应；CPU 密集工作移到 worker，断开和超时应尽力取消并释放连接。*
 
 ---
 
@@ -18,7 +18,7 @@
 三个核心优势对 AI/RAG/Agent 工程师的具体意义：
 
 - **原生 async**：LLM 调用、向量库查询、多工具并发调用（`asyncio.gather`）均可无缝组合
-- **Pydantic 集成**：LLM 的输入输出往往需要严格的结构化，Pydantic 的嵌套模型、Field 校验、`model_validator` 让结构化提示词和响应解析更可靠
+- **Pydantic 集成**：LLM 的输入输出往往需要严格的结构化，Pydantic 的嵌套模型、Field 校验、`model_validator` 让结构化提示词和响应解析更可靠，但模型内容是否真实仍需独立校验
 - **自动文档**：AI 接口通常参数复杂（temperature、top_p、system_prompt、工具列表），自动文档让前端和算法团队直接在 `/docs` 联调，减少沟通成本
 
 ## 项目结构与基础路由
@@ -87,11 +87,11 @@ class ChatRequest(BaseModel):
     stream: bool = False
     max_tokens: int | None = Field(None, ge=1, le=32768)
 
-    # 跨字段校验：stream 模式下不允许指定 max_tokens（示例）
+    # 跨字段校验：本示例业务约定 stream 不接收 max_tokens（不是 FastAPI 或模型 API 通用限制）
     @model_validator(mode="after")
     def check_stream_compat(self):
         if self.stream and self.max_tokens is not None:
-            raise ValueError("stream 模式下请通过 stop 控制长度")
+            raise ValueError("该示例不接受 stream 与 max_tokens 的组合")
         return self
 
 class ChatResponse(BaseModel):
@@ -106,7 +106,7 @@ async def chat(req: ChatRequest):
     ...
 ```
 
-`response_model` 是安全边界：即使服务内部返回了包含 `api_key`、`cost` 等字段的字典，FastAPI 也只会按 `ChatResponse` 的字段输出，避免敏感信息泄露。
+`response_model` 是一道输出过滤边界：在返回普通字典、实际走自动响应模型时会裁去多余的顶层字段。但手动返回 Response/StreamingResponse 可以绕过这条路径，宽泛的 usage 字典也不会自动移除其内部秘密；不得先把秘密放入允许字段。
 
 ## 依赖注入（Dependency Injection）
 
@@ -115,11 +115,13 @@ async def chat(req: ChatRequest):
 ```python
 from fastapi import Depends, HTTPException, Header
 from functools import lru_cache
+from secrets import compare_digest
 from pydantic_settings import BaseSettings
 
 # 配置依赖：lru_cache 保证只读取一次环境变量
 class Settings(BaseSettings):
-    openai_api_key: str
+    openai_api_key: str  # 独立上游服务凭据，不供客户端使用
+    internal_client_key: str  # 示例内部调用认证，生产按调用方鉴权/授权
     vector_db_url: str
     class Config:
         env_file = ".env"
@@ -133,18 +135,18 @@ async def verify_api_key(
     x_api_key: str = Header(...),
     settings: Settings = Depends(get_settings),
 ):
-    if x_api_key != settings.openai_api_key:  # 实际应查数据库
+    if not compare_digest(x_api_key.encode(), settings.internal_client_key.encode()):
         raise HTTPException(status_code=401, detail="Invalid API Key")
-    return x_api_key
+    return "authenticated"
 
 # 路由依赖组合：Depends 支持嵌套，执行顺序由 FastAPI 自动推导
-@app.post("/chat")
-async def chat(
+@app.post("/internal/chat-check")  # 独立教学入口，避免上例 /chat 路由重名
+async def chat_check(
     req: ChatRequest,
     _: str = Depends(verify_api_key),          # 鉴权
     settings: Settings = Depends(get_settings), # 配置
 ):
-    return {"key": settings.openai_api_key[:8] + "***"}
+    return {"status": "authenticated"}  # 不返回任何凭据或前缀
 ```
 
 依赖函数也可以是 `async def`，与路由函数完全一致。测试时可通过 `app.dependency_overrides` 替换依赖，这是 `Depends` 相比装饰器的重要优势。
@@ -155,10 +157,10 @@ async def chat(
 
 ```python
 from fastapi.responses import StreamingResponse
-import httpx, json
+import httpx
 
 async def openai_stream(messages: list[dict], model: str, api_key: str):
-    """代理 OpenAI 流式响应，逐行转发 SSE 事件"""
+    """代理 OpenAI 流式响应，透明转发上游 SSE 字节，保留原事件边界"""
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -173,12 +175,11 @@ async def openai_stream(messages: list[dict], model: str, api_key: str):
             headers=headers,
         ) as resp:
             resp.raise_for_status()
-            async for line in resp.aiter_lines():
-                if line:
-                    yield f"{line}\n\n"  # SSE 规范：每条事件后跟两个换行
+            async for chunk in resp.aiter_bytes():
+                yield chunk  # 不能把每一行或网络块当作完整 SSE 事件
 
 @app.post("/v1/chat/completions/stream")
-async def stream_chat(req: ChatRequest, settings: Settings = Depends(get_settings)):
+async def stream_chat(req: ChatRequest, settings: Settings = Depends(get_settings), _=Depends(verify_api_key)):
     messages = [m.model_dump() for m in req.messages]
     return StreamingResponse(
         openai_stream(messages, req.model, settings.openai_api_key),
@@ -186,16 +187,15 @@ async def stream_chat(req: ChatRequest, settings: Settings = Depends(get_setting
         headers={
             "Cache-Control": "no-cache",
             "X-Accel-Buffering": "no",  # 关键：禁止 Nginx 缓冲流式内容
-            "Connection": "keep-alive",
         },
     )
 ```
 
-关键注意点：这个异步代理示例使用 `async def` + `yield` 与 `httpx.AsyncClient`，避免在事件循环中直接执行同步阻塞请求。StreamingResponse 也支持普通同步迭代器；Starlette 会通过线程池迭代它，并非只要写成 `def` 就阻塞事件循环。线程池容量与其中的阻塞工作仍需控制。[Starlette 0.41.3 StreamingResponse 实现](https://github.com/Kludex/starlette/blob/0.41.3/starlette/responses.py)
+关键注意点：这个异步代理示例使用 `async def` + `yield` 与 `httpx.AsyncClient`，避免在事件循环中直接执行同步阻塞请求。StreamingResponse 也支持普通同步迭代器；Starlette 会通过线程池迭代它，并非只要写成 `def` 就阻塞事件循环。线程池容量与其中的阻塞工作仍需控制。生成器内部才检查上游状态：下游响应头可能已提交，此时上游异常应终止流并记录安全错误，不能再改普通 HTTP 状态码。若要在发送响应头前返回上游 HTTP 错误，须先独立建立并校验上游响应、管理失败和断开时的资源释放。原始 SSE 帧空行必须完整保留。[Starlette 0.41.3 StreamingResponse 实现](https://github.com/Kludex/starlette/blob/0.41.3/starlette/responses.py)
 
 ## 后台任务（BackgroundTasks）与异步 LLM 调用
 
-某些 AI 任务不需要实时等待结果：文档 embedding 入库、异步 Agent 任务、用量统计记录。`BackgroundTasks` 在响应发送后执行，不阻塞当前请求：
+某些短任务不需要实时等待结果，如可丢失的样例指标记录。需要可靠的 embedding 入库、异步 Agent 任务或计费统计不能只依赖进程内后台任务。`BackgroundTasks` 在响应发送后执行，响应发送后仍由本进程运行：以下仅演示非持久的测试任务，不能当可靠索引入库：
 
 ```python
 from fastapi import BackgroundTasks
@@ -214,7 +214,7 @@ async def index_document(
 ):
     # 立即返回 202 Accepted，后台执行向量化
     background_tasks.add_task(embed_and_store, doc_id, text, settings)
-    return {"status": "indexing", "doc_id": doc_id}
+    return {"status": "scheduled_best_effort", "doc_id": doc_id}
 ```
 
 对于更复杂的异步 Agent 任务（需要跟踪状态、支持取消），应考虑 Celery + Redis 或 ARQ，`BackgroundTasks` 适合轻量的「fire-and-forget」场景，不适合长时间任务（进程重启会丢失）。
@@ -239,12 +239,12 @@ app.add_middleware(
 # 请求追踪中间件：为每个请求注入唯一 ID，方便日志关联
 @app.middleware("http")
 async def request_id_middleware(request: Request, call_next):
-    request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
+    request_id = str(uuid.uuid4())  # 本服务生成，不信任任意客户端值
     start = time.perf_counter()
     response = await call_next(request)
     duration = time.perf_counter() - start
     response.headers["X-Request-ID"] = request_id
-    response.headers["X-Response-Time"] = f"{duration:.3f}s"
+    response.headers["X-Response-Time"] = f"{duration:.3f}s"  # 到响应头，不含流式结束
     return response
 
 # 全局异常处理：捕获未处理的异常，统一响应格式
@@ -252,19 +252,20 @@ async def request_id_middleware(request: Request, call_next):
 async def global_exception_handler(request: Request, exc: Exception):
     return JSONResponse(
         status_code=500,
-        content={"error": type(exc).__name__, "detail": str(exc)},
+        content={"error": "INTERNAL_ERROR"},  # 不向客户端泄露异常文本/凭据
     )
 ```
 
 ## WebSocket 支持（Agent 实时通信）
 
-多轮 Agent 对话、工具调用过程展示、思维链实时输出等场景需要双向通信，SSE 只能服务端推送，而 WebSocket 支持全双工，更适合 Agent 交互：
+多轮 Agent 对话、工具调用过程展示、可公开的任务进度等场景需要双向通信，SSE 只能服务端推送，而 WebSocket 支持全双工，更适合 Agent 交互：
 
 ```python
 from fastapi import WebSocket, WebSocketDisconnect
 
 @app.websocket("/ws/agent/{session_id}")
 async def agent_websocket(websocket: WebSocket, session_id: str):
+    # 以下是仅演示消息协议的伪交互；真正上线前必须鉴权、检查 session 归属及 Origin。
     await websocket.accept()
     try:
         while True:
@@ -272,8 +273,8 @@ async def agent_websocket(websocket: WebSocket, session_id: str):
             data = await websocket.receive_json()
             user_message = data.get("message", "")
 
-            # 流式推送 Agent 思考过程
-            await websocket.send_json({"type": "thinking", "content": "正在调用工具..."})
+            # 流式推送公开的任务进度
+            await websocket.send_json({"type": "progress", "content": "正在调用工具..."})
 
             # 模拟工具调用结果
             await websocket.send_json({
@@ -303,7 +304,7 @@ graph TD
     LLM["LLM Service<br/>(OpenAI / Claude / 本地模型)"]
     VDB["Vector DB<br/>(Chroma / Pinecone / PgVector)"]
     Cache["Cache<br/>(Redis)"]
-    BG["BackgroundTasks<br/>(Embedding / 日志)"]
+    BG["BackgroundTasks<br/>(短任务 / 非关键日志)"]
 
     Client -->|"HTTP / WebSocket"| MW
     MW --> Router
@@ -313,16 +314,15 @@ graph TD
     Dep --> Cache
     Router -->|"StreamingResponse / WS"| Client
     Router --> BG
-    BG --> VDB
 ```
 
 请求链路说明：
 1. 客户端发起请求，经中间件完成 CORS 检查、请求 ID 注入、速率限制
-2. FastAPI 路由层完成 Pydantic 校验，参数非法立即返回 422
-3. 依赖注入层提供鉴权结果、数据库连接、配置对象
+2. FastAPI 解析请求数据和依赖图，常规参数错误可返回 422
+3. 依赖注入层提供鉴权结果、数据库连接、配置对象；依赖失败可能先结束，不能假定请求模型校验一定先于鉴权
 4. 业务层按数据依赖调用 LLM 和 Vector DB；只有互不依赖的工作才用 `asyncio.gather` 并发
 5. 流式场景通过 StreamingResponse 或 WebSocket 实时返回
-6. 后台任务异步处理 embedding、日志、统计等副作用
+6. 短、允许丢失的后台任务仍在本进程运行；可靠 embedding 入库等副作用交给持久任务队列
 
 ## 常见误区
 
@@ -333,7 +333,7 @@ graph TD
 StreamingResponse 同时支持异步迭代器和普通同步迭代器；Starlette 0.41.3 对后者使用 `iterate_in_threadpool`。真正要避免的是在异步生成器里直接运行同步阻塞工作；同步迭代器则要考虑线程池占用、取消与资源清理，不能仅凭 `def` 判定不能流式返回。[实现依据](https://github.com/Kludex/starlette/blob/0.41.3/starlette/responses.py)
 
 **3. CORS 在生产用 `allow_origins=["*"]`**
-允许所有来源会绕过浏览器的同源保护，且与 `allow_credentials=True` 组合时 CORS 规范要求浏览器拒绝请求，会造成诡异的跨域失败。
+允许所有来源会扩大跨源读响应范围。凭据请求不能用通配符 Access-Control-Allow-Origin 让浏览器接受；框架可能回显具体 origin，不可把 CORS 当身份鉴权。仅按实际可信来源配置。
 
 **4. 把 API Key 直接硬编码在路由函数里**
 应通过 `pydantic-settings` 的 `BaseSettings` 读取环境变量，并用 `Depends` 注入，方便测试时 mock，也避免密钥进入代码库。
@@ -357,9 +357,11 @@ from contextlib import asynccontextmanager
 async def lifespan(app: FastAPI):
     # 启动：初始化资源
     app.state.http_client = httpx.AsyncClient(timeout=120)
-    yield
-    # 关闭：释放资源
-    await app.state.http_client.aclose()
+    try:
+        yield
+    finally:
+        # 正常/异常退出均尝试释放资源
+        await app.state.http_client.aclose()
 
 app = FastAPI(lifespan=lifespan)
 ```
@@ -370,29 +372,29 @@ app = FastAPI(lifespan=lifespan)
 A：`async def` path operation 在事件循环中协作式并发，适合非阻塞 I/O；普通 `def` handler 会由 FastAPI 在线程池运行，不能因此把阻塞调用直接放进 `async def`。（参见 [FastAPI concurrency and async/await](https://fastapi.tiangolo.com/async/)）CPU 密集 Python 代码通常放到独立进程/任务服务，或使用会释放 GIL 的原生库。部署可用 Uvicorn 的 `--workers` 或外部进程管理器；[`uvicorn.workers` 已被官方标为 deprecated](https://github.com/Kludex/uvicorn/blob/main/docs/deployment/index.md)，Gunicorn 场景应按当前文档使用独立的 `uvicorn-worker` 包，而不是复制旧命令。
 
 **Q：`Depends` 和直接在函数里调用有什么区别？**
-A：三个核心优势：1) 依赖可以嵌套，FastAPI 自动推导执行顺序和去重；2) 测试时可通过 `app.dependency_overrides[dep_fn] = mock_fn` 替换，无需修改业务代码；3) 依赖支持 `yield`（类似上下文管理器），可以在请求结束后执行清理（如关闭 DB 事务）。
+A：三个核心优势：1) 依赖可以嵌套，FastAPI 按依赖图求值并在同请求默认复用（可禁用缓存）；2) 测试时可通过 `app.dependency_overrides[dep_fn] = mock_fn` 替换，无需修改业务代码；3) 依赖支持 `yield`（类似上下文管理器），可以在请求结束后执行清理（如关闭 DB 事务）。
 
 **Q：SSE 和 WebSocket 如何选择？**
-A：SSE（Server-Sent Events）是单向的服务端推送，基于普通 HTTP，实现简单，天然支持自动重连，适合 LLM 流式输出。WebSocket 是全双工，需要协议升级，适合 Agent 对话（需要客户端实时发送工具执行结果给服务端）。如果只是 LLM token 流式返回，SSE + StreamingResponse 足够，且对代理、CDN 的兼容性更好。
+A：SSE（Server-Sent Events）是单向的服务端推送，基于普通 HTTP，实现简单，浏览器 EventSource 提供自动重连，fetch POST 流需自行实现重连与去重，适合 LLM 流式输出。WebSocket 是全双工，需要协议升级，适合 Agent 对话（需要客户端实时发送工具执行结果给服务端）。如果只是 LLM token 流式返回，SSE + StreamingResponse 足够，且对代理、CDN 的兼容性更好。
 
 **Q：如何在 FastAPI 中实现 RAG 接口？**
-A：典型流程：① Pydantic 校验请求（问题 + 可选的上下文窗口大小）→ ② `Depends` 注入 Vector DB 客户端和 LLM 客户端 → ③ 异步调用 embedding API 将问题向量化 → ④ 异步查询 Vector DB 得到相关文档 → ⑤ 构造带上下文的 prompt → ⑥ 调用 LLM，用 `StreamingResponse` 流式返回答案。关键：该向量检索依赖步骤 ③ 产出的 embedding，③④ 必须按依赖顺序执行；只有独立检索或其他互不依赖的 I/O 才可考虑用 `asyncio.gather` 重叠等待。这是由本例数据依赖推导出的约束，异步语法不会消除依赖；[Python 3.13 gather 文档](https://docs.python.org/3.13/library/asyncio-task.html#asyncio.gather)描述的是对已给定 awaitable 的并发运行，并不替应用消除前置结果依赖。
+A：典型流程：① Pydantic 校验请求（问题 + 可选的上下文窗口大小）→ ② `Depends` 注入 Vector DB 客户端和 LLM 客户端 → ③ 异步调用 embedding API 将问题向量化 → ④ 按调用方授权范围异步查询 Vector DB 得到相关文档 → ⑤ 构造带上下文的 prompt → ⑥ 调用 LLM，用 `StreamingResponse` 流式返回答案。关键：该向量检索依赖步骤 ③ 产出的 embedding，③④ 必须按依赖顺序执行；只有独立检索或其他互不依赖的 I/O 才可考虑用 `asyncio.gather` 重叠等待。这是由本例数据依赖推导出的约束，异步语法不会消除依赖；[Python 3.13 gather 文档](https://docs.python.org/3.13/library/asyncio-task.html#asyncio.gather)描述的是对已给定 awaitable 的并发运行，并不替应用消除前置结果依赖。
 
 **Q：`response_model` 的作用是什么？**
-A：两个作用：1) 文档生成，Swagger UI 会展示响应体的字段和类型；2) 数据过滤，FastAPI 会按 `response_model` 的字段裁剪响应，即使 handler 返回了多余字段也不会输出，防止内部数据泄露。`response_model_exclude_unset=True` 只控制序列化时是否省略未显式设置的字段，不关闭响应校验。`response_model=None` 则关闭这条路径的自动响应模型处理，也不会自动保留原模型的 OpenAPI 响应结构；若有独立文档需求，应另行明确声明。[FastAPI 响应模型与编码参数](https://fastapi.tiangolo.com/tutorial/response-model/)
+A：两个作用：1) 文档生成，Swagger UI 会展示响应体的字段和类型；2) 数据过滤，FastAPI 会按 `response_model` 的字段裁剪响应，返回普通数据且经过自动模型处理时可过滤不在模型中的字段；显式 Response 或允许字段内的内容不由这条路径兜底。`response_model_exclude_unset=True` 只控制序列化时是否省略未显式设置的字段，不关闭响应校验。`response_model=None` 则关闭这条路径的自动响应模型处理，也不会自动保留原模型的 OpenAPI 响应结构；若有独立文档需求，应另行明确声明。[FastAPI 响应模型与编码参数](https://fastapi.tiangolo.com/tutorial/response-model/)
 
 ## 练一练
 
 ### 高频考点题 1：response_model 的作用
 
-路由函数内部返回的字典里含有 api_key 字段，但声明了不含该字段的 response_model。客户端会收到 api_key 吗？
+路由函数内部返回的字典里含有 api_key 字段，但声明了不含该字段的 response_model。假设返回普通字典并走自动响应模型序列化，客户端会收到这个顶层 api_key 吗？
 
 - A. 会，返回什么就输出什么
 - B. 不会，按模型字段裁剪
 - C. 会直接报错，因为返回值和模型字段不一致
 - D. 只有在调试模式下才会收到
 
-**答案：B。** response_model 是一道安全边界，同时负责响应校验和文档生成。
+**答案：B。** response_model 在这条自动校验/序列化路径过滤顶层多余字段，同时参与文档生成；显式 Response、允许字段内秘密仍需独立防护。
 
 ### 高频考点题 2：async 路由里的阻塞调用
 
@@ -437,3 +439,7 @@ A：两个作用：1) 文档生成，Swagger UI 会展示响应体的字段和�
 
 - [Flask：异步视图的 worker 占用边界](https://flask.palletsprojects.com/en/stable/async-await/)
 - [Django 5.2：ASGI 异步栈与同步适配边界](https://docs.djangoproject.com/en/5.2/topics/async/)
+
+- [FastAPI：直接返回 Response](https://fastapi.tiangolo.com/advanced/response-directly/)
+- [FastAPI：后台任务及 Caveat](https://fastapi.tiangolo.com/tutorial/background-tasks/#caveat)
+- [WHATWG：Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
