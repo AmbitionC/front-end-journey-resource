@@ -39,17 +39,17 @@ SLO 面向用户：例如“99% 合格交互在 30 秒内获得可用草稿”�
 
 按并发 run、上下文长度、模型 rate limit、工具连接和队列估算容量。每请求有总 deadline/预算，并向子调用递减；模型、检索和工具分别超时。队列有界，过载时 admission control 或降级，不无限积压。
 
-流式连接占用资源，断开要传播取消。热点租户有配额和公平调度，避免单用户耗尽全局模型额度。压测包含长上下文、慢工具、重试和 provider 限流，不只测短 prompt QPS。
+流式连接占用资源；仅与本次连接绑定的计算在断开时传播取消，允许脱离连接继续运行的持久任务按其生命周期管理，重连查询状态而非重复执行。热点租户有配额和公平调度，避免单用户耗尽全局模型额度。压测包含长上下文、慢工具、重试和 provider 限流，不只测短 prompt QPS。
 
 ## Production Readiness Review
 
 [Google SRE evolving engagement model](https://sre.google/sre-book/evolving-sre-engagement-model/)讨论 Production Readiness Review 等标准化参与方式。上线前明确 owner/on-call、架构依赖、SLO、容量、备份、监控、运行手册、安全/隐私、降级和事故通信。
 
-高风险工具还要 threat model 与 abuse case。检查数据保留、用户删除、供应商条款、模型变更通知和退出策略。没有 owner 的告警、没有演练的回滚和没有密钥的备份都不算就绪。
+高风险工具还要 threat model 与 abuse case。检查数据保留、用户删除、供应商条款、模型变更通知和退出策略。没有 owner 的告警、没有演练的回滚、无法解密或验证恢复的加密备份都不算就绪。
 
 ## Canary 与回滚
 
-[Google SRE Canarying Releases](https://sre.google/workbook/canarying-releases/)通过限制暴露人群、比较行为降低坏发布成本。先内部/shadow，再按 tenant 或百分比 canary；保持 control，比较任务成功、严重错误、SLO、成本和安全指标，而非只看 5xx。
+[Google SRE Canarying Releases](https://sre.google/workbook/canarying-releases/)通过限制暴露人群、比较行为降低坏发布成本。先内部试用或将 shadow 流量隔离为只读或无真实副作用的演练，再按 tenant 或百分比 canary；保持 control，比较任务成功、严重错误、SLO、成本和安全指标，而非只看 5xx。
 
 自动停止条件事先定义。回滚切回完整 bundle，并确保进行中的 run 由原版本完成、迁移或安全取消。工具 schema 破坏性变化需双版本窗口。回滚后保留失败 run 与事件用于调查，不覆盖证据。
 

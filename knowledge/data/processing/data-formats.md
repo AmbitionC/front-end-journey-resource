@@ -61,11 +61,11 @@ name = jmespath.search("choices[0].message.tool_calls[0].function.name", respons
 
 ## JSON Lines：独立记录带来的工程优势
 
-JSON 本身并不等于“只能全量读取”：增量 JSON 解析器可以边接收边解析一个大型数组或对象；只是 Python 标准库常用的 `json.load()` 会把整个文档解析成内存对象。JSON Lines（`.jsonl`）把每个非空行约定为一个独立 JSON 值，因此逐条读取、校验、追加和失败恢复更直接。它常被训练工具采用，但最终仍应服从目标平台的输入契约。
+JSON 本身并不等于“只能全量读取”：增量 JSON 解析器可以边接收边解析一个大型数组或对象；只是 Python 标准库常用的 `json.load()` 会把整个文档解析成内存对象。JSON Lines（`.jsonl`）把每个非空行约定为一个独立 JSON 值，因此逐条读取、校验、追加和失败恢复更直接。严格 JSON Lines 每行必须是有效 JSON 值，空行不是合法值；下面读取器采用明确的宽容跳空行策略，正式校验应按目标平台决定是否拒绝。
 
 1. **记录独立**：一行解析失败时，可以定位到具体记录而不必重新解析整个文档
 2. **便于追加**：在确保前一条记录已用换行结束后，可以追加新记录而不重写外层数组
-3. **逐条消费**：普通逐行读取器就能控制峰值内存；标准 JSON 若要达到类似效果，需要增量解析器
+3. **逐条消费**：普通逐行读取器避免聚集全文件，但仍须限制单条记录及下游缓冲；标准 JSON 若要达到类似效果，需要增量解析器
 
 ```python
 import json
@@ -81,11 +81,17 @@ with open("train.jsonl", "w", encoding="utf-8") as f:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
 # 流式读取（大文件场景，避免 OOM）
-def iter_jsonl(path):
-    with open(path, "r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line:
+def iter_jsonl(path, max_line_bytes=1024 * 1024):
+    # 先按字节限制单条记录，不把超长行一次读入内存。
+    with open(path, "rb") as f:
+        while True:
+            raw = f.readline(max_line_bytes + 1)
+            if not raw:
+                break
+            if len(raw) > max_line_bytes:
+                raise ValueError("JSONL record exceeds byte limit")
+            line = raw.decode("utf-8").strip()
+            if line:  # 本示例宽容跳过空行，严格导入应拒绝
                 yield json.loads(line)
 ```
 
@@ -153,7 +159,7 @@ Parquet 是 Apache 的列式存储格式，常用于分析型数据集和批量�
 [Apache Parquet 文件格式](https://parquet.apache.org/docs/file-format/) 按列块组织数据并保存 metadata、encoding 与嵌套结构信息，因此分析查询可以只读取所需列；收益仍取决于数据布局和读取模式。
 
 
-行式存储（CSV/JSON）按行将数据写在一起；列式存储（Parquet）将同一列的所有值连续存放：
+行式存储（CSV/JSON）按行将数据写在一起；列式存储（Parquet）将按 row group 组织各列的列块；每个列块包含该 row group 的值：
 
 ```
 行式存储（CSV）：
@@ -222,7 +228,7 @@ for batch in parquet_file.iter_batches(batch_size=256, columns=["doc_id", "text"
 | 压缩率 | 取决于内容与压缩器 | 取决于内容与压缩器 | 取决于内容与压缩器 | 可利用列内相似性，结果依数据、编码与 codec 而定 |
 | 流式读取 | 需要增量解析器；`json.load` 通常全量构建对象 | 逐行读取简单 | 支持逐行/分块 | 支持按 row group/批次读取 |
 | 类型保真 | 中（无日期类型） | 中 | 低（全字符串） | 高（强类型） |
-| 嵌套结构 | 原生支持 | 原生支持 | 不支持 | 有限支持（struct） |
+| 嵌套结构 | 原生支持 | 原生支持 | 不支持原生类型 | 支持 struct / list / map 等 |
 | AI 训练数据集 | 小规模配置 | 标准格式 | 不推荐 | 大规模首选 |
 | RAG 文档存储 | 适合（含元数据） | 适合 | 仅纯文本 | 适合大规模 |
 | Agent 工具调用 | 标准格式 | 不适用 | 不适用 | 不适用 |
@@ -255,14 +261,14 @@ flowchart TD
 
 ## AI/RAG 场景格式链路
 
-一个典型的 RAG 系统，每个阶段都有最优的格式选择：
+一个教学 RAG 链路，每阶段都有待权衡的格式选择。split_text、embed_model、vector_db 是待接入的真实业务适配器，本例不冒充完整可运行项目：
 
 ```python
 import json
 import pandas as pd
 import pyarrow.parquet as pq
 
-# 阶段 1：原始数据收集 → JSONL（流式写入，不怕中断）
+# 阶段 1：原始数据收集 → JSONL（逐条追加；仍需处理半行、并发写入和持久化确认）
 with open("raw_docs.jsonl", "a", encoding="utf-8") as f:
     doc = {
         "id": "doc_001",
@@ -273,24 +279,35 @@ with open("raw_docs.jsonl", "a", encoding="utf-8") as f:
     f.write(json.dumps(doc, ensure_ascii=False) + "\n")
 
 # 阶段 2：清洗 + 分块 → Parquet（持久化中间结果，节省重复计算）
-chunks = []
-for doc in iter_jsonl("raw_docs.jsonl"):
-    for i, chunk in enumerate(split_text(doc["text"], size=512)):
-        chunks.append({
-            "chunk_id": f"{doc['id']}_chunk_{i}",
-            "doc_id":   doc["id"],
-            "text":     chunk,
-            "source":   doc["source"],
-        })
-
-pd.DataFrame(chunks).to_parquet("chunks.parquet", compression="zstd")
+import pyarrow as pa
+import os
+schema = pa.schema([("chunk_id", pa.string()), ("doc_id", pa.string()),
+                    ("text", pa.string()), ("source", pa.string())])
+# 教学前提：迭代器限制每条 UTF-8 记录 ≤ 1 MiB，split_text 返回有界块；
+# doc ID 在该数据快照中唯一。真实跨版本索引另核稳定版本、权限及幂等。
+pending = []
+with pq.ParquetWriter("chunks.parquet.tmp", schema, compression="zstd") as writer:
+    for doc in iter_jsonl("raw_docs.jsonl"):
+        for i, chunk in enumerate(split_text(doc["text"], size=512)):
+            pending.append({
+                "chunk_id": f"{doc['id']}_chunk_{i}",
+                "doc_id": doc["id"], "text": chunk, "source": doc["source"],
+            })
+            if len(pending) >= 256:
+                writer.write_table(pa.Table.from_pylist(pending, schema=schema))
+                pending.clear()
+    if pending:
+        writer.write_table(pa.Table.from_pylist(pending, schema=schema))
+# 关闭 writer 生成 footer 后才在同一文件系统发布完成快照
+os.replace("chunks.parquet.tmp", "chunks.parquet")
 
 # 阶段 3：向量化 → 从 Parquet 流式批量读取，控制内存占用
 parquet_file = pq.ParquetFile("chunks.parquet")
-for batch in parquet_file.iter_batches(batch_size=256, columns=["chunk_id", "text"]):
+for batch in parquet_file.iter_batches(batch_size=256, columns=["chunk_id", "doc_id", "text", "source"]):
     df_batch = batch.to_pandas()
     embeddings = embed_model.encode(df_batch["text"].tolist())
-    vector_db.upsert(ids=df_batch["chunk_id"].tolist(), vectors=embeddings)
+    vector_db.upsert(ids=df_batch["chunk_id"].tolist(), vectors=embeddings,
+                     metadata=df_batch[["doc_id", "source"]].to_dict("records"))  # 适配接口示意
 ```
 
 这只是一个可行链路，不是通用定律：采集阶段若需要独立追加和逐条恢复可选 JSONL；分析中间态若需要 schema、列裁剪和批量读取可评估 Parquet；接口传输则按协议契约选择 JSON 或其他媒体类型。
@@ -364,7 +381,7 @@ CSV 里有一列编号如 007、012，用 pandas 读取后变成了 7、12。应
 
 ### 高频考点题 3：列式存储的好处
 
-分析查询只读一两列时，Parquet 比 CSV 更快，主要因为？
+假设分析查询只读一两列且 Parquet 列裁剪确实生效，其相比需要读整行的 CSV 的主要优势是？
 
 - A. Parquet 文件一定比 CSV 小十倍
 - B. 可以跳过不需要的列，同列数据也更好压缩

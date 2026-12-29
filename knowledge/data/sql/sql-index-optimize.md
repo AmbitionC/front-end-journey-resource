@@ -30,7 +30,7 @@ B-Tree（平衡多路搜索树，Balanced Multi-way Search Tree）是关系型�
 -- 以下查询可直接沿叶节点链表顺序扫描，无需多次从根部开始
 SELECT order_id, amount
 FROM orders
-WHERE created_at BETWEEN '2025-01-01' AND '2025-03-31'
+WHERE created_at >= '2025-01-01' AND created_at < '2025-04-01'
 ORDER BY created_at;
 ```
 
@@ -136,10 +136,10 @@ Index Only Scan using idx_orders_cover on orders
 |------|------|------|----------|
 | 对索引列套函数 | `WHERE YEAR(created_at) = 2025` | 函数破坏列的有序性，优化器无法定位起始位置 | 改为范围查询 |
 | 隐式类型转换（Implicit Cast） | `WHERE phone = 13800138000`（phone 为 VARCHAR） | 引擎将列转换为数值型，相当于对列做函数 | 保持参数类型一致 |
-| LIKE 以通配符开头 | `WHERE name LIKE '%张'` | 后缀通配无法确定 B-Tree 起始键 | 改前缀 `'张%'` 或用全文索引 |
+| LIKE 以通配符开头 | `WHERE name LIKE '%张'` | 后缀通配无法确定 B-Tree 起始键 | 仅在业务改成前缀时才能用 `'张%'`；保持后缀/子串语义时评估适用专用索引并验证匹配 |
 | OR 连接非索引列 | `WHERE id = 1 OR remark = 'test'` | 可能无法用简单索引合并覆盖整个条件，仍需核对成本 | 拆成 UNION 或补建索引 |
-| NOT IN / != | `WHERE status != 'cancelled'` | 可表达范围，但命中比例高时收益有限 | 改为 IN 或正向过滤 |
-| 索引列参与计算 | `WHERE age + 1 > 18` | 等价于对列套函数 | 将计算移到参数侧 |
+| NOT IN / != | `WHERE status != 'cancelled'` | 可表达范围，但命中比例高时收益有限 | 仅在确定全部允许值和 NULL 语义等价时改写 |
+| 索引列参与计算 | `WHERE age + 1 > 18` | 等价于对列套函数 | 在类型、溢出、时区等语义等价时将计算移到参数侧 |
 | 违反最左前缀 | `WHERE status = 'paid'`（缺少 user_id） | 普通前缀定位受限；skip scan或全索引扫描仍可能可用 | 调整索引列顺序或增加单列索引 |
 
 ```sql
@@ -199,7 +199,7 @@ EXPLAIN SELECT * FROM orders WHERE user_id = 42 AND status = 'paid'\G
 
 ### PostgreSQL EXPLAIN ANALYZE 解读
 
-[PostgreSQL EXPLAIN 文档](https://www.postgresql.org/docs/18/using-explain.html) 区分估算成本/行数与 `EXPLAIN ANALYZE` 的实际执行数据；诊断重点是 estimated 与 actual 的偏差及其上游原因。
+[PostgreSQL EXPLAIN 文档](https://www.postgresql.org/docs/18/using-explain.html) 区分估算成本/行数与 `EXPLAIN ANALYZE` 的实际执行数据；诊断重点是 estimated 与 actual 的偏差及其上游原因。ANALYZE 会真实执行 SQL（写操作可能产生副作用，查询也耗资源）；先看普通 EXPLAIN，受控环境/容量和权限下再采实测。
 
 
 ```sql
@@ -250,7 +250,8 @@ SELECT o.*
 FROM orders o
 JOIN (
   SELECT id FROM orders ORDER BY id LIMIT 100000, 10
-) tmp ON o.id = tmp.id;
+) tmp ON o.id = tmp.id
+ORDER BY o.id; -- 外层显式保证顺序
 
 -- 方案二：游标分页（Keyset Pagination，推荐）——前端记录上次末尾 id
 SELECT * FROM orders
@@ -330,13 +331,13 @@ LIMIT 5;
 ## 常见误区
 
 **误区一：索引越多越好**
-每次写入（INSERT / UPDATE / DELETE）都需同步更新所有相关索引的 B-Tree，写密集场景中冗余索引会显著拖慢吞吐量。定期用 `sys.schema_unused_indexes`（MySQL）或 `pg_stat_user_indexes`（PostgreSQL）清理未使用的索引。（参见 [PostgreSQL indexes introduction](https://www.postgresql.org/docs/current/indexes-intro.html)）
+每次写入（INSERT / UPDATE / DELETE）都需同步更新所有相关索引的 B-Tree，写密集场景中冗余索引会显著拖慢吞吐量。使用这些观察视图发现候选，核对统计观察窗口、稀有但关键查询、唯一/约束与维护成本后再经审批决定是否删除，不能看到 0 次就清理。（参见 [PostgreSQL indexes introduction](https://www.postgresql.org/docs/current/indexes-intro.html)）
 
 **误区二：EXPLAIN rows 等于实际扫描行数**
 `rows` 是基于统计信息的估算，可能与实际相差数量级。`EXPLAIN ANALYZE` 实际执行并报告观测行数；节点rows与loops要一起读；统计信息过时时优化器可能选错执行计划。
 
 **误区三：`LIKE '%keyword%'` 加索引就能提速**
-前导通配一般不能用普通B-tree前缀缩小区间，但覆盖全索引扫描等仍可能出现，不能等同完全未使用索引，需改用全文索引（MySQL `FULLTEXT`，PostgreSQL `tsvector` + GIN）或外部搜索引擎。
+前导通配一般不能用普通B-tree前缀缩小区间，但覆盖全索引扫描等仍可能出现，不能等同完全未使用索引，可评估与所需匹配语义兼容的专用索引（如 PG trigram）或外部搜索；分词全文检索不自动等价任意子串匹配。
 
 **误区四：NULL 一定不走索引**
 B-Tree 索引能存储 NULL，`IS NULL` / `IS NOT NULL` 在多数场景可走索引，但复合索引中含 NULL 时需用 `EXPLAIN` 验证实际行为。
@@ -346,7 +347,7 @@ MySQL 的 Index Merge 合并代价不低；改写为 UNION 时还须处理两侧
 
 ## 最佳实践
 
-1. **建索引前评估选择性**：`SELECT COUNT(DISTINCT col) / COUNT(*) FROM table`，该比例只描述列区分度，另看查询参数命中率与分布，不能设置通用0.1门槛。
+1. **建索引前评估选择性**：`SELECT COUNT(DISTINCT col) / COUNT(*) FROM table`，在非空表该比例只描述列区分度（空表用 NULLIF(COUNT(*),0) 防除零），另看查询参数命中率与分布，不能设置通用0.1门槛。
 2. **复合索引优先于多个单列索引**：`(a, b)` 复合索引在 `WHERE a = ? AND b = ?` 场景下通常优于各自单列索引，且树数量更少。
 3. **指定列 + 覆盖索引**：只取必要列，评估增加覆盖字段以减少取额外列的行访问；MVCC可见性仍可能要求查堆或聚簇记录，另计空间与写维护成本。
 4. **比较过滤与排序的列顺序**：前导等值及其后的范围影响扫描区间，后续列仍可能过滤或覆盖；不能统一规定范围列最后。
@@ -398,7 +399,7 @@ MySQL 的 Index Merge 合并代价不低；改写为 UNION 时还须处理两侧
 - C. 把查询结果写回原表，方便下次直接读取
 - D. 二级索引定位后再取完整行
 
-**答案：D。** 非覆盖索引查询需要额外访问主键索引或堆文件，产生随机 I/O；覆盖索引能让查询只读索引。
+**答案：D。** 非覆盖索引查询需要额外访问主键索引或堆文件，可能增加随机页访问；覆盖可减少这种访问，PG 的 MVCC 可见性仍可能需要查堆。
 
 ### 高频考点题 3：Hash 索引的限制
 
