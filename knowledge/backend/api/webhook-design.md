@@ -1,6 +1,6 @@
 Webhook 是“提供方主动调用接收方”的跨边界写入协议。接收方必须假设请求会延迟、重复、乱序，甚至被攻击者重放；提供方必须假设网络在任何时刻断开，无法从一次 timeout 判断对方到底有没有提交。可靠设计因此围绕原始报文验签、时间与重放门禁、持久收件箱、幂等处理和可观测重试展开。
 
-![Webhook 接收方的验证和处理流程。提供方发来请求，带签名、时间戳和 Delivery ID。接收方在解析和产生副作用之前依次检查：时间窗口，拒绝过旧或来自未来的请求；验签，对原始正文验证，在解析 JSON 之前做；重放账本，按 endpoint 加 deliveryId 记录，见过就跳过；然后持久化，立刻返回 2xx。之后由异步处理器处理业务：按 eventId 保证幂等，按 resourceVersion 处理乱序。提供方只对超时、429 和部分 5xx 做指数退避重试，400、401、403 通常要修配置。eventId 标识业务事件，deliveryId 标识一次 HTTP 投递；每个 endpoint 用独立密钥，带 keyId 以便轮换。先收下再处理，业务副作用和网络响应解耦](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/webhook-design-signature-retry-ledger-v2.dark.png)
+![Webhook 接收方的验证和处理流程。提供方发来请求，带签名、时间戳和 Delivery ID。接收方在解析和产生副作用之前依次检查：时间窗口，拒绝过旧或来自未来的请求；验签，对原始正文验证，在解析 JSON 之前做；重放账本按 endpoint 与 deliveryId、正文摘要判断；同摘要已提交才重放先前确认，冲突拒绝；新记录与持久收件箱原子提交后返回 2xx。之后由异步处理器处理业务：按 eventId 保证幂等，按 resourceVersion 处理乱序。提供方只对超时、429 和部分 5xx 做指数退避重试，400、401、403 通常要修配置。eventId 标识业务事件，deliveryId 标识一次 HTTP 投递；每个 endpoint 用独立密钥，带 keyId 以便轮换。先收下再处理，业务副作用和网络响应解耦](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/webhook-design-signature-retry-ledger-v3.dark.png)
 *图：先验证并持久接收，再快速返回 2xx；业务副作用与网络响应解耦。*
 
 ## 事件与投递是两个身份
@@ -36,7 +36,7 @@ TLS 仍然必需，签名不负责隐藏内容。只签 body 而不绑定目标�
 
 ## 时间窗口与重放账本
 
-接收方检查 created/expired 与本地可信时钟，允许小幅漂移但拒绝过旧或来自过远未来的请求。然后对 endpointId + deliveryId 做原子插入：
+接收方检查 created/expired 与本地可信时钟，允许小幅漂移但拒绝过旧或来自过远未来的请求。然后对 endpointId + deliveryId 做原子插入，去重标识、正文摘要和负责后续处理的持久收件箱记录必须在同一事务提交：
 
 ~~~text
 ABSENT -> RECEIVED -> PROCESSING -> SUCCEEDED
@@ -50,7 +50,7 @@ ABSENT -> RECEIVED -> PROCESSING -> SUCCEEDED
 
 ## 快速接收与异步处理
 
-接收路径完成大小限制、Content-Type、时间、签名、防重放和最小 Schema 后，将原始摘要与受控 payload 持久化，再尽快返回 2xx。耗时业务放入队列。这样提供方不会因接收方处理慢而反复重试。
+接收路径完成大小限制、Content-Type、时间、签名、防重放和最小 Schema 后，将原始摘要与受控 payload 持久化，再尽快返回 2xx。耗时业务由持久收件箱消费者处理，或用与收件箱同事务写入的 Outbox 投递队列；不能先标记重复再另写 payload。这样即使接收方在确认后崩溃，仍能恢复。
 
 若持久化失败，返回非 2xx 让提供方重试；如果已经持久化成功但 2xx 丢失，重复 delivery 由账本去重。绝不能先返回 2xx 再依赖进程内异步任务，否则进程崩溃会永久丢事件。
 
@@ -117,7 +117,7 @@ Webhook 接收端收到请求后，推荐怎么处理？
 - C. 先返回 200，再慢慢做签名校验
 - D. 完成校验后快速入队，异步处理
 
-**答案：D。** 接收路径只做大小、类型、时间、签名和防重放检查，避免发送方超时重投。
+**答案：D。** 完成大小、类型、时间、验签、防重放与最小 Schema 检查，先原子提交持久收件箱再快速确认，业务异步处理；不能用只在内存的队列代替提交。
 
 ## 参考资料
 
