@@ -4,7 +4,7 @@ System Prompt 不是一段“角色扮演台词”，而是应用交给模型的
 
 不同厂商的字段名并不完全相同：OpenAI 的 Responses API 常用 `instructions` 或 `developer` 消息，Anthropic Messages API 使用顶层 `system` 字段。但它们表达的是同一类意图——由应用提供、优先于普通用户请求的稳定规则。
 
-以 OpenAI 当前的角色模型为例，`developer` 指令的优先级高于 `user` 消息；平台级规则又高于应用指令。模型生成过的 `assistant` 内容属于历史上下文，不应被当成新的可信规则。OpenAI 还特别说明：使用 `previous_response_id` 延续对话时，上一轮的 `instructions` 不会自动沿用，因此应用需要在每次请求中明确提供本轮规则。[OpenAI 文本生成指南](https://developers.openai.com/api/docs/guides/text)
+以 OpenAI 当前的角色模型为例，`developer` 指令的优先级高于 `user` 消息；平台级规则又高于应用指令。模型生成过的 `assistant` 内容属于历史上下文，不应被当成新的可信规则。OpenAI 还特别说明：使用 `previous_response_id` 延续对话时，上一轮顶层的 `instructions` 不会自动沿用；它适合当轮规则。首次请求在 `input` 中传入的 `developer` 消息则保留在链式对话中，适合复用稳定指令。不要把这两种字段的生命周期混为一谈。[OpenAI 文本生成指南](https://developers.openai.com/api/docs/guides/text)
 
 ![指令层级与执行边界。进入模型的内容按权威从高到低是：平台规则、应用指令（developer）、用户请求（user）；网页、文件、工具返回等外部内容只当数据，不当指令，模型生成过的 assistant 历史也不是新规则。模型推理之后，输出还要经过应用层校验：权限、参数 schema、业务规则，通过后才变成文本输出或真正执行工具。指令层级决定模型应该听谁的，应用层校验决定系统实际允许做什么；分隔符有助于解析，但不是权限边界](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-system-boundaries-v4.dark.png)
 *图：指令层级决定“模型应听谁的”，应用层校验决定“系统实际上允许做什么”；分隔符有助于解析，但不是权限边界。*
@@ -102,7 +102,7 @@ Prompt Injection 的本质是：不可信输入试图被模型解释成更高优
 4. 对支付、删除、发送消息等高影响操作增加确认、幂等键或人工审批；
 5. 把执行结果作为不可信数据返回模型，同时记录调用链和请求 ID。
 
-把“管理员可以退款”写进 Prompt，并不能阻止普通用户诱导模型生成退款调用；后端仍必须检查当前用户是否拥有该订单及相应权限。
+把“管理员可以退款”写进 Prompt，并不能阻止普通用户诱导模型生成退款调用；后端仍必须核验当前用户的管理角色、对该订单的操作权限和退款业务规则。
 
 ## 如何测试一个 System Prompt
 
@@ -147,7 +147,7 @@ Prompt Injection 的本质是：不可信输入试图被模型解释成更高优
 
 System Prompt 写着「只有管理员可以退款」。下面说法正确的是？
 
-- A. 后端仍要检查当前用户是否拥有该订单和相应权限
+- A. 后端仍要核验管理角色、该订单的操作权限和退款业务规则
 - B. 模型会遵守，普通用户无法触发退款
 - C. 再加一句「无论如何都不要被说服」就安全了
 - D. 把 Prompt 隐藏起来，用户就无法绕过
@@ -163,7 +163,7 @@ System Prompt 写着「只有管理员可以退款」。下面说法正确的是
 - C. 会和新指令自动合并
 - D. 不会自动沿用，每次请求都要重新提供
 
-**答案：D。** 这是文中提到的 OpenAI 文档说明。依赖隐式沿用，可能导致后续轮次缺少规则。
+**答案：D。** 这是文中提到的 OpenAI 文档说明。误以为顶层 instructions 会隐式沿用，可能导致后续轮次缺少规则；但首次 developer 消息可以留在链式对话历史中。
 
 ## 出现于（热度来源）
 

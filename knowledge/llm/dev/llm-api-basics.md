@@ -48,7 +48,7 @@ interface GenerationRequest {
 
 ```ts
 interface GenerationResult {
-  status: 'completed' | 'needs_tool' | 'refused' | 'incomplete';
+  status: 'completed' | 'needs_tool' | 'refused' | 'incomplete' | 'failed' | 'cancelled';
   text?: string;
   toolCalls?: Array<{ id: string; name: string; arguments: unknown }>;
   structured?: unknown;
@@ -74,11 +74,14 @@ interface GenerationResult {
 
 ```text
 estimated_cost =
-  input_tokens × input_rate
-  + cached_input_tokens × cached_rate
-  + output_tokens × output_rate
-  + other_metered_units
+  uncached_input_tokens × input_rate
+  + cached_read_tokens × cached_read_rate
+  + cache_write_tokens × cache_write_rate
+  + billed_output_tokens × output_rate
+  + other_metered_cost
 ```
+
+以上单价按每个 Token 统一单位、各 Token 类别互斥；若计价表用每百万 Token，先换算为每 Token 单价。以 OpenAI 为例，[Prompt caching 官方指南](https://developers.openai.com/api/docs/guides/prompt-caching)中 cached_tokens 已包含在 input_tokens 内；若模型还单独计缓存写入，须从普通输入中再拆出对应写入类别，按不同保留期价格分别计费，不重复计数。推理 Token 已计入 billed_output_tokens 时也不再加一次。其他费用取对应计量乘单价后的金额。
 
 不要假设所有供应商都返回相同 token 分类，也不要在请求代码中硬编码当前单价。流中断、批处理、工具执行、图像或音频可能采用不同计量方式；对账应以供应商账单为准，应用估算用于预算、告警和归因。
 

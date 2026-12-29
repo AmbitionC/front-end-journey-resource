@@ -72,13 +72,13 @@ score = wq × predicted_quality
 便宜的单 token 模型不一定让一次任务更便宜。需要估算输入、输出、缓存、图片/音频、重试概率和工具回合数：
 
 ```text
-expected_cost = first_call
-              + retry_probability × retry_cost
-              + expected_tool_rounds
-              + post_validation_or_repair
+expected_cost = first_call_cost
+              + expected_additional_retry_cost
+              + expected_tool_round_count × average_tool_round_cost
+              + expected_validation_and_repair_cost
 ```
 
-质量不足导致二次修复、人工复核或用户重复提问，也属于路由成本。按“完成一个合格任务”的费用比较，比每百万 token 的价格更有意义。
+各项必须是同一货币单位、成本项互斥，不重复计入重试或工具回合。只有最多一次额外重试时，期望重试成本才可简化为重试概率 × 单次重试费用；多次重试按各次发生概率及费用求和。质量不足导致二次修复、人工复核或用户重复提问，也属于路由成本。按“完成一个合格任务”的费用比较，比每百万 token 的价格更有意义。
 
 ## 多供应商适配不等于兼容接口
 
