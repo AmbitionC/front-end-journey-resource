@@ -53,13 +53,13 @@ proc.stdin.write(config_json)    # 再给配置，启动器这才开始干活
 
 ### 写不了 cgroup 时
 
-cgroup 目录默认只有 root 能写。普通用户要用，得有 systemd 把一棵子树委派给它。mini 驱动尝试 v2、再试 v1，都写不了就退回只用 rlimit，隔离报告里写明「cgroup 未启用：目录不可写，进程总数靠 rlimit」。普通用户启动时，rlimit 的进程数上限是有效的，所以两种情况都有一层兜住。
+cgroup 目录默认只有 root 能写。普通用户要用，得有 systemd 把一棵子树委派给它。mini 驱动尝试 v2、再试 v1，都写不了就退回只用 rlimit，隔离报告里写明「cgroup 未启用：目录不可写，进程总数靠 rlimit」。普通用户且无豁免能力时，RLIMIT_NPROC 按真实用户的线程/进程数量限制，不是独立沙箱总量；仍需核各上限实际生效，不能等同于 cgroup。
 
 还剩一种情况两层都没兜住：宿主是 root，cgroup 又写不了。函数计算正是这样，进程以 root 运行，/sys/fs/cgroup 挂成只读。这时 mini 驱动换成 nobody 身份启动沙箱：沙箱里看到的仍然是 root，但在宿主看来它是一个普通用户，rlimit 的进程数上限重新生效。在函数计算上实测，fork 炸弹用例被拦住；本地模拟同样的条件，fork 到第 57 个时失败。
 
 ## 超时：杀整个进程组
 
-死循环不会触发任何资源上限，要靠墙钟时间。执行守护启动每条命令时让它自成一个进程组，到点后杀的是整组：
+CPU 忙循环可能触发 RLIMIT_CPU，但阻塞或睡眠不消耗同样的 CPU 时间，仍要由墙钟超时控制。执行守护启动每条命令时让它自成一个进程组，到点后杀的是整组：
 
 ```python
 proc = subprocess.Popen(argv, start_new_session=True, ...)
@@ -70,7 +70,7 @@ except subprocess.TimeoutExpired:
 os.killpg(proc.pid, signal.SIGKILL)   # 正常结束也杀一遍，清掉它留下的后台进程
 ```
 
-只杀 shell 本身是不够的：`(sleep 30; echo late > late.txt) & sleep 30` 这条命令里，后台那个子 shell 会活下来，30 秒后还会写文件。测试里专门检查了这一点。
+只杀 shell 本身是不够的。进程组清理覆盖该组，并不替代整个沙箱生命周期和 cgroup 清理：`(sleep 30; echo late > late.txt) & sleep 30` 这条命令里，后台那个子 shell 会活下来，30 秒后还会写文件。测试里专门检查了这一点。
 
 ## 输出也要设上限
 
@@ -89,10 +89,10 @@ os.killpg(proc.pid, signal.SIGKILL)   # 正常结束也杀一遍，清掉它留�
 
 - A. RLIMIT_NPROC 只对线程生效，对进程无效
 - B. PID 命名空间会自动放宽进程数上限
-- C. 内核对真实用户是 root 或带特定能力的进程，不检查 RLIMIT_NPROC
+- C. 内核对初始用户命名空间真实 root 或满足特定能力条件的进程，可豁免 RLIMIT_NPROC
 - D. 执行守护重置了所有 rlimit
 
-**答案：C。** 沙箱里的 root 经 uid 映射回去就是宿主 root，正好落在豁免条件里。cgroup 的 pids.max 按组计数、不看身份，才是可靠的进程数上限。
+**答案：C。** 沙箱里的 root 经 uid 映射回去就是宿主 root，正好落在豁免条件里。cgroup pids.max 按组计数；确认控制器实际启用且进程入组后，才可依赖该组上限。
 
 ### 高频考点题 2：进程进组的时机
 
