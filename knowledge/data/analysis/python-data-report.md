@@ -3,7 +3,7 @@
 
 ---
 
-手工报告（Manual Reporting）的核心痛点在于：数据取数依赖人工、图表每次重画、格式调整耗时，且无法在数据更新时自动刷新。Python 自动化数据报告（Automated Data Reporting）将"取数 → 聚合 → 可视化 → 渲染 → 分发"全流程变为可调度的代码，既保证可复现性，也释放了数据分析师的重复劳动。
+手工报告（Manual Reporting）的核心痛点在于：数据取数依赖人工、图表每次重画、格式调整耗时，且无法在数据更新时自动刷新。Python 自动化数据报告（Automated Data Reporting）将"取数 → 聚合 → 可视化 → 渲染 → 分发"全流程变为可调度的代码，为可复现提供条件，也释放了数据分析师的重复劳动。
 
 ## 手工 vs. 自动化报告
 
@@ -15,7 +15,7 @@
 | 数据刷新 | 人工重新取数，易出错 | 定时脚本，版本可追溯 |
 | 图表更新 | 每次重画 | 代码驱动，参数化生成 |
 | 一致性 | 依赖个人习惯 | 模板统一，样式锁定 |
-| 规模 | N 个报告 = N 倍工时 | N 个报告 ≈ 1 倍工时 |
+| 规模 | N 个报告 = N 倍工时 | 共用模板的边际维护成本降低，取数和计算仍随任务量增长 |
 | 可审计 | 难以回溯生成过程 | Git 版本 + 日志可追溯 |
 
 核心价值：将"数据 → 洞察"的流程编码化，让机器代替人做重复搬运。
@@ -50,7 +50,7 @@ monthly = (
     .agg(
         total_amount=("amount", "sum"),       # 总销售额
         avg_amount=("amount", "mean"),        # 均值
-        order_count=("order_id", "count"),    # 订单数
+        order_count=("order_id", "nunique"),  # 不重复订单 ID 数
         unique_users=("user_id", "nunique"),  # 去重用户数
     )
     .reset_index()
@@ -110,7 +110,8 @@ def fig_to_base64(fig: matplotlib.figure.Figure) -> str:
     return b64
 
 fig, ax = plt.subplots(figsize=(10, 4))
-ax.bar(monthly["date"].astype(str), monthly["total_amount"], color="#4C72B0")
+by_month = monthly.groupby("date")["total_amount"].sum()
+ax.bar(by_month.index.astype(str), by_month, color="#4C72B0")
 ax.set_xlabel("月份")
 ax.set_ylabel("销售额（元）")
 ax.set_title("月度销售额趋势")
@@ -128,32 +129,35 @@ Jinja2（Template Engine）是 Python 生态最主流的模板引擎，核心优
 ### Python 渲染代码
 
 ```python
-from jinja2 import Environment, FileSystemLoader
-from datetime import datetime
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from datetime import datetime, timezone
+from pathlib import Path
 
 env = Environment(
     loader=FileSystemLoader("templates"),
-    autoescape=False,   # 关闭自动转义，手动对不可信内容转义
+    autoescape=select_autoescape(["html", "xml"]),   # 按 HTML 模板自动转义
 )
 template = env.get_template("report.html")
 
 html_output = template.render(
     title="月度销售报告",
-    generated_at=datetime.now().strftime("%Y-%m-%d %H:%M"),
+    generated_at=datetime.now(timezone.utc).isoformat(),
     summary_table=summary.to_html(
         classes="table table-striped",
         border=0,
+        escape=True,
         justify="center",
     ),
-    pivot_html=pivot.to_html(classes="table"),
+    pivot_html=pivot.to_html(classes="table", escape=True),
     chart_b64=chart_b64,
     kpis={
         "total_revenue": f"¥{df['amount'].sum():,.0f}",
-        "total_orders": len(df),
-        "avg_order_value": f"¥{df['amount'].mean():.2f}",
+        "total_orders": df["order_id"].nunique(),
+        "avg_order_value": f"¥{df.groupby('order_id')['amount'].sum().mean():.2f}",
     },
 )
 
+Path("output").mkdir(parents=True, exist_ok=True)
 with open("output/report.html", "w", encoding="utf-8") as f:
     f.write(html_output)
 ```
@@ -182,7 +186,7 @@ with open("output/report.html", "w", encoding="utf-8") as f:
 
   <!-- KPI 卡片 -->
   <div class="kpi-grid">
-    {% for key, value in kpis.items() %}
+    {% for key, value in (kpis | default({})).items() %}
     <div class="kpi-card">
       <div class="kpi-value">{{ value }}</div>
       <div>{{ key }}</div>
@@ -198,13 +202,19 @@ with open("output/report.html", "w", encoding="utf-8") as f:
   <h2>描述统计</h2>
   {{ summary_table | safe }}
 
+  {% if pivot_html is defined %}
   <h2>渠道 × 地区交叉分析</h2>
   {{ pivot_html | safe }}
+  {% endif %}
+  {% if monthly_table is defined %}
+  <h2>月度汇总</h2>
+  {{ monthly_table | safe }}
+  {% endif %}
 </body>
 </html>
 ```
 
-`| safe` 过滤器告诉 Jinja2 跳过 HTML 转义，pandas `to_html()` 的输出必须使用此过滤器，否则标签会被原样输出为文本。
+`| safe` 过滤器告诉 Jinja2 跳过 HTML 转义，只对程序生成且数据单元格已用 `to_html(escape=True)` 转义的表格标签使用此过滤器；其他字段继续自动转义，不能把未验证的用户 HTML 标成 safe。
 
 ## PDF 生成方案对比
 
@@ -213,7 +223,7 @@ with open("output/report.html", "w", encoding="utf-8") as f:
 
 | 方案 | 安装复杂度 | 输出质量 | 动态内容支持 | 适用场景 |
 |------|-----------|---------|------------|---------|
-| **weasyprint** | 中（需系统依赖 Pango/Cairo） | 高（CSS 完整支持） | 支持 HTML/CSS | 由 HTML 模板生成精美 PDF |
+| **weasyprint** | 中（需系统依赖 Pango 等，版本决定依赖） | 高（支持适用的 CSS 打印规则，非全浏览器兼容） | 支持 HTML/CSS | 由 HTML 模板生成精美 PDF |
 | **reportlab** | 低（纯 Python） | 高（完全可控） | 完全程序化 | 发票、证书等固定版式 |
 | **nbconvert** | 高（需 LaTeX/Pandoc） | 很高（LaTeX 排版） | Jupyter Notebook | 数据科学实验报告导出 |
 | **pdfkit** | 中（需安装 wkhtmltopdf 二进制） | 中（浏览器渲染） | 有限 JS 支持 | 快速 HTML → PDF，轻量需求 |
@@ -305,7 +315,7 @@ with DAG(
 
 ## 端到端代码骨架
 
-以下是一个可直接运行的完整脚本，覆盖读取 → 聚合 → 可视化 → 渲染 → 保存的全流程：
+提供上面的模板、固定版本依赖和包含 date/amount/quantity/order_id 的示例 CSV（amount 为订单行金额，order_id 唯一标识订单，必需字段非空）后，以下是一个可运行的脚本，覆盖读取 → 聚合 → 可视化 → 渲染 → 保存的全流程：
 
 ```python
 """
@@ -316,13 +326,14 @@ report_pipeline.py
 import io
 import base64
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 import matplotlib
+matplotlib.use("Agg")  # 批处理无窗口，仍须显式关闭 Figure
 import matplotlib.pyplot as plt
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 # ── 配置 ──────────────────────────────────────────────────
 matplotlib.rcParams["font.family"] = ["PingFang SC", "WenQuanYi Micro Hei", "sans-serif"]
@@ -338,6 +349,9 @@ log = logging.getLogger(__name__)
 # ── Step 1: 读取数据 ───────────────────────────────────────
 def load_data(path: str) -> pd.DataFrame:
     df = pd.read_csv(path, parse_dates=["date"])
+    required = ["date", "amount", "quantity", "order_id"]
+    if df[required].isna().any().any():
+        raise ValueError("必需字段缺失，停止报告生成")
     log.info("已加载 %d 行数据", len(df))
     return df
 
@@ -346,7 +360,7 @@ def load_data(path: str) -> pd.DataFrame:
 def aggregate(df: pd.DataFrame) -> dict:
     monthly = (
         df.groupby(df["date"].dt.to_period("M"))
-        .agg(total=("amount", "sum"), orders=("order_id", "count"))
+        .agg(total=("amount", "sum"), orders=("order_id", "nunique"))
         .reset_index()
     )
     monthly["date"] = monthly["date"].astype(str)
@@ -373,12 +387,12 @@ def make_chart(monthly: pd.DataFrame) -> str:
 
 # ── Step 4: 渲染 HTML ──────────────────────────────────────
 def render_html(agg: dict, chart_b64: str) -> str:
-    env = Environment(loader=FileSystemLoader("templates"), autoescape=False)
+    env = Environment(loader=FileSystemLoader("templates"), autoescape=select_autoescape(["html", "xml"]))
     return env.get_template("report.html").render(
         title="月度销售报告",
-        generated_at=datetime.now().strftime("%Y-%m-%d %H:%M"),
-        summary_table=agg["summary"].to_html(classes="table"),
-        monthly_table=agg["monthly"].to_html(index=False, classes="table"),
+        generated_at=datetime.now(timezone.utc).isoformat(),
+        summary_table=agg["summary"].to_html(classes="table", escape=True),
+        monthly_table=agg["monthly"].to_html(index=False, classes="table", escape=True),
         chart_b64=chart_b64,
     )
 
@@ -474,21 +488,21 @@ send_report_email(
 
 **中文字体乱码**：matplotlib 默认字体不含中文，坐标轴和标题会显示为方框（□□□）。必须在脚本顶部显式设置 `rcParams["font.family"]`，并在 CI 环境中预装对应字体包（如 `fonts-wqy-microhei`）。
 
-**`plt.close()` 缺失导致内存泄漏**：在循环中批量生成图表时，每个未关闭的 Figure 都会常驻内存。养成习惯：生成 Base64 后立即 `plt.close(fig)`，或使用 `matplotlib.use("Agg")` 切换到非交互式后端。
+**`plt.close()` 缺失导致内存泄漏**：在循环中批量生成图表时，每个未关闭的 Figure 都会常驻内存。养成习惯：生成 Base64 后立即 `plt.close(fig)`，批处理先用 `matplotlib.use("Agg")` 选非交互后端，但它不能取代 close。
 
-**Jinja2 `| safe` 与 XSS**：`| safe` 告诉 Jinja2 不转义输出，如果数据来自用户输入或外部 API，必须先对数据做清洗（如用 `bleach.clean()`），否则存在 XSS（Cross-Site Scripting）注入风险。
+**Jinja2 `| safe` 与 XSS**：`| safe` 告诉 Jinja2 不转义输出，如果数据来自用户输入或外部 API，使用 `to_html(escape=True)` 使单元格按文本转义，只信任程序生成的表格结构；其它字段保持 autoescape。若业务确需允许用户 HTML，另用白名单清理策略，否则存在 XSS（Cross-Site Scripting）注入风险。
 
 **大数据量直接传入模板**：将几十万行 DataFrame 直接 `to_html()` 会生成巨大 HTML，浏览器渲染卡死。应在聚合阶段将数据压缩到报告所需的粒度（通常几十至几百行），或使用分页方案。
 
-**cron 环境变量丢失**：cron 任务继承的 PATH 和环境变量与交互式 shell 不同，依赖虚拟环境的脚本需使用绝对路径（`/home/user/.venv/bin/python`），并在脚本头部显式设置必要的环境变量（如数据库连接串），否则 cron 环境下会报 `ModuleNotFoundError` 或连接失败。
+**cron 环境变量丢失**：cron 任务继承的 PATH 和环境变量与交互式 shell 不同，依赖虚拟环境的脚本需使用绝对路径（`/home/user/.venv/bin/python`），必要环境变量从受控配置或秘密管理注入，不在脚本中硬编码数据库连接串/口令，否则 cron 环境下会报 `ModuleNotFoundError` 或连接失败。
 
 ## 最佳实践
 
 **路径管理统一用 `pathlib.Path`**：避免字符串拼接路径，`Path` 在 Windows/macOS/Linux 均可正确处理分隔符，且 `mkdir(parents=True, exist_ok=True)` 比 `os.makedirs` 更简洁。
 
-**数据层与展示层解耦**：聚合函数只返回 Python 原生类型（dict / DataFrame），不关心输出格式；模板只做展示，不做计算。切换输出格式（HTML → Excel → Slack 消息）时只需新增一个渲染函数，核心聚合逻辑零改动。
+**数据层与展示层解耦**：聚合函数返回约定的数据结构（dict / pandas DataFrame），不关心输出格式；模板只做展示，不做计算。切换输出格式（HTML → Excel → Slack 消息）时只需新增一个渲染函数，核心聚合逻辑零改动。
 
-**为每份报告记录元数据**：在报告中嵌入生成时间、数据版本（如数据库快照时间）、脚本 Git commit hash，便于复现和排查历史报告的差异。
+**为每份报告记录元数据**：在报告中嵌入生成时间、数据版本（如数据库快照时间）、脚本 Git commit hash，便于复现和排查历史报告的差异。若要逐字节比对，固定输入快照、排序、随机种子、锁定环境/字体/时区及构建时间（如显式传入 report_as_of）；当前示例的实际生成时间是动态元数据，未承诺重复运行文件哈希相同。
 
 **图表风格统一配置**：在模块级别设置全局 `rcParams`（颜色调色板、字体大小、DPI），而非在每个函数内部重复设置，保证整份报告视觉一致。
 
@@ -556,3 +570,6 @@ display_time = datetime.now(tz=tz_cn).strftime("%Y-%m-%d %H:%M %Z")
 
 - [nbconvert documentation](https://nbconvert.readthedocs.io/en/latest/)
 - [Quarto computations with Python](https://quarto.org/docs/computations/python.html)
+
+- [Jinja2：自动转义](https://jinja.palletsprojects.com/en/stable/api/#jinja2.select_autoescape)
+- [pandas DataFrame.to_html](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_html.html)

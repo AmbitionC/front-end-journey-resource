@@ -1,5 +1,5 @@
 ![SSE 长连接与断线重连时序。浏览器 EventSource 发起 GET 请求，Accept 为 text/event-stream；服务端返回 200，Content-Type 为 text/event-stream，并加 X-Accel-Buffering: no 关闭代理缓冲。之后服务端持续推送事件，每个事件有 id、event、data 字段，以空行结束；空闲时发冒号开头的注释行做心跳，客户端忽略。网络断开后，浏览器按服务端下发的 retry 毫秒数等待，然后自动重连，请求头带上 Last-Event-ID 等于最后收到的事件 id；服务端如果保存了事件并且有权限重放，就从下一个 id 开始补发。中间的 Nginx 等代理必须关闭缓冲，否则 token 会攒一批才到达浏览器](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sse-reconnect-event-id-flow-v2.dark.png)
-*图：服务端在一条长连接上持续推送 `id/event/data` 事件，空闲时发注释行心跳；断线后浏览器按 `retry` 等待，带 `Last-Event-ID` 重连，服务端从下一条补发。*
+*图：服务端在一条长连接上持续推送 `id/event/data` 事件，空闲时发注释行心跳；断线后浏览器按 `retry` 等待，带 `Last-Event-ID` 重连，若服务端保存日志、授权且游标有效，可按应用事件序补发。*
 
 ---
 
@@ -52,8 +52,8 @@ const evtSource = new EventSource('/api/chat/stream', {
   withCredentials: true, // 跨域时携带 cookie
 });
 
-// 监听默认 message 事件
-evtSource.addEventListener('message', (e: MessageEvent) => {
+// 监听本例服务端自定义 token 事件（无 event 字段时才是 message）
+evtSource.addEventListener('token', (e: MessageEvent) => {
   const payload = JSON.parse(e.data) as { text: string };
   appendToUI(payload.text);
 });
@@ -162,11 +162,13 @@ export class EventsController {
 
     // 心跳注释行，防止代理/防火墙因空闲超时断连
     const heartbeat = setInterval(() => {
+      if (res.destroyed || res.writableEnded) return;
+      if (res.writableNeedDrain) return;  // 慢消费者时跳过本次可选心跳
       res.write(': heartbeat\n\n');
     }, 15_000);
 
     // 客户端断开时必须清理，否则 setInterval 持续泄漏
-    res.on('close', () => {
+    res.once('close', () => {
       clearInterval(heartbeat);
     });
   }
@@ -230,8 +232,17 @@ res.write(`data: ${JSON.stringify({ tool: 'web_search', output: '…搜索结果
 @Get('stream')
 async streamWithResume(@Req() req: Request, @Res() res: Response) {
   // 读取客户端上次收到的最后事件 ID
-  const lastEventId = req.headers['last-event-id'] as string | undefined;
-  const startFromId = lastEventId ? parseInt(lastEventId, 10) + 1 : 0;
+  const lastEventId = req.headers['last-event-id'];
+  // 此例仅支持非负十进制安全整数游标。实际先鉴权并确认任务归属。
+  if (lastEventId !== undefined &&
+      (typeof lastEventId !== 'string' ||
+       !/^(0|[1-9][0-9]*)$/.test(lastEventId) ||
+       !Number.isSafeInteger(Number(lastEventId)) ||
+       Number(lastEventId) >= Number.MAX_SAFE_INTEGER)) {
+    res.status(400).json({ code: 'INVALID_CURSOR' });
+    return;
+  }
+  const startFromId = lastEventId === undefined ? 0 : Number(lastEventId) + 1;
 
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
@@ -241,7 +252,13 @@ async streamWithResume(@Req() req: Request, @Res() res: Response) {
   // 从 startFromId 处开始补发历史消息（适用于通知/日志场景）
   const missedEvents = await this.eventStore.getFrom(startFromId);
   for (const event of missedEvents) {
-    res.write(`id: ${event.id}\nevent: ${event.type}\ndata: ${JSON.stringify(event.payload)}\n\n`);
+    if (res.destroyed || res.writableEnded) break;
+    // event.type 使用服务端固定枚举；生产按前文有界 drain 合同处理背压
+    if (!res.write(`id: ${event.id}\nevent: ${event.type}\ndata: ${JSON.stringify(event.payload)}\n\n`)) {
+      // 本简化示例不实现等待；结束流，交由客户端从已接收游标重连
+      res.end();
+      return;
+    }
   }
 
   // 继续推送后续事件…
@@ -296,7 +313,7 @@ Nginx也可按上游响应头 `X-Accel-Buffering: no` 控制缓冲，但 `proxy_
 - **进度状态可视化**：通过 `event: progress` 发送已确认阶段和适合用户查看的摘要，不发送私有推理
 - **工具调用实时反馈**：`event: tool_call` 和 `event: tool_result` 让用户看到 Agent 正在调用哪些工具、获得了什么结果，提升透明度
 - **长任务进度汇报**：对于需要多步骤执行的 Agent 任务（如代码生成、数据分析），SSE 可以实时汇报每个阶段的完成情况，而不是让用户盯着转圈圈等待
-- **错误提前感知**：若某个工具调用失败，可立即通过 `event: error` 推送，前端及时展示局部错误，无需等待整个任务结束
+- **错误提前感知**：若某个工具调用失败，可立即通过独立命名的 `event: stream-error` 推送（避免混淆浏览器连接 error 事件），前端及时展示局部错误，无需等待整个任务结束
 
 ---
 
@@ -336,7 +353,7 @@ Nginx也可按上游响应头 `X-Accel-Buffering: no` 控制缓冲，但 `proxy_
 - 核查代理缓冲策略；使用 `X-Accel-Buffering: no` 时确认中间层没有忽略该头
 - 按代理空闲超时与业务预算配置心跳；15~30秒只是示例，心跳不保证链路永不失效
 - 区分代理读取间隔超时、总deadline和客户端取消，并限制慢消费者队列
-- 使用 `event:` 字段区分不同数据类型（token / progress / tool_call / done / error），前端按类型分别处理，避免所有逻辑堆在 `message` 事件里
+- 使用 `event:` 字段区分不同数据类型（token / progress / tool_call / done / stream-error），前端按类型分别处理，避免所有逻辑堆在 `message` 事件里
 
 ---
 

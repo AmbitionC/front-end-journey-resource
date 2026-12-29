@@ -3,7 +3,7 @@ API 文档、运行时校验、错误语义和兼容性测试是四件事。Open
 [OpenAPI Specification 3.2.0](https://spec.openapis.org/oas/v3.2.0.html)把 OpenAPI 定义为与语言无关的 HTTP API 描述。规范正文是权威来源，工具附带的 convenience schema 不能替代规范语义。生成器、校验器和文档工具还可能只支持规范的一部分，版本必须显式固定。
 
 ![同一份 API 契约贯穿设计、运行时和测试。OpenAPI 契约基于 JSON Schema 2020-12，放在版本控制里作为单一来源。设计时做 lint 和破坏性变更检查，进 CI；运行时做请求解析和结构校验，业务规则另外判断；契约测试里 Provider 测试证明实现符合规范，Consumer 测试证明真实客户端的依赖没被破坏。运行时按顺序检查：先做请求大小、内容类型、解析这类基本限制，再认证，再做结构校验，最后做业务授权；任何一步失败都返回稳定的 Problem Details 错误结构（RFC 9457），包含 type、title、status、detail 和字段错误列表。兼容性：向响应新增可选字段通常兼容，删除、改名、收紧枚举、改变类型都会破坏](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/api-schema-validation-contract-pipeline-v2.dark.png)
-*图：Schema 是贯穿设计、运行时与测试的契约，但每一层承担不同责任。*
+*图：Schema 是贯穿设计、运行时与测试的契约，但每一层承担不同责任。图中统一 Problem Details 是示例 API 的约定，并非 RFC 要求任何错误都用该格式或必须包含列出的所有成员；契约测试的保证也以实际覆盖为限。*
 
 ## 设计时的单一来源
 
@@ -69,7 +69,7 @@ pointer 指向请求位置，code 属于受控词表；detail 可以本地化但
 
 JSON 语法无法解析通常返回 400。目标资源的该方法不支持请求的媒体类型或内容编码时，应按 [RFC 9110 §15.5.16](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.16)区分为 415；问题可能来自 Content-Type、Content-Encoding 或对内容的实际检查，不能笼统归为 400。已解析但违反 Schema 或业务约束时，400/422 的选择应写入应用契约；[422 的语义](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.21)要求服务器理解内容类型且内容语法正确，但无法处理其中的指令。
 
-认证失败 401，已认证但无权限 403；资源不存在 404；版本或 ETag 冲突 409/412。各类失败要有一致、可测试的映射，不能只凭“客户端输入有问题”使用同一个状态码。
+缺失或无效认证凭据通常返回 401，并按所用认证方案发送 WWW-Authenticate challenge；服务端拒绝已理解的请求（如无权限）可返回 403，若有隐藏资源存在性的需要也可能返回 404。资源不存在通常 404；业务状态冲突可用 409，If-Match 等前置条件失败用 412。各类失败要有一致、可测试的映射，不能只凭“客户端输入有问题”使用同一个状态码。
 
 上游不可用、限流和内部错误不能包装成 400。错误是否 retryable 由稳定 code 和 HTTP 语义共同决定；参数问题重试相同请求没有意义。
 
@@ -89,7 +89,7 @@ Schema 兼容不等于行为兼容。排序默认值、分页稳定性、错误�
 
 ## Consumer Contract Tests
 
-Provider 测试证明实现符合 OpenAPI；Consumer 测试证明真实客户端依赖没有被破坏。消费者发布它使用的请求和响应片段，Provider CI 对新实现回放。测试数据不含生产秘密，并对异步、错误和分页路径覆盖。
+Provider 测试验证被覆盖的行为符合 OpenAPI；Consumer 测试验证已声明及回放覆盖的客户端依赖没有被破坏。不能由有限样例证明所有输入及未知消费者均兼容。消费者发布它使用的请求和响应片段，Provider CI 对新实现回放。测试数据不含生产秘密，并对异步、错误和分页路径覆盖。
 
 不要让 Contract Test 只比较快照文本；它应验证状态、Schema、关键字段语义和兼容规则。生成 SDK 的测试确认 optional/nullable、union、日期和未知字段在目标语言中的实际行为。
 
