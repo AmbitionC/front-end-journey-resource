@@ -153,6 +153,7 @@
           {
             "label": "字节全栈一二面：调度器、流式恢复与浏览器网络",
             "key": "bytedance-base-53",
+            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "中国交易与广告",
@@ -933,6 +934,7 @@
           {
             "label": "字节全栈：多智能体导购、客户端与系统评测",
             "key": "bytedance-base-43",
+            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "其他",
