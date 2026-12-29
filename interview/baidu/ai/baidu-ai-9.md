@@ -1,7 +1,16 @@
-公司：百度；方向：后端；来源自述为二面，标题给出 8 月 13 日但未明确年份，部门未明示。本文选录风险控制、缓存与索引三组问题。以下实现步骤、故障时序与数据库版本均为编辑教学补充。
+公司：百度；方向：后端；来源自述为二面，标题给出 8 月 13 日但未明确年份，部门未明示。本文按14组原面试问题记录，反问另列。以下实现步骤、故障时序与数据库版本均为编辑教学补充。
+
+## 原始提问
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）自我介绍。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+围绕真实岗位、本人项目职责和已验证结果，不替作者编造。
 
 <details data-knowledge-key="agent-guardrails">
-<summary>（1）Agent 怎样把意图判断、执行控制和事后反馈连成风险闭环？</summary>
+<summary>（2）Agent 风险闭环和判断用户意图怎么做？</summary>
 </details>
 
 先把用户目标、对象、约束与授权范围变成可检查的任务信息；不确定时澄清，危险动作进入独立策略与必要的人工审批。输入检查、工具参数检查和最终输出检查分别放在对应边界，执行后记录结果与误拦、漏拦案例，再更新规则和评测。意图分类分数高不等于获得授权。
@@ -14,8 +23,36 @@
 
 延伸阅读：[输入、输出与工具 Guardrails](../../../knowledge/llm/production/agent-guardrails.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）Redis 与 MySQL 在 Agent 项目里的用途？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+MySQL 常作为事务与权威数据，Redis 用于短期状态/热点缓存及有限协调，具体键、持久化和实际用途应据项目说明。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）实习项目：知识树查询一致性与性能优化。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+确定权威树版本、节点权限与父子关系不变量；查询按路径/索引/分页，缓存用版本失效，测不同树深和更新并发下正确性、尾延迟和成本。原帖无真实方案细节。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（5）Redis 和 MySQL 本质区别？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+Redis 以内存数据结构访问为主且有持久化选项，MySQL关系模型与事务持久存储为主；一致性、查询和故障恢复合同不同，不能只说谁快。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（6）Redis 基本数据结构？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+String、List、Hash、Set、Sorted Set、Stream等，按访问模式、内存、命令复杂度选择。
+
 <details data-knowledge-key="redis-cache">
-<summary>（2）大量缓存同时过期时怎样保护数据库，双写一致性有什么边界？</summary>
+<summary>（7）Redis 大量 key 同时过期怎么办？</summary>
 </details>
 
 把过期时刻分散，并合并同一热点的并发回源，再给数据库回源设置并发、超时和降级边界。旁路缓存可先提交数据库再失效缓存，删除失败需要可恢复的重试；TTL、互斥重建或延迟双删都不能单独证明缓存与数据库强一致，关键业务动作仍在权威事务中校验。
@@ -28,8 +65,15 @@
 
 延伸阅读：[Redis 缓存策略与一致性](../../../knowledge/backend/database/redis-cache.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（8）缓存和数据库双写一致性怎么保证？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+Cache-aside 在权威事务提交后失效缓存，需可靠失效/补偿、版本校验与晚回填竞态治理；严格一致读取走权威或更强协议，TTL和双删不保证原子一致。
+
 <details data-knowledge-key="mysql-index">
-<summary>（3）聚簇索引与非聚簇索引怎样组织数据，什么时候需要回表？</summary>
+<summary>（9）聚簇索引和非聚簇索引？</summary>
 </details>
 
 以 MySQL 8.4 InnoDB 为例，聚簇索引叶子保存行，二级索引保存索引列和主键。沿二级索引找到主键后，取缺失列通常要再访问聚簇记录，这就是回表；列被覆盖可减少这类访问，但 MVCC 可见性检查仍可能需要聚簇记录，不能承诺覆盖索引必然零回表。
@@ -42,8 +86,49 @@
 
 延伸阅读：[数据库索引原理与查询优化](../../../knowledge/backend/database/mysql-index.md)。
 
-## 参考资料
+<details data-binding-status="pending_semantic_verification">
+<summary>（10）MySQL 行锁、临界锁、间隙锁？</summary>
+<p>关联知识点待核实。</p>
+</details>
 
-- [OpenAI：Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)。
-- [Redis：Cache-aside invalidation](https://redis.io/docs/latest/develop/use-cases/cache-aside/)。
-- [MySQL 8.4：Clustered and secondary indexes](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-index-types.html)。
+原帖称临界锁，是否指临键锁需澄清。InnoDB record lock锁索引记录，gap lock锁索引间隙，next-key为记录加前间隙；实际锁取决于隔离级别、语句和索引范围，不把所有行锁都当记录锁。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（11）Redis 持久化方式？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+RDB 快照与 AOF追加命令日志，支持组合；恢复点与丢失窗口由快照/fsync、复制、故障及版本决定，持久化不等于所有成功写绝不丢。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）设计秒杀系统，Redis/MySQL如何配合（限流、一致性、雪崩）？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+入口限流、请求幂等；缓存/Redis可做受控预占与热点挡流，MySQL权威订单事务用库存条件更新或唯一约束保障不超卖；处理预占超时、投递重复和未知结果，账本对账及降级保护。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）Redis 内存满怎么办？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+先看 maxmemory、eviction policy、热点大键、碎片和写增长；按可淘汰语义选择策略、容量/TTL、删除无用键或分片，noeviction下部分写失败；不能无计划清库。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（14）现在 AI coding 让AI做什么，你做什么？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+说明本人实际范围：AI辅助检索、草拟或修改，自己负责需求/边界、代码审阅、可运行验收和失败诊断。原帖未给比例。
+
+## 其他环节
+
+原帖明确无手撕，反问业务。
+
+
+
+## 延伸阅读（非原题主绑定）
+
+- [OpenAI：Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
+- [Redis：Cache-aside invalidation](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
+- [MySQL 8.4：Clustered and secondary indexes](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-index-types.html)
