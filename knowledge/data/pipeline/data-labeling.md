@@ -1,9 +1,9 @@
-![数据标注的一致性和审计流程。先写标注规范，包括定义和正反例，并做版本管理；标注员经过培训，用黄金集考核后上岗；每条样本由两人独立标注，互相看不到结果；再做一致性检查，用 Kappa 等指标衡量。一致的结果直接入库，并记录来源和规范版本；有分歧的交给裁决人，裁决后入库。分歧多说明规范不清，要回头修改规范。贯穿全程的还有：质量抽样，把黄金题混进任务持续监控准确率；预标注，模型先标、人只改错，要防止标注员被锚定；隐私审计，包括脱敏、授权和来源可追溯](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-labeling-consensus-audit-flow-v2.dark.png)
-*图：规范和黄金集先行，两人独立标注；一致的直接入库，分歧交给裁决人，分歧多时回头修改规范。*
+![数据标注的一致性和审计流程。先写标注规范，包括定义和正反例，并做版本管理；标注员经过培训，用黄金集考核后上岗；每条样本由两人独立标注，互相看不到结果；再做一致性检查，用 Kappa 等指标衡量。一致的结果也经质量门后入库，并记录来源和规范版本；有分歧的交给裁决人，裁决后入库。分歧多说明规范不清，要回头修改规范。贯穿全程的还有：质量抽样，把黄金题混进任务持续监控准确率；预标注，模型先标、人只改错，要防止标注员被锚定；隐私审计，包括脱敏、授权和来源可追溯](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/data-labeling-consensus-audit-flow-v3.dark.png)
+*图：规范和黄金集先行，两人独立标注；一致或裁决后的结果都过质量门，再入库；分歧多需调查规范、样本或标注员。*
 
 ---
 
-AI 模型的上限由训练数据的质量决定——再强大的算法，喂入低质量或标注错误的数据，输出必然失真，这就是业界那句"Garbage in, garbage out"的真正含义。理解数据采集（Data Collection）与标注（Data Annotation）的全流程，是每个 AI/Agent 工程师不可绕过的基础。
+数据是模型表现的重要约束；算法、目标、训练与推理策略也影响结果。低质量或系统错误标签会提高失真风险，这就是业界那句"Garbage in, garbage out"的真正含义。理解数据采集（Data Collection）与标注（Data Annotation）的全流程，是每个 AI/Agent 工程师不可绕过的基础。
 
 ## 为什么数据质量是第一优先级
 
@@ -24,7 +24,7 @@ AI 模型的上限由训练数据的质量决定——再强大的算法，喂�
 
 | 数据集 | 领域 | 规模 | 典型用途 |
 |--------|------|------|----------|
-| ImageNet | 图像分类 | 1400 万张 / 1000 类 | 视觉预训练、迁移学习 |
+| ImageNet | 图像分类 | 完整 ImageNet 与常用 ILSVRC 1000 类子集口径不同 | 视觉预训练、迁移学习 |
 | COCO | 目标检测 / 分割 | 33 万张、80 类 | 检测模型基准 |
 | Common Crawl | 网页文本 | PB 级 | 语言模型预训练 |
 | Wikipedia Dump | 百科文本 | 数十亿词 | 问答、摘要、知识图谱 |
@@ -89,7 +89,7 @@ TEMPLATES = {
 def generate_ner_sample(label: str) -> dict[str, Any]:
     """
     生成单条 NER 合成样本。
-    返回格式符合 spaCy / Hugging Face datasets 常见约定。
+    返回本例的字符 span 字典；导入具体 spaCy 或 HF 数据集时转换其 schema/offset 约定。
     """
     entity_text = random.choice(ENTITIES[label])
     template = random.choice(TEMPLATES[label])
@@ -110,7 +110,7 @@ for label in ENTITIES:
     for _ in range(50):  # 每类生成 50 条
         synthetic_dataset.append(generate_ner_sample(label))
 
-print(f"生成样本总数：{len(synthetic_dataset)}")
+print(f"生成样本总数：{len(synthetic_dataset)}")  # 有放回的小模板演示，包含重复；不是150个独立样本
 print("示例：", synthetic_dataset[0])
 ```
 
@@ -158,13 +158,15 @@ annotator_b = [2, 0, 1, 1, 0, 2, 1, 1, 2, 2]
 
 kappa = cohen_kappa_score(annotator_a, annotator_b)
 print(f"Cohen's Kappa: {kappa:.4f}")
-# Kappa > 0.8 表示标注质量达到发布标准
+# 一致程度较高也不等于正确；需黄金集、随机独立复核与类别分布共同验证
 
 # IoU 示例：比较两个 bounding box 的一致性
 def compute_iou(box_a: list[float], box_b: list[float]) -> float:
     """
     box 格式：[x1, y1, x2, y2]（左上角 + 右下角坐标）
     """
+    if any(len(b) != 4 or not all(np.isfinite(b)) or b[2] <= b[0] or b[3] <= b[1] for b in (box_a, box_b)):
+        raise ValueError("Boxes must be finite and have positive area")
     # 计算交集区域
     x_left   = max(box_a[0], box_b[0])
     y_top    = max(box_a[1], box_b[1])
@@ -216,7 +218,7 @@ flowchart LR
     K --> G
 ```
 
-Pre-annotation（预标注）将标注员从"从零创建"转变为"审核修正"，可将标注效率提升 2–5 倍，对 RLHF 流程尤为关键。
+Pre-annotation（预标注）将标注员从"从零创建"转变为"审核修正"，可能提高标注效率，但也可能锚定标注员、降低独立性。以同任务耗时与盲审准确率实测，不假定固定收益倍数。
 
 ## 标注工具对比
 
@@ -319,13 +321,13 @@ Agent 工程师在数据标注上有几个特殊需求，区别于传统监督�
 
 3. **过度依赖合成数据**：合成数据方便快捷，但 domain gap 真实存在。没有真实数据验证时，模型在合成数据上 95% 准确率，线上可能只有 60%。合成数据宜作为补充，混入比例需实验确定。
 
-4. **忽视长尾分布**：头部类别数据充足，尾部类别（稀有故障类型、小语种等）只有几十条样本。模型宏平均准确率（Macro F1）很低，但加权平均（Weighted F1）看起来不错，工程师误以为没问题。应始终同时看 Per-class 指标。
+4. **忽视长尾分布**：头部类别数据充足，尾部类别（稀有故障类型、小语种等）只有几十条样本。模型宏平均 F1（Macro F1）很低，但加权平均（Weighted F1）看起来不错，工程师误以为没问题。应始终同时看 Per-class 指标。
 
 5. **没有版本化管理数据集**：训练了多个模型版本，但无法追溯每个版本用了哪批数据，无法重现实验。应引入 DVC 等数据版本管理工具，像管理代码一样管理数据。
 
 ## 最佳实践
 
-1. **先 Pilot 再规模化**：正式标注前，先在 50–200 条样本上计算 inter-annotator agreement，确认 Kappa > 0.7 后再投入全量标注资源。
+1. **先 Pilot 再规模化**：正式标注前，先在 50–200 条样本上计算 inter-annotator agreement，用按任务风险校准的一致性、黄金集准确率和盲审错误率共同决定能否扩大；Kappa 阈值不是通用发布标准。
 
 2. **标注指南配合边界案例维护**：指南不只是规则列表，每条规则附上 2–3 个边界样本（应标 A 的例子 / 应标 B 的例子），定期随新发现的歧义更新。
 

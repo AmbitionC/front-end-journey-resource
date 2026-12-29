@@ -1,5 +1,5 @@
-![Authorization Code 加 PKCE 的时序。客户端先生成随机的 code_verifier，算出 code_challenge = SHA256(verifier)，再生成 state（OIDC 还有 nonce）。① 浏览器带 challenge 和 state 跳到授权端点；② 用户登录并同意；③ 授权服务器重定向回 redirect_uri，带一次性的 code 和原样的 state，客户端核对 state 防 CSRF；④ 客户端后端用 code 加 verifier 请求 token 端点，服务器重新哈希 verifier 和之前的 challenge 比对，被截走的 code 没有 verifier 就换不到 token；⑤ 返回 access token（OIDC 另有 id_token，要核对 nonce）；⑥ 带 access token 调资源服务器，资源服务器校验签发者、受众、过期和 scope。access token 存内存，refresh token 放 HttpOnly Cookie，不存 localStorage](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/oauth2-authorization-code-pkce-flow-v2.dark.png)
-*图：state 防 CSRF，verifier 证明换 token 的就是发起授权的客户端；code 被截走也换不到 token。*
+![Authorization Code 加 PKCE 的时序。客户端先生成随机的 code_verifier，算出 code_challenge = BASE64URL(SHA256(verifier))，再生成 state（OIDC 还有 nonce）。① 浏览器带 challenge 和 state 跳到授权端点；② 用户登录并同意；③ 授权服务器重定向回 redirect_uri，带一次性的 code 和原样的 state，客户端核对 state 防 CSRF；④ 客户端用 code 加 verifier 请求 token 端点，机密客户端另行认证，服务器重新哈希 verifier 和之前的 challenge 比对，正确实施 S256 时单独截获 code 不足以兑换；⑤ 返回 access token（OIDC 另有 id_token，要核对 nonce）；⑥ 带 access token 调资源服务器，资源服务器校验签发者、受众、过期和 scope。BFF：token 留受控服务端，浏览器只拿 HttpOnly Secure 会话 Cookie、另做 CSRF](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/oauth2-authorization-code-pkce-flow-v3.dark.png)
+*图：state 绑定回调，verifier 绑定这次授权与兑换；正确实施 S256 时，单独截获 code 不足以换 token。*
 
 ---
 
@@ -24,7 +24,7 @@ OAuth 2.0 是行业标准的授权框架（RFC 6749），解决的核心问题�
 | Authorization Code | Web 应用、有后端的 SPA | 是 | 高 | 推荐，配合 PKCE 更安全 |
 | Implicit | 已废弃（旧版 SPA） | 是 | 低 | RFC 9700 不再推荐 |
 | Client Credentials | M2M、Agent 后台服务 | 否 | 高（需保护 secret） | Agent 无用户上下文时使用 |
-| Resource Owner Password | 高度信任的自有应用 | 是 | 低（密码直接暴露给 Client） | 尽量避免使用 |
+| Resource Owner Password | 历史兼容方案 | 是 | 高风险（密码直接暴露给 Client） | RFC 9700 明确不得使用 |
 
 ## Authorization Code Flow 详解
 
@@ -40,9 +40,9 @@ sequenceDiagram
     User->>Client: 点击"授权 Agent 访问 GitHub"
     Client->>AuthServer: 重定向到授权页<br/>（client_id, redirect_uri, scope, state, code_challenge）
     User->>AuthServer: 同意授权
-    AuthServer->>Client: 重定向回 redirect_uri，携带 code
-    Client->>AuthServer: POST /token<br/>（code + client_secret 或 code_verifier）
-    AuthServer-->>Client: 返回 access_token + refresh_token + expires_in
+    AuthServer->>Client: 重定向回 redirect_uri，携带 code + state（校验）
+    Client->>AuthServer: POST /token<br/>（code + verifier，机密客户端另认证）
+    AuthServer-->>Client: 返回 access_token（refresh_token 可选）及 expires_in
     Client->>ResourceServer: 请求数据（Authorization: Bearer access_token）
     ResourceServer-->>Client: 返回用户数据
 ```
@@ -51,12 +51,12 @@ sequenceDiagram
 
 - `state`：每次请求生成的随机字符串，回调时严格比对，防 CSRF 攻击
 - `scope`：请求的权限范围，遵循最小权限原则
-- `code`：一次性授权码，有效期通常 10 分钟，只能使用一次
-- `redirect_uri`：必须与注册时一致，防止授权码被劫持到恶意地址
+- `code`：一次性授权码，有效期应短（RFC 6749 建议最长 10 分钟），且只能使用一次
+- `redirect_uri`：按注册 URI 精确匹配（原生应用 loopback 端口有规范例外），防止授权码送到非预期地址
 
 ## PKCE 扩展
 
-PKCE（Proof Key for Code Exchange，RFC 7636）解决的问题：SPA 和移动 App 无法安全存储 `client_secret`，攻击者若拦截到授权码，可直接用它换 token。PKCE 通过引入 `code_verifier`/`code_challenge` 配对，使授权码即使被截获也无法使用。（参见 [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700.html)）
+PKCE（Proof Key for Code Exchange，RFC 7636）绑定此次授权请求和兑换请求。公共客户端不能把分发给用户的 client secret 当秘密；机密客户端仍应独立认证自身，PKCE 是另一项保护。PKCE 通过引入 `code_verifier`/`code_challenge` 配对，在正确实施 S256 和服务端验证的条件下，单独截获授权码不足以兑换。（参见 [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700.html)）
 
 **流程：**
 1. 客户端生成随机 `code_verifier`
@@ -94,7 +94,9 @@ function buildAuthorizationURL(params: {
 }
 ```
 
-## TypeScript 实现：完整授权码 + Token 管理
+## TypeScript 实现：授权码 + PKCE 的请求骨架
+
+这是 Google 机密 Web 客户端的请求构造与兑换片段，不是完整登录实现。发起时在服务端登录事务与浏览器会话绑定随机 state、nonce、verifier、预期 issuer/redirect_uri 和短有效期；回调按一次性事务原子消费且核 state/issuer 后兑换，随后使用 OIDC 库验证 id_token（issuer、aud、受信算法/签名、有效期、nonce 等），失败关闭。凭据留在服务端，浏览器只得到会话标识；客户端不能自行提供 verifier、端点或身份。
 
 ```ts
 import crypto from 'crypto';
@@ -104,17 +106,21 @@ interface TokenResponse {
   refresh_token?: string;
   expires_in: number;
   token_type: string;
+  id_token?: string;
 }
 
 // 1. 构建授权 URL
-function buildAuthURL(clientId: string, redirectUri: string, state: string): string {
+function buildAuthURL(clientId: string, redirectUri: string, state: string, challenge: string, nonce: string): string {
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.searchParams.set('client_id', clientId);
   url.searchParams.set('redirect_uri', redirectUri);
   url.searchParams.set('response_type', 'code');
   url.searchParams.set('scope', 'openid email profile');
   url.searchParams.set('state', state);
-  url.searchParams.set('access_type', 'offline'); // Google 特有：获取 refresh_token
+  url.searchParams.set('code_challenge', challenge);
+  url.searchParams.set('code_challenge_method', 'S256');
+  url.searchParams.set('nonce', nonce);
+  url.searchParams.set('access_type', 'offline'); // Google 特有：请求离线访问，不保证每次返回 refresh_token
   return url.toString();
 }
 
@@ -123,7 +129,8 @@ async function exchangeCodeForToken(
   code: string,
   clientId: string,
   clientSecret: string,
-  redirectUri: string
+  redirectUri: string,
+  verifier: string
 ): Promise<TokenResponse> {
   const response = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -134,6 +141,7 @@ async function exchangeCodeForToken(
       client_id: clientId,
       client_secret: clientSecret,
       redirect_uri: redirectUri,
+      code_verifier: verifier,
     }),
   });
   if (!response.ok) {
@@ -174,52 +182,46 @@ async function refreshAccessToken(
 - **企业内部 API 集成**：Agent 调用企业 ERP/CRM，以服务账号身份访问
 
 ```ts
-interface M2MTokenManager {
-  token: string | null;
-  expiresAt: number;
-}
+// 服务端配置经审核：同一发行者、客户端注册与保护资源，不能接受任意用户 URL。
+type ClientConfig = {
+  issuer: string; tokenEndpoint: string; clientId: string;
+  clientSecret: string; scope: string; audience: string; resourceUrl: string;
+};
+const tokenCache = new Map<string, { token: string; expiresAt: number }>();
 
-const tokenCache: M2MTokenManager = { token: null, expiresAt: 0 };
-
-async function getM2MToken(
-  tokenEndpoint: string,
-  clientId: string,
-  clientSecret: string,
-  scope: string
-): Promise<string> {
-  // 提前 60 秒刷新，避免边界情况下 token 过期
-  if (tokenCache.token && Date.now() < tokenCache.expiresAt - 60_000) {
-    return tokenCache.token;
-  }
-
-  const response = await fetch(tokenEndpoint, {
+async function getM2MToken(config: ClientConfig): Promise<string> {
+  const key = JSON.stringify([config.issuer, config.tokenEndpoint, config.clientId,
+    config.scope, config.audience, config.resourceUrl]);
+  const cached = tokenCache.get(key);
+  if (cached && Date.now() < cached.expiresAt - 60_000) return cached.token;
+  const response = await fetch(config.tokenEndpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'client_credentials',
-      client_id: clientId,
-      client_secret: clientSecret,
-      scope,
-    }),
+    body: new URLSearchParams({grant_type: 'client_credentials',
+      client_id: config.clientId, client_secret: config.clientSecret, scope: config.scope}),
+    // 资源受众参数由供应商合同或受信 client 注册固定。
+    redirect: 'error',
   });
-
-  const { access_token, expires_in }: TokenResponse = await response.json();
-  tokenCache.token = access_token;
-  tokenCache.expiresAt = Date.now() + expires_in * 1000;
-  return access_token;
+  if (!response.ok) throw new Error('Token request failed');
+  const json = await response.json();
+  if (typeof json.access_token !== 'string' || !json.access_token ||
+      typeof json.token_type !== 'string' || json.token_type.toLowerCase() !== 'bearer' ||
+      !Number.isFinite(json.expires_in) || json.expires_in <= 0) {
+    throw new Error('Invalid token response');
+  }
+  tokenCache.set(key, { token: json.access_token,
+    expiresAt: Date.now() + json.expires_in * 1000 });
+  return json.access_token;
 }
 
-// Agent 工具调用封装
-async function callGitHubAPIAsAgent(endpoint: string): Promise<unknown> {
-  const token = await getM2MToken(
-    'https://auth.example.com/oauth/token',
-    process.env.CLIENT_ID!,
-    process.env.CLIENT_SECRET!,
-    'repos:read'
-  );
-  const response = await fetch(`https://api.github.com${endpoint}`, {
-    headers: { Authorization: `Bearer ${token}` },
+// 发行者和资源地址绑定于受信服务配置；不把任意 issuer token 发到 GitHub。
+async function callApprovedResource(config: ClientConfig): Promise<unknown> {
+  const token = await getM2MToken(config);
+  const response = await fetch(config.resourceUrl, {
+    headers: { Authorization: 'Bearer ' + token },
+    redirect: 'error',
   });
+  if (!response.ok) throw new Error('Resource request failed');
   return response.json();
 }
 ```
@@ -232,39 +234,39 @@ OAuth2 只解决**授权**问题（你有没有权限），不包含**认证**�
 |---|---|---|
 | 解决问题 | 授权（Authorization） | 认证（Authentication）|
 | 核心产物 | access_token | id_token（JWT）+ access_token |
-| 用户信息获取 | 需额外调用 `/userinfo` | 直接解码 id_token |
+| 用户信息获取 | 协议不规定身份端点，依提供商合同 | 验证 id_token 后获得 issuer+sub，可按需调用 UserInfo |
 | 触发方式 | 任意 scope | scope 包含 `openid` |
 
-OIDC 中的 `id_token` 是标准 JWT，包含 `sub`（用户唯一 ID）、`email`、`name`、`iat`、`exp` 等标准 claims，前端/后端可直接解码验证，无需额外网络请求获取用户身份。
+OIDC 的 id_token 是 JWT。sub 在发行者范围内标识主体；email/name 不一定返回，不应当作稳定唯一键。必须按照受信配置验证 issuer、audience、有效期、签名及算法、nonce（若请求中发送）等，而不是解码即信任。
 
 ```
 # 触发 OIDC：scope 加 openid
 scope=openid profile email
 ```
 
-对于 Agent 服务，OIDC 意味着在完成 OAuth2 授权后，同时获得用户身份信息，可用于：将用户 GitHub 账号与 Agent 平台账号绑定、记录 Agent 操作的用户归属、多租户场景下的数据隔离。
+对于 Agent 服务，OIDC 意味着在完成 OAuth2 授权后，同时获得用户身份信息，可用于：将已按提供商合同验证身份的账号与 Agent 平台账号绑定、记录 Agent 操作的用户归属、多租户场景下的数据隔离。
 
 ## 常见误区
 
 **误区 1：OAuth2 = 登录认证**
-OAuth2 本质是授权协议，不是认证协议。"使用 GitHub 登录"背后是 OIDC（OAuth2 + 身份层），而非纯 OAuth2。混淆两者会导致错误地用 `access_token` 验证用户身份——攻击者可以把 A 应用的 `access_token` 拿到 B 应用冒充用户。
+OAuth2 本质是授权协议，不是认证协议。普通 GitHub OAuth App 登录通常使用 OAuth token 调其用户身份接口，不直接称为 OIDC；支持 OIDC 的提供商应验证 ID Token。混淆两者会导致错误地用 `access_token` 验证用户身份——攻击者可以把 A 应用的 `access_token` 拿到 B 应用冒充用户。
 
 **误区 2：access_token 存在 localStorage**
-localStorage 无法阻止 XSS 攻击读取，`access_token` 和 `refresh_token` 应存于 `HttpOnly Secure Cookie`，或仅保存在内存中（页面刷新后重新走授权流程）。
+localStorage 无法阻止 XSS 攻击读取，BFF 优先在受控服务端持有 access/refresh token，浏览器只保有 HttpOnly、Secure、适当 SameSite 的不透明会话 Cookie，并另做 CSRF 防护。公共客户端按平台合同管理 token；内存也不能隔绝仍在运行的 XSS。
 
 **误区 3：忽略 state 参数校验**
-`state` 不是可选的装饰品，是防 CSRF 的核心机制。回调时必须严格比对，且 state 应为不可预测的随机值，不能使用固定字符串。
+采用 state 防 CSRF 的实现必须维护不可预测、短时、与发起会话绑定的一次性值并核对回调。RFC 9700 也讨论确认 PKCE 支持等条件下的绑定措施，不能默认为任意实现可省略 CSRF 防护。
 
 **误区 4：Public Client 不用 PKCE**
-SPA 和移动 App 的代码可被逆向，`client_secret` 无法保密，必须使用 PKCE 替代。仍在 2024 年后使用无 PKCE 的 Implicit Flow 是严重的安全问题。
+SPA 和移动 App 的代码可被逆向，`client_secret` 无法保密，公共客户端应采用授权码 + PKCE；机密客户端也应采用 PKCE 并独立认证自身。仍在 2024 年后使用无 PKCE 的 Implicit Flow 是严重的安全问题。
 
 ## 最佳实践
 
-- **Token 存储**：`access_token` 存内存，`refresh_token` 存 HttpOnly Secure Cookie，永远不存 localStorage
+- **Token 存储**：BFF 服务端保管 token，客户端只用会话 Cookie 与 CSRF 防护；不把长期凭据放 localStorage
 - **最小 scope**：只申请业务必需的权限，scope 越小，泄露影响面越小
-- **Token 轮换**：每次使用 `refresh_token` 换取新 token 时，同时颁发新的 `refresh_token`（Refresh Token Rotation），旧 token 立即失效
+- **Token 轮换**：刷新按提供商合同；若返回新 refresh_token，应安全原子替换，旧值按轮换合同失效。公共客户端按 RFC 9700 采用轮换或 sender-constrained refresh token
 - **M2M Token 缓存**：Client Credentials 换来的 token 应缓存至接近过期，避免每次请求都重新获取造成性能损耗
-- **redirect_uri 精确匹配**：注册时填写精确 URI，不使用通配符，防止 open redirect 攻击
+- **redirect_uri 精确匹配**：注册时填写精确 URI，不使用通配符（规范允许原生应用 loopback 端口例外），防止 open redirect 攻击
 
 ## 面试要点
 
@@ -275,10 +277,10 @@ SPA 和移动 App 的代码可被逆向，`client_secret` 无法保密，必须�
 OAuth2 是授权框架（你有没有权限访问某资源），OIDC 是认证协议（你是谁）。OIDC 在 OAuth2 基础上增加 `id_token` 和标准的用户信息端点，scope 中加 `openid` 即触发 OIDC。
 
 **Q：PKCE 解决什么问题？**
-防止授权码拦截攻击（Authorization Code Interception Attack）。即使攻击者截获 `code`，没有对应的 `code_verifier` 也无法换取 token，因为 `code_verifier` 只存在于发起授权的客户端。
+防止授权码拦截攻击（Authorization Code Interception Attack）。正确实施 S256、授权服务器校验 verifier 时，攻击者单独截获 `code` 而未获得对应的 `code_verifier`，不足以兑换 token。
 
 **Q：Agent 服务应该用哪种 OAuth2 流程？**
-- 代表用户操作（如帮用户提 PR）：Authorization Code + PKCE，提前获取并持久化 `refresh_token`，Agent 运行时自动刷新
+- 代表用户操作（如帮用户提 PR）：Authorization Code + PKCE，仅在获准且实际签发时安全保存 refresh_token，按有效期、撤权及提供商合同刷新
 - Agent 自身调用 API（无用户上下文）：Client Credentials Flow，token 缓存复用
 
 **Q：refresh_token 如何安全存储？**
@@ -317,7 +319,7 @@ PKCE 主要解决什么问题？
 - C. 因为浏览器只允许跳转到注册过的地址
 - D. 为了统计每个回调地址的访问量
 
-**答案：A。** 授权码一次性、有效期短（通常 10 分钟），但被送到恶意地址就会被立即兑换。
+**答案：A。** 授权码一次性、有效期短；错误 redirect_uri 会扩大泄露风险，即使 PKCE 仍应严格验证。
 
 ## 出现于（热度来源）
 
@@ -329,3 +331,6 @@ PKCE 主要解决什么问题？
 
 - [RFC 6749: The OAuth 2.0 Authorization Framework](https://www.rfc-editor.org/rfc/rfc6749.html)
 - [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700.html)
+
+- [RFC 7636：PKCE](https://www.rfc-editor.org/rfc/rfc7636.html)
+- [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
