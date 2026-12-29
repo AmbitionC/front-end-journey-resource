@@ -7,7 +7,7 @@ WebSocket 提供双向消息通信，适用于聊天、协作与持续交互。�
 
 ## 握手升级（HTTP Upgrade）过程
 
-WebSocket 连接的建立需借助 HTTP/1.1 的协议升级机制。客户端发送一个特殊的 `GET` 请求，携带升级所需的协议头；服务端验证通过后返回 `101 Switching Protocols`，此后该 TCP 连接脱离 HTTP 协议，进入 WebSocket 帧传输模式。（参见 [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455.html)）
+本文介绍的 HTTP/1.1 WebSocket 连接通过协议升级建立；HTTP/2 扩展 CONNECT 机制不同。客户端发送一个特殊的 `GET` 请求，携带升级所需的协议头；服务端验证通过后返回 `101 Switching Protocols`，此后该 TCP 连接脱离 HTTP 协议，进入 WebSocket 帧传输模式。（参见 [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455.html)）
 
 ```mermaid
 sequenceDiagram
@@ -40,7 +40,7 @@ sequenceDiagram
 
 ## 帧结构（Frame）
 
-WebSocket 数据以"帧"为单位传输，每帧包含一个固定格式的二进制头部：
+WebSocket 数据以"帧"为单位传输；每帧有基础头部，以及按长度和掩码字段决定的可选扩展：
 
 ```
  0                   1                   2                   3
@@ -52,6 +52,8 @@ WebSocket 数据以"帧"为单位传输，每帧包含一个固定格式的二�
 | |1|2|3|       |K|             |                               |
 +-+-+-+-+-------+-+-------------+-------------------------------+
 ```
+
+以下为主要字段；客户端掩码帧另有四字节 masking key，用于按协议掩码。Ping/Pong/Close 控制帧必须 FIN=1、有效载荷最多125字节，不能分片。
 
 核心字段说明：
 
@@ -249,14 +251,14 @@ wss.on('close', () => clearInterval(heartbeatTimer));
 
 先以HTTP/1.1握手为例。认证应在升级前完成；浏览器场景还需校验Origin并在每条业务消息上做对象授权。以下两种传递方式只展示接口风险，不是生产推荐：
 
-**方式一：Query Parameter（简单，但 Token 会出现在 URL 日志）**
+**反例一：Query Parameter（可能把 Token 暴露给 URL 日志）**
 
 ```typescript
 // 客户端
 const token = localStorage.getItem('access_token');
 const ws = new WebSocket(`wss://api.example.com/ws?token=${token}`);
 
-// 服务端（握手阶段）
+// 反例：connection 已在升级之后，不能当成握手前认证
 wss.on('connection', (ws, req) => {
   const { query } = parse(req.url ?? '', true);
   const userId = verifyJwt(query.token as string);
@@ -264,7 +266,7 @@ wss.on('connection', (ws, req) => {
 });
 ```
 
-**方式二：Sec-WebSocket-Protocol 子协议头（Token 不进入 URL）**
+**反例二：把 Token 当 Sec-WebSocket-Protocol 子协议名（仍有回显、日志风险）**
 
 ```typescript
 // 客户端：将 token 作为子协议名传递（RFC 6455 允许自定义子协议）
@@ -294,7 +296,7 @@ server.on('upgrade', (req, socket, head) => {
 });
 ```
 
-Query凭据可能进入URL日志、历史和监控；子协议值也可能被回显或记录，不因离开URL就天然安全。可按威胁模型选择受作用域限制的Cookie加Origin/CSRF策略，或通过已认证HTTPS接口签发短时、单次且绑定用途的连接票据。长效bearer不应默认置于localStorage或子协议。上例尚未实现Origin、票据重放防护、claims/当前授权完整校验与子协议白名单，不能直接上线。
+Query凭据可能进入URL日志、历史和监控；子协议值也可能被回显或记录，不因离开URL就天然安全。可按威胁模型选择受作用域限制的Cookie加Origin/CSRF策略，或通过已认证HTTPS接口签发短时、单次且绑定用途的连接票据。长效bearer不应默认置于localStorage或子协议。上例尚未实现Origin、票据重放防护、claims/当前授权完整校验与子协议白名单，不能直接上线。生产路径应采用 noServer 的 upgrade 钩子：先校验目标路径、可信浏览器 Origin 和请求格式，再在受控服务里原子消费短期单次票据或验证会话；失败直接 HTTP 拒绝、不调用 handleUpgrade；成功时把经过验证的 principal 绑定到连接，后续逐条消息重新检查对象授权与版本，身份过期关闭。真实票据不得出日志，子协议只协商业务约定名称。
 
 ## 水平扩展：多实例 Pub/Sub（Redis Adapter）
 
@@ -466,13 +468,13 @@ const wss = new WebSocketServer({ port: 8080, maxPayload: 1024 * 1024 }); // 1MB
 
 ## 面试常问
 
-- **WebSocket 握手过程中 `Sec-WebSocket-Key` 的作用是什么？** 防止缓存代理将 WebSocket 握手请求误作缓存的 HTTP 响应返回，并非用于安全加密；真正的安全靠 TLS（wss://）。
+- **WebSocket 握手过程中 `Sec-WebSocket-Key` 的作用是什么？** 客户端随机 nonce 参与 Accept 的计算，帮助确认响应端理解本次 WebSocket 握手、避免普通 HTTP 响应被误认成成功升级；不构成身份认证、授权或加密。TLS（wss://）提供传输保护，身份与授权另行验证。
 
 - **为什么客户端发送的帧必须 Mask，而服务端不需要？** RFC 6455用客户端随机掩码减少恶意脚本构造代理可误解字节流的风险；掩码不提供机密性或身份认证。不能解释为“服务端到客户端不经过代理”，该方向同样可能有代理，协议只是不要求其做客户端式掩码。
 
 - **WebSocket 和 HTTP/2 Server Push 有什么区别？** HTTP/2 Server Push 是服务端在响应主请求时预先推送关联资源（CSS、JS），浏览器已逐渐废弃该特性；WebSocket 是持久的全双工通道，两者应用场景完全不同。
 
-- **如何防止 WebSocket 跨站攻击（CSWSH）？** 握手阶段校验 `Origin` 头，只允许可信域名建立连接；配合 Token 认证，避免纯 Cookie 认证（Cookie 会自动随 WS 握手请求发送）。
+- **如何防止 WebSocket 跨站攻击（CSWSH）？** 握手阶段校验 `Origin` 头，只允许可信域名建立连接；配合可信的会话或短期票据认证；Cookie 会按规则随 WS 握手发送，因此必须有严格 Origin 等跨站请求防护。Origin 本身不证明客户端身份。
 
 - **Socket.IO 的房间（Room）原理是什么？** 默认Adapter维护本地rooms与sids映射。Redis Adapter通过Pub/Sub向其他节点转发匹配房间的广播，各节点再选自己的本地连接；它不把整个房间Map自动同步成Redis里的共享状态，房间名也不是授权。
 
@@ -482,7 +484,7 @@ const wss = new WebSocketServer({ port: 8080, maxPayload: 1024 * 1024 }); // 1MB
 
 ### 高频考点题 1：怎么建立连接
 
-WebSocket 连接是怎样建立的？
+在 RFC 6455 的 HTTP/1.1 场景中，WebSocket 连接是怎样建立的？
 
 - A. 直接建立一个新的 TCP 协议，与 HTTP 无关
 - B. 通过 HTTP/1.1 Upgrade 握手升级
