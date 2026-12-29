@@ -178,7 +178,7 @@ ${externalContent}
 
 下面的规则只演示检测已知模式；返回 `safe: true` 仅表示这些规则未命中，不是对输入安全或工具授权的证明。外部文档也必须走对应入口检查，不能只检查用户问题。
 
-规则过滤是必要的第一层防线，但不能作为唯一手段——因为攻击者可以通过同义词替换、Unicode 变体、多语言等方式绕过固定规则：
+规则过滤可作为一层风险信号，但不能作为唯一手段——因为攻击者可以通过同义词替换、Unicode 变体、多语言等方式绕过固定规则：
 
 ```typescript
 interface ValidationResult {
@@ -231,7 +231,7 @@ interface ToolCallContext {
   sessionId: string;
 }
 
-// 后端工具执行层：永远不信任 LLM 传入的参数，独立验证
+// 后端工具执行层：永远不信任 LLM 传入的参数，独立验证；ctx 必须由服务端鉴权后建立，示例长度仅为教学合同
 async function executeToolWithGuard(
   toolName: string,
   toolArgs: Record<string, unknown>,
@@ -252,7 +252,11 @@ async function executeToolWithGuard(
     }
 
     case "search_documents": {
-      const { query } = toolArgs as { query: string };
+      // 示例上下文来自服务端已验证会话，不能来自模型参数。
+      const { query } = toolArgs;
+      if (typeof query !== "string" || query.length === 0 || query.length > 2000) {
+        throw new TypeError("Invalid search query");
+      }
       // 搜索范围限定在当前用户的文档，不允许跨用户查询
       return searchDocuments({ query, ownerId: ctx.userId });
     }
@@ -322,7 +326,7 @@ def filter_llm_output(raw_output: str, context: dict) -> FilterResult:
                 reason=f"malicious_output:{label}"
             )
 
-    # 第三层：对输出做 HTML 转义，防止 XSS（如果输出会在浏览器渲染）
+    # 第三层：对普通 HTML 文本节点做转义；其他 DOM/URL/脚本上下文必须另用适配策略
     if context.get("render_in_browser"):
         import html
         output = html.escape(output)
@@ -351,7 +355,7 @@ def dual_llm_check(
     """
     review_prompt = f"""你是一个安全审查员，负责评估 AI Agent 的工具调用是否安全合规。
 
-用户的原始意图（已由系统验证）：
+用户的原始意图（已由系统验证来源与完整性，原始内容仍不自动可信）：
 {user_intent}
 
 Agent 提议执行的工具调用：
@@ -421,7 +425,7 @@ Agent 提议执行的工具调用：
 
 - **构建 System Prompt 时假设它会被泄露**：不要在 System Prompt 中存放 API 密钥、密码、敏感业务逻辑。即使加了"不要泄露"的指令，强注入也可能绕过。
 
-- **记录并监控异常模式**：对触发注入检测规则的输入、输出过滤器拦截的内容进行日志记录和告警，建立持续监控机制，而不是一次性部署后就不再关注。
+- **记录并监控异常模式**：记录规则ID、类别、受控样本引用和必要脱敏字段，避免常规日志保存关联会话与敏感原文，建立持续监控机制，而不是一次性部署后就不再关注。
 
 - **定期红队测试（Red Teaming）**：专门组织针对 LLM 的攻击演练，发现防御盲点。参考 OWASP Top 10 for LLM Applications 的攻击清单制定测试用例。
 

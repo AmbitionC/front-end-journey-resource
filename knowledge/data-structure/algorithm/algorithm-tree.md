@@ -107,19 +107,19 @@ function insertIntoBST(root, val) {
 
 #### 4. 检查平衡二叉树
 **问题**：检查一棵二叉树是否是平衡二叉树。  
-**解法**：递归计算树的高度，并确保任意两个子树高度差不超过1。
+**解法**：后序遍历，一次返回子树高度；若发现不平衡返回哨兵 −1，避免再重复计算同一子树。每个节点至多处理一次，时间 O(n)、递归栈 O(h)。
 
 ```javascript
 function isBalanced(root) {
-  if (!root) return true;
-  const leftHeight = height(root.left);
-  const rightHeight = height(root.right);
-  return Math.abs(leftHeight - rightHeight) <= 1 && isBalanced(root.left) && isBalanced(root.right);
-}
-
-function height(node) {
-  if (!node) return 0;
-  return 1 + Math.max(height(node.left), height(node.right));
+  function height(node) {
+    if (!node) return 0;
+    const left = height(node.left);
+    if (left < 0) return -1;
+    const right = height(node.right);
+    if (right < 0 || Math.abs(left - right) > 1) return -1;
+    return Math.max(left, right) + 1;
+  }
+  return height(root) >= 0;
 }
 ```
 
@@ -161,8 +161,9 @@ function zigzagLevelOrder(root) {
 ```javascript
 function treeHeight(root) {
   if (!root) return 0;
-  if (!root.children?.length) return 1;
-  return 1 + Math.max(...root.children.map(treeHeight));
+  let best = 0;
+  for (const child of root.children ?? []) best = Math.max(best, treeHeight(child));
+  return best + 1; // 不用展开大量参数；深链仍受递归栈限制
 }
 ```
 
@@ -184,7 +185,7 @@ function mirrorTree(root) {
 
 #### 8. 树的直径
 **问题**：给定一棵二叉树，返回其直径长度。  
-**解法**：直径为任意两个节点间最长路径的长度。
+**解法**：直径为任意两个节点间最长简单路径的边数；单节点返回 0。
 
 ```javascript
 function diameterOfBinaryTree(root) {
@@ -432,7 +433,7 @@ function maximumIndependentSetSize(n, edges) {
 - C. 每个节点只算一次高度
 - D. 可以不用递归
 
-**答案：C。** 自顶向下对每个节点重复计算高度，最坏 O(n²)；子树不平衡时可以返回 -1 提前结束。
+**答案：C。** 朴素重复高度计算可能使复杂度高于线性，O(n²) 是一般上界；子树不平衡时可以返回 -1 提前结束。
 
 ## 出现于（热度来源）
 
