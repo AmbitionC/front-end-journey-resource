@@ -1,7 +1,44 @@
-公司：小红书；方向：AI全栈开发暑期实习；轮次：二面。面试日期和部门未披露。本文只展开MCP更新操作与JSON输出两题；原记录没有实际接口或Schema，以下合同、例子和答案均为编辑教学补充。
+公司：小红书；方向：AI全栈开发暑期实习；轮次：二面。面试日期和部门未披露。按12组编号题和括号匹配记录；原记录没有实际接口或Schema，以下合同、例子和答案均为编辑教学补充。
+
+## 原始提问
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）讲一下常用大语言模型。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+基于真实使用版本和任务比较模型架构/上下文/工具/多模态/价格等能力，版本随时间变化；不代填历史模型。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）NL2SQL项目pipeline怎样布？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+自然语言意图、权限过滤的schema/术语候选检索，澄清歧义、生成SQL候选，解析/只读校验/限制预算和行数、受控执行，回传可验证结果；不直接执行任意写SQL。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）向量检索具体策略？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+匹配Embedding/度量、候选和ANN参数，词法混合补专业术语，重排、权限过滤和真实评估；原项目实测未知。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）术语匹配多个字段怎么做，有实体映射吗？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+带业务实体/字段字典、同义词和schema关系的候选映射，结合上下文/关系/权限排序并保来源；低置信或冲突澄清，不靠语义分自动确定字段。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（5）Skill与MCP区别？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+Skill可复用场景步骤/资料，MCP规范工具/资源服务的发现和调用，可组合；运行授权由宿主。
 
 <details data-knowledge-key="agent-permission-model">
-<summary>（1）开发 MCP update 方法时，怎样确保安全？</summary>
+<summary>（6）开发MCP update方法怎样确保安全？</summary>
 </details>
 
 把更新操作建成服务端受控动作：验证身份、资源归属、允许修改的字段和当前版本，再校验输入与业务不变量。敏感修改按风险取得具体参数授权，执行后读取实际结果；模型能发现工具或给出合法JSON，都不代表有权修改资源。
@@ -14,8 +51,29 @@ MCP的[2026-07-28 Tools规范](https://modelcontextprotocol.io/specification/202
 
 延伸阅读：[最小权限、授权与工具调用确认](../../../knowledge/llm/production/agent-permission-model.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（7）秒杀超卖如何解决？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+入口预扣可挡流，权威数据库原子条件库存更新及唯一约束、事务保证不超卖与防重；异步中未知状态对账，幂等补偿，不能只靠Redis脚本和MQ。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（8）Prompt平时怎么写，有哪些细节？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+目标与作用域、事实来源、输入输出契约、例子、失败路径和验证，分稳定与动态上下文；测试真实正反例不只改措辞。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）Prompt里的workflow和约束不遵守怎么办？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+关键步骤/权限由宿主状态机和校验器作为硬前置，结构化输出验证、失败有界回退或澄清，不能只加强Prompt无限重试。
+
 <details data-knowledge-key="prompt-structured-output">
-<summary>（2）要求下游 LLM 输出 JSON，Prompt 应怎样写，应用又怎样验收？</summary>
+<summary>（10）强制下游LLM输出JSON，Prompt怎样写？</summary>
 </details>
 
 Prompt应给出明确对象结构、字段含义、缺失值规则和正反例，并要求不附带解释；应用仍要先严格解析JSON，再校验Schema和业务事实。Prompt表达期望，校验决定是否接收，不能把一句“只输出JSON”当成可靠性保证。
@@ -40,7 +98,30 @@ Prompt应给出明确对象结构、字段含义、缺失值规则和正反例�
 
 延伸阅读：[结构化输出与 JSON Schema](../../../knowledge/llm/prompt/prompt-structured-output.md)。
 
-## 参考资料
+<details data-binding-status="pending_semantic_verification">
+<summary>（11）Redis TTL和懒刷新区别？</summary>
+<p>关联知识点待核实。</p>
+</details>
 
-- [mcp-tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)。
-- [json-schema](https://json-schema.org/understanding-json-schema/reference/object)。
+TTL是键到期约束，Redis惰性删除（访问时检查）与主动过期负责回收；应用懒刷新常指读miss时回源或按允许陈旧窗口更新，语义需先澄清。TTL本身不自动更新业务数据。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（12）特别多if嵌套怎么解决？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+先梳理互斥条件和边界，可用guard clauses、表驱动、策略/责任链或状态机；不是一概套模式，测试所有关键分支与错误/顺序以防改变语义。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（13）算法｜括号匹配。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+栈保存左括号，遇右括号检查栈顶是否对应并弹出，空栈或不匹配立即失败，遍历后栈空才合法；O(n)时间/空间，忽略非括号按题面。
+
+
+
+## 延伸阅读（非原题主绑定）
+
+- [mcp-tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- [json-schema](https://json-schema.org/understanding-json-schema/reference/object)

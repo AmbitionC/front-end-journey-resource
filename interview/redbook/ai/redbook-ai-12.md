@@ -1,7 +1,37 @@
-公司：小红书；方向：AI全栈开发实习；轮次：二面。面试日期和部门未披露，不能由其他同岗记录补成暑期招聘。本文选录工具服务选择与AI开发形态两题；答案和案例均为编辑教学补充。
+公司：小红书；方向：AI全栈开发实习；轮次：二面。面试日期和部门未披露，不能由其他同岗记录补成暑期招聘。按原帖9组记录；答案和案例均为编辑教学补充。
+
+## 原始提问
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）目前使用最多的AI编码工具。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+只说明本人实际工具与用途，原帖无答案。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）平时怎样用AI工具进行开发？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+用真实任务展示需求、代码与约束、工具动作、审查和实际测试，不能把聊天建议当执行。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）有没有使用Claude Code？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+如实说明本人版本、环境、用例及验证，没有不包装。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）有没有做AI相关功能？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+据本人真实功能、职责、输入输出、失败及测试回答。
 
 <details data-knowledge-key="mcp-protocol">
-<summary>（1）Skill、Tool 和 MCP 有何区别，自建供 AI 调用的服务时怎样选择？</summary>
+<summary>（5）Skill、Tools与MCP区别？</summary>
 </details>
 
 Tool是可执行动作及输入输出合同，MCP是宿主与服务发现、调用能力的协议，Skill是某类任务的可复用做法。它们可以组合：服务暴露受控Tool，通过MCP接入，Skill再说明何时怎样使用；不必在三者之间做互斥选择。
@@ -14,8 +44,22 @@ Tool是可执行动作及输入输出合同，MCP是宿主与服务发现、调�
 
 延伸阅读：[MCP / A2A 智能体通信协议](../../../knowledge/llm/agent/mcp-protocol.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（6）自己实现一个工具服务供AI调用，选Skill、MCP还是Tools？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+若单宿主已有原生工具接口，按Tool契约即可；跨多宿主或标准发现调用可MCP，Skill说明何时使用并附资源，不需要三选一。实际服务权限、认证、参数和副作用控制须独立。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（7）OpenCode除了写代码是否有别用途？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+仅按本人实际使用如仓库导航、测试、文档、研究等受控任务，工具授权和真实验证仍需遵守；原帖无具体例。
+
 <details data-knowledge-key="agent-coding">
-<summary>（2）AI 编程工具开发与网页问答式开发有何区别和好处？</summary>
+<summary>（8）AI Coding工具与传统网页问答式开发差别和好处？</summary>
 </details>
 
 关键区别是获得哪些环境信息、能否执行受控工具并读取反馈，而不只是界面在哪里。仅粘贴文本的问答通常由人搬运代码和错误；具备仓库读取、修改与测试能力的Agent可形成检查、打补丁、验证的闭环，但仍需审查改动与权限。
@@ -28,10 +72,19 @@ Tool是可执行动作及输入输出合同，MCP是宿主与服务发现、调�
 
 延伸阅读：[Coding Agent 的架构与执行循环](../../../knowledge/llm/agent/agent-coding.md)。
 
-## 参考资料
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）分享平时学习中好的代码/方案/思路。</summary>
+<p>关联知识点待核实。</p>
+</details>
 
-- [mcp-architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)。
-- [mcp-tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)。
-- [skill-spec](https://agentskills.io/specification)。
-- [swe-bench](https://www.swebench.com/original.html)。
-- [evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)。
+选实际读过并验证的例子，说明问题、结构、适用边界和测试，不代编个人经历。
+
+
+
+## 延伸阅读（非原题主绑定）
+
+- [mcp-architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)
+- [skill-spec](https://agentskills.io/specification)
+- [swe-bench](https://www.swebench.com/original.html)
+- [mcp-tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- [evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
