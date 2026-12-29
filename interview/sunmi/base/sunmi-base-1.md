@@ -3,13 +3,13 @@
 ## 一面：K8s 基础到场景排查
 
 <details data-knowledge-key="kubernetes-basics"><summary>（1）讲一下 K8s 的架构，控制面和节点上各有哪些组件？</summary></details>
-<p>控制面有 apiserver（唯一入口，负责认证鉴权）、etcd（保存集群状态）、scheduler（给 Pod 选节点）、controller-manager（运行各类控制器，把实际状态调整到期望状态）；节点上有 kubelet（按声明启动 Pod、执行探针、上报状态）、kube-proxy（维护 Service 转发规则）和容器运行时（如 containerd）。最好补一句：组件之间都通过 watch apiserver 协作，而不是直接互相调用。</p>
+<p>控制面有 apiserver（唯一入口，负责认证鉴权）、etcd（保存集群状态）、scheduler（给 Pod 选节点）、controller-manager（运行各类控制器，把实际状态调整到期望状态）；节点上有 kubelet（按声明启动 Pod、执行探针、上报状态）、kube-proxy（维护 Service 转发规则）和容器运行时（如 containerd）。调度器、控制器与 kubelet 通常经 API Server 读取、监听和更新资源；kubelet 也直接调用 CRI，API Server 与 etcd 交互，因此不是所有组件都只靠 watch 协作。</p>
 
 <details data-knowledge-key="health-check"><summary>（2）K8s 有哪几种探针？分别解决什么问题？</summary></details>
-<p>启动探针保护初始化慢的应用，通过前不执行另外两种探针；就绪探针决定能不能接流量，失败时把 Pod 从 Service 后端摘掉，不重启；存活探针只用于进程卡死、无法自愈的情况，失败会重启容器。存活探针不要检查数据库等外部依赖，否则依赖抖动会让所有实例一起重启。</p>
+<p>启动探针保护初始化慢的应用，通过前不执行另外两种探针；就绪探针决定能不能接流量，失败时通常不作为 Service 的就绪后端接流量（如 publishNotReadyAddresses 有例外），不因此重启；存活探针用于检测应由容器重启恢复的故障，例如进程卡死，失败会重启容器。存活探针不要检查数据库等外部依赖，否则依赖抖动会让所有实例一起重启。</p>
 
 <details data-knowledge-key="kubernetes-basics"><summary>（3）一个 Pod 从创建到能接流量，完整流程是什么？</summary></details>
-<p>apiserver 校验后写入 etcd；Deployment、ReplicaSet 控制器创建 Pod 对象；scheduler 过滤并打分选出节点，找不到就停在 Pending；目标节点的 kubelet 调容器运行时建沙箱，CNI 分配 IP，拉镜像并启动容器；探针通过后 Pod 变为就绪，EndpointSlice 控制器把它加入 Service 后端，流量才进来。</p>
+<p>若创建的是 Deployment，控制器据此创建 ReplicaSet、再创建 Pod；每次对象请求经 API Server 认证、鉴权、准入并持久化。直接创建 Pod 则无需经过 Deployment、ReplicaSet；scheduler 过滤并打分选出节点，找不到就停在 Pending；目标节点的 kubelet 调容器运行时建沙箱，CNI 分配 IP，拉镜像并启动容器；满足就绪条件后，匹配 Service 选择器的 Pod 通常成为 EndpointSlice 中就绪后端，由实际数据面转发。</p>
 
 <details data-knowledge-key="kubernetes-basics"><summary>（4）把一个服务部署进 K8s，完整要做哪些操作？</summary></details>
 <p>先确认启动命令、端口、配置、密钥和是否有持久化数据；构建固定版本号的镜像推到仓库；无状态服务写 Deployment（副本数、资源 requests 和 limits、探针），配置放 ConfigMap、密钥放 Secret，有状态服务考虑 StatefulSet 加 PVC；再建 Service 作为访问入口，需要对外时加 Ingress。最后验证 Pod 就绪和 Service 后端是否正确。</p>
@@ -24,13 +24,13 @@
 <p>向管理员申请测试集群的 kubeconfig，里面有 apiserver 地址、证书和用户凭据；放到默认位置或用 KUBECONFIG 环境变量指定，用 kubectl config use-context 切换，再执行 kubectl get nodes。临时查询可以用 --context 参数，不改变默认上下文，避免误操作生产集群。</p>
 
 <details data-knowledge-key="kubernetes-basics"><summary>（8）K8s 的 RBAC 是怎么回事？</summary></details>
-<p>作者现场没答上来。RBAC 有四种对象：Role 和 ClusterRole 定义权限，RoleBinding 和 ClusterRoleBinding 把权限授予用户、用户组或 ServiceAccount。权限由资源和动作组成，比如对 pods 允许 get、list；只有允许规则，没写的就不允许。可以顺着上一题说：kubeconfig 确定你是谁，RBAC 决定你能做什么。</p>
+<p>作者现场没答上来。RBAC 有四种对象：Role 和 ClusterRole 定义权限，RoleBinding 和 ClusterRoleBinding 把权限授予用户、用户组或 ServiceAccount。权限由资源和动作组成，比如对 pods 允许 get、list；RBAC 是加法式允许规则，无显式拒绝；若只采用 RBAC 且没有匹配授权就拒绝。可以顺着上一题说：kubeconfig 确定你是谁，RBAC 决定你能做什么。</p>
 
 <details data-knowledge-key="kubernetes-basics"><summary>（9）Calico 和 Flannel 有什么区别？</summary></details>
 <p>Flannel 只负责打通 Pod 网络，默认用 VXLAN 封装，配置简单，自身不支持 NetworkPolicy；Calico 可以用 BGP 直接路由不封装，底层网络不支持时也能用 IPIP 或 VXLAN，并且原生支持 NetworkPolicy 做 Pod 间访问控制。</p>
 
 <details data-knowledge-key="kubernetes-basics"><summary>（10）为什么大规模集群常选 Calico？</summary></details>
-<p>BGP 模式不封装，少一层开销，排查也更直观；支持网络策略，节点多、租户多时能做隔离。但要说明前提：默认的 BGP 节点全互联在节点数上百后需要改用路由反射器，底层网络也要允许或配合这些路由，不是装上就能无限扩展。</p>
+<p>BGP 模式不封装，少一层开销，排查也更直观；支持网络策略，节点多、租户多时能做隔离。但要说明前提：全互联 BGP 会话数随节点数平方级增长，达到规模和设备容量边界时可改用路由反射器，底层网络也要允许或配合这些路由，不是装上就能无限扩展。</p>
 
 <details data-knowledge-key="kubernetes-basics"><summary>（11）一个 Pod 每隔 20 到 30 分钟不定期重启，可能是什么原因？怎么查？</summary></details>
 <p>先看 RESTARTS 是否增长、Pod 名字是否变化，区分容器重启和 Pod 被替换；再用 describe 看上次退出的原因和退出码，用 logs --previous 看崩溃前日志，结合内存曲线判断。间隔大致固定时优先怀疑内存泄漏：内存涨到 limit 被 OOMKilled，重启后再涨，周期就很稳定。其他可能是存活探针在高负载或 GC 停顿时超时、程序崩溃、节点压力驱逐，需要用退出原因和事件区分。</p>
@@ -57,7 +57,7 @@
 <p>先讲要解决的问题和使用场景，再讲数据从哪里来、怎么处理、谁做决策、结果怎么执行，以及模型不可用时的降级方案。模块名称只是细节，重点是自己负责的部分和可以验证的效果。</p>
 
 <details data-knowledge-key="python-oop"><summary>（19）Python 中 list 和 tuple 有什么区别？</summary></details>
-<p>list 可变，tuple 不可变；tuple 可以作为字典键，适合固定结构的数据。内存上 list 通常更大：它为了 append 预留空位，元素数组也单独存放；tuple 长度固定、结构紧凑。作者一开始答反了，被反问后才纠正，这类基础题要提前过一遍。</p>
+<p>list 可变，tuple 不可变；tuple 的所有元素都可哈希时，才可以作为字典键，适合固定结构的数据。内存上 list 通常更大：它为了 append 预留空位，元素数组也单独存放；tuple 长度固定、结构紧凑。具体占用随 Python 实现、元素个数和列表分配状态变化；作者一开始答反了，被反问后才纠正，这类基础题要提前过一遍。</p>
 
 <details data-knowledge-key="agent-permission-model"><summary>（20）平时用哪些 AI 工具？怎么用 AI 排障？</summary></details>
 <p>先如实说用过的工具和场景。排障时只把零散命令和猜想发给 AI，它只能看到局部，容易给错方向。面试官分享的做法是给 AI 只读的云账号凭据或受控的服务器访问，让它自己收集上下文、端到端排查，同时严格控制权限，线上环境只给建议、由人确认执行。回答时可以说清权限边界、审计和人工确认怎么设计。</p>
@@ -66,6 +66,8 @@
 <p>到岗时间按实际情况回答；薪资期望给一个合理区间，参考同岗位同城市的公开信息，不必当场给死。</p>
 
 ## 二面：稳定性、取证与高可用
+
+原流程还列出自我介绍及三项反问；未披露的具体问题不补写。
 
 <details data-knowledge-key="logging-monitoring"><summary>（1）一个网站昨天还很快，今天要 20 到 30 秒才加载完，怎么排查？</summary></details>
 <p>先确认影响面：所有用户还是部分地区、所有页面还是个别接口，以及昨天到今天有没有发布或配置变更。再用浏览器开发者工具看耗时落在 DNS、建连、首字节还是下载；然后沿链路分段查：负载均衡、Ingress、Service 后端、Pod 状态和日志、下游数据库，最后看节点 CPU、内存、磁盘。有链路追踪时直接看哪一段耗时最多。</p>
@@ -80,7 +82,7 @@
 <p>两台各部署一个实例，前面放负载均衡并配健康检查，一台故障时自动摘除；两台放在不同可用区，避免同时故障；数据不要只存在本机磁盘，写到共享存储或数据库并做备份；监控两台的存活、延迟和错误率并配告警。还要考虑客户端重试，这会引出下一题的重复数据问题。</p>
 
 <details data-knowledge-key="api-idempotency"><summary>（5）客户端网络重传或重复上传，同一笔数据产生了两条记录，怎么保证一致性？</summary></details>
-<p>做幂等：客户端为每笔数据生成唯一 ID，重试时带同一个 ID；服务端用数据库唯一约束或 Redis 的 SETNX 去重，同 ID 第二次到达时返回第一次的结果而不是再写一条。还可以用版本号或时间戳判断新旧。在分布式系统里重复请求一定会发生，幂等是基本要求。</p>
+<p>做幂等：客户端为每笔数据生成唯一 ID，重试时带同一个 ID；服务端以持久唯一键及参数指纹去重，把数据写入和完成状态、可重放结果放在一致性边界；Redis SETNX 仅能协调抢占，锁过期或进程崩溃导致状态未知时要查询、对账，不能单凭 SETNX 保证业务不重复。同 ID 已成功才返回原结果；参数冲突拒绝，不能还在执行就宣称成功。可以用业务版本序列判断新旧；时间戳方案需明确时钟和冲突规则。分布式系统必须容忍可能出现的重复请求，幂等是基本要求。</p>
 
 <details data-binding-status="pending_semantic_verification"><summary>（6）讲一个你排查过的故障案例。</summary><p>关联知识点待核实。</p></details>
 <p>原帖只写了是一次 K8s 虚拟 IP 漂移相关的排查，没有细节。准备时按“现象、影响、排查路径、根因、修复、后续改进”讲一个真实案例，重点说明每一步依据什么证据。</p>
