@@ -1,7 +1,37 @@
-公司：蚂蚁；方向：大模型应用；来源自述为秋招一面，未明确面试年份与部门。本文选录记忆设计、事务日志和消息消费三组问题。原记录未提供系统实现、数据库版本或实际指标，以下解答与例子均为编辑教学补充。
+公司：蚂蚁；方向：大模型应用；来源自述为秋招一面，未明确面试年份与部门。按原帖1–11面试提问，12–14候选人反问另列。原记录未提供系统实现、数据库版本或实际指标，以下解答与例子均为编辑教学补充。
+
+## 原始提问
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（1）自我介绍。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+用真实岗位相关背景、职责、代表项目和成果介绍。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（2）实习产出及业务简介。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+说明真实业务目标、本人负责模块、产出和实际验证，不能代编。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（3）相近业务深入方案实现、选型、服务性能指标与高可用。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+据真实负载和系统目标说明方案备选与取舍，吞吐/尾延迟/错误率与可用性区分；容量、故障隔离和回滚按实际链路验证，原帖无指标。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（4）实习期间做的AI相关工作。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+按真实任务、本人职责、工具/模型和验收事实讲，不填实际模型。
 
 <details data-knowledge-key="agent-memory">
-<summary>（1）Agent 记忆怎样存储、召回并进入当前上下文？</summary>
+<summary>（5）个人AI项目：记忆、上下文工程、评测。</summary>
 </details>
 
 把当前任务状态与跨任务保留的信息分开：前者保存最近消息、计划和未完成动作，后者保存有来源、有效期与允许用途的事实。回答时按用户范围和任务检索少量有效记忆，再连同来源放入上下文；存进向量库并不代表模型每轮都会正确使用。
@@ -14,8 +44,10 @@
 
 延伸阅读：[短期记忆、长期记忆与检索](../../../knowledge/llm/agent/agent-memory.md)。
 
+上下文按目标、约束、可信工具证据及已提交状态组织，评测用固定任务、证据与结果验收及失败切片，并测延迟成本；原帖无实现和数据。
+
 <details data-knowledge-key="db-transaction-lock">
-<summary>（2）MySQL 的三类日志怎样分工，事务可靠性依赖什么？</summary>
+<summary>（6）MySQL三种日志用途。</summary>
 </details>
 
 undo 保存撤销修改和构造旧版本所需的信息，redo 支撑 InnoDB 崩溃恢复，binlog 记录用于复制与时间点恢复的变更事件。它们分别解决不同问题；事务是否能回滚、读到什么版本以及提交后能否恢复，还要结合隔离、约束、持久化配置与存储保证判断。
@@ -28,8 +60,15 @@ undo 保存撤销修改和构造旧版本所需的信息，redo 支撑 InnoDB �
 
 延伸阅读：[事务、隔离级别与锁](../../../knowledge/backend/database/db-transaction-lock.md)。
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（7）MySQL事务。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+ACID：原子性、一致性（维护定义的不变量）、隔离性和持久性。InnoDB undo/redo、锁/MVCC等配合，隔离级别影响并发行为，持久性还受配置和故障模型。
+
 <details data-knowledge-key="async-job-queue">
-<summary>（3）消息队列怎样保证可靠消费，并治理持续积压？</summary>
+<summary>（8）MQ如何高可用、高可靠？</summary>
 </details>
 
 分开确认生产者到 Broker 的投递与消费者的业务提交，持久处理完成后再确认消息，并让重复投递不重复改变业务。积压时同时看进入速率、有效完成速率和最老消息年龄，定位慢依赖、失败重试或消费容量；下游已饱和时，盲目加消费者会放大故障。
@@ -42,10 +81,37 @@ undo 保存撤销修改和构造旧版本所需的信息，redo 支撑 InnoDB �
 
 延伸阅读：[消息队列、异步任务与后台 Job](../../../knowledge/backend/api/async-job-queue.md)。
 
-## 参考资料
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）MQ如何避免积压？</summary>
+<p>关联知识点待核实。</p>
+</details>
 
-- [LangGraph：Checkpointer 与 Store](https://docs.langchain.com/oss/python/langgraph/persistence)。
-- [MySQL 8.4：Redo Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-redo-log.html)。
-- [MySQL 8.4：Undo Logs](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-undo-logs.html)。
-- [MySQL 8.4：Binary Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/binary-log.html)。
-- [RabbitMQ：确认、可靠性与预取](https://www.rabbitmq.com/docs/confirms)。
+监控生产/消费速率、lag和最老消息年龄，修复慢依赖、失败重试及毒消息，有界扩消费、入口背压和隔离，业务幂等与顺序不能因扩容失效。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（10）AI八股：MCP、Skill机制等。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+MCP规范客户端/服务端工具与资源交互；Skill封装可复用说明及资源/脚本，选中才加载；授权、执行和验证由宿主，原帖没给其他具体问题。
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（11）Hot100算法题。</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+原帖只记题库名称，题面未公开，不指定题。
+
+## 其他环节
+
+候选人反问部门业务、校招生培养及入职业务；个人感受为自述，不认证部门计划。
+
+
+
+## 延伸阅读（非原题主绑定）
+
+- [LangGraph：Checkpointer 与 Store](https://docs.langchain.com/oss/python/langgraph/persistence)
+- [MySQL 8.4：Undo Logs](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-undo-logs.html)
+- [MySQL 8.4：Redo Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-redo-log.html)
+- [MySQL 8.4：Binary Log](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/binary-log.html)
+- [RabbitMQ：确认、可靠性与预取](https://www.rabbitmq.com/docs/confirms)
