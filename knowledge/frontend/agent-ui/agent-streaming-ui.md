@@ -14,7 +14,7 @@ Fetch body 的 ReadableStream 更灵活。[Streams Standard](https://streams.spe
 事件 envelope 至少含 runId、eventId、seq、type 和 payload：
 
 ```json
-{"runId":"r1","seq":17,"type":"text.delta","payload":{"partId":"p1","delta":"..."}}
+{"runId":"r1","eventId":"e17","seq":17,"type":"text.delta","payload":{"partId":"p1","delta":"..."}}
 ```
 
 类型可包括 run.started、message.created、text.delta、citation.added、tool.requested、tool.result、usage.updated、run.completed 和 error。最终 completed 携带服务端权威 message/version/hash，用于校验增量结果。
@@ -23,7 +23,7 @@ Fetch body 的 ReadableStream 更灵活。[Streams Standard](https://streams.spe
 
 ## Reducer 保证幂等
 
-网络层只产生完整事件，reducer 纯函数地把 `(state,event)` 变成新状态。已见 eventId 忽略；seq 小于 nextSeq 视为重复，大于则检测 gap，暂停应用并请求补发。不同 run 不能写同一 active buffer。
+网络层只产生完整事件，reducer 纯函数地把 `(state,event)` 变成新状态。对同一 run 内已确认的相同事件重复投递可忽略；已见 eventId 若对应不同 seq 或 payload，应视为协议冲突，触发对账而非静默覆盖。seq 小于 nextSeq 的正常重放视为重复，大于则检测 gap，暂停应用并请求补发。不同 run 不能写同一 active buffer。
 
 React 渲染不必跟每个 token 同步。事件先进入内存队列，按 animation frame 或 30–60ms 批处理，减少 Markdown 重解析和 layout。数据层仍保留每个事件，显示层可合并 delta。
 
@@ -55,7 +55,7 @@ Retry 若服务端未确认原 run 是否提交，复用 idempotency key 查询�
 
 用随机 chunk 边界切割多字节字符和 JSON，测试多个事件同 chunk、重复 seq、gap、乱序、断线、snapshot fallback、取消竞态、完成事件丢失和多 run 并发。属性测试同一事件序列重复投递后状态不变。
 
-流式体验的顺滑来自协议可恢复和 reducer 可证明，而不是更频繁地 `setState`。当网络最差时仍不重复、不串流、不丢终态，才是合格实现。
+流式体验的顺滑来自协议可恢复和 reducer 可证明，而不是更频繁地 `setState`。当出现不可恢复网络中断时明确显示未确认状态，恢复可用后以服务端快照重新对账；不应凭空显示成功终态。
 
 ## 练一练
 
