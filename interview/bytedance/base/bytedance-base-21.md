@@ -2,7 +2,9 @@
 
 字节抖音电商 AI Agent 开发一面，原帖发表于 2026 年 9 月。候选人讲了自己做的风控归因 Agent（三级架构），面试官顺着项目连续追问：三级有没有必要、上下文怎么交接和压缩、RAG 怎么提升召回、Agent benchmark 怎么搭、多 Agent 怎么隔离，中间插了一道 JSON 深度合并的手写题，最后问到 GRPO 和 PPO 的区别。候选人自述类型冲突、丢字段、状态隔离和 GRPO/PPO 这几题没答好，这几题也是下面重点展开的。
 
-<details data-binding-status="pending_missing_keyword"><summary>（1）先自我介绍，挑一个你主导的 Agent 项目讲。</summary></details>
+<details data-binding-status="pending_semantic_verification"><summary>（1）先自我介绍，挑一个你主导的 Agent 项目讲。</summary>
+<p>关联知识点待核实。</p>
+</details>
 <p>用一两句话讲清项目目标，再说自己的设计、实现和验证。候选人提到风控归因 Agent 的三级架构，原文没有给出完整实现或量化效果，不能替其补写。</p>
 
 <details data-knowledge-key="multi-agent"><summary>（2）三级 Agent 是否必要，编排层为何也要用 Agent</summary></details>

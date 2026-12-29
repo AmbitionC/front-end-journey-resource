@@ -182,8 +182,9 @@ LC407 是二维高度网格的积水体积：把边界放入最小堆，每次�
 
 每个 key 维护 FIFO 队列和一个运行标志，在同一同步边界内入队与决定启动 worker。worker 出队和清除运行标志也须协调，防止丢唤醒；任务异常不能阻止后续任务执行。
 
-<details data-binding-status="pending_missing_keyword">
+<details data-binding-status="pending_semantic_verification">
 <summary>（31）候选人反问：出这三道算法有一个是给人类做的嘛？</summary>
+<p>关联知识点待核实。</p>
 </details>
 
 这一句是候选人的感受式反问，不是面试官提出的技术题；原文没有记录对方回应，不补答。
