@@ -1,4 +1,4 @@
-![SQL 窗口函数示例表：按部门分区、按月份排序。部门 A 三行（1 月 100、2 月 120、3 月 90），部门 B 两行（1 月 200、2 月 150）。ROW_NUMBER 在每个分区内从 1 开始编号；LAG(金额) 取同一分区上一行的金额，分区第一行是 NULL；累计 SUM 是从分区开头到当前行的和，A 依次为 100、220、310，B 依次为 200、350，换分区就重置。对 A 的 3 月这一行，frame 是从分区开头到当前行。三个控制项：PARTITION BY 部门让每个分区独立计算；ORDER BY 月份决定排名和累计的方向；frame 默认到当前行及其同值行，滑动平均要显式写 ROWS。和 GROUP BY 不同，窗口函数不折叠行，每行都保留，只是多了一列计算结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-window-partition-order-frame-v2.dark.png)
+![SQL 窗口函数示例表：按部门分区、按月份排序。部门 A 三行（1 月 100、2 月 120、3 月 90），部门 B 两行（1 月 200、2 月 150）。ROW_NUMBER 在每个分区内从 1 开始编号；LAG(金额) 取同一分区上一行的金额，分区第一行是 NULL；累计 SUM 是从分区开头到当前行的和，A 依次为 100、220、310，B 依次为 200、350，换分区就重置。对 A 的 3 月这一行，frame 是从分区开头到当前行。三个控制项：PARTITION BY 部门让每个分区独立计算；ORDER BY 月份决定排名和累计的方向；有 ORDER BY 时常见聚合窗口默认累计到当前行及同值行；按固定行数滑动平均应显式写 ROWS 并给稳定排序键。和 GROUP BY 不同，窗口函数不折叠行，每行都保留，只是多了一列计算结果](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/sql-window-partition-order-frame-v3.dark.png)
 *图：PARTITION BY 划分区、ORDER BY 定顺序、frame 定当前行能看到哪些行；窗口函数不折叠行，换分区就重置计算。*
 
 ---
@@ -25,12 +25,12 @@ flowchart TD
         direction TB
         A2[扫描原始行] --> B2["按 PARTITION BY 逻辑分区（不折叠）"]
         B2 --> C2["按 ORDER BY 排序 + 确定窗口帧"]
-        C2 --> D2["对帧内行执行函数计算，结果附加到当前行"]
+        C2 --> D2["按各函数定义计算（聚合等使用帧），结果附加到当前行"]
         D2 --> E2[输出：行数不变，保留所有原始列]
     end
 
-    style GB fill:#fef3c7,stroke:#d97706
-    style WF fill:#dbeafe,stroke:#2563eb
+    style GB fill:#fef3c7,stroke:#d97706,color:#17202a
+    style WF fill:#dbeafe,stroke:#2563eb,color:#17202a
 ```
 
 两者在 SQL 执行顺序中所处的位置同样不同：
@@ -101,17 +101,17 @@ GROUPS BETWEEN <起点> AND <终点>   -- PostgreSQL 11+ / SQLite 3.28+
 | `N FOLLOWING` | 当前行往后第 N 行 / N 个值单位 |
 | `UNBOUNDED FOLLOWING` | 分区最后一行（终点常用） |
 
-**ROWS 与 RANGE 的关键差异**：`ROWS` 按物理行偏移，精确且可预测；`RANGE` 按排序列的值域偏移，**排序列相同的所有行被视为同一位置**，帧边界会自动扩展以包含所有并列行。
+**ROWS 与 RANGE 的关键差异**：`ROWS` 按排序后的行偏移；排序键必须能打破并列才确定具体行；`RANGE` 按排序列的值域偏移，**排序列相同的所有行被视为同一位置**，帧边界会自动扩展以包含所有并列行。
 
 ```sql
--- 场景：exam_date 有重复值（同一天多场考试）
+-- 场景：PostgreSQL 日期范围示例：exam_date 有重复值且 exam_id 唯一（同一天多场考试）
 
 -- ROWS：精确取物理上前后各 1 行，最多 3 行
-AVG(score) OVER (ORDER BY exam_date ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+AVG(score) OVER (ORDER BY exam_date, exam_id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
 
 -- RANGE：取 exam_date 值在 [当前日期 - 1, 当前日期 + 1] 区间内的所有行
 -- 若当天有 5 条记录，它们全部被纳入，实际参与行数可能远超 3 行
-AVG(score) OVER (ORDER BY exam_date RANGE BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+AVG(score) OVER (ORDER BY exam_date RANGE BETWEEN INTERVAL '1 day' PRECEDING AND INTERVAL '1 day' FOLLOWING)
 ```
 
 **默认帧规则（易踩坑）**：仅写 `ORDER BY` 而不指定帧时，默认帧为 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`，而非 `ROWS`。当排序列存在重复值时，当前行的"CURRENT ROW"会把所有并列行都纳入，导致累计值在并列行处跳跃。
@@ -148,7 +148,7 @@ FROM employees;
 **取每组 Top N 的标准写法**：
 
 ```sql
--- 取每个部门薪资前 3 名（允许并列，用 DENSE_RANK）
+-- 取每个部门薪资前 3 名（取前 3 个不同薪资层级，允许并列，用 DENSE_RANK；若要求恰好三人或竞赛名次前3，应分别使用 ROW_NUMBER / RANK）
 WITH ranked AS (
   SELECT
     emp_id,
@@ -165,13 +165,13 @@ WHERE rnk <= 3;
 
 ### NTILE：分桶函数
 
-将分区内的行尽量均匀地分配到 N 个桶（编号从 1 开始），常用于百分位划分、A/B 分组。若行数不能被 N 整除，前几个桶会多分配一行。
+将分区内的行尽量均匀地分配到 N 个桶（编号从 1 开始），常用于按排序分位分桶（不是随机 A/B 实验分流）。若行数不能被 N 整除，前几个桶会多分配一行。
 
 ```sql
 SELECT
   name,
   salary,
-  NTILE(4) OVER (ORDER BY salary ASC) AS quartile   -- 四分位
+  NTILE(4) OVER (ORDER BY salary ASC, emp_id) AS quartile   -- 四分位
 FROM employees;
 ```
 
@@ -194,14 +194,14 @@ LEAD(列名 [, 偏移量 [, 默认值]]) OVER (PARTITION BY ... ORDER BY ...)
 SELECT
   month,
   revenue,
-  LAG(revenue, 1, 0)           OVER (ORDER BY month)                           AS prev_revenue,
-  revenue - LAG(revenue, 1, 0) OVER (ORDER BY month)                           AS mom_diff,
+  LAG(revenue, 1)           OVER (ORDER BY month)                           AS prev_revenue,
+  revenue - LAG(revenue, 1) OVER (ORDER BY month)                           AS mom_diff,
   ROUND(
     (revenue - LAG(revenue, 1) OVER (ORDER BY month))
     / NULLIF(LAG(revenue, 1) OVER (ORDER BY month), 0) * 100,
     2
   )                                                                              AS mom_pct
-FROM monthly_sales;
+FROM monthly_sales; -- 假设每月一行且月份连续，否则上一行不一定是上月
 ```
 
 **Agent 轨迹日志中计算会话间隔（Session Gap）**：
@@ -221,12 +221,12 @@ WITH gaps AS (
     event_type,
     LAG(event_time) OVER (
       PARTITION BY agent_id
-      ORDER BY event_time
+      ORDER BY event_time, event_id
     ) AS prev_event_time,
     -- 与上一事件的秒数差，NULL 表示该 agent 的第一条事件
     EXTRACT(EPOCH FROM (
       event_time - LAG(event_time) OVER (
-        PARTITION BY agent_id ORDER BY event_time
+        PARTITION BY agent_id ORDER BY event_time, event_id
       )
     )) AS gap_seconds
   FROM agent_events
@@ -250,11 +250,11 @@ SELECT
   -- 对 is_new_session 做累计求和，即可得到单调递增的 session 编号
   SUM(is_new_session) OVER (
     PARTITION BY agent_id
-    ORDER BY event_time
+    ORDER BY event_time, event_id
     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
   ) AS session_id
 FROM session_flags
-ORDER BY agent_id, event_time;
+ORDER BY agent_id, event_time, event_id;
 ```
 
 此模式（LAG 计算间隔 → 标记分界点 → 累计求和生成 ID）在时序日志分析中极为通用，同样适用于用户行为漏斗、网络请求重试链路的拆分。
@@ -270,18 +270,18 @@ SELECT
   order_date,
   amount,
   SUM(amount) OVER (
-    ORDER BY order_date
+    ORDER BY order_date, id
     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
   ) AS running_total
 FROM orders;
 ```
 
-显式写出 `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` 比依赖默认帧更清晰，且在排序列有重复值时行为确定（使用 `RANGE` 默认帧时，并列日期的所有行会被一次性累加）。
+显式写出 `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` 比依赖默认帧更清晰，还须用唯一 id 打破并列才确定逐行累计顺序（使用 `RANGE` 默认帧时，并列日期的所有行会被一次性累加）。
 
 ### 滑动窗口平均（Moving Average）
 
 ```sql
--- 最近 7 天（包含当天）的日均销售额
+-- 最近 7 行的日均销售额（假设每日恰一行且连续，才等于过去 7 个日历日）
 SELECT
   sale_date,
   amount,
@@ -289,7 +289,7 @@ SELECT
     ORDER BY sale_date
     ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
   ) AS ma_7d,
-  -- 也可以做前向平均（预测场景）
+  -- 前向平均只适合事后观察或标签定义；不能用于实时预测特征
   AVG(amount) OVER (
     ORDER BY sale_date
     ROWS BETWEEN CURRENT ROW AND 6 FOLLOWING
@@ -308,21 +308,21 @@ SELECT
   dept_id,
   salary,
   FIRST_VALUE(salary) OVER (
-    PARTITION BY dept_id ORDER BY salary DESC
+    PARTITION BY dept_id ORDER BY salary DESC NULLS LAST
     ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
   ) AS dept_max_salary,
   LAST_VALUE(salary) OVER (
-    PARTITION BY dept_id ORDER BY salary DESC
+    PARTITION BY dept_id ORDER BY salary DESC NULLS LAST
     ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
   ) AS dept_min_salary,
   salary - FIRST_VALUE(salary) OVER (
-    PARTITION BY dept_id ORDER BY salary DESC
+    PARTITION BY dept_id ORDER BY salary DESC NULLS LAST
     ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
   ) AS gap_to_max   -- 负值，表示与部门最高薪的差距
 FROM employees;
 ```
 
-`LAST_VALUE` 的一个常见陷阱：**不指定帧时，默认帧终点是 `CURRENT ROW`，而非分区末尾**，导致 `LAST_VALUE` 返回当前行自身的值，并非预期的分区最后一行。必须显式写 `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`。
+`LAST_VALUE` 的一个常见陷阱：**不指定帧时，默认帧终点是 `CURRENT ROW`，而非分区末尾**，导致 `LAST_VALUE` 返回当前默认帧最后一行（有并列时可为同行的最后一个），未必是当前行或分区最后一行。必须显式写 `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`。
 
 ---
 
@@ -348,11 +348,11 @@ SELECT * FROM ranked WHERE rnk <= 3;
 
 **2. LAST_VALUE 返回当前行自身**
 
-未显式指定帧终点时，默认帧终点为 `CURRENT ROW`，`LAST_VALUE` 永远返回当前行的值。应始终为 `FIRST_VALUE`/`LAST_VALUE` 显式声明帧范围。
+未显式指定帧终点时，默认帧终点为 `CURRENT ROW`，`LAST_VALUE` 返回当前默认帧的最后一个 peer 值（无并列且有 ORDER BY 时通常是当前行）。应始终为 `FIRST_VALUE`/`LAST_VALUE` 显式声明帧范围。
 
 **3. RANGE 默认帧在重复值场景下产生非预期的跳跃累计**
 
-当 `ORDER BY` 列存在重复值且使用默认 `RANGE` 帧时，同一值的所有行会在同一步骤被全部纳入帧，导致 `SUM` 累计值在这些行上相同（而不是逐行递增）。若需逐行递增，应改用 `ROWS` 帧。
+当 `ORDER BY` 列存在重复值且使用默认 `RANGE` 帧时，同一值的所有行会在同一步骤被全部纳入帧，导致 `SUM` 累计值在这些行上相同（而不是逐行递增）。若需逐行递增，应改用 `ROWS` 帧并选唯一排序键。
 
 **4. PARTITION BY 缺失导致全局计算**
 
@@ -379,7 +379,7 @@ SELECT * FROM ranked WHERE rnk <= 3;
   WINDOW w AS (PARTITION BY dept_id ORDER BY salary DESC);
   ```
 - **时序分析优先用 ROWS 而非 RANGE**：日志、事件流等场景中，`ROWS` 的物理行偏移语义更符合直觉，`RANGE` 留给需要值域语义的场景（如"过去 7 天内"而非"前 7 行"）。
-- **性能意识**：窗口函数通常需要排序，在大表上要确保 `PARTITION BY` 和 `ORDER BY` 列有合适索引；多个窗口函数若共享相同 `OVER` 定义，数据库优化器通常能合并为单次扫描。
+- **性能意识**：窗口函数通常需要排序，在大表上要确保 `PARTITION BY` 和 `ORDER BY` 列有合适索引；多个窗口函数若共享相同 `OVER` 定义，优化器可能复用排序/扫描，实际情况以执行计划为准。
 
 ---
 
