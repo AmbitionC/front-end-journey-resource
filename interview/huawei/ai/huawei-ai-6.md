@@ -6,7 +6,7 @@
 <p>原文没有记录作者的经历。准备时挑与 AI 应用岗位最相关的一段实习或项目，讲清业务目标、本人职责和可核验结果，为后面的 Agent 追问留好切入点，不补写作者没有公开的经历。</p>
 
 <details data-knowledge-key="agent-architecture"><summary>（2）结合你的 Agent 开发经历，谈谈 Agent 当前能做什么，它与 LLM 有什么区别？</summary></details>
-<p>LLM 本身只做一次输入到输出的生成；Agent 是围绕目标运行的系统，模型负责决策，外面还有工具调用、状态、权限、预算和终止条件，在“决策—执行—读取结果”的循环里推进任务。所以 Agent 能查资料、调接口、改文件，完成多步任务，但路径固定的流程用普通工作流往往更可靠。</p>
+<p>典型的一次 LLM 调用根据输入生成输出；Agent 是围绕目标运行的系统，模型负责决策，外面还有工具调用、状态、权限、预算和终止条件，在“决策—执行—读取结果”的循环里推进任务。所以 Agent 能查资料、调接口、改文件，完成多步任务，但路径固定的流程用普通工作流往往更可靠。</p>
 
 <details data-knowledge-key="rag-pipeline"><summary>（3）模型知识存在时效滞后，问答系统怎样处理实时信息？</summary></details>
 <p>不依赖模型参数里的旧知识，而是在回答前检索最新数据：调用搜索或业务接口，或者从持续更新的知识库召回文档，再把结果和时间戳一起放进上下文让模型据此回答。要保证数据源的更新频率和权限，检索不到时明确说明，而不是让模型凭记忆补。</p>
@@ -26,7 +26,7 @@
 <p>Collection 下主要是 List（ArrayList、LinkedList）、Set（HashSet、LinkedHashSet、TreeSet）和 Queue/Deque（ArrayDeque、PriorityQueue、LinkedList）；Map 体系（HashMap、TreeMap 等）不继承 Collection，要单独说明。选型按是否有序、能否重复、是否需要排序或按键查找来定，并发场景用 ConcurrentHashMap 等并发容器。</p>
 
 <details data-knowledge-key="java-runtime-memory"><summary>（8）Java 应用运行中突然异常退出（Crash），怎样定位？</summary></details>
-<p>先看进程是怎么没的：应用日志里有没有未捕获异常或 OutOfMemoryError，JVM 是否生成了 hs_err_pid 崩溃日志，系统日志里有没有被 OOM Killer 杀掉，退出码是多少。再结合 GC 日志和启动前配置的堆转储参数分析内存，必要时用 jstack、jmap 等工具补证据；还要排查是否有代码主动调用 System.exit。</p>
+<p>先看进程是怎么没的：应用日志里有没有未捕获异常或 OutOfMemoryError，JVM 是否生成了 hs_err_pid 崩溃日志，系统日志里有没有被 OOM Killer 杀掉，退出码是多少。再结合 GC 日志、已留存堆转储或系统崩溃记录分析；jstack、jmap 等现场工具通常需要 JVM 仍在运行，进程已经退出不能再直接 attach，必要时在隔离复现环境提前采集证据；还要排查是否有代码主动调用 System.exit。</p>
 
 ## 笔试回看：K-Median 聚类
 

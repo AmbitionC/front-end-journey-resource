@@ -4691,7 +4691,8 @@
             "updatedAt": "2026-10-19",
             "department": "Keeta",
             "roleCategory": "Agent 与全栈工程",
-            "role": "Agent开发（智能客服方向）"
+            "role": "Agent开发（智能客服方向）",
+            "contentFormat": "short-qa-v2"
           }
         ]
       },
