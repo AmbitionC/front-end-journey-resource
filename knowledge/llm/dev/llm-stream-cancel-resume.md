@@ -28,7 +28,7 @@ function reduce(state: StreamState, event: GenerationEvent): StreamState {
 WHATWG Streams 把数据生产与消费连接成带队列的流。消费者处理较慢时要尊重背压，避免无界缓存。浏览器读取 `fetch()` 的 `ReadableStream` 时，先用流式 `TextDecoder` 处理跨 chunk 的 UTF-8，再按协议帧边界解析；一个网络 chunk 可能含半个事件，也可能含多个事件。
 
 ```ts
-const decoder = new TextDecoder();
+const decoder = new TextDecoder('utf-8', { fatal: true });
 let buffer = '';
 
 for await (const chunk of response.body!) {
@@ -37,6 +37,11 @@ for await (const chunk of response.body!) {
   buffer = rest;
   for (const frame of frames) consume(parseEvent(frame));
 }
+// EOF 时结束流式解码；截断的 UTF-8 在 fatal 模式下会报错
+buffer += decoder.decode();
+const { frames, rest } = splitCompleteFrames(buffer);
+for (const frame of frames) consume(parseEvent(frame));
+// 不分发未完成的 SSE 尾帧；按供应商终态决定是否可以提交
 ```
 
 若前端通过自有服务接收上游流，服务端也要处理两段背压：供应商到服务端、服务端到浏览器。浏览器断开后应及时取消本地 reader、释放连接并停止无意义的转发；但是否能取消供应商任务，要看具体 API。
@@ -83,7 +88,7 @@ cancelButton.onclick = () => controller.abort('user_cancelled');
 
 ### 应用级恢复
 
-最通用方法是持久化已完成事件、工具副作用和业务事实，失败后从应用状态发起新请求。新的生成不是“接着上一个 token”，而是基于确认点继续任务。要告诉模型已完成什么，并用幂等键防止重复工具操作。
+最通用方法是持久化已完成事件、工具副作用和业务事实，失败后从应用状态发起新请求。新的生成不是“接着上一个 token”，而是基于确认点继续任务。要告诉模型已完成什么；只有工具执行端对稳定幂等键在有效窗口内原子去重，才能防重复。未知写入不能确认时先对账。
 
 因此，只有得到协议保证的 event ID 才能作为传输游标；任意字节偏移、最后一个 token 或 UI 已显示字符都不是可靠恢复点。
 
@@ -140,14 +145,14 @@ Google Gen AI JavaScript SDK 的[官方文档](https://googleapis.github.io/js-g
 
 ### 高频考点题 1：流结束了就算成功吗
 
-网络流读到 EOF，但没收到供应商的完成事件。应该怎么判断？
+仅凭本次网络流读到 EOF，没收到供应商完成事件，也没有独立查询确认终态。应该怎么判断？
 
 - A. 读到 EOF 就说明生成已经全部完成，直接标为成功
 - B. 只要已经收到的文本长度超过一百字，就可以当作成功
 - C. 把已经收到的文本当作完整回答写进正式历史记录
 - D. 不能当成功，没有完成事件就只是未完成的草稿
 
-**答案：D。** 只有收到供应商定义的完成事件才算成功，不完整的草稿要标记 incomplete，不参与下一轮权威历史。
+**答案：D。** 只有收到供应商定义的完成事件或独立查询确认同一任务完成，并校验所需结果，才算成功。不完整的草稿标记 incomplete，不参与下一轮权威历史。
 
 ### 高频考点题 2：AbortSignal 能停到哪
 
@@ -162,7 +167,7 @@ Google Gen AI JavaScript SDK 的[官方文档](https://googleapis.github.io/js-g
 
 ### 高频考点题 3：断线续传的游标
 
-想在断线后续传，哪个可以作为可靠的传输游标？
+对于协议提供事件回放的 LLM 流，断线后续传用哪个作为可靠传输游标？
 
 - A. 前端已经显示出来的字符数
 - B. 最后收到的那个 token 的文本内容
