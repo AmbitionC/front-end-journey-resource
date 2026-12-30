@@ -926,14 +926,14 @@
             "isLeaf": true,
             "filePath": "llm/rag",
             "contentStatus": "published",
-            "heat": 33,
+            "heat": 34,
             "currRank": 5,
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "在相同权限和版本条件下，并行关键词与向量召回；每路按文档或分块标识去重并确定名次，同一标识的跨路名次要保留并融合。RRF 不比较原始分差，窗口外候选也不能靠重排找回。PostgreSQL ts_rank 不能直接称为 BM25，中文 simple 配置也不自动分词。"
             },
-            "interviewCount": 27,
+            "interviewCount": 28,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -1397,14 +1397,14 @@
             "isLeaf": true,
             "filePath": "llm/agent",
             "contentStatus": "published",
-            "heat": 35,
+            "heat": 36,
             "currRank": 5,
             "updatedAt": "2026-12-24",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "工作流固定顺序、门禁与恢复，Agent在受限节点内提供结构化语义判断。商品审核可配置节点、依赖和规则版本；低代码或代码应按节点覆盖、治理、复杂状态和实测约束选型，提交与重试仍需幂等核对。"
             },
-            "interviewCount": 29,
+            "interviewCount": 30,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -6266,14 +6266,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 50,
+            "heat": 51,
             "currRank": 5,
-            "updatedAt": "2026-11-26",
+            "updatedAt": "2026-12-30",
             "interviewBaseHeat": 6,
             "quickRead": {
               "text": "用岗位相关的真实经历介绍自己，分清个人职责、结果与当前阶段。求职方向和择业因素要有事实与优先级，反问用于确认岗位目标、培养支持和后续流程；薪资、学业与家庭情况不能由模板代填。"
             },
-            "interviewCount": 44,
+            "interviewCount": 45,
             "interviewCountBasis": "verified-public-posts"
           },
           {
@@ -6409,14 +6409,14 @@
             "isLeaf": true,
             "filePath": "career",
             "contentStatus": "published",
-            "heat": 4,
-            "currRank": 3,
+            "heat": 5,
+            "currRank": 4,
             "updatedAt": "2026-10-29",
             "quickRead": {
               "text": "可运行项目要让他人理解环境、配置、权限、状态、观测与恢复方式。发布固定兼容版本，过载与依赖故障有明确出口；进程启动或API返回成功都不能单独证明用户任务完成。"
             },
             "interviewBaseHeat": 1,
-            "interviewCount": 3
+            "interviewCount": 4
           }
         ]
       }

@@ -245,6 +245,7 @@ BM25 分数可能是十几分，向量相似度在 0 到 1 附近。直接把两
 - [蚂蚁 Agent 开发一面：多 Agent 并发与质量保障](../../../interview/antfin/ai/antfin-ai-1.md)
 - [腾讯后台开发暑期一面：Java 内存、并发与检索](../../../interview/tencent/ai/tencent-ai-31.md)
 - [蚂蚁 Agent 实习一面：缓存、消息与 RAG](../../../interview/antfin/ai/antfin-ai-6.md)
+- [实在智能 Agent 运维实习一面：项目落地、RAG 与编排](../../../interview/shizai/ai/shizai-ai-1.md)
 - [淘天 Agent 开发面经：异步任务、多智能体与检索](../../../interview/alibaba/ai/alibaba-ai-40.md)
 <!-- interview-source-history:end -->
 

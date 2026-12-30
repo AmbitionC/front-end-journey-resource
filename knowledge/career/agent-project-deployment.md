@@ -106,6 +106,7 @@ Agent 项目出问题要回滚，只回滚应用代码有什么风险？
 - [阿里云 SRE 运维开发一面：部署、网络与最大拼接数](../../interview/alibaba/ai/alibaba-ai-20.md)
 - [腾讯 WXG Agent 一面：项目演示、单调队列与消息一致性](../../interview/tencent/ai/tencent-ai-35.md)
 - [字节 TRAE 后端秋招二面：项目逻辑、工具与编辑距离](../../interview/bytedance/base/bytedance-base-76.md)
+- [实在智能 Agent 运维实习一面：项目落地、RAG 与编排](../../interview/shizai/ai/shizai-ai-1.md)
 <!-- interview-source-history:end -->
 
 ## 参考资料

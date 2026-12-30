@@ -5779,5 +5779,36 @@
         ]
       }
     ]
+  },
+  {
+    "key": "Shizai",
+    "label": "实在智能",
+    "nodeType": "company",
+    "children": [
+      {
+        "key": "shizai-department-other",
+        "label": "其他",
+        "nodeType": "department",
+        "children": [
+          {
+            "label": "实在智能 Agent 运维实习一面：项目落地、RAG 与编排",
+            "key": "shizai-ai-1",
+            "isLeaf": true,
+            "filePath": "shizai/ai",
+            "department": "其他",
+            "roleCategory": "Agent 开发与运维",
+            "role": "Agent 运维实习（含开发任务）",
+            "tags": [
+              "Agent",
+              "Workflow",
+              "RAG",
+              "项目落地"
+            ],
+            "updatedAt": "2026-12-30",
+            "contentFormat": "short-qa-v2"
+          }
+        ]
+      }
+    ]
   }
 ]
