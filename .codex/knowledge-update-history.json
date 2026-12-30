@@ -9410,6 +9410,16 @@
       "recordedAt": "2026-12-29",
       "status": "pending",
       "reason": "Google Research 2026-12-22 and arXiv:2610.28797v1. Public engineering observations and paper experimental data are distinguished; two original factual illustrations no copied source artwork."
+    },
+    {
+      "key": "frontier-openai-research-oversight",
+      "label": "AI 改实验，不能只验结果",
+      "filePath": "frontier",
+      "action": "create",
+      "batch": "frontier-daily-20261230",
+      "recordedAt": "2026-12-30",
+      "status": "pending",
+      "reason": "OpenAI 2026-12-18 official primary report. Preserves design-decision and comprehension denominators; distinct from experiment correctness, two original fact illustrations, no copying source artwork."
     }
   ],
   "deliveryEvidence": {

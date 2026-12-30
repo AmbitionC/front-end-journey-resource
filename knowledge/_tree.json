@@ -2612,6 +2612,29 @@
         "key": "frontier-weekly",
         "children": [
           {
+            "label": "AI 改实验，不能只验结果",
+            "subtitle": "OpenAI 测量研究人员能否辨认 Codex 做过的实验设计决定",
+            "key": "frontier-openai-research-oversight",
+            "isLeaf": true,
+            "filePath": "frontier",
+            "contentStatus": "published",
+            "heat": 0,
+            "updatedAt": "2026-12-30",
+            "interviewBaseHeat": 0,
+            "quickRead": {
+              "text": "OpenAI 在内部研究中发现，Codex 越来越多地参与实验设计。94 名研究人员回答关于实际决定的理解题，在 266 道实际作答的题中正确率为 45%；最高重要度实际作答子集为 51%。这不是实验正确率。对于自动评测 Agent，应记录关键设计变动与批准版本，以便验收时核查样本、指标和原目标。"
+            },
+            "sources": [
+              {
+                "org": "OpenAI",
+                "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+                "url": "https://openai.com/index/human-oversight-of-ai-research/",
+                "date": "2026-12-18"
+              }
+            ],
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-openai-research-oversight-cover-v1.png"
+          },
+          {
             "label": "不用向量，也能看懂购物意图",
             "subtitle": "Google 用大模型发现购物主题，再用小模型分类，并为公开统计加上隐私约束",
             "key": "frontier-google-calliope",
