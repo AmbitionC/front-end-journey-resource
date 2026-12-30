@@ -198,6 +198,7 @@ trace 将 workflow/run、decision、activity、approval 和 operation ID 关联�
 - [华为 AI 应用三面：工程项目与 AI 编程](../../../interview/huawei/ai/huawei-ai-5.md)
 - [华为 AI 应用一面：Agent 与幻觉治理、K-Median 与滑动窗口](../../../interview/huawei/ai/huawei-ai-6.md)
 - [淘天 Agent 优化实习二面：意图识别项目深挖与购物 Agent 设计](../../../interview/alibaba/ai/alibaba-ai-38.md)
+- [实在智能 Agent 运维实习一面：项目落地、RAG 与编排](../../../interview/shizai/ai/shizai-ai-1.md)
 - [美团 Keeta Agent 一面：客服流程、偏好数据与链表](../../../interview/meituan/ai/meituan-ai-1.md)
 - [字节 AI 应用开发暑期实习二面：Agent 架构、文件系统、Skills 与 Harness](../../../interview/bytedance/base/bytedance-base-88.md)
 - [58同城 Agent 开发一面：MCP、数据查询与后端基础](../../../interview/58tongcheng/ai/58tongcheng-ai-1.md)
