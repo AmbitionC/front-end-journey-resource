@@ -1,23 +1,23 @@
-订单页只显示 20 条，数据库就只用看 20 条吗？要是能从一组已经排好序的已付款订单里往前读，找到 20 条就可以停。要是得先找出所有符合条件的订单再排序，同样一页结果，工作量就不同了。索引能把某些查找和排序的工作提前做掉，代价是占用空间，写入时还要维护它。
+索引（Index）是数据库提升查询性能的核心机制，本质上是用空间换时间的数据结构。对于 AI/Agent 后端工程师来说，无论是存储用户会话、向量元数据，还是构建 RAG 系统的检索层，索引设计可能影响扫描与回表成本，实际吞吐还要看查询、写入、锁和资源。
 
-下文以 MySQL 8.4 的 InnoDB 为例，除非另有说明，都假定表有主键。分页小例子自带四行数据，其余 SQL 片段需要相应的表、列和索引。执行计划里的数字是假设值，文中没有 MySQL 实测耗时。
+本文 SQL、迁移 SQL 与 EXPLAIN 输出均为教学示意，本次未连接数据库执行；应用字段到物理列名的映射须在实际项目核对。讨论 InnoDB 时以 MySQL 8.4 为基准。
 
 ## 贯穿案例：联合索引怎样处理租户订单
 
-假设 `id` 是主键。查询租户 A 已付款的最近 20 笔订单，按 `created_at DESC, id DESC` 排序。联合索引 `(tenant_id, status, created_at, id)` 先按租户分组，组内再按状态、时间、编号排列。前两列固定为 A 和 paid 时，可以从这组的末尾向前读。同一时刻有多笔订单，用编号排定先后。只取索引中已有的列，还有机会减少对原始行的访问。
+查询租户A已付款订单，按创建时间展示最近20条。候选键为 `(tenant_id,status,created_at,id)`。前两列等值把扫描限定在A/paid组，时间与唯一id提供稳定排序；只取索引中已有字段时有机会减少回表。若业务改为查询全部租户并按时间排序，原键先按租户组织，不能照搬这条有序扫描路径。
 
 再看约束：`UNIQUE(tenant_id,event_id)`可避免同一非空事件身份重复，MySQL可空唯一键允许多个NULL，所以未知event_id不能直接成为可靠去重依据。持久化与消息消费还须把事件账本和业务变更放在同一事务，见[异步任务与幂等](../api/async-job-queue.md)。
 
-只去掉租户条件，A 和 B 的订单仍各排各的。假设 B 组在索引末尾，最新一笔是昨天的，A 组却有今天的订单。继续从末尾取 20 笔，就可能漏掉全站最新的订单。[MySQL 的排序优化说明](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/order-by-optimization.html)区分了索引能否提供所需顺序和优化器是否选择这条路径。判断实际收益，还要固定数据、参数与返回列，比较执行计划和工作量。
+在相同数据、查询参数和返回合同下，读EXPLAIN的实际键、扫描区间、过滤及排序；有需要时在受控环境运行EXPLAIN ANALYZE，因为它会实际执行。这里没有运行数据库，因此不提供伪造耗时。“索引可用”“优化器选择它”“使用后更快”是三个不同问题。
 
 ## B+ 树：InnoDB 索引的底层结构
 
-InnoDB 的普通有序索引可以用 **B+ 树（B+ Tree）** 来理解。树的节点对应页，页是数据库成批管理和读取记录的单位。
+MySQL InnoDB 引擎默认采用 **B+ 树（B+ Tree）** 作为索引结构。理解它是理解一切索引行为的基础。
 
 B+ 树是多路平衡搜索树，与 B 树的核心区别在于：
 
 - **非叶节点保存用于导航的键与子页引用**，不存完整行，扇出与高度取决于页大小、键宽和数据量。
-- **顺着导航项到叶页找记录**。聚簇索引的叶页放行记录，二级索引的叶页放索引列和定位行所需的键。实际读多少页，还要看扫描范围、缓存与回表。
+- **所有数据行（或主键引用）只存在叶子节点**，具体访问成本仍受扫描范围、缓存与回表影响。
 - **叶子节点以双向链表相连**，天然支持范围扫描（`BETWEEN`、`ORDER BY`、`>/<`）。
 
 ```
@@ -45,11 +45,11 @@ B+ 树是多路平衡搜索树，与 B 树的核心区别在于：
 
 ### 聚簇索引 vs 二级索引
 
-拿一张有主键 `user_id`、还有 `email` 索引的用户表来看。通过邮箱能先找到编号 42，想看这位用户的完整资料，还要看资料存在哪一页。
+这是 InnoDB 中最重要的概念对，必须透彻理解。
 
-**聚簇索引（Clustered Index）**按键组织行，叶页存放行记录。InnoDB 每表只有一个聚簇索引。有主键时用主键。没有主键时，用第一个所有键列都声明为 `NOT NULL` 的唯一索引。两者都没有时，引擎用隐藏的行 ID 建聚簇索引。键有序不要求磁盘块连续。[MySQL 8.4 Reference: InnoDB Index Types](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-index-types.html)
+**聚簇索引（Clustered Index）**：叶子节点直接存放完整的行数据，InnoDB 以主键构建聚簇索引，一张表只能有一个。行由聚簇索引按键组织，但这不意味着物理磁盘块处处连续或I/O成本固定。（参见 [MySQL 8.4 Reference: InnoDB Index Types](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-index-types.html)）
 
-**二级索引（Secondary Index）**的叶页存索引列和定位聚簇记录的键。这张表里是邮箱和 `user_id`。按图从左往右看，若选了邮箱索引，查出的编号是 42，而用户资料里还有索引没存的列，就要拿 42 再查聚簇索引。这一步叫**回表（Table Lookup）**。
+**二级索引（Secondary Index，非主键索引）**：叶子节点存放的不是完整行数据，而是 **索引列值 + 主键值**。当查询需要获取索引列以外的字段时，必须用这个主键值再次查询聚簇索引，这个额外的一次查找称为 **回表（Table Lookup）**。
 
 ```mermaid
 flowchart LR
@@ -79,11 +79,11 @@ MemTable 满后可转为不可变表，由后台 flush 生成有序 SST 文件�
 
 ## 索引类型对比
 
-分类维度可以重叠。聚簇索引与二级索引描述 InnoDB 的存储角色，唯一与非唯一描述约束，单列与联合描述列数，全文与普通有序索引又是不同访问结构。例如一个二级索引可以同时是“联合、唯一”的，不能把下表各行当作互斥分类。
+分类维度可以重叠：主键与二级索引描述 InnoDB 的存储角色，唯一与非唯一描述约束，单列与联合描述列数，全文与普通有序索引又是不同访问结构。例如一个二级索引可以同时是“联合、唯一”的，不能把下表各行当作互斥分类。
 
 | 类型 | 英文 | 唯一性 | 允许 NULL | 说明 |
 |------|------|--------|-----------|------|
-| 主键索引 | Primary Key | 是 | 否 | 每表至多一个显式主键，有主键时用它聚簇 |
+| 主键索引 | Primary Key | 是 | 否 | 聚簇存储，每表一个 |
 | 唯一索引 | Unique Index | 是 | 是（多个 NULL） | 约束重复值，可回表 |
 | 普通索引 | Normal Index | 否 | 是 | 最常用，无约束 |
 | 复合索引 | Composite Index | 可选 | 是 | 多列组合，遵循最左前缀 |
@@ -118,18 +118,18 @@ CREATE TABLE registration_users (
 
 ## 最左前缀原则（Leftmost Prefix Rule）
 
-复合索引 `(a, b, c)` 按 `a → b → c` 排序。相同 `a` 的记录挨在一起，在里面才能连续找到一段相同的 `b`。下面只判断条件能否确定查找范围，实际选哪条路径要看计划。
+复合索引 `(a, b, c)` 在 B+ 树中以 `a → b → c` 的顺序组织排序，前导等值条件通常有利于定位连续范围；MySQL8.4在限定条件下也可能用skip scan，不能把缺前导列直接判为绝对未使用索引。
 
 ```sql
 -- 假设建立复合索引：INDEX idx_abc (a, b, c)
 
--- 下列条件可从最左列开始定位。是否选用 idx_abc 取决于代价
+-- ✅ 命中索引
 SELECT * FROM t WHERE a = 1;
 SELECT * FROM t WHERE a = 1 AND b = 2;
 SELECT * FROM t WHERE a = 1 AND b = 2 AND c = 3;
 SELECT * FROM t WHERE a = 1 AND b > 2;      -- a定位、b范围；后续列仍可能参与过滤/覆盖
 
--- 缺少 a，无法按普通最左前缀定位。即使扫描整个索引，也与按键定位不同
+-- 缺前导列：普通前缀定位受限，是否skip scan/全索引扫描须看实际plan
 SELECT * FROM t WHERE b = 2;
 SELECT * FROM t WHERE b = 2 AND c = 3;
 
@@ -137,7 +137,7 @@ SELECT * FROM t WHERE b = 2 AND c = 3;
 SELECT * FROM t WHERE a = 1 AND c = 3;      -- a定位，c可能用于索引内过滤
 ```
 
-**关键推论**　在 `a = 1 AND b > 2 AND c = 3` 中，先找到 `a = 1` 里 `b > 2` 的一段。每换一个 `b`，`c` 都重新排序，满足 `c = 3` 的记录可能散在多处。`c` 仍能参与过滤或覆盖。缺少前导列时，MySQL 8.4 在单表、只涉及索引列、后续键有范围条件等限制下还可能逐组跳跃扫描（Skip Scan）。上面的 `b = 2` 本身不足以说明能用这种计划。
+**关键推论**：范围查询（`>`、`<`、`BETWEEN`、`LIKE 'x%'`）之后的列通常不能像连续等值前缀一样缩小扫描区间，但仍可能用于索引条件下推、覆盖等。设计复合索引时，等值查询列应尽量靠前，范围查询列放后面。
 
 ## 覆盖索引（Covering Index）
 
@@ -153,9 +153,9 @@ InnoDB 的二级索引记录没有聚簇记录的完整版本信息。按 [MySQL
 SELECT name, age FROM users WHERE name = 'Alice';
 -- Extra: Using index
 
--- 若按 idx_name_age 查找，email 不在其中，需要回表
+-- ❌ 非覆盖：email 不在索引里，需要回表
 SELECT name, age, email FROM users WHERE name = 'Alice';
--- 也可能改选其他路径。Extra 的具体内容以实际计划为准
+-- Extra: (空) 或 Using where
 ```
 
 **高频接口优化技巧**：对 Agent 对话历史表（`session_id, user_id, created_at, content`）中，若频繁按 `session_id` 分页拉取 `user_id` 和 `created_at`，可评估 `INDEX(session_id, created_at, user_id)` 覆盖索引，减少获取这些字段的聚簇记录访问；仍须考虑 MVCC、实际扫描量及索引写入成本。
@@ -164,37 +164,37 @@ SELECT name, age, email FROM users WHERE name = 'Alice';
 
 `LIMIT 20 OFFSET 100000` 表示跳过前十万条符合结果顺序的行，再取二十条，不代表引擎能直接定位第十万条。若采用有序索引扫描，仍可能需要经过大量被跳过的索引项；若还需过滤、回表或排序，成本会进一步变化。先看实际扫描行数、过滤、排序及回表，而不是仅比较最终返回的二十行。[MySQL 8.4：SELECT 的 LIMIT 合同](https://dev.mysql.com/doc/refman/8.4/en/select.html)
 
-先看升序翻页。假定只看同一天的订单，时间用固定宽度的 `HH:MM` 表示，时间和唯一编号都非空且不变。四条订单按时间、编号排好，每页两条。第一页是 41、42，末行是 `(09:01, 42)`。同一分钟还有 43，下一页从哪里开始？下面用[公共表表达式](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/with.html)给出全部输入，可整段查询。
+分页必须有稳定且唯一的顺序。只按可能重复的 `created_at` 排序，同时间行的先后没有保证；可以用唯一 `id` 作为第二排序键。接续本文的租户订单例，下面是**升序向后翻页的教学 SQL，未在数据库执行**，假设时间与 id 非空且排序字段在翻页期间不可变，候选索引为 `(tenant_id,status,created_at,id)`：
 
 ```sql
-WITH orders (id, created_at, tenant_id, status) AS (
-    SELECT 41, '09:00', 'A', 'paid' UNION ALL SELECT 42, '09:01', 'A', 'paid'
-    UNION ALL SELECT 43, '09:01', 'A', 'paid' UNION ALL SELECT 44, '09:02', 'A', 'paid'
-)
-SELECT id, created_at FROM orders
-WHERE tenant_id = 'A' AND status = 'paid'
-  AND (created_at > '09:01' OR (created_at = '09:01' AND id > 42))
-ORDER BY created_at ASC, id ASC LIMIT 2;
+SELECT id, created_at
+FROM orders
+WHERE tenant_id = :tenant AND status = :status
+  AND (created_at > :last_time
+       OR (created_at = :last_time AND id > :last_id))
+ORDER BY created_at ASC, id ASC
+LIMIT 20;
 ```
 
-结果是 43、44。只用 `created_at > '09:01'` 接续，就只剩 44。同一分钟内，43 排在 42 后面，第二个条件正好把它找回来。删去以 `AND (created_at` 开头的整行条件，就能查第一页。换成降序时，两列都改为 `DESC`，两个 `>` 都改为 `<`。这时第一页是 44、43，续页要用新末行 `(09:01, 43)`，才能接上 42、41。真实订单页每次用上页末行的完整时间和编号作游标，绑定租户、筛选条件和顺序，服务端每次都要校验权限。能否用开头的联合索引减少跳过的行数，还要查计划。[MySQL 对并列值与 LIMIT 的说明](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html)
+首屏省去游标条件；下一屏带回上屏最后一行的时间与 id。游标还应绑定同一租户、过滤条件、排序方向及字段编码，服务端仍要独立授权和校验，不能信任客户端随意替换的值。用两个排序字段定位一个连续后续范围，是减少重复跳过前文的候选方案；是否选用相应范围及其实际收益，仍须用真实数据和执行计划验证。[MySQL：非唯一排序与 LIMIT](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html)
 
 游标并不自动提供跨请求的一致快照。并发插入、删除、状态变化或排序字段更新，都可能影响用户能看到的集合；产品需约定按实时列表继续、固定上界，还是使用服务端维护的快照/结果集。游标适合顺序接续，不能免费跳到任意第 N 页。随机页码、总数、向前翻页与长期保存游标各有额外合同；数据量和跳页需求可接受时，OFFSET 仍可能是更简单的选择，没有跨场景的固定提速倍数。
 
 ## EXPLAIN 执行计划解读
 
-普通 `EXPLAIN` 展示优化器准备怎么查。看候选索引 `possible_keys`、选中的 `key`，再看预计检查多少行。`EXPLAIN ANALYZE` 会实际运行语句并报告各步骤的耗时和行数，只在适合执行原语句的环境里使用。[MySQL 8.4 EXPLAIN 文档](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/explain.html)
+[MySQL 8.4 EXPLAIN 文档](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/explain.html) 定义了访问类型、候选/实际使用索引和额外执行信息；优化时要验证计划，而不是只凭索引名称判断是否命中。
+
 
 ```sql
-EXPLAIN FORMAT=TRADITIONAL SELECT * FROM orders WHERE user_id = 100 AND status = 1;
+EXPLAIN SELECT * FROM orders WHERE user_id = 100 AND status = 1;
 ```
 
-```text
-假设该例中 status 用数字编码，另有非唯一索引 idx_user(user_id)。示意计划只列关键字段。
-type   possible_keys   key        rows   filtered   Extra
-ref    idx_user        idx_user   100    5.00       Using where
-
-预计检查 100 行，按 5.00% 估算，约 5 行通过剩余筛选。
+```
++----+-------------+--------+------+------------------+---------+------+-------+-------------+
+| id | select_type | table  | type | possible_keys    | key     | rows | Extra |
++----+-------------+--------+------+------------------+---------+------+-------+-------------+
+|  1 | SIMPLE      | orders | ref  | idx_user_status  | idx_... |   5  | Using index condition |
++----+-------------+--------+------+------------------+---------+------+-------+-------------+
 ```
 
 ### type 字段：访问方式不是完整性能排行
@@ -204,7 +204,7 @@ ref    idx_user        idx_user   100    5.00       Using where
 | type 值 | 含义 | 性能 |
 |---------|------|------|
 | `system` | 表只有一行 | 单行访问 |
-| `const` | 例如主键或唯一索引的全部键列与非空常量等值比较，最多一行 | 单行定位 |
+| `const` | 主键或唯一索引等值匹配，最多一行 | 单行定位 |
 | `eq_ref` | JOIN时被驱动表唯一定位 | 成本还与外层行数有关 |
 | `ref` | 普通索引等值匹配，可能多行 | 看实际命中量 |
 | `range` | 索引范围扫描 | 看范围宽度与回表 |
@@ -217,9 +217,9 @@ ref    idx_user        idx_user   100    5.00       Using where
 |----------|------|------|
 | `Using index` | 查询列被索引覆盖；MVCC 等情形仍可能访问聚簇记录 | 结合可见性和实际工作量判断 |
 | `Using where` | 用 WHERE 条件筛选行；本身不证明使用了索引 | 结合 `type`、`key` 和条件判断 |
-| `Using filesort` | 当前计划需要额外排序，不一定写磁盘 | 比较利用索引顺序与另行排序的实际成本 |
+| `Using filesort` | 排序无法利用索引，需额外排序操作 | 考虑调整索引列顺序 |
 | `Using temporary` | 使用了临时表（GROUP BY/DISTINCT） | 优化 SQL 或加索引 |
-| `Using index condition` | 引擎先按索引中的字段筛选，再取通过筛选的完整行 | [InnoDB 的索引条件下推（ICP）](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/index-condition-pushdown-optimization.html)仅用于符合条件的二级索引访问，不能当成覆盖索引 |
+| `Using index condition` | 索引条件下推（ICP），减少回表次数 | MySQL 5.6+ 自动优化 |
 
 ## 索引失效场景
 
@@ -232,8 +232,8 @@ SELECT * FROM t WHERE create_time >= '2024-01-01'
   AND create_time < '2025-01-01';                      -- 保持原列的范围/等值条件
 
 -- 2. 隐式类型转换（列为 VARCHAR，传入数字）
-SELECT * FROM t WHERE phone = 123;      -- 数字比较，'00123' 也可能匹配
-SELECT * FROM t WHERE phone = '123';    -- 字符串比较。先确认业务是否要保留前导零
+SELECT * FROM t WHERE phone = 13800138000;             -- 普通索引定位可能受限（MySQL 将 phone 转为数字）
+SELECT * FROM t WHERE phone = '13800138000';           -- 保持原列的范围/等值条件
 
 -- 3. LIKE 以通配符开头
 SELECT * FROM t WHERE name LIKE '%Alice';              -- 普通索引定位可能受限
@@ -243,8 +243,8 @@ SELECT * FROM t WHERE name LIKE 'Alice%';              -- 保持原列的范围/
 -- a有索引、b无索引，简单Index Merge受限；实际是否全扫描看成本
 SELECT * FROM t WHERE a = 1 OR b = 2;                 -- 是否全扫描由实际成本决定
 
--- 5. NOT IN 的过滤比例会影响选择，不能仅凭写法断言全表扫描
-SELECT * FROM t WHERE id NOT IN (1, 2, 3);
+-- 5. NOT IN / NOT EXISTS（优化器可能放弃索引）
+SELECT * FROM t WHERE id NOT IN (1, 2, 3);            -- ⚠️ 视数据量决定
 
 -- 6. 索引列参与计算
 SELECT * FROM t WHERE id + 1 = 10;                    -- 普通索引定位可能受限
@@ -284,7 +284,7 @@ CREATE INDEX idx_user_created ON agent_sessions (user_id, created_at DESC);
 
 对于 **RAG（Retrieval-Augmented Generation）** 系统，检索层是关键路径：
 
-- **MySQL FULLTEXT 全文索引**基于倒排索引（Inverted Index），可以与向量召回结合做混合检索（Hybrid Search）。下面假设 `content` 是可建全文索引的文本列。默认解析器依赖分隔符，连续中文不能指望它按预期分词。可以预先分词或评估 [ngram 解析器](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/fulltext-natural-language.html)，再用真实查询检查召回。
+- **MySQL FULLTEXT 全文索引**：基于倒排索引（Inverted Index），适合中小规模文档的关键词召回。可作为 Embedding 向量检索的补充，实现混合检索（Hybrid Search）。
 
 ```sql
 -- 创建全文索引
@@ -298,18 +298,18 @@ ORDER BY score DESC
 LIMIT 10;
 ```
 
-- **向量检索要先确认版本与产品形态**。MySQL 8.4 的数据类型中没有 `VECTOR`。本文对照的 MySQL 9.7 虽提供 `VECTOR(N)` 列，但官方文档明确说明该列不能作为任何类型的 key。因此，不能把 `VECTOR INDEX` DDL 当作 MySQL Community Server 的通用能力。需要 ANN 检索时，应按实际部署选择专用向量数据库或具备向量检索能力的云产品，并单独验证版本、版本形态与索引语法。
+- **向量检索要先确认版本与产品形态**：MySQL 8.4 的数据类型中没有 `VECTOR`；MySQL 9.x 虽提供 `VECTOR(N)` 列，但官方文档明确说明该列不能作为任何类型的 key。因此，不能把 `VECTOR INDEX` DDL 当作 MySQL Community Server 的通用能力。需要 ANN 检索时，应按实际部署选择专用向量数据库或具备向量检索能力的云产品，并单独验证版本、版本形态与索引语法。
 
 ```sql
--- 假设 id 是主键。先在 MySQL 中筛选候选 ID，再交给向量检索层。
--- 两个 ? 是预处理语句的绑定参数。只在授权范围内按时间与主键截取候选。
+-- 在 MySQL 中先用普通索引缩小租户与知识库范围，
+-- 再把候选 ID 交给实际的向量检索层做语义排序。
 CREATE INDEX idx_chunk_scope
-ON knowledge_chunks (tenant_id, knowledge_base_id, created_at, id);
+ON knowledge_chunks (tenant_id, knowledge_base_id, created_at);
 
 SELECT id
 FROM knowledge_chunks
 WHERE tenant_id = ? AND knowledge_base_id = ?
-ORDER BY created_at DESC, id DESC
+ORDER BY created_at DESC
 LIMIT 1000;
 ```
 
@@ -318,13 +318,13 @@ LIMIT 1000;
 ## 常见误区
 
 **误区一：索引越多越好**
-多维护一棵索引就多一份存储和写入成本。改动索引列时要维护相应条目，只改不参与任何二级索引的备注，通常无须重写所有二级索引。逻辑维护也不等于同步刷盘。MySQL 8.4 默认关闭[变更缓冲](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-parameters.html#sysvar_innodb_change_buffering)，启用后，部分符合条件的二级索引页修改可以延后合并。
+索引需要维护。每次 `INSERT`/`UPDATE`/`DELETE` 都要同步更新所有相关索引的 B+ 树，写密集的表（如 Agent 日志表、消息流水）堆砌索引会严重影响写吞吐。
 
 **误区二：对频繁更新的列加索引**
 例如 `last_active_at` 每次请求都更新，在其上建索引会增加索引维护，不是每次都重平衡；是否值得取决于读取收益和实际写入成本。可考虑延迟写入或冷热分离。
 
 **误区三：前缀索引一定节省空间**
-`INDEX(email(20))` 只保存邮箱的前缀。值大多很短时，节省可能很小。若要返回完整的长邮箱，仅凭这段前缀无法还原后半截，还要读原记录。若建立唯一前缀索引，两个不同邮箱只要前缀相同也可能冲突。
+前缀索引（`INDEX(email(20))`）减少了索引体积，但无法用于覆盖索引，因为前缀不等于完整列值，仍需回表。
 
 **误区四：`IN (...)` 一定走 range 扫描**
 `IN` 中的值过多时（受分布与优化器资源、成本影响，没有通用条数门槛），优化器可能放弃索引走全表扫描，应限制 `IN` 的列表长度或改写为子查询。
@@ -346,7 +346,7 @@ InnoDB 支持对 `NULL` 列建索引，`NULL` 值会被存储在索引中。但 
 普通InnoDB索引把数据记录入口放在叶页，内部页用多路导航项定位，叶页有序连接便于范围扫描。教科书B树可在内部节点存记录或引用，因此两者的导航扇出和范围遍历方式不同；这不意味着B树不支持范围。哈希访问按键定位，不提供同一套有序范围路径；实际选择还看页、键宽、缓存和维护成本，不给固定I/O或速度排名。
 
 **Q：聚簇索引和非聚簇索引的区别？**
-聚簇索引的叶页按聚簇键组织行记录。其他索引是二级索引，记录索引列及聚簇键，取缺失列时要回表。InnoDB 优先用主键聚簇，没有主键时依次考虑首个所有键列均声明非空的唯一索引和隐藏行 ID。
+聚簇索引叶子节点即数据行本身（物理存储有序）；非聚簇索引（二级索引）叶子节点存主键值，查完整行需回表。InnoDB 每表必须有聚簇索引，优先取主键，无主键则取第一个唯一非空索引，否则生成隐藏 rowid。
 
 **Q：什么是回表，如何避免？**
 经二级索引中的主键再访问聚簇记录，通常称为回表。让索引覆盖查询所需列，可减少为取缺失列而回表；但二级记录删除标记或较新事务更新索引页时，MVCC 仍可能要求查聚簇记录与 undo，不能承诺完全避免。
@@ -407,7 +407,7 @@ InnoDB 使用的 B+ 树，下面哪一项正确？
 - C. 是一棵二叉树
 - D. 不支持范围查询
 
-**答案：A。** 普通有序 B+ 树的非叶节点存导航键和子页引用，叶子链支持 BETWEEN 等范围扫描。
+**答案：A。** 非叶节点只存导航键，叶子链表天然支持 BETWEEN 等范围扫描。
 
 ### 高频考点题 2：联合索引顺序
 
@@ -418,7 +418,7 @@ InnoDB 使用的 B+ 树，下面哪一项正确？
 - C. `(status)`
 - D. `(created_at)`
 
-**答案：A。** 等值条件在前、排序列在后，是有机会按索引顺序取前 20 条、避免额外排序的候选，仍要核实际计划。若时间相同，稳定分页还需同一排序中的唯一键。
+**答案：A。** 等值条件在前，排序列在后，可以直接按索引顺序取前 20 条，避免 filesort。
 
 ### 高频考点题 3：回表
 

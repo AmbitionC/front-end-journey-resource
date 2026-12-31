@@ -1,9 +1,7 @@
-切换待办页的主题，搜索词没变，列表却又筛了一遍。`useMemo` 能省去重复筛选，`useCallback` 能把上次那个函数交给子组件。子组件能否跳过这次渲染，还要看它收到的其他参数。去掉这两个 Hook，筛选结果和提交目标都该照样正确。
+`useMemo` 和 `useCallback` 只是在依赖不变时复用值或函数引用的性能工具，不会让组件“天然不渲染”，也不应承担正确性。优化顺序应是定位真实慢点、理解 render 与 commit、修复状态边界，再在有引用稳定需求的地方 memoize，并用 Profiler 验证收益。
 
-先看图中间一行。假设没有启用 React Compiler，子组件用了默认的 `memo`，除了回调以外的 props、子组件自己的状态和读到的 context 都没变。观察换一个回调引用会怎样。
-
-![无 React Compiler 且父组件重新创建子元素的示例。新建对象或函数引用可能使 memo 浅比较不通过；依赖不变时可复用引用，其他 props、state、context 不变时 memo 子组件通常跳过渲染；普通子组件通常仍渲染，但稳定引用可能另有用途。useMemo 也可能省去重复计算；render 不等于 commit。依赖写全，结合实际命中和交互耗时，再用 Profiler 判断。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/usecallback-usememo-memo-compare-anim-v2.dark.png)
-*父组件再次执行，页面未必有变化。下游比较引用时，稳定的回调才有机会帮它少做工作。即便没人比较，`useMemo` 也可能省下计算本身。*
+![父组件 state 更新后，父组件函数重跑，并为子组件重新创建 props。之后分三种情况。第一种：每次 render 都新建对象字面量或箭头函数，memo 子组件用 Object.is 做浅比较时引用不相等，子组件照样 render。第二种：用 useMemo 或 useCallback 且依赖不变，传下去的引用和上次相同，memo 浅比较通过，跳过子组件 render。第三种：用了 useCallback，但子组件没有包 memo，也没有别的 Hook 依赖这个函数，没有人比较引用，子组件照样 render，包装白做。底部说明 render 不等于 commit：render 只计算下一棵 UI，commit 才把差异改到 DOM；应先用 Profiler 找到真正的慢点，再决定要不要 memo。Hook 依赖要写全，漏掉会形成 stale closure；依赖频繁变化时 memo 没有意义，应该删掉](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/usecallback-usememo-memo-compare-anim.dark.png)
+*图：父组件 render 不等于 DOM 更新；稳定引用只有在下游做相等比较或依赖它时才可能减少工作。*
 
 ## 先理解 React 的工作
 
@@ -13,7 +11,7 @@
 
 ## `useMemo` 缓存计算结果
 
-下面是函数组件顶层的片段，假设已从 React 导入两个 Hook，`filterTodos` 是组件外的纯函数。[React useMemo](https://react.dev/reference/react/useMemo) 用 `Object.is` 逐项比较本次和上次渲染的依赖。
+[React useMemo](https://react.dev/reference/react/useMemo)在依赖按 `Object.is` 比较不变时复用上次计算值：
 
 ```jsx
 const visibleTodos = useMemo(
@@ -22,15 +20,13 @@ const visibleTodos = useMemo(
 );
 ```
 
-假设列表是“买茶、买米”，搜索词是“茶”。第一次筛出“买茶”。只切换主题，`todos` 仍指向原数组，`query` 也没变，缓存还在就能直接复用上次的结果。只把 `todos` 换成内容相同的 `[...todos]`，引用变了，就得重新筛一遍。结果相同，做的工作却不同。
-
-这适合昂贵的纯计算，或为 `memo` 子组件提供稳定对象。像 `a + b` 这样便宜的计算往往不值得。组件首次挂载就挂起时，React 可以丢弃缓存。即便重新计算，业务结果也应正确。
+适合昂贵纯计算，或为 `memo` 子组件提供稳定对象/数组。若计算只是 `a + b`，依赖比较、Hook 管理和代码复杂度可能高于收益。React 也可能基于平台行为丢弃缓存，所以业务正确性不能依赖“只计算一次”。
 
 计算函数在 render 期间执行，必须纯净，不能发请求、改 DOM 或修改输入数组。开发 Strict Mode 可能重复调用以发现副作用；有副作用的 memo 是 bug，不是 Strict Mode 问题。
 
 ## `useCallback` 缓存函数身份
 
-[React useCallback](https://react.dev/reference/react/useCallback) 返回函数引用，React 不会在这里替你调用 `save`。假设 `save` 从模块导入，`projectId` 来自组件的 props。
+[React useCallback](https://react.dev/reference/react/useCallback)等价于缓存函数本身，而非缓存调用结果：
 
 ```jsx
 const handleSubmit = useCallback((payload) => {
@@ -38,34 +34,27 @@ const handleSubmit = useCallback((payload) => {
 }, [projectId]);
 ```
 
-项目从 A 切到 B，`[projectId]` 变了，提交时就会用 B。若误写成 `[]` 且旧回调仍被复用，页面已经显示 B，提交的却是 A。若 `save` 也从 props 传入，它同样要写进依赖。
-
-传给 `memo` 子组件时，稳定的函数引用能让这个 prop 的比较通过。如果其他 Hook 依赖这个函数，稳定引用也有用。例如订阅条件没变，Effect 就不必因为换了一个函数而重新订阅。
+它在两类场景有意义：函数作为 prop 传给 `memo` 子组件，稳定身份能让 shallow compare 通过；函数是其他 Hook 的依赖，稳定能避免 Effect/订阅无必要重建。若下游不比较引用，包装不会阻止任何 render。
 
 ## `memo` 与引用稳定必须配套
 
-[`React.memo`](https://react.dev/reference/react/memo) 默认逐个用 `Object.is` 比较 props。即使回调稳定，每次新传 `options={{}}` 也会让比较失败。所有 props 都相等，React 通常可以跳过这次由父组件引起的渲染，但没有保证。子组件自身的状态或它读取的 context 变化时，仍会触发渲染。
+`React.memo` 默认浅比较 props。父组件每次创建 `{}`、`[]` 或新函数，会让比较失败；此时 useMemo/useCallback 可稳定引用。但若其他 prop 总在变化，优化仍无效。
 
 自定义 comparator 必须比较所有影响渲染的 prop，包括函数闭包；漏掉会让子组件看到陈旧 handler。深比较可能比重新 render 更慢，并在数据结构增长时突然恶化。
 
-能让子组件只接收 `selected` 这个布尔值，就不必把整条记录传给它。把状态放到最靠近使用方的组件，或用 `children` 传入子树，也能减少无关更新。
+更优先的是让 props 最小且语义稳定：传 `selected` 布尔值而不是整个 mutable record；children composition 让局部状态不牵动昂贵子树；把状态放到最近 owner。
 
 ## Dependency 与闭包
 
-把回调读取的响应式值写进依赖，避免它一直读到旧值（stale closure）。看到 `exhaustive-deps` 提示时，先分清回调要读取旧列表，还是只要告诉 React 怎么更新列表。
-
-例如在支持 `crypto.randomUUID()` 的环境中，`addTodo` 在点击时调用，`setTodos` 是 `useState` 返回的稳定更新函数。
+Hook 内读取的 reactive value 应进入依赖。遗漏会形成 stale closure：回调捕获旧 state/prop。eslint exhaustive-deps 是设计反馈，不应随意禁用。依赖太多时，先问逻辑是否应移入 Effect、移出组件或使用 state updater。
 
 ```jsx
 const addTodo = useCallback((text) => {
-  const item = { id: crypto.randomUUID(), text };
-  setTodos(list => [...list, item]);
+  setTodos(list => [...list, { id: crypto.randomUUID(), text }]);
 }, []);
 ```
 
-每次点击先创建一条待办，再把更新函数交给 React。React 会把待处理的列表传给它，所以回调不用捕获 `todos`。开发环境下，[严格模式可能调用两次更新函数](https://react.dev/reference/react/useState#my-initializer-or-updater-function-runs-twice)，丢弃其中一次的结果。同一次点击、同一份列表，两次算出的待办 ID 应相同。若在 `list => …` 里面生成随机 ID，这一点就无法保证。
-
-`useRef` 可保存不驱动 render 的可变值，却不应成为逃避依赖的隐藏状态库。
+使用 updater 让回调不必读取当前 todos，但只在逻辑确实基于最新状态时适用。`useRef` 可保存不驱动 render 的可变值，却不应成为逃避依赖的隐藏状态库。
 
 ## Effects 往往是性能根因
 
@@ -75,19 +64,19 @@ Effect 中同步 setState 会产生额外 render；对象/函数依赖每次变�
 
 ## React Compiler 的影响
 
-[React Compiler](https://react.dev/learn/react-compiler/introduction) 在构建时工作。项目启用了它，且这段组件代码确实被编译优化时，值、函数和子组件都可能自动得到复用。仅凭 React 版本不能判定这项优化已生效。纯渲染、正确依赖和性能测量仍然重要。
+React 文档指出 React Compiler 可自动 memoize 值和函数，减少手写 useMemo/useCallback。即使启用 Compiler，仍需正确状态边界、纯 render 和 profiling；手工 memo 可在互操作或明确热点保留，但不再是默认仪式。
 
 库 API 不应强迫消费者为每个 handler 手工 useCallback 才能正确。若组件性能依赖稳定 prop，在文档说明并考虑内部架构。
 
 ## 什么时候删掉 memoization
 
-对比同一个交互优化前后的耗时。若依赖每次都变，或者计算很便宜、下游也不依赖引用，测下来没有收益就可以删掉缓存。即便搜索词经常变，也要看两次输入之间有没有大量无关更新，能省下多少筛选工作。
+依赖频繁变化、计算很便宜、组件不慢、或 memo 造成难懂依赖时就删除。优化要比较交互的 Profiler before/after，不只看 render count；少一次微小 render 但增加内存和比较未必是收益。
 
 列表性能还可能由虚拟化、图片、布局和 DOM 数量主导。memo 不能修复不稳定 key；key 变化会 remount，缓存引用也无效。
 
 ## 验证清单
 
-用代表性数据和生产构建对比操作延迟。若用 React 的 [`<Profiler>`](https://react.dev/reference/react/Profiler) 测量子树，普通生产构建默认关闭这项分析，需要使用启用了 profiling 的构建。`actualDuration` 是本次更新中子树花在渲染上的时间，`commitTime` 是提交时刻。另测依赖变化后值和回调是否更新、严格模式下是否保持纯净、自定义比较器有没有漏掉 prop。
+用生产构建或接近生产环境测代表性数据，记录交互、commit duration、render 原因和次数。测试依赖变化后值/handler 更新，避免 stale closure；Strict Mode 下无副作用；自定义 comparator 不漏 prop。
 
 判断是否使用两个 Hook 的简短路径是：这里真的慢吗？昂贵的是哪个计算/子树？下游是否依赖引用相等？依赖是否正确？Profiler 是否证明净收益？任一答案不清楚，就先保持简单。
 
@@ -106,18 +95,18 @@ useCallback 缓存的是什么？
 
 ### 高频考点题 2：单独使用 useCallback
 
-未启用 React Compiler，父组件每次重新渲染时都新建普通子组件元素（没有 React.memo，也没有其他自动跳过的机制），并传入 useCallback 包过的函数。子组件还会重新渲染吗？
+子组件没有用 React.memo 包裹，父组件给它传了 useCallback 包过的函数，子组件还会随父组件重新渲染吗？
 
 - A. 不会，useCallback 阻止了渲染
 - B. 不会，函数引用没变就不渲染
-- C. 通常会，useCallback 本身不阻止子组件渲染
+- C. 会，没有 memo 时引用稳定没有用
 - D. 只有首次会渲染
 
-**答案：C。** memo 浅比较 props，其他条件不变时，稳定引用可使子组件通常跳过渲染。没有下游比较，useMemo 在依赖不变时本身仍可能省去重复计算。
+**答案：C。** memo 浅比较 props 和稳定引用需要配套才有效果。
 
 ### 高频考点题 3：遗漏依赖
 
-useCallback 的依赖数组漏写了它读取的 state，如果只有这个 state 变化、其他依赖不变且仍复用原回调，会怎样？
+useCallback 的依赖数组漏写了它读取的 state，会怎样？
 
 - A. 没有影响
 - B. 组件会无限重新渲染

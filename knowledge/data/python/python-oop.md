@@ -1,9 +1,9 @@
-![Python 默认 obj.attr 查找（未自定义 __getattribute__）：先沿类型 MRO 找到同名类属性；若为可读取的数据描述符（定义 __set__ 或 __delete__，并实现 __get__），比如 property；第二步，实例自己的 __dict__；第三步，非数据描述符和类属性，比如普通方法；第四步，前面都没找到才调用 __getattr__；最后抛出 AttributeError。MRO 是 C3 线性化的结果：class D(B, C) 的查找顺序是 D、B、C、A、object，共同基类 A 排在两个父类之后。另外两条：组合优于继承，持有对象再委托；可变类属性未被实例覆盖时可能被多个实例共享](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-object-model-attribute-lookup-v3.dark.png)
+![Python 读取 obj.attr 时的查找顺序。第一步，沿类型的 MRO 找数据描述符，也就是定义了 __set__ 的属性，比如 property；第二步，实例自己的 __dict__；第三步，非数据描述符和类属性，比如普通方法；第四步，前面都没找到才调用 __getattr__；最后抛出 AttributeError。MRO 是 C3 线性化的结果：class D(B, C) 的查找顺序是 D、B、C、A、object，共同基类 A 排在两个父类之后。另外两条：组合优于继承，持有对象再委托；可变的类属性会被所有实例共享](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-object-model-attribute-lookup-v2.dark.png)
 *图：obj.attr 依次查数据描述符、实例 __dict__、类属性，最后才调 __getattr__；类上的查找顺序由 C3 线性化得到的 MRO 决定。*
 
 ---
 
-Python 在 AI/Agent 工程中使用广泛，许多框架提供 Python API，但具体实现还可能包含 TypeScript、Rust、C/C++ 或远程服务。理解 Python 的数据模型与面向对象机制，有助于阅读 Python 侧源码并设计清晰的扩展接口。以下示例使用 Python 3.10+ 类型注解语法；教学代码不调用真实模型。
+Python 在 AI/Agent 工程中使用广泛，许多框架提供 Python API，但具体实现还可能包含 TypeScript、Rust、C/C++ 或远程服务。理解 Python 的数据模型与面向对象机制，有助于阅读 Python 侧源码并设计清晰的扩展接口。
 
 ## 核心数据类型（Core Data Types）
 
@@ -13,7 +13,7 @@ Python 里"一切皆对象"，连 `42`、`True`、`None` 都是对象，都有�
 |------|------|--------|------|
 | `int` | `42`, `-7` | 是 | 任意精度，无溢出 |
 | `float` | `3.14` | 是 | IEEE 754 双精度 |
-| `str` | `"hello"` | 是 | Unicode，切片产生字符串结果，不保证对象身份不同 |
+| `str` | `"hello"` | 是 | Unicode，切片产生新对象 |
 | `bool` | `True/False` | 是 | `int` 子类，`True == 1` |
 | `None` | `None` | 是 | 单例，用 `is` 判断 |
 
@@ -52,11 +52,11 @@ print(docs)  # ["doc1", "doc2"]
 **AI 场景选型建议：**
 
 - **`list`**：存储有序的文档块（chunks）、对话历史（conversation history）。需要索引访问时首选。
-- **`tuple`**：函数返回多个值、配置常量、作为字典键（如坐标 `(row, col)`）。只保证 tuple 的元素引用不能被替换；内部可变对象仍能变化，所有元素可哈希时才可作为键。
+- **`tuple`**：函数返回多个值、配置常量、作为字典键（如坐标 `(row, col)`）。不可变保证数据完整性。
 - **`dict`**：工具注册表（tool registry）、元数据（metadata）存储、LLM 的消息结构 `{"role": "user", "content": "..."}`。
 - **`set`**：去重已访问 URL、快速判断 token 是否在词表中（`O(1)` vs list 的 `O(n)`）。
 
-**list 和 tuple 谁更占内存？** 元素相同时，list 通常更大。原因有两个：一是 list 的元素存放在单独申请的数组里，对象本身还要记录容量；tuple 创建后长度固定，元素指针直接跟在对象头后面，结构更紧凑。二是 list 为了让 `append` 均摊 O(1)，扩容时会多申请一些空位，`len` 小于实际容量。用 `sys.getsizeof` 可以观察到这一点：在 64 位 CPython 3.7 上，三个元素的 list 是 120 字节，tuple 是 80 字节；对一个空 list 连续 append，大小会按 104、136、200 这样阶梯式增长，而不是每加一个元素涨 8 字节。具体字节数随 Python 版本和平台变化，这种 CPython list 的容量管理通常增加开销，不能推广到所有可变对象或所有 Python 实现。注意 `getsizeof` 只统计容器本身，不包含元素对象。
+**list 和 tuple 谁更占内存？** 元素相同时，list 通常更大。原因有两个：一是 list 的元素存放在单独申请的数组里，对象本身还要记录容量；tuple 创建后长度固定，元素指针直接跟在对象头后面，结构更紧凑。二是 list 为了让 `append` 均摊 O(1)，扩容时会多申请一些空位，`len` 小于实际容量。用 `sys.getsizeof` 可以观察到这一点：在 64 位 CPython 3.7 上，三个元素的 list 是 120 字节，tuple 是 80 字节；对一个空 list 连续 append，大小会按 104、136、200 这样阶梯式增长，而不是每加一个元素涨 8 字节。具体字节数随 Python 版本和平台变化，“可变带来额外开销”这个结论不变。注意 `getsizeof` 只统计容器本身，不包含元素对象。
 
 ```python
 # RAG 场景：用 dict 存储文档块与向量的映射
@@ -89,9 +89,7 @@ class EmbeddingModel:
     def __init__(self, model_name: str, dim: int | None = None):
         # 实例属性：每个实例独有
         self.model_name = model_name
-        self.dim = self.default_dim if dim is None else dim
-        if self.dim <= 0:
-            raise ValueError("dim must be positive")
+        self.dim = dim or self.default_dim
         self._cache: dict = {}
 
     # 实例方法：操作实例状态，第一个参数是 self
@@ -109,17 +107,13 @@ class EmbeddingModel:
     # 静态方法：不依赖类或实例状态的工具函数
     @staticmethod
     def cosine_similarity(a: list[float], b: list[float]) -> float:
-        if not a or len(a) != len(b):
-            raise ValueError("vectors must have matching positive dimension")
         dot = sum(x * y for x, y in zip(a, b))
         norm_a = sum(x**2 for x in a) ** 0.5
         norm_b = sum(x**2 for x in b) ** 0.5
-        if norm_a == 0 or norm_b == 0:
-            raise ValueError("cosine undefined for zero vector")
-        return dot / (norm_a * norm_b)
+        return dot / (norm_a * norm_b + 1e-8)
 ```
 
-**类属性陷阱**：对普通可写类属性通过实例赋值通常创建同名实例属性，数据描述符、自定义 __setattr__ 或 slots 可改变行为，不影响其他实例。若类属性是可变对象（如 `list`），多个实例共享同一个列表，修改一个会影响所有实例——这是常见 Bug 来源。
+**类属性陷阱**：通过实例对类属性赋值，只会在实例上创建同名实例属性，不影响其他实例。若类属性是可变对象（如 `list`），多个实例共享同一个列表，修改一个会影响所有实例——这是常见 Bug 来源。
 
 ## 继承与多态（Inheritance & Polymorphism）
 
@@ -152,23 +146,18 @@ Python 使用 **C3 线性化算法** 确定多继承时的方法查找顺序，�
 graph TD
     A[object] --> B[LogMixin]
     A --> C[CacheMixin]
-    A --> E[BaseAgent]
     B --> D[ChatAgent]
     C --> D
-    E --> D
 ```
 
 ```python
 class LogMixin:
     def run(self, input: str) -> str:
-        print("[LOG] request received")  # 不记录用户原始内容
+        print(f"[LOG] input={input}")
         return super().run(input)  # super() 遵循 MRO，不是"父类"
 
 class CacheMixin:
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self._cache = {}  # 每实例独立；生产还须按数据权限与版本限定
-
+    _cache: dict = {}
     def run(self, input: str) -> str:
         if input in self._cache:
             return self._cache[input]
@@ -189,7 +178,7 @@ agent = ChatAgent()
 agent.run("hello")  # LogMixin.run -> CacheMixin.run -> BaseAgent.run
 ```
 
-`super()` 调用的是 MRO 中**从当前类后开始查找该方法**，而非简单的父类。这是 Mixin 模式能正确协作的关键。
+`super()` 调用的是 MRO 链中**当前类的下一个**，而非简单的父类。这是 Mixin 模式能正确协作的关键。
 
 ## 魔术方法（Dunder Methods）
 
@@ -205,16 +194,14 @@ agent.run("hello")  # LogMixin.run -> CacheMixin.run -> BaseAgent.run
 | `__iter__` | `for x in obj` | 遍历检索结果 |
 
 ```python
-from typing import Callable
-
 class ToolRegistry:
     def __init__(self):
-        self._tools: dict[str, Callable] = {}
+        self._tools: dict[str, callable] = {}
 
-    def register(self, name: str, fn: Callable) -> None:
+    def register(self, name: str, fn: callable) -> None:
         self._tools[name] = fn
 
-    def __getitem__(self, name: str) -> Callable:
+    def __getitem__(self, name: str) -> callable:
         return self._tools[name]  # registry["search"]
 
     def __len__(self) -> int:
@@ -257,7 +244,7 @@ chunk_id, score, text = result  # 支持解包
 print(result.score)             # 支持按名访问
 ```
 
-`@dataclass(frozen=True)` 限制普通字段重新赋值；默认 eq=True 时生成 `__hash__`，当字段可哈希、内容哈希稳定时才可作为集合元素或字典键，适合表示配置快照（config snapshot）。
+`@dataclass(frozen=True)` 使实例不可变并自动生成 `__hash__`，可放入集合或作字典键，适合表示不可变的配置快照（config snapshot）。
 
 ## 协议（Protocol）与鸭子类型（Duck Typing）
 
@@ -285,7 +272,7 @@ def build_rag_pipeline(store: Retrievable) -> None:
     docs = store.retrieve("what is RAG?", top_k=3)
 
 store = VectorStore()
-print(isinstance(store, Retrievable))  # True（需要 @runtime_checkable；仅检查协议成员存在性，不验证签名或语义）
+print(isinstance(store, Retrievable))  # True（需要 @runtime_checkable）
 build_rag_pipeline(store)              # 类型检查通过
 ```
 
@@ -301,7 +288,7 @@ from dataclasses import dataclass, field
 from typing import Protocol
 
 # ── 数据结构 ──────────────────────────────────────────
-@dataclass(frozen=True)
+@dataclass
 class Message:
     role: str   # "user" | "assistant" | "tool"
     content: str
@@ -341,7 +328,7 @@ class InMemoryMemory(BaseMemory):
 class BaseAgent(ABC):
     def __init__(self, name: str, memory: BaseMemory | None = None):
         self.name = name
-        self.memory = memory if memory is not None else InMemoryMemory()
+        self.memory = memory or InMemoryMemory()
         self._tools: dict[str, ToolProtocol] = {}
 
     def register_tool(self, tool: ToolProtocol) -> None:
@@ -429,18 +416,18 @@ class Agent:
 
 **3. `is` 与 `==` 混用**
 
-`is` 比较对象身份（CPython 地址实现细节并非语言保证），`==` 比较值。`None`、`True`、`False` 是单例，用 `is` 判断；其他情况几乎都应用 `==`。CPython 某些小整数和字符串可能复用，`a is b` 可能为 `True`，但不可依赖。
+`is` 比较对象身份（内存地址），`==` 比较值。`None`、`True`、`False` 是单例，用 `is` 判断；其他情况几乎都应用 `==`。小整数（-5 到 256）和短字符串有缓存，`a is b` 可能为 `True`，但不可依赖。
 
 **4. 忽略 `super()` 的 MRO 语义**
 
-在多继承 Mixin 模式中，`super()` 不是"调父类"，而是"调 MRO 中从当前类之后继续查找指定方法"。每个 Mixin 都应调用 `super().method()`，否则链会断裂，某些基类方法永远不会被调用。
+在多继承 Mixin 模式中，`super()` 不是"调父类"，而是"调 MRO 链的下一个"。每个 Mixin 都应调用 `super().method()`，否则链会断裂，某些基类方法永远不会被调用。
 
 ## 最佳实践
 
 - **优先使用 `dataclass` 或 `NamedTuple`** 表示纯数据结构，减少样板代码。
 - **用 `Protocol` 定义接口**，而非强制继承 ABC，提升模块间的解耦程度（尤其集成第三方库时）。
 - **`ABC` 用于框架骨架**：当你要强制子类实现某些方法，且子类明确属于你的框架体系时，`@abstractmethod` 比运行时报错更早发现问题。
-- **`__slots__` 优化大量小对象**：在 RAG 中可能有数万个 `Document` 实例，`__slots__` 可能减少实例字典开销；具体比例须按版本、继承和实际对象测量。
+- **`__slots__` 优化大量小对象**：在 RAG 中可能有数万个 `Document` 实例，`__slots__` 能减少约 40% 内存占用。
 - **`__repr__` 永远值得实现**：调试 Agent 工作流时，清晰的 repr 能节省大量时间。
 - **工厂方法用 `@classmethod`**：`Model.from_config(cfg)`、`Agent.from_checkpoint(path)` 比在 `__init__` 里写大量 if/else 更清晰。
 
@@ -456,10 +443,10 @@ class Agent:
 C3 线性化算法。规则：子类在父类前，保留各父类列表中的相对顺序，每个类只出现一次。`ClassName.__mro__` 可以查看完整顺序。
 
 **Q: `Protocol` 和 `ABC` 如何选择？**  
-需要强制子类实现且子类属于自己的体系 → `ABC`；需要对接第三方类或希望解耦 → `Protocol`（结构化子类型，无需显式继承）。可分别在不同层使用 ABC 和 Protocol；以下不是可运行的继承写法：`class BaseStore(ABC, Protocol)  # TypeError：Protocol 不能继承非 Protocol 的 ABC`。
+需要强制子类实现且子类属于自己的体系 → `ABC`；需要对接第三方类或希望解耦 → `Protocol`（结构化子类型，无需显式继承）。两者可以结合：`class BaseStore(ABC, Protocol)`。
 
 **Q: `dataclass(frozen=True)` 的使用场景？**  
-配置对象（Config）、缓存键（cache key）、作为字典键或集合元素时。`frozen=True` 在默认 eq=True 等条件生成哈希方法；字段必须可哈希且内容稳定，它不提供深层冻结。
+配置对象（Config）、缓存键（cache key）、作为字典键或集合元素时。`frozen=True` 自动生成 `__hash__`，同时防止意外修改，是不可变值对象的首选方案。
 
 ## 练一练
 
@@ -492,7 +479,7 @@ a = "hello" 之后执行 a += " world"，发生了什么？
 - A. 第一个直接父类
 - B. object 类
 - C. 所有父类按声明顺序各调用一次
-- D. MRO 中从当前类之后查找该方法
+- D. MRO 中的下一个类
 
 **答案：D。** Python 用 C3 线性化确定 MRO，super() 沿这条链往下走，这是 Mixin 能正确协作的关键。
 

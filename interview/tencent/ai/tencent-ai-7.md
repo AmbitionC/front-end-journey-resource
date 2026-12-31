@@ -39,7 +39,7 @@
 
 Agent 可以自动提出改动甚至触发训练任务，但数据授权、验收规则、发布权限和最终边界应由外部系统控制。仅在推理时写入记忆或修改 Prompt 不是权重训练，也不能称为模型“自行进化”。
 
-延伸阅读：线上反馈、评估集与持续改进闭环、生产级 Agent 评估系统设计。
+延伸阅读：[线上反馈、评估集与持续改进闭环](../../../knowledge/llm/production/agent-feedback-loop.md)、[生产级 Agent 评估系统设计](../../../knowledge/llm/production/agent-eval-framework.md)。
 
 #### （4）PPO 与 GRPO 在信用分配上有什么区别？
 
@@ -74,7 +74,7 @@ KL 惩罚则直接度量两个完整分布的差异，通过系数控制偏离�
 
 DAPO 还组合了非对称的 Clip-Higher、过滤全对/全错组的动态采样，以及超长回答奖励塑形。不能把它概括成“只把 GRPO 换成 Token Loss”。
 
-延伸阅读：Agentic RL：长时序信用分配与策略优化。
+延伸阅读：[Agentic RL：长时序信用分配与策略优化](../../../knowledge/llm/agent/agentic-rl.md)。
 
 #### （7）三数之和怎样实现？
 
@@ -117,7 +117,7 @@ GAE 对 TD 残差
 
 要区分“Agent 当前能看到的上下文”和“训练器保存的完整轨迹”：即使推理上下文被压缩，训练系统仍应在外部保存原始动作、环境返回、旧策略概率和压缩版本。更稳妥的做法是把压缩视为显式环境转移，在压缩边界建立检查点，并分别评估状态恢复率和任务结果。
 
-延伸阅读：上下文压缩、摘要与裁剪。
+延伸阅读：[上下文压缩、摘要与裁剪](../../../knowledge/llm/prompt/prompt-context-compression.md)。
 
 #### （10）Agent RL 为什么更容易出现 Reward Hacking？
 
@@ -174,7 +174,7 @@ DSPO 即 Dynamic-filter Sequence-level Policy Optimization。它用整条轨迹 
 
 DeepSeek V4 使用多教师、全词表 Logit 和反向 KL，让统一学生在不同任务上向对应专家靠近。不能笼统地说所有传统蒸馏都只使用硬标签；真正的区分点是轨迹由谁生成、监督在哪个状态分布上计算，以及采用什么 KL 方向和教师组合。
 
-延伸阅读：在线策略蒸馏（On-Policy Distillation）。
+延伸阅读：[在线策略蒸馏（On-Policy Distillation）](../../../knowledge/llm/basics/on-policy-distillation.md)。
 
 #### （15）怎样求两张图像差异的最小包围矩形？
 
@@ -187,13 +187,4 @@ DeepSeek V4 使用多教师、全词表 Logit 和反向 KL，让统一学生在�
 
 实现前应澄清像素差异是逐通道精确比较还是带容差比较、坐标采用闭区间还是半开区间，以及多块不连通差异是要一个总包围框还是分别求连通区域。
 
-延伸阅读：数组、字符串与双指针。
-
-## 延伸阅读（非原题主绑定）
-
-- [线上反馈、评估集与持续改进闭环](../../../knowledge/llm/production/agent-feedback-loop.md)
-- [生产级 Agent 评估系统设计](../../../knowledge/llm/production/agent-eval-framework.md)
-- [Agentic RL：长时序信用分配与策略优化](../../../knowledge/llm/agent/agentic-rl.md)
-- [上下文压缩、摘要与裁剪](../../../knowledge/llm/prompt/prompt-context-compression.md)
-- [在线策略蒸馏（On-Policy Distillation）](../../../knowledge/llm/basics/on-policy-distillation.md)
-- [数组、字符串与双指针](../../../knowledge/data-structure/algorithm/algorithm-array.md)
+延伸阅读：[数组、字符串与双指针](../../../knowledge/data-structure/algorithm/algorithm-array.md)。

@@ -1,4 +1,4 @@
-![Python 类型注解的两条用途。开发时：在函数上写类型注解，静态检查器 mypy 或 pyright 不运行代码就能分析，在编辑器和 CI 里提前报错。运行时：外部 JSON 这类请求体或配置类型未知，交给 Pydantic 按注解校验，必要时做类型转换，失败抛出 ValidationError；通过后得到合法模型，在已校验且未被无校验修改的范围内可信；最后用 model_dump 得字典或 model_dump_json 得 JSON 文本。注解本身在运行时不检查任何东西，函数收到错误类型照样执行，只有校验库会去读注解。做法是在系统边界校验，内部信任类型](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-typing-static-runtime-validation-v3.dark.png)
+![Python 类型注解的两条用途。开发时：在函数上写类型注解，静态检查器 mypy 或 pyright 不运行代码就能分析，在编辑器和 CI 里提前报错。运行时：外部 JSON 这类请求体或配置类型未知，交给 Pydantic 按注解校验，必要时做类型转换，失败抛出 ValidationError；通过后得到合法模型，之后字段类型可以信任；最后用 model_dump 序列化输出。注解本身在运行时不检查任何东西，函数收到错误类型照样执行，只有校验库会去读注解。做法是在系统边界校验，内部信任类型](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-typing-static-runtime-validation-v2.dark.png)
 *图：同一套注解，静态检查器在运行前读它，Pydantic 在系统边界读它；注解本身不做任何运行时检查。*
 
 ---
@@ -167,7 +167,7 @@ class Chunk(BaseModel):
     token_count: int = Field(alias="tokenCount", default=0)
 ```
 
-`default_factory` 与 `default` 的区别：可变函数默认参数可能跨调用共享；但 Pydantic v2 对不可哈希的默认值会为每个模型实例深拷贝。仍推荐 `default_factory` 明确新建语义；默认值若需校验另启用 `validate_default=True`。
+`default_factory` 与 `default` 的区别：可变对象（`list`、`dict`）必须用 `default_factory`，否则所有实例共享同一个对象（经典 Python 陷阱）。
 
 ### @field_validator 与 @model_validator
 
@@ -196,11 +196,11 @@ class Message(BaseModel):
         return self
 ```
 
-`field_validator` 在模型校验流程中验证指定字段（默认值或后续属性赋值不保证重新校验，需显式配置）；`model_validator(mode="after")` 在所有字段赋值完成后运行，适合**跨字段联合校验**。
+`field_validator` 验证单个字段，在字段赋值时触发；`model_validator(mode="after")` 在所有字段赋值完成后运行，适合**跨字段联合校验**。
 
 ## Pydantic 与 JSON Schema / OpenAI Function Calling
 
-这是 AI 工程师最需要掌握的核心用法。Pydantic v2 可生成 JSON Schema（默认 Draft 2020-12）；工具提供商实际支持的子集和严格模式要求另需核对，不能假设所有关键字都可直接提交：
+这是 AI 工程师最需要掌握的核心用法。Pydantic 模型可以直接生成符合 JSON Schema Draft 7 的 schema：
 
 ```python
 from pydantic import BaseModel, Field
@@ -241,7 +241,7 @@ def handle_tool_call(arguments_json: str) -> WebSearchTool:
 ```python
 from pydantic import BaseModel, Field
 from typing import Literal
-from datetime import datetime, timezone
+from datetime import datetime
 
 # 原始文档
 class Document(BaseModel):
@@ -249,7 +249,7 @@ class Document(BaseModel):
     title: str
     content: str
     source_url: str | None = None
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=datetime.utcnow)
     metadata: dict[str, str] = Field(default_factory=dict)
 
 # 检索分块
@@ -335,11 +335,11 @@ find(None)  # 合法
 **误区三：可变对象用 `default` 而非 `default_factory`**
 
 ```python
- # Pydantic v2 对不可哈希默认值通常深拷贝，不会像函数默认参数复用
-class Legacy(BaseModel):
-    tags: list[str] = []
+# 错误：所有实例共享同一个 list
+class Bad(BaseModel):
+    tags: list[str] = []  # Pydantic 会警告，v2 会直接报错
 
-# 更清楚的构造意图
+# 正确
 class Good(BaseModel):
     tags: list[str] = Field(default_factory=list)
 ```
@@ -370,7 +370,7 @@ A：几乎没有直接效果。注解存储在 `__annotations__` 中，Python �
 A：`TypeVar` 表达"类型变量"，让类型检查器能追踪输入输出的类型关系（如输入 `list[int]`，输出也是 `int`）；`Any` 完全放弃检查，与其相关的所有类型推断都会失效。
 
 **Q：Pydantic v2 相比 v1 有哪些核心改进？**
-A：校验核心使用 Rust，性能收益需按具体模型实测；API 更一致（`model_dump`、`model_validate_json` 等）；`@field_validator` 替代 `@validator`，语义更清晰；`ConfigDict` 替代内部 `Config` 类；缺省仍允许多种类型转换，严格策略需要明确配置。
+A：核心用 Rust 重写，性能提升 5-50 倍；API 更一致（`model_dump`、`model_validate_json` 等）；`@field_validator` 替代 `@validator`，语义更清晰；`ConfigDict` 替代内部 `Config` 类；默认开启更严格的行为。
 
 **Q：如何用 Pydantic 模型生成 OpenAI function calling 的 schema？**
 A：调用 `MyModel.model_json_schema()` 即可得到符合 JSON Schema Draft 7 的字典，直接作为 `tools[].function.parameters` 传入 OpenAI API。
@@ -414,7 +414,7 @@ Pydantic v2 模型的 int 字段默认收到字符串 "42"，会怎样？
 - C. 在类型注解里写比较表达式
 - D. model_validator
 
-**答案：D。** field_validator 校验单个字段；`model_validator(mode="after")` 在正常模型校验后运行，适合联合校验。
+**答案：D。** field_validator 校验单个字段；model_validator 在所有字段赋值完成后运行，适合联合校验。
 
 ## 参考资料
 

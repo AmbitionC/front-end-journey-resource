@@ -1,143 +1,73 @@
-## 实习业务与人工接管
+原帖自述为京东推荐算法暑期实习一面，围绕客服项目连续追问，再给出一道代码题题名。以下短答为编辑整理的备考思路，不代表当事人的实际回答；原帖未公开的模型、训练数据、意图数量与收益数字均不代填。
 
-京东推荐算法暑期实习一面。原文围绕之前的实习连问了客服场景、指标、记忆、工具调用和意图识别，最后是手写题。以下短答为编辑练习，实际用过的模型、指标数值和项目结果都没有记下。
+<details data-knowledge-key="agent-project-requirements"><summary>（1）上一个实习公司是干啥的？</summary></details>
+<p>先用不涉及内部机密的业务描述，说明公司服务谁、解决什么问题，以及自己参与的环节。再交代输入、输出和权限边界；公司名称与未公开数字只按实际可披露信息回答。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）上一家实习公司主要做什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以用一句话讲清它为哪类人提供什么产品或服务，再说自己所在团队负责其中哪一环。只介绍可以公开的业务范围。</p>
+<details data-knowledge-key="agent-human-in-loop"><summary>（2）怎么切换的转人工？</summary></details>
+<p>把用户主动要求、策略强制升级和系统无法继续处理分别说明，再给出接管状态与上下文移交方式。转人工后应停止冲突的自动动作，记录任务归属和结果；原帖未披露实现，不能代填某个阈值或平台。</p>
 
-<details data-knowledge-key="agent-human-in-loop">
-<summary>（2）客服是怎么切换到人工处理的？</summary>
-</details>
-<p>先说谁触发接管，比如用户主动要求，或者当前操作需要人工授权。进入转接状态就暂停新的自动操作，把对话摘要、已做过的事和待确认结果交给坐席。确认有人接手后更新负责人，避免两边重复处理。</p>
+<details data-knowledge-key="agent-project-requirements"><summary>（3）业务具体场景是什么？</summary></details>
+<p>沿用户问题、可用资料、系统动作与验收结果介绍场景，并讲清自己负责哪一步。区分政策问答、业务查询与需要人工判断的请求，不把示例当成实际项目经历。</p>
 
-<details data-knowledge-key="agent-project-requirements">
-<summary>（3）业务的具体场景是什么？</summary>
-</details>
-<p>选一类真实请求，先说用户想解决什么问题，再沿处理流程讲要查哪份资料、能做哪些操作、什么情况得交给人。最后说用什么证据确认用户的问题已经解决。</p>
+<details data-knowledge-key="agent-metrics"><summary>（4）指标怎么做的？</summary></details>
+<p>先定义每项指标的观察单位、分子分母、时间窗、排除项和版本，再说明数据来自什么日志或核验样本。把业务解决、事实质量、人工接管、延迟与成本分开看；不能把会话结束或未转人工直接算解决。</p>
 
-<details data-knowledge-key="agent-metrics">
-<summary>（4）项目里的指标怎么做？</summary>
-</details>
-<p>比如算转人工率，先定统计时间和哪些会话纳入分母，再数其中真正发生人工接管的会话，同一会话转多次也只算一次。还得结合工单结果和复访情况看解决率，用户没转人工也可能只是放弃了。</p>
+<details data-knowledge-key="agent-project-evaluation"><summary>（5）有没有评估过具体是哪些优化点导致转人工率下降？</summary></details>
+<p>先列模型、提示词、检索和路由策略分别改了什么，并固定任务切片与统计口径。离线消融帮助定位机制，线上同期随机对照用于估计业务影响；若只做了前后对比，就说明流量变化等替代解释，不能宣称单点因果。</p>
 
-<details data-knowledge-key="agent-project-evaluation">
-<summary>（5）有没有评估过，具体哪些优化让转人工率下降了？</summary>
-</details>
-<p>如果只看改动前后，还得考虑两段时间的问题难度和用户构成有没有变化。可以先用同一批请求逐项打开或关闭改动，找出哪些会改变转接判断。要估计真实影响，再做同期随机对照，把想验证的一项单独分组，同时看解决率和必要的转接有没有被拦掉。</p>
+<details data-knowledge-key="agent-metrics"><summary>（6）之前模型幻觉率有多高？是否对比过前后幻觉差异？</summary></details>
+<p>先明确按答案还是按断言判事实错误，用有效政策、知识或业务状态作依据，并固定抽样与标注规则。比较前后版本时同时给样本量、场景切片和不确定性；没有实际测量就如实说明，不能编造原始幻觉率。</p>
 
-## 幻觉、失败与记忆
+<details data-knowledge-key="agent-metrics"><summary>（7）客户并不知道模型出现幻觉，为什么幻觉会直接导致转人工？</summary></details>
+<p>用户即使不知道幻觉这个术语，也可能因答非所问、错误政策或多次沟通而要求人工，系统还可能主动升级。沿同一会话核对答案、有效依据和接管原因，排除业务规定或工具故障；这些只是待验证路径，不能把相关性直接当因果。</p>
 
-<details data-knowledge-key="agent-metrics">
-<summary>（6）之前模型的幻觉率有多高？</summary>
-</details>
-<p>要先说按整条回答算，还是逐条事实算。比如按回答算，就从基线版本抽样，对照当时有效的资料核实，把至少含一处无依据事实的回答数除以已核验的回答数。没有基线样本就不能报百分比。</p>
+<details data-knowledge-key="agent-project-requirements"><summary>（8）“无法解决用户问题” 比较宽泛，具体是哪些问题无法解决？</summary></details>
+<p>把无法解决拆成资料缺失、意图不清、工具或权限限制、流程失败及业务必须人工处理等可核验类别。每类说明触发证据、允许的降级或接管方式及解决标准，并用实际案例回答；原帖没有给出具体失败案例。</p>
 
-<details data-knowledge-key="agent-metrics">
-<summary>（7）对比过优化前后的幻觉差异吗？</summary>
-</details>
-<p>可以让两个版本处理同一组请求，固定知识版本和标注规则，再逐条核对。除了比较整体比例，还要看哪些场景从错变对、哪些反而退步，同时看拒答有没有增加。</p>
+<details data-knowledge-key="agent-memory"><summary>（9）长期记忆对当前轮次有什么实际意义？</summary></details>
+<p>长期记忆只有在与当前任务相关、通过权限和时效检查并被装入本轮上下文后，才直接影响本轮回答。它可补回用户已确认的偏好、先前决定或未完成任务，减少重复询问；无关或过期记录则会增加噪声。应比较有无记忆时的任务正确性、重复提问、错误记忆注入、延迟和成本。原文没有提供该实习项目的收益数据。</p>
 
-<details data-knowledge-key="agent-metrics">
-<summary>（8）客户不知道模型出现了幻觉，为什么幻觉会直接导致转人工？</summary>
-</details>
-<p>这里不能先认定有直接因果。用户可能不知道答案是编的，但照着做行不通，就会要求人工处理。得把同一会话里的回答、事实依据和接管原因串起来核对，还要排除用户一开始就要求人工、业务强制转接等情况。</p>
+<details data-knowledge-key="agent-failure-recovery"><summary>（10）项目流程中有没有出现失败情况？一般是什么样的失败？</summary></details>
+<p>按检索、模型、工具、权限和业务约束分类，展示一次实际失败的输入、日志、状态与影响。瞬态故障可在预算内重试，权限拒绝和永久业务错误应停止或升级，写入结果未知时先对账；没有原始记录就不能把教学案例说成现场故障。</p>
 
-<details data-knowledge-key="agent-project-requirements">
-<summary>（9）“无法解决用户问题”太宽泛，具体是哪些问题解决不了？</summary>
-</details>
-<p>可以拿实际失败记录按卡住的位置来分。比如资料不全就找不到政策依据，工具查不到订单就拿不到当前状态，涉及人工审批时即使知道怎么办也不能直接操作。每类都要说明判断依据和后续处理办法。</p>
+<details data-knowledge-key="rag-pipeline"><summary>（11）项目中的知识检索是怎么做的？</summary></details>
+<p>原文只记录提问，没有披露项目的具体实现。说明检索方案时，应讲清离线怎样解析、切块、保留来源版本和权限，再讲在线是否改写查询、如何在授权范围内召回、融合重排、组装证据并核验引用。向量库、BM25、Top-k 等只能报告实际配置；用召回、排序、答案忠实度和延迟定位问题，不能只说“做了向量检索”。</p>
 
-<details data-knowledge-key="agent-memory">
-<summary>（10）长期记忆对当前这一轮有什么实际意义？</summary>
-</details>
-<p>比如用户以前明确说过想看简短摘要，这轮又没改要求，取回这个偏好就能少问一次。只有相关、仍有效、允许使用的记忆才该带入本轮。如果这轮明确要详细解释，就按新要求来。</p>
+<details data-knowledge-key="function-calling"><summary>（12）模型可以边思考边调用工具吗？</summary></details>
+<p>可以在一个任务中交替推理、提出工具调用、读取结果，再决定下一步；支持 interleaved thinking 的具体模型/API 还允许在同一 assistant turn 的工具调用之间继续推理。模型输出的是工具名和参数，客户端工具由应用校验后执行，服务端工具由提供方运行时执行。thinking 文本本身不会运行代码；也不能把未完成的流式参数当成可执行调用。</p>
 
-<details data-knowledge-key="agent-failure-recovery">
-<summary>（11）项目流程中出现过失败吗？通常是哪类失败？</summary>
-</details>
-<p>按实际情况说有没有遇到过，再挑一次能查到记录的情况，指出从哪一步开始偏离预期。比如检索没找到依据就先补资料或澄清，写入请求超时则先查执行结果，不能直接再写一次。</p>
+<details data-knowledge-key="agent-react"><summary>（13）ReAct 框架里 COT 的 thinking 部分可以自动调用工具吗？</summary></details>
+<p>不能说 CoT 的 thinking 部分会自动执行工具。原始 ReAct 用 Thought、Action、Observation 描述推理与行动交替：模型提出行动，外部运行时解析并校验工具名、参数和权限，真正调用工具，再把结果作为 Observation 回传。现代原生工具接口可直接返回结构化调用，无须解析或展示详细思维链。自动循环来自程序编排，仍需步数、时间、token 与停止条件。</p>
 
-## 检索、工具与工作流
+<details data-knowledge-key="agent-deterministic-workflow"><summary>（14）逻辑已经很明确，为什么不用 workflow 而要用复杂架构Agent？</summary></details>
+<p>如果步骤、分支和成功条件已经清楚，优先用代码和 Workflow 固定主链路，更便于测试、重试和审计。只有下一步必须根据新观察做开放语义判断、路径难以预先枚举时，才值得在受限节点引入 Agent。常见组合是外层固定流程、内层有界探索；授权、校验、预算和副作用提交由运行时掌控。复杂度应由同任务集上的质量收益、延迟和成本证明。</p>
 
-<details data-knowledge-key="rag-pipeline">
-<summary>（12）项目里的知识检索是怎么做的？</summary>
-</details>
-<p>可以拆成建索引和在线查询两段。先把材料按语义切开，连同出处、版本和访问范围一起建索引。查询时在有权限的范围内召回候选，再重排、去重，把有用的段落交给模型，最后核对回答里的引用。</p>
+<details data-knowledge-key="rag-routing"><summary>（15）结束语、招呼语这类场景也需要做RAG知识检索吗？</summary></details>
+<p>纯粹的“你好”“谢谢，问题解决了”“再见”通常没有外部事实缺口，可以直接简短回应，跳过知识检索。不能只按招呼词判断：“你好，退款政策是什么”仍要处理业务问题；查询当前订单状态应调用获授权的实时工具；“不用了”还要结合任务状态判断是否需要澄清。评测同时统计不必要检索和漏检索，防止为省调用漏掉真实需求。</p>
 
-<details data-knowledge-key="function-calling">
-<summary>（13）模型可以边思考边调用工具吗？</summary>
-</details>
-<p>可以在一个任务里交替推理和使用工具，能否在同一轮里多次交替要看接口。模型先提出调用，运行时拿到完整参数、检查权限后执行，再把结果交回模型。不能看到输出流里出现工具名就提前执行。</p>
+<details data-knowledge-key="agent-memory"><summary>（16）实习里的长短期记忆是怎么实现的？</summary></details>
+<p>原文未披露实习中的具体方案。一般把当前对话、任务状态和工具结果保存在会话级状态或 checkpoint 中，并按预算裁剪或摘要；跨会话仍有效的事实、偏好和经历进入持久存储，按用户/租户权限、时效和相关性召回。文件、关系库、向量索引各有适用查询，不是固定套餐。写入保留来源、版本及更新删除规则，摘要遗漏关键字段时能够回读原证据。</p>
 
-<details data-knowledge-key="agent-react">
-<summary>（14）ReAct 框架里，CoT 的 thinking 部分能自动调用工具吗？</summary>
-</details>
-<p>单靠思考文本不会执行工具。ReAct 中模型提出动作，外部程序识别出调用请求，检查工具和参数后执行，再把结果作为观察交回去。看起来能自动继续，是因为程序在重复这个过程，还需要权限检查和停止条件。</p>
+<details data-knowledge-key="llm-long-context"><summary>（17）实际有没有遇到 lost in the middle 问题？多少文本长度会出现？</summary></details>
+<p>原文没有给出实际遇到的问题样例或长度记录，不能替当事人回答“遇到过”。Lost in the middle 指关键信息位于上下文中间时，表现可能弱于放在开头或结尾；不存在所有模型通用的字符数或 token 阈值。应固定模型版本、任务、采样和上下文内容，交叉改变 token 长度、证据位置与干扰，比较正确率、引用和遗漏；先排除未召回、截断等问题，再判断位置敏感。</p>
 
-<details data-knowledge-key="agent-deterministic-workflow">
-<summary>（15）逻辑已经很明确，为什么不用 Workflow，而要用更复杂的 Agent 架构？</summary>
-</details>
-<p>如果分支和结束条件都能提前写清楚，我会先用固定工作流，方便测试和排错。只有某一步必须读完新信息才能决定怎么走、分支又很难列全时，才考虑让 Agent 做这一步。再用同一批任务看完成质量有没有提高，值不值得增加延迟和成本。</p>
+<details data-knowledge-key="llm-model-selection"><summary>（18）你们用的是哪个模型？内部还是外部接入的？</summary></details>
+<p>原文没有披露模型名称、版本或部署方式，无法判断使用内部模型还是外部接口。回答真实项目时应给出可公开的模型与版本、调用方式和职责分工，再说明数据边界、质量、工具/结构化输出能力、延迟、成本及运维取舍。外部 API 要核对区域、保留和版本生命周期；自托管还要计入算力、推理、升级和维护。最终选择应有同一业务评测集和降级回滚依据。</p>
 
-<details data-knowledge-key="rag-routing">
-<summary>（16）结束语、招呼语这类场景也要做 RAG 知识检索吗？</summary>
-</details>
-<p>单纯问好或道别通常不用查知识库。要看完整的一句话，比如先问好再问退款政策，还是要查适用的规定。如果问的是订单现在到哪了，就需要有权限的实时查询。评测还要同时记录不必要检索和应检索却漏掉的请求，不能为减少调用牺牲真实业务问题的答案质量。</p>
+<details data-knowledge-key="agent-intent-clarification"><summary>（19）如何提升模型的意图识别能力？</summary></details>
+<p>先统一标签边界并清理冲突标注，再按错误切片补充相邻类、低频表达、否定和上下文样本，判断问题出在数据、上下文还是模型。验证时同时看每类指标、macro-F1、样本数及范围外误接与误拒，不能只看总体准确率。训练策略和阈值在验证集选择，冻结后再用独立测试集验证收益。</p>
 
-<details data-knowledge-key="agent-memory">
-<summary>（17）实习里的长短期记忆是怎么实现的？</summary>
-</details>
-<p>一种做法是按会话保存近期消息、当前任务和工具结果，每轮只带上需要的部分。跨会话还有效的偏好和事实，在获准保存后单独记录来源和时间。读取时先检查用户身份、权限和有效期，再按当前问题取回相关内容。长期记录更新、撤回时应处理版本冲突和派生索引失效；短期摘要遗漏的事实要能按授权回读权威原文。</p>
+<details data-knowledge-key="agent-intent-clarification"><summary>（20）用什么模型、什么方式训练的意图分类模型？</summary></details>
+<p>原文只列出了追问，没有披露实际采用的模型或训练配置。一种可验证的方案是将标注请求接入预训练编码器和分类头做监督微调，并固定标签映射、推理上下文与会话去重切分。应在相同数据协议下比较质量、时延和成本，再用真实配置与实验记录说明项目选型。</p>
 
-<details data-knowledge-key="llm-long-context">
-<summary>（18）实际遇到过 Lost in the Middle 吗？</summary>
-</details>
-<p>要先确认关键证据确实送到了模型，而且没被截掉。可以固定材料和问题，只把证据换到开头、中间和结尾，多次对比正确率。如果放在中间时稳定变差，才有理由怀疑模型对位置敏感。</p>
+<details data-knowledge-key="agent-intent-clarification"><summary>（21）一共定义了多少个意图？</summary></details>
+<p>原文没有给出意图数量，不能补造项目数字。数量应来自固定版本的标签表，并说明统计的是叶子业务意图，还是连父级和兜底状态一起计算。按可区分的业务行动及边界拆分类别，日期和订单号等参数放入槽位，同时区分范围外、信息不足与解析失败。</p>
 
-<details data-knowledge-key="llm-long-context">
-<summary>（19）文本多长时会出现这个问题？</summary>
-</details>
-<p>没有通用的字符数门槛。固定模型版本和任务，按 Token 数分几档长度，在每档都比较不同证据位置的表现。还要单独改变干扰内容，避免把材料变难误当成长度的影响。</p>
+<details data-knowledge-key="agent-intent-clarification"><summary>（22）意图识别模型的输出格式是什么？</summary></details>
+<p>输出应遵守明确的机器合同，例如版本化的结构对象包含稳定 intentId，槽位按业务另行定义。分类器通过固定索引映射得到标签，生成式模型在支持时采用结构约束，并由应用端验证完整响应、Schema 和槽位。Schema 合法只证明结构合规，路由前仍需检查意图语义和授权。</p>
 
-## 接入模型与意图识别
+<details data-knowledge-key="agent-intent-clarification"><summary>（23）会不会出现意图名称输出不标准、多字少字的情况？</summary></details>
+<p>自由文本生成可能把同一意图写成不同名称，直接按名称路由容易失败。用固定枚举 intentId 作为机器标签，展示名称由业务字典提供，并同步版本化标签表、模型索引和路由映射。未知标签或错误版本应拒绝并受控降级，不要用编辑距离把它自动猜成有副作用的动作。</p>
 
-<details data-knowledge-key="llm-model-selection">
-<summary>（20）你们用的是哪个模型？内部还是外部接入的？</summary>
-</details>
-<p>先核对实际服务配置，说明能公开的模型名、版本和调用方式。模型从哪里来、部署在哪里、请求经过哪层接口要分开讲，走内部网关也可能是在调外部服务。仅凭一个接口地址不能确定底层模型。外接 API 还要核对数据区域、保留规则和版本生命周期；自托管则要计入算力、推理成本、升级和运维，并在同一任务集验证质量与降级方案。</p>
-
-<details data-knowledge-key="agent-intent-clarification">
-<summary>（21）如何提升模型的意图识别能力？</summary>
-</details>
-<p>先看最容易互相认错的几类，检查标签边界和标注有没有冲突。再有针对性地补低频说法、否定表达和依赖上下文的样本。用独立测试集看每一类的精确率和召回率，另外检查不支持的请求会不会被错误接进来。可一起报告 macro-F1 和各类样本数；分类阈值先在验证集选定，再冻结到独立测试集评估，避免反复调参污染测试。</p>
-
-<details data-knowledge-key="agent-intent-clarification">
-<summary>（22）用什么模型、什么方式训练意图分类模型？</summary>
-</details>
-<p>假设每个请求只对应一个业务意图，可以用预训练文本编码器接分类层，拿标好意图的请求做监督微调。训练时只给预测那一刻能看到的上下文，同一会话别分散到训练集和测试集。具体用什么模型得以项目记录为准。</p>
-
-<details data-knowledge-key="agent-intent-clarification">
-<summary>（23）一共定义了多少个意图？</summary>
-</details>
-<p>要对照当时那一版标签表来数，先说清算的是能直接路由的叶子意图，还是连父类和兜底项也算。比如查不同订单通常只是订单号不同，不必每个订单都算一个意图。记录没给标签表，具体数量没法确定。</p>
-
-<details data-knowledge-key="agent-intent-clarification">
-<summary>（24）意图识别模型的输出格式是什么？</summary>
-</details>
-<p>分类器可以先输出每一类的分数，再按固定映射得到意图 ID。若用生成模型，可以要求返回带标签版本和意图 ID 的结构化对象，程序校验后再路由。格式合规还得看意图是否判断正确。</p>
-
-<details data-knowledge-key="agent-intent-clarification">
-<summary>（25）意图名称会不会输出得不标准，多字或少字？</summary>
-</details>
-<p>让模型自由写名称就可能出现这种情况。程序可以只接受当前版本里允许的意图 ID，再由字典给出显示名称。遇到未知值就停下来澄清或转人工，不能按字面相似度猜一个会触发操作的意图。</p>
-
-## 手写题
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（26）最长公共前缀（原文只记题名）</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先问清输入和返回要求。假设给的是一组字符串，要返回所有字符串共有的最长开头，就按位置逐列比较，最多比到最短字符串的末尾。某一列有不同字符就返回之前相同的部分，第一列就不同则返回空串。空集合怎么处理要单独约定。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（24）最长公共前缀</summary><p>关联知识点待核实。</p></details>
+<p>原帖只给出题名，没有输入形式、约束或示例。此处保留原题名，待取得具体题干后再讨论解法与复杂度，不把常见版本的条件当作本次面试事实。</p>

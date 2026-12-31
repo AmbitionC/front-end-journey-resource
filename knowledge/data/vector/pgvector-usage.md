@@ -34,7 +34,7 @@ pgvector 的安装方式取决于宿主机环境。生产环境推荐使用包�
 CREATE EXTENSION IF NOT EXISTS vector;
 ```
 
-`IF NOT EXISTS` 只避免重复创建已存在扩展，不验证其版本、schema 或可升级性；迁移仍须明确版本与权限。
+`IF NOT EXISTS` 保证脚本幂等，适合放入迁移（migration）脚本。
 
 ### 向量列类型与维度约束
 
@@ -83,7 +83,7 @@ CREATE INDEX agent_memory_meta_idx ON agent_memory USING gin(metadata);
 ### 基本向量查询
 
 ```sql
--- 以下全表查询仅限隔离教学数据；产品必须加真实服务端授权/租户条件
+-- 找与查询向量余弦距离最近的 5 条记忆
 SELECT
     id,
     session_id,
@@ -200,7 +200,7 @@ COMMIT;
 
 ### 带稳定键的 Upsert 与事务内检索
 
-下面是 Python、psycopg2 与 pgvector-python 的教学实现（运行时版本以所安装包的支持范围为准），假设已创建前面的表。`memory_key` 由应用为同一逻辑记录稳定生成；重复写入同一 `(session_id, memory_key)` 才会更新。向量需已校验维度、有限值和非零范数；这些函数仅供服务端已完成会话所有权校验的内部调用，不能直接把客户端传入的 session_id 当权限。三个函数各自拥有事务，调用时使用空闲连接，不要嵌入调用方尚未完成的事务；生产系统可以把事务所有权上移，再统一调整函数边界。
+下面是 Python、psycopg2 与 pgvector-python 的教学实现（运行时版本以所安装包的支持范围为准），假设已创建前面的表。`memory_key` 由应用为同一逻辑记录稳定生成；重复写入同一 `(session_id, memory_key)` 才会更新。向量需已校验维度、有限值和非零范数。三个函数各自拥有事务，调用时使用空闲连接，不要嵌入调用方尚未完成的事务；生产系统可以把事务所有权上移，再统一调整函数边界。
 
 ```python
 import psycopg2
@@ -376,7 +376,7 @@ def hybrid_search(
 
 ### 高频考点题 1：余弦距离值域
 
-两个非零向量在 pgvector 中的余弦距离值域是？
+pgvector 中余弦距离的值域是？
 
 - A. [-1, 1]
 - B. [0, 2]
@@ -394,7 +394,7 @@ def hybrid_search(
 - C. `CREATE OR REPLACE EXTENSION vector;`
 - D. `ENABLE vector;`
 
-**答案：B。** `IF NOT EXISTS` 保证脚本幂等，在扩展已经存在时省略重复创建；仍需核对实际版本、schema 和权限。
+**答案：B。** `IF NOT EXISTS` 保证脚本幂等，重复执行不会报错。
 
 ### 高频考点题 3：pgvector 的优势
 

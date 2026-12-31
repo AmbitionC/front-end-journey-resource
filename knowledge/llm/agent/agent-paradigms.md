@@ -164,7 +164,7 @@ class Memory:
 class ReflectionAgent:
     def __init__(self, llm_client, max_iterations: int, runtime_policy):
         self.llm = llm_client
-        # 每次 run 单独建立记忆，不把旧任务轨迹挂在实例上。
+        self.memory = Memory()
         self.max_iterations = max_iterations
         self.runtime_policy = runtime_policy
 
@@ -181,22 +181,21 @@ class ReflectionAgent:
             max_seconds=self.runtime_policy.max_seconds,
             max_total_tokens=self.runtime_policy.max_total_tokens,
         )
-        memory = Memory()  # 本次运行独享，避免跨任务残留
         # 1. 初始执行
         initial_code = self._call(INITIAL_PROMPT.format(task=task), budget)
-        memory.add("execution", initial_code)
+        self.memory.add("execution", initial_code)
         print("初稿生成完毕。")
 
         # 2. 迭代反思与优化
         for i in range(1, self.max_iterations + 1):
             print(f"\n── 第 {i} 轮迭代 ──")
-            last_code = memory.last_execution()
+            last_code = self.memory.last_execution()
 
             # 反思
             feedback = self._call(
                 REFLECT_PROMPT.format(task=task, code=last_code), budget
             )
-            memory.add("reflection", feedback)
+            self.memory.add("reflection", feedback)
             print(f"反馈: {feedback[:80]}...")
 
             if feedback.strip() == "无需改进":
@@ -210,9 +209,9 @@ class ReflectionAgent:
                 ),
                 budget,
             )
-            memory.add("execution", refined)
+            self.memory.add("execution", refined)
 
-        return memory.last_execution() or ""
+        return self.memory.last_execution() or ""
 ```
 
 **手工教学示意（查找不大于 n 的素数；不是实测输出）**：
@@ -564,17 +563,13 @@ def run_with_tools(user_message: str) -> str:
 
         # 没有工具调用，直接返回
         if not msg.tool_calls:
-            if response.choices[0].finish_reason != "stop":
-                return "模型输出未正常结束，不能当作完整结果"
-            return msg.content or "模型未返回可用结果"
+            return msg.content
 
         # 追加 assistant 消息（含 tool_calls）
         messages.append(msg)
 
         # 执行每个工具调用，将结果追加为 tool 消息
         for tc in msg.tool_calls:
-            if time.monotonic() >= deadline:
-                return "任务因运行预算耗尽而停止"
             args = json.loads(tc.function.arguments)
             result = dispatch_tool(tc.function.name, args)
             messages.append({

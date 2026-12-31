@@ -48,15 +48,8 @@
 
 把企业级要求落到可验收行为：文档权限贯穿检索与缓存，更新和删除能传播，引用能定位版本，故障可追踪，质量与时延可回归验证。业务规模和收益要拿实际证据说明，不能仅用部署上线或企业级标签证明成熟度。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（9）实习拷打（具体题目未公开）</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>原文只记载实习相关追问，未公开具体题目。此处保留位置，不猜测技术栈、实现或答复。</p>
-
 <details data-knowledge-key="probability-statistics-ai">
-<summary>（10）只用等概率返回 0—4 的 random5()，怎样生成等概率的 0—6？</summary>
+<summary>（9）只用等概率返回 0—4 的 random5()，怎样生成等概率的 0—6？</summary>
 </details>
 
 假设各次调用独立，取两次结果 a、b，令 x=5a+b，得到等概率的 0—24；只接受 x<21，再返回 x%7，否则重试。接受集合中每个余数恰好出现三次，直接对全部 25 个值取模会有偏差；拒绝采样没有固定的最坏尝试次数上限。
@@ -64,7 +57,7 @@
 ## 候选人反问（原帖记录）
 
 <details data-knowledge-key="agent-skill-map">
-<summary>（11）反问：Agent 方向校招生应准备哪些能力？</summary>
+<summary>（10）反问：Agent 方向校招生应准备哪些能力？</summary>
 </details>
 
 准备应围绕目标岗位的实际任务，展示能解释模型与工具执行边界、实现可验证的工程链路、定位失败并完成编码。具体招聘要求要以团队说明为准；候选人未记录该反问的现场答案，这里提供的是准备方法。

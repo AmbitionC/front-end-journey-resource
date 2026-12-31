@@ -48,9 +48,9 @@ RTO 是业务允许的恢复时间，RPO 是允许丢失的数据时间窗口。
 
 ## 安全重放
 
-从检查点继续前，先建立恢复 fence，阻止旧区域或旧 Worker 继续写入。为恢复产生新的 executionEpoch，所有状态更新带 epoch 与 fencing token，写入端必须实际比较并拒绝旧 epoch/token，而不是只记录字段。否则网络分区恢复后两边会同时认为自己是主系统。
+从检查点继续前，先建立恢复 fence，阻止旧区域或旧 Worker 继续写入。为恢复产生新的 executionEpoch，所有状态更新带 epoch 与 fencing token。否则网络分区恢复后两边会同时认为自己是主系统。
 
-重放只重复可重构决策，不重复已确认副作用。[RabbitMQ Reliability Guide](https://www.rabbitmq.com/docs/reliability)说明不确定故障会带来重投，因此 Worker 和恢复器都要按 operationId 查询幂等账本。已 committed 则读取结果；只有权威现状确认未执行且幂等保护仍有效的 not_started 才重新执行。恢复到旧 RPO 可能丢失后来已提交的记录，恢复账本没有该 operationId 并不证明未执行；这种 unknown 必须查询外部权威状态或进入人工对账。
+重放只重复可重构决策，不重复已确认副作用。[RabbitMQ Reliability Guide](https://www.rabbitmq.com/docs/reliability)说明不确定故障会带来重投，因此 Worker 和恢复器都要按 operationId 查询幂等账本。已 committed 则读取结果，not_started 才执行，unknown 进入对账或人工。
 
 模型输出可能非确定，重放时应优先使用已保存的已承诺结果；确需重新调用时记录新 attempt 和模型版本，不能假装与原输出完全相同。安全审批、策略撤销和用户取消以恢复时当前政策再校验。
 

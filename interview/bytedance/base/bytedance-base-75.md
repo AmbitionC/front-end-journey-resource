@@ -1,53 +1,20 @@
-## 项目与 MySQL
+### 字节二面：MySQL 索引、最大乘积子数组与推送重连
 
-这份字节跳动二面记录发表于 2026 年 4 月，没写具体岗位和面试日期。项目和 MySQL 只记了讨论范围，随后有三组编号题，最后两问由候选人提出。下面的短答供练习，反问部分只示范怎么开口。
+原帖发表于 2026 年 4 月，自述为字节二面，正式岗位和部门未披露。记录包含索引、SQL、算法及推送重连问题，部分题面和协议名称不完整。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）项目追问（未记录具体问法）</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以挑一个项目里确实遇到的限制，讲当时怎么处理，再对照成熟方案看哪一步值得改。比如现在只能手动恢复，就说清自动恢复需要记录哪些进度。还没动手的改进要和已经完成的工作分开。</p>
+面试经历为个人自述，未经企业独立确认。以下短答为编辑整理的回答思路，不代表现场回答或实际系统实现。
 
-<details data-knowledge-key="mysql-index">
-<summary>（2）MySQL 的 B+ 树、索引与 SQL 优化（只记了范围）</summary>
-</details>
-<p>以 InnoDB 为例，B+ 树用内部页定位范围，再沿有序叶页扫描。二级索引缺了要读的列，还要按主键回表。优化时先看过滤和排序能不能用上索引，再结合执行计划和实际扫描量判断是否划算。索引列顺序和数据分布也会影响范围扫描、回表与排序的代价。</p>
+<details data-knowledge-key="mysql-index"><summary><strong>（1）MySQL 的 B+ 树索引怎样影响 SQL 优化？</strong></summary></details>
+<p>从查询条件、索引顺序和数据分布分析访问路径，再用执行计划与实际负载验证。说明范围扫描、回表及排序的代价，不能只凭存在索引就判断查询一定高效。</p>
 
-## SQL、连续乘积与推送重连
+<details data-binding-status="pending_semantic_verification"><summary><strong>（2）SQL 手写题（完整题面待补）</strong></summary>关联知识点待核实。</details>
+<p>原帖没有给出表结构、数据或查询目标，不能还原具体 SQL。先补齐输入、输出与空值和重复值规则，再讨论查询或模拟实现。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（3）一道 SQL 题，允许改用 Java 模拟（题面缺失）</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先确认有哪些表、每行表示什么、结果要返回哪些列。改用 Java 模拟时也得把重复行、空值和排序规则对齐。没有输入和查询目标，就没法确定该写哪条 SQL。</p>
+<details data-knowledge-key="algorithm-loop"><summary><strong>（3）怎样求最大乘积连续子数组？</strong></summary></details>
+<p>遍历时同时维护以当前位置结尾的最大与最小乘积，因为负数可能交换二者的作用。每步比较当前元素独立开始和接在旧状态后的结果，并用零、单元素及连续负数检查边界。</p>
 
-<details data-knowledge-key="algorithm-loop">
-<summary>（4）怎样找出乘积最大的连续一段？</summary>
-</details>
-<p>按非空连续段来算，用首项初始化。每一步要比较三个值，当前数本身、它乘上一步的最大结尾乘积、它乘上一步的最小结尾乘积。负数会让大小翻转，所以这轮最大和最小都要保留。全程记住最大值，若要返回区间就同步记录端点。</p>
+<details data-binding-status="pending_semantic_verification"><summary><strong>（4）数组与 List 怎样按访问模式选择？</strong></summary>关联知识点待核实。</details>
+<p>先明确语言与具体容器，再比较随机访问、扩容、中间插删和遍历需求。List 是接口或抽象名称时，不能直接等同于链表；应结合实现的复杂度、内存布局和测量结果作选择。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（5）什么时候用数组，什么时候用 List？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>以 Java 为例，长度固定、要频繁按下标读基本类型时，可以直接用数组。数量会变又经常追加时，可以用 ArrayList，偶尔扩容会搬数据。List 是接口，换成 LinkedList，按下标查找一般要沿链走。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（6）设计一个 SEE 推送重连方案（协议名待确认）。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先确认 SEE 是什么协议、消息能否重放。如果服务端有序保留消息，就记录最后连续处理成功的位置，断线后逐步延长重试间隔并加随机抖动。重连后从下一条开始补发，按编号去重。历史过期时先取快照，再从配套位置续接。</p>
-
-## 候选人反问
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）你觉得我有哪些地方需要改进？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>想请您结合刚才的交流，说说我最应该先改进的地方。比如介绍项目时，哪一步的取舍还需要讲得更清楚？</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（8）字节跳动有哪些 Agent 实践？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>想了解团队现在把 Agent 用在哪类任务上。方便的话，能不能用一个可以公开的场景，讲讲哪些步骤交给它做、哪些还需要人工确认？</p>
+<details data-binding-status="pending_semantic_verification"><summary><strong>（5）推送断线后怎样恢复（原文协议名“SEE”待核实）？</strong></summary>关联知识点待核实。</details>
+<p>先确认真实协议与消息投递语义，再说明如何识别断线、重连、恢复游标及处理重复或缺失消息。原文写作“SEE”，不能直接断言是 SSE，也不能补造确认机制或客户端配置。</p>

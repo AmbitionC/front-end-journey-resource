@@ -106,7 +106,7 @@ flowchart TD
 | Task Summarizer | 总结单个子任务的搜索结果 | 子任务信息 + 搜索结果 | Markdown 总结 + 来源引用 |
 | Report Writer | 整合所有总结，生成最终报告 | 研究主题 + 所有子任务总结 | 完整 Markdown 报告 |
 
-职责单一的好处：每个 Agent 的 Prompt 可以专门优化；模块边界让单独调试更容易，但修改 Planner 或 Summarizer 会改变下游输入，仍要做端到端回归。
+职责单一的好处：每个 Agent 的 Prompt 可以专门优化；修改某个 Agent 不影响其他；单独调试某一阶段更容易。
 
 ### TODO Planner 的核心循环骨架
 
@@ -126,15 +126,15 @@ class PlanningService:
             research_topic=research_topic,
         )
         response = self._agent.run(prompt)
-        tasks = self._extract_json(response)  # 严格解析完整 JSON 数组
+        tasks = self._extract_json(response)  # 正则提取 JSON 数组
         return [TodoItem(**t) for t in tasks]
 
     def _extract_json(self, response: str) -> list[dict]:
-        """解析完整 JSON，拒绝额外内容、空计划与非对象条目；真实上限由 PlanPolicy 约束。"""
-        tasks = json.loads(response)
-        if not isinstance(tasks, list) or not tasks or not all(isinstance(t, dict) for t in tasks):
-            raise ValueError("计划必须为非空 JSON 对象数组")
-        return tasks
+        """Agent 响应可能包含额外文字，用正则提取 JSON 数组部分"""
+        match = re.search(r'\[.*\]', response, re.DOTALL)
+        if match:
+            return json.loads(match.group(0))
+        raise ValueError("无法从响应中提取 JSON")
 ```
 
 ### 主协调器的核心循环
@@ -178,7 +178,7 @@ class DeepResearchAgent:
 | 搜索引擎 | 特点 | 适用场景 |
 |---------|------|---------|
 | Tavily | AI 优化召回，直接返回摘要 | 通用研究，默认推荐 |
-| DuckDuckGo | 部分接入方式无需 API Key | 开发测试；外部查询仍须满足数据和隐私策略 |
+| DuckDuckGo | 免费，无需 API Key | 开发测试，隐私敏感场景 |
 | Perplexity | 返回 AI 综合答案 + 来源 | 需要预综合的场景 |
 | SearXNG | 开源自托管元搜索 | 私有化部署需求 |
 | Advanced（混合模式） | 组合多引擎，去重合并 | 高质量研究需求 |
@@ -197,26 +197,18 @@ def limit_source_tokens(source: dict, max_tokens: int, tokenizer) -> dict:
     if len(token_ids) <= max_tokens:
         return source
 
-    if max_tokens < 0:
-        raise ValueError("max_tokens must be nonnegative")
-    clipped = token_ids[:max_tokens]
-    snippet = tokenizer.decode(clipped)
-    while len(tokenizer.encode(snippet)) > max_tokens and clipped:
-        clipped.pop()
-        snippet = tokenizer.decode(clipped)
-    if len(tokenizer.encode(snippet)) > max_tokens:
-        raise ValueError("tokenizer cannot represent this budget")
-    return {**source, "snippet": snippet, "truncated": True}
+    snippet = tokenizer.decode(token_ids[:max_tokens])
+    return {**source, "snippet": snippet + "...", "truncated": True}
 ```
 
 字符数与 token 数的映射会随模型、语言和文本内容变化，尤其不能用英文经验倍率约束中文。若只是限制 UI 预览长度，可以按字符截断；若约束模型上下文或费用，必须使用目标模型对应的 tokenizer，或调用提供商的 token counting API。
 
-还可以加一层搜索结果缓存，避免相同查询重复消耗 API 配额；授权范围与策略版本由服务端构造，缓存命中仍要检查时效及访问权限。示例假设其他影响结果的搜索选项固定：
+还可以加一层搜索结果缓存，避免相同查询重复消耗 API 配额：
 
 ```python
-def _generate_cache_key(self, query: str, max_results: int, trusted_scope: str, policy_version: str) -> str:
-    content = json.dumps([query, max_results, self.config.search_api.value, trusted_scope, policy_version], ensure_ascii=False, separators=(",", ":"))
-    return hashlib.sha256(content.encode()).hexdigest()
+def _generate_cache_key(self, query: str, max_results: int) -> str:
+    content = f"{query}_{max_results}_{self.config.search_api.value}"
+    return hashlib.md5(content.encode()).hexdigest()
 ```
 
 ### NoteTool：笔记持久化
@@ -235,13 +227,13 @@ workspace/
 
 ### ToolAwareSimpleAgent：工具调用监听扩展
 
-为了将 Agent 的每次工具调用实时推送到前端，系统在基础 `SimpleAgent` 上扩展了 `ToolAwareSimpleAgent`，在 `_execute_tool_call` 中插入回调钩子：每次工具调用时触发 `tool_call_listener`，将经过授权检查、脱敏且适合对该任务拥有者公开的工具名称、参数摘要、结果摘要通过 SSE 推送给用户，让"黑盒转圈"变成可见的研究轨迹，极大提升可观测性。
+为了将 Agent 的每次工具调用实时推送到前端，系统在基础 `SimpleAgent` 上扩展了 `ToolAwareSimpleAgent`，在 `_execute_tool_call` 中插入回调钩子：每次工具调用时触发 `tool_call_listener`，将工具名称、参数、结果通过 SSE 推送给用户，让"黑盒转圈"变成可见的研究轨迹，极大提升可观测性。
 
 ## 前后端实时通信：SSE
 
 系统使用 SSE（Server-Sent Events）实现研究进度的流式推送，而非 WebSocket——SSE 更轻量，天然适合单向服务器推送场景。
 
-`EventSource` 只能发起 GET，不适合同时承担“创建研究任务”的副作用。下面把写操作和事件订阅分开：POST 使用幂等键创建 job，GET 只读取该 job 的事件。以下是单用户、仅本地测试的内存示例，展示协议与重连语义，不可直接暴露给多个用户。生产环境应使用带 TTL 的持久化 job/event store，在创建时绑定经认证的 owner 与租户，幂等索引按 owner、操作和键分区，每次 GET 订阅重验访问权；随机 job_id 不是授权。
+`EventSource` 只能发起 GET，不适合同时承担“创建研究任务”的副作用。下面把写操作和事件订阅分开：POST 使用幂等键创建 job，GET 只读取该 job 的事件。示例把事件暂存在单进程内存中，展示协议与重连语义；生产环境应换成带 TTL 的持久化 job/event store。
 
 **后端 FastAPI：幂等创建 + 可续传 SSE**：
 
@@ -323,10 +315,8 @@ async def create_research(
     body: CreateResearchRequest,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ):
-    if not idempotency_key:
-        raise HTTPException(400, "缺少幂等键")
     async with create_lock:
-        if idempotency_key in idempotency_index:
+        if idempotency_key and idempotency_key in idempotency_index:
             job_id = idempotency_index[idempotency_key]
             if jobs[job_id].topic != body.topic:
                 raise HTTPException(409, "幂等键已用于不同的研究主题")
@@ -335,7 +325,8 @@ async def create_research(
         job_id = uuid4().hex
         job = ResearchJob(topic=body.topic)
         jobs[job_id] = job
-        idempotency_index[idempotency_key] = job_id
+        if idempotency_key:
+            idempotency_index[idempotency_key] = job_id
         # jobs 持有 task 的强引用；重复幂等请求只返回现有 job_id。
         job.task = asyncio.create_task(run_research(job))
         return {"job_id": job_id}
@@ -368,9 +359,7 @@ async def get_research_events(
         raise HTTPException(404, "research job 不存在或已过期")
 
     try:
-        cursor = int(last_event_id or "0")
-        if cursor < 0 or cursor > len(job.events):
-            raise ValueError("cursor outside current event log")
+        cursor = max(0, int(last_event_id or "0"))
     except ValueError:
         raise HTTPException(400, "Last-Event-ID 必须是非负整数")
 
@@ -390,9 +379,9 @@ export function useResearch() {
   const markdownContent = ref('')
   const isLoading = ref(false)
 
-  // 新用户操作才分配新键；创建响应未知时，重试者须重用同一个键。
-  const startResearch = async (topic: string, idempotencyKey: string) => {
+  const startResearch = async (topic: string) => {
     isLoading.value = true
+    const idempotencyKey = crypto.randomUUID()
 
     const response = await fetch('/api/research', {
       method: 'POST',
@@ -451,11 +440,11 @@ export function useResearch() {
 
 - "只返回 JSON，不要包含任何其他文字"
 - 提供完整的 JSON Schema 示例
-- 应用端严格解析完整 JSON 并按 schema、数量及字段边界校验；失败则明确重试或拒绝，不能用贪婪正则随意截掉未知内容
+- 在解析层做双重兜底（正则提取 + 直接解析）
 
 **2. 搜索质量控制**
 
-- 搜索关键词按目标来源语言与领域选定，跨语言时比较召回和实体保真
+- 搜索关键词建议用英文（英文文档覆盖面更广）
 - 结果去重（同一 URL 可能出现在多个搜索引擎）
 - 用目标 tokenizer 执行 token 上限（防止长摘要撑爆 Agent 上下文窗口）
 - 搜索缓存（相同查询不重复消耗 API 配额）
@@ -517,7 +506,7 @@ graph LR
 - 不考虑来源引用：深度研究的可信度来自引用，总结 Agent 的 Prompt 必须明确要求为每个观点标注来源。
 
 **最佳实践**：
-- 搜索关键词与目标来源语言相匹配；需要近期资料时使用适当日期范围，并核对每条依据的实际发布时间、更新与适用性。
+- 搜索关键词优先使用英文，可配合日期限定词（如"2024"）确保时效性。
 - 每个 Agent 的 Prompt 中包含具体输出示例（Few-shot），比纯描述更有效。
 - 生产环境可对规范化查询和稳定来源做带 TTL/版本的缓存；命中率、节省金额和陈旧风险用真实流量测量，不假定固定百分比。
 - 用 NoteTool 落盘研究过程，不仅支持断点恢复，还能构成"研究轨迹"数据集，用于后续 Agent 的微调。
@@ -543,7 +532,7 @@ graph LR
 - C. 一个 Agent 负责搜索，另外两个分别负责润色和翻译
 - D. Report Writer 负责拆分子任务
 
-**答案：B。** 这就是「规划 → 执行 → 整合」三段流程。职责单一的好处是每个 Prompt 可以专门优化，便于单独调试某一阶段，但输入输出变更仍可能影响下游，必须做集成回归。
+**答案：B。** 这就是「规划 → 执行 → 整合」三段流程。职责单一的好处是每个 Prompt 可以专门优化，改一个不影响其他，也便于单独调试某一阶段。
 
 ### 高频考点题 2：SSE 断线重连
 

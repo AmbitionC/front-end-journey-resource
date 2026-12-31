@@ -1,36 +1,25 @@
-## 服务端的四道设计题
+记录为米哈游服务端线下直通面，具体轮次和面试日期未注明。原帖发表于 2026 年 4 月，以下只整理这一独立面试过程的四道设计题；短答为编辑教学思路，不代表作者现场回答或公司的实际实现。
 
-这份实习记录里，米哈游服务端线下直通面单独列了四道设计题。下面按原顺序给出练习思路，题面没有说明的系统条件会在回答里先讲清楚。
+<details data-knowledge-key="api-idempotency"><summary>（1）一个装备合成接口怎样设计，怎样保证不会吞掉玩家的材料？</summary></details>
+<p>先明确合成规则，把“材料扣除与对应产物发放共同成功或共同撤销”作为业务不变量。在可落到同一数据库事务的前提下，原子校验材料数量、扣材料、生成产物并保存合成记录；同一次合成的重试复用稳定操作 ID，防止重复扣除。响应丢失时按原操作 ID 查询结果，不能把超时直接当作失败再扣一次；若库存与产物跨系统，需另行明确一致性和恢复方案。</p>
 
-<details data-knowledge-key="api-idempotency">
-<summary>（1）装备合成接口怎么设计，怎样避免材料被扣了却没拿到合成结果？</summary>
-</details>
-<p>以必成配方、材料和产物同库为例，我会用玩家 ID 和合成单号去重，在同一事务里校验配方和库存、扣材料、发产物、记结果。超时按原单号查结果，同号不同参数要拒绝。跨系统发放还得跟踪发放状态，失败后能恢复。</p>
+<details data-knowledge-key="distributed-saga-consistency"><summary>（2）玩家 A、B 分别位于两台服务器，怎样保证交易系统的可靠性？</summary></details>
+<p>先确认资产由谁权威存储，以及交易要求立即原子完成，还是允许可恢复的中间态；两台服务器并不必然对应两个数据库事务。若必须跨独立存储，可围绕交易 ID、资产预留、持久状态和幂等步骤讨论提交与恢复；只有业务允许中间态与补偿时才考虑 Saga。超时先核实双方结果，补偿失败继续留有恢复记录；Saga 不提供全局隔离，不能靠“失败就补偿”保证任何时候都没有半完成交易。</p>
 
-延伸阅读：[接口幂等与结果确认](../../../knowledge/backend/api/api-idempotency.md)
+<details data-knowledge-key="agent-coding"><summary>（3）怎样通过手机上的聊天或通讯软件，遥控 PC 上的 agent 完成代码编写？每一步怎样设计？</summary></details>
+<p>先确定通讯软件提供的接入能力、操作者身份，以及可以操作的 PC 和代码仓库范围，再把获准消息转换成带稳定任务 ID 与验收要求的请求。一种教学方案是由任务服务持久保存请求，PC 端通过认证通道领取任务，在受限工作区调用 Coding Agent 读代码、修改和测试，并回传进度、Diff 与验证结果。重复消息按任务 ID 去重，断线后先查询已有任务状态；推送、部署等动作按授权单独处理，不能把任意聊天文本直接当作本机命令。</p>
 
-<details data-knowledge-key="distributed-saga-consistency">
-<summary>（2）玩家 A 和 B 分别在两台服务器上，怎么保证交易可靠？</summary>
-</details>
-<p>先看资产由谁记账，能在同一份账里原子划转就用一笔事务。跨库且允许中间态时，可以按交易号预留双方资产，持久化统一的提交或取消决定，再让双方幂等执行。超时先查状态，未完成就继续恢复。若要求同时可见，单靠补偿做不到。</p>
-
-延伸阅读：[跨服务事务与补偿边界](../../../knowledge/backend/storage/distributed-saga-consistency.md)
-
-<details data-knowledge-key="agent-coding">
-<summary>（3）想在手机上通过聊天软件遥控 PC 上的 Agent 完成编程，每一步怎么设计？</summary>
-</details>
-<p>先把获准的聊天账号和 PC、仓库绑定，消息入口验明身份，给每项任务分配稳定 ID 并去重。PC 客户端通过认证通道领取任务，在受限工作区改代码、跑测试，按 ID 回传进度、差异和结果。断线后先查任务状态，推送或部署另行确认。任务服务应持久保存获准请求、验收条件和任务状态；不能把任意聊天文本直接拼成本机命令。</p>
-
-延伸阅读：[Coding Agent 执行与验证](../../../knowledge/llm/agent/agent-coding.md)
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（4）要做组队匹配，1 到 4 人一队，进入一个 100 人的场景服务器。给你一个 Agent，怎么完成这个需求？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先确认 Agent 是开发助手，还是运行时负责匹配的角色。假设整队进场、容量上限 100 人，场景服务按入场单号去重，原子预留整队名额，过期释放后拒绝迟到的确认。开发助手可以写并发用例，运行时的 Agent 可以提候选，但容量由服务端把关。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（4）怎样设计组队匹配系统，让 1～4 人组队进入一个 100 人的场景服务器？给你一个 agent，如何完成这个需求？</summary><p>关联知识点待核实。</p></details>
+<p>先澄清题中 agent 的含义、职责及可用接口，再确认队伍如何保持完整、场景容量如何约束，以及匹配成功的验收条件。原文没有交代 agent 是辅助开发工具还是系统中的某个角色，也未给出匹配规则，因此保留待核实，不据此补造智能体编排、匹配算法或并发规模。</p>
 
 ## 技术核对资料
 
 - [AWS：通过稳定请求身份让重试安全](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 - [Microsoft：Saga 的本地事务、补偿与隔离边界](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
 - [GitHub：Agent 的权限边界及生成代码验证责任](https://docs.github.com/en/copilot/responsible-use/agents)
+
+## 关联复习
+
+- [接口幂等与结果确认](../../../knowledge/backend/api/api-idempotency.md)
+- [跨服务事务与补偿边界](../../../knowledge/backend/storage/distributed-saga-consistency.md)
+- [Coding Agent 执行与验证](../../../knowledge/llm/agent/agent-coding.md)

@@ -77,9 +77,9 @@ Global Search 先让相关社区报告各自产生 partial response（map），�
 
 来源变化会影响 TextUnit、mention、entity、relation、社区和摘要。小改动可增量更新局部图，但社区边界可能全局变化；生产系统通常按成本选择：实时更新原始证据和局部图，定期重算社区与报告。
 
-删除要移除对应 evidence；关系仍有其他支持时保留，否则降级或删除。授权撤回还要即时阻止引用旧派生关系和社区报告。多租户建图、遍历、社区汇总与缓存须受同一权限边界限制；已经混入受限资料的社区摘要不能仅靠回答末尾删引用就变得可见，应隔离构建或从授权证据重新生成。两个来源互相冲突时，不要让摘要选择“看起来更合理”的一方，图中保留带时间和来源的多个 claim，查询层明确冲突。
+删除要移除对应 evidence；关系仍有其他支持时保留，否则降级或删除。两个来源互相冲突时，不要让摘要选择“看起来更合理”的一方，图中保留带时间和来源的多个 claim，查询层明确冲突。
 
-当前 [GraphRAG 索引文档](https://microsoft.github.io/graphrag/index/overview/)说明标准管线支持抽取实体、关系与可选 claims，做社区检测、生成多层社区报告；表产物和向量存储各有职责。[配置文档](https://microsoft.github.io/graphrag/config/yaml/#extract_claims)明确 claim extraction 默认关闭，需要按语料调整后显式启用。具体输出表和迁移规则属于当前实现，应在 2026-07-15 之后接入时重新核对。
+当前 [GraphRAG 索引文档](https://microsoft.github.io/graphrag/index/overview/)说明标准管线会抽取实体、关系和 claims，做社区检测、生成多层社区报告并写入向量存储。具体输出表和迁移规则属于当前实现，应在 2026-07-15 之后接入时重新核对。
 
 ## 成本、评测与可观测性
 

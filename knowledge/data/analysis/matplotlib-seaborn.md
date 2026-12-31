@@ -171,7 +171,7 @@ ax.set_title("Data Distribution")
 
 ## Subplots：多图布局
 
-`plt.subplots(nrows, ncols, squeeze=False)` 返回 Figure 和二维 Axes 数组（默认 squeeze=True 时，1×1 返回单个 Axes、1×N 或 N×1 返回一维数组），是多图布局的标准方式。
+`plt.subplots(nrows, ncols)` 返回 Figure 和二维 Axes 数组，是多图布局的标准方式。
 
 ```python
 import matplotlib.pyplot as plt
@@ -265,7 +265,7 @@ plt.tight_layout()
 ### sns.boxplot（箱线图）
 
 ```python
-tips = sns.load_dataset("tips")  # 示例数据需联网下载或本地已有缓存
+tips = sns.load_dataset("tips")  # Seaborn 内置示例数据集
 
 fig, ax = plt.subplots(figsize=(8, 5))
 sns.boxplot(
@@ -346,7 +346,7 @@ plt.rcParams["font.sans-serif"] = ["PingFang SC", "Arial Unicode MS", "SimHei"]
 # Windows：使用 SimHei（黑体）或 Microsoft YaHei（微软雅黑）
 # plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei"]
 
-# 字体缺少 Unicode 数学负号时可设置：防止负号"-"渲染为方块
+# 必须设置：防止负号"-"渲染为方块
 plt.rcParams["axes.unicode_minus"] = False
 
 # 验证当前字体配置是否生效
@@ -359,7 +359,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-在 Docker 容器或 CI 环境中，中文字体往往缺失，推荐在 Dockerfile 中通过系统包管理器安装 `fonts-noto-cjk`（Linux），或使用 `matplotlib-fontja` 等工具包。
+在 Docker 容器或 CI 环境中，中文字体往往缺失，推荐在 `requirements.txt` 或 Dockerfile 中安装 `fonts-noto-cjk`（Linux），或使用 `matplotlib-fontja` 等工具包。
 
 ## 保存图表
 
@@ -408,7 +408,7 @@ axes[0].legend()
 axes[0].set_title("Loss Curve")
 axes[0].set_xlabel("Epoch")
 
-# 标出验证损失最低的候选 checkpoint；这不等于证明过拟合开始的精确时刻
+# 计算过拟合开始的点（val_loss 最低点）
 best_epoch = val_loss.argmin() + 1
 axes[0].axvline(best_epoch, color="gray", linestyle=":", alpha=0.7, label=f"Best Epoch={best_epoch}")
 axes[0].legend()
@@ -436,7 +436,7 @@ results = pd.DataFrame({
 
 fig, ax = plt.subplots(figsize=(9, 5))
 sns.barplot(data=results, x="Dataset", y="Score", hue="Model", palette="Set2", ax=ax)
-ax.set_ylim(0, 1.0)  # 柱状图长度从 0 起，避免夸大差异
+ax.set_ylim(0.7, 1.0)
 ax.set_title("LLM Benchmark Comparison")
 ax.legend(title="Model")
 ```
@@ -511,7 +511,7 @@ for i in range(3):
 
 **误区 4：中文字体未配置导致乱码**
 
-Matplotlib 默认不包含中文字体，中文字符会渲染为方块（tofu）。应在代码开头配置实际已安装、含中文字形的字体；只有字体缺少 Unicode 数学负号时才用 `axes.unicode_minus = False` 回退到 ASCII 连字符。在无 GUI 的服务器环境中，还需确认字体文件实际存在。
+Matplotlib 默认不包含中文字体，中文字符会渲染为方块（tofu）。必须在代码开头设置 `font.sans-serif` 为系统已安装的中文字体，并设置 `axes.unicode_minus = False`（否则负号也会变成方块）。在无 GUI 的服务器环境中，还需确认字体文件实际存在。
 
 **误区 5：混用 pyplot API 和 OO API 导致操作了错误的 Axes**
 
@@ -536,7 +536,7 @@ ax1.set_title("Clear!")
 fig, axes = plt.subplots(2, 2, figsize=(10, 8), constrained_layout=True)
 ```
 
-相比事后调用 `tight_layout()`，`constrained_layout` 对带 colorbar 和超长图例的布局处理更鲁棒，但仍需检查空间不足或布局不支持时的警告。
+相比事后调用 `tight_layout()`，`constrained_layout` 对带 colorbar 和超长图例的布局处理更鲁棒，且不会产生偶发的 `UserWarning`。
 
 **3. 统一管理全局样式配置**
 
@@ -562,13 +562,13 @@ def plot_training_curve(train_loss, val_loss, ax=None, title="Training Curve"):
 
 **5. 大量图表时主动管理内存**
 
-在循环中生成大量图表时，不关闭 Figure 会导致内存持续增长（每个 Figure 都会留在 pyplot 注册表中被引用，不能仅依赖 GC）。使用 `plt.close(fig)` 或 `plt.close("all")` 主动释放。
+在循环中生成大量图表时，不关闭 Figure 会导致内存持续增长（每个 Figure 都会留在内存中直到 GC）。使用 `plt.close(fig)` 或 `plt.close("all")` 主动释放。
 
 ```python
 for batch in data_batches:
     fig, ax = plt.subplots()
     ax.plot(batch)
-    fig.savefig(f"batch_{batch.id}.png", bbox_inches="tight")
+    plt.savefig(f"batch_{batch.id}.png", bbox_inches="tight")
     plt.close(fig)  # 立即释放内存
 ```
 
@@ -602,7 +602,7 @@ ax.legend()
 
 **Q：在 AI 工程的哪些场景下最需要可视化？**
 
-三个高频场景：一是训练监控——绘制 loss/accuracy 曲线，及早发现过拟合（val_loss 上升而 train_loss 继续下降）或训练停滞（loss 停止下降，不能据此诊断梯度消失，需另看梯度范数）；二是模型比较——用分组柱状图或热力图对比多个模型在多个数据集上的指标，避免用表格难以看出差异；三是数据管道调试——在特征工程和 embedding 提取后，用 pairplot 检查特征间相关性，用箱线图检查异常值，用直方图检查数值分布是否符合预期（正态 vs 偏态），可以快速定位数据质量问题。
+三个高频场景：一是训练监控——绘制 loss/accuracy 曲线，及早发现过拟合（val_loss 上升而 train_loss 继续下降）或梯度消失（loss 停止下降）；二是模型比较——用分组柱状图或热力图对比多个模型在多个数据集上的指标，避免用表格难以看出差异；三是数据管道调试——在特征工程和 embedding 提取后，用 pairplot 检查特征间相关性，用箱线图检查异常值，用直方图检查数值分布是否符合预期（正态 vs 偏态），可以快速定位数据质量问题。
 
 ## 练一练
 

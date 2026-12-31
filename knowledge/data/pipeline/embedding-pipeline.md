@@ -1,4 +1,4 @@
-![Embedding 管线和索引发布。上排：文档变更事件触发；解析与规范化，用内容哈希去重；版本化切块，记录文档、切块和版本；批量 embedding，记录模型版本。下排从右往左：质量校验，检查维度、空向量并抽样检索；写入影子索引，新索引和线上索引并行构建；原子切换别名；线上检索读新索引。每条向量都带 document_id、chunk_id、模型和版本元数据；旧索引保留且仍符合现行权限及删除规则时才允许回滚。模型版本空间不兼容时重建或隔离索引，不能混合比较](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-pipeline-versioned-index-publish-v3.dark.png)
+![Embedding 管线和索引发布。上排：文档变更事件触发；解析与规范化，用内容哈希去重；版本化切块，记录文档、切块和版本；批量 embedding，记录模型版本。下排从右往左：质量校验，检查维度、空向量并抽样检索；写入影子索引，新索引和线上索引并行构建；原子切换别名；线上检索读新索引。每条向量都带 document_id、chunk_id、模型和版本元数据；旧索引保留，出问题把别名切回即可回滚。更换 embedding 模型必须全量重建索引，新旧模型的向量不能混在一起比较](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/embedding-pipeline-versioned-index-publish-v2.dark.png)
 *图：文档变更经解析、版本化切块和批量 embedding，校验后写入影子索引，再原子切换别名上线；旧索引保留，切回即可回滚。*
 
 ---
@@ -43,9 +43,7 @@ from typing import Optional
 @dataclass
 class Document:
     """统一的文档数据模型，贯穿整个 pipeline。"""
-    tenant_id: str                 # 来自可信授权/接入层，不信任内容自报身份
-    doc_id: str                    # 租户内稳定业务文档 ID
-    source_version: int            # 受控源的单调版本，同版本内容不可变
+    doc_id: str                    # 业务层唯一标识（如文件路径或 URL）
     content: str                   # 清洗后的纯文本
     content_hash: str = field(init=False)  # 内容指纹，用于去重
     metadata: dict = field(default_factory=dict)  # 来源 URL、创建时间等
@@ -56,9 +54,17 @@ class Document:
             self.content.encode("utf-8")
         ).hexdigest()
 
-# 内容哈希只用于加速判断，不能作为跨租户或跨文档的发布身份。
-# 可靠目录需按 (tenant_id, doc_id) 存现行版本/内容摘要/索引配置和完整 ID 清单，
-# 由真实事务实现 compare-and-set，下面的 Pipeline 接受这样的目录依赖。
+class DocumentStore:
+    """维护已处理文档的哈希集合，支持增量去重。"""
+
+    def __init__(self):
+        self._seen_hashes: set[str] = set()
+
+    def is_duplicate(self, doc: Document) -> bool:
+        return doc.content_hash in self._seen_hashes
+
+    def mark_seen(self, doc: Document) -> None:
+        self._seen_hashes.add(doc.content_hash)
 ```
 
 ### 元数据提取
@@ -76,7 +82,7 @@ def extract_metadata(file_path: str) -> dict:
         "source": file_path,
         "file_name": os.path.basename(file_path),
         "file_size_bytes": stat.st_size,
-        "fs_status_changed_at": datetime.fromtimestamp(stat.st_ctime).isoformat(),  # Unix ctime 不是创建时间
+        "created_at": datetime.fromtimestamp(stat.st_ctime).isoformat(),
         "modified_at": datetime.fromtimestamp(stat.st_mtime).isoformat(),
     }
 ```
@@ -105,8 +111,6 @@ def fixed_size_chunk(
     固定大小切分，overlap 防止关键信息被物理截断。
     overlap 建议取 chunk_size 的 10%–20%。
     """
-    if chunk_size <= 0 or not 0 <= overlap < chunk_size:
-        raise ValueError("invalid overlap or chunk_size")
     chunks = []
     start = 0
     while start < len(text):
@@ -194,13 +198,12 @@ from typing import Optional
 import numpy as np
 
 class EmbeddingEncoder:
-    """封装 embedding 模型，支持批量编码；调用方另负责持久任务与有界错误重试。"""
+    """封装 embedding 模型，支持批量编码和错误重试。"""
 
-    def __init__(self, model_name: str, model_revision: str):
-        # 使用已审核的不可变模型 revision（不是 latest 或可变 branch）
-        self.model = SentenceTransformer(model_name, revision=model_revision)
+    def __init__(self, model_name: str = "BAAI/bge-large-zh-v1.5"):
+        # 固定模型版本，避免升级后向量空间变化导致检索失效
+        self.model = SentenceTransformer(model_name)
         self.model_name = model_name
-        self.model_revision = model_revision
 
     def encode_batch(
         self,
@@ -247,103 +250,154 @@ class EmbeddingEncoder:
 
 ### Upsert 写入示例（Chroma）
 
-Upsert 可安全重放同一批稳定 ID，但不能把不同文档版本写到同一批 ID。示例以 tenant、doc、固定源版本、索引配置版本、位置生成不可猜错边界的内容摘要；目录发布后查询才可用。存储 SDK 只负责写入，不负责授权或原子发布。
+Upsert（有则更新、无则插入）是标准写入模式，必须携带**稳定且唯一的 ID**，通常用 `{doc_id}_chunk_{index}` 格式。
 
 ```python
-import hashlib
-import json
-import math
+import chromadb
+from chromadb.config import Settings
 
-def upsert_chunks(collection, doc: Document, chunks, embeddings, index_version: str):
-    if not chunks or len(chunks) != len(embeddings):
-        raise ValueError("empty/mismatched embeddings")
-    dim = len(embeddings[0])
-    if dim <= 0 or any(len(v) != dim or not all(math.isfinite(x) for x in v)
-                       or not any(x != 0 for x in v) for v in embeddings):
-        raise ValueError("invalid embedding shape/values")
-    ids = [hashlib.sha256(json.dumps([doc.tenant_id, doc.doc_id, doc.source_version,
-                doc.content_hash, index_version, i], ensure_ascii=False).encode()).hexdigest()
-           for i in range(len(chunks))]
-    # 安全身份字段由可信接入层覆盖，不信任文档 metadata 自报。
-    metadatas = [{**doc.metadata, "tenant_id": doc.tenant_id, "doc_id": doc.doc_id,
-                  "source_version": doc.source_version, "content_hash": doc.content_hash,
-                  "index_version": index_version, "chunk_index": i, "chunk_id": ids[i]}
-                 for i in range(len(chunks))]
-    collection.upsert(ids=ids, documents=chunks, embeddings=embeddings, metadatas=metadatas)
-    saved = collection.get(ids=ids, include=["metadatas"])
-    if set(saved["ids"]) != set(ids):
-        raise RuntimeError("incomplete staged index")
-    # 生产还须检查实际 metadata/向量维度、完整性与质量评估；此函数仅返回待发布 ID。
-    return ids
+# 创建持久化客户端（生产环境指定存储路径）
+client = chromadb.PersistentClient(path="./chroma_db")
+collection = client.get_or_create_collection(
+    name="knowledge_base",
+    metadata={"hnsw:space": "cosine"},  # 指定相似度空间
+)
+
+def upsert_chunks(
+    chunks: list[str],
+    embeddings: list[list[float]],
+    doc_id: str,
+    doc_metadata: dict,
+) -> None:
+    """
+    将切分后的 chunks 和对应 embeddings 写入向量库。
+    ID 格式：{doc_id}_chunk_{index}，支持按 doc_id 前缀批量删除。
+    """
+    ids = [f"{doc_id}_chunk_{i}" for i in range(len(chunks))]
+
+    # 每个 chunk 继承文档级 metadata，并记录 chunk 位置
+    metadatas = [
+        {**doc_metadata, "chunk_index": i, "total_chunks": len(chunks)}
+        for i in range(len(chunks))
+    ]
+
+    collection.upsert(
+        ids=ids,
+        documents=chunks,
+        embeddings=embeddings,
+        metadatas=metadatas,
+    )
+    print(f"[upsert] {doc_id}: {len(chunks)} chunks 写入完成")
 ```
 
 ## 完整 Pipeline 骨架
 
-以下只是教学骨架：collection、encoder 和 catalog 由应用注入。catalog 必须由支持事务的持久存储实现：按已授权租户/文档选择 active manifest；publish_if_current(compare-and-set) 在一个事务检查原 active 版本与当前授权状态，并提交新版本及准确 ID 清单；失败不改变 active。索引写入阶段不提供对外检索，查询由可信服务取得 active 清单后再过滤。
+将以上四步串联成可复用的自动化管道：
 
 ```python
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
-import json
 
-@dataclass(frozen=True)
+@dataclass
 class PipelineConfig:
-    model_name: str
-    model_revision: str
+    """Pipeline 配置，集中管理可调参数。"""
     chunk_size: int = 512
     chunk_overlap: int = 64
+    embedding_model: str = "BAAI/bge-large-zh-v1.5"
     embedding_batch_size: int = 32
+    collection_name: str = "knowledge_base"
 
 class EmbeddingPipeline:
-    def __init__(self, config: PipelineConfig, encoder, collection, catalog):
-        self.config, self.encoder = config, encoder
-        self.collection, self.catalog = collection, catalog
-        # 版本标识绑定配置和模型 revision；查询端只使用一致空间的 encoder。
-        self.index_version = hashlib.sha256(json.dumps({
-            "model": config.model_name, "revision": config.model_revision,
-            "chunk_size": config.chunk_size, "overlap": config.chunk_overlap,
-            "normalized": True,
-        }, sort_keys=True).encode()).hexdigest()
+    """端到端 Embedding Pipeline，从原始文本到向量库写入。"""
+
+    def __init__(self, config: PipelineConfig):
+        self.config = config
+        self.encoder = EmbeddingEncoder(config.embedding_model)
+        self.doc_store = DocumentStore()
+        # 初始化向量库连接（此处以 Chroma 为示例）
+        self._init_vector_store()
+
+    def _init_vector_store(self):
+        import chromadb
+        client = chromadb.PersistentClient(path="./chroma_db")
+        self.collection = client.get_or_create_collection(
+            name=self.config.collection_name,
+            metadata={"hnsw:space": "cosine"},
+        )
 
     def process_document(self, doc: Document) -> bool:
-        # 可信目录将当前权限与版本绑定；不得靠内容哈希全局跳过其他文档。
-        active = self.catalog.active(doc.tenant_id, doc.doc_id)
-        if active is not None:
-            if doc.source_version < active["source_version"]:
-                raise ValueError("stale document")
-            if doc.source_version == active["source_version"]:
-                if doc.content_hash != active["content_hash"]:
-                    raise ValueError("same source version has conflicting content")
-                if self.index_version == active["index_version"]:
-                    return False
-        chunks = fixed_size_chunk(doc.content, self.config.chunk_size, self.config.chunk_overlap)
-        embeddings = self.encoder.encode_batch(chunks, self.config.embedding_batch_size)
-        ids = upsert_chunks(self.collection, doc, chunks, embeddings, self.index_version)
-        # 生产在这里做实际召回质量/完整性与当前授权复核，再准原子发布。
-        new = {"source_version": doc.source_version, "content_hash": doc.content_hash,
-               "index_version": self.index_version, "ids": ids}
-        if not self.catalog.publish_if_current(doc.tenant_id, doc.doc_id, active, new):
-            raise RuntimeError("concurrent publish/revocation; staged vectors are not active")
+        """
+        处理单篇文档的完整流程。
+        返回 True 表示成功处理，False 表示跳过（重复）。
+        """
+        # Step 1: 去重检查
+        if self.doc_store.is_duplicate(doc):
+            print(f"[skip] {doc.doc_id} 内容未变更，跳过")
+            return False
+
+        # Step 2: 文本切分
+        chunks = fixed_size_chunk(
+            doc.content,
+            chunk_size=self.config.chunk_size,
+            overlap=self.config.chunk_overlap,
+        )
+
+        # Step 3: Embedding 编码
+        embeddings = self.encoder.encode_batch(
+            chunks,
+            batch_size=self.config.embedding_batch_size,
+        )
+
+        # Step 4: 写入向量库
+        upsert_chunks(
+            chunks=chunks,
+            embeddings=embeddings,
+            doc_id=doc.doc_id,
+            doc_metadata={**doc.metadata, "content_hash": doc.content_hash},
+        )
+
+        # 标记已处理
+        self.doc_store.mark_seen(doc)
         return True
 
-    def process_batch(self, docs):
-        processed = sum(self.process_document(doc) for doc in docs)
-        return {"processed": processed, "skipped": len(docs) - processed, "total": len(docs)}
+    def process_batch(self, docs: list[Document]) -> dict:
+        """批量处理，返回统计摘要。"""
+        processed, skipped = 0, 0
+        for doc in docs:
+            if self.process_document(doc):
+                processed += 1
+            else:
+                skipped += 1
+        return {"processed": processed, "skipped": skipped, "total": len(docs)}
 ```
 
 ## 增量更新：新增 / 修改 / 删除
 
-生产环境中文档会持续变化，同一模型空间内可按文档增量更新。先构建并校验新版本，原子发布 active manifest；旧向量仅在不再被有效 manifest 引用、满足保留策略后清理。不能先删除旧索引再发外部 embedding 请求，因为任何失败都会造成检索空窗。撤权和删除先撤销查询可见性，再按确切 ID 清理；旧索引回滚也必须执行当前权限/删除规则。
+生产环境中文档会持续变化，pipeline 必须支持增量更新而非全量重建。
 
 ```python
-def update_document(pipeline, doc: Document) -> bool:
-    return pipeline.process_document(doc)  # 新版本校验后再发布
+def update_document(collection, doc: Document, encoder: EmbeddingEncoder) -> None:
+    """
+    文档更新策略：先删除所有旧 chunk，再写入新 chunk。
+    不可原地修改，因为 chunk 数量和边界可能都变了。
+    """
+    # 1. 删除该文档的所有旧 chunk
+    delete_document(collection, doc.doc_id)
 
-def delete_document(collection, catalog, tenant_id: str, doc_id: str) -> None:
-    # revoke 必须是授权事务，先隐藏该文档并返回被撤销的确切旧 ID；不能包含未来版本。
-    revoked_ids = catalog.revoke(tenant_id, doc_id)
-    if revoked_ids:
-        collection.delete(ids=revoked_ids)  # 清理失败可依持久账本重试，查询仍不可见
+    # 2. 重新切分 + embed + upsert
+    chunks = fixed_size_chunk(doc.content)
+    embeddings = encoder.encode_batch(chunks)
+    upsert_chunks(chunks, embeddings, doc.doc_id, doc.metadata)
+    print(f"[update] {doc.doc_id} 更新完成，新 chunk 数：{len(chunks)}")
+
+def delete_document(collection, doc_id: str) -> None:
+    """按 doc_id metadata 过滤并批量删除对应的所有 chunk vector。"""
+    results = collection.get(where={"doc_id": doc_id})
+    if results["ids"]:
+        collection.delete(ids=results["ids"])
+        print(f"[delete] {doc_id}: 删除 {len(results['ids'])} 个 chunk")
+    else:
+        print(f"[delete] {doc_id}: 未找到对应 chunk，忽略")
 ```
 
 ## 生产环境考量
@@ -361,9 +415,9 @@ def delete_document(collection, catalog, tenant_id: str, doc_id: str) -> None:
 # app = Celery("pipeline", broker="redis://localhost:6379/0")
 #
 # @app.task(bind=True, max_retries=3, default_retry_delay=60)
-# def embed_document_task(self, tenant_id: str, doc_id: str, source_version: int, content: str, metadata: dict):
+# def embed_document_task(self, doc_id: str, content: str, metadata: dict):
 #     try:
-#         doc = Document(tenant_id=tenant_id, doc_id=doc_id, source_version=source_version, content=content, metadata=metadata)
+#         doc = Document(doc_id=doc_id, content=content, metadata=metadata)
 #         pipeline.process_document(doc)
 #     except Exception as exc:
 #         raise self.retry(exc=exc)
@@ -427,7 +481,7 @@ Agent 将历史对话或执行轨迹以 embedding 形式存储，后续通过语
 
 SaaS 场景中，不同用户/租户的知识库必须严格隔离。实现方式：
 - 物理隔离：每个租户一个 collection（简单，但 collection 数量受限）
-- 逻辑隔离：共享 collection 时，可信查询服务必须强制已授权 tenant、资源和 active 版本约束，不能依赖请求或模型自行添加 metadata 过滤；按风险评估物理隔离
+- 逻辑隔离：共用 collection，用 `tenant_id` 作为 metadata 过滤条件（推荐大规模场景）
 
 ## 常见误区
 
@@ -461,7 +515,7 @@ SaaS 场景中，不同用户/租户的知识库必须严格隔离。实现方�
 
 **Q：文档更新后如何处理已有 embedding？**
 
-以租户和文档 ID 绑定源版本，先用独立版本化 ID 构建新向量、核准确 ID/质量后原子切换 active manifest；旧 ID 不能原地覆盖或先删除。撤权先确保查询不可见，再异步清理准确旧 ID。
+标准做法：以 `doc_id` 为键，先按 metadata 过滤删除该文档所有旧 chunk vector，再对新内容重新切分 + embed + upsert。不能原地修改，因为文档修改后 chunk 的数量和边界通常都变了，旧 ID 与新内容无法对应。删除 + 重写是最简单可靠的策略。
 
 **Q：cosine similarity 和欧氏距离在向量检索中如何选择？**
 

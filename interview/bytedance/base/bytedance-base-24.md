@@ -136,7 +136,7 @@ combine(4, 2)  # [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]
 知识导航：[数据库索引原理与查询优化](../../../knowledge/backend/database/mysql-index.md)、[索引、执行计划与查询优化](../../../knowledge/data/sql/sql-index-optimize.md)
 
 <details data-knowledge-key="db-transaction-lock"><summary>（10）RC 和 RR 的原理是什么？降到 RC 有什么取舍？</summary></details>
-<p>两者都靠 MVCC 实现普通读：通过 undo log 里的旧版本，按事务的读视图判断哪个版本可见。区别在读视图什么时候生成：<strong>RC 每条普通一致性读都生成新的读视图</strong>，所以能读到别的事务刚提交的数据；<strong>RR 一般在事务第一次一致性读时生成，并在后续一致性读复用</strong>，所以没有本事务自身写入等变化时，同一事务里的快照读对其他事务提交的记录保持同一可见边界。锁定读（<code>SELECT ... FOR UPDATE</code>）不是普通快照读，会读取当前可锁定记录并加锁，可能等到其他事务释放锁；也能看见本事务自己的修改。</p>
+<p>两者都靠 MVCC 实现普通读：通过 undo log 里的旧版本，按事务的读视图判断哪个版本可见。区别在读视图什么时候生成：<strong>RC 每条 SELECT 都生成新的读视图</strong>，所以能读到别的事务刚提交的数据；<strong>RR 在事务里第一次读时生成，之后一直复用</strong>，所以同一事务里多次读结果一致。锁定读（<code>SELECT ... FOR UPDATE</code>）不看快照，读的是最新已提交版本并加锁。</p>
 
 用一个时间线说明最直观（A 开事务，B 中途把金额从 100 改成 120 并提交）：
 

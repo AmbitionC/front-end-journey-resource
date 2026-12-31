@@ -2,8 +2,6 @@
 
 看工单，它确实写着「受阻」。看会议记录，这次依赖已经解除。两处都没写错。问题出在助理只看了其中一处，而且把一条几分钟前合理的草稿当成了现在仍然有效的决定。
 
-先试一件更小的事。你在第一轮联调时勾了「起草」，系统收到这次选择时，已经换成了第二轮的签名样包。两次工单都写着受阻。它还应该动笔吗？[先做两次判断](https://www.agent-journey.cn/project/general-agent/playground?practice=1)，再沿着本章「旧选择为什么失效」那张图查原因。
-
 打开[研发助理实验](https://www.agent-journey.cn/project/general-agent/playground?lab=desk)。先点一次「确认草稿」，再点一次「重试确认」。接着往后走两条事件，试着确认旧草稿。下面这三件事应该同时成立。
 
 - 第一轮只记一条回执，没发出消息。
@@ -61,68 +59,20 @@ while self.cursors[key] + 1 in self.pending[key]:
 
 在 `evo/desk/ledger.py` 里，`publish` 只允许接收方基于已知版本更新当前证据。确认方的 `fence` 用一次带条件的更新取得写锁，直到回执写完才提交。若换成先查询、再另开事务插入，新证据正好能从中间插进来。测试让两个连接同时确认，又试了旧页面、数据库重开和内容恢复。这个保证只覆盖同一个 SQLite 文件里已经提交的证据，尚未送达的会议决定仍然看不到，也没有验证外部投递恰好一次。
 
-<span id="practice-ee-desk-inbox"></span>
-
-## 旧选择为什么失效
-
-同事在工单 SDK-42 上点了「帮我拟一句，别发」。消息排队时，联调组改等另一份样包。还是同一个工单号，也都写着「受阻」。这次点头还能算数吗？
-
-先分清两件事。**选择起草**发生在动笔前，**确认草稿**发生在看到文字后。从「接到请求」读到「核对这次选择」。多看一眼接进来的「工单与会议」，这条线决定刚才的选择还算不算数。
-
-<iframe src="https://www.agent-journey.cn/archify/project-desk-consent.html" title="先选交付物，再用本轮工单和会议核对起草条件" width="100%" height="760" loading="lazy"></iframe>
-
-沿「核对这次选择」走两次。第一次，联调组还在等样包，两条记录指向同一轮。点起草会得到「关于 SDK-42 的联调样包，方便确认预计交付时间吗？」再交同一份选择，返回 `stale`。这份选择在第一次使用时就用掉了。
-
-第二次从头演，**先别用掉选择**。让第二轮签名样包的工单和会议先到，再交第一轮的选择，也会得到 `stale`。这回用来判断的是证据变化。若第一次就用掉选择，两次失败的原因会混在一起。
-
-打开 `evo/desk/intent.py` 看 `Desk.reply`。它要确认手里拿的是刚发出的那份选择，并且两份证据仍和当时一致。图中「查看或超时」在程序里由调用方明确传入未答，这里没有计时服务。选择只在这一个进程的内存里有效。跨页面保存草稿回执，仍由上面的 SQLite 事务负责。
-
-[回看自己的判断](/project/general-agent/playground?practice=1) · [核对配套命令和源码版本](/project/general-agent/source?practice=1)
-
 ## 亲自跑一遍
 
-只想先验一笔账，可以在[免费验算](/project/general-agent/source)里改动一个题号，再看为什么同一道题不能算两次。下载单个文件，在它所在的目录运行 `python3 verify_harness.py`。64 条模拟请求中，按上下文猜，比只列进展多答对 2 条。把误起草的代价从 1 分调到 10 分，哪种做法还划算？
-
-<details>
-<summary>已有源码，怎样确认版本</summary>
-
-在[源码页](/project/general-agent/source?practice=1)核对压缩包的完整 SHA-256。自我改进包以 `53ea350040b7` 开头。旧包 `768c6013f762` 可以重放原实验，新包加了环境自检和桌面通知测试的兼容补丁。若连 `evo/desk/turn.py` 都没有，请保留自己的修改，另找空目录解压新包。
-
-</details>
-
-要查清旧确认为什么失效，需要[下载会员源码](/project/general-agent/source)中的两个包。解压后，`general-agent` 和 `eval-evolve` 要并列。下面用 macOS 或 Linux，先用 `python3 --version` 确认版本至少为 3.11。安装要下载依赖，助理回放不需要密钥。
+在「源码」里下载通用 Agent 和自我改进两个包，解压到同一目录，确认 `general-agent` 与 `eval-evolve` 并列。下面用 Python 3.11 及以上版本，安装完成后这段实验不需要密钥。
 
 ```bash
 cd eval-evolve
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ../general-agent -e ".[dev]"
-python -m evo.doctor
 python -m evo.desk
-python -m pytest -q tests/test_desk.py tests/test_intent.py
+python -m pytest -q tests/test_desk.py
 ```
-
-`evo.doctor` 应该提示「本地内核、pytest 与子进程解释器已对齐」。如果直接运行 `.venv/bin/python` 能启动，测试却说找不到 `python`，先重新激活环境。测试会另起进程，它也要找得到同一套 Python。Windows PowerShell 可用 `py -3.12 -m venv .venv` 创建环境，再以 `.venv\Scripts\Activate.ps1` 激活，之后执行相同的安装和自检命令。
 
 对照最后五条模拟确认记录。结果应当依次是 `recorded`、`duplicate`、`stale`、`stale`、`recorded`，累计回执是 1、1、1、1、2。把第 3 条会议记录一直扣着，第二份草稿就不该出现。可以从 `test_gap_cancels_draft_and_unblocks_on_other_ticket` 开始改。
-
-要复算练习里的两次结果，只在第二条命令末尾追加 `--change next`。第三条让上游用同一序号送来另一段正文。试着在调用方接住报错，旧选择还能用吗？
-
-```bash
-python -m evo.desk.turn --request '请为联调组拟一句话，不要发送' --choose draft
-python -m evo.desk.turn --request '请为联调组拟一句话，不要发送' --choose draft --change next
-python -m evo.desk.turn --choose draft --change conflict
-```
-
-第三次也得拒绝。程序撤下已显示的草稿，清掉等待中的选择，暂停接收新请求。核对原始记录，重建会话，再让同事做一次选择。查看 `tests/test_intent.py` 里的 `test_conflicting_event_quarantines_old_and_new_requests`，特别留意新会话拿到旧选择的那一步。
-
-**对照项目卡上的故障版。** 在隔离副本里，暂时跳过 `Desk.receive` 捕获异常后清理旧选择的那一步，其余逻辑和测试保持原样。第一次交旧确认就会得到 `draft`，第二次才是 `stale`。只测重试会漏掉第一次误起草。原版两次都拒绝，三个版本都没发送消息。
-
-```sh
-python -m pytest -q tests/test_intent.py -k conflicting_event
-```
-
-在原版里应当看到 `1 passed`。如果试着改了代码，看到测试失败后，请撤回这一次改动再跑一遍。面试时可以接着解释，进程内只有一份待确认请求，换成多台机器同时接单，还要验证哪些事。
 
 ## 换一个顺序，把自己的实现难住
 

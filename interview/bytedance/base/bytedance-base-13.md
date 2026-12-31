@@ -1,121 +1,121 @@
-## 面试记录与题序
+### 字节 AI 全栈开发一面：Agent 项目与算法
 
-字节跳动 AI 全栈开发一面，约 1 小时 10 分钟。记录发表于 2026 年 8 月，没有给出面试日期。记录者在标题中说一面已过，正文注明只列出大部分问题，顺序不确定。下面按记录中的位置排列，题后的练习思路由编辑整理，提到当时的回答时会另作说明。
+原帖发布于 2026 年 8 月，未给出具体面试日期。本文按主题选录可见技术问答和现场编码询问，省略实习时长、在校安排与个人求职经历；答案是教学整理，不代表候选人现场回答。文中的架构方案、工具比例和语言能力需由实际作答者用本人经历说明。
 
-## 实习时间和项目
+这轮一面主要深挖一个自研 Agent 项目，覆盖 SSE 流式链路、RAG、多模态输入、会话标识、编排方式、AI Coding、Vue 响应式与两类算法题。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）现在大二，能实习多长时间？怎么平衡学校的事情？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我会先按课表和考试时间算出能连续实习的时段，再说明每周哪些天能到岗。学校有必须参加的活动时，提前和团队协调，把交付日期和需要交接的工作说清楚。</p>
+#### （1）怎样讲清前端到 Agent 的 SSE 主链路？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（2）说说这个 Agent 项目是怎么开发的。</summary>
+<summary>（1）怎样讲清前端到 Agent 的 SSE 主链路？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>记录者当时从前端对话讲到后端执行，用 EventSource 接收服务端推送。按这个例子，用户可以先提交任务，页面再按任务编号订阅 SSE 事件。后端逐步推送进度和结果，前端收到明确的完成事件才结束展示，断线时还要核对任务状态。SSE 单向推送与前端普通请求分开；重连需要可重放事件合同，长连接还要处理心跳、取消和代理缓冲，并在任务结束后回收资源。</p>
+
+前端发起任务后，后端创建 run 并返回可关联的标识；执行器把模型增量、工具状态和最终结果编码为具名事件，通过 SSE 持续推送。前端按事件 ID 去重、拼接并更新不同阶段 UI。还要说明断线重连、心跳、取消、代理缓冲和服务端资源释放；SSE 是单向通道，用户后续操作仍通过普通请求提交。
+
+延伸阅读：[SSE 流式响应与增量渲染](../../../knowledge/llm/dev/llm-sse-streaming.md)。
+
+#### （2）RAG 如何存储和召回？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（3）项目里的 RAG 怎么存储和召回？</summary>
+<summary>（2）RAG 如何存储和召回？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>我会把原文、片段位置、版本和访问范围一起保存，再为切好的片段建检索索引。收到问题后，先限定能看的文档，再用关键词或向量找候选。把最相关的原文交给模型，最后检查回答能不能指回这些片段。记录向量模型与索引版本，混合召回后可融合重排；用真实查询对照 Top-K 命中与最终引用质量，不能只说明用了向量库。</p>
+
+原文经解析、切分后保存正文、向量、文档 ID、块位置和权限元数据。查询时可并行进行向量召回与关键词召回，过滤用户范围后融合、重排，再把少量高相关片段交给模型。回答不能停在“用了向量库”，还要给出 embedding 版本、索引更新、top-k、评测指标和引用回溯方式。
+
+延伸阅读：[RAG 完整流程实战](../../../knowledge/llm/rag/rag-pipeline.md)。
+
+#### （3）OCR 与 ASR 怎样接入多模态输入？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（4）项目里的 OCR 怎么实现？</summary>
+<summary>（3）OCR 与 ASR 怎样接入多模态输入？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>记录者说用了模型接口，还顺带讲了语音识别。以图片识别为例，先校验文件和访问权限，把图片送去识别，结果按页或区域对应回原图。金额、编号这类看错一个字就会出问题的字段，要能回看原图核对。若输入为音频，ASR 结果可以带时间戳；限制上传尺寸、类型和保留期，低置信片段需人工核对或降级。</p>
+
+先把图片或音频上传到受控存储，校验类型、大小和权限，再由 OCR/ASR 服务产生带页码、坐标或时间戳的文本。对低置信结果标记或要求人工确认，保留原始对象引用以便复核。若直接使用多模态模型，也要说明数据保留政策、超时、成本和不可识别时的降级路径。
+
+#### （4）UUID 应该标记用户、会话还是一次运行？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（5）项目里的 UUID 怎么实现？它标记的是哪个维度？</summary>
+<summary>（4）UUID 应该标记用户、会话还是一次运行？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>这次回答提到的是会话 ID，同一用户开两段对话，要能分开查历史。生成时可以在服务端调用标准库生成随机 UUID，入库时再用唯一约束处理冲突。读会话时还要查用户归属，知道编号也不能直接访问。主体 user ID、会话 session ID、单次运行 run ID 与工具调用 ID 职责不同；UUID 不提供事件顺序或访问权限，排序还需序号或版本。</p>
 
-## Agent 分工和数据流
+不同维度使用不同 ID：userId 表示主体，sessionId 表示多轮会话，runId 表示一次 Agent 执行，messageId 和 toolCallId 用于消息与副作用幂等。UUID 只解决高概率唯一，不自动提供权限和顺序；查询时必须同时校验租户/用户归属，事件排序可用单调序号或版本号。
+
+#### （5）多模块 Agent 与 Multi-Agent 怎么取舍？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（6）项目用了多模块 Agent，为什么没用多 Agent 来做？</summary>
+<summary>（5）多模块 Agent 与 Multi-Agent 怎么取舍？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>这份记录提到，试过多 Agent 后，协商花的时间太长。要是几个模块一直共用同一份进度，一个流程直接传状态就能减少往返。只有分支确实需要独立探索或隔离权限时，我才会再比较拆开后的效果、耗时和成本。</p>
+
+若模块共享同一目标、权限和上下文，用一个运行时加确定性工作流通常更直接；多 Agent 适合角色、权限或上下文明显不同的任务，但会增加通信、协商、重复推理和延迟。是否采用框架也应基于状态持久化、分支循环、调试和恢复需求。自研时要显式定义状态 Schema、节点输入输出与转换条件，不能只靠消息文本传数据。
+
+延伸阅读：[确定性 Workflow 与 Agent 的组合](../../../knowledge/llm/agent/agent-deterministic-workflow.md)、[多智能体协作与适用边界](../../../knowledge/llm/agent/multi-agent.md)。
+
+#### （6）哪些环节交给模型，哪些必须由程序控制？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（7）没用 Spring AI 等 Agent 框架，Agent 之间怎么传数据？</summary>
+<summary>（6）哪些环节交给模型，哪些必须由程序控制？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>我会先说清这里指的是同一流程的模块，还是独立执行的 Agent。模块之间可以约定结构化的输入输出，把会话编号、任务进度和结果引用交给下一步。跨进程传递时再加消息编号和版本，拦住重发和迟到的旧结果。</p>
+
+需求理解、非结构化抽取和候选方案生成可由模型完成；鉴权、参数校验、状态转换、预算、重试、数据写入和终止判定应由确定性代码控制。回复也不必等全部完成后一次发送，可把思考以外的可公开进度、工具状态与最终结果分阶段推流，但每种事件要有稳定协议。
+
+#### （7）AI Coding 出错时怎样排查？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（8）项目里的流程都交给 AI 完成吗？哪些部分是自己实现的？</summary>
+<summary>（7）AI Coding 出错时怎样排查？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>记录者说项目走的是工作流。拿这样的设计举例，程序可以规定先读哪些数据、何时调用模型、什么结果才允许进入下一步。模型做内容理解和生成，代码负责权限、参数检查、状态更新和失败处理。具体哪些是自己写的，要对照实际改动来讲。循环的预算、重试、外部写入和最终验收也应由代码控制，而不是把模型说完成直接当作业务成功。</p>
+
+先用日志、trace、网络面板和最小复现确定错误位于前端、接口、编排还是模型输出，再让 AI 基于具体证据提出补丁。生成代码必须经过类型检查、单元/集成测试和人工复核；埋点应携带 runId 与阶段信息，但不能记录密钥或完整隐私数据。评价 AI 使用比例没有标准答案，关键是能证明自己理解并验证了交付物。
+
+延伸阅读：[Coding Agent 的架构与执行循环](../../../knowledge/llm/agent/agent-coding.md)。
+
+#### （8）Vue 响应式对象的成员变化能被追踪吗？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（9）回复是作为一个整体发给前端的吗？</summary>
+<summary>（8）Vue 响应式对象的成员变化能被追踪吗？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>记录里说是分阶段流式返回。比如进度事件更新状态，文本增量拼到当前回复上，最后再用结束事件确认这次结果。重连后如果有事件重放，要按编号去重，避免同一段话出现两遍。</p>
 
-## 日常开发和排错
+Vue 3 的 `reactive` 使用 Proxy，通常能追踪属性新增、修改和数组索引变化；`ref` 对象要通过 `.value` 访问，内部对象也会被转成响应式。常见失效点是把响应式属性直接解构成普通变量、在模板外错误替换引用，或修改未被当前副作用读取的字段。可用 `toRefs` 保持解构后的关联。
+
+#### （9）任意二叉树遍历要注意什么？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（10）平时用 AI Coding 的比例有多少？都用哪些 AI 工具？</summary>
+<summary>（9）任意二叉树遍历要注意什么？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>我会先说这个比例是按任务数还是时间算，再按前端界面、后端逻辑和联调分别介绍实际用过的工具。比如界面代码用得多，接口对接还得自己检查请求和响应。没统计过就说明大致使用范围。</p>
+
+题面只要求现场组装任意二叉树并遍历，未限定具体遍历次序。作答时先确认输入格式、空节点标记和需要前序、中序、后序还是层序，再分离“建树”和“遍历”两个函数。深树递归可能栈溢出，可改用显式栈；每个节点访问一次，时间复杂度为 $O(n)$。
+
+#### （10）爬楼梯如何分析与优化？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（11）平时主要用 Java 开发吗？</summary>
+<summary>（10）爬楼梯如何分析与优化？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>我会先说最近用得最多的语言、写过哪些模块，再区分自己能独立维护的部分和只接触过的框架。如果要换语言，就举一次实际迁移的例子，说明怎么用测试核对原有行为。</p>
+
+若每次走 1 或 2 阶，则 $f(n)=f(n-1)+f(n-2)$，边界为 $f(1)=1,f(2)=2$。动态规划时间 $O(n)$、数组空间 $O(n)$；因为只依赖前两项，可用两个变量把空间降为 $O(1)$。还应确认 $n=0$ 的约定以及结果是否可能溢出。
+
+#### （11）AI Coding 使用哪些工具、比例如何，怎样说明自己的贡献？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（12）平时使用 AI 时怎么排查错误？</summary>
+<summary>（11）AI Coding 使用哪些工具、比例如何，怎样说明自己的贡献？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>我会找一个能重现问题的输入，用请求编号把页面操作、服务端日志和模型返回串起来。先查发给模型的数据对不对，再看工具结果、模型输出和最终展示哪一步先出错。排查用的记录要脱敏。</p>
+
+按前端、后端、接口联调和测试等环节说明实际工具与使用范围，用变更记录、调试过程和验证结果解释本人理解与负责部分。没有统计就不编精确比例；AI 生成的代码仍需自己核验。原帖中的个人使用比例与工具记录不能套用于其他候选人。
+
+#### （12）日常使用 Java、Go、Python 等哪些语言，能否用 JavaScript 现场编码？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（13）如果用 AI 写代码时出了错呢？</summary>
+<summary>（12）日常使用 Java、Go、Python 等哪些语言，能否用 JavaScript 现场编码？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>先把错误变成能稳定失败的测试，再看 AI 改了哪些文件、有没有误解接口约定。修完先跑这个用例和相邻场景，再用实际请求核对前后端传的字段。单元测试通过也可能漏掉联调问题。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（14）Vue 的响应式数据能响应成员的变化吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>以 Vue 3 的 reactive 为例，渲染时读过对象的某个属性，之后通过代理修改它，依赖这个值的视图就能更新。嵌套对象默认也会被代理。如果只是把一个数字属性解构到普通变量，再改原属性，这个变量不会跟着变。Vue 3 的 ref 在脚本中通常通过 .value 访问；若需要从 reactive 对象解构又保持关联，可以使用 toRefs。</p>
-
-## 现场编码和算法思路
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（15）ACM 模式下，自己组装一棵任意二叉树并遍历。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先问输入怎样表示左右孩子和空节点，再确定要输出哪种遍历顺序。比如用带空标记的前序输入建树，读到空标记就结束这个分支，否则建节点，再依次建左右子树。建好后按要求遍历，建树和遍历各用线性时间，树很深时要防止递归栈溢出。递归深度过大时可使用显式栈（层序用队列）；应按需要选择前、中、后或层序遍历而不假定未记录的原题顺序。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（16）可以用 JavaScript 现场手写吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我会按自己实际写算法的熟练程度回答，尤其说明能不能处理标准输入和输出。如果能选语言，就先确认可用的运行环境。用 JavaScript 时还得看整数范围，超过安全整数范围的运算需要另作处理。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（17）爬楼梯一共有多少种走法？只讲思路，分析时间和空间复杂度，空间还能优化吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先确认每次能走几阶。如果只能走一阶或两阶，到第 n 阶的走法数就是前两阶走法数的和，一阶有一种，两阶有两种。存整张表要 O(n) 时间和空间，只留前两项就只用常数个变量。这里按每次加法耗时固定来算，结果很大时要注意溢出。还要先约定 n=0 的定义；若把空走法计为一种，f(0)=1 可与递推统一。</p>
-
-## 补充阅读（按页面题号）
-
-- 第 2 题的补充阅读：[SSE 流式响应与增量渲染](../../../knowledge/llm/dev/llm-sse-streaming.md)。
-- 第 3 题的补充阅读：[RAG 完整流程实战](../../../knowledge/llm/rag/rag-pipeline.md)。
-- 第 6 题的补充阅读：[多智能体协作与适用边界](../../../knowledge/llm/agent/multi-agent.md)。
-- 第 8 题的补充阅读：[确定性 Workflow 与 Agent 的组合](../../../knowledge/llm/agent/agent-deterministic-workflow.md)。
-- 第 13 题的补充阅读：[Coding Agent 的架构与执行循环](../../../knowledge/llm/agent/agent-coding.md)。
+如实说明熟悉程度、近期使用场景和语言切换经验。现场编码前确认能否使用熟悉语言、输入输出格式与可用库；若采用 JavaScript，应准备标准输入解析、常用容器、数值范围和边界用例。原帖只记录了现场询问，未给出一份 JavaScript 题解，本文不补造候选人的作答。

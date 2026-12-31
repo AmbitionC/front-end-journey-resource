@@ -56,9 +56,8 @@ function reducer(state, event) {
       return { status: 'loading', requestId: event.requestId };
     case 'resolve':
       if (state.status !== 'loading' || state.requestId !== event.requestId) return state;
-      return { status: 'success', data: event.data, updatedAt: event.receivedAt }; // 时间在事件创建时采集，reducer 保持纯函数
+      return { status: 'success', data: event.data, updatedAt: Date.now() };
     case 'reject':
-      if (state.status !== 'loading' || state.requestId !== event.requestId) return state;
       return { status: 'error', error: event.error, retryable: event.retryable };
     default:
       return state;
@@ -136,7 +135,7 @@ React 官方把过程分为[触发、渲染、提交](https://react.dev/learn/re
 两个高频坑：
 
 - **列表 key 要稳定**：[React 要求 key 在兄弟节点中唯一且不改变](https://react.dev/learn/rendering-lists)。用会变的下标当 key，插入或排序后，输入框内容、展开状态会跑到别的条目上。
-- **异步结果会乱序**：先发的请求可能后回来。给请求编号并在成功/失败两个写状态路径前核对，同时可在发新请求时取消旧的以释放资源；取消未必被底层及时遵守。
+- **异步结果会乱序**：先发的请求可能后回来。给请求编号并在写状态前核对，或在发新请求时取消旧的。
 
 例如商品页先请求规格 A，用户立刻切到规格 B，B 先返回、A 后返回。没有第 3 步的核对，页面会显示 B 的选中态和 A 的价格。
 

@@ -54,7 +54,6 @@ const filter = {
     { key: "groups", any: authz.groupIds },
     { key: "deletedAt", isNull: true },
     { key: "validFrom", lte: now },
-    { or: [{ key: "validTo", isNull: true }, { key: "validTo", gt: now }] },
   ],
   should: userSelectedLanguage ? [
     { key: "language", match: userSelectedLanguage }
@@ -62,7 +61,7 @@ const filter = {
 };
 ```
 
-示例只展示同租户内按受信任群组授权的已校验文档集合，时间区间采用 [validFrom, validTo)，validTo 可省略；缺少有效 ACL、群组为空或策略撤权生效但索引仍旧时应拒绝或由受控查询层过滤，不能让旧索引自行成为授权事实。public/private 等其他可见性要按实际 ACL 合同单独判定。示例是领域结构，不对应某个数据库的原样语法。适配器把它编译为目标引擎条件，并进行类型检查和允许字段检查。不能接收客户端传来的任意过滤 DSL，否则可能绕过固定租户条件或制造高成本查询。
+示例是领域结构，不对应某个数据库的原样语法。适配器把它编译为目标引擎条件，并进行类型检查和允许字段检查。不能接收客户端传来的任意过滤 DSL，否则可能绕过固定租户条件或制造高成本查询。
 
 ## 选择性与 ANN 召回
 

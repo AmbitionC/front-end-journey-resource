@@ -95,9 +95,9 @@ Chroma 提供开源 SDK，也可本地、自托管或使用云服务。Collectio
 
 ## 五、Pinecone：托管式向量检索
 
-Pinecone 是全托管向量数据库，适合希望把索引运维、弹性和可用性交给服务商的团队。当前官方能力覆盖稠密、稀疏、全文/混合检索、metadata 过滤和 namespace，但需区分索引类型：文档索引可在 Schema 内配置向量及全文字段，旧 Vector Index/旧 API 仍按稠密或稀疏向量查询，不要把新 Documents API 的全部能力直接套用到既有索引。
+Pinecone 是全托管向量数据库，适合希望把索引运维、弹性和可用性交给服务商的团队。当前官方能力覆盖稠密、稀疏、全文/混合检索、metadata 过滤和 namespace。
 
-namespace 可以在一个索引内隔离记录，常用于多租户，也能缩小查询扫描范围。多租户场景的每次 upsert 与查询都应由服务端根据认证主体选择目标 namespace，再应用文档权限；namespace 名称本身不是访问授权。
+namespace 可以在一个索引内隔离记录，常用于多租户，也能缩小查询扫描范围。每次 upsert 与查询都必须明确目标 namespace。
 
 优势：
 

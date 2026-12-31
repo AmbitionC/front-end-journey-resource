@@ -1,12 +1,12 @@
 Token、上下文窗口和 KV Cache 是大模型面试的「基础三件套」，站内不少面经直接问到，问 Agent 上下文管理、推理成本时也绕不开它们。三者分别回答：模型怎样切分输入、一次请求最多装多少、生成时怎样避免重复计算历史。连起来理解，才答得出「长对话为什么又贵又慢」「缓存到底缓存了什么」。
 
-> **30 秒答法**　Token 是分词器按模型词表切出的单位，数量会影响计费和延迟。上下文窗口给系统提示、历史、工具定义、检索结果和输出划定总预算。自回归推理时，KV Cache 保存各层已经算过的 Key 和 Value。新位置可以复用它们，但在全量注意力下，前缀越长，要读的数据越多。固定层数、头数和精度且不共享时，KV 数据量随缓存长度线性增长；GQA 减少 KV 头，量化减少每元素字节，分页管理减少碎片与分配浪费。
+> **30 秒答法**：Token 是分词器按模型词表切出来的单位，计费、窗口和延迟都按它算，不等于字数。上下文窗口是一次请求的总预算，系统提示、历史、工具定义、检索结果和输出都要占。KV Cache 把每一层已经算过的 Key 和 Value 存下来，生成新 Token 时只算新位置，代价是显存随序列长度线性增长，所以才有 GQA、KV 量化和分页注意力这些优化。
 
 ## 先建立完整心智模型
 
-先看一次普通的文本生成。假设上下文窗口只有 10 个位置，分词后全部输入占了 6 个。模型处理这 6 个位置，就能给出第一个输出 Token 的概率分布。接着生成时，可以复用前面算好的 K、V。假如另一次请求的前 4 个位置命中前缀缓存，需要新处理的输入只剩 2 个位置，留给输出的仍然只有 4 个位置。
+一次请求并不是“把字符串交给模型”这么简单。服务端先用与模型匹配的 tokenizer 把文本、工具定义和多模态占位等内容编码成 Token ID；模型在有限的上下文窗口内处理这些 Token；自回归生成时，KV Cache 保存各层已经算出的 Key 和 Value，后续每一步只追加新位置对应的数据。
 
-![文本分词为Token，输入与输出共用上下文窗口；Prefill处理6个输入位置并缓存各层K/V，Decode处理已生成的第7个位置后缓存7个位置，预测第8个；新查询仍与全部可见历史键和值交互。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-token-context-kv-cache-anim-v2.dark.png)
+![文本经分词器变成 Token，输入与输出共用上下文窗口；Prefill 并行处理输入并写入各层 KV Cache，Decode 每步只计算新位置并追加 K、V](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-token-context-kv-cache-anim.dark.png)
 *图：Prefill 并行处理整段输入并写入 KV Cache；Decode 每次只生成一个 Token，读取历史 K/V 后追加新的 K/V。输入和输出共用同一个上下文窗口。*
 
 ## Token：模型处理的离散符号
@@ -32,14 +32,14 @@ $$
 N_{system}+N_{history}+N_{tools}+N_{retrieval}+N_{user}+N_{output}\leq N_{context}
 $$
 
-做预算时还要核对[接口的计数规则](https://developers.openai.com/api/docs/guides/conversation-state)和单独的输出上限。工具调用、多模态输入、推理 Token 的口径可能不同。看响应中的 `usage`，例如 [OpenAI 的计数示例](https://developers.openai.com/api/docs/guides/reasoning)中，75 个输入加 1186 个输出，共 1261 个 Token。1024 个推理 Token 已包含在输出中，不能再加一次。
+不同 API 对工具调用、多模态输入、推理 Token 和最大输出的计数规则并不完全相同，所以应以具体模型文档与响应中的 usage 为准。
 
 ### 窗口更大不等于效果线性变好
 
 长上下文仍有三类现实约束：
 
-1. **质量约束**：能装下不代表能同等利用每个位置。Lost in the Middle 在所测多文档问答和键值检索任务中观察到位置变化会影响表现。
-2. **延迟约束**：其他条件相同时，需要新处理的输入越长，Prefill 通常越慢，首 Token 延迟（TTFT）也可能上升。
+1. **质量约束**：模型“能接收”不代表能同等利用每个位置。Lost in the Middle 研究显示，相关信息的位置会影响检索和问答表现。
+2. **延迟约束**：输入越长，Prefill 通常越慢，TTFT（首 Token 延迟）会上升。
 3. **资源约束**：注意力计算、KV Cache、并发批次会共同消耗算力与显存。
 
 工程上应先删除无关上下文，再考虑摘要、分层记忆或 RAG；不要因为窗口足够大就把整个知识库塞进请求。
@@ -49,9 +49,9 @@ $$
 以标准全量因果自注意力为例，第 $t$ 个位置可关注自己和此前未被掩码屏蔽的位置，不能读取未来。若每生成一个 Token 都重算完整前缀，会重复计算历史位置的 Key、Value 投影。KV Cache 把这些历史结果保留下来：
 
 - **Prefill**：并行处理输入序列，生成每层的 K/V，并得到第一个待生成 Token 的分布。
-- **Decode**：图中刚选出 t7 时，缓存里只有 t1 到 t6。把 t7 送回模型，算出这个位置的查询向量（Q）和它自己的 K、V。以一个注意力头为例，Q 和前 6 个位置及当前位置的 K 计算匹配分，再按得到的权重汇总这 7 个位置的 V。模型据此预测 t8，每层留下 7 个位置的 K、V 供下一步复用。
+- **Decode**：输入最新 Token，计算它在每层的新 Q/K/V；Q 与历史 K 做匹配，用注意力权重汇总历史 V；随后把新 K/V 追加到缓存。
 
-所以“只算一个新位置”说的是不用重算历史位置的投影。全量注意力仍要让新的 Q 和所有可见位置做匹配。这里讲的是推理时的逐步生成。训练时即使使用同样的因果掩码，也不能据此推断要逐个 Token 追加缓存。
+KV Cache 消除了历史 K/V 投影的重复计算，但没有让长序列“免费”。在这种全量注意力设置下，每个新位置仍需读取随有效前缀增长的 K/V 并做注意力计算。
 
 ### 为什么不能只看上一个 Token
 
@@ -69,19 +69,19 @@ $$
 
 其中 $2$ 代表 K 和 V，$L$ 是层数，$S$ 是已缓存序列长度，$H_{kv}$ 是 KV 头数，$D_h$ 是每头维度，$B$ 是每个元素的字节数。该式假设各层保存相同长度的 KV，且不计分配器等额外开销；滑动窗口或混合注意力模型应按各层实际缓存长度分别求和。它说明全量缓存随序列长度线性增长，也解释了量化 KV 和减少 KV 头数（GQA、MQA）为什么能省显存。分页注意力（PagedAttention）不减少每个 Token 的缓存量，它解决的是按最大长度预留造成的显存碎片和浪费。
 
-以 [Llama 3 8B 的配置](https://raw.githubusercontent.com/pytorch/torchtune/main/torchtune/models/llama3/_model_builders.py)为例，32 层、32 个 Query 头、8 个 KV 头，隐藏维度 4096，每头维度是 4096 ÷ 32 = 128。假设用 FP16 存储，每个元素 2 字节。先算一个位置所需的字节数。
+**算一个真实的数**：以 Llama 3 8B 为例，32 层、8 个 KV 头、每头 128 维，用 FP16 存储（每个元素 2 字节）：
 
 $$
 2\times 32\times 8\times 128\times 2 = 131072\ \text{字节} = 128\ \text{KiB/Token}
 $$
 
-当单序列每层已缓存 8192 个位置、且无跨请求或跨层共享时，单层有效 K/V 数据为 32 MiB，32 层合计 128 KiB × 8192 = 1 GiB。20 个请求同时达到这个长度，且各自独立保存一份，K/V 数据合计 20 GiB。只把 KV 头数从 8 改成 32，数据量就变为 4 倍。这里算的是缓存数据本身，实际显存还受预分配、共享、分片、并行部署中的 KV 头复制和卸载等因素影响。
+一个 8K Token 的请求，KV Cache 就要 1 GiB 显存；同时服务 20 个这样的请求，光缓存就是 20 GiB。如果它用的是 32 个 KV 头的 MHA，这个数还要再乘 4。这就是为什么推理服务的并发上限常常卡在显存，而不是算力。
 
 ### MHA、GQA 与 MQA
 
 - MHA 通常让每个 Query 头拥有对应的 K/V 头，容量高但缓存较大。
 - MQA 让多个 Query 头共享一组 K/V 头，缓存最省，但可能影响质量。
-- GQA 把 Query 头分组，每组共享 K/V。[原始论文表 1](https://arxiv.org/html/2305.13245v3) 中，研究者用已有的 T5-XXL 检查点继续训练，得到的 GQA-8 在所测任务上质量接近 MHA、推理速度接近 MQA。这个结果不能直接当成上面 Llama 示例的测速。
+- GQA 把 Query 头分组，每组共享 K/V，折中质量与推理效率。原始 GQA 论文报告其质量接近 MHA，同时速度接近 MQA。
 
 ## PagedAttention：逻辑连续，物理按块分配
 
@@ -126,11 +126,11 @@ KV Cache 通常指**一次请求内部**为自回归解码保存的状态；Pref
 
 ## 进阶：Prefill 与 Decode 为什么要分开部署
 
-Prefill 能并行处理多个位置，通常更吃算力。逐步 Decode 要反复读 K/V，常受显存带宽限制。同一批 GPU 混跑时，长输入可能拖慢正在输出的请求。也可以像 [vLLM 的分块 Prefill](https://docs.vllm.ai/en/latest/configuration/optimization/) 那样，把长输入拆开调度，给 Decode 留出机会。
+Prefill 一次性处理整段输入，计算量大、可以充分并行；Decode 每步只生成一个 Token，却要反复读取整份 KV Cache，更受显存带宽和缓存容量限制。两种负载放在同一批 GPU 上会互相拖累：长输入的 Prefill 会卡住正在逐字输出的请求。
 
-一些大规模推理系统把两个阶段拆到不同的机器上。Kimi 背后的 [Mooncake](https://arxiv.org/abs/2407.00079) 用 CPU 内存和 SSD 等资源构建缓存池，复用前缀。读下图时要把排队和传输也算进去。首 Token 要等请求排到并完成必要的输入计算，有时还要等待缓存传输。后续 Token 的间隔也受调度影响。拆分能否抵消交接 K/V 的代价，要一起测首 Token 延迟、逐 Token 延迟和吞吐。
+所以一些大规模推理系统把两个阶段拆到不同的机器上，Prefill 算完后把 KV Cache 传给 Decode 集群。Kimi 背后的 [Mooncake](https://arxiv.org/abs/2407.00079) 是代表，它以 KV Cache 为中心设计整个服务，还把缓存放到 CPU 内存和 SSD 上扩大容量、提高复用。代价是多了一段 KV 传输，值不值得要在实际负载下比较首 Token 延迟、逐 Token 延迟和吞吐。
 
-![PD分离与KV交接：Prefill主要影响首Token延迟，Decode主要影响逐Token延迟，具体还受排队、调度、传输和硬件影响；长输入和解码混排可能拖慢解码，分块Prefill或PD分离须权衡调度、网络传输与缓存成本。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-prefill-decode-split-v2.dark.png)
+![PD 分离与 KV 交接：Prefill 集群一次并行处理整段输入，计算密集，决定首 Token 延迟；算好的 KV Cache 交给缓存池，可放在 CPU 内存和 SSD 上复用前缀；Decode 集群每步生成一个 Token 并反复读取 KV，受显存带宽限制，决定逐 Token 延迟；两者混在同一批 GPU 上时，长输入的 Prefill 会卡住正在输出的请求](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-prefill-decode-split-v1.dark.png)
 *图：Prefill 决定首 Token 延迟，Decode 决定逐 Token 延迟，中间多出一段 KV 交接；分开部署是为了避免长输入卡住正在输出的请求。*
 
 ## 小结
@@ -148,7 +148,7 @@ KV Cache 缓存的是什么？
 - C. 用户的历史对话原文
 - D. 每个历史 token 的 Query 向量，供新 token 复用
 
-**答案：B。** Prefill 一次算出输入序列每层的 K/V，Decode 每步只算新 token 的 Q/K/V，再把新 K/V 追加进缓存。它省掉历史 K/V 的重复计算；标准全量注意力仍要读可见历史与本步 K/V，滑窗等机制不一定读取整个前缀。
+**答案：B。** Prefill 一次算出输入序列每层的 K/V，Decode 每步只算新 token 的 Q/K/V，再把新 K/V 追加进缓存。它省掉了重复计算，但每步仍要读取随前缀增长的整份缓存。
 
 ### 高频考点题 2：算 KV Cache 显存
 
@@ -159,7 +159,7 @@ Llama 3 8B 有 32 层、8 个 KV 头、每头 128 维，用 FP16 存储。每个
 - C. 512 KiB
 - D. 1 MiB
 
-**答案：A。** $2\times32\times8\times128\times2=131072$ 字节，即 128 KiB/token（2 代表 K 和 V，最后的 2 是 FP16 字节数）。在单序列每层实存 8192 个位置、无共享且只计一份 FP16 K/V 有效数据时，单层 32 MiB、32 层合计 1 GiB；20 个独立同长请求合计 20 GiB，实际显存还受分配、页和并行复制等影响。
+**答案：A。** $2\times32\times8\times128\times2=131072$ 字节，即 128 KiB/token（2 代表 K 和 V，最后的 2 是 FP16 字节数）。一个 8K token 的请求就要 1 GiB，20 个并发就是 20 GiB。
 
 ### 高频考点题 3：GQA 的取舍
 
@@ -170,7 +170,7 @@ Llama 3 8B 有 32 层、8 个 KV 头、每头 128 维，用 FP16 存储。每个
 - C. GQA 让多个 Query 头分组共享 K/V
 - D. 三者的 KV Cache 大小完全一样
 
-**答案：C。** MHA 每个 Query 头配一组 K/V，缓存最大；MQA 所有 Query 头共享一组 K/V，缓存最省但可能影响质量；GQA 分组共享，原论文在其所测试的模型、训练转换与任务配置上报告质量接近 MHA、速度接近 MQA，不能推广到所有模型。
+**答案：C。** MHA 每个 Query 头配一组 K/V，缓存最大；MQA 所有 Query 头共享一组 K/V，缓存最省但可能影响质量；GQA 分组共享，原论文报告质量接近 MHA、速度接近 MQA。
 
 ## 出现于（热度来源）
 

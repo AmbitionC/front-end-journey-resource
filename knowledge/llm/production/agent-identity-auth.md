@@ -93,13 +93,13 @@ allow = policy(
 
 ## 服务端验证不能省
 
-工具网关允许不代表目标 API 可以信任普通请求头。若采用本例 JWT 委托 access token，服务端按约定验证签名和算法、issuer、audience、expiry、适用的 not-before、scope、subject、actor 与 token type，并拒绝不符合合同的 claim 组合；若使用不透明 token，则从受信任授权服务器按约定验证活跃状态与授权元数据（如 introspection），不是自行解码。授权在拥有资源数据的一侧最终执行。
+工具网关允许不代表目标 API 可以信任普通请求头。服务端验证签名、issuer、audience、expiry、not-before、scope、subject、actor 和 token type，并拒绝未知 claim 组合。授权在拥有资源数据的一侧最终执行。
 
 防止 confused deputy：服务不能仅因为高权限 Agent 调用就使用自身权限完成用户无权动作。它必须知道请求代表的 subject 与 actor，并按委托上下文授权。
 
 ## 多 Agent 与转交
 
-Supervisor 委派子 Agent 时，不把原 token 原样转发。在授权服务器确实允许且可验证委托关系时为子任务交换目标限定的 audience、交集 scope 和更短有效期的 token，记录 delegator、delegatee、任务与最大链深。子 Agent 只能使用任务需要的工具，完成后停止在运行时使用凭证，并按协议撤销或等待到期；不能假定任务结束自动使已签发 token 作废。
+Supervisor 委派子 Agent 时，不把原 token 原样转发。为子任务交换更窄 audience/scope/expiry 的 token，记录 delegator、delegatee、任务与最大链深。子 Agent 只能使用任务需要的工具，完成后凭证失效。
 
 转交消息签名或通过认证通道传递，防止伪造 actor。共享队列消费也用工作负载身份，不能把“知道 Run ID”当成授权。
 

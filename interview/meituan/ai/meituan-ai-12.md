@@ -1,163 +1,58 @@
-## 自我介绍与算法
+这份记录自述为美团 AI 全栈一面，时间是 9 月 18 日、约 50 分钟，面试年份和具体团队未披露。此前取消的一次约面只作为背景，不计作另一场已完成面试。
 
-美团 AI 全栈一面，原文记为 9 月 18 日，面试约 50 分钟，没有注明年份。此前另一组约过面试，后来取消了。下面只整理这次实际交流，短答是编辑练习。
+以下按已采集文字整理技术问题，短答为编辑教学思路，不代表作者现场回答、真实项目实现或实验结果。算法完整条件和项目细节不足的题目保留待补；原文中的自我评价、面试官评价和压测自述均不作为能力或结果的独立证明。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）请做个自我介绍。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先简短介绍自己的方向，再挑一段和岗位有关的实习或项目。把重点放在亲自负责的功能、碰到的难点和能验证的结果上。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（1）合并区间怎样做？（完整题干与约束待补）</summary><p>关联知识点待核实。</p></details>
+<p>原文只有题名，没有区间开闭、相接是否合并、输入排序、规模和输出要求。先补齐这些条件，再解释算法与复杂度；不直接套用常见平台题面，也不把“秒掉了”的自述当作代码或测试通过证据。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（2）你之前在美团实习，有转正吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>按实际进度直接回答。拿到正式通知、还在等结果、没有参加转正流程，这几种情况要分清，面试评价不能代替正式通知。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（2）这段实习主要做了哪些工作？（个人职责待补）</summary><p>关联知识点待核实。</p></details>
+<p>原文没有披露具体部门、职责、系统或交付物。复盘时应提供本人负责的任务、关键决策和可核验产物，并分清个人与团队工作；本页不从岗位名称推测实际经历。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（3）合并区间（只记录了题名）。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先确认端点开闭、相接要不要合并。假设输入是闭区间，有交点就合并，先按左端点排序。后一个区间的起点不超过当前终点，就把终点更新成两者更大的那个。否则输出当前区间，换下一段继续，最后别漏掉末段。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（3）实习期间做过哪些性能优化？（瓶颈与结果待补）</summary><p>关联知识点待核实。</p></details>
+<p>原文没有给出性能目标、原始瓶颈、改动或同条件前后测量。应先补充工作负载、定位证据、方案和回归结果，再说明收益；不能凭经验补写优化方法或提升数字。</p>
 
-## 实习内容与性能优化
+<details data-binding-status="pending_semantic_verification"><summary>（4）实习中的 AI 工作具体做了什么？（实现待补）</summary><p>关联知识点待核实。</p></details>
+<p>先补齐真实任务、输入输出、本人职责、模型与工具边界，以及怎样验收。原文未披露系统实现，不能因为标题是 AI 全栈，就补造 Agent、微调或模型部署经历。</p>
 
-记录里说这道算法边做边讲，接着聊到之前的实习。
+<details data-binding-status="pending_semantic_verification"><summary>（5）大数据导出怎样优化？（原项目方案待补）</summary><p>关联知识点待核实。</p></details>
+<p>原文没有说明数据形态、查询、导出格式、内存或网络瓶颈，也没有改前改后的记录。先提供实际链路与测量，再判断优化点；不替作者指定分页、流式、批处理或异步方案。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（4）这段实习主要做了哪些工作？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先用一句话讲团队在解决什么问题，再说自己接手了哪一段。挑一次实际交付，交代输入是什么、自己改了什么、最后谁用什么标准验收。</p>
+<details data-knowledge-key="mysql-index"><summary>（6）MySQL 索引是什么结构？</summary></details>
+<p>先限定引擎和索引类型：以 MySQL 8.4 InnoDB 的普通有序索引为教学例子，可用 B+ 树式页布局理解内部导航与叶页记录。页大小、键宽、缓存和扫描范围共同影响成本，空间索引等另有结构，不能把所有 MySQL 索引都说成同一种树或固定几次磁盘访问。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（5）实习期间做过哪些性能优化？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>选一次有记录的优化，先说慢在什么场景、怎么定位到那一步。比如接口慢，就把等待和实际处理时间拆开看，改完在同样负载下复测，还要看错误率有没有升高。</p>
+<details data-knowledge-key="mysql-index"><summary>（7）聚簇索引与非聚簇索引有什么区别？</summary></details>
+<p>以 InnoDB 为例，聚簇索引的叶页保存行数据，二级索引记录包含索引列及对应主键，取额外字段时可能再访问聚簇记录。覆盖索引能减少取列访问，但不能保证所有可见性检查都不访问聚簇记录；讨论其他引擎时要重新核对布局。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（6）能详细讲讲实习期间做的 AI 工作吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以沿一条真实任务讲，原来人要做什么，后来哪一步交给了模型。再说输入怎么准备、输出由谁核对、模型答错时怎么处理。把自己实际负责的部分点出来。</p>
+<details data-knowledge-key="mysql-index"><summary>（8）发现索引没有按预期使用时怎么办？</summary></details>
+<p>先区分没有选择索引、只利用部分索引和使用后仍然慢，再对照 SQL、参数、数据分布与执行计划定位。检查函数或隐式转换、联合键前缀、扫描与回表成本及统计信息，保持业务语义后比较候选；全表扫描有时是合理选择，不能直接强制索引。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）之前那段实习的大数据量导出是怎么优化的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先把查库、生成文件和传输分开计时。假如问题是一次加载太多数据，可以按稳定的唯一排序键分批读、边读边写，控制内存峰值。数据会变时还得定好导出快照或截止范围，核对有没有漏行或重复。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（9）RAG 项目的完整流程是什么？（实际链路待补）</summary><p>关联知识点待核实。</p></details>
+<p>原文没有披露项目的数据源、解析与索引、召回、生成或评测实现。复盘应沿真实输入、各阶段产物及验收证据说明链路；通用 RAG 流程可作学习材料，不能填成作者做过的系统。</p>
 
-## MySQL 索引
+<details data-binding-status="pending_semantic_verification"><summary>（10）项目里的“树形意图识别”是什么？（结构与行为待补）</summary><p>关联知识点待核实。</p></details>
+<p>先补充意图树的层级、节点含义、输入输出、如何选择分支，以及歧义和失败怎样处理。原文没有给出这些信息，不能把它自动等同于某种分类器、决策树或 Agent 路由架构。</p>
 
-<details data-knowledge-key="mysql-index">
-<summary>（8）MySQL 的索引是什么结构？</summary>
-</details>
-<p>以 InnoDB 常用的有序索引为例，可以按 B+ 树理解。内部页用键和子页指针缩小范围，叶页按键有序，定位到起点后就能顺着叶页扫一个区间。具体结构还要看存储引擎和索引类型。树高及读取成本还取决于页大小、键宽、缓存和扫描范围，不能固定说所有查询只需要若干次磁盘访问。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（11）仿 12306 项目里的分库分表是什么？（具体方案待补）</summary><p>关联知识点待核实。</p></details>
+<p>原文没有披露分片键、路由、数据规模、事务与迁移要求。可以先解释垂直和水平拆分等通用概念，再用真实表和查询说明项目设计；不能从项目名称还原某个教程的实现。</p>
 
-延伸阅读：[MySQL 8.4：InnoDB 索引的页结构](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html)
+<details data-knowledge-key="ai-rate-limiting"><summary>（12）令牌桶限流怎样实现？</summary></details>
+<p>保存桶容量、补充速率、剩余额度和上次补充时间，按经过时间补充并封顶，再在同一原子边界内检查和扣减；不足时按合同拒绝或有界等待。单机可用单调时钟与锁，多实例共享额度需协调状态；桶容量允许受控突发，令牌桶不能替代并发上限或费用预算。</p>
 
-<details data-knowledge-key="mysql-index">
-<summary>（9）刚才说的聚簇索引和非聚簇索引有什么区别？</summary>
-</details>
-<p>在有主键的 InnoDB 表里，主键索引的叶子存整行数据，二级索引的叶子存索引列和对应的主键值。查的列不全在二级索引里，就要用主键再去找整行。覆盖索引能少做这一步，但还可能需要核对版本可见性。</p>
+<details data-knowledge-key="db-sharding"><summary>（13）达到什么数据量才需要分库分表？</summary></details>
+<p>没有跨部署通用的行数门槛。先结合行宽、索引、增长、查询与写入负载、资源和服务目标确认单节点限制，再比较查询优化、归档、扩容、副本与分片的成本；分片还要承担路由、迁移及跨片查询和事务的复杂度。</p>
 
-延伸阅读：[MySQL 8.4：聚簇与二级索引](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
+<details data-binding-status="pending_semantic_verification"><summary>（14）聚合查询是怎样解决的？（查询与数据分布待补）</summary><p>关联知识点待核实。</p></details>
+<p>原文没有给出聚合 SQL、分组与去重口径、数据分布、更新一致性或结果时效要求。先补齐查询和约束，再比较可行的执行与归并方案；不能直接指定跨分片全量拉取、应用归并或额外索引服务。</p>
 
-<details data-knowledge-key="mysql-index">
-<summary>（10）发现索引失效了怎么办？</summary>
-</details>
-<p>先拿实际参数看执行计划，区分根本没用索引、只用到一部分，还是用了也要扫很多行。检查列上有没有函数或隐式转换，联合索引的顺序合不合适。要读大半张表时全表扫描也可能更省，改写后要对比结果和耗时。也要核对统计信息及实际扫描量是否匹配估计，选择性变化时优化器可能选择另一条合理计划，不宜简单强制索引。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（15）压测数据是否可信？（原测量记录待补）</summary><p>关联知识点待核实。</p></details>
+<p>作者明确承认数据不准，本页不采信任何吞吐或容量结论。待补充硬件、数据与请求分布、并发、持续时间、指标分母及可复查记录，再判断是否存在压测端瓶颈；单次本机结果不能直接外推生产能力。</p>
 
-延伸阅读：[MySQL 8.4：查询优化与执行计划排查](https://dev.mysql.com/doc/refman/8.4/en/optimizer-issues.html)
+## 相关资料
 
-## RAG 与仿 12306 项目
+资料用于核对教学机制，不证明原项目使用了文档中的产品或版本。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（11）你的 RAG 项目整个流程是什么样的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以先讲一份文档怎么被解析、切块、带着来源和权限建索引。再跟着一次查询，说明怎样在允许的范围内找回证据、选片段送进模型、检查回答和引用。证据不足时要能指出缺什么。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（12）树形意图识别是什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以把意图按业务从粗到细分层。比如先判断和订单有关，再区分查进度还是改地址。上层分错会把正确选项排除，所以拿不准时要允许澄清或回到上一层。</p>
-
-<details data-knowledge-key="db-sharding">
-<summary>（13）在仿 12306 的项目里，分库分表具体是什么？</summary>
-</details>
-<p>可以按业务把不同表放进不同的库，也可以按某个键把同一类记录分到多张表或多个库。比如订单按用户分片，按用户查就容易定位，只带订单号时就得另想办法找到分片。实际采用的键要根据项目里的查询来讲。</p>
-
-<details data-knowledge-key="ai-rate-limiting">
-<summary>（14）令牌桶限流是怎么实现的？</summary>
-</details>
-<p>设定桶的容量和每秒补充量。请求来时按经过的时间补令牌，最多补到容量，再判断够不够扣，不够就拒绝或限时等待。补充、检查、扣减和更新时间要一起完成，多台机器共享额度时也得协调，避免把同一份余额用两次。单机可用单调时钟配合锁计算补充量，桶容量允许受控突发；限请求速率不等于限制服务中并发任务数。</p>
-
-延伸阅读：[RFC 3290 附录 A：令牌桶与受控突发](https://www.rfc-editor.org/rfc/rfc3290.html#appendix-A)
-
-<details data-knowledge-key="db-sharding">
-<summary>（15）数据量到多少才需要分库分表？</summary>
-</details>
-<p>没有一条通用的行数线。先看行宽、索引大小、读写压力和增长速度，再估算单机还能撑多久、故障恢复要多久。如果优化查询、归档或扩容仍然达不到目标，再比较分片收益和迁移、跨片查询的代价。</p>
-
-延伸阅读：[Microsoft：分片模式的适用条件与代价](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding)
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（16）聚合查询你是怎么解决的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先确认分组规则和数据会不会跨片。比如跨片算平均值，先把同组的数值总和、非空值个数分别加起来，个数不为零时再相除，不能直接平均各片的均值。做全局去重还得考虑同一对象跨片出现。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（17）你的压测数据真有这么多吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先回到原始记录，说明测的是数据量还是请求量、机器配置和并发是多少。没有测到那个规模就直接更正，给出能复现的范围，别把估算写成实测。</p>
-
-## 日常怎么了解和使用 AI
-
-作者说这组压测数字不准，自己的电脑测不出那么大的量。面试官肯定了基础和表达，接下来转到日常话题。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（18）平时怎么关注 AI 的前沿发展？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以从自己常用的信息源说起，拿一次实际跟进的更新举例。看到别人介绍后回到原始说明，找一个熟悉的任务试用，看看效果和限制跟介绍是否一致。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（19）主要关注哪些内容？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以选和自己工作最相关的一项讲深。比如关心工具调用，就看参数是否更稳定、失败时能不能恢复，再看多花了多少时间和费用。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（20）日常生活中怎么使用 AI？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>讲一件真用过的小事。比如做出行计划，可以先让它按时间和预算列选项，再自己确认营业时间和票价，避免把过期信息当作当天安排。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（21）在工作和学习当中呢？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>工作里可以让它根据脱敏的接口说明列测试边界，再自己核对需求。学习时先自己解释一遍，再让它找反例，最后离开提示独立解一次题，检查哪里还没掌握。</p>
-
-## 反问与反馈
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（22）请面试官评价这次表现，给些建议。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以问“今天的交流里，哪一点说明我准备得还不够？如果想补上这部分，您建议先做什么练习？”这样能把笼统评价落到具体改进上。</p>
-
-## 部门业务
-
-按记录，面试官认可技术的广度和深度，建议多了解真实生产环境中的问题，可以读相关经验或向 AI 提问。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（23）反问部门主要做什么业务。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以问“部门主要服务哪些用户，团队目前最想解决什么业务问题？”听到回答后，再判断这份工作和自己的兴趣在哪些地方重合。</p>
+- [MySQL 8.4：InnoDB 索引的页结构](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html)
+- [MySQL 8.4：聚簇与二级索引](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
+- [MySQL 8.4：查询优化与执行计划排查](https://dev.mysql.com/doc/refman/8.4/en/optimizer-issues.html)
+- [RFC 3290 附录 A：令牌桶与受控突发](https://www.rfc-editor.org/rfc/rfc3290.html#appendix-A)
+- [Microsoft：分片模式的适用条件与代价](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding)

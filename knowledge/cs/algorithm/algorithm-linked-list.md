@@ -1,4 +1,4 @@
-链表把顺序编码在节点引用中，而不是连续内存位置。双链表在已知节点时，局部插入和删除只需改常数个指针，但按下标找位置通常还得沿指针走。若已知长度并能直接访问两端，就能像 [Java 的 LinkedList](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html) 一样从较近的一端出发，最坏仍需 O(n)。它最有价值的场景不是替代所有数组，而是需要稳定节点身份和频繁局部重连，例如 LRU 的访问顺序。
+链表把顺序编码在节点引用中，而不是连续内存位置。双链表在已知节点时，局部插入和删除只需改常数个指针，但按下标访问必须从头走。它最有价值的场景不是替代所有数组，而是需要稳定节点身份和频繁局部重连，例如 LRU 的访问顺序。
 
 <iframe
   src="https://www.agent-journey.cn/archify/lru-map-doubly-linked-list.html"
@@ -13,7 +13,7 @@
 
 单链表节点包含 value 和 next，适合从头顺序扫描、头插。双链表再保存 prev，已知节点时可以 O(1) 删除；代价是更多内存和需要同时维护两向一致性。
 
-以 [MIT 6.006 资料](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/)第 8 讲的链地址法为例，若桶里存的是链表，找到桶后还要沿链找节点。分析链表操作的成本时，关键限定是“已知节点”：若只知道值，最坏要搜 O(n) 个节点；若只有单链表当前节点，没有前驱，也不能 O(1) 常规删除它。
+[MIT 6.006 资料](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/)涵盖链表等基本数据结构。关键限定是“已知节点”：若只有值，仍需 O(n) 搜索；若只有单链表当前节点，没有前驱，也不能 O(1) 常规删除它。
 
 ## 指针重连的不变量
 
@@ -33,7 +33,7 @@ a.next = x
 b.prev = x
 ```
 
-更新顺序要避免中间状态丢失引用，实际代码先保存相邻节点，再统一重连。插入前，`x` 应当还没入链或已经摘下。把当前首节点直接再插到头部，下面的 `node.next = head.next` 就会让它指向自己。LRU 命中后要移动节点，就先摘下再插入。删除后可清空 prev/next，帮助发现重复删除。
+更新顺序要避免中间状态丢失引用，实际代码先保存相邻节点，再统一重连。插入前确认 x 不在别的链表，删除后可清空 prev/next，帮助发现重复删除。
 
 ## 哨兵消除边界分支
 
@@ -287,7 +287,7 @@ function reverseKGroup(head, k) {
 
 ### 高频考点题 2：LRU 结构
 
-按条数限制容量，且哈希分布良好时，LRU 缓存通常用什么结构实现平均 O(1) 的 get 和 put？
+LRU 缓存通常用什么结构实现 O(1) 的 get 和 put？
 
 - A. 只用一个按访问时间排序的数组
 - B. 哈希表加双向链表

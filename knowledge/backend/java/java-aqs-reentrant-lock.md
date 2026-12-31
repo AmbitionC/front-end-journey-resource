@@ -1,5 +1,3 @@
-T1 连续两次拿到同一把锁，调用一次 `unlock()` 后，T2 仍然进不去。再释放一次，即使 T2 被唤醒，也得等它自己拿到锁才能进入临界区。前一步看持有次数，后一步看谁能获取锁。
-
 AQS（AbstractQueuedSynchronizer）把“获取失败后怎样排队、等待和再次竞争”做成可复用框架；具体同步器解释状态值，并决定何时允许获取或释放。ReentrantLock 是使用这个框架的可重入互斥锁，AQS 本身不是应用直接加锁的 Lock 实现。
 
 本文先按 Java SE 21 公共 API 讲合同，再以 **OpenJDK 25 GA** 源码说明一条实际获取路径；方法布局属于该版本实现，不把旧版面试模板当成所有 JDK 都相同的调用链。互斥、CAS、可见性与条件重检的前置概念见[锁、信号量与并发同步](../../cs/os/os-thread-sync.md)。
@@ -37,15 +35,15 @@ AQS 同时支持独占与共享模式。ReentrantLock 走独占模式；共享�
 下面画的是 OpenJDK 25 GA 的正常独占获取路径，省略内存分配失败等低层分支。**只有实际获取成功，lock 才返回到临界区；unpark 只是让等待线程有机会继续竞争。**
 
 ![ReentrantLock 获取锁的时序：调用线程先经 Sync 的 initialTryLock 初试，成功直接返回；初试失败才进入 AQS acquire，AQS 回调 tryAcquire，成功返回，失败则排队并可能 park，被唤醒后仍要重试 tryAcquire](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-aqs-reentrant-lock-acquire-v1.dark.png)
-*图 1：Sync 和 AQS 是同一把锁里的两层职责。两条绿色虚线是两种返回路径，初试成功就走第一条。初试失败后，AQS 还有机会在入队前拿到锁。*
+*图 1：Sync 与 AQS 是同一把锁里的策略和框架两层；绿色虚线是两次成功返回，红线之后线程才进入等待。*
 
 ![ReentrantLock 释放锁的时序：持有者调用 unlock，经 release 和 tryRelease 把持有计数减一；未归零时仍持有锁，归零后才 unpark 一个等待线程，等待线程醒来仍须重新获取](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/java-aqs-reentrant-lock-release-v1.dark.png)
-*图 2：这里假定有正在等待通知的后继线程。持有次数降到零，锁才可用。通知只让等待者有机会再试。*
+*图 2：只有持有者负责释放；计数归零才通知等待者，通知不转移所有权。*
 
 1. `ReentrantLock.lock()` 委派给 Sync.lock。该版本先运行公平或非公平子类的 `initialTryLock()`，检查快速获取或同线程重入。
 2. 初试失败后调用 AQS 的 `acquire(1)`。AQS 先调用子类 `tryAcquire(1)`；成功就返回，失败才继续等待管理，因此“CAS 失败一次便立即睡眠”并不准确。
 3. 等待路径管理节点和队列，在适当位置再次尝试获取；必要时调用 LockSupport.park。醒来后仍要重新判断和获取，不能仅凭被通知就执行受保护代码。
-4. `unlock()` 调用 `AQS.release(1)`。`Sync.tryRelease` 先算出剩余次数，核实调用者是持有者后才更新状态。若减到零，先清除 owner，再写入 0 并返回 `true`。这时 AQS 才调用 `signalNext(head)`，有需要通知的后继才执行 `unpark`。
+4. `unlock()` 调用 AQS.release(1)，由 Sync.tryRelease 减少持有次数并验证 owner。完全释放时，AQS 通知后继等待者继续尝试；次数未归零则仍由原线程持有。
 
 这条调用链直接来自 [ReentrantLock 源码](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/concurrent/locks/ReentrantLock.java)与 [AQS 的 acquire/release 源码](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/concurrent/locks/AbstractQueuedSynchronizer.java)。它说明策略与等待机制如何组合，不承诺线程切换次数、固定自旋次数或某个获取延迟。
 
@@ -64,13 +62,11 @@ AQS 同时支持独占与共享模式。ReentrantLock 走独占模式；共享�
 | 调用 | 调用方需要处理的结果 |
 |---|---|
 | lock() | 等到获取成功；等待时收到中断不会像 lockInterruptibly 那样中止并抛 InterruptedException |
-| lockInterruptibly() | 进入方法时已有中断标记，或在等待中响应中断，会抛出 InterruptedException 并清除中断标记 |
+| lockInterruptibly() | 可在等待时响应中断，获取成功后才承担释放责任 |
 | tryLock() | 立即给出成功或失败；成功才进入 finally 解锁 |
-| tryLock(timeout, unit) | 成功返回 true，超时返回 false，也会响应中断。等待时间为 0 时仍检查中断并遵守公平配置 |
+| tryLock(timeout, unit) | 在期限内等待，可能成功、返回 false 或因中断抛异常 |
 
-回到 T1 的例子。假设它已经持有锁一次，线程的中断标记也已经置位。此时调用 `lockInterruptibly()`，连重入也要让位给中断。它抛出 `InterruptedException`，清除中断标记，持有次数仍是 1。若这次失败后还调用 `unlock()`，释放的恰好是外层仍在用的锁。
-
-因此，先成功获取，再进入 `try`，在 `finally` 里只归还这一次。用 `tryLock` 时要先检查返回值。
+API 选择不能只看“能加锁”：取消需求、等待上限和失败后动作也是协议的一部分。成功获取后应用应立即进入 try，并在 finally 配对 unlock；业务代码抛异常也不能遗失释放。这里描述控制结构，没有声称已经编译或压力测试了某个锁实现。
 
 Condition 是另一类等待：条件不满足时 await 释放该锁并等待，返回前必须重新获取锁，仍要用 while 重检业务谓词。AQS 的 ConditionObject 与同步等待队列职责不同，signal 不等于立刻取得锁，也不能替代完整的条件循环。[AQS API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/AbstractQueuedSynchronizer.html)限定了可使用 ConditionObject 的独占同步器合同。
 

@@ -1,19 +1,17 @@
-用户问产品 X 在地区 Y 能保修多久。假设搜索工具找到了厂商的 12 个月保修条款，页面却只写着地区 Z。现在有了搜索结果，可还缺适用地区。下一步要查 Y 的条款，查不到就明确说无法确认。这里的产品、地区和期限都是教学设定。
-
-![模型根据目标和历史选择候选动作，运行时校验授权、参数与预算后执行工具，并将观察写回上下文；finish是候选结束动作，仍由运行时判定是否满足任务验收条件或预算终止。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-react-loop-runtime-boundary-anim-v2.dark.png)
-*图：先看哪条观察改变了下一步行动。左侧的 Thought 是论文里的推理记号，右侧校验权限和预算的是运行时。结果由运行时写回，模型读到后才能据此继续。*
+![ReAct 循环：模型根据目标和历史推理出下一步行动，运行时校验参数并执行工具，整理后的结果作为观察写回上下文，再进入下一轮；模型给出 finish 行动，或运行时发现步数、时间、token 预算耗尽时停止](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-react-loop-runtime-boundary-anim.dark.png)
+*图：左边是模型决定下一步，右边是运行时真正执行和把关；Thought 是原论文描述推理轨迹的记号，生产接口只暴露结构化 Action、Observation 与经过安全处理的状态。*
 
 ---
 
-Shunyu Yao 等人在 2022 年提出 [ReAct（Reasoning + Acting）](https://arxiv.org/abs/2210.03629)，让推理与行动交替进行。推理决定接下来查什么，环境返回的信息又能改变下一步。图里的权限、预算和验收是应用另外加的控制。仅凭程序里有个反复调用工具的循环，还认不出它用了哪种提示方法。
+ReAct（Reasoning + Acting）是智能体领域最具影响力的范式之一，由 Shunyu Yao 等人于 2022 年在论文《ReAct: Synergizing Reasoning and Acting in Language Models》中提出。它的核心洞见很朴素：**让 LLM 同时具备“想”和“做”的能力，而不是二选一**。（参见 [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)）
 
 ## 从 CoT 到 ReAct：为什么需要行动？
 
-ReAct 论文比较了多种提示设置：其中 CoT 基线移除了行动与环境观察，只使用输入及模型内部知识，因此本身不构成外部信息核验的闭环。这个限制针对论文的对照设置，不代表采用 CoT 提示的所有工程系统都不能接入工具；中间文本也不能替代事实与计算结果的核验。
+ReAct 论文比较了多种提示设置：其中 CoT 基线移除了行动与环境观察，只使用输入及模型内部知识，因此本身不构成外部信息核验的闭环。这个限制针对论文的基线合同，不代表采用 CoT 提示的所有工程系统都不能接入工具；中间文本也不能替代事实与计算结果的核验。
 
 Action-only 提示不要求显式生成 Thought，但仍可接收环境观察并据此选择下一动作；缺少文本推理轨迹不等于无法根据失败反馈调整。是否改善任务规划与成功率，需要在明确任务和相同预算下比较。
 
-ReAct 在这组对照中同时保留推理轨迹和环境反馈。看论文表 1，使用 PaLM-540B 时，ReAct 在 HotpotQA 的答案精确匹配率低于 CoT，在 FEVER 的分类准确率却高于 CoT。能查资料，仍可能找错页面。
+ReAct 融合了两者：**推理（Reasoning）指导行动更有目的性，行动（Acting）为推理提供真实的外部依据**。
 
 | 维度 | 一次无工具回答（本例） | CoT 提示（论文基线） | Act-only 提示 | ReAct 提示 |
 |------|--------|--------|--------|-------|
@@ -29,8 +27,8 @@ ReAct 在这组对照中同时保留推理轨迹和环境反馈。看论文表 1
 以下用 Thought、Action、Observation 解释行动与反馈的关系，不把它当成每轮必须输出三段文本的通用协议。原论文在部分推理任务中密集交替，在交互决策任务中允许 Thought 稀疏出现；生产接口不应据此索取模型的详细隐藏推理：
 
 - **Thought（思考）**：原始 ReAct 提示中的文本推理轨迹。只要模型把它生成到响应文本中，它就会被调用方看到；它不等于现代推理模型可能保留在模型侧的隐藏推理。生产系统不应把详细思维链当作 UI、日志或审计接口，通常只记录结构化行动和经过安全处理的进度状态。
-- **Action（行动）**：模型提出要执行的动作，例如 `Search[查询内容]`。还可以用 `Finish[答案]` 提议结束。
-- **Observation（观察）**：环境返回、由程序送回模型的结果。工具确实返回了地区 Z 的条款，仍然答不了地区 Y 的问题。
+- **Action（行动）**：LLM 决定调用的具体工具及其输入参数，格式通常是 `工具名[输入]` 或结构化 JSON。
+- **Observation（观察）**：工具实际执行后返回的结果，由外部系统写入，再传回 LLM 作为下一轮推理的上下文。
 
 为解释下面这个密集交替的教学例子，可以用以下记号概括原始问题 $q$、历史行动与观察对当前选择的影响；公式省略了完整上下文中的既往 Thought，不是所有实现逐轮输出文本推理的规范：
 
@@ -38,13 +36,13 @@ $$
 (th_t, a_t) = \pi\bigl(q,\,(a_1,o_1),\ldots,(a_{t-1},o_{t-1})\bigr)
 $$
 
-先把环境状态固定，简写工具 $T$ 执行一次获准行动、返回观察的过程。同一个查询换了日期或者数据版本，结果可能不同。
+工具 $T$ 执行行动后返回观察：
 
 $$
 o_t = T(a_t)
 $$
 
-下面画的是能正常拿到结果的路径。模型提出 `finish` 后，应用还要核验答案能否由证据推出。达到步数、时间或 token 上限，或者动作没有获得授权，运行时也能让循环停下来。
+循环不断进行，直到模型通过可解析的 `finish` 行动声明任务完成，或运行时先触发步数、时间、token 等预算上限。
 
 ```mermaid
 flowchart TD
@@ -71,19 +69,19 @@ flowchart TD
 ```
 Thought: 用户问的是产品 X 当前的保修政策，这涉及时效性信息，我需要查厂商官方页面。
 Action: Search[产品 X 官方保修政策]
-Observation: 示例条款写明地区 Z 保修 12 个月，未列 Y。[教学占位结果]
+Observation: 官方页面返回了政策正文和更新日期。[教学占位结果]
 
 Thought: 还需要确认该政策是否适用于用户所在地区。
 Action: Search[产品 X 官方保修政策 地区 Y]
-Observation: 产品 X 在地区 Y 保修 12 个月，耗材除外。[教学占位结果]
+Observation: 地区页面列出了适用范围和例外。[教学占位结果]
 
 Thought: 已有足够的官方信息，可以给出带来源的答复。
-Action: Finish[按地区 Y 示例条款，产品 X 保修 12 个月，耗材除外。]
+Action: Finish[根据厂商页面，结论与例外如下……]
 ```
 
 ## 提示词设计
 
-原始 ReAct 用文本交错推理轨迹与行动。下面的工程示例只保留行动和观察的反馈关系，提示模型向编排器返回结构化行动。它不复现论文提示实验。
+原始 ReAct 用文本交错推理轨迹与行动。生产实现可以保留同一控制循环，但让模型在内部完成判断，只向编排器返回结构化行动或安全状态：
 
 ```python
 REACT_PROMPT_TEMPLATE = """
@@ -102,15 +100,13 @@ History: {history}
 """
 ```
 
-- **工具清单（`{tools}`）**：列出有哪些工具、何时适用。描述会影响选择，最终仍由程序检查能否执行。
+- **工具清单（`{tools}`）**：告诉 LLM 有哪些工具可用。工具描述的质量直接决定 LLM 能否正确选择工具，这是最容易踩坑的地方。
 - **格式规约（Action/Status）**：用 schema 校验工具名、参数和状态；不要依赖详细 Thought 文本或正则提取隐藏推理。
 - **动态上下文（`{question}`/`{history}`）**：本教学例逐轮注入历史行动与观察；生产应按 token 预算选择相关证据、保留可回读引用和关键约束，不能无界重放所有原始结果。
 
 ## 从零实现一个 ReAct Agent
 
-用 Python 3.9 或更高版本，把上面的模板和下面三段 Python 按顺序存到同一个文件里运行。只用标准库。最后一段用固定规则代替模型，用两条示例条款代替网页。先猜一下，第二条也只写地区 Z，程序还会回答 12 个月吗？
-
-`completed` 只表示收到 `finish`，包括答复「无法确认」。接真实服务还需要模型适配器、工具授权、参数与业务结果校验。在调用前后检查时钟只能发现超时，无法打断阻塞中的调用，实际调用也要拿到剩余时限。
+下面的 Python 代码展示了单动作 ReAct 循环的教学骨架，适配器与工具服务需另行实现。循环前后检查时间不等于能中断阻塞的模型/工具调用；生产还需传递剩余 deadline、执行授权、验证参数与结果，并对 finish 提议检查独立成功条件。示例中的 `completed` 只表示收到模型 finish，不能证明外部业务已完成。采用 LangChain、LangGraph 等框架也仍需定义这些合同。
 
 ### 工具管理器
 
@@ -119,7 +115,7 @@ import ast
 import math
 import operator
 import time
-from typing import Dict, Any, Callable, Optional
+from typing import Dict, Any, Callable
 
 _BIN_OPS = {
     ast.Add: operator.add,
@@ -201,7 +197,7 @@ class ReActAgent:
         self.max_seconds = max_seconds
         self.max_total_tokens = max_total_tokens
 
-    def run(self, question: str) -> Dict[str, Optional[str]]:
+    def run(self, question: str) -> dict[str, str | None]:
         history: list[str] = []
         deadline = time.monotonic() + self.max_seconds
         used_tokens = 0
@@ -217,7 +213,7 @@ class ReActAgent:
                 question=question,
                 history="\n".join(history) if history else "(无)"
             )
-            # 离线示例返回固定结构和模拟用量。真实适配层应校验结构并报告用量。
+            # 适配层返回经过 schema 校验的 action，以及本次实际 token 用量。
             action, call_tokens = self.llm.next_action(prompt)
             used_tokens += call_tokens
             if used_tokens > self.max_total_tokens or time.monotonic() >= deadline:
@@ -227,15 +223,9 @@ class ReActAgent:
             if action["type"] == "finish":
                 return {"status": "completed", "answer": action["answer"]}
 
-            # 已用完配额就不启动新的工具调用。
-            if used_tokens >= self.max_total_tokens:
-                return {"status": "budget_exhausted", "answer": None}
             # 3. 工具名仍由注册表 allowlist 校验。
             tool_name, tool_input = action["name"], action["input"]
             observation = self.tools.execute(tool_name, tool_input)
-
-            if time.monotonic() >= deadline:
-                return {"status": "budget_exhausted", "answer": None}
 
             # 4. 历史只保留行动与工具观察；日志还应做脱敏和长度限制。
             history.append(f"Action: {tool_name}[{tool_input}]")
@@ -247,39 +237,33 @@ class ReActAgent:
 ### 运行示例
 
 ```python
-pages = {"X": "Z：12 个月", "X/Y": "Y：12 个月，耗材除外"}
+from dotenv import load_dotenv
+load_dotenv()
 
-class DemoClient:
-    def next_action(self, prompt):
-        # 只读这份固定模板的历史。每次返回的 1 是模拟用量。
-        history = prompt.rsplit("\nHistory: ", 1)[1].strip()
-        if history == "(无)":
-            return {"type": "tool", "name": "Search", "input": "X", "status": "working"}, 1
-        last = history.splitlines()[-1]
-        if last == "Observation: Z：12 个月" and "Action: Search[X/Y]" not in history:
-            return {"type": "tool", "name": "Search", "input": "X/Y", "status": "working"}, 1
-        answer = "无法确认地区 Y 的保修期"
-        if last == "Observation: Y：12 个月，耗材除外":
-            answer = "地区 Y 保修 12 个月，耗材除外"
-        return {"type": "finish", "answer": answer, "status": "completed"}, 1
+# 假设 HelloAgentsLLM 已按第四章方式封装
+llm = HelloAgentsLLM()
 
 executor = ToolExecutor()
-executor.register("Search", "查示例条款", lambda key: pages.get(key, "未查到"))
+executor.register(
+    name="Search",
+    description="网页搜索引擎，用于查询时事、事实等知识库之外的信息",
+    func=lambda query: web_search(query)  # 对接真实搜索 API
+)
 executor.register(
     name="Calculator",
     description="数学计算工具，接受数学表达式字符串并返回计算结果",
     func=safe_calculate  # 只允许数字和白名单算术 AST；不执行模型提供的代码
 )
 
-agent = ReActAgent(DemoClient(), executor, max_steps=3,
-                   max_seconds=5, max_total_tokens=10)
-question = "产品 X 在地区 Y 的保修政策是什么？"
-print(agent.run(question))
-pages["X/Y"] = "Z：12 个月"
-print(agent.run(question))
+agent = ReActAgent(
+    llm,
+    executor,
+    max_steps=runtime_policy.max_steps,
+    max_seconds=runtime_policy.max_seconds,
+    max_total_tokens=runtime_policy.max_total_tokens,
+)
+result = agent.run("根据厂商官方页面，产品 X 在地区 Y 的保修政策是什么？")
 ```
-
-两次都走三步，依次查产品、查地区、给答复。第一次返回「地区 Y 保修 12 个月，耗材除外」，第二次返回「无法确认地区 Y 的保修期」。两次状态都是 `completed`。只把 `max_steps` 改为 2，第二条观察已经写回，却没有第三步读它，两次都会返回 `step_budget_exhausted`。这验证了回填和步数限制，固定字符串判断只适用于示例里约定的条款格式。
 
 ## ReAct 与 CoT 的关键差异
 
@@ -308,7 +292,7 @@ graph LR
     style OB2 fill:#d97706,color:#fff
 ```
 
-图中“真实工具结果”指工具实际返回，不表示返回内容正确；“答案有据可查”指路径可追溯，不表示已通过验收。ReAct 把工具或环境返回的 Observation 引入下一步决策，使错误更容易被暴露和追踪；但 Observation 可能来自不可信网页、失败工具或错误适配层，模型也可能误读它，因此这是一条可校验的反馈通道，而不是自动阻断错误的保证。
+ReAct 把工具或环境返回的 Observation 引入下一步决策，使错误更容易被暴露和追踪；但 Observation 可能来自不可信网页、失败工具或错误适配层，模型也可能误读它，因此这是一条可校验的反馈通道，而不是自动阻断错误的保证。
 
 ## 优缺点
 
@@ -316,13 +300,13 @@ graph LR
 
 1. **行动可追踪**：结构化 Action、工具参数、Observation 与安全状态可以形成可审计轨迹；这不要求暴露模型隐藏推理。
 2. **根据反馈调整**：Observation 让运行循环有机会修正下一行动；显式计划也可以依据执行结果重规划，两种结构都不自动保证纠错成功。
-3. **工具协同**：模型提出动作，工具负责执行。计算器可以复算表达式，搜索结果还要核对适用范围。
+3. **工具协同**：LLM 负责推理，工具负责精确执行（搜索、计算、API 调用），各司其职。
 4. **教学循环简洁**：可以用少量代码展示行动与观察；生产所需状态、预算、恢复与授权不能由代码行数推断。
 
 ### 教学示例与工程限制
 
 1. **本例工具串行**：本文单动作循环每轮等待一个 Observation，需要前一步结果的轮次会产生串行延迟。同一轮模型提出的相互独立工具调用可以由运行时并发执行；应用仍须定义结果聚合、预算和失败语义。参见 [Function calling：并行函数调用](https://developers.openai.com/api/docs/guides/function-calling#parallel-function-calling)。
-2. **格式遵循**：如果响应无法解析，运行时需要选择修复、重试或停止，不能把缺失参数直接交给工具。
+2. **高度依赖底层 LLM**：格式遵循能力差的模型会频繁输出无法解析的响应，导致整个循环中断。
 3. **提示词脆弱性**：工具描述稍有歧义，或提示词格式稍微变化，都可能引发模型行为大幅变动。
 4. **本例没有独立的全局计划**：复杂依赖可能需要显式计划与执行反馈后的调整；是否需要这种结构，应由具体任务表现和额外成本决定，不存在通用的十步能力阈值。
 5. **上下文膨胀**：每步累积的 Action 与 Observation 会消耗 context window；若实现还保留文本推理轨迹，增长更快。
@@ -350,19 +334,19 @@ ReAct 论文的交互决策实验使用了 [ALFWorld](https://arxiv.org/abs/2010
 不设上限的循环会在模型陷入死循环时持续消耗 token 和 API 费用。生产环境应同时设置 `max_steps`、单任务墙钟时间和实际 token 总预算；任何一项耗尽都应停止，并返回不含隐藏推理的安全状态。
 
 **误区三：忽视输出解析的鲁棒性。**
-手写正则容易漏掉输出格式的变化。可以用支持的 Function Calling / Tool Use 接口，也可以校验结构化输出。两种方式都要核对名称、参数、权限和执行结果。
+基于正则表达式的解析在模型输出格式轻微变化时很容易失败。更稳健的做法是使用 LLM 的原生 Function Calling / Tool Use 接口，用结构化 JSON 代替文本解析。
 
 **最佳实践总结：**
 - 工具描述明确区分适用 / 不适用场景
 - 同时设置步数、墙钟时间和实际 token 总预算
-- 采用现有框架时，核对它会替你处理哪些调用错误，哪些仍要自己接管
-- 模型接口支持时，按 schema 约束工具调用，再由应用做业务校验
+- 优先使用框架（LangChain、LangGraph）的成熟实现，而非手写解析
+- 生产环境使用 Function Calling 而非文本格式解析
 - 需要时加入经过评估的 few-shot TAO 示例；示例数量由上下文预算与格式遵循测试决定
 
 ## 面试常问
 
 **Q：ReAct 如何防止幻觉？**
-ReAct 可以让后续推理接触工具返回的外部证据，从而减少仅依赖参数记忆的情况，但它不能保证消除幻觉。模型可能选错工具、误读或忽略 Observation；工具、网页和中间适配层也可能返回错误、陈旧或恶意内容。生产系统需要验证工具身份、参数和授权，区分模型文本与运行时真实 Observation，按授权、脱敏和期限保留必要结果、隔离不可信内容，并把结论追溯到权威或可核验证据。没有获准的工具或证据不足时，应明确降级或转人工。[ReAct 论文](https://arxiv.org/abs/2210.03629)展示的是特定任务下交替推理与行动的收益，不提供“每步截断幻觉”的保证。
+ReAct 可以让后续推理接触工具返回的外部证据，从而减少仅依赖参数记忆的情况，但它不能保证消除幻觉。模型可能选错工具、误读或忽略 Observation；工具、网页和中间适配层也可能返回错误、陈旧或恶意内容。生产系统需要验证工具身份与参数、保留原始结果、隔离不可信内容，并在最终回答中把结论追溯到可核验证据。[ReAct 论文](https://arxiv.org/abs/2210.03629)展示的是特定任务下交替推理与行动的收益，不提供“每步截断幻觉”的保证。
 
 **Q：ReAct 和 Plan-and-Execute 怎么选？**
 ReAct 强调根据最新观察决定下一行动，适合需要持续探索的任务；Plan-and-Execute 显式分解阶段目标与依赖，适合能形成可检查计划的任务。后者也可以在执行反馈后重规划，并不必然失去纠错能力；效率取决于规划、工具调用和重规划成本，需在相同任务集上评测。两者可组合，例如外层维护计划，内层用 ReAct 完成某一步。[LangChain 的 Plan-and-Execute 示例](https://www.langchain.com/blog/planning-agents)包含执行后的重规划环节。
@@ -371,7 +355,7 @@ ReAct 强调根据最新观察决定下一行动，适合需要持续探索的�
 原始 ReAct 的提示轨迹包含文本 Thought，因此接收原始响应的调用方可以看到它；这与模型侧隐藏推理不是一回事。生产接口不应索取、存储或展示详细隐藏推理，只应暴露 schema 校验后的 Action、工具 Observation、最终答案，以及“执行中 / 等待授权 / 预算耗尽”等经过安全处理的状态。
 
 **Q：ReAct 循环失败最常见的原因是什么？**
-可以先排查三处。输出能否解析，参数与工具执行是否正常，重复行动有没有带来新信息。分页读到了新一页，继续查有理由。反复查到同一份地区 Z 条款，达到重试上限就该停止，告诉用户还缺地区 Y 的依据。
+三类：(1) 格式解析失败（模型不遵循 Thought/Action 格式）；(2) 工具执行出错（参数格式错误、网络超时等）；(3) 陷入无意义的重复循环（同样的 Action 被执行多次但 Observation 没有新信息）。建议在循环中检测重复 Action，视为死循环并提前退出。
 
 ## 练一练
 
@@ -395,16 +379,16 @@ ReAct 和 ReAct 论文里的 CoT 基线最主要的区别是？
 - C. 不能，所以 ReAct 没有价值
 - D. 能减少只靠参数记忆的情况，但不能保证消除
 
-**答案：D。** Observation 是一条可校验的反馈通道，不是自动阻断错误的保证。生产系统要验证工具身份和参数，按授权、脱敏及保留期限留存必要的原始结果，隔离不可信内容。
+**答案：D。** Observation 是一条可校验的反馈通道，不是自动阻断错误的保证。生产系统要验证工具身份和参数、保留原始结果、隔离不可信内容。
 
 ### 高频考点题 3：循环失败
 
 下面哪项不是 ReAct 循环常见的失败原因或对应护栏？
 
-- A. 模型输出格式无法解析，可改用受约束的工具调用并校验
-- B. 同样的 Action 反复执行却没有新信息，超出约定重复上限时应停止或转人工
+- A. 模型输出格式无法解析，应改用原生 Function Calling
+- B. 同样的 Action 反复执行却没有新信息，应检测重复并提前退出
 - C. 工具描述越短越好，可以减少误选
-- D. 不设上限可能持续消耗，应设置步数、时间和 token 预算
+- D. 不设上限会无限消耗，应设置步数、时间和 token 预算
 
 **答案：C。** 工具描述应说明「何时用」和「什么情况下不该用」，太短反而容易和相邻工具混淆。其他三项分别对应解析失败、死循环和预算失控。
 

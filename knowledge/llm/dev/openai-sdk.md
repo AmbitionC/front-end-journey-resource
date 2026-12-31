@@ -44,7 +44,7 @@ console.log({
 
 ## 指令与多轮状态
 
-`instructions` 适合放应用的高层规则，`input` 放本次用户任务。官方文档说明，顶层 `instructions` 只作用于当前请求：即使通过 `previous_response_id` 延续对话，也不会自动继承上一轮该字段。初次请求在 `input` 中传入的 developer 消息会作为历史保留，适合跨轮复用的稳定指令；不要混淆。[OpenAI 文本生成指南](https://developers.openai.com/api/docs/guides/text)
+`instructions` 适合放应用的高层规则，`input` 放本次用户任务。官方文档说明，`instructions` 只作用于当前请求：即使通过 `previous_response_id` 延续对话，也不会自动继承上一轮指令。[OpenAI 文本生成指南](https://developers.openai.com/api/docs/guides/text)
 
 ```ts
 const first = await openai.responses.create({
@@ -75,21 +75,18 @@ const stream = await openai.responses.create({
   stream: true,
 });
 
-let completed = false;
 for await (const event of stream) {
   if (event.type === "response.output_text.delta") {
     process.stdout.write(event.delta);
   }
 
   if (event.type === "response.completed") {
-    completed = true;
     console.log("\nusage:", event.response.usage);
   }
 }
-if (!completed) throw new Error("未收到成功完成事件");
 ```
 
-Web 服务还要处理客户端断开：把 AbortSignal 传给 SDK，停止本地等待、读取和连接占用。它不能单独证明上游计算和计费已经停止；可取消的后台响应应按响应 ID 调用官方取消接口并检查终态。不要在每个 delta 上执行昂贵渲染或数据库写入。[OpenAI Streaming 指南](https://developers.openai.com/api/docs/guides/streaming-responses)
+Web 服务还要处理客户端断开：用 `AbortController` 取消上游请求，停止继续计费和占用连接；同时不要在每个 delta 上执行昂贵渲染或数据库写入。[OpenAI Streaming 指南](https://developers.openai.com/api/docs/guides/streaming-responses)
 
 ## 结构化输出
 
@@ -176,7 +173,7 @@ if (toolOutputs.length > 0) {
 console.log(response.output_text);
 ```
 
-上例只演示一轮工具回填：真实应用若收到下一轮 function_call，应在总次数、时限和费用预算内继续；拿到成功终态且不再有待处理调用才可提交最终回答。不能把未完成、拒绝或仍请求工具的响应当成成功文本。不要让模型决定授权，不要用 `eval` 执行参数，也不要把工具调用结果直接渲染成 HTML 或 shell 命令。并行工具调用时，要逐个保留并回传对应的 `call_id`。[OpenAI Function Calling 指南](https://developers.openai.com/api/docs/guides/function-calling)
+不要让模型决定授权，不要用 `eval` 执行参数，也不要把工具调用结果直接渲染成 HTML 或 shell 命令。并行工具调用时，要逐个保留并回传对应的 `call_id`。[OpenAI Function Calling 指南](https://developers.openai.com/api/docs/guides/function-calling)
 
 ## 错误、重试与可观测性
 

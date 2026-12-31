@@ -11,7 +11,7 @@ Message 保存 author、createdAt、status 和 content parts。文本、代码�
 
 ## 状态与顺序
 
-客户端先插入 optimistic user message，状态 `sending`；服务端确认后用 canonical ID/sequence 合并。网络失败保留输入并显示待确认或失败；响应丢失的未知提交先对账，只有同主体、同指纹的同次操作才复用 clientRequestId，服务端必须原子去重；编辑输入后重试属于新请求。不能按本地时间排序，因为设备时钟和并发 tab 会漂移。
+客户端先插入 optimistic user message，状态 `sending`；服务端确认后用 canonical ID/sequence 合并。网络失败保留输入并显示 `failed`，重试复用同一 clientRequestId。不能按本地时间排序，因为设备时钟和并发 tab 会漂移。
 
 run 状态可为 queued、running、awaiting_approval、cancelling、completed、failed、cancelled。message 的展示状态不要等同 run 状态：一个 run 可能已产生完整文本，却因后置工具失败；UI 要分别显示已获得内容和后续错误。
 
@@ -25,7 +25,7 @@ type ContentPart =
 
 ## 会话列表与分页
 
-列表通常按 server `updatedAt` + id 的稳定总序游标分页，避免新增项推动 offset 位移；updatedAt 可变时条目仍会前移，合并按 ID 去重并刷新首屏，严格完整快照须另有快照/版本边界。标题生成是派生操作，失败不影响会话；用户手改标题后标记 manual，后台不再覆盖。删除可先软删并给撤销窗口，高风险数据说明实际保留策略。
+列表按 server `updatedAt` + id 游标分页，不能用 offset 在新增会话时翻页。标题生成是派生操作，失败不影响会话；用户手改标题后标记 manual，后台不再覆盖。删除可先软删并给撤销窗口，高风险数据说明实际保留策略。
 
 列表显示同步、离线和未发送草稿状态。多端同时编辑时，服务端以版本号检测冲突，不用 last-write-wins 覆盖用户消息。分支会话显示来源 turn，便于理解上下文为什么不同。
 
@@ -57,7 +57,7 @@ type ContentPart =
 
 覆盖双击发送、确认响应丢失、服务端乱序、重连补事件、重新生成分支、多 tab、历史分页时新消息、长文本高度变化、删除撤销和账号切换。用键盘与屏幕阅读器验证日志播报、焦点和新消息按钮。
 
-可靠 Chat UI 的核心是身份与状态可对账：任何气泡都能追到 message/run，重试能否不复制事实由服务端幂等合同及回读证实，任何重连都能从服务端序号恢复一致视图。
+可靠 Chat UI 的核心是身份与状态可对账：任何气泡都能追到 message/run，任何重试都不会复制事实，任何重连都能从服务端序号恢复一致视图。
 
 ## 练一练
 

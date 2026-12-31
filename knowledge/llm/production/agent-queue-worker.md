@@ -7,7 +7,7 @@
 
 ## 任务记录先于消息
 
-把数据库任务表作为业务事实，消息作为唤醒 Worker 的通知。提交接口在一个本地事务内创建 job 和 outbox 事件，再由发布器把事件送进 Broker；这样让任务事实与发布意图一起提交；Broker 暂时不可用时 outbox 仍需有重试、确认和告警，发布者确认丢失也可能重复发送，而非保证消息已经立即到达。
+把数据库任务表作为业务事实，消息作为唤醒 Worker 的通知。提交接口在一个本地事务内创建 job 和 outbox 事件，再由发布器把事件送进 Broker；这样不会出现数据库已创建但消息丢失，或者消息已发出但任务记录不存在。
 
 ~~~json
 {
@@ -30,7 +30,7 @@
 
 ## 租约与执行所有权
 
-Worker 取到消息后用条件更新获取租约：只有 queued、retrying 或过期 running 状态可以转成 running，并写入 owner、leaseUntil 和递增 fencing token。心跳只延长自己持有的同一 token；提交端在原子写入内校验当前 owner 与 token；下游若承担 fencing 保护也须在实际副作用处检查旧 token。仅生成递增 token 本身不能阻止旧 Worker 写入。
+Worker 取到消息后用条件更新获取租约：只有 queued、retrying 或过期 running 状态可以转成 running，并写入 owner、leaseUntil 和递增 fencing token。心跳只延长自己持有的同一 token；旧 Worker 即使在网络分区后恢复，也不能覆盖新所有者的状态。
 
 租约时间大于正常心跳间隔，但不能长到崩溃后任务迟迟无法接管。模型调用或工具调用可能很长，执行器在外部调用前后检查取消与 deadline，并在安全点写检查点。无法续租时停止发起新副作用，而不是继续“赌自己仍是 owner”。
 
@@ -40,7 +40,7 @@ Worker 取到消息后用条件更新获取租约：只有 queued、retrying 或
 
 1. 获取或验证租约；
 2. 执行可重放的计算；
-3. 对外部副作用使用下游已约定的原子幂等合同、稳定 operationId 或先对账；
+3. 对外部副作用使用 operationId 或幂等键；
 4. 原子保存结果、检查点和终态；
 5. 最后确认消息。
 

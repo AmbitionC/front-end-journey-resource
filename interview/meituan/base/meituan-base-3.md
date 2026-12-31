@@ -1,158 +1,50 @@
-## Agentic RAG 项目
+美团服务零售二面，围绕 Agentic RAG、SaaS 短链与 AI Coding 学习经历展开，原文未说明具体岗位、面试日期或招聘类别。下文短答为编辑整理的通用备考思路，不代表作者现场回答；需要作者本人经历的问题保留待补，不补造个人项目结果、工具偏好或学习渠道。
 
-美团服务零售二面。记录把问题分成三部分，第一段约 26 分钟，集中在 RAG 评测和 Skill。以下短答供面试练习，技术方案和例子不代表当事人的实现或成绩。
+<details data-knowledge-key="rag-evaluation"><summary>（1）业务目标如何量化？召回率、准确率、F1 等指标如何设计？</summary></details>
+<p>先约定评估单位和相关性标签：precision看返回结果中相关项占比，recall看全部相关项中被找回的占比，F1为两者调和平均。accuracy需要明确真负例全集，不能直接代替检索precision；目标值应结合业务风险、基线、样本分层与成本制定。</p>
 
-<details data-knowledge-key="rag-evaluation">
-<summary>（1）业务目标怎么量化？</summary>
-</details>
-<p>先说用户最后要办成什么。比如做资料问答，可以统计全部有效请求里，有多少一次就拿到了能核实的正确答案。跟原流程用同一批问题对比，顺便看等待时间、单次成本和错误回答的风险。</p>
+<details data-knowledge-key="rag-chunking"><summary>（2）Embedding 在什么阶段执行？文档切分是否用大模型？</summary></details>
+<p>文档通常在离线接入时先解析、清洗和切分，再为最终分块生成向量；在线则编码用户查询。分块可用固定窗口或结构规则，不必调用大模型；语义切分可能先算句向量找边界，但不能把它与最终索引向量混为一谈。查询和文档仍须遵守兼容的模型与预处理协议。</p>
 
-<details data-knowledge-key="rag-evaluation">
-<summary>（2）召回率、准确率、F1 等指标怎么设计？</summary>
-</details>
-<p>按文档评估，命中的相关文档数除以全部相关文档数是召回率，除以返回文档数是精确率。F1 取两者的调和平均。分类准确率则把判对的正负例都算上，除以全部标注候选数。分母为零的情况单独约定。</p>
+<details data-knowledge-key="rag-chunking"><summary>（3）如何验证分块策略对召回的提升？目标值如何确定？</summary></details>
+<p>先在原始文档的段落或span上标注必要证据，再映射到各分块方案，固定语料、查询、模型、过滤和重排作逐查询对照。同时比较相同k和相同上下文token预算下的召回、证据完整性、答案、延迟与成本。目标值由业务漏证据风险和现有基线决定，最终保留集验证，不凭空设统一百分比。</p>
 
-<details data-knowledge-key="rag-chunking">
-<summary>（3）Embedding 在什么阶段执行？</summary>
-</details>
-<p>建库时一般先清洗并切分文档，再给最终入库的片段生成向量。有人提问时，再给查询编码。两边要用配套的编码器和输入格式，才能在同一空间里比较。</p>
+<details data-knowledge-key="rag-query-rewrite"><summary>（4）Query 改写、拆分如何实现和评估？</summary></details>
+<p>先保留原查询，再按术语表、对话中可确认的指代或模型改写产生候选查询；复杂问题可拆成子问题分别检索。比较原查询与改写的相关证据召回、最终回答质量、延迟和失败例，避免改写改变用户约束或凭空补充事实。</p>
 
-<details data-knowledge-key="rag-chunking">
-<summary>（4）切分文档需要用大模型吗？</summary>
-</details>
-<p>不一定。有清晰标题和段落时，可以先按结构切，超长再细分。也能先算句向量辅助找边界，或者让大模型判断主题变化，但要检查多花的时间有没有换来更完整的证据。</p>
+<details data-knowledge-key="rag-testing"><summary>（5）测试集如何构建，能否代表真实用户场景？</summary></details>
+<p>以脱敏真实查询为主体，补充无答案、歧义、术语差异、多跳和权限等难例。标注相关证据及可接受答案，记录一致性与争议；训练调参与测试分离，按场景和时间分层，结合线上失败回流持续检查代表性，不能只靠合成题宣称覆盖真实用户。</p>
 
-<details data-knowledge-key="rag-chunking">
-<summary>（5）怎么验证分块策略真的提高了召回率？</summary>
-</details>
-<p>先在原文上标出每道题必需的证据，避免切法一变连标准答案也跟着变。只换切法重建索引，用相同查询、模型、过滤和排序规则跑一遍。分别固定返回条数和可用的词元预算，按原文位置合并重复片段，比较每题完整找回的证据占比。</p>
+<details data-knowledge-key="agent-skill-design"><summary>（6）Skill 在系统中承担什么职责？优势、缺点和安装方式是什么？</summary></details>
+<p>Skill 把一类任务的步骤、参考资料、脚本与验收标准组织成可按需加载的做法，Tool 执行具体操作，MCP 提供连接与发现协议。优势是复用、版本治理和减少一次性加载正文；代价是误触发、过期说明、依赖与供应链维护，以及额外执行成本。安装遵循当前宿主的目录或安装入口，校验来源、SKILL.md、资源、依赖与同名覆盖，再用正反例验证发现和执行；文件放进去并不代表已获业务权限。</p>
 
-<details data-knowledge-key="rag-chunking">
-<summary>（6）召回目标值怎么定？</summary>
-</details>
-<p>先量一下当前方案漏掉了什么，再看漏一次的后果。比如漏掉限制条件会让回答完全相反，就给这类问题单设门槛。还要在延迟和成本允许的范围内，用没参与调参的样本验一次。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（7）哪些技术选型是自己深入思考过的？</summary><p>关联知识点待核实。</p></details>
+<p>应从本人实际做过的选型中解释目标、候选方案、约束和验证结果。原文没有作者回答，不能替作者指定其深入思考过的技术方案，暂不关联知识点。</p>
 
-<details data-knowledge-key="rag-query-rewrite">
-<summary>（7）Query 改写和拆分怎么实现，又怎么评估？</summary>
-</details>
-<p>我会保留原问，只补能从上下文确认的指代和同义词，时间范围、否定条件都要留下。遇到复合问题，就按依赖拆成子问题，分别检索再合并证据。拿原问直接检索作对照，看有没有漏掉约束、最终回答有没有变准，以及多花了多少时间。</p>
+<details data-knowledge-key="db-sharding"><summary>（8）分库分表有哪些设计原则，短链的读写场景怎样影响选择？</summary></details>
+<p>编辑整理：先区分创建、公开跳转、修改撤销和按分组管理列表，再选能覆盖主访问路径的分片键。跳转只带短码时，要能直接定位或通过可靠索引反查；按分组分片有利于管理列表，却可能把超大分组集中到一片。评估唯一性、跨片事务、索引延迟、热点、扩容与恢复成本，并用容量和负载验证。分片方案服务于读写合同，不能只按总数据量套模板。</p>
 
-<details data-knowledge-key="rag-testing">
-<summary>（8）怎么构建测试集？</summary>
-</details>
-<p>从获准使用并脱敏的真实问题里按场景抽样，补上歧义、无答案、跨文档和无权访问的例子。给每题标证据和可接受的回答，意见不一致就复核。按来源或时间隔开调参集和测试集，避免近似题泄漏。</p>
+<details data-knowledge-key="redis-distributed-lock"><summary>（9）分布式锁的 Key 与粒度怎样确定，所有写操作都要加锁吗？</summary></details>
+<p>编辑整理：先找需要保护的业务不变量和冲突资源。修改同一短链可用可信租户 ID 加稳定链 ID 的规范化键，竞争分组配额则应保护分组配额。粒度过粗损害并发，过细可能漏掉跨资源约束。短码唯一性可用数据库唯一约束，版本更新可用 CAS，同库多行修改可用事务，不必所有写操作都加分布式锁；多资源还要统一锁顺序、限定等待时间并处理过期持有者。</p>
 
-<details data-knowledge-key="rag-testing">
-<summary>（9）测试集能代表真实用户的场景吗？</summary>
-</details>
-<p>要拿它和实际流量比。比如高频意图占比差不多，某个新业务的问题却一道都没有，就不能用总分替新业务下结论。我会分场景报告样本量和错误率，用新出现的失败案例定期补测。</p>
+<details data-knowledge-key="redis-distributed-lock"><summary>（10）不同分布式锁方案的一致性保证与适用场景如何比较？</summary></details>
+<p>编辑整理：数据库事务与行锁适合保护同一数据库内的记录和约束；Redis 租约适合短期协调，但暂停、到期和异步故障切换可能造成重叠持有者；etcd 等共识协调系统可把锁所有权与自身事务校验结合。任何租约过期都不会自动停止已发出的外部操作；拒绝陈旧写入需资源端 fencing 或版本条件校验，同一业务操作的重复还需幂等处理。比较时明确故障假设、资源范围、延迟与运维成本，不能只按单个产品名称宣称绝对安全。</p>
 
-<details data-knowledge-key="agent-skill-design">
-<summary>（10）Skill 在系统里承担什么职责？</summary>
-</details>
-<p>它把一类任务的步骤、参考资料和验收条件组织起来，方便需要时再加载。实际读写靠工具，能操作哪些资源由宿主和业务权限决定。</p>
+<details data-knowledge-key="db-sharding"><summary>（11）短链按分组 ID 分片为什么需要路由表，可以怎样替代？</summary></details>
+<p>编辑整理：管理查询带 group_id，容易定位；公开跳转通常只有域名和短码，无法计算按分组选择的分片。因此可增加公开键到分片或分组的反查索引，但索引自身也要唯一、高可用并与正文有可靠发布和修复协议。也可按短码分片，让跳转直接定位，再为分组列表维护二级索引或物化视图。两者分别承担反查依赖或管理视图维护成本，按实际读写比例及一致性要求选。</p>
 
-<details data-knowledge-key="agent-skill-design">
-<summary>（11）Skill 的优点和缺点是什么？</summary>
-</details>
-<p>同一套做法能重复用，还能按需加载，减少每次都塞进提示里的内容。代价是描述太宽会误触发，说明和依赖也会过期。更新后要拿应该触发和不该触发的任务各测一遍。</p>
+<details data-knowledge-key="async-job-queue"><summary>（12）引入消息队列解决什么问题，又增加哪些成本和风险？</summary></details>
+<p>编辑整理：队列可解耦生产与处理、吸收短期突发并独立扩缩容，但只是延后压力，不会增加下游实际处理能力。同步失败会变成异步状态，需要业务键、状态查询、消费幂等、失败重试、死信、积压监控、保留和容量管理；还增加一致性窗口与运维成本。对低吞吐且必须即时返回结果的简单调用，直接调用可能更合适。先定义受理成功与处理成功的区别，再验证故障恢复。</p>
 
-<details data-knowledge-key="agent-skill-design">
-<summary>（12）Skill 怎么安装？</summary>
-</details>
-<p>先按宿主支持的入口或目录安装，检查来源、SKILL.md、引用文件、脚本和依赖，留意同名覆盖。再看宿主能否发现它，给一条匹配任务确认加载的是预期版本。要执行有副作用的操作，仍得单独核对权限。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（13）分享 AI Coding 中遇到的困难及解决过程</summary><p>关联知识点待核实。</p></details>
+<p>这道题需要本人真实经历：说明困难如何复现、采取哪些措施以及怎样确认问题解决。原文没有具体案例，不补造 AI Coding 故障、处理过程或效果数据。</p>
 
-## SaaS 短链接项目
+<details data-binding-status="pending_semantic_verification"><summary>（14）从零掌握复杂工具的学习路径、阻力和结果是什么？</summary><p>关联知识点待核实。</p></details>
+<p>可按学习目标、最小实践、遇到的阻力和验证结果复盘本人经历。原文未记录作者采用的工具与学习过程，保留待补，不代写个人成果。</p>
 
-这一段约 23 分钟，先问选型和读写场景，再问锁、路由和队列。
+<details data-binding-status="pending_semantic_verification"><summary>（15）通过哪些渠道学习？关注哪些技术内容？</summary><p>关联知识点待核实。</p></details>
+<p>应回答本人实际使用的学习渠道，并举例说明如何验证和应用所得信息。原文未提供作者关注的渠道与内容，不替其列出偏好清单。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（13）哪些技术选型是自己深入思考过的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>挑一项确实参与过的决策，先说最难满足的要求是什么，再说比较过哪两种做法。拿实际负载或一次故障解释取舍，最后说清条件怎么变，自己才会换方案。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（16）如何评价目前的 AI Coding 效果？常用工具与模型有哪些？</summary><p>关联知识点待核实。</p></details>
+<p>应结合实际任务和验证结果评价 AI Coding 的收益与局限，再说明本人使用的工具和模型。原文没有这些回答，不推断作者偏好或虚构效果指标。</p>
 
-<details data-knowledge-key="db-sharding">
-<summary>（14）分库分表的设计原则是什么？</summary>
-</details>
-<p>先确认卡在容量、读写吞吐还是热点上，再看最常用的查询能带上什么键。分片键要让常见请求尽量能定位到一片，也要避免某个大客户把单片压满。还得提前想好唯一性由谁保证、扩容时怎么迁数据。</p>
-
-<details data-knowledge-key="db-sharding">
-<summary>（15）梳理一下短链读写的不同业务场景。</summary>
-</details>
-<p>创建时要写入短码和目标地址的映射，公开跳转通常只带域名和短码，要快速查出目标并检查有没有失效。管理端还会按分组列出短链、改地址或撤销。撤销之后旧缓存还能不能跳转，是需要单独确认的条件。</p>
-
-<details data-knowledge-key="redis-distributed-lock">
-<summary>（16）分布式锁的 Key 和粒度怎么定？</summary>
-</details>
-<p>看哪两次操作会改到同一份东西。改同一条短链，可以按租户和稳定的链 ID 定键。争的是整个分组的剩余配额，就要保护分组这一级，按单条短链加锁仍可能超额。多个资源必须同时加锁时，统一取得锁的顺序并限制等待时间；过细的粒度可能漏掉跨资源约束。</p>
-
-<details data-knowledge-key="redis-distributed-lock">
-<summary>（17）所有写操作都要加锁吗？</summary>
-</details>
-<p>不用每次都额外拿分布式锁。比如同一库里用唯一约束防止短码冲突，更新时带上原版本，只有版本匹配才写入。受影响行数为零时要查清是记录不存在还是条件已经变化。</p>
-
-<details data-knowledge-key="redis-distributed-lock">
-<summary>（18）不同的分布式锁方案，一致性和适用场景有什么区别？</summary>
-</details>
-<p>同一数据库内的修改可以用事务和行锁。Redis 租约适合短时协调，持有者暂停太久或主从切换时，可能出现两个执行者都以为自己能写。etcd 可以把锁的归属和它自己的事务条件一起校验。写外部资源时，还要让资源端校验版本，或用递增的令牌拒绝落后的写入。权威资源端需按授权协议登记当前有效的租约令牌及有效期，在同一写入边界拒绝过期持有者；只比较已见过的旧令牌还不够。</p>
-
-<details data-knowledge-key="db-sharding">
-<summary>（19）按分组 ID 分片，为什么还要额外的路由表？</summary>
-</details>
-<p>管理端知道分组 ID，能算出去哪一片。用户点开短链时通常只有域名和短码，推不出分组，逐片查又太慢。可以用域名和短码反查分组或分片，创建和迁移时要确保路由和目标记录对得上。路由反查索引本身也要落实公开键的唯一约束、可用性及发布失败后的修复协议。</p>
-
-<details data-knowledge-key="db-sharding">
-<summary>（20）能不能换一种表设计？</summary>
-</details>
-<p>可以让主表按域名和短码分片，跳转就能直接定位。再按分组维护一张管理列表，代价是更新时要同时照顾这张表。如果异步更新，得约定列表能落后多久、漏更新怎么修。</p>
-
-<details data-knowledge-key="async-job-queue">
-<summary>（21）引入消息队列解决什么问题？</summary>
-</details>
-<p>比如跳转后的访问统计允许稍后完成，就可以把事件交给队列，让统计服务按自己的速度处理。突发流量来了能先缓冲一阵，但持续写入快过消费，积压还是会增长。</p>
-
-<details data-knowledge-key="async-job-queue">
-<summary>（22）消息队列同时增加哪些成本和风险？</summary>
-</details>
-<p>先得区分消息已接收和业务已完成。比如统计已经写入，确认消息前进程却退出了，重投就可能重复计数。可以把事件去重和统计更新放在同一个事务里，还要监控积压、重试和死信，留出存储与恢复成本。</p>
-
-## AI 编程和学习能力
-
-最后约 12 分钟，围绕实际困难、学习方法和工具使用展开。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（23）分享一次 AI 编程中遇到的困难和解决过程。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以把问题缩到一条能复现的失败用例。说明自己先检查了哪些改动，怎么判断是需求表达有歧义还是实现写错了，再用原用例和一个相邻场景验证修复。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（24）从零掌握复杂工具，学习路径、阻力和结果是什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>选一个亲手做过的任务，从第一次跑通最小示例讲起。接着挑一个卡住的步骤，说清怎么查文档或做对照实验。最后换一组输入，看自己能否独立完成任务并解释结果。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（25）通过哪些渠道学习？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>说一条自己真正用过的学习路径。比如从官方示例跑起，遇到版本差异再查变更记录，读到社区的解决办法就回到本地复现，看看适不适用于自己的环境。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（26）平时关注哪些技术内容？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以从最近解决的一个问题讲起。比如关心模型调用成本，就解释自己在看哪些因素，怎样在任务质量相近的前提下比较不同做法的开销。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（27）怎么评价目前 AI 编程的效果？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我会分开看写重复代码和改陌生模块这类任务。拿难度相近、验收条件一致的任务比较，把读代码、复查和返工时间都算进去，再看遗漏的缺陷和回归情况。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（28）常用的工具和模型有哪些？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>说清自己常在哪个工具里完成什么任务，哪些模型是主动选择的，哪些由平台自动分配。能确认具体版本再报版本，举一个选择理由比列一串名字更有用。</p>

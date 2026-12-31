@@ -148,7 +148,8 @@ test('soe-english 公开原文分册：题册无直接答案，五题按原序�
   const keys = node => elements(node, 'strong').map(parse5.serialize).filter(s => s.startsWith('答案：'));
   assert.deepEqual(keys(question), []);
   assert.deepEqual(keys(answer), ['答案：C。', '答案：B。', '答案：B。', '答案：C。', '答案：B。']);
-  const officialNotice = '建设银行 2027 年度校园招聘统一笔试及性格测评公告';
+  const officialNotice = '公告原文';
+  assert.ok(publicEnglish.includes('建设银行 2027 年度统一笔试公告写明，「综合能力测试二」含英语'));
   const officialHref = 'https://job.ccb.com/cn/job/announcement.html?annoId=20261020092404778535';
   assert.ok(publicEnglish.includes(`[${officialNotice}](${officialHref})`));
   const link = elements(question, 'a').find(a => parse5.serialize(a) === officialNotice);

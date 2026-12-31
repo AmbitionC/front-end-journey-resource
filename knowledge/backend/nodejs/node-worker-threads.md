@@ -29,7 +29,7 @@ function computeCosineSimilarityBatch(vectors: number[][]): number[] {
 const server = http.createServer((req, res) => {
   if (req.url === '/compute') {
     // 假设这里耗时 300ms — 在这 300ms 内所有其他 HTTP 请求全部卡住
-    const vectors = generateRandomVectors(1000, 1536); // 本例设定的向量维度
+    const vectors = generateRandomVectors(1000, 1536); // 1536 维，GPT-4 embedding 维度
     const similarities = computeCosineSimilarityBatch(vectors);
     res.end(JSON.stringify({ count: similarities.length }));
   } else {
@@ -47,13 +47,13 @@ Node.js 提供三种跨越单线程限制的方式，各有适用场景：
 | **内存共享** | 支持 `SharedArrayBuffer` | 不支持（独立进程内存） | 不支持（独立进程内存） |
 | **通信方式** | `postMessage`（结构化克隆）| IPC 管道（序列化/反序列化）| IPC 管道 |
 | **启动成本** | 低（线程级）| 高（进程级，需 fork）| 高（进程级）|
-| **隔离性** | 弱（共享进程内存，线程共享进程资源；普通未捕获异常终止该 Worker，进程级致命故障仍可能影响全进程）| 强（独立进程地址空间，子进程异常退出通常不直接终止父进程）| 强 |
+| **隔离性** | 弱（共享进程内存，崩溃影响主线程）| 强（独立进程，崩溃不影响主进程）| 强 |
 | **适用场景** | CPU 密集、频繁通信、共享大数据 | 运行独立脚本、沙箱执行、调用外部工具 | HTTP 服务多核负载均衡 |
 | **Node.js 版本** | v10.5+（稳定 v12+）| 所有版本 | v0.6+ |
 
 **选型原则：**
 - 需要共享大型内存（如向量矩阵）→ Worker Threads + SharedArrayBuffer
-- 需要独立执行外部脚本 → Child Process；不受信任代码还必须有操作系统级权限与资源隔离，进程本身不是沙箱
+- 需要运行不受信任代码或外部脚本 → Child Process
 - 需要水平扩展 HTTP 服务利用多核 → Cluster（或更推荐 PM2/容器编排）
 
 ## Worker 生命周期与基础通信
@@ -66,7 +66,7 @@ sequenceDiagram
     M->>W: new Worker('./worker.js', { workerData })
     Note over W: 加载脚本，初始化 V8 实例
     W-->>M: 'online' 事件（Worker 就绪）
-    M->>W: worker.postMessage(task)
+    M->>W: parentPort.postMessage(task) via worker.postMessage
     Note over W: 执行 CPU 密集计算
     W-->>M: parentPort.postMessage(result)
     M->>W: worker.terminate()（可选，强制终止）
@@ -75,7 +75,7 @@ sequenceDiagram
 
 ### workerData 与 parentPort
 
-`workerData` 是创建 Worker 时传入的初始化数据（结构化克隆；普通对象是本线程可修改的副本，SharedArrayBuffer 等仍按共享语义传递）；`parentPort` 是 Worker 内部与主线程通信的双向消息端口：
+`workerData` 是创建 Worker 时传入的初始化数据（结构化克隆，只读副本）；`parentPort` 是 Worker 内部与主线程通信的双向消息端口：
 
 ```typescript
 // worker.ts — Worker 线程执行的脚本
@@ -128,11 +128,10 @@ function runVectorWorker(
       workerData: { vectors, baseVector },
     });
 
-    let gotResult = false;
-    worker.on('message', (result) => { gotResult = true; resolve(result); });
+    worker.on('message', resolve);
     worker.on('error', reject);
     worker.on('exit', (code) => {
-      if (!gotResult) reject(new Error(`Worker 未返回结果，退出码: ${code}`));
+      if (code !== 0) reject(new Error(`Worker 异常退出，退出码: ${code}`));
     });
   });
 }
@@ -207,7 +206,7 @@ if (isMainThread) {
 }
 ```
 
-**`Atomics` 的使用场景：** 当多个线程需要对共享内存中的同一位置进行读-改-写操作时，`Atomics.add`、`Atomics.compareExchange` 等单个原子操作不可分割；复合业务不变量还需要恰当的同步协议，Atomics 不会自动消除所有数据竞争。
+**`Atomics` 的使用场景：** 当多个线程需要对共享内存中的同一位置进行读-改-写操作时，`Atomics.add`、`Atomics.compareExchange` 等原子操作保证操作的不可分割性，防止竞争条件。
 
 ## 线程池模式（Thread Pool Pattern）
 
@@ -224,94 +223,73 @@ interface Task<T, R> {
 }
 
 class WorkerPool<T, R> {
-  private workers = new Set<Worker>();
+  private workers: Worker[] = [];
   private queue: Task<T, R>[] = [];
   private idleWorkers: Worker[] = [];
-  private active = new Map<Worker, Task<T, R>>();
-  private closed = false;
 
   constructor(
     private readonly workerScript: string,
     private readonly poolSize: number
   ) {
-    if (!Number.isInteger(poolSize) || poolSize < 1) throw new RangeError('Invalid pool size');
-    for (let i = 0; i < poolSize; i++) this.addWorker();
+    for (let i = 0; i < poolSize; i++) {
+      this.addWorker();
+    }
   }
 
   private addWorker(): void {
     const worker = new Worker(path.resolve(this.workerScript));
-    this.workers.add(worker);
 
     worker.on('message', (result: R) => {
-      const task = this.active.get(worker);
-      if (!task) return; // 本例约定每个任务恰有一条结果消息
-      this.active.delete(worker);
-      task.resolve(result); // 先结清当前 worker 的任务
-      if (!this.closed) {
+      const task = this.getNextTask();
+      if (task) {
+        worker.postMessage(task.data);
+        // 注意：此处需要重新绑定 resolve/reject，实际实现需要 Map 跟踪
+        task.resolve(result); // 简化示意
+      } else {
         this.idleWorkers.push(worker);
-        this.dispatch();
       }
     });
 
-    let failure: Error | undefined;
-    worker.on('error', (err) => { failure = err; });
-    worker.on('exit', (code) => {
-      this.workers.delete(worker);
-      this.idleWorkers = this.idleWorkers.filter(w => w !== worker);
-      const task = this.active.get(worker);
-      this.active.delete(worker);
-      const err = failure ?? new Error(`Worker exited: ${code}`);
-      task?.reject(err);
-      if (this.closed) return;
-      // 无任务也退出通常意味着脚本启动/生命周期错误；停止池避免无限重建
-      if (!task) { void this.destroy(); return; }
-      try { this.addWorker(); this.dispatch(); }
-      catch { void this.destroy(); }
+    worker.on('error', (err) => {
+      console.error('Worker 错误:', err);
+      // 从池中移除损坏的 Worker 并补充新的
+      this.workers = this.workers.filter(w => w !== worker);
+      this.addWorker();
     });
 
+    this.workers.push(worker);
     this.idleWorkers.push(worker);
   }
 
-  private dispatch(): void {
-    while (!this.closed && this.idleWorkers.length && this.queue.length) {
-      const worker = this.idleWorkers.pop()!;
-      const task = this.queue.shift()!;
-      this.active.set(worker, task);
-      try { worker.postMessage(task.data); }
-      catch (err) {
-        this.active.delete(worker);
-        task.reject(err as Error);
-        this.idleWorkers.push(worker);
-      }
-    }
+  private getNextTask(): Task<T, R> | undefined {
+    return this.queue.shift();
   }
 
   run(data: T): Promise<R> {
-    if (this.closed) return Promise.reject(new Error('Pool closed'));
     return new Promise<R>((resolve, reject) => {
-      this.queue.push({ data, resolve, reject });
-      this.dispatch();
+      const idleWorker = this.idleWorkers.pop();
+      if (idleWorker) {
+        // 有空闲 Worker，直接派发
+        idleWorker.postMessage(data);
+        // 生产实现：用 Map<Worker, Task> 跟踪任务归属
+        this.queue.unshift({ data, resolve, reject }); // 简化示意
+      } else {
+        // 所有 Worker 繁忙，入队等待
+        this.queue.push({ data, resolve, reject });
+      }
     });
   }
 
   async destroy(): Promise<void> {
-    if (this.closed) return;
-    this.closed = true;
-    const err = new Error('Pool closed');
-    for (const task of this.queue.splice(0)) task.reject(err);
-    for (const task of this.active.values()) task.reject(err);
-    this.active.clear();
-    await Promise.allSettled([...this.workers].map(w => w.terminate()));
+    await Promise.all(this.workers.map(w => w.terminate()));
   }
 }
 
-// 使用示例：Agent 服务中的向量计算线程池（worker 单独编译）
+// 使用示例：Agent 服务中的向量计算线程池
 const vectorPool = new WorkerPool<number[][], number[]>(
   './vector-worker.js',
-  4 // 示例值，按真实可用并行度和内存测量
+  4 // 根据 CPU 核心数调整，一般为 os.cpus().length - 1
 );
-// vector-worker.ts 单独文件：用 parentPort.on('message', ...) 接收每个任务，
-// 每个任务只 postMessage 一条结果，不能复用上节仅处理 workerData 的一次性脚本。
 ```
 
 > 生产场景推荐使用成熟的线程池库如 `piscina`，它提供完整的任务队列、Worker 健康检查和负载均衡功能。
@@ -339,8 +317,7 @@ interface EmbeddingResult {
 async function batchComputeEmbeddings(
   documents: EmbeddingTask[]
 ): Promise<EmbeddingResult[]> {
-  if (documents.length === 0) return [];
-  const workerCount = Math.min(Math.max(1, os.availableParallelism() - 1), documents.length);
+  const workerCount = Math.min(os.cpus().length - 1, documents.length);
   const chunkSize = Math.ceil(documents.length / workerCount);
 
   const chunks = Array.from({ length: workerCount }, (_, i) =>
@@ -355,12 +332,8 @@ async function batchComputeEmbeddings(
           const worker = new Worker('./embedding-worker.js', {
             workerData: { documents: chunk },
           });
-          let gotResult = false;
-          worker.on('message', (result) => { gotResult = true; resolve(result); });
+          worker.on('message', resolve);
           worker.on('error', reject);
-          worker.on('exit', code => {
-            if (!gotResult) reject(new Error(`Worker exited before result: ${code}`));
-          });
         })
     );
 
@@ -372,7 +345,7 @@ async function batchComputeEmbeddings(
 ## 常见误解
 
 **误解 1：Worker Threads 共享全局变量**
-Worker 线程有独立的 V8 堆，`global` 对象、模块缓存、事件监听器完全隔离。可用消息传递进行克隆或受支持对象的所有权转移，也能通过 SharedArrayBuffer 显式共享字节。
+Worker 线程有独立的 V8 堆，`global` 对象、模块缓存、事件监听器完全隔离。共享数据只能通过 `postMessage`（复制）或 `SharedArrayBuffer`（零拷贝共享）。
 
 **误解 2：Worker Threads 适合 I/O 密集型任务**
 I/O 密集型任务应交给 Node.js 原生的异步 I/O（libuv 已经在后台处理），创建 Worker 处理 I/O 反而增加通信开销。Worker Threads 的价值在于 **CPU 密集型**计算。
@@ -381,16 +354,16 @@ I/O 密集型任务应交给 Node.js 原生的异步 I/O（libuv 已经在后台
 Worker 脚本与普通模块相同，可以使用 `__dirname`、`__filename`。但 `isMainThread` 为 `false`，应使用它区分主线程和 Worker 环境。
 
 **误解 4：`terminate()` 立即停止 Worker 执行**
-`terminate()` 会尽快停止 Worker，但应等待返回的 Promise / exit 事件确认退出，不承诺同步终止、清理或回滚外部副作用。优雅退出应通过消息协商，让 Worker 自行退出。
+`terminate()` 会尽快停止 Worker，但正在执行的原子操作（`Atomics.wait`）不会被立即中断。优雅退出应通过消息协商，让 Worker 自行退出。
 
 ## 最佳实践
 
 - **使用 `piscina` 等成熟线程池库**：自己实现线程池容易出现任务泄漏和 Worker 状态管理问题。
 - **避免传输大型对象**：`postMessage` 会深拷贝数据，传输 10 MB 的 JSON 有显著开销；改用 `SharedArrayBuffer` 或 `Transferable` 对象（`ArrayBuffer` 可转移所有权，零拷贝）。
-- **线程池大小按可用并行度、任务与内存测定**：保留主线程和其他工作负载的调度余量；单核也应避免算出 0 个 worker。
+- **线程池大小设为 `CPU 核心数 - 1`**：留一个核心给事件循环和 I/O 操作。
 - **Worker 脚本用 `isMainThread` 守护**：防止 Worker 脚本被误作为主脚本执行。
 - **监控 Worker 健康状态**：监听 `exit` 事件，异常退出（非 0 退出码）时及时补充新 Worker。
-- **TypeScript 项目中编译 Worker 脚本**：通常先编译为运行时可执行的 JavaScript；使用 TypeScript loader 时须按该 Node 版本配置入口/loader，不能把 workerData 当成执行代码的开关。
+- **TypeScript 项目中编译 Worker 脚本**：Worker 文件需要单独编译为 `.js`，或通过 `ts-node` / `tsx` 在 `workerData` 中传入 `eval` 代码（不推荐生产使用）。
 
 ## 面试重点
 
@@ -398,7 +371,7 @@ Worker 脚本与普通模块相同，可以使用 `__dirname`、`__filename`。�
 2. **SharedArrayBuffer 为什么需要 COOP/COEP 头？** 浏览器环境中 Spectre 漏洞导致浏览器限制了 SAB，需要 `Cross-Origin-Opener-Policy` 和 `Cross-Origin-Embedder-Policy` 响应头（Node.js 环境无此限制）。
 3. **如何实现 Worker 线程池？** 核心是维护空闲 Worker 队列和待处理任务队列，Worker 完成任务后检查队列并立即派发下一个任务。
 4. **`postMessage` 的 Transferable 对象是什么？** `ArrayBuffer` 可以作为 Transferable 传输——转移后原线程失去所有权，目标线程获得，实现零拷贝。
-5. **Worker Threads 中能使用所有 Node.js 模块吗？** 大部分可以，但 `cluster` 模块仅主线程有效；Worker 内的 `process.exit()` 只停止当前线程；主线程退出则是进程级行为。优雅退出仍应先清理任务、通信及外部资源。
+5. **Worker Threads 中能使用所有 Node.js 模块吗？** 大部分可以，但 `cluster` 模块仅主线程有效；`process.exit()` 会终止整个进程（包括所有 Worker），Worker 内应使用 `process.exitCode` + 正常退出。
 6. **AI Agent 场景下为何需要 Worker Threads？** 本地 embedding 计算、向量相似度搜索、文本分词等 CPU 密集操作如果在主线程执行，会阻塞所有并发 LLM 请求的调度。
 
 ## 练一练
@@ -416,14 +389,14 @@ Node.js 主线程跑一个耗时 5 秒的 CPU 计算，会怎样？
 
 ### 高频考点题 2：选型
 
-需要在独立进程执行外部脚本，并另加 OS 安全隔离，优先用哪种 Node 方式？
+需要运行不受信任的外部脚本，优先用哪种方式？
 
 - A. Child Process
 - B. Worker Threads
 - C. 直接在主线程 eval
 - D. Cluster
 
-**答案：A。** 独立进程提供单独地址空间，但不保证不受信任代码的安全；共享大块内存的计算更适合 Worker Threads。
+**答案：A。** 独立进程隔离更强；需要共享大块内存的计算才更适合 Worker Threads。
 
 ### 高频考点题 3：线程间共享内存
 
@@ -434,7 +407,7 @@ Worker 之间要共享一大块数据而不复制，可以用什么？
 - C. 全局变量
 - D. 先 JSON.stringify 再通过 postMessage 传递
 
-**答案：A。** 传递普通对象默认经过结构化克隆；SharedArrayBuffer 仍共享同一字节区，受支持的 ArrayBuffer 也可通过 transferList 转移而非共享。
+**答案：A。** workerData 和 postMessage 默认是结构化克隆，会复制数据。
 
 ## 参考资料
 

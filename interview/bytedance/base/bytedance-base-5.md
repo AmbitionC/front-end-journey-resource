@@ -1,25 +1,37 @@
-## 面试记录与题序
+### 字节 Agent 开发日常实习一面（2026 年 8 月）
 
-字节跳动 Agent 开发日常实习，8 月 5 日，约一小时。记录称这是第一次面试。原题按科目重新编号，本页从头连续编号。短答为编辑整理。
+公司：字节跳动；岗位：Agent 开发；招聘场景：日常实习；轮次：一面。帖子发表于 2026 年 8 月，作者记录8.05、约1小时，日期文字未注明年份。
 
-## Agent · 原题 1 至 3
+背景、经历及提问范围来自候选人自述，未独立证实。原题按可见记录归纳；各题下的答题思路为教学整理，不代表作者实际作答或企业标准答案。
 
-<details data-knowledge-key="llm-token-context">
-<summary>（1）什么是 Token？</summary>
-</details>
-<p>Token 是分词器把输入切分后交给模型处理的单位，可以是一个字、一个词的一部分，也可能包含标点。不同分词器切法不同，计算上下文预算时要用对应模型的分词规则。实际模型接收对应的 Token ID，再通过嵌入层映射为向量；Token 数影响上下文、输入输出成本及 KV Cache 规模。</p>
+## 教学演算：先走一次具体任务
+
+教学设定用户只读查询租户A的订单o1。初态goal={tenant:A,order:o1,action:read}、result为空；模型节点提出查询，执行器从授权状态核对A后读取DB，返回{order:o1,amount:100,status:paid}，结果节点写入tool_results并保存检查点，回答“已付款，金额100个约定最小单位”。金额单位必须来自业务合同；模型提出B的订单时拒绝。恢复使用已保存结果与版本，不把重连当重新执行副作用；两并行节点同step写result无reducer会报错，须分开键或定义合并。例子未在完整环境运行。
+
+#### （1）什么是 Token？
+
+Token 是模型 tokenizer 按词表规则把输入切分后得到的离散单元，模型实际接收的是 Token ID，再通过嵌入层转换成向量。它不固定等于一个字、一个汉字或一个英文单词；同一段文本在不同模型上也可能得到不同 Token 数。
+
+回答时最好继续说明工程影响：Token 数共同占用上下文窗口，影响输入输出计费、首 Token 延迟、截断策略和 KV Cache 规模。精确预算应使用目标模型对应的 tokenizer 或接口 usage，而不是按字符数硬估。
 
 延伸阅读：[Token、Context Window 与 KV Cache](../../../knowledge/llm/basics/llm-token-context.md)。
 
-<details data-knowledge-key="agent-workflow-state">
-<summary>（2）项目中 LangGraph 起什么作用？</summary>
-</details>
-<p>可以用一次需要分支的任务说明。节点负责调用模型或工具，边根据状态决定继续、重试还是结束。需要跨请求恢复时，再配检查点存储和稳定的会话标识。</p>
+#### （2）LangGraph 在项目中起什么作用？
 
-<details data-knowledge-key="agent-workflow-state">
-<summary>（3）LangGraph 的 State 保存了哪些字段？</summary>
-</details>
-<p>业务字段由图的定义决定。比如把目标、消息列表、工具结果和重试次数放进去，让下个节点知道还缺什么。并发更新同一个字段时要定义合并方式，检查点的调度信息也要和业务字段区分开。大文件、连接等不可序列化资源保留引用；并行节点同时更新同一键且未定义 reducer 时，LangGraph 可能报 InvalidUpdateError，可在图定义中分键或指定合并方式。以下只作类型示意，并非完整可运行工程。</p>
+LangGraph 适合把有状态、会分支、可循环的 Agent 流程显式建模为图：
+
+- **State** 保存节点共享的结构化数据；
+- **Node** 负责一个执行函数，可计算、调用模型或工具，不保证输出确定性；
+- **Edge** 决定下一步执行哪个节点，条件边可表达重试、审批和结束；
+- **Checkpointer** 在 graph super-step 边界保存状态，使中断恢复、人工审批和故障重试成为可能。
+
+它的价值不是“让模型更聪明”，而是让控制流、状态更新和恢复边界可观察、可测试。项目回答必须落到自己的流程：哪些节点需要循环，为什么不用普通函数串联，失败后从哪里恢复。
+
+#### （3）LangGraph 的 State 应保存哪些字段？
+
+State 没有一套所有项目通用的固定字段，它由业务 schema 定义。一个工具型 Agent 可以包含：
+
+下面为未在完整项目运行的类型示意。
 
 ```python
 class AgentState(TypedDict):
@@ -33,57 +45,53 @@ class AgentState(TypedDict):
     error: str | None
 ```
 
+关键取舍是只保存驱动后续决策所需、能够序列化的状态；大文件、连接和临时句柄只存引用。`thread_id`、checkpoint ID 等运行标识通常放在运行配置或检查点元数据中，不应和业务字段混为一谈。并行节点在同一 super-step 更新同一个未定义 reducer 的键，会触发 InvalidUpdateError；应定义合并语义或避免并行写同一键。
+
 延伸阅读：[工作流状态、检查点与断点续跑](../../../knowledge/llm/agent/agent-workflow-state.md)。
 
-## Java · 原题 1 至 3
+#### （4）JVM 为什么区分新生代和老年代？
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（4）JVM 为什么要有新生代和老年代？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>很多对象很快就不再使用，把新分配的对象集中起来，就可以更频繁地回收这一部分，少扫描长期存活的对象。分代也有代价，比如要跟踪跨代引用。具体划分和晋升规则取决于收集器。以 JDK21 G1 为教学例，堆由 region 组成，普通对象从 Eden 分配，存活者可能进入 Survivor 或 Old；humongous 对象可能直接进入 Old，混合收集也可处理部分老年代 region。不同收集器不要套用同一规则。</p>
+以JDK21的G1为教学环境，分代假设是多数对象短命，因此年轻代回收可集中处理更可能释放的区域。G1把堆分成regions，普通对象从Eden分配，存活对象可能进入Survivor或Old；humongous对象可直接属于Old，并不是所有对象都先从新生代逐龄晋升。混合回收也会在处理年轻代的同时回收部分老年代区域，记忆集用于追踪跨区域引用。暂停受存活量、收集集合与并发阶段影响，目标不是绝对时限保证，参见[Oracle JDK21 G1 Heap Layout / GC Cycle](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html)。原帖未披露所用JDK/收集器，不能据此还原作者项目。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（5）这个 Spring Boot 项目的亮点在哪里？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>以秒杀请求异步削峰为例，入口先做限流和资格检查，队列让后端按可承受的速度处理。入队只表示受理，真正下单还要原子扣减库存、按业务标识去重，并给用户查询最终结果的途径。</p>
+#### （5）怎样讲 Spring Boot 项目的亮点？
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（6）Java 有哪些锁？常用的是哪些？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>常见的有 synchronized 内置锁和 ReentrantLock。简单互斥可以用前者，需要可中断等待或限时尝试时可用后者，拿到锁后在 finally 里释放。需要读共享、写独占时，也可以评估读写锁。还可根据读密集情况评估 StampedLock 的乐观读（它不可重入）；单变量更新可考虑 Atomic/CAS，高竞争会增加重试成本。多进程协调则不是 JVM 内锁能解决的。</p>
+亮点不是框架清单，而是“问题—约束—方案—取舍—结果”的闭环。以秒杀异步削峰为例，可以这样组织：
 
-## 操作系统 · 原题 1、2
+1. 先说明流量峰值、库存一致性和响应时延约束；
+2. 入口做限流和幂等校验，避免重复下单；
+3. 用消息队列把接单与订单落库解耦，吸收瞬时峰值；
+4. 说明库存扣减的真相源、失败补偿、消息重复和最终一致性；
+5. 用压测数据、队列积压和错误率证明优化有效，并讲清方案的代价。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）说说操作系统中的分页和分段？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>分页把虚拟地址空间划成等大的页，通过页表映射到物理页框。分段按代码、数据等逻辑范围划分，段长可以不同。分页可能浪费页内空间，可变长连续分配的段则可能产生外部碎片。</p>
+如果只能说“用了 Redis 和 MQ”，面试官无法判断候选人是否真正解决过问题。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（8）分页和分段怎么协作？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>以同时启用分段和分页的传统 x86 保护模式为例，先按段选择子找描述符，检查权限和界限，用段基址加偏移得到线性地址。再通过分页机制把线性地址转成物理地址。现代 x86-64 长模式常用平坦地址空间，CS/DS/ES/SS 的段基址不参与普通地址偏移计算，但 FS/GS 基址仍可用于线程局部数据等。</p>
+#### （6）Java 中常见的锁有哪些，如何选择？
 
-## 计算机网络 · 原文未编号
+- `synchronized`：语言级互斥，结构简单，退出代码块会自动释放；
+- `ReentrantLock`：支持可中断获取、超时、公平策略和多个条件队列，但必须在 `finally` 中释放；
+- `ReentrantReadWriteLock`：读多写少时允许并发读；
+- `StampedLock`：提供乐观读，适合特定读密集场景，但不是可重入锁；
+- `Atomic*` / CAS：适合单变量或很小的无锁状态更新，冲突高时会产生重试成本。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（9）HTTP 和 HTTPS 有什么区别？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>HTTPS 让 HTTP 通信受到 TLS 保护。客户端正确验证证书链和主机名后，可以认证服务端，并保护传输内容的机密性和完整性。它不能代替应用的登录和权限检查。握手协商密钥后用记录层加密和校验数据；TLS 1.3、会话恢复及复用连接能减少常见握手开销，实际延迟仍取决于网络。</p>
+选择依据是临界区、竞争强度、是否需要超时/中断、读写比例和可维护性，而不是背“锁越高级越快”。还要区分 JVM 进程内锁与 Redis/数据库等分布式协调手段。
 
-## 手写题 · 原文未编号
+#### （7）分页与分段怎样协作？
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（10）删除字符串中的重复字符，每种字符只留一次，保持所选字符的相对顺序，怎样让结果的字典序最小？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先统计剩余次数，从左到右读，每次先扣掉当前这一次，栈里已有的字符直接跳过。否则，反复弹出比当前字符大、后面还会出现的栈顶，并清除对应标记，直到不能再弹，然后把当前字符压栈并标记。每个位置最多入栈、出栈各一次，用哈希表计数时平均耗时 O(n)。</p>
+分段按代码、堆、栈等逻辑区域组织地址，便于表达保护和共享；分页把地址空间切成固定大小的页，便于物理内存分配和换页。采用段页式时，逻辑地址先由段号定位段表并完成边界/权限检查，再把段内偏移拆成页号和页内偏移，通过页表得到物理页框。
+
+现代通用操作系统通常以分页为主要虚拟内存机制，但“段的逻辑视角”和“页的物理管理视角”仍是理解地址转换、保护和缺页处理的好方法。
+
+#### （8）HTTP 和 HTTPS 有什么区别？
+
+HTTPS 是在 HTTP 与传输层之间加入 TLS：握手阶段验证服务端证书、协商密钥，之后用对称加密保护内容并用完整性校验防篡改。它解决机密性、完整性和身份认证；HTTP 明文传输，不具备这些保证。
+
+性能差异不能只回答“HTTPS 更慢”。现代 TLS 支持会话复用、TLS 1.3 更少的握手往返，真实开销还取决于网络 RTT、证书链和连接复用。
+
+#### （9）如何删除字符串中的重复字符，并保持字典序最小且相对顺序不变？
+
+这是“去除重复字母”的单调栈模型。统计每个字符剩余次数，用集合记录是否已入栈；新字符若比栈顶小、且栈顶后面还会再次出现，就弹出栈顶，给它以后重新进入的机会。
+
+下面为未在完整项目运行的代码示意。
 
 ```ts
 function removeDuplicateLetters(text: string): string {
@@ -109,16 +117,24 @@ function removeDuplicateLetters(text: string): string {
 }
 ```
 
-## 编辑练习（非面试原题）
+时间复杂度为 $O(n)$，因为每个字符最多入栈、出栈各一次。
 
-- 第 2、3 题。只读查单时，先用已认证的租户身份核对订单归属，再把经过校验的结果交给回答节点。两个并行节点写结果时，可以分键保存，也可以按调用标识合并，冲突时不能随便覆盖。长日志按保留策略存放，活跃上下文只带必要摘要和可回查的引用。
-- 第 10 题。输入 cbacdcbc，结果是 acdb。读到最后一个 b 时，栈顶 d 后面不会再出现，所以即使 d 比 b 大也得保留。
+## 面试口述与教学追问
 
-## 参考资料
+口述要点：图控制状态和恢复，工具执行权来自运行时；状态Schema合法不等于结果正确，按业务字段和证据验收，固定流程不必上复杂图。
 
-- [Oracle JDK21 G1 Heap Layout / GC Cycle](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html)
+下面是模拟变条件追问，不是来源面经原题：
+
+- 如果图中两个并行节点写同一个状态键，怎样处理？——定义适合业务的 reducer，或分开键/所有者；不能默认后写覆盖。
+- 原始日志太长，是否删除它们只保留摘要？——可减少活跃上下文，源记录仍按保留策略持久化并用引用回取，关键约束单独验证。
+
+## 整理答案的核验资料
+
+核验于 2026-10-02。LangGraph 为滚动文档；MCP使用2026-07-28规范，MySQL使用8.4。未声称执行了作者的项目或复现其面试。
+
 - [LangGraph 状态 reducer 与并发错误](https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE)
 - [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+
 - [JavaSE21 locks：锁与条件队列](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html)
-- [OSTEP作者教材：Segmentation地址转换与保护](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf)
+- [OSTEP作者教材：Segmentation地址转换与保护](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf)（教学地址模型，非特定现代系统承诺）
 - [RFC8446：TLS1.3握手与记录保护](https://www.rfc-editor.org/rfc/rfc8446)

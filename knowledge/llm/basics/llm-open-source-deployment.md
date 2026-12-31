@@ -168,12 +168,12 @@ Prefill 处理整段输入并生成后续推理需要的 KV Cache；Decode 利�
 
 关于 safetensors 和 GGUF，下面哪种说法正确？
 
-- A. safetensors 避免 pickle 式加载任意代码的风险，GGUF 常用于 llama.cpp
+- A. safetensors 防止加载时执行代码，GGUF 常用于 llama.cpp
 - B. 两者都是推理引擎
 - C. 扩展名相同的模型文件，一定能在同一个运行时里跑
 - D. GGUF 能运行任何模型架构
 
-**答案：A。** 两者都是存权重的格式，不是推理引擎。safetensors 避免的是 pickle 式反序列化代码执行，不代表整个模型加载流程安全；例如 `trust_remote_code` 仍可能运行仓库中的自定义代码。能不能跑还要核对模型架构、tokenizer、聊天模板、量化类型和运行时版本，扩展名相同只说明容器相似。
+**答案：A。** 两者都是存权重的格式，不是推理引擎。能不能跑还要核对模型架构、tokenizer、聊天模板、量化类型和运行时版本，扩展名相同只说明容器相似。
 
 ### 高频考点题 3：代码开源等于能商用吗
 

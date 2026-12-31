@@ -22,7 +22,7 @@ key = hash(tenant, acl_digest, index_version,
 ### Rerank Cache
 
 ```text
-key = hash(tenant, acl_digest, query, ordered_candidate_hashes,
+key = hash(query, ordered_candidate_hashes,
            reranker_version, truncation_policy, top_n)
 ```
 
@@ -35,15 +35,14 @@ key = hash(tenant, acl_digest, query, ordered_candidate_hashes,
 ### Answer Cache
 
 ```text
-key = hash(prompt_version, model_version, query, user_intent,
-           structured_constraints, evidence_hashes, index_version,
-           tenant, acl_digest)
+key = hash(prompt_version, model_version, user_intent,
+           evidence_hashes, index_version, tenant, acl_digest)
 ```
 
 个性化、会话状态、时间敏感或高风险问题通常不适合长时间答案缓存。
 
 ![RAG 五层缓存各有自己的键：Embedding 键含文本、模型和预处理版本；召回键含 tenant、ACL 摘要、索引版本、query、filter 和 top_k；重排键含 query、候选顺序、reranker 版本和截断策略；上下文键含候选、token 预算、压缩器、引用策略和 ACL；答案键含 Prompt、模型版本、证据 hash、索引版本、tenant 和 ACL。下方矩阵列出事件让哪些层失效：来源变更或删除、ACL 变化走高优先级通道立即失效召回、上下文和答案；索引切换让召回之后全部换键；reranker 升级影响重排；生成模型升级影响答案；Prompt 变化影响上下文和答案；Embedding 模型变化影响 Embedding 并重建索引。TTL 只做兜底上限](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rag-cache-layer-keys-invalidation-anim.dark.png)
-*图：上排是各层代表性键字段（完整键见正文）；下方矩阵是哪些事件让哪些层失效。撤权和删除须立即使结果不可服务，实际缓存清理可异步；版本类变化靠键里的版本换代，TTL 只兜底。*
+*图：上排是五层缓存各自的键，下方矩阵是哪些事件让哪些层失效：删除和 ACL 变化立即删，版本类变化靠键里的版本自然 miss，TTL 只兜底。*
 
 ## TTL 只是最后一道上限
 
@@ -58,7 +57,7 @@ TTL 可以限制最坏陈旧时间，却不知道来源刚刚删除或权限刚�
 
 [RFC 9111](https://datatracker.ietf.org/doc/html/rfc9111)定义 HTTP 缓存键、验证和 unsafe method 后的失效，体现了同一原则：缓存必须知道变体与状态改变；“invalidate”意味着删除或标成必须重新验证。
 
-事件可能丢失，所以键中仍包含版本，TTL 负责兜底。删除与 ACL 收紧使用高优先级失效通道，不等待普通 TTL。由于事件可能迟到或丢失，返回任何缓存结果前仍应校验权威现行 ACL/删除标记、可见版本或具备等效即时撤权契约的 scope 版本；检查失败或无法确认时不返回旧结果。
+事件可能丢失，所以键中仍包含版本，TTL 负责兜底。删除与 ACL 收紧使用高优先级失效通道，不等待普通 TTL。
 
 ## Cache-Aside 与一致性
 
@@ -133,7 +132,7 @@ RAG 缓存的核心是“键即契约”：每层键完整描述输入、权限�
 - C. 以事件驱动失效为主，TTL 只做兜底上限
 - D. 每次请求都清空缓存
 
-**答案：C。** 只靠 TTL 意味着在过期前一直可能返回旧内容或越权内容；事件驱动失效能加快源数据变化后的清理，TTL 兜底普通陈旧；撤权不能靠等待 TTL，命中时须核现行授权与删除状态。D 等于没有缓存。
+**答案：C。** 只靠 TTL 意味着在过期前一直可能返回旧内容或越权内容；事件驱动失效能在源数据变化时及时清理，TTL 用来兜住漏掉的情况。D 等于没有缓存。
 
 ### 高频考点题 3：哪种缓存风险最高
 
@@ -144,7 +143,7 @@ RAG 缓存的核心是“键即契约”：每层键完整描述输入、权限�
 - C. Prompt cache：复用模型侧相同前缀的计算结果
 - D. 对热门 query 做 single-flight 合并请求
 
-**答案：A。** 语义相近不等于答案相同，「怎么开通」和「怎么关闭」向量可能很近，复用答案会直接答错。Embedding 缓存是在固定模型、预处理及输入契约下复用已有向量，不依赖每次服务输出逐位确定；prompt cache 只省前缀计算，不是答案缓存；single-flight 是防击穿手段。
+**答案：A。** 语义相近不等于答案相同，「怎么开通」和「怎么关闭」向量可能很近，复用答案会直接答错。Embedding 缓存对同一文本是确定的；prompt cache 只省前缀计算，不是答案缓存；single-flight 是防击穿手段。
 
 ## 出现于（热度来源）
 

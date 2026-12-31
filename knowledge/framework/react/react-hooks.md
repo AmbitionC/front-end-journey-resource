@@ -26,9 +26,9 @@ function Counter() {
 
 对象和数组 state 按不可变方式更新。React 用新引用表达变化；原地修改后再传回同一对象会让调试、memo 和并发渲染边界失去可靠信号。
 
-## 状态型 Hook 调用顺序必须稳定
+## Hook 调用顺序必须稳定
 
-[Rules of Hooks](https://react.dev/reference/rules/rules-of-hooks)要求 Hook 只在 React 函数组件或自定义 Hook 顶层调用，不能位于条件、循环、事件函数或提前 return 之后。React 按调用顺序把 `useState`、`useEffect` 等对应到组件内部槽位；某次渲染跳过普通 Hook 会让后续槽位错位。React 的特殊 `use(resource)` API 可在条件和循环中调用，但仍须遵守组件或自定义 Hook 边界，不能放在 try/catch 中；上图仅说明依赖顺序的普通 Hook。
+[Rules of Hooks](https://react.dev/reference/rules/rules-of-hooks)要求 Hook 只在 React 函数组件或自定义 Hook 顶层调用，不能位于条件、循环、事件函数或提前 return 之后。React 按调用顺序把 `useState`、`useEffect` 等对应到组件内部槽位；某次渲染跳过一个 Hook，会让后续槽位错位。
 
 自定义 Hook 用于复用状态逻辑，不共享同一份状态实例。每个调用者获得自己的 state 与 Effect；若要共享数据，需要共同 owner、Context 或外部 store。
 
@@ -39,19 +39,18 @@ function Counter() {
 ```tsx
 useEffect(() => {
   const controller = new AbortController();
-  let active = true;
 
   loadUser(userId, { signal: controller.signal })
-    .then(value => { if (active) setUser(value); })
+    .then(setUser)
     .catch(error => {
-      if (active && error.name !== 'AbortError') setError(error);
+      if (error.name !== 'AbortError') setError(error);
     });
 
-  return () => { active = false; controller.abort(); };
+  return () => controller.abort();
 }, [userId]);
 ```
 
-即使客户端没有及时遵守 AbortSignal 或后续异步步骤已经完成，active 标记也会拒绝旧 Effect 的结果写入。若需跨请求统一状态治理，可再采用请求序号或数据层缓存。依赖数组不是人工挑选的“触发条件”，而是 setup/cleanup 使用的所有响应式值。修复 lint 警告应重构闭包、把非响应式逻辑移出组件或使用函数式更新，不能随意删除依赖。
+依赖数组不是人工挑选的“触发条件”，而是 setup/cleanup 使用的所有响应式值。修复 lint 警告应重构闭包、把非响应式逻辑移出组件或使用函数式更新，不能随意删除依赖。
 
 ## 什么时候不需要 Effect
 

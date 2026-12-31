@@ -78,9 +78,15 @@ result = process(5)
 ### 检测与防御策略
 
 ```python
-# 顶部显式初始化 Notebook 自己拥有的状态；这不是干净 Kernel 的证明
-data_loaded = False
-# 复现验收必须由外部新 Kernel 按顺序执行，而不是检查某个全局变量
+# 在 Notebook 顶部添加检查：确保从头执行
+import sys
+
+# 检查执行环境是否干净（Kernel Restart 后第一次执行）
+if 'data_loaded' not in dir():
+    print("警告：请从头执行 Notebook（Kernel > Restart & Run All）")
+
+# 标记关键状态
+data_loaded = True
 ```
 
 **最可靠的防御**：养成 `Kernel > Restart & Run All` 的习惯，提交前必须保证全量执行无报错。
@@ -249,21 +255,20 @@ jobs:
   evaluate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v3
 
       - name: 设置 Python 环境
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v4
         with:
           python-version: '3.11'
 
       - name: 安装依赖
-        run: python -m pip install --require-hashes -r requirements.txt  # 预先生成并审核完整锁
+        run: pip install papermill nbconvert jupyter pandas openai
 
       - name: 执行评估 Notebook
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          mkdir -p outputs reports
           papermill notebooks/model_eval_template.ipynb \
             outputs/eval_$(date +%Y%m%d).ipynb \
             -p model_name "gpt-4o" \
@@ -276,7 +281,7 @@ jobs:
             --output reports/eval_$(date +%Y%m%d).html
 
       - name: 上传报告为 Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
           name: eval-report
           path: reports/
@@ -557,7 +562,7 @@ flowchart TD
 ## 最佳实践
 
 **1. 提交前执行 Restart & Run All**
-任何 Notebook 在推送到版本库或分享给他人前，都必须执行一次完整的 `Kernel > Restart & Run All`。这是复现检查之一；还需锁定数据、依赖、随机数与外部调用版本，允许不确定性时定义结果容差。只执行受信 Notebook，涉及真实付费模型或秘密时先用隔离合成测试。
+任何 Notebook 在推送到版本库或分享给他人前，都必须执行一次完整的 `Kernel > Restart & Run All`。这是保证可复现性（Reproducibility）的最低标准。
 
 **2. 团队统一安装 nbstripout**
 在项目 README、Makefile 或 onboarding 文档中明确要求所有成员安装 nbstripout，并将 `.gitattributes` 配置提交到仓库。这是零成本的团队规范。
@@ -566,7 +571,7 @@ flowchart TD
 实验参数不应手动修改 Notebook 中的常量，而应使用 Papermill 参数化。这样每次实验有独立的输出文件，参数变更有完整记录，且天然支持批量实验。
 
 **4. 每个项目一个 Conda 环境 + 注册专属 Kernel**
-绝不在 base 环境做实验。用 `environment.yml` 声明环境并配平台精确锁/固定制品，运行时记录依赖版本；用 `ipykernel` 注册项目 Kernel，确保 Notebook 的执行环境与生产环境一致。
+绝不在 base 环境做实验。用 `environment.yml` 锁定依赖，用 `ipykernel` 注册项目 Kernel，确保 Notebook 的执行环境与生产环境一致。
 
 **5. 将核心逻辑抽取为 .py 模块**
 Notebook 适合展示流程和结果，不适合存放业务逻辑。可复用的函数应抽取到 `.py` 文件，在 Notebook 中 `import` 使用，配合 `%autoreload 2` 开发体验也不会下降。

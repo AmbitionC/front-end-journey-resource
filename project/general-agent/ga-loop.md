@@ -17,13 +17,13 @@ async def run(task: str) -> str:
             messages.append(tool_message(call.id, result))
 ```
 
-十行左右是说明模型和工具循环的教学骨架，不直接执行未经权限校验的真实工具。本章展开当前内核怎样补上边界。
+十行左右，已经是一个能工作的 Agent。本章剩下的内容都是在回答：这十行在真实任务里会在哪里出问题。
 
 ## 状态流转
 
 ![执行循环的状态流转：拼装上下文后调用模型；回复里没有工具调用就结束，接口报错或超时进入重试，未超过上限回到调用模型，超过则失败退出；回复里有工具调用时先做权限判定，放行则执行工具，拒绝则记录拒绝，两者都追加结果，然后检查出口，继续则回到拼装上下文，达到最大轮次或被中断则强制收尾后结束](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/project-ga-loop-state-machine-v1.dark.png)
 
-*图是基础状态机；现实现还会核对收件箱、停止钩子与独立自检，正常回复可能继续执行。预算耗尽和轮次上限分别记录停止原因。*
+*正常出口只有一个：模型的回复里不再有工具调用；另外两个出口是重试超限和强制收尾。*
 
 ## 终止条件
 
@@ -32,12 +32,12 @@ async def run(task: str) -> str:
 | 出口 | 触发条件 | 处理 |
 |---|---|---|
 | 正常结束 | 模型的回复里没有工具调用 | 返回回复文本 |
-| 轮次上限 | 循环次数达到上限，当前默认 40，可配置 | 再调一次模型，不提供工具，要求它总结已完成和未完成的部分 |
-| 用户中断 | 按下中断键 | 取消正在等待的工具，补每个调用的中断结果并落盘；外部结果未知要后续核实 |
-| 连续失败 | 连续 3 轮相同工具批次及参数（不只连续失败） | 往上下文里插入一条提示，要求换一种做法 |
+| 轮次上限 | 循环次数达到上限，默认 50，可配置 | 再调一次模型，不提供工具，要求它总结已完成和未完成的部分 |
+| 用户中断 | 按下中断键 | 取消正在执行的工具，落盘会话 |
+| 连续失败 | 同一个工具用同样的参数连续失败 3 次 | 往上下文里插入一条提示，要求换一种做法 |
 | 接口故障 | 模型接口重试后仍失败 | 落盘会话后退出，保证可以从检查点恢复 |
 
-轮次上限那一行值得注意：到了上限不能直接断掉，否则用户拿不到任何交代。最后一次调用不提供工具定义，本地不会再派发工具；如果模型请求也失败，则按模型故障停止，已有会话仍留存。
+轮次上限那一行值得注意：到了上限不能直接断掉，否则用户拿不到任何交代。最后一次调用不提供工具定义，模型就只能用文字收尾。
 
 ## 一次回复里有多个工具调用
 
@@ -49,15 +49,14 @@ async def run(task: str) -> str:
 
 ```python
 async def execute_batch(calls: list[ToolCall]) -> list[Message]:
-    tools = [registry.get(c.name) for c in calls]
-    if all(t is not None and t.read_only for t in tools):
+    if all(registry.get(c.name).read_only for c in calls):
         results = await asyncio.gather(*(guarded_execute(c) for c in calls))
     else:
         results = [await guarded_execute(c) for c in calls]
     return [tool_message(c.id, r) for c, r in zip(calls, results)]
 ```
 
-`guarded_execute` 先查工具与参数，再过权限校验，最后带超时执行，把普通工具异常转为结果。未知工具走普通错误结果，而不是对 None 访问 read_only。
+`guarded_execute` 里依次做三件事：过权限校验、带超时地执行、把异常转成文字。
 
 ## 工具出错不是程序出错
 
@@ -70,7 +69,7 @@ async def execute_batch(calls: list[ToolCall]) -> list[Message]:
 好：文件 src/cart.py 不存在。当前目录下名称相近的文件有：shop/cart.py、shop/cart_utils.py
 ```
 
-普通工具业务错误不应直接中断基础循环；模型接口不可恢复、用户中断、预算/轮次耗尽等应有明确停止原因。进程故障也应留出恢复入口。
+只有两类问题应该真的中断循环：模型接口本身不可用，以及用户主动中断。
 
 ## 流式输出
 

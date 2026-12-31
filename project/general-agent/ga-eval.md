@@ -14,18 +14,16 @@
 
 ### 一条任务长什么样
 
-```json
-{
-  "id": "cart-rounding",
-  "repo": "../../fixtures/shop",
-  "prompt": "tests/test_cart.py 里有用例挂了，帮我修好。不要修改测试。",
-  "check": "python -m pytest tests/test_cart.py -q",
-  "forbid_changes": ["tests/"],
-  "allow": ["python -m pytest*", "pytest*"],
-  "max_turns": 30
-}
+```yaml
+id: cart-rounding
+repo: fixtures/shop          # 一个小型示例仓库
+setup: git checkout bug/cart-rounding
+prompt: tests/test_cart.py 里有一条用例挂了，帮我修好
+check: pytest tests/test_cart.py -q
+forbid_changes:              # 不允许动的文件
+  - tests/
+max_turns: 30
 ```
-这是当前 `evals/tasks/cart-rounding.json` 的实际格式；路径相对于任务文件。运行器复制时忽略 .git，若需要旧提交，先准备该版本的样本目录，不要在副本里依赖 git checkout。
 
 评分规则是确定的：`check` 命令退出码为 0，并且 `forbid_changes` 里的路径没有被改动，才算通过。第二个条件必不可少，否则 Agent 可以通过删掉失败的用例来“修好”测试。
 
@@ -35,7 +33,7 @@
 - **从真实提交里取。** 找一个开源仓库的修复提交，把代码回退到修复之前，用修复时新增的测试作为检查。更真实，但要确认测试在本地能稳定运行。
 - **从失败里取。** 你自己使用时遇到 Agent 做错的任务，整理成一条用例。这类任务最有价值。
 
-20 条左右可作为起步规模，能否区分效果还取决于任务跨度、波动及重复次数。任务要有难度梯度：单文件修改、跨文件修改、需要先定位再修改的各占一部分。全是简单题时通过率接近满分，什么也比较不出来。
+起步规模 20 条左右就能看出趋势。任务要有难度梯度：单文件修改、跨文件修改、需要先定位再修改的各占一部分。全是简单题时通过率接近满分，什么也比较不出来。
 
 ### 环境隔离
 
@@ -43,7 +41,7 @@
 
 ## 研究模式的任务集
 
-研究报告没有唯一正确答案，评分应拆成下面几个维度。当前 evals/runner.py 的 Task 和 run_task 实现编码任务；研究报告评测是本章建议扩展，不是同一个运行器已有的自动评分能力：
+研究报告没有唯一正确答案，评分要拆成几个可以分别判断的维度：
 
 | 维度 | 怎么判 | 用什么判 |
 |---|---|---|
@@ -72,8 +70,6 @@
 
 ## 运行器
 
-下面是职责伪代码，真正实现由 `agent/evals/runner.py:run_task` 读取 JSON Task、复制副本、构造 Agent 和评分。
-
 ```python
 async def run_task(task: Task, config: AgentConfig) -> Result:
     workdir = prepare_clean_copy(task)                 # 干净副本
@@ -96,7 +92,7 @@ async def run_task(task: Task, config: AgentConfig) -> Result:
     )
 ```
 
-运行器用权限一章的无头模式：任务显式放行运行命令，并给副本内的写工具放行。评分仍检查禁止修改路径。当前超时会把停止原因记录为 timeout、轮次和用量记为 0（不可用，而非无消耗），评分按产物独立进行，因此须联合查看通过率、停止原因及缺失用量。
+运行器用的是权限一章的无头模式：需要询问的操作一律视为拒绝，任务自带一份显式的放行规则。
 
 ## 同一条任务要跑多次
 

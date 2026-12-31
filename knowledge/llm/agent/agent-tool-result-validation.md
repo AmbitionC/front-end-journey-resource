@@ -60,20 +60,16 @@ accepted evidence 至少记录 tool/version、call ID、输入摘要 hash、来�
 async function acceptResult(raw: unknown, ctx: ValidationContext) {
   const envelope = parseWithLimits(raw);
   assertCallIdentity(envelope, ctx.expectedCall);
-  assertSuccessfulResult(envelope);
-  assertAllowedCoverage(envelope, ctx.requiredCoverage);
   assertSchema(envelope.data, ctx.outputSchema);
   assertSemanticInvariants(envelope.data, ctx.request);
   await assertPolicy(envelope.data, ctx.principal, ctx.purpose);
   const provenance = verifyProvenance(envelope, ctx.trustedRegistry);
   assertFresh(provenance, ctx.now);
-  return toAcceptedEvidence(envelope.data, provenance, ctx.validatorVersion, {
-    complete: envelope.complete, missing: envelope.missing, nextCursor: envelope.nextCursor
-  });
+  return toAcceptedEvidence(envelope.data, provenance, ctx.validatorVersion);
 }
 ```
 
-先拒绝协议错误或工具执行失败（包括 isError）；若业务要求完整结果，则 complete=false 也不得通过。允许部分答案时，accepted evidence 必须保留覆盖范围和缺口，不能把它当成功全量。函数命名体现顺序：任何一步失败都没有 Agent state 写入。真实实现还要对资源读取、解压、图片解码等内容型结果设专门沙箱和预算。
+函数命名体现顺序：任何一步失败都没有 Agent state 写入。真实实现还要对资源读取、解压、图片解码等内容型结果设专门沙箱和预算。
 
 ## 测试与观测
 

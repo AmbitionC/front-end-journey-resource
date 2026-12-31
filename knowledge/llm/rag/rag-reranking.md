@@ -32,15 +32,9 @@
 
 ## 如何在固定候选池上证明排序改进
 
-先按业务规则标出获准检索的现行文档中哪些能回答问题，再冻结查询、候选 ID、文本、权限与时效过滤。对同一份候选池比较初始排序、预训练 reranker 和必要时业务适配后的 reranker。记录各组的模型版本和预处理，只改变要比较的因素。若连候选内容也换了，就分不清改进来自召回还是排序。
+先用业务规则和人工标注确定各候选的相关性，冻结查询、候选 ID、文本、权限、时效过滤、模型版本及文本预处理。对同一份候选池比较初始排序、预训练 reranker、必要时业务适配后的 reranker；候选数量和内容不能同时变化，否则分不清改进来自召回还是排序。
 
-假设全部可用政策里只有 C 能回答这个问题。先召回 3 块（K），再取前 2 块（N）给模型。把 B、A、C 排成 C、B、A，分别看三件事：
-
-- **找齐了吗？** 两次候选池都含 C，Recall@3 都是 1/1。
-- **送进去的有几块能用？** 前两块从 B、A 换成 C、B，Precision@2 从 0/2 变为 1/2。
-- **第一块能用的排第几？** 看完整三块，首个相关结果的倒数排名（RR）从 1/3 变为 1。如果只把 C 提到第二位，排成 B、C、A，Precision@2 仍是 1/2，RR 却只有 1/2。
-
-这是手算的假设排序。按同一截断深度对各查询的 RR 取平均，就得到 MRR。截断内没命中记 0，只有一个查询时均值就是它的 RR。要同时考虑多个结果的位置与相关等级，可以用 nDCG@N。各项口径可对照 [Elastic 排名评测文档](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval)。
+本例只有 C 是能直接回答该条件的证据。假设重排结果变成 C、B、A，那么单个查询的首个相关结果排名从 3 到 1，倒数排名从 1/3 到 1。这只是对假设排序的机制演算，不是模型效果报告。多个查询才可计算 MRR；有分级相关性时用 nDCG@N 比较前 N 的排序质量；Precision@N 看选入块中多少相关。与此同时单独计算召回 Recall@K，确认正确证据有没有进入候选池。
 
 验证应按真实业务情况切片：套餐和状态条件、否定词、缩写、语言、长块、精确编号、多跳问题。看 C 是否上移，也看多少原本正确的查询被重新排错。校准和调参使用开发集，验收使用按业务情境或文档组留出的数据，防止相同政策的改写泄漏到两边。
 
@@ -58,15 +52,15 @@ K 太小可能漏掉 C；K 增大可能提高覆盖，也增加重排计算和�
 
 ```text
 candidates = retrieve(query, enforced_scope, candidate_depth)
-inputs = [(c.id, query, permitted_text_with_context(c)) for c in candidates]
-results = score_pairs_with_ids(inputs, pinned_reranker)
-require_same_unique_ids_or_stop(candidates, results)
-ranked = stable_sort_by_score_desc(candidates, scores_by_id(results))
+inputs = [(query, permitted_text_with_context(c)) for c in candidates]
+scores = score_pairs(inputs, pinned_reranker)
+assert score_count_matches_candidates(scores)
+ranked = stable_sort_pairs(candidates, scores)
 evidence = select_with_dedup_and_budget(ranked, context_budget)
 answer = generate_from_evidence(query, evidence)
 ```
 
-假如先收到 C 的高分，却按请求顺序把它记给 B，返回条数仍然正确。运行时要在本次请求和尝试范围内用唯一候选 ID 对齐（同一文档不同 chunk 不能共用唯一键）；接口若返回原输入索引，就用本批的索引表还原 ID，避免并发或重试串包。出现缺失、重复或未知 ID，先停止这次重排。
+运行时持有候选 ID 与得分的映射。批处理或异步返回时要用稳定 ID 对齐，不能把乱序结果按数组位置绑定错误文档；schema 合法也不能发现这种语义错配。
 
 ## 重排之后为什么还要选上下文
 
@@ -94,7 +88,7 @@ answer = generate_from_evidence(query, evidence)
 
 下面哪种说法正确？
 
-- A. 双塔可预计算文档向量、适合召回；Cross-Encoder 逐对联合评分，通常开销更高但可批处理
+- A. 双塔可预计算、适合召回；Cross-Encoder 更精细但逐个推理
 - B. 双塔把查询和文档拼在一起联合编码，所以更精确
 - C. Cross-Encoder 比双塔便宜，可以对全库使用
 - D. 两者只是名字不同
@@ -121,7 +115,7 @@ answer = generate_from_evidence(query, evidence)
 - C. 分数高于 0.9 的片段很可靠，可以跳过权限和时效检查
 - D. 只用于候选间排序，当阈值前要先校准
 
-**答案：D。** 重排分数不是事实正确概率。批量或异步返回时要用稳定的候选 ID 或明确的输入索引对齐分数；返回顺序无保证时，不能直接按到达位置绑定。
+**答案：D。** 重排分数不是事实正确概率。批量或异步返回时还要用稳定的候选 ID 对齐分数，不能按数组位置绑定。
 
 ## 出现于（热度来源）
 

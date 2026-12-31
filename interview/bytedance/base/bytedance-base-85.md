@@ -1,42 +1,22 @@
-## 双 Agent 项目与实习
+字节 TikTok 后端开发一面。原文提到 9 月面试，但未给面试年份、现场答复或明确结果；以下短答均为编辑备考思路，不代替原作者经历。原 6 组问题完整保留，其中 MySQL 锁与互斥锁两个并列问句分开展示，共 7 条。项目事实与密码解码边界不足处保留待核实，不计对应知识热度。
 
-字节跳动 TikTok 后端开发一面，标题写了 9 月 2 日，没注明年份。原文有 6 组问题，下面把第 4 组的两种锁分开讲。短答是编辑整理的练习思路，项目分工和面试结果没有确切记录。
+<details data-binding-status="pending_semantic_verification"><summary>（1）为什么把项目设计为双 Agent，怎样优化？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有给出项目目标、两个 Agent 的职责和实际问题。先补本人设计决策、协作边界与可核验的优化证据，不能代填角色分工、模型选择或收益。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）为什么把项目设计成双 Agent？怎么优化？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先说明单个 Agent 在哪一步做不好。比如两个子任务需要隔离上下文，可以各自处理，再按统一标准核对结果。优化时先看交接有没有丢信息、两边是否重复查资料，再和单 Agent 用同一组任务比正确率、耗时与成本。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（2）平时会学习哪些新知识，学到了什么？</summary><p>关联知识点待核实。</p></details>
+<p>原文未记录作者学习过的具体内容或现场回答。应按真实学习材料、动手产物、验证结果和局限说明，不能把通用学习路线写成候选人的经历。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（2）平时学了哪些新东西？具体学到了什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以选一个最近真正解决过的问题，先讲原来怎么理解、什么现象让你发现理解有偏差。再用一次小实验说明改了哪个条件，结果为什么会变。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（3）实习中怎样使用 AI 开发？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有实习任务、使用工具和交付细节。先补本人负责的工作、AI 参与的环节、代码或结果怎样核验，再说明限制；不代造使用过的产品或上线成果。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（3）聊聊实习，你是怎么做 AI 开发的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先讲实际任务，说明是用 AI 辅助写代码，还是在产品里接入模型。前者可以讲怎么审查改动、补测试，后者可以讲输入从哪里来、怎么验收输出、出错时怎么处理。</p>
+<details data-knowledge-key="db-transaction-lock"><summary>（4）MySQL 的锁机制了解吗？</summary></details>
+<p>先确认存储引擎、隔离级别和语句；以 MySQL 8.4 InnoDB 为教学例，记录锁作用于索引记录，S/S 兼容，涉及 X 时冲突；表级 IS/IX 协调行锁与表锁，纯间隙锁抑制插入且彼此可共存，Next-Key 是记录锁加前方间隙。普通一致性读通过 MVCC 选版本，不能说任何 SELECT 都加 Next-Key。具体范围要看索引、已有数据与执行计划。</p>
 
-<details data-knowledge-key="db-transaction-lock">
-<summary>（4）了解 MySQL 的锁吗？</summary>
-</details>
-<p>以 InnoDB 为例，更新和锁定读通常沿索引给记录加锁。在可重复读下，范围查询加锁时还可能锁住相邻间隙，限制插入。普通一致性读靠多版本机制读快照，所以判断锁范围得看语句、隔离级别和访问路径。细分时，同一索引记录上 S/S 可以兼容，X 与其他事务的 S/X 互斥；表级 IS/IX 用来协调行锁与表锁。Next-Key 锁是记录锁加前方间隙锁，纯间隙锁彼此可共存并抑制相关范围的插入。</p>
+<details data-knowledge-key="os-thread-sync"><summary>（5）互斥锁的底层实现原理是什么？</summary></details>
+<p>先澄清是操作系统 mutex 还是某语言运行时的锁。通用思路是用原子操作竞争锁状态，成功者进入临界区；失败者按实现自旋、排队或阻塞，释放时更新状态并按协议唤醒，醒来仍要成功取得锁才可进入。锁还需提供相应内存可见性，普通布尔赋值不够。自旋次数、公平性、重入和是否进入内核都依实现，不能承诺每次竞争必定切换线程。</p>
 
-<details data-knowledge-key="os-thread-sync">
-<summary>（5）互斥锁底层怎么实现？</summary>
-</details>
-<p>以线程互斥锁为例，可以用原子操作把状态从空闲改成占用，成功的线程才能进临界区。竞争失败的线程可能短暂自旋，也可能排队睡眠。解锁要让后续拿到同一把锁的线程看见之前的写入，必要时还要唤醒等待者。被唤醒的线程仍须实际取得锁才能进入临界区；自旋、公平及是否进入内核由具体实现决定。</p>
+<details data-knowledge-key="redis-cache"><summary>（6）MySQL 和 Redis 有什么区别？</summary></details>
+<p>可从模型、查询、事务和恢复比较：MySQL 是关系数据库，用 SQL、约束、连接和聚合表达业务关系；以 InnoDB 为例可定义提交/回滚和隔离边界。Redis 以 key 和数据类型命令组织访问，适合缓存、计数和排行榜等，但容量、过期和恢复要另定。Redis 有 MULTI/EXEC，运行期命令错误不触发整组回滚；它也能通过 RDB/AOF 持久化，MySQL 同样使用内存缓冲。不能只说谁更快或把 Redis 等同于无持久化；订单事实与缓存协作时仍需解决跨系统失效窗口。</p>
 
-<details data-knowledge-key="redis-cache">
-<summary>（6）MySQL 和 Redis 有什么区别？</summary>
-</details>
-<p>MySQL 用表和 SQL 表达关系，像订单、明细一起提交，可以用 InnoDB 事务。Redis 按键操作不同类型的数据，适合计数或缓存，也能持久化。两者的事务语义不同，例如 Redis 事务执行中某条命令报错，其他已执行命令不会自动回滚。Redis 可通过 RDB/AOF 持久化，MySQL 也使用内存缓冲；订单权威数据和缓存之间仍需处理失效失败与旧值回填。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）手写密码解码。数字 0 到 25 分别代表英文字母，给一串数字，能解出多少种字母组合？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>假设 01 不能当成一个编码，空前缀算一种拆法。末位单独读时，连 0 也有效，所以先取去掉末位后的方案数。如果末两位在 10 到 25 之间，再加上去掉这两位后的方案数。比如 20 既能拆成 2 和 0，也能整体解。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（7）手撕密码解码：0–25 代表英文字母，给一串数字，能解出多少种字母组合？</summary><p>关联知识点待核实。</p></details>
+<p>原文明确是 0–25 映射，但没有给前导零、输入合法性、空串等完整约定和样例。先补齐这些边界再确定可接受的拆分和状态转移，不能直接套用 1–26 编码并把 0 判为无效；当前保留待补。</p>

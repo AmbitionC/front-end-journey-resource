@@ -1,4 +1,4 @@
-![REST 的资源、方法和状态码。客户端用 URI 定位资源，比如 /orders/42，URI 用名词，不写动作；交换的是资源的表示，比如 JSON，表示资源当前的状态。HTTP 方法的语义要分别判断：GET 安全、幂等、可缓存；PUT 整体替换，幂等；DELETE 删除，幂等；POST 创建或处理，不保证幂等；PATCH 部分修改，不保证幂等。常用状态码：200 和 201 表示成功和已创建；400 和 422 表示请求格式或校验错误；401 和 403 表示没登录和没权限；404 和 409 表示不存在和冲突。幂等不等于安全：DELETE 重复调用的预期资源效果相同，但它会改变状态，所以不是安全方法](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rest-resource-http-semantics-v3.dark.png)
+![REST 的资源、方法和状态码。客户端用 URI 定位资源，比如 /orders/42，URI 用名词，不写动作；交换的是资源的表示，比如 JSON，表示资源当前的状态。HTTP 方法的语义要分别判断：GET 安全、幂等、可缓存；PUT 整体替换，幂等；DELETE 删除，幂等；POST 创建或处理，不保证幂等；PATCH 部分修改，不保证幂等。常用状态码：200 和 201 表示成功和已创建；400 和 422 表示请求格式或校验错误；401 和 403 表示没登录和没权限；404 和 409 表示不存在和冲突。幂等不等于安全：DELETE 重复调用结果一样，但它会改变状态，所以不是安全方法](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/rest-resource-http-semantics-v2.dark.png)
 *图：客户端先用 URI 定位资源，再通过不同 HTTP 方法交换表示；安全、幂等、可缓存是需要分别判断的语义。*
 
 ---
@@ -77,17 +77,17 @@ graph LR
     B -->|DELETE| G[删除资源\n幂等]
 ```
 
-| 方法 | 语义 | 幂等性 | 安全性（不请求改变资源状态） | 请求体 | 响应体 |
+| 方法 | 语义 | 幂等性 | 安全性（不改变服务器状态） | 请求体 | 响应体 |
 |------|------|--------|---------------------------|--------|--------|
 | GET | 查询 | 是 | 是 | 无 | 有 |
-| POST | 创建或按请求处理 | **不保证** | 否 | 通常有 | 取决于结果 |
+| POST | 创建 | **否** | 否 | 有 | 有（含新资源） |
 | PUT | 全量替换 | 是 | 否 | 有（完整字段） | 有或无 |
 | PATCH | 部分更新 | 否（通常） | 否 | 有（增量字段） | 有或无 |
-| DELETE | 删除 URI 与资源的关联 | 是 | 否 | 通常无 | 204 无，200 可有 |
+| DELETE | 删除 | 是 | 否 | 无 | 无（204） |
 | HEAD | 获取元信息 | 是 | 是 | 无 | 无（只有 Header） |
 | OPTIONS | 查询支持的方法 | 是 | 是 | 无 | 有 |
 
-**幂等性（Idempotency）**：多次相同请求对服务端产生的预期效果和一次请求相同，响应码、日志等可以不同。DELETE 首次返回 204、重复时返回 404 或按合同返回 204，都可保持目标资源不再存在。PATCH 不能由方法名保证幂等：递增字段不是幂等；设置固定状态在没有其他业务副作用的条件下可以幂等。
+**幂等性（Idempotency）**：多次执行相同请求，结果与执行一次相同。DELETE 是幂等的——删除已不存在的资源应返回 `404`，但不应抛出 `500`。PATCH 是否幂等取决于实现：`{ "views": views + 1 }` 的递增操作是非幂等的，而 `{ "status": "active" }` 是幂等的。
 
 ## HTTP 状态码规范
 
@@ -98,12 +98,12 @@ graph LR
 | **200** OK | 请求成功 | GET/PUT/PATCH 成功 |
 | **201** Created | 资源已创建 | POST 创建成功，配合 `Location` 响应头 |
 | **204** No Content | 成功但无响应体 | DELETE 成功 |
-| **206** Partial Content | 范围请求的部分表示 | Range 文件下载，不等同于流式输出 |
+| **206** Partial Content | 分块响应 | 文件下载、流式输出 |
 | **301** Moved Permanently | 永久重定向 | API 版本迁移 |
 | **304** Not Modified | 缓存有效 | 配合 `ETag`/`If-None-Match` |
 | **400** Bad Request | 请求参数错误 | 类型校验、必填项缺失 |
-| **401** Unauthorized | 缺少有效认证凭据 | Token 缺失或无效，应带 WWW-Authenticate |
-| **403** Forbidden | 已理解但拒绝请求 | 越权或策略拒绝，不限定必须已认证 |
+| **401** Unauthorized | 未认证 | Token 缺失或过期 |
+| **403** Forbidden | 已认证但无权限 | 跨用户访问资源 |
 | **404** Not Found | 资源不存在 | ID 不存在 |
 | **409** Conflict | 资源冲突 | 邮箱重复注册 |
 | **422** Unprocessable Entity | 语义错误 | 参数格式合法但业务不通过 |
@@ -241,16 +241,15 @@ export enum ApiErrorCode {
 ```typescript
 import {
   Controller, Get, Post, Put, Patch, Delete,
-  Param, Body, Query, Res, HttpCode, HttpStatus,
+  Param, Body, Query, HttpCode, HttpStatus,
   ParseIntPipe, NotFoundException,
 } from '@nestjs/common';
-import type { Response } from 'express';
 
-// DTO 定义（示例需另配运行时校验、转换和资源权限）
+// DTO 定义
 export class CreateUserDto {
   name: string;
   email: string;
-  // 服务端根据授权决定角色，普通创建用户 API 不接收 admin 字段
+  role?: 'admin' | 'member';
 }
 
 export class UpdateUserDto {
@@ -425,7 +424,7 @@ HTTP 404
 
 **3. PUT 和 PATCH 混用**
 
-PUT 请求创建或替换 URI 对应资源的表示；哪些字段必填、哪些是服务端管理由 API 合同定义。把部分字段当完整替换可能丢失数据；部分更新通常用 PATCH，明确补丁格式。
+PUT 是全量替换，客户端必须传入所有字段；未传的字段会被置为默认值甚至 null。用 PUT 做部分更新，会导致字段丢失。部分更新应使用 PATCH。
 
 **4. 嵌套路径超过两级**
 
@@ -439,7 +438,7 @@ GET /tasks?employeeId=42&departmentId=5
 
 **5. 接口不考虑幂等性导致重复操作**
 
-支付、创建订单等关键接口可用 Idempotency-Key，但服务端必须以调用方和操作为作用域原子登记该键、绑定请求指纹、重放同一结果；同键不同请求拒绝，未知结果先对账，过期后不盲目重试。
+支付、创建订单等关键接口应通过幂等键（Idempotency-Key 请求头）保证重复提交安全：
 
 ```
 POST /payments
@@ -452,9 +451,9 @@ Idempotency-Key: uuid-1234-5678
 
 - **PUT 和 PATCH 的区别？** PUT 是全量替换（不传的字段会被重置），PATCH 是部分更新（只修改传入的字段）。POST + 指定 ID 的 PUT 也可以创建资源，区别在于 URL 由客户端还是服务端决定。
 
-- **POST 是否幂等？** HTTP 并不保证；某些具体 API 可能按已验证的服务端幂等合同实现，不能只凭请求头存在就安全重试。
+- **POST 是否幂等？** 不是。多次 POST 会创建多个资源（除非后端通过幂等键去重）。这是 POST 区别于 PUT/DELETE 的核心。
 
-- **401 和 403 的区别？** 401 表示缺少有效认证凭据（含认证质询）；403 表示服务端理解请求但拒绝，可以是权限不足也可以是其他策略。
+- **401 和 403 的区别？** 401 是"未认证"（你是谁我不知道，请先登录），403 是"已认证但无权限"（我知道你是 Alice，但你无法访问这个资源）。
 
 - **什么是 Richardson Maturity Model？** 衡量 REST 成熟度的四级模型：Level 0（单端点 RPC）→ Level 1（资源）→ Level 2（HTTP 方法 + 状态码）→ Level 3（HATEOAS）。大多数工程实践在 Level 2。
 

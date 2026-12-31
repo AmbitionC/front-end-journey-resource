@@ -1,4 +1,4 @@
-![ClickHouse MergeTree 的写入和查询。写入时按批插入，同步写入按批次与分区形成一个或多个新 part，part 不可变、按列存储、按排序键排好序；后台不断把小 part 合并成大 part。一个 part 内部有稀疏主键索引，每粒度记录首行键，默认行数上限 8192 还受字节阈值影响；Wide part 各列独立文件，Compact part 多列共用数据文件，压缩和内存依规模实测。查询时依次做分区裁剪，跳过整个分区目录；用稀疏索引只读可能命中的数据块；只读查询用到的列；向量化地一批一批聚合。适合大表扫描聚合，比如日志、事件和报表；不适合高频单行更新、按主键点查和事务](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/clickhouse-mergetree-column-parts-v3.dark.png)
+![ClickHouse MergeTree 的写入和查询。写入时按批插入，每批生成一个新的数据 part，part 不可变、按列存储、按排序键排好序；后台不断把小 part 合并成大 part。一个 part 内部有稀疏主键索引，每 8192 行一个标记，只存每组第一行的键，可以整个放进内存；每一列是单独的文件，有序且压缩率高。查询时依次做分区裁剪，跳过整个分区目录；用稀疏索引只读可能命中的数据块；只读查询用到的列；向量化地一批一批聚合。适合大表扫描聚合，比如日志、事件和报表；不适合高频单行更新、按主键点查和事务](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/clickhouse-mergetree-column-parts-v2.dark.png)
 *图：批量写入生成不可变的列式 part，后台合并；查询依次做分区裁剪、稀疏索引跳块、只读需要的列，再向量化聚合。*
 
 ---
@@ -11,7 +11,7 @@ ClickHouse 是一款开源的列式 OLAP（在线分析处理）数据库，专�
 
 传统行式数据库（Row-oriented Database，如 MySQL、PostgreSQL）通常把同一行的字段组织在一起。这类表做大范围少列聚合时，读取的数据页可能包含很多无关字段；但覆盖索引、缓存和具体存储实现可能减少读取，不能断言每次都读取全部行字段。
 
-列式数据库（Columnar Database）在各 part 内按列组织数据，分析查询可减少不涉及列的数据读取，还应计入过滤/排序/关联列和元数据。
+列式数据库（Columnar Database）将同一列的所有值连续存放，分析查询只需将目标列的数据块加载到内存，完全跳过其他列。
 
 ```
 行式存储（每行数据连续存放）：
@@ -61,7 +61,7 @@ flowchart TD
     style G fill:#2d8a4e,color:#fff
 ```
 
-**关键结论**：ClickHouse 的写入是批量 append 操作，常规插入不是传统 OLTP 行级事务写入。读取时需要跨多个 part 合并结果，合并完成前查询会扫描更多文件。因此生产环境应避免频繁小批量写入（每次几行），推荐每批至少数千行。
+**关键结论**：ClickHouse 的写入是批量 append 操作，不存在行级锁。读取时需要跨多个 part 合并结果，合并完成前查询会扫描更多文件。因此生产环境应避免频繁小批量写入（每次几行），推荐每批至少数千行。
 
 ### 稀疏索引与 index_granularity
 
@@ -113,8 +113,8 @@ PARTITION BY (toYYYYMM(call_date), model)
 | 需要快速删除历史数据 | 按时间分区 + DROP PARTITION | 效率远高于 DELETE WHERE |
 
 ```sql
--- 仅示意：删除整个分区属于不可逆操作，先确认范围、备份及恢复；勿在生产照抄。
--- ALTER TABLE llm_call_logs DROP PARTITION '202405';
+-- 删除整个分区；耗时与物理清理由部署、复制及数据量决定
+ALTER TABLE llm_call_logs DROP PARTITION '202405';
 
 -- ALTER TABLE ... DELETE 是重量级 mutation；不同于轻量 DELETE FROM 的行标记
 -- ALTER TABLE llm_call_logs DELETE WHERE call_date < '2024-05-01';  -- 慎用
@@ -151,7 +151,7 @@ ClickHouse 内置了丰富的聚合函数，很多在行式数据库中需要复
 ```sql
 SELECT
     model,
-    call_date,  -- 摄入时固定时区契约并核验与 call_time 对齐
+    toDate(call_time)              AS call_date,
     count()                        AS total_calls,     -- 总调用次数
     uniq(user_id)                  AS approx_uv,       -- 近似去重用户数，自适应采样
     uniqExact(user_id)             AS exact_uv,        -- 精确去重用户数（内存与基数成正比）
@@ -261,7 +261,7 @@ graph LR
 | UPDATE / DELETE | 支持面向事务的行更新 | 支持多种更新/删除路径；传统 mutation 较重，需按版本和操作核实 |
 | 数据压缩 | 一般 | 极高（列同质 + 专用编解码） |
 | 主键语义 | 唯一约束 + B-tree | 排序键 + 稀疏索引，无唯一约束 |
-| 并发模式 | 常见高并发短查询 | 常见分析重查询，实际并发由资源/查询决定 |
+| 并发模式 | 高并发短查询 | 低并发重查询 |
 | 典型场景 | 用户注册、订单、支付 | LLM 调用日志、Agent trace、埋点统计、监控大盘 |
 
 现实架构中，MySQL 负责在线事务，通过 CDC（Change Data Capture，如 Flink + Debezium）或定时同步将数据导入 ClickHouse，再由 ClickHouse 承担分析查询。
@@ -288,7 +288,7 @@ graph LR
 
 - **分区键用时间维度**：按月或按天分区是最普遍的正确选择，结合数据保留策略定期 DROP PARTITION 清理旧数据。
 - **排序键左侧放高频过滤字段**：优先将 `WHERE` 子句中最常用的字段（如 `call_date`、`model`）放在 ORDER BY 最左侧，确保稀疏索引发挥最大效果。
-- **批量写入**：同步 INSERT 可由数千行/批起测，结合字节、延迟、分区数与异步写入配置调整，可借助 Kafka + ClickHouse Kafka 引擎或应用层缓冲实现。
+- **批量写入**：每批 INSERT 至少数千行，推荐数万行以上，可借助 Kafka + ClickHouse Kafka 引擎或应用层缓冲实现。
 - **预聚合高频报表**：对每日/每小时汇总类查询，使用 Materialized View + AggregatingMergeTree 预聚合，将重复的全表扫描变为轻量的预聚合结果读取。
 - **Agent trace / LLM 日志设计**：将 `model`、`user_id`、`call_date` 放入排序键；`tokens_in`、`tokens_out`、`latency_ms` 使用数值类型而非字符串；通过物化视图维护按模型、用户的每日 Token 消耗汇总，方便配额管控和成本分析。
 - **按计划和算法优化 JOIN**：先尽量过滤两侧输入，再核实实际版本、执行计划与 `join_algorithm`；新版本可能自动调整关联顺序。哈希 JOIN 可通过较小的构建侧降低内存，但排序合并、grace hash 等算法并非把整张右表装入内存。维度查询是否适合 Dictionary 也应按更新和查询语义验证，不能仅按 SQL 中的左右位置判断（[官方 JOIN 优化建议](https://clickhouse.com/docs/best-practices/minimize-optimize-joins)）。
@@ -336,14 +336,14 @@ ClickHouse MergeTree 的主键索引是什么结构？
 
 ### 高频考点题 3：写入方式
 
-往 ClickHouse 每次只插入一行、每秒同步小批插入几千次，未启用服务端合并缓冲，会有什么问题？
+往 ClickHouse 每次只插入一行、每秒插入几千次，会有什么问题？
 
 - A. 没有问题，越实时越好
 - B. 产生大量小 part，合并压力大
 - C. 每次插入都会触发行级锁冲突，写入互相等待
 - D. 数据会被自动丢弃
 
-**答案：B。** 同步写入按分区和批次形成新 part，后台再合并；应批量写入，合并完成前查询也要扫描更多 part。
+**答案：B。** 每批写入形成独立的 part，后台再合并；应批量写入，合并完成前查询也要扫描更多 part。
 
 ## 参考资料
 

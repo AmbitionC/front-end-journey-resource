@@ -1,20 +1,11 @@
 ### 腾讯 AI 后端实习面经：编排、重试与知识库更新
 
-腾讯AI应用开发后端实习记录，具体轮次、部门和面试年月未注明。以下按原帖两个阶段和其余可见问题记录，不把假设业务补成实际部门信息。
+腾讯AI应用开发后端实习记录，具体轮次、部门和面试年月未注明。以下选录多Agent编排、安全重试和RAG更新，不把假设业务补成实际部门信息。
 
 以下短答、详解和示例均为编辑教学补充，不代表候选人现场回答、实际项目实现或企业标准答案。
 
-## 原始提问
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）项目是否有正式用户使用，为什么没有上线？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-只按真实使用情况、未上线限制、验证范围和下一步计划作答；不把演示、测试或试用当成正式用户。
-
 <details data-knowledge-key="multi-agent">
-<summary>（2）多 Agent 怎么编排，具体流程？</summary>
+<summary>（1）多个 Agent 怎样编排，具体流程如何组织？</summary>
 </details>
 
 把编排拆成任务依赖、执行状态和结果合并三部分：主 Agent 动态分派需要独立探索的子任务，worker 在各自上下文内调用工具并返回证据，协调者核对口径后汇总。步骤固定时可用确定性任务图，能并行调用多个工具也不一定需要多个 Agent。
@@ -29,15 +20,8 @@
 
 知识导航：[多智能体协作与适用边界](../../../knowledge/llm/agent/multi-agent.md)。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（3）训练样本哪里来，有没有模型调优？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-说明实际数据来源、授权、去重、训练/验证划分、模型版本与改动，若仅 Prompt 或检索优化不称模型训练。原帖未披露样本或调优结果。
-
 <details data-knowledge-key="agent-idempotency">
-<summary>（4）Agent 失败或中断怎样处理、重试是否安全？</summary>
+<summary>（2）Agent 失败或中断后，怎样实现安全重试？</summary>
 </details>
 
 为同一业务动作保存稳定的操作 ID 和参数摘要，服务端用原子账本区分进行中、成功与失败；网络重试复用原 ID，参数改变则作为新意图处理。超时只说明结果未确认，先查询或对账；同库副作用可与账本一起提交，跨服务还要有下游幂等及恢复协议。
@@ -52,15 +36,8 @@
 
 知识导航：[幂等性、重复执行与副作用控制](../../../knowledge/llm/production/agent-idempotency.md)。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（5）假设跨境汇款业务，Agent 超时/失败如何处理及保障资金安全？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-模型只提出建议，实际交易由可信交易服务做身份/授权、金额币种校验、账本不变量、事务和幂等。超时结果未知，先按唯一请求号查询权威交易状态和对账，不能盲目重发；跨境合规与人工授权按真实产品合同。原题是设计情景，不代表实际业务。
-
 <details data-knowledge-key="rag-index-versioning">
-<summary>（6）RAG 知识库更新怎样不停服？</summary>
+<summary>（3）RAG 知识库怎样更新才能不停服？</summary>
 </details>
 
 让旧索引继续服务，在旁路构建新版本并追平增量，验证检索、权限和容量后切换逻辑路由。一次查询固定索引及模型版本，缓存也带版本；旧索引在回滚窗口内保留。切换指针可避免重建期间停服，但不能自动解决双写失败、旧请求或新增数据的回滚兼容。
@@ -74,18 +51,3 @@
 路由切换不会让在途查询和缓存自动同步。请求开始时固定版本，查询向量使用对应embedding模型，缓存键包含索引版本，引用携带来源版本。回滚只把路由切回仍完整的v1；切换之后的新数据也须有可重放事件并满足v1格式，或明确暂停回滚。保留旧版期间检查容量，最终确认无活跃查询、回滚窗口结束后再回收。
 
 知识导航：[索引版本、重建与回滚](../../../knowledge/llm/rag/rag-index-versioning.md)。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）设计模式追问。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-原文无指定模式或题面，不补命题；备面可结合真实代码说明创建、策略或适配的使用条件与代价。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（8）手撕：岛屿最大面积 DFS。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-网格每个陆地格只访问一次，DFS/BFS 遍历组成的连通区域并累加面积，维护最大值；默认四邻接须由题面确认。时间 O(mn)，最坏辅助栈/队列 O(mn)，大网格用显式栈避免递归栈溢出。
-

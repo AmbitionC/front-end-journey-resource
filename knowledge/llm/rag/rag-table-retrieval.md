@@ -80,16 +80,13 @@ Schema 元数据描述“有哪些表列、类型和关联”；检索系统的 
   "dataset": "sales_daily",
   "dimensions": ["region", "category"],
   "metrics": ["refund_count", "refund_rate"],
-  "filters": [
-    { "field": "region", "op": "eq", "value": "华东" },
-    { "field": "quarter", "op": "eq", "value": "2026-Q2" }
-  ],
+  "filters": [{ "field": "quarter", "op": "eq", "value": "2026-Q2" }],
   "orderBy": [{ "metric": "refund_count", "direction": "desc" }],
   "limit": 3
 }
 ```
 
-上面的季度为教学示例，假设实际业务日期和财务季度口径已确定。服务端校验字段、操作符、聚合、join、时间范围和 limit，从授权允许列表生成标识符并对值做参数绑定。禁止多语句、DDL/DML、注释逃逸、未批准函数和不受限子查询。数据库账户本身只授予最小只读权限。
+服务端校验字段、操作符、聚合、join、时间范围和 limit，再用参数绑定生成 SQL。禁止多语句、DDL/DML、注释逃逸、未批准函数和不受限子查询。数据库账户本身只授予最小只读权限。
 
 [PostgreSQL Table Expressions](https://www.postgresql.org/docs/17/queries-table-expressions.html)把 `FROM`、`WHERE`、`GROUP BY`、`HAVING` 描述为逐步生成虚拟表的管线；这提醒我们应在执行记录里保留每个过滤与聚合，而不是只存最终自然语言答案。
 
@@ -191,7 +188,7 @@ Text-to-SQL 场景下，下面哪种做法更安全？
 - C. 让模型用管理员账号执行
 - D. 把数据库报错原样返回给模型，让它自己修正 SQL 后重新执行
 
-**答案：B。** 服务端授权允许列表和结构校验限制字段、语句及操作范围，参数绑定防止把数据值解释成 SQL；两者不能相互替代。数据库原始报错可能泄露表结构，应转成结构化的错误类别。
+**答案：B。** 服务端校验和参数绑定能挡住越权字段、多语句和注入。数据库原始报错可能泄露表结构，应转成结构化的错误类别。
 
 ### 高频考点题 3：不会报错的错误
 

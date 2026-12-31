@@ -14,7 +14,7 @@
 
 <details data-knowledge-key="llm-sse-streaming"><summary>（4）模型逐步生成结果时，采用什么协议接收流式返回？</summary>
 </details>
-<p>应先核对实际 API；常见单向推送方案是 HTTP 上的 SSE，双向实时交互可另评估 WebSocket，不能把“逐字生成”当作协议名。例如 Java 服务按 UTF-8 增量解码 SSE，空行结束事件；一次网络读取可能只有字符的部分字节，也可能有多条事件。随后转成稳定业务事件给客户端，同时传播取消和总超时；原文没有确认实际选型。 <a href="../../../knowledge/llm/dev/llm-sse-streaming.md">知识详解</a> · <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">规范核对</a></p>
+<p>应先核对实际 API；常见单向推送方案是 HTTP 上的 SSE，双向实时交互可另评估 WebSocket，不能把“逐字生成”当作协议名。比如 Java 服务解析上游事件后转成稳定业务事件给客户端，同时传播取消和总超时；原文没有确认实际选型。 <a href="../../../knowledge/llm/dev/llm-sse-streaming.md">知识详解</a> · <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">规范核对</a></p>
 
 <details data-knowledge-key="llm-sse-streaming"><summary>（5）模型接口返回数据的 Content-Type 应怎样确认？</summary>
 </details>

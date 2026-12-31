@@ -1,5 +1,5 @@
 ![Docker 镜像只读，容器在其上增加独立可写层。同一容器停止或重启仍保留该层，删除容器才会失去该层的数据；Volume 将需要保留的数据放在容器层之外。Linux 容器共享所在运行环境的内核，用 namespace 隔离视图，用 cgroup 管理资源。多阶段构建只把所需产物和运行依赖复制到最终镜像。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/docker-image-container-runtime-layers-v3.dark.png)
-*图：镜像是只读层叠加，容器在上面加一层可写层；运行时靠 namespace 和 cgroup 隔离，这里的 Linux 容器共享运行它们的 Linux 内核（Docker Desktop 可运行在 Linux VM 中），持久数据放在 Volume。*
+*图：镜像是只读层叠加，容器在上面加一层可写层；运行时靠 namespace 和 cgroup 隔离，所有容器共享宿主机内核，持久数据放在 Volume。*
 
 ---
 
@@ -18,7 +18,7 @@ Docker 将应用文件和依赖打包成镜像，并用容器运行时创建隔�
 | 启动代价 | 不必为每个容器引导独立内核；实际时间含应用初始化 | 需要启动 guest OS；具体时间取决于配置和恢复方式 |
 | 分发内容 | 应用、依赖与所需用户态文件，可共享镜像层 | 包含 guest OS 磁盘内容；实际大小依镜像而定 |
 | 性能成本 | 文件系统、网络、资源限制等仍可能引入成本 | 虚拟化、设备与存储实现影响成本；无通用损耗百分比 |
-| 隔离强度 | 进程级，通常比独立内核边界少一层，具体强度受配置影响 | OS 级，独立内核边界，仍受虚拟机管理器与配置影响 |
+| 隔离强度 | 进程级，隔离性弱于 VM | OS 级，隔离性更强 |
 | 适用场景 | 微服务、CI/CD、Agent 服务部署 | 强隔离要求、不同内核版本需求 |
 
 容器的本质是：在同一个 Linux 内核上，通过 **namespace** 实现进程/网络/文件系统隔离，通过 **cgroups** 限制 CPU/内存资源，而非独立的操作系统。
@@ -35,7 +35,7 @@ Docker 将应用文件和依赖打包成镜像，并用容器运行时创建隔�
 | **Image（镜像）** | 只读模板，包含应用代码、运行时、依赖、配置，由 Dockerfile 构建而来 |
 | **Container（容器）** | 镜像的运行实例，相互隔离，可启动/停止/删除，可类比为"进程" |
 | **Registry（仓库）** | 存储和分发镜像的服务，如 Docker Hub、阿里云 ACR、GitHub Container Registry |
-| **Volume（卷）** | 容器外的持久化存储；命名卷通常在普通容器删除后保留，但显式删除卷、相关 prune 或宿主故障仍可丢失数据 |
+| **Volume（卷）** | 容器外的持久化存储，容器删除后数据不丢失 |
 | **Network（网络）** | 容器间通信的网络；同一用户自定义 bridge 网络可按容器名发现，默认 bridge 的解析行为不同 |
 
 ## Dockerfile 指令详解
@@ -143,7 +143,6 @@ docker build -t my-agent:1.0 .          # 构建镜像
 docker images                            # 列出本地镜像
 docker rmi my-agent:1.0                  # 删除镜像
 docker pull node:22-alpine               # 从 Registry 拉取
-docker tag my-agent:1.0 my-registry/my-agent:1.0
 docker push my-registry/my-agent:1.0    # 推送到 Registry
 docker image inspect my-agent:1.0       # 查看镜像详情（包含层信息）
 
@@ -162,10 +161,8 @@ docker exec -it my-agent sh             # 进入容器调试
 docker stop my-agent && docker rm my-agent
 
 # ---- 资源清理 ----
-docker system df                         # 先查看占用，不执行删除
-# 清理仅在确认待删容器、镜像与卷无保留需求/备份后独立批准。
-# docker system prune                    # 会删除未使用对象，交互确认
-# docker volume prune                    # 可能删除未使用卷，影响恢复数据
+docker system prune -f                   # 清理悬空镜像、停止的容器
+docker volume prune                      # 清理未使用的 Volume
 ```
 
 ## Agent 服务容器化实践
@@ -180,15 +177,15 @@ docker system df                         # 先查看占用，不执行删除
 docker run -d \
   -v /data/models:/app/models \
   -e MODEL_PATH=/app/models/embedding \
-  -e OPENAI_API_KEY \
-  -e TAVILY_API_KEY \
+  -e OPENAI_API_KEY=$OPENAI_API_KEY \
+  -e TAVILY_API_KEY=$TAVILY_API_KEY \
   -p 8080:8080 \
   my-langchain-agent:1.0
 ```
 
 **2. 敏感配置注入**
 
-API Key 等敏感信息绝不写入 Dockerfile 或提交到镜像。开发环境用 `--env-file .env`，生产环境通过 Kubernetes Secret 或专用秘密管理注入，优先受控文件/短期凭据；环境变量仍可能被有容器检查权限者读取：
+API Key 等敏感信息绝不写入 Dockerfile 或提交到镜像。开发环境用 `--env-file .env`，生产环境通过 Kubernetes Secret 或 CI/CD 平台的环境变量管理注入：
 
 ```bash
 # 开发环境
@@ -231,7 +228,7 @@ trivy image my-agent:1.0
 **常见误区**
 
 - **在容器内存储状态**：同一容器停止或重启会保留可写层，删除容器才会失去该层数据；`tmpfs` 又有不同生命周期。需要跨容器替换保留的数据使用 Volume、合适挂载或外部存储，并独立设计备份。[Docker 存储](https://docs.docker.com/engine/storage/)。
-- **镜像体积过大**：`RUN` 会生成文件系统变化，`apt install` 后不 `rm -rf /var/lib/apt/lists/*` 会留下包缓存。若把构建工具和完整依赖留在最终镜像，便可能携带运行不需要的编译器、devDependencies 等内容；多阶段是控制最终内容的一种手段。
+- **镜像体积过大**：每个 `RUN` 命令产生一层，`apt install` 后不 `rm -rf /var/lib/apt/lists/*` 会留下包缓存。若把构建工具和完整依赖留在最终镜像，便可能携带运行不需要的编译器、devDependencies 等内容；多阶段是控制最终内容的一种手段。
 - **使用 `latest` 标签**：`latest` 是可变标签，不能保证可重现性。具体版本标签也可能更新；需要锁定相同镜像内容时使用 digest，并有计划地更新安全补丁。
 - **把 `.env` 文件 COPY 进镜像**：`docker history` 可以查看每一层的变更，敏感文件一旦进入镜像便难以彻底清除。
 
@@ -243,7 +240,7 @@ trivy image my-agent:1.0
 - 非 root 用户运行容器进程
 - 按运行库兼容性、补丁和调试需求选择合适基础镜像
 - 锁定所需镜像内容并维护更新计划，不能仅靠版本标签实现不可变交付
-- API Key 等敏感信息通过受控运行时秘密注入，绝不写入镜像/命令行参数/日志
+- API Key 等敏感信息通过环境变量注入，绝不写入镜像
 
 **面试要点**
 
@@ -264,7 +261,7 @@ trivy image my-agent:1.0
 - C. 容器只能运行 Linux 程序，虚拟机只能运行 Windows
 - D. 两者没有区别
 
-**答案：B。** 典型 VM 有独立 guest 内核；Linux 容器共享运行环境的内核。具体开销和安全强度仍取决于实现与配置。
+**答案：B。** 虚拟机有独立的内核，隔离更强、开销也更大。
 
 ### 高频考点题 2：多阶段构建
 

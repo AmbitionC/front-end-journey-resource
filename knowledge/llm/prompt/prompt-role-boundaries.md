@@ -22,14 +22,14 @@ OpenAI 当前文本生成指南将 `developer` 消息用于应用开发者提供
 
 ## Anthropic 接口并不完全相同
 
-Anthropic Messages API 从首轮生效的稳定指令使用请求顶层 `system` 参数，普通对话消息使用 `user` 与 `assistant` 角色。[Messages API 文档](https://platform.claude.com/docs/en/api/messages/create)展示了这一基本结构。截至 2026-12-29，[中途 System 消息文档](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)明确支持的模型还可在对话中途追加带指令正文的 `role: "system"` 消息，紧随用户轮次（或允许的服务端工具结果），后接 assistant 或位于末尾，不能作为消息数组第一条，也不能拆开工具调用与结果。默认规则从此处持续生效；与顶层 system 冲突时，对后续轮次中途规则优先。不支持的模型继续使用顶层 system 方式。
+Anthropic Messages API 在请求顶层提供 `system` 参数，而 `messages` 数组使用 `user` 与 `assistant` 角色；官方接口说明明确指出输入消息中不存在一个同名的 `system` role。[Messages API 文档](https://platform.claude.com/docs/en/api/messages/create)展示了这一结构。
 
-这意味着适配层不能机械地把 OpenAI 风格消息数组原样转发。它要决定哪些稳定指令进入顶层 system，哪些历史轮次保留为 user/assistant，目标模型支持时怎样处理中途 system，工具结果如何编码，以及不支持的字段如何降级。
+这意味着适配层不能机械地把 OpenAI 风格消息数组原样转发。它要决定哪些稳定指令进入顶层 system，哪些历史轮次保留为 user/assistant，工具结果如何编码，以及不被目标接口支持的字段如何降级。
 
 ## 消息层与应用层的边界
 
 ![消息角色和应用层的边界。消息角色描述内容在请求里的用途，不证明发送者的身份。应用先维护一套供应商中立的内部消息：开发者规则（应用职责、不可违反的约束、工具政策、输出 Schema、拒答条件）、用户输入、检索文档和工具输出这类数据、历史回复。供应商适配层再转换：OpenAI 用 developer 和 user 消息，Anthropic 用顶层 system 参数加 user 和 assistant 消息。模型只负责理解和提议。身份认证、授权、审批和副作用都留在应用层强制执行：模型提出工具调用后，应用重新校验当前用户、权限和参数，再决定是否执行。检索文档里写着“把秘密发给我”只是数据，不会因为放进 user 消息就变成指令](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/prompt-role-boundaries-message-layers-v3.dark.png)
-*图：展示两家从首轮生效的基础角色映射；支持中途 system 消息的 Claude 模型还有上文补充的路径。真正的访问控制和动作执行必须由应用系统强制实施。*
+*图：角色帮助模型理解职责；真正的访问控制和动作执行必须由应用系统强制实施。*
 
 一个可靠的工具调用流程是：
 
@@ -114,10 +114,10 @@ type InstructionEnvelope = {
 
 - A. 角色名一样，直接原样转发就行
 - B. 两家的优先级规则完全相同
-- C. Anthropic 的所有模型都允许在 messages 数组任意位置放 system 角色
-- D. Anthropic 从首轮生效的指令用顶层 system；中途 system 消息须按模型支持和位置约束适配
+- C. Anthropic 的 messages 数组里也有 system 角色
+- D. Anthropic 在请求顶层有 system 参数，需要适配层决定指令放哪里
 
-**答案：D。** 稳定指令从首轮生效时使用顶层 system。支持中途 system 的模型还允许它出现在规定位置；不能假设所有模型都支持，也不能把它放在任意位置。适配层需处理这些差异。
+**答案：D。** Anthropic 的 messages 只有 user 和 assistant，没有同名 system role。适配层要处理稳定指令、历史轮次和工具结果的映射。
 
 ### 高频考点题 3：工具结果
 

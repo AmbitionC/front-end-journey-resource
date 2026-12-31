@@ -1,7 +1,5 @@
 公司为松鼠 AI，轮次为一面；原帖未明确正式岗位、部门、面试年月与结果。题目涉及 Java、项目工程和大模型应用，不据此补写岗位名。以下短答是编辑整理的备考思路，不是作者的现场回答；个人经历、项目具体实现和公司反问答案按证据保留待补。
 
-## 项目问答
-
 <details data-binding-status="pending_semantic_verification"><summary>（1）自我介绍 + 实习经历 +项目</summary><p>关联知识点待核实。</p></details>
 <p>可按背景、目标、本人职责、技术取舍和可核验证据介绍。区分自己实现与团队工作，不补填未经证实的成果数字。原文未给作者答案。</p>
 
@@ -19,8 +17,6 @@
 
 <details data-binding-status="pending_semantic_verification"><summary>（6）你的多级权限是如何做到的？</summary><p>关联知识点待核实。</p></details>
 <p>先澄清指角色继承、组织层级，还是菜单、接口和数据范围。通用设计分开认证与授权，由服务端按主体、资源、动作及范围执行；隐藏按钮不能代替授权。角色继承要说明方向与冲突，数据范围要说明查询过滤与租户边界。具体模型、表结构和撤权机制须由真实项目补充。</p>
-
-## Java 基础与系统设计
 
 <details data-knowledge-key="algorithm-hash"><summary>（7）请介绍 HashMap 和 ConcurrentHashMap，并比较二者的实现与并发访问边界。</summary></details>
 <p>二者都提供键值映射。以 OpenJDK 25 GA 为例，HashMap 采用桶数组，冲突桶可为链表或树，但共享结构性修改需要外部同步；ConcurrentHashMap 增加并发协议，空桶插入可用 CAS，已有普通桶更新使用桶级同步，并支持协助扩容，不能概括为全部无锁或沿用 JDK 7 的 Segment。HashMap 允许 null key/value，ConcurrentHashMap 不允许。并发容器的多次调用不自动组成原子业务动作，先检查再写可按意图选择 putIfAbsent/compute，多 key 不变量及 value 内部可变状态另定协议。</p>
@@ -46,8 +42,6 @@
 <details data-knowledge-key="async-job-queue"><summary>（14）让你设计一个功能 用户上传一份pdf 解析大概十几秒 然后走一个大模型api 执行一个方法，如何去设计这个系统？</summary></details>
 <p>一种通用方案是文件校验并保存受控引用，持久创建 Job 后返回 202、jobId 和状态地址。Worker 分阶段解析 PDF、调用模型、校验结果并执行允许方法，保存产物版本、错误与状态，客户端断线仍能查终态。模型提出动作后仍需 Schema、白名单及资源授权；副作用用稳定操作 ID、下游幂等与结果查询，超时未知先对账。十几秒只描述解析，不保证全链路时延。</p>
 
-## AI 工具和拓展
-
 <details data-binding-status="pending_semantic_verification"><summary>（15）工作用的什么ai？</summary><p>关联知识点待核实。</p></details>
 <p>如实说明用过的工具、任务、人工审查与验证方式，并给真实例子；没有经验就说明。原文没有工具、模型版本、效果或提效比例，不为作者补填。</p>
 
@@ -56,8 +50,6 @@
 
 <details data-knowledge-key="prompt-basics"><summary>（17）前端了解吗？给你一个前后端一起做的功能大概需要多长时间？你提示词会怎么写？</summary></details>
 <p>先如实说明前端经验；估时前确认页面状态、接口、数据模型、权限、异常和验收，再拆前端、后端、联调、测试和发布依赖，给带假设的工作量区间与交期。提示应含目标、技术栈、现有代码/接口、输入边界、约束与验收，先列缺口和方案再实现验证。原文无具体功能或本人估时，不能代填固定天数。</p>
-
-## 候选人反问（非面试官题目）
 
 <details data-binding-status="pending_semantic_verification"><summary>（18）公司业务？</summary><p>关联知识点待核实。</p></details>
 <p>原文未记录业务答复，不能补写该团队业务。可询问团队产品、用户和岗位职责，以现场回答为准。</p>

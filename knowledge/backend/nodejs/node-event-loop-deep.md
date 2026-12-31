@@ -1,5 +1,5 @@
-![Node.js 事件循环各阶段的相对顺序与回调边界的微任务检查点；常见 CommonJS 顶层和 I/O 回调中 nextTick 先于 Promise，ESM 顶层 Promise 可先执行；动画展示 I/O 回调内注册任务的 E、F、D、C 实际顺序。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-event-loop-phases-anim-v2.dark.png)
-*图：左侧为阶段的循环相对顺序，而非 uv_run 的固定起点；右侧说明回调返回后的微任务检查点、线程池与网络 I/O。逐步播放可看 I/O 回调中 E→F→D→C 的输出。*
+![Node.js 事件循环每一轮按顺序经过六个阶段：timers 执行到期的 setTimeout 和 setInterval 回调；pending callbacks 执行上一轮推迟的 I/O 错误回调；idle 和 prepare 只供 libuv 内部使用；poll 获取新 I/O 事件并执行回调，队列空了就等待；check 执行 setImmediate 回调；close callbacks 执行 socket close 等关闭回调；还有待处理任务就进入下一轮。阶段之间的圆点表示清空微任务：每个阶段结束后，以及 timers 里每个回调执行完，都先清空 process.nextTick 队列，再清空 Promise 队列。递归调用 nextTick 会让清空永不结束，I/O 和定时器永远轮不到，需要递归时改用 setImmediate 让出。libuv 线程池处理文件系统、dns.lookup、部分 crypto 和原生插件，做完把回调交回 poll 阶段；网络 I/O 不占线程池，用非阻塞 socket 加 epoll、kqueue 或 IOCP，由内核通知，同样在 poll 阶段回调。在主模块顶层，setTimeout 0 和 setImmediate 的先后不确定；在 I/O 回调里，setImmediate 一定先执行](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/node-event-loop-phases-anim.dark.png)
+*图：左边按顺序读一轮循环的六个阶段，圆点是清空微任务的时机；右边是 nextTick 饥饿、线程池和网络 I/O 怎样把回调交回 poll 阶段。*
 
 ---
 
@@ -7,13 +7,13 @@ Node.js 之所以能以单线程处理数以万计的并发连接，根本在于
 
 ## 为什么 Node.js 选择单线程非阻塞 I/O
 
-传统的线程/连接模型需要为并发任务管理线程栈、调度和切换开销；具体线程模型与内存不是固定值。Node.js 默认由一个线程执行 JavaScript，并结合 libuv 与操作系统提供异步 I/O；文件、网络和其他依赖的执行路径各有不同，完成通知再进入事件循环。同步 I/O 和 CPU 计算仍可能阻塞主线程。
+传统多线程服务器（如 Apache）为每个请求创建一个线程，线程上下文切换成本随并发量线性增长，且每个线程都要独占栈内存（通常 8 MB），高并发时内存消耗极大。Node.js 采用"单线程事件循环 + libuv 异步 I/O"模型：JavaScript 代码运行在单一主线程，所有 I/O（文件、网络、数据库）操作委托给操作系统内核或 libuv 线程池异步执行，完成后通过回调通知主线程。
 
 这个模型的核心优势在于：I/O 等待期间主线程可以继续处理其他事件，而不是白白阻塞。对于 AI Agent 服务来说，并发调用多个 LLM API（如 OpenAI、Claude）时，每个 HTTP 请求在等待模型响应的几秒内，事件循环可以同时派发其他请求、处理 webhook、写日志——这直接决定了服务的并发吞吐上限。
 
 ## 事件循环的六个阶段
 
-libuv 驱动的事件循环可用以下六个阶段理解循环中的相对顺序，不要把图起点当作现代 uv_run 每次迭代的严格起点。自 libuv 1.45（Node.js 20）开始，定时器在 poll 之后处理，不再沿用每轮 poll 前后都处理的旧实现。
+libuv 驱动的事件循环每次迭代（tick）按严格顺序经历以下六个阶段：
 
 ```mermaid
 graph TD
@@ -34,7 +34,7 @@ graph TD
 ### 阶段详解
 
 **1. timers（定时器）**
-处理已达到延迟阈值的 `setTimeout` 和 `setInterval` 回调。"到期"是指回调的延迟时间已过，但 Node.js 不保证精确时刻——如果 poll 阶段耗时过长，timers 回调会相应推迟。
+执行所有到期的 `setTimeout` 和 `setInterval` 回调。"到期"是指回调的延迟时间已过，但 Node.js 不保证精确时刻——如果 poll 阶段耗时过长，timers 回调会相应推迟。
 
 **2. pending callbacks（挂起回调）**
 执行上一轮事件循环中被推迟的 I/O 回调，通常是某些 TCP 错误（如 `ECONNREFUSED`）的回调。
@@ -47,26 +47,26 @@ graph TD
 - 计算阻塞等待 I/O 的时长
 - 处理 poll 队列中的 I/O 回调（文件读写、网络响应等）
 
-poll 队列清空时，若有 `setImmediate` 就转向 check；否则依据定时器阈值、活跃句柄等计算是否及多久等待新 I/O，且不会无限轮询。有些待办任务不存在时事件循环还可能退出。
+当 poll 队列清空且没有 `setImmediate` 任务时，事件循环会在此阶段短暂等待新的 I/O 事件；一旦有 timers 即将到期，便结束等待回到 timers 阶段。
 
 **5. check（检查）**
-执行 `setImmediate` 回调；当两者在同一 I/O 回调中注册时，`setImmediate` 先于 `setTimeout(fn, 0)` 执行。
+执行所有 `setImmediate` 回调。`setImmediate` 专为"I/O 回调之后、timers 之前"这个时机设计。
 
 **6. close callbacks（关闭回调）**
 执行 `socket.on('close', ...)` 等资源关闭事件的回调。
 
 ## 微任务队列 (Microtask Queue)
 
-微任务队列不属于上述六个阶段。在常见 JavaScript 回调执行完、栈退出时，Node 会处理 nextTick 和 Promise 微任务，不只在阶段边界。例如同一 poll 阶段中两个先后执行的 I/O 回调之间也可能执行微任务。
+微任务队列不属于上述六个阶段，而是在**每个阶段结束后**（以及 timers 阶段每个回调执行后）立即清空，优先级高于下一阶段的宏任务。
 
-Node.js 有独立的 nextTick 队列与 V8 微任务队列。通常的 CJS 顶层或 I/O 回调边界，前者先清，后者再清；但 ESM 顶层本身已在微任务中执行，此时已排入该队列的 Promise 微任务可以先于 nextTick：
+Node.js 有两类微任务，按优先级排序：
 
 1. `process.nextTick` 队列（更高优先级）
 2. Promise 微任务队列（`Promise.resolve().then(...)`）
 
 ```typescript
-// 保存为 .cjs 执行（CommonJS 顶层）
-const { setImmediate: setImmediateNode } = require('node:timers');
+// 执行顺序演示
+import { setImmediate as setImmediateNode } from 'timers';
 
 console.log('1: 同步代码');
 
@@ -85,8 +85,8 @@ console.log('6: 同步代码结束');
 // 6: 同步代码结束
 // 5: process.nextTick     ← 微任务，nextTick 队列先清空
 // 4: Promise.then         ← 微任务，Promise 队列后清空
-// 2 与 3 谁先没有固定保证。改为 ESM 顶层时，4 与 5 也可能反转，
-// 因为 ESM 的执行已位于微任务队列中。
+// 2: setTimeout           ← 宏任务（timers 阶段）
+// 3: setImmediate         ← 宏任务（check 阶段）
 ```
 
 ## setImmediate vs setTimeout 的顺序不确定性
@@ -118,7 +118,7 @@ fs.readFile('/etc/hostname', () => {
 
 - 文件系统操作（`fs.readFile` 等）
 - DNS 解析（`dns.lookup`）
-- 部分异步加密操作（如 `crypto.pbkdf2`、`scrypt`）；同步哈希不会因使用 crypto 就自动去线程池
+- 部分加密操作（`crypto` 模块的同步哈希等）
 - 用户自定义的本地插件（Native Addons）
 
 网络 I/O（TCP/UDP）直接使用操作系统的非阻塞 socket + `epoll`/`kqueue`/`IOCP`，不占用线程池。
@@ -138,7 +138,7 @@ sequenceDiagram
 
 ## nextTick 洪泛导致的饥饿 (Starvation)
 
-在通常的 JavaScript 回调边界处理 `process.nextTick` 队列，如果在 nextTick 回调内递归调用 `process.nextTick`，会造成**事件循环饥饿**——后续所有 I/O、定时器永远得不到执行：
+`process.nextTick` 在每个阶段结束后无条件清空，如果在 nextTick 回调内递归调用 `process.nextTick`，会造成**事件循环饥饿**——后续所有 I/O、定时器永远得不到执行：
 
 ```typescript
 // 危险：无限 nextTick 递归，I/O 永远无法响应
@@ -199,8 +199,8 @@ Agent 服务的吞吐量瓶颈往往不在 LLM 调用速度，而在于：
 
 | API | 队列类型 | 执行时机 | 优先级 | 适用场景 |
 |---|---|---|---|---|
-| `process.nextTick(fn)` | 独立 nextTick 队列 | 当前操作栈退出后的检查点 | 常见 CJS / I/O 回调中先于 Promise | 确保回调在当前操作完成后、I/O 之前执行；错误传播 |
-| `Promise.resolve().then(fn)` | V8 微任务队列 | 微任务检查点（ESM 顶层已有微任务在执行） | 受当前执行上下文影响 | 链式异步操作；async/await 底层机制 |
+| `process.nextTick(fn)` | nextTick 队列（微任务） | 当前阶段结束后立即 | 最高 | 确保回调在当前操作完成后、I/O 之前执行；错误传播 |
+| `Promise.resolve().then(fn)` | Promise 微任务队列 | nextTick 队列清空后立即 | 次高 | 链式异步操作；async/await 底层机制 |
 | `setTimeout(fn, 0)` | timers 队列（宏任务） | 下一次 timers 阶段（不精确） | 中 | 延迟执行；与浏览器兼容的异步代码 |
 | `setImmediate(fn)` | check 队列（宏任务） | 当前 poll 阶段之后 | 中 | I/O 回调后立即执行；避免 setTimeout 不确定性 |
 
@@ -210,7 +210,7 @@ Agent 服务的吞吐量瓶颈往往不在 LLM 调用速度，而在于：
 实际上 Node.js 会将最小延迟截断为约 1ms，且必须等待 timers 阶段到来才执行，期间 poll 阶段可能阻塞数毫秒。
 
 **误解 2：Promise 比 process.nextTick 更快**
-不能脱离当前调用上下文比较：在 CJS 顶层和通常 I/O 回调边界 nextTick 先于 Promise；ESM 顶层已经运行在微任务队列中，Promise 可先执行。不能把这两类任务简单理解为每个阶段结束时全局固定的优先级。（参见 [Node.js event loop, timers, and process.nextTick](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick)）
+恰好相反——`process.nextTick` 的优先级高于 Promise 微任务。在 Node.js v11 之前两者行为还有阶段性差异，v11+ 之后才统一到"每个宏任务后清空所有微任务"。（参见 [Node.js event loop, timers, and process.nextTick](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick)）
 
 **误解 3：Node.js 完全是单线程的**
 主线程（JavaScript 执行）是单线程，但 libuv 线程池、操作系统异步 I/O、以及 `worker_threads` 允许真正的多线程。
@@ -222,15 +222,15 @@ Agent 服务的吞吐量瓶颈往往不在 LLM 调用速度，而在于：
 
 - **不要在热路径上滥用 `process.nextTick`**：频繁使用会推迟 I/O 响应，用 `queueMicrotask` 或 `Promise` 替代无特殊需求的场景。
 - **CPU 密集操作移出主线程**：超过 ~10ms 的同步计算应放入 Worker Threads，否则影响所有并发请求的响应时间。
-- **扩大 libuv 线程池**：如果 Agent 服务大量使用 `fs` 或 `crypto`，在确实测出线程池排队时，从默认容量逐步调优 `UV_THREADPOOL_SIZE`，同时看 CPU、内存、下游和尾延迟；不能保证 16 或更大一定改善。
+- **扩大 libuv 线程池**：如果 Agent 服务大量使用 `fs` 或 `crypto`，设置 `UV_THREADPOOL_SIZE=16`（或更大）避免线程池成为瓶颈。
 - **监控事件循环延迟**：使用 `perf_hooks` 的 `monitorEventLoopDelay` 或 APM 工具（如 Clinic.js）检测 lag，及时发现阻塞操作。
 - **I/O 回调内优先选 `setImmediate`**：顺序可预测，避免 `setTimeout(fn, 0)` 的不确定性。
 
 ## 面试重点
 
 1. **描述事件循环六个阶段及各自的职责**，重点说清 poll 阶段的等待逻辑。
-2. **微任务 vs 宏任务**：解释回调边界、CJS 与 ESM 顶层顺序差异，以及 nextTick 洪泛的危险。
-3. **`setImmediate` vs `setTimeout(fn, 0)` 在 I/O 回调内为何顺序确定？** 答：I/O 回调在 poll 阶段执行，poll 之后紧接 check 阶段（setImmediate），再到定时器处理；关键是该 I/O 回调中新注册的 immediate 先执行，而不是给所有环境固定编号的轮次。
+2. **微任务 vs 宏任务**：nextTick > Promise > setImmediate ≈ setTimeout 的优先级关系，以及 nextTick 洪泛的危险。
+3. **`setImmediate` vs `setTimeout(fn, 0)` 在 I/O 回调内为何顺序确定？** 答：I/O 回调在 poll 阶段执行，poll 之后紧接 check 阶段（setImmediate），timers 要等下一轮。
 4. **libuv 线程池处理哪些操作？** 文件 I/O、DNS lookup、部分 crypto；网络 I/O 不走线程池。
 5. **如何诊断事件循环阻塞？** 使用 `perf_hooks.monitorEventLoopDelay`、`--prof` 火焰图、或 Clinic.js Doctor。
 
@@ -256,7 +256,7 @@ Node.js 单线程非阻塞 I/O 模型的核心优势是？
 - C. 不需要操作系统支持
 - D. 每个请求都会分配一个独立的线程
 
-**答案：A。** 阻塞式每连接或每任务线程模型在高并发下可能增加调度与内存开销；Node.js 默认 JavaScript 主线程能在 I/O 等待期间处理其他事件。
+**答案：A。** 传统多线程服务器为每个请求开一个线程，连接多了切换和内存开销大。
 
 ### 高频考点题 3：idle / prepare
 
@@ -272,5 +272,4 @@ Node.js 单线程非阻塞 I/O 模型的核心优势是？
 ## 参考资料
 
 - [Node.js event loop, timers, and process.nextTick](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick)
-- [Node.js process.nextTick API 与 queueMicrotask](https://nodejs.org/api/process.html#processnexttickcallback-args)
 - [libuv design overview](https://docs.libuv.org/en/v1.x/design.html)

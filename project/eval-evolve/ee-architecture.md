@@ -26,13 +26,13 @@
 | 失败分析 | 读结果库里的失败轨迹，把失败归因到具体环节 |
 | 优化器 | 针对归因结果提出修改，分四级，改动范围由小到大 |
 | 候选版本池 | 保存尚未合入的候选版本，允许多个各有所长的版本并存 |
-| 准入检查 | 候选版本验证分提高、超噪声阈值，稳定回归题无退步且用量不过限，才本地合入 |
-| 版本库 | 保存所有已合入的版本，可以选择已留存版本回放或回退，完整复现仍需固定模型、任务数据与环境 |
+| 准入检查 | 候选版本在验证集上更好并且在回归集上不退步，才合入 |
+| 版本库 | 保存所有已合入的版本，任何版本都能回放和回退 |
 
 ## 三条设计约束
 
 1. **进化链路不能绕过评测链路。** 优化器产出的任何东西都只是候选，决定它去留的唯一依据是准入检查用评测链路跑出来的结果。
-2. **优化器只能看训练集。** 当前优化器取训练集正文和轨迹，验证/回归的正文和轨迹不主动传给模型。然而 `Store.rejected_notes` 返回拒绝理由，回归失败理由可能包含任务 ID，验证失败理由可能有汇总分数；这些反馈也会泄露信息，不能称完全隔离。
+2. **优化器只能看训练集。** 失败分析和优化器读取的轨迹只来自训练集。验证集和回归集的轨迹对它们不可见，否则验收就失去了意义。
 3. **一个版本是不可变的。** 版本一旦生成就不再修改，改动只能生成新版本。这样任何一次评测结果都能对应到确切的内容，也才谈得上回退。
 
 ## 版本由什么组成
@@ -40,13 +40,13 @@
 ```python
 @dataclass(frozen=True)
 class AgentVersion:
-    system_prompt: str
-    playbook: tuple[PlaybookItem, ...] = ()
-    config: tuple[tuple[str, Any], ...] = ()
-    code: str = ""               # 第四级：Harness 钩子源码
-    parent: str | None = None
-    note: str = ""
-    # id 属性由四类内容计算 SHA-256 的前 10 个十六进制字符
+    id: str                      # 内容的哈希值
+    parent: str | None           # 从哪个版本改来
+    system_prompt: str           # 第一级进化改这里
+    playbook: list[PlaybookItem] # 第二级进化改这里
+    config: dict                 # 第三级：预算、阈值、工具集、工具说明
+    code_ref: str                # 第四级：Harness 代码的提交号
+    note: str = ""               # 这次修改想解决什么
 ```
 
 四个字段正好对应四级进化的作用对象。级别越高，能改的字段越多：
@@ -59,7 +59,7 @@ class AgentVersion:
 
 *上面一行只用训练集；框里的验证对每个候选各跑一遍，用的是验证集和回归集。*
 
-被拒绝候选留档，拒绝理由进入下一轮优化器输入；这有助于避免重复修改，但当前理由带有部分验收信息，是需明确的适应性反馈。图中退步任务反馈不是持出集完全隔离的证明。
+被拒绝的候选不会被丢弃，拒绝理由会进入下一轮优化器的输入，避免重复提出同样的修改。
 
 ## 被测对象的接入约定
 
@@ -67,7 +67,7 @@ class AgentVersion:
 
 ```python
 class AgentUnderTest(Protocol):
-    async def run(self, task_prompt: str, workdir: Path, version: AgentVersion, allow: list[str]) -> RunOutput: ...
+    async def run(self, task_prompt: str, workdir: Path, version: AgentVersion) -> RunOutput: ...
 
 @dataclass
 class RunOutput:
@@ -99,8 +99,6 @@ CREATE TABLE run (
 `grader` 一列要带评分器的版本。评分器本身会被修改（审计一章会改它），改过之后旧分数和新分数不能直接比较。
 
 ## 代码目录
-
-下图是职责分组的示意目录；当前仓库中 tasks.py、runner.py、graders.py、audit.py、store.py、report.py 是同级模块，evolve/ 是子包。
 
 ```text
 evo/

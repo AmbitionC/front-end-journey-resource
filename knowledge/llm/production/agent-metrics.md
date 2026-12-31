@@ -14,7 +14,7 @@ Agent 指标不是把“成功率、延迟、token”放进同一张大盘就结
 name: task_success_rate
 question: 有资格进入统计的任务中，有多少满足成功判定？
 numerator: passed_task_count
-denominator: eligible_terminal_task_count
+denominator: eligible_completed_task_count
 window: rolling_24h
 dimensions: [agent_version, task_type, channel, risk_tier]
 exclusions: [load_test, user_cancel_before_execution]
@@ -22,7 +22,7 @@ owner: agent-quality
 decision: block_release_if_below_threshold
 ```
 
-分子、分母、时间窗、维度、排除规则和责任人缺一不可。这里的终态任务包括成功、失败与已达超时终态的合格任务；不能只统计成功完成的任务。仍未到观察窗口的进行中任务单列，超时与用户取消是否排除须事先定义。“成功率 92%”若没有资格条件，就可能把取消、超时、人工接管或无标准答案的请求混在一起。指标定义要版本化；定义改变时，应避免把新旧序列无提示地拼成一条趋势线。
+分子、分母、时间窗、维度、排除规则和责任人缺一不可。“成功率 92%”若没有资格条件，就可能把取消、超时、人工接管或无标准答案的请求混在一起。指标定义要版本化；定义改变时，应避免把新旧序列无提示地拼成一条趋势线。
 
 [OpenTelemetry 语义约定](https://opentelemetry.io/docs/specs/semconv/)强调统一的名称、属性、单位和含义。对 Agent 来说，这意味着延迟统一使用秒或毫秒、成本明确币种和计价口径、token 区分输入/输出/缓存，状态字段避免同一个值在不同工具里代表不同结果。
 

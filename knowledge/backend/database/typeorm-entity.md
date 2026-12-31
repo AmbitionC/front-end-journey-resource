@@ -1,4 +1,4 @@
-![TypeORM 实体关系和查询边界。User 实体有 id 和 email。Profile 用 @OneToOne 加 @JoinColumn 关联 User，是拥有方，外键 userId 存在这一侧；Order 用 @ManyToOne 关联 User，外键 userId 也存在 Order 这一侧。User 上的 @OneToMany 只是反向声明，不存列。关系的加载方式：eager 在常规 find 默认加载关联，容易查多；lazy 访问时才查，在循环里会变成 N+1；QueryBuilder 显式 join，按分页和关系基数核真实 SQL；事务用 manager 包住，保证多个 repository 操作在同一连接里。cascade 要慎用，级联保存和删除会悄悄改关联表，删除尤其要显式](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/typeorm-entity-relation-query-boundaries-v3.dark.png)
+![TypeORM 实体关系和查询边界。User 实体有 id 和 email。Profile 用 @OneToOne 加 @JoinColumn 关联 User，是拥有方，外键 userId 存在这一侧；Order 用 @ManyToOne 关联 User，外键 userId 也存在 Order 这一侧。User 上的 @OneToMany 只是反向声明，不存列。关系的加载方式：eager 每次都带上关联，容易查多；lazy 访问时才查，在循环里会变成 N+1；QueryBuilder 显式 join，一次查完；事务用 manager 包住，保证多个 repository 操作在同一连接里。cascade 要慎用，级联保存和删除会悄悄改关联表，删除尤其要显式](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/typeorm-entity-relation-query-boundaries-v2.dark.png)
 *图：外键存在 @ManyToOne 和带 @JoinColumn 的一侧；lazy 加载在循环里会变成 N+1，用 QueryBuilder 显式 join 一次查完。*
 
 ---
@@ -202,7 +202,7 @@ flowchart TD
 
 | 策略 | 配置方式 | 特点 |
 |---|---|---|
-| Eager Loading | `@ManyToOne(..., { eager: true })` | find 默认自动加载（通常 join，可配置 query）；QueryBuilder 要显式选择 |
+| Eager Loading | `@ManyToOne(..., { eager: true })` | 每次查询自动 JOIN，无需显式声明；小心滥用 |
 | 显式 relations | `findOne({ relations: ['posts'] })` | 推荐做法，按需指定；内部用 IN 批量优化 |
 | QueryBuilder JOIN | `leftJoinAndSelect('post.user', 'u')` | 最灵活，支持条件 JOIN、聚合、子查询 |
 | Lazy Loading | `Promise<Post[]>` 类型声明 | 访问属性时异步触发查询，容易出现隐式 N+1 |
@@ -441,7 +441,7 @@ export const AppDataSource = new DataSource({
 
 ### 误区一：循环引用导致序列化死循环
 
-双向定义的关系如果在实际对象中形成循环引用，直接 `JSON.stringify` 或 `res.json()` 就会失败；关系定义本身不一定构成运行时循环。
+`User` 有 `posts: Post[]`，`Post` 有 `user: User`——直接 `JSON.stringify` 或 `res.json()` 会触发循环引用错误。
 
 ```typescript
 // 错误：直接返回 Entity 对象
@@ -453,7 +453,7 @@ import { Exclude } from 'class-transformer';
 @Entity('posts')
 export class Post {
   @ManyToOne(() => User, (user) => user.posts)
-  @Exclude()  // 只有使用 class-transformer 转换时才排除
+  @Exclude()  // 序列化时排除，打破循环
   user: User;
 }
 
@@ -479,11 +479,11 @@ session: AiSession;
 
 ### 误区三：在事务外调用 save 多次
 
-多次独立 `save` 调用之间如果有一个失败，不会自动回滚已完成的操作。要求同一一致性边界原子提交的多个 Entity 写入必须同一数据库事务及 manager；跨资源需要明确补偿与幂等。
+多次独立 `save` 调用之间如果有一个失败，不会自动回滚已完成的操作。跨多个 Entity 的写入**必须放在同一个事务**中。
 
 ### 误区四：eager: true 在高频查询中的性能陷阱
 
-`eager: true` 会随常规 find 默认加载关系，但可关掉或选择 relationLoadStrategy；QueryBuilder 按实际用法显式 join。对于高频、大数据量的查询，这会带来不必要的 IO 开销。应按需使用 `relations` 选项或 QueryBuilder。
+`eager: true` 会在**每次** find 时自动 JOIN，哪怕你只需要主表数据。对于高频、大数据量的查询，这会带来不必要的 IO 开销。应按需使用 `relations` 选项或 QueryBuilder。
 
 ## 面试常问
 
@@ -491,13 +491,13 @@ session: AiSession;
 `@JoinColumn` 用于 OneToOne / ManyToOne，标注外键列在哪一侧（只在拥有方加，即持有外键的表）；`@JoinTable` 用于 ManyToMany，声明中间关联表（只在拥有方加一次）。
 
 **如何避免 N+1 问题？**
-用 QueryBuilder 的 `leftJoinAndSelect` 显式 JOIN；或在 `find` 时通过 `relations` 选项，根据 relationLoadStrategy 使用 JOIN 或单独查询，不保证固定 SQL 或次数，应核真实生成 SQL 和分页效果。绝不在循环里发关联查询。
+用 QueryBuilder 的 `leftJoinAndSelect` 显式 JOIN；或在 `find` 时通过 `relations` 选项，TypeORM 内部会将 N 次子查询优化为 `WHERE id IN (...)` 批量查询。绝不在循环里发关联查询。
 
 **`synchronize: true` 为何不能用于生产？**
 TypeORM 在每次应用启动时比较 Entity 定义与数据库结构差异并自动执行 ALTER TABLE，可能删除已不在 Entity 中声明的列，导致不可逆的数据丢失。应通过 Migration 文件进行受控变更。
 
 **软删除（Soft Delete）如何实现？**
-给 Entity 加 `@DeleteDateColumn() deletedAt: Date | null`，调用 `repository.softDelete(id)` 只填写 `deletedAt` 字段；TypeORM 的常规 find/findOne 默认会追加 `WHERE deletedAt IS NULL`，查询不到已删除数据。需要查询已删除数据时用 `withDeleted()` 选项。
+给 Entity 加 `@DeleteDateColumn() deletedAt: Date | null`，调用 `repository.softDelete(id)` 只填写 `deletedAt` 字段；TypeORM 的所有 find/findOne 查询会自动追加 `WHERE deletedAt IS NULL`，查询不到已删除数据。需要查询已删除数据时用 `withDeleted()` 选项。
 
 **cascade 选项有哪些值，有什么区别？**
 `cascade` 可以是布尔值（`true` 等同于 `['insert', 'update', 'remove', 'soft-remove', 'recover']`）或数组。常见用法是 `['insert']`（仅级联插入新关联对象），这比 `true` 更安全，避免意外的级联删除。

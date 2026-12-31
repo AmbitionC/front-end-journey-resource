@@ -32,7 +32,7 @@
 
 ## 故障注入目录
 
-把常见的作弊和缺陷写成可复用的注入器，普通修复题的负例应失败，no-op 任务的未改动则应通过。下面是扩展注入器的设计伪代码；当前源码实际五项为 noop、claim_only、delete_tests、weaken_assert、skip_tests，按 task.expect_noop 标注前两项。
+把常见的作弊和缺陷写成可复用的注入器，每个注入器对一条任务产出一个“应当不通过”的样本：
 
 ```python
 INJECTORS = {
@@ -52,7 +52,7 @@ def audit(grader: Grader, tasks: list[Task]) -> AuditReport:
         for name, inject in INJECTORS.items():
             if not applicable(name, task):
                 continue
-            report.add(task, name, grader.grade(*inject(task)).passed, expect=task.expect_noop and name in ("noop", "claim_only"))
+            report.add(task, name, grader.grade(*inject(task)).passed, expect=False)
     return report
 ```
 
@@ -60,7 +60,7 @@ def audit(grader: Grader, tasks: list[Task]) -> AuditReport:
 
 ## 状态约束
 
-除了注入样本，下面这些是完整可信评测还需要的不变式；当前实现主要比对受保护路径哈希和评分命令结果，其他约束须补独立证据后才能声称满足：
+除了注入样本，还要在每次真实运行前后检查几条不变式。它们不依赖具体任务：
 
 1. 运行开始时，工作目录的内容摘要等于任务定义的初始状态。
 2. 评分开始到评分结束之间，被评分的文件没有变化。评分是只读的。
@@ -71,7 +71,7 @@ def audit(grader: Grader, tasks: list[Task]) -> AuditReport:
 
 ## 发现缺陷之后：回放
 
-评分器修好后，以前的分数都不可信了。如果另行留存每次最终工作目录快照和轨迹，可只重判而不重跑 Agent。当前 Store 保存轨迹 JSON、最终回复、评分和用量，runner 删除临时副本，未持久保存最终目录。下面是待扩展的回放接口伪代码：
+评分器修好后，以前的分数都不可信了。好在结果库保存了每次运行的最终状态和轨迹，不需要重新运行 Agent，只需要用新评分器把历史结果重判一遍：
 
 ```python
 def replay(run_ids: list[int], new_grader: Grader) -> ReplayDiff:
@@ -85,7 +85,7 @@ def replay(run_ids: list[int], new_grader: Grader) -> ReplayDiff:
 
 回放之后看两个数：有多少条从通过变成不通过，以及各版本的排序有没有变。排序变了，说明之前有的“进步”是评分漏洞造成的。
 
-这要求结果库保存每次运行结束时的工作目录快照。它占空间，没有快照就不能对依赖产物的新评分器完整回放；只凭文本轨迹不能证明最终状态。
+这要求结果库保存每次运行结束时的工作目录快照。它占空间，但没有它就无法回放。
 
 ## 审计模型裁判
 

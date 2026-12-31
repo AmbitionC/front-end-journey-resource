@@ -11,7 +11,7 @@ $$
 \tau=(s_0,a_0,o_0,s_1,a_1,o_1,\ldots,s_T,R_T)
 $$
 
-- $s_t$ 是策略在第 $t$ 步可见的决策上下文，包括指令、上下文、工具结果与预算；这里采用简写，不保证它包含完整 Markov 状态，部分可观测时还需区分真实环境状态与观察历史；
+- $s_t$ 是策略在第 $t$ 步可见的状态，包括指令、上下文、工具结果与预算；
 - $a_t$ 可以是文本 Token、工具调用、搜索查询、代码或停止动作；
 - $o_t$ 是环境返回的观察；
 - $R_T$ 是最终任务结果，也可能另有过程奖励。
@@ -42,7 +42,7 @@ $$
 ## PPO：Critic 与 GAE 分工
 
 
-[PPO](https://arxiv.org/abs/1707.06347)通过裁剪新旧策略概率比构造局部代理目标，抑制在采样动作上过度朝有利方向更新；这不构成单次参数变化或整体策略 KL 的硬上界。Actor-Critic 中，Critic 估计状态价值 $V(s_t)$；Actor 更新需要的则是动作相对基线有多好，即优势 $A_t$。
+[PPO](https://arxiv.org/abs/1707.06347)通过新旧策略概率比的裁剪限制单次更新幅度。Actor-Critic 中，Critic 估计状态价值 $V(s_t)$；Actor 更新需要的则是动作相对基线有多好，即优势 $A_t$。
 
 [GAE](https://arxiv.org/abs/1506.02438)先计算 TD 残差：
 
@@ -56,7 +56,7 @@ $$
 \hat A_t=\sum_{l=0}^{\infty}(\gamma\lambda)^l\delta_{t+l}
 $$
 
-$\lambda$ 在偏差与方差之间折中。有限轨迹按终止边界截断残差和；真正终止时下一状态价值为零，而仅因时间限制截断的轨迹通常需要按环境语义 bootstrap，不能一律当终止处理。Critic 提供基线，GAE 负责把多步奖励组合成优势；“已有 Critic，所以不需要 GAE”混淆了价值估计与优势构造。
+$\lambda$ 在偏差与方差之间折中。Critic 提供基线，GAE 负责把多步奖励组合成优势；“已有 Critic，所以不需要 GAE”混淆了价值估计与优势构造。
 
 ## GRPO：用组内相对表现替代 Critic
 
@@ -87,7 +87,7 @@ Token 级归约说的是怎样汇总损失，并不表示原生 GRPO 没有 Toke
 
 ## DSPO：让优化单位贴近终局奖励
 
-[DSPO](https://arxiv.org/abs/2510.09255)面向稀疏终局奖励的 Agentic Search，把轨迹中策略生成的动作 Token 的新旧概率比几何平均作为序列级重要性比（环境返回的观察不是策略预测动作），并在序列级统一裁剪。它还动态过滤组内结果完全一致的样本，只保留同时出现成功与失败轨迹的组。
+[DSPO](https://arxiv.org/abs/2510.09255)面向稀疏终局奖励的 Agentic Search，把整条轨迹 Token 概率比的几何平均作为序列级重要性比，并在序列级统一裁剪。它还动态过滤组内结果完全一致的样本，只保留同时出现成功与失败轨迹的组。
 
 这能减少长轨迹中逐 Token 权重噪声累积，并让优化单位更接近“整条轨迹是否成功”的奖励单位。不过它解决的是特定问题，不意味着所有任务都应抛弃 Token 级或过程级信号；当可靠的步骤验证存在时，分层奖励仍可能更合适。
 
@@ -174,6 +174,6 @@ Agentic RL 中，为什么长轨迹的信用分配特别难？
 - [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)
 - [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/abs/2402.03300)
 - [DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://arxiv.org/abs/2503.14476)
-- [DSPO: Stable and Efficient Policy Optimization for Agentic Search and Reasoning](https://arxiv.org/abs/2510.09255)
+- [DSPO: Dynamic-filter Sequence-level Policy Optimization for Agentic Search](https://arxiv.org/abs/2510.09255)
 - [TRL 0.25.0 — PRM steps and labels](https://github.com/huggingface/trl/blob/v0.25.0/docs/source/prm_trainer.md)
 - [TRL 1.16.0 — GRPO advantages and logged metrics](https://github.com/huggingface/trl/blob/v1.16.0/docs/source/grpo_trainer.md)
