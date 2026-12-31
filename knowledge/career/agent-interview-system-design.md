@@ -29,7 +29,7 @@ Agent 系统设计面试考察的不是能否画出“用户—LLM—工具”�
 
 ## 一致性与状态
 
-Thread、Run、Message、Checkpoint、Approval、Tool Operation 分开。事件至少一次投递，用 eventId 去重；run 更新带 expectedVersion；worker lease 使用 fencing token，下游必须保存已接受的最大 token 并拒绝旧 worker 写入。外部写入通过稳定业务幂等键和执行端原子去重；outbox 保证本地事务与消息投递记录一致，不自动保证外部操作恰好一次。
+Thread、Run、Message、Checkpoint、Approval、Tool Operation 分开。事件至少一次投递，用 eventId 去重；run 更新带 expectedVersion；worker lease 有 fencing。外部写入通过 idempotency key/outbox。
 
 向量索引最终一致时，返回 sourceVersion，删除先在权威 ACL 层阻止。Prompt/model/tool schema 组成 release bundle，使一次 run 可复现并可安全回滚。
 
@@ -37,7 +37,7 @@ Thread、Run、Message、Checkpoint、Approval、Tool Operation 分开。事件�
 
 说明 chunk、embedding、hybrid retrieval、rerank、ACL 和 citation，不把 RAG 说成“解决幻觉”。资料冲突、过期、无结果时 UI 明示；高风险回答要求证据或转人工。评测有真实分布集、挑战集和切片，线上持续抽样。
 
-索引规模与 latency 决定 ANN 参数；缓存 key 包含 tenant、当前主体可见权限范围指纹、query normalization、index/policy version，命中后仍按当前 ACL 验证证据，防止同租户不同权限互相读到缓存。内容更新通过版本化索引与原子 alias 切换。
+索引规模与 latency 决定 ANN 参数；缓存 key 包含 tenant、query normalization、index/policy version，防止跨权限复用。内容更新通过版本化索引与原子 alias 切换。
 
 ## 工具与安全
 
@@ -47,7 +47,7 @@ Tool schema 描述参数和 effect，gateway 执行最小权限、网络限制�
 
 ## 容量与成本估算
 
-用数字：100 QPS × 平均 8k input tokens = 每秒 80 万输入 token，稳态每分钟约 4800 万输入 token（还要算输出、缓存计费口径和工具回合）。若平均每个 stream 持续 20 秒且到达率稳定，Little 定律估算约 2000 个同时在线 stream；核对供应商实际限流和连接上限；工具连接池与队列；索引内存；每任务成本。给缓存、batch、模型路由和 token budget 的收益与质量代价。
+用数字：100 QPS × 平均 8k input tokens，模型 provider rate limit 是否足够；平均 20 秒 stream 对并发连接的影响；工具连接池与队列；索引内存；每任务成本。给缓存、batch、模型路由和 token budget 的收益与质量代价。
 
 过载时有界队列、tenant quota、admission control 和降级，不无限等待。长任务转异步并通知，实时交互有 deadline。多区域设计说明状态归属、数据驻留和故障切换，而不是随口“加 CDN”。
 

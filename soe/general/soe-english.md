@@ -1,33 +1,31 @@
-> [建行浙江省分行 2027 校招公告](https://career.tjcu.edu.cn/correcruit/content/id/14368.html)在笔试说明里提到外语水平。[中行大连市分行同届校招公告](https://career.tjcu.edu.cn/correcruit/content/id/14474.html)把外语要求写在招聘条件里。前一处说要考查什么，后一处说报名要满足什么条件。两处都推不出英语阅读有几题。
+> 考情说明：建设银行 2027 年度统一笔试公告写明，「综合能力测试二」含英语（[公告原文](https://job.ccb.com/cn/job/announcement.html?annoId=20261020092404778535)）。其他单位是否考英语、考哪些题型，以本人收到的笔试通知为准。下面的题型分布来自我们对往年央企和银行笔试回忆整理资料的粗略统计，只作复习方向参考。文中的英文例句和阅读短文全部为本站自编。
 
-[建设银行 2027 年度校园招聘统一笔试及性格测评公告](https://job.ccb.com/cn/job/announcement.html?annoId=20261020092404778535)于 2026 年 10 月 20 日发布，明示统一笔试于 10 月 31 日 14:30 至 17:00 安排。四个单元中，综合能力测试二含英语；各单元独立计时，进入下一单元后不能返回。公告没有公布英语题量、分值或每个单元的具体时长，其他银行的科目也不能由这份公告推出。以上是该届历史安排；下文的英文例句和短文均为自编。
+**这类题考什么：** 在回忆资料里，英语大约占国企笔试题量的一成多，**银行和航空公司最重**，有的卷子英语占到三分之一以上。难度大致在大学英语四六级之间，常见题型有四种：**词汇语法单选、阅读理解、完形填空、写作或翻译**。英语不需要从头学，冲刺阶段的重点是：把做题顺序和时间定下来，把最容易拿分的词汇语法题拿稳。
 
-看到 `for two years`，先别急着选完成时。说某人过去在一家银行工作了两年，和说某人两年来一直在那里工作，用的是同一段时长，却有不同的时间终点。
+## 四种题型怎么做
 
-## 四类任务，分别先读哪些信息
-
-| 任务 | 先找什么 | 接下来怎么做 |
+| 题型 | 出现情况 | 做法 |
 | --- | --- | --- |
-| 词汇语法单选 | 空格在句子中的作用 | 判断是谓语、修饰语还是其他成分，再检查时间、语态和搭配 |
-| 阅读理解 | 题干问的是原因、事实还是主旨 | 细节回原句核对，主旨要覆盖全文的转折和结尾 |
-| 完形填空 | 空格前后的指代、因果和转折 | 填完后连读上下文，检查逻辑和搭配能否同时成立 |
-| 写作或翻译 | 收信人、任务、语气和篇幅 | 按要求表达观点或补全通知要素。翻译还要核对谁做了什么 |
+| 词汇语法单选 | 几乎每套英语都有 | 先看空格前后的**固定搭配**和**时态信号词**，再看选项 |
+| 阅读理解 | 银行卷几乎必考，篇幅常是商业、科技、职场话题 | **先读题干再读文章**，带着问题定位；主旨题最后做 |
+| 完形填空 | 部分单位 | 先读首尾句定主题，再逐空看上下文的逻辑关系 |
+| 写作 / 英汉互译 | 部分军工、航空单位 | 写作按「观点 → 两个理由 → 总结」三段写，宁短勿错 |
 
-## 从时间、语态、语气和词义排除选项
+## 词汇语法：最常考的四类
 
-1. **时态。** `I worked there for two years before I moved.` 说的是已经结束的经历。`I have worked here for two years.` 在这里表示工作持续到现在。若换成 `I have visited this branch twice since March.`，`since March` 限定的是统计时段，两次到访都可以已经结束。`while` 可以引出两个同时发生的动作，也可以表示对比，单靠它不能判定过去进行时。
-2. **非谓语。** 比较 `the staff reviewing the report`（审阅报告的员工）和 `the report reviewed by the staff`（员工审阅的报告）。看被修饰的名词是动作的执行者还是承受者。`to check the figures` 放在 `I called to check the figures.` 里说明打电话的目的。
-3. **语气。** `If I were you, I would check the figures.` 是假设。`I wish I had known earlier.` 表达对过去的遗憾。`It is necessary that he (should) attend.` 表示有必要参加，去掉 `should` 时仍用 `attend`。
-4. **词义。** `affect the result` 是影响结果，`have an effect on the result` 中的 `effect` 是名词，`effect a change` 则是促成变化。遇到 `adapt / adopt`，可以用 `adapt to a rule`（适应规则）和 `adopt a rule`（采用规则）对照。`principal / principle`、`ensure / insure`、`economic / economical` 也要放进搭配里辨认。
+1. **时态信号词**：`since + 时间点`、`for + 时间段` → 现在完成时；`by the end of next year` → 将来完成时；`while` 引导的进行中动作 → 过去进行时。
+2. **非谓语动词**：主动用 `doing`，被动用 `done`，表示目的用 `to do`。`The report submitted yesterday`（被动、已完成）。
+3. **虚拟语气**：`If I were you...`；`It is necessary that he (should) attend...`；`I wish I had known earlier.`
+4. **商务高频词辨析**：`affect / effect`、`principal / principle`、`ensure / insure`、`adapt / adopt`、`economic / economical`。
 
 ## 阅读理解：四种题的定位方法
 
 | 题型 | 题干信号 | 去哪找答案 |
 | --- | --- | --- |
 | 细节题 | according to the passage, which is true | 用题干里的人名、数字、专有名词回原文定位 |
-| 推断题 | infer, imply, suggest | 指出支持结论的句子，检查选项有无额外添加原因、对象或范围 |
+| 推断题 | infer, imply, suggest | 定位后，答案是原文意思的**合理延伸**，不能超出太多 |
 | 词义题 | the word ... most probably means | 看所在句和前后句，不要按自己熟悉的意思选 |
-| 主旨题 | main idea, best title | 分别概括开头、转折和结尾，排除只能概括其中一段的标题 |
+| 主旨题 | main idea, best title | 看首段和每段首句，最后做 |
 
 ## 高频考点练习
 
@@ -42,7 +40,7 @@ Our team ______ on the new mobile banking app since last March.
 
 **答案：C。**
 
-**解析：** `since last March` 给出起点。句子说的是团队从去年三月起就在开发这个应用，重点在这段时间一直在做的事。四个选项中只有 C 的 `has been working` 表达了这个意思。改成 `Our team worked on the app from March to June.`，起止时间就都说出来了。这时可以用 B 的 `worked`。
+**解析：** `since last March` 表示从过去某一时间持续到现在，用现在完成时或现在完成进行时，强调动作一直在进行，选 C。
 
 ### 高频考点题 2：非谓语
 
@@ -55,7 +53,7 @@ The data ______ by the system every night is used to generate risk reports.
 
 **答案：B。**
 
-**解析：** 主句已有谓语 `is used`。空格到 `every night` 说明是哪批数据，完整写法是 `the data that is collected by the system every night`，省去 `that is` 后选 B。过去分词在这里表示被动，每晚都会发生。D 的 `collects` 既缺少引出从句的连接成分，又把数据当成了收集者。
+**解析：** 数据是「被」系统收集的，作后置定语，用过去分词表示被动，选 B。D 是谓语形式，句中已有谓语 `is used`，不能再出现第二个谓语。
 
 ### 高频考点题 3：词义辨析
 
@@ -83,7 +81,7 @@ The new policy is expected to ______ thousands of small businesses in the region
 
 **答案：C。**
 
-**解析：** 细节题。找到 `some older customers`，再看 `because` 后的理由。有人当面解释条款时，他们更有把握，选 C。A、D 没有原文依据。文中提到不到十分钟，并没有说他们嫌用时过长，所以不选 B。
+**解析：** 细节题。定位到 `older customers` 所在句，原因是 `they feel more confident when a staff member explains the terms in person`，C 是同义改写。A、D 原文没有提到；B 与原文「不到十分钟」矛盾。
 
 **5. What is the best title for the passage?**
 
@@ -94,15 +92,16 @@ The new policy is expected to ______ thousands of small businesses in the region
 
 **答案：B。**
 
-**解析：** B 同时写到手机银行和仍需要帮助的客户，能把开头的便利、转折后的顾虑和结尾的服务台串起来。短文提到用人脸识别，却没解释它怎样工作，C 偏离了原文。文中也没说银行在关闭网点或讨论网上银行的风险，排除 A、D。
+**解析：** 主旨题。文章先讲手机开户的便利，再讲老年客户的顾虑，最后讲银行兼顾两类客户的做法，B 覆盖了全文。A 文中没有说银行关闭网点；C 只是一个细节；D 文中没有讨论风险。
 
-## 核对题型、阅读依据和邮件里的主语
+## 常见陷阱
 
-1. **把单元名称看成题型清单。** 只看到「含英语」时，还不知道是否有写作、完形填空，也不能由此分出各类题的用时。
-2. **用自己知道的情况代替原文。** 比如手机开户可能遇到操作问题，只有短文给出了相应证据，才能据此解释特定客户的选择。
-3. **把发件人和收件人的任务弄反。** 假设你收到这句话。`Please return the signed form by Friday so we can confirm your appointment.` 祈使句省略了主语 `you`，要由你交回签好的表格。后半句里的 `we` 指发件方，负责确认预约。
+1. **从头到尾按顺序做。** 英语如果单独计时，先做词汇语法和阅读，写作留出固定时间，完形放最后。
+2. **阅读题选了「看起来更全面」的选项。** 推断题的答案离原文不会太远，超出原文的判断一律排除。
+3. **写作追求复杂句。** 语法错误扣分比句式简单扣分多，用自己有把握的句型写完整。
 
-## 复盘时给每个选择找一句依据
+## 冲刺建议
 
-- 语法题把正确项放回原句，再换掉时间终点或动作的执行者，观察原答案还能不能用。
-- 阅读题把细节题的依据圈在原句上。主旨题则把标题和结尾对读，检查标题有没有漏掉作者最后要解决的问题。
+- 每天 20 分钟：10 道词汇语法单选 + 1 篇阅读，保持手感就够了。
+- 英语占比大的单位（银行、航空），考前至少完整计时做两次整卷英语，确定自己的时间分配。
+- 写作提前准备一个万能结构：开头一句表明观点，中间两个理由各配一句解释，结尾一句总结，120 词左右。

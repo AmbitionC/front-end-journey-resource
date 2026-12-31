@@ -12,18 +12,13 @@
 ## Python SDK：几行代码起一个 Agent
 
 ```python
-import asyncio
 from agent.sdk import open_agent
 
-async def main():
-    async with open_agent(".", model="deepseek:deepseek-chat", allow=["python -m pytest*"]) as a:
-        async for ev in a.stream("跑一下测试，修好挂掉的用例"):
-            if ev.kind == "text_delta":
-                print(ev.data["text"], end="")
-        print(a.outcome.stopped, a.outcome.usage)
-
-if __name__ == "__main__":
-    asyncio.run(main())
+async with open_agent(".", model="deepseek:deepseek-chat", allow=["python -m pytest*"]) as a:
+    async for ev in a.stream("跑一下测试，修好挂掉的用例"):
+        if ev.kind == "text_delta":
+            print(ev.data["text"], end="")
+    print(a.outcome.stopped, a.outcome.usage)
 ```
 
 `agent/sdk.py` 一百二十多行，没有新能力，只做三件事：
@@ -67,7 +62,7 @@ ACP（Agent Client Protocol）是编辑器和 Agent 之间的一套约定，Zed 
 
 主 Agent 派出子任务、子 Agent 时，以前工作台只能看到「派子 Agent」「合并子 Agent」两行，中间它们干了什么全看不见。这一批在装配处加了一处：子任务和子 Agent 的事件也转给上层，带上「是谁」（`子任务 #1`、`子 Agent #2`）。终端里只打印它们用了什么工具；工作台里每一步前面有一个标签；它们说的话不进主对话，它们的结论会作为工具结果交回来。
 
-几个 Agent 的工具调用编号可能撞车（大家都从 `call_0` 数起），页面事件里把编号改成「谁:编号」。每条事件还带上时间，工作台多了一个「时间线」页签：每个 Agent 一条泳道，每次工具调用是一段，从开始到结束，被拦下的标红。泳道中的空白表示未记录工具执行；可能等待模型、权限确认、队列或其他步骤，要结合事件记录才能归因。看一眼就知道哪几步是并行的、慢在跑测试还是慢在模型。
+几个 Agent 的工具调用编号可能撞车（大家都从 `call_0` 数起），页面事件里把编号改成「谁:编号」。每条事件还带上时间，工作台多了一个「时间线」页签：每个 Agent 一条泳道，每次工具调用是一段，从开始到结束，被拦下的标红。泳道之间的空白就是在等模型。看一眼就知道哪几步是并行的、慢在跑测试还是慢在模型。
 
 ## 桌面托盘：做完了叫你一声
 
@@ -75,14 +70,7 @@ ACP（Agent Client Protocol）是编辑器和 Agent 之间的一套约定，Zed 
 
 系统通知各平台做法不同：macOS 用 `osascript`，Linux 用 `notify-send`，Windows 用托盘自带的气泡。托盘图标用 `pystray`，是可选依赖；没装，或者装了但机器没有图形界面（比如服务器），就退成只发通知的命令行版。
 
-这里没有做全局热键。监听系统键盘需要额外权限，日常插话仍在工作台里完成。托盘图标只在 Linux 虚拟桌面上启动过。我们在 macOS 上核过通知命令的参数，测试用记录器接收调用，没有真的弹通知。macOS 和 Windows 的整套托盘交互仍待验证。
-
-<details>
-<summary>在 macOS 上，为什么测试期望「做完了」却读到 -e？</summary>
-
-旧版 `general-agent` 的 `tests/test_web.py` 按 Linux 的命令顺序取标题。macOS 把脚本放在 `osascript -e` 后面，同一个位置自然变成了选项。先看[源码页](/project/general-agent/source)的「只修桌面通知测试」。自我改进包提供了只读检查和一个可撤回的兼容补丁，先在单独解压的副本上试。它只改测试，不改通知逻辑，也不影响工单助理实验。
-
-</details>
+照实说没做到的：设计里的全局热键呼出小窗插话没做，它要监听整个系统的键盘，需要额外的权限和库；托盘只在 Linux 的虚拟桌面里启动过，macOS 和 Windows 还没有实测。
 
 ## 在线试用换上了新内核
 

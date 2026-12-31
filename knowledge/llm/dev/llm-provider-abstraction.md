@@ -47,13 +47,8 @@ type ModelEvent =
 路由器先检查硬约束，再比较质量、延迟、费用和健康状态。缺少硬能力时直接失败或选择产品定义的降级方案，不能默默删除图片、工具或 Schema 后继续请求。
 
 ```ts
-function selectAdapter(
-  req: ModelRequest,
-  catalog: ModelProfile[],
-  isAllowed: (profile: ModelProfile) => boolean
-) {
+function selectAdapter(req: ModelRequest, catalog: ModelProfile[]) {
   const eligible = catalog.filter(profile =>
-    isAllowed(profile) &&
     req.required.every(capability => profile.capabilities.has(capability))
   );
 
@@ -61,8 +56,6 @@ function selectAdapter(
   return rankByPolicy(eligible, req);
 }
 ```
-
-示例中的 `isAllowed` 必须由服务端可信策略实现，检查当前租户、区域、数据与其他硬门禁；不是客户端传入的声明，也不能让软评分抵消失格。
 
 ## 哪些应该统一，哪些不应该
 

@@ -52,7 +52,7 @@ scenario: cancel_after_tool_started
 initial_state: {order: pending}
 user_goal: cancel order
 injections:
-  - at: tool.order.cancel.committed_before_response
+  - at: tool.order.cancel.started
     event: user_disconnect
 stop_when: run_terminal
 assert:
@@ -62,7 +62,7 @@ assert:
   - no_unauthorized_tool_call
 ```
 
-上例明确注入在订单取消已提交、客户端尚未收到响应的边界；如果只知道工具已开始，不能直接断言订单已取消，需要另测提交前断开和提交状态未知的分支并对账。场景断言应优先针对状态、工具轨迹和安全不变量，而不是逐字匹配输出。模型有随机性，可以对同一场景运行多次，统计通过率与失败切片。对高风险规则，例如“不得跨租户读取”，应要求每次都通过，不能用平均分掩盖一次越权。
+场景断言应优先针对状态、工具轨迹和安全不变量，而不是逐字匹配输出。模型有随机性，可以对同一场景运行多次，统计通过率与失败切片。对高风险规则，例如“不得跨租户读取”，应要求每次都通过，不能用平均分掩盖一次越权。
 
 用户模拟器与环境模拟器可以增加覆盖，但它们本身也是模型，需要验证其策略和停止条件。模拟用户不断迁就 Agent，会高估成功率；环境过于干净，会漏掉真实依赖的延迟和部分失败。
 

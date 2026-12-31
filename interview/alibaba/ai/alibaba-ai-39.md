@@ -1,45 +1,22 @@
-## 面试记录与题序
+阿里 AI 开发一面，作者自述约一小时，主要讨论项目细节、长期记忆与评测，并有一次 AI Coding 任务。未披露具体部门及明确面试年份。下文保留原帖文件名和含糊用词，短答是编辑整理的备考思路；个人工具使用比例与编程任务条件没有记录，明确待补。
 
-阿里 AI 开发一面，约一小时，主要聊项目细节和难点。记录没有题号，页面按出现顺序整理成 7 题，同一话题的追问放在一起。短答是编辑整理的练习思路，项目实现和个人使用情况以实际经历为准。
+<details data-binding-status="pending_semantic_verification"><summary>（1）“下文结构”是怎么组织的，有没有进行长度约束？</summary><p>关联知识点待核实。</p></details>
+<p>原帖使用“下文结构”，没有交代所指对象。保留原词和长度约束追问，待补具体语义后再关联知识，不擅自改成某一种上下文工程问题。</p>
 
-## 项目文件与记忆
+<details data-knowledge-key="agent-memory-architecture"><summary>（2）Agent.md 和 memory.md 的职责如何区分？</summary></details>
+<p>先依据该项目的读取逻辑、写入权限和生命周期解释职责，文件名本身不构成统一协议。通用设计可把持久指令与可检索的历史事实分开，并说明何时加载、何时更新和如何处理冲突；原帖没有提供这两个文件的具体实现。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）“下文结构”是怎么组织的？有没有做长度约束？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我想先确认一下，“下文”具体指哪段内容？如果指送给模型的文本，我会把任务要求和参考材料分开，先给输出留出空间，再按模型的分词方式计算输入长度，超限时先删重复材料。</p>
+<details data-knowledge-key="agent-skill-design"><summary>（3）skills.md 的结构和内容有什么？</summary></details>
+<p>原帖未给出 skills.md 的实际格式，不能据文件名断言它遵循某个标准。讨论项目内能力说明时，可沿用途与触发条件、输入输出、执行步骤、所需资源和权限边界组织内容，具体字段仍以项目契约和加载器为准。</p>
 
-<details data-knowledge-key="agent-memory-architecture">
-<summary>（2）Agent.md 和 memory.md 各自负责什么？</summary>
-</details>
-<p>文件名本身定不了职责，得看程序什么时候读、谁能写。比如 Agent.md 可以放维护者确认的行为规则，memory.md 只存有来源、可更新的事实。记忆里出现的命令不能改写执行权限。</p>
+<details data-knowledge-key="agent-memory-summarization"><summary>（4）生成长期记忆时，Prompt 怎么组织？</summary></details>
+<p>明确要提取的事实、偏好或可复用经验，给出来源、时间和主体，并要求区分已确认信息与推断，避免把临时指令或未经核实的内容永久保存。输出采用可校验结构，先验证提炼质量再决定写入与更新；这只是编辑整理的设计思路，不是作者实际使用的 Prompt。</p>
 
-<details data-knowledge-key="agent-skill-design">
-<summary>（3）skills.md 怎么组织，里面写什么？</summary>
-</details>
-<p>如果它是项目里的技能说明，我会先写适用场景和不该触发的例子，再列输入、步骤和验收条件。比如需要改文件，就写清允许修改的范围，真正执行时由宿主检查权限。具体格式要看加载器。</p>
+<details data-knowledge-key="agent-project-evaluation"><summary>（5）如何衡量效果并设计评测？</summary></details>
+<p>先写清任务目标、基线和失败口径，用代表性样本评价结果质量、关键链路行为及成本延迟，再把离线回归与线上反馈连起来。原帖未说明具体指标、评测集或实验结果，不能替作者补出收益数字。</p>
 
-<details data-knowledge-key="agent-memory-summarization">
-<summary>（4）生成长期记忆时，Prompt 怎么组织？</summary>
-</details>
-<p>提示词里先限定允许保存的内容，再要求每条候选带上主体、适用范围、时间和原话出处，没证据就留空。比如“这次用英文”只管当前任务。写入前还得核对授权、冲突和已有版本。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（6）如何评价和排序 AI 工具，日常用哪些，项目使用比例是多少？</summary><p>关联知识点待核实。</p></details>
+<p>这是作者个人的工具使用情况。原帖没有列出排名、工具清单或使用比例，保留问题待补，不替作者编造经验或给出无依据的数字。</p>
 
-<details data-knowledge-key="agent-project-evaluation">
-<summary>（5）怎么衡量效果？评测怎么做？</summary>
-</details>
-<p>先定任务怎样才算完成，再让基线和新方案跑同一批有验收答案的案例。拿记忆举例，既要测下次能不能用对偏好，也要看临时要求会不会被误记。最后一起比较完成率、延迟和成本。</p>
-
-## 工具使用与编程
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（6）你怎么看 AI 工具，会怎么排名？日常用哪些，项目里用的比例有多少？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我会按日常任务分别排，比如改代码看测试通过情况和返工量，查资料看出处能否核实。使用比例先讲口径，比如最近一个项目里用过工具的任务数占总任务数的比例。同一任务只算一次，没统计过就直说。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）AI Coding 任务是做一个“提取目标人群的引擎”（具体题面待补）。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我想先确认目标人群怎么定义、能用哪些字段，以及最后要名单还是人数。假如是按规则筛选，可以先用一条应入选和一条应排除的样例核对规则，再约定缺失值怎么处理、按什么去重、谁有权看结果。</p>
+<details data-binding-status="pending_semantic_verification"><summary>（7）AI Coding：实现一个“提取目标人群的引擎”（任务条件待补）。</summary><p>关联知识点待核实。</p></details>
+<p>原帖只记录任务名和完成感受，缺少输入输出、人群定义、筛选规则、数据权限与验收条件。无法据此还原一道确定的编程题，暂不补代码或关联算法热度。</p>

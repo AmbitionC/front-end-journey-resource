@@ -39,7 +39,7 @@ app.use(express.urlencoded({ extended: true }));
 // 带路径前缀：仅匹配 /api/* 的请求
 app.use('/api', (req: Request, res: Response, next: NextFunction) => {
   console.log(`[API] ${req.method} ${req.path}`);
-  next(); // 若未发送响应则须调用，否则请求挂起
+  next(); // 必须调用，否则请求挂起
 });
 ```
 
@@ -69,12 +69,12 @@ Express 通过**参数个数**识别错误处理中间件——必须声明 4 �
 import { ErrorRequestHandler } from 'express';
 
 const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
-  if (res.headersSent) return next(err);
   console.error(err.stack);
   
-  const supplied = err.status ?? err.statusCode;
-  const status = Number.isInteger(supplied) && supplied >= 400 && supplied <= 599 ? supplied : 500;
-  const message = status < 500 && err.expose === true ? err.message : 'Request failed';
+  const status  = err.status  ?? err.statusCode ?? 500;
+  const message = err.expose  ?? status < 500
+    ? err.message
+    : 'Internal Server Error';
   
   res.status(status).json({ error: message });
 };
@@ -193,18 +193,11 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
 export function authMiddleware(req: Request, res: Response, next: NextFunction) {
-  const match = /^Bearer ([^\s]+)$/i.exec(req.headers.authorization ?? '');
-  const token = match?.[1];
+  const token = req.headers.authorization?.replace('Bearer ', '');
   if (!token) return res.status(401).json({ error: 'No token' });
 
   try {
-    const secret = process.env.JWT_SECRET;
-    if (!secret) throw new Error('Missing verification key');
-    const payload = jwt.verify(token, secret, { algorithms: ['HS256'], issuer: 'agent-auth', audience: 'agent-api' });
-    if (typeof payload === 'string' || typeof payload.id !== 'string' || typeof payload.email !== 'string' || (payload.role !== 'admin' && payload.role !== 'user')) {
-      throw new Error('Invalid claims');
-    }
-    req.user = { id: payload.id, email: payload.email, role: payload.role };
+    req.user = jwt.verify(token, process.env.JWT_SECRET!) as Express.Request['user'];
     next();
   } catch {
     res.status(401).json({ error: 'Invalid token' });
@@ -214,7 +207,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction) 
 
 ## Express + Agent 后端：工具调用端点
 
-AI Agent 框架（如 LangChain、自研 Agent）经常需要通过 HTTP 调用宿主服务提供的"工具（Tools）"。Express 可用于构建工具端点。下例约定 authorizeSearch/authorizeExecute 根据可信身份验证资源与动作权限，sandboxService 另由受限执行环境实现，ToolExecutionFailure 表示已确认的业务执行失败；这些需按具体系统接入，不由 Express 或 schema 自动保证：
+AI Agent 框架（如 LangChain、自研 Agent）经常需要通过 HTTP 调用宿主服务提供的"工具（Tools）"。Express 非常适合构建这类工具端点：
 
 ```typescript
 import express from 'express';
@@ -229,7 +222,7 @@ const searchSchema = z.object({
   topK:  z.number().int().min(1).max(20).default(5),
 });
 
-app.post('/tools/search', authMiddleware, authorizeSearch, async (req, res, next) => {
+app.post('/tools/search', async (req, res, next) => {
   const parsed = searchSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.flatten() });
@@ -244,24 +237,20 @@ app.post('/tools/search', authMiddleware, authorizeSearch, async (req, res, next
 });
 
 // Tool: 执行代码
-app.post('/tools/execute', authMiddleware, authorizeExecute, async (req, res, next) => {
+app.post('/tools/execute', async (req, res, next) => {
   try {
-    const parsed = z.object({ code: z.string().min(1).max(10000), language: z.enum(['javascript','python']) }).safeParse(req.body);
-    if (!parsed.success) return res.status(400).json({ error: 'Invalid input' });
-    const { code, language } = parsed.data;
+    const { code, language } = req.body as { code: string; language: string };
     const output = await sandboxService.run(code, language);
     res.json({ output, exitCode: 0 });
   } catch (err: any) {
-    // 已确认的工具业务失败才返回安全结构化结果；基础设施异常交错误处理
-    if (err instanceof ToolExecutionFailure) return res.json({ output: 'Tool execution failed', exitCode: 1 });
-    next(err);
+    // 工具执行失败不一定是服务错误，返回结构化错误供 Agent 判断
+    res.json({ output: err.message, exitCode: 1 });
   }
 });
 
 // 全局错误处理（必须最后注册）
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  if (res.headersSent) return next(err);
-  res.status(500).json({ error: 'Internal Server Error' });
+  res.status(err.status ?? 500).json({ error: err.message ?? 'Internal Server Error' });
 });
 ```
 
@@ -287,11 +276,11 @@ app.use('/api', router);     // /api、/api/x、/api/x/y 都会进入
 app.get('/api', handler);    // 仅精确匹配 /api
 ```
 
-路由按注册顺序匹配；响应结束时停止，调用 next() 可以继续执行栈内后续 handler，next('route') 则跳过当前路由剩余 handler。把更具体的路由放在更通用的通配路由之前，是避免覆盖问题的关键。
+路由的注册顺序即匹配优先级，Express 一旦命中第一个匹配的路由就不再向下查找（除非该 Handler 调用 `next('route')` 主动放行）。把更具体的路由放在更通用的通配路由之前，是避免覆盖问题的关键。
 
 ## 应用与响应局部状态：app.locals 与 res.locals
 
-Express 提供两个跨中间件传递数据的官方位置：`app.locals` 是该 app 实例级共享对象（并非同进程多个 app 自动共用，适合放配置、数据库连接句柄），`res.locals` 是单次请求级（仅在当前请求生命周期内有效，适合放当前用户、请求追踪 ID）：
+Express 提供两个跨中间件传递数据的官方位置：`app.locals` 是应用级单例（整个进程共享，适合放配置、数据库连接句柄），`res.locals` 是单次请求级（仅在当前请求生命周期内有效，适合放当前用户、请求追踪 ID）：
 
 ```typescript
 // 应用级：进程内全局共享
@@ -342,7 +331,7 @@ flowchart TD
 
 ## 最佳实践
 
-- Express 4 async rejection 应显式转发；Express 5 会自动转发返回的 rejected Promise，仍需负责脱离该 Promise 的回调错误。
+- 所有 async 路由 Handler 统一用 `try/catch` + `next(err)` 包裹，或全局引入 `express-async-errors`。
 - 错误处理中间件必须声明 4 个参数，且注册在所有路由之后。
 - 用 `express.Router()` 按业务域（agent、auth、admin）拆分路由文件，通过 `app.use('/api/xxx', router)` 挂载。
 - 用声明合并（`declare global namespace Express`）扩展 `Request` 类型，避免到处使用 `(req as any).user`。
@@ -353,16 +342,16 @@ flowchart TD
 ## 面试要点
 
 - **Q：Express 中间件是如何串联执行的？**  
-  A：Express 内部维护一个中间件数组，每次 `app.use(fn)` 将函数压入数组。收到请求时，按注册顺序逐个调用中间件，每个中间件通过调用 `next()` 将控制权传给下一个。中间件按栈顺序调度，next() 交还控制权，允许异步完成后调用，不保证整条链同步。
+  A：Express 内部维护一个中间件数组，每次 `app.use(fn)` 将函数压入数组。收到请求时，按注册顺序逐个调用中间件，每个中间件通过调用 `next()` 将控制权传给下一个。调用链是同步驱动的，`next()` 本质是调用数组中的下一个函数。
 
 - **Q：如何正确处理 Express 中 async 路由的错误？**  
   A：Express 4.x 不捕获 async 函数的 rejected Promise，需要 `try/catch` + `next(err)`，或使用 `express-async-errors` 包自动 monkey-patch。Express 5.x 原生支持 async 错误转发，不再需要额外处理。（参见 [Express error handling](https://expressjs.com/en/guide/error-handling/)）
 
 - **Q：`app.use()` 和 `app.get()` 的区别是什么？**  
-  A：`app.use()` 匹配指定挂载路径及其路径段下级（任意 HTTP 方法），常用于挂载中间件和 Router。`app.get()` 匹配 GET 路由，默认还可处理未显式注册的 HEAD；是否区分大小写及末尾斜杠取决于路由设置，常用于注册具体路由处理器。
+  A：`app.use()` 匹配以指定路径**开头**的所有请求（任意 HTTP 方法），常用于挂载中间件和 Router。`app.get()` 精确匹配路径且仅匹配 GET 方法，常用于注册具体路由处理器。
 
 - **Q：在构建 AI Agent 工具服务时，Express 有哪些注意事项？**  
-  A：工具调用的参数校验要做严格的 schema 验证，再按可信身份授权工具及资源；schema 无法充当 Prompt Injection 防护；已确认的工具业务失败按协议返回安全的结构化结果；基础服务异常仍按适当 HTTP 状态转发，让 Agent 能自主决策是否重试；LLM 流式响应端点需要在路由层手动管理 `res.write` 和 `res.end`，应处理 write 返回的背压、连接断开及已发送响应头后的错误。
+  A：工具调用的参数校验要做严格的 schema 验证（防止 Prompt Injection 带来的恶意参数）；工具执行失败应返回结构化结果而非 5xx，让 Agent 能自主决策是否重试；LLM 流式响应端点需要在路由层手动管理 `res.write` 和 `res.end`，或考虑迁移到 Koa（`ctx.body = stream`）获得更好的流处理体验。
 
 ## 练一练
 

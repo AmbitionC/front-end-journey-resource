@@ -1,165 +1,124 @@
-## 面试记录与题序
+以下原题或题目类别依据候选人的公开自述整理，经历、实现效果与面试结果未经独立证明。每题后的短答是独立教学归纳，不是作者现场回答；未记录的追问不补写。
 
-这份字节跳动 AI 应用开发实习面经发表于 2026 年 4 月。原帖记了 20 组问题，没写面试轮次。下面按提问顺序拆开追问，短答是编辑整理的练习示例。关于 Coze，提问里把直接使用 Agent 称作“新的一版”，原帖没给版本号。
-
-## 编程工具、框架和云服务
+产品与框架能力须核对实际版本，追问不证明候选人已实现相关功能。
 
 <details data-knowledge-key="function-calling">
-<summary>（1）AI Agent 和 Function Calling 有什么区别？</summary>
+<summary>（1）AI agent 与function call有什么区别。</summary>
 </details>
-<p>Function Calling 让模型按约定给出工具名和参数，真正执行前还要由程序校验权限。Agent 围绕一个目标管理多步任务，拿到工具结果后可以继续查、换办法，或者在达到目标或预算上限时停下。</p>
+
+Function Calling 是模型提出结构化工具调用的一种接口能力；Agent 还包含状态、循环、权限与终止等执行系统。一次工具调用不等于完整自主智能体。
 
 <details data-knowledge-key="agent-coding">
-<summary>（2）用过哪些 AI 编程工具？</summary>
+<summary>（2）AI Coding用过什么。</summary>
 </details>
-<p>我会选一个确实用过的工具，说清用的是编辑器补全、对话改代码，还是能运行命令的助手。再拿一次具体改动说明它做了哪一步，我看过哪些差异，最后跑了什么测试。</p>
+
+列出实际使用的工具、具体任务和验证方式，区分建议生成与获准执行。工具名与模型版本可能变动，应以当时真实环境为准。
 
 <details data-knowledge-key="agent-coding">
-<summary>（3）AI Coding 和 AI Agent 怎么配合，也就是怎么用 AI 编程工具开发一个 Agent？</summary>
+<summary>（3）AI Coding和AI Agent如何一起使用，即如何用AI Coding开发一个AI Agent</summary>
 </details>
-<p>比如做文档助手，我先写好检索接口和验收用例，再让编程助手分步实现查资料、调用模型和返回引用。每步审查代码，用查不到、没权限和工具超时的用例检查它会不会给出错误答案。</p>
+
+先定义 Agent 的输入输出、工具合同和测试，再用 AI Coding 实现小模块并逐段审查。生成的工具调用、权限和状态恢复代码必须验证，不能因为能运行就宣称任务可靠。
 
 <details data-knowledge-key="build-agent-framework">
-<summary>（4）试过用 LangChain 和 LangGraph 开发 Agent 吗？</summary>
+<summary>（4）有没有试过用langchain和langgraph做AI Agent的开发？有什么感受？</summary>
 </details>
-<p>这两种经历可以分开说。LangChain 能把模型和工具接到应用里，LangGraph 用状态、节点和边来组织执行流程。只跑过示例的话，就说清跑通了哪几步，哪些还没有在项目里验证。</p>
 
-<details data-knowledge-key="build-agent-framework">
-<summary>（5）使用这两个框架有什么感受？</summary>
-</details>
-<p>我会拿同一个流程比较。只有两三步时，直接组合调用更容易跟踪。要等人确认、失败后接着跑时，显式的状态图和检查点更有用，但得处理恢复时重复执行的问题。</p>
+可用 LangChain 集成模型与工具，用 LangGraph 表达有状态编排，选择取决于任务复杂度。真实感受要对应实现与故障案例，没有用过时应明确只了解机制。
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（6）对云服务熟悉吗？</summary>
+<summary>（5）对云熟不熟？有哪些产品？相关的实践有哪些？</summary>
 <p>关联知识点待核实。</p>
 </details>
-<p>我会把熟悉程度落到能独立做完的事情上。调用托管接口、部署一个服务、排查一次故障，分别需要不同的经验，做到哪一步就讲哪一步。</p>
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）有哪些云产品？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>拿一个普通网站举例，云主机跑服务，对象存储放图片，托管数据库存业务记录，负载均衡把流量分给多个实例。选产品时还要看网络可达性、访问权限和费用。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（8）你做过哪些云上的实践？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我会选一次自己操作过的任务，讲清资源怎么开通、权限给了谁、服务如何访问数据，再用一条请求的日志说明怎么验收。只在实验环境做过就交代环境和验证范围。</p>
-
-## 模型推理
+按实际经验说明计算、存储、网络和托管服务如何分工，并交代版本、访问边界与可观测性。云产品清单不等于部署实践，不能补造上线结果。
 
 <details data-knowledge-key="llm-open-source-deployment">
-<summary>（9）有哪些大模型推理引擎？</summary>
+<summary>（6）有哪些推理引擎？大模型推理有哪些指标？</summary>
 </details>
-<p>比如 vLLM、SGLang 和 llama.cpp。做多用户 GPU 服务时，可以比较前两者的批处理和缓存调度。要在个人设备上跑量化模型，也可以试 llama.cpp，先核对模型格式和硬件支持。</p>
 
-<details data-knowledge-key="llm-open-source-deployment">
-<summary>（10）大模型推理有哪些指标？</summary>
-</details>
-<p>用户等多久看首个 token 的延迟，回答流不流畅看后续 token 的间隔。服务端再看每秒输出的 token 总数、尾延迟和失败率。比较时要让并发、输入输出长度分布和硬件条件一致。</p>
+可比较 vLLM、TensorRT-LLM、llama.cpp 等推理引擎，先核对版本和硬件。选择看模型支持、硬件、批处理与并行能力；指标包括首 token 时延、每 token 时延、吞吐、并发和错误率。比较需固定工作负载，不能只看单条回答速度。
 
 <details data-knowledge-key="llm-token-context">
-<summary>（11）为什么要做 PD 分离？</summary>
+<summary>（7）为什么要用PD分离？业界方案是怎么样的？mooncake的KV Cache是否有外挂？</summary>
 </details>
-<p>预填充处理输入，可以并行计算或分块调度；解码则逐步生成，反复读取历史的键和值。两者共用设备时，长输入可能拖慢正在输出的请求。分开后可以各自调度和扩容，代价是要传输 KV 缓存。</p>
 
-<details data-knowledge-key="llm-open-source-deployment">
-<summary>（12）业界怎么实现 PD 分离？</summary>
+Prefill 与 Decode 的资源需求不同，分离可独立调度但带来 KV 传输开销。Mooncake 是围绕分离式推理与 KV Cache 的方案；是否外部存储、介质和拓扑须看具体版本，不能笼统承诺外挂即提速。
+
+<details data-knowledge-key="agent-role-landscape">
+<summary>（8）你如何看待AI Agent的发展现状？未来又是什么看法？</summary>
 </details>
-<p>以分开部署为例，调度器把输入交给预填充节点，同时给解码节点安排缓存空间。预填充节点算好 KV 缓存，按两边兼容的布局交给解码节点继续生成。评估时除了算力，还得看排队和传输占了多久。</p>
 
-<details data-knowledge-key="llm-token-context">
-<summary>（13）Mooncake 的 KV Cache 有“外挂”吗？</summary>
-</details>
-<p>如果“外挂”指把缓存放到 GPU 显存以外，Mooncake 公开的架构里确实用到了 CPU 内存和 SSD。这样能放下更多可复用的前缀，但命中后搬回数据也要时间，得跟重新计算的成本比较。CPU 内存、SSD 的使用范围和传输拓扑取决于具体版本与部署配置，不等于任何一种“外挂”方式都能提高速度。</p>
-
-## 应用开发与模型训练
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（14）你怎么看 AI Agent 的发展现状？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我觉得最容易看出价值的是结果能检查的任务，比如让编程助手定位问题、生成补丁，再跑原来失败的测试。换成长流程，我会更关注中途出错能否被发现，以及用户要接手多少次。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（15）对 AI Agent 的未来有什么看法？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>我更看好能让人随时检查、接手和恢复的助手。比如审批卡住时能保存进度，恢复后能核对上一次操作是否生效。这只是我的判断，可以看同类任务里的重复操作率和人工接手时间有没有下降。</p>
-
-<details data-knowledge-key="build-agent-framework">
-<summary>（16）怎么理解 LangChain 里的 Chain？</summary>
-</details>
-<p>Chain 就是把一组能独立调用的步骤按输入输出接起来。比如模板把问题填成消息，模型根据消息生成回复，解析器再把回复变成程序能用的字段。连接时要检查前一步给的类型是不是下一步需要的。</p>
-
-<details data-knowledge-key="prompt-basics">
-<summary>（17）提示词怎么设计？</summary>
-</details>
-<p>先写明要做什么、允许依据什么材料、缺信息怎么答，再给一个符合要求的输出示例。我会挑正常、容易混淆和缺材料的输入逐个试，改完提示词用同一组输入复查。把提示词版本和实际模型配置一并记录，在可复测的失败样例上比较改动。</p>
-
-<details data-knowledge-key="rag-pipeline">
-<summary>（18）RAG 是怎么构建的？</summary>
-</details>
-<p>离线把文档按语义切块，保留来源、版本和访问权限，再建检索索引。提问时先在用户有权看的范围内查找和排序，把相关片段交给模型，最后核对回答里的引用。缺证据就标明哪里答不了。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（19）用 LLaMA-Factory 微调 Qwen2.5-3B，具体怎么做？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>如果目标是按示例回答，我会核对模型版本和对话模板，给数据去重并划分训练、验证和测试集。在 LLaMA-Factory 里选监督微调，显存有限时可以试 LoRA。先抽查实际训练文本，调好后再拿独立测试集跟原模型比。还需确认数据授权与该工具对固定模型版本的支持；全量微调和 LoRA 的更新参数、显存与训练成本不同，不能只凭型号套一组固定参数。</p>
-
-## 工具调用与协作
-
-<details data-knowledge-key="mcp-protocol">
-<summary>（20）MCP 是什么？</summary>
-</details>
-<p>MCP 是模型上下文协议，让应用按统一方式接入外部工具和资源。比如宿主通过客户端向服务端查询有哪些工具，再按约定传入参数。发现了工具，调用时仍要检查用户有没有权限。</p>
-
-<details data-knowledge-key="agent-tool-timeout">
-<summary>（21）工具调用失败怎么办？</summary>
-</details>
-<p>参数不对先修参数，权限不足就停下来。临时网络故障可以在时间预算内有限重试，但写操作超时可能已经生效，要先按操作编号查结果。状态不明又不能保证幂等时，不能盲目重发。</p>
-
-<details data-knowledge-key="prompt-structured-output">
-<summary>（22）想让模型按指定结构输出怎么办？</summary>
-</details>
-<p>先把字段、类型、必填项和允许的取值写成 Schema。接口支持结构化输出就用它约束生成，收到结果后再校验字段和业务规则。比如金额是数字也可能超过可用额度，拒答或截断也要单独处理。格式错误可记录具体校验错误并限次修复，结构合法不代表内容真实或已获授权。</p>
-
-<details data-knowledge-key="multi-agent">
-<summary>（23）多个 Agent 怎么协作，工作流怎么设置？</summary>
-</details>
-<p>先看哪些子任务能独立推进，再给每个分支分配输入、工具权限和返回格式。比如两边各查一组资料，汇总时核对来源和时间，冲突就标出来让人复核。如果只是两次简单查询，一个 Agent 也能并行完成。共享状态还要明确所有者、版本和任务预算，定义失败后由谁处理，以及怎样归并结果。</p>
-
-## 项目、工作流与记忆
-
-<details data-knowledge-key="agent-project-portfolio">
-<summary>（24）介绍一下你的项目。</summary>
-</details>
-<p>我会用一个真实输入串起用户需求、处理过程和最后的输出，重点讲自己改过的一步。再举一个失败过的例子，说明当时怎么定位、怎么验证修改，没测过的效果就不报数字。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（25）提到的 Coze，一种是拖拽编排，另一种是直接使用 Agent。你用的是哪一种？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>要看当时用的版本和实际操作。自己连好了节点和分支，就讲工作流怎么走。给 Agent 配了工具让它选择，就说明哪些决定交给了模型。这两种能力也可能在同一个应用里配合。</p>
+可讨论已验证的任务价值、工具可靠性、成本与权限等工程约束，再给个人判断。未来方向是推测，不能把厂商宣传或技术趋势当确定事实。
 
 <details data-knowledge-key="agent-deterministic-workflow">
-<summary>（26）Coze 里的节点是怎么设计的？</summary>
+<summary>（9）langchain的主要在这个chain 怎么理解这个chain</summary>
 </details>
-<p>以资料问答为例，第一个节点检查问题，检索节点返回片段和来源，有证据才进入生成节点，没查到就走提示补充信息的分支。每个节点都要说清输入字段、输出字段和失败后交给谁处理。</p>
+
+chain 可理解为把有明确输入输出的步骤组合起来，前一步产物成为后一步输入。只有需要状态、分支或恢复时再增加复杂编排，线性链本身不等于自主规划。
+
+<details data-knowledge-key="prompt-basics">
+<summary>（10）提示词怎么设计的 如何设计</summary>
+</details>
+
+明确任务、证据范围、约束和输出形式，并用代表性样例验证。提示版本与模型配置一起记录，错误时先定位原因再改，不堆泛化口号。
+
+<details data-knowledge-key="rag-pipeline">
+<summary>（11）rag怎么构建的</summary>
+</details>
+
+离线解析、分块、Embedding 与建索引，在线改写、召回、排序、组装证据和生成；每段保留权限与来源。先测召回与回答质量，不能把检索到片段等同于正确回答。
+
+<details data-knowledge-key="llm-training-overview">
+<summary>（12）模型微调qwen2.5-3B 用llamafacotry 怎么做的</summary>
+</details>
+
+先核对 LLaMA-Factory 对该模型版本的支持，准备获准数据、划分训练与评测集，确定 SFT 等训练目标，再选择全量更新或 LoRA 等参数更新方式并验证产物。显存和数据质量决定可行性，不能凭模型名给固定训练参数。
+
+<details data-knowledge-key="mcp-protocol">
+<summary>（13）mcp mcp是什么</summary>
+</details>
+
+MCP 定义宿主、客户端与服务器之间发现和调用工具、读取资源等交互机制。模型不直接执行协议，宿主负责把发现结果提供给模型并实施授权与调用。
+
+<details data-knowledge-key="agent-tool-timeout">
+<summary>（14）工具调用失败 怎么办</summary>
+</details>
+
+区分输入错、权限错、瞬态故障和结果未知，分别修正、拒绝、有限重试或查询。工具返回要稳定结构化，不能把无限重试当恢复能力。
+
+<details data-knowledge-key="prompt-structured-output">
+<summary>（15）想要按照结构输出怎么办？</summary>
+</details>
+
+优先使用供应商支持的结构化输出约束，并在宿主校验 Schema 与业务规则。解析失败有明确错误或有限修复，格式合法也不代表字段内容真实。
+
+<details data-knowledge-key="multi-agent">
+<summary>（16）多agent协作 如何做 设置工作流</summary>
+</details>
+
+先划分角色与输入、确定共享状态所有者和结果归并，再用工作流表达依赖及并行分支。限制每个角色权限和预算，处理失败与冲突，不因角色多就自动质量更高。
+
+<details data-knowledge-key="agent-project-portfolio">
+<summary>（17）介绍一下你的项目</summary>
+</details>
+
+说明需求、链路、个人贡献和验证结果，挑一处设计取舍深入讲。作者项目细节不完整，教学短答不替其补造架构。
+
+<details data-knowledge-key="agent-deterministic-workflow">
+<summary>（18）你提到的coze，coze有两版，一个是拖拽式的编排，新的一版是直接使用agent？，你使用的是哪一种？你是怎么设计节点的？</summary>
+</details>
+
+先确认使用的 Coze 产品、版本与实际功能，再说明节点输入输出和状态。原帖对版本的说法未经核实，不能据此概括所有 Coze 产品形态。
 
 <details data-knowledge-key="agent-tool-design">
-<summary>（27）你编写过哪些 MCP 工具？介绍一下。</summary>
+<summary>（19）你编写了哪些MCP工具，介绍一下</summary>
 </details>
-<p>我会列出自己写过的工具，再挑一个讲清它能操作什么资源、需要哪些参数、怎么检查权限、成功和失败各返回什么。只接过别人提供的服务，就单独说明自己写的客户端逻辑。</p>
+
+展示实际工具名称、输入 Schema、鉴权、输出和一次失败处理。只写接口描述还不够，宿主需要校验参数和限制可执行动作。
 
 <details data-knowledge-key="context-engineering">
-<summary>（28）上下文管理是怎么做的？</summary>
+<summary>（20）上下文管理是怎么做的，如何进行记忆</summary>
 </details>
-<p>我会先给输出留出空间，再放入当前任务的指令、必要的工具说明、最近对话和相关证据。空间不够时先去重，再压缩旧对话，保留结论、限制条件和能回查的来源。</p>
 
-<details data-knowledge-key="context-engineering">
-<summary>（29）怎么让 Agent 记住需要的信息？</summary>
-</details>
-<p>当前任务进度可以存在会话状态里。跨会话要保留的偏好，先确认允许保存，再按用户分开记录来源和时间。下次只取相关且仍有效的内容，也要能让用户更正或删除。</p>
+按任务预算组合指令、近期消息、检索证据与必要记忆，记录来源和时间。长期记忆要有写入、修订与删除规则，压缩后保留可回查原始材料。

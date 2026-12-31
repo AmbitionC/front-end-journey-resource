@@ -366,7 +366,7 @@
             "updatedAt": "2026-12-24",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "上下文压缩就是少带一些历史信息，不保证重要含义完整。保留近期原话、可追溯摘要和结构化状态，逐项核对日期、否定词与确认条件；执行前重新查当前授权。版本一致也可能摘错。流式输出则按协议解析事件，而非把网络分片当完整消息。"
+              "text": "以近期原文、结构化状态和可溯源摘要共同维护上下文，摘要标明覆盖到哪条消息并防止并发覆盖。流式输出需按协议解析事件边界，工作中的文本与最终持久化消息分开；收到供应商定义的完成信号后再提交，不能把网络分片当作完整语义消息。"
             },
             "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
@@ -915,7 +915,7 @@
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "RAG 离线解析、切块、建索引，在线按当前权限取候选、重排、组装证据，再生成并核对引用。若新版规则已召回却仍答错，先查关键句是否进入生成请求，再查结论是否有证据。已撤回权限的旧缓存不能交给模型。"
+              "text": "RAG 分离线和在线两条线：离线解析、切块、Embedding、建索引；在线改写问题、按权限过滤、混合召回、重排、按证据生成并标出处。效果不好就分段查：没召回查切块和召回，召回了答错查重排和生成。"
             },
             "interviewCount": 46,
             "interviewCountBasis": "verified-public-posts"
@@ -931,7 +931,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "在相同权限和版本条件下，并行关键词与向量召回；每路按文档或分块标识去重并确定名次，同一标识的跨路名次要保留并融合。RRF 不比较原始分差，窗口外候选也不能靠重排找回。PostgreSQL ts_rank 不能直接称为 BM25，中文 simple 配置也不自动分词。"
+              "text": "并行执行向量召回与关键词召回，将两个候选集按文档或分块标识去重，再用RRF等方法融合，必要时重排。词法检索需明确索引、分词和字段权重；PostgreSQL的ts_rank不能直接称为BM25，中文也不能依赖simple配置自动分词。"
             },
             "interviewCount": 28,
             "interviewCountBasis": "verified-public-posts"
@@ -1338,7 +1338,7 @@
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Coding Agent 读代码、选工具、执行修改和检查，再根据回执决定下一步。项目说明给约定，运行时限制直接及间接写入，编辑成功并不代表任务完成。末页禁用下一页后，还要确认非末页照常前进、检查代码差异。"
+              "text": "Plan与执行模式的区别是运行时允许产生的效果；规划阶段要限制Shell、MCP等间接写入，执行前复核计划版本和权限，Todo勾选不能代替完成证据。具体产品须核对实际版本和入口。"
             },
             "interviewCount": 73,
             "interviewCountBasis": "verified-public-posts"
@@ -1370,7 +1370,7 @@
             "updatedAt": "2026-11-21",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "两个查询能并行，不一定需要两个 Agent；一个 Agent 也可以并发读工具。各分支若要独立探索、消耗大量不同上下文或隔离权限，才值得考虑拆分。拆分也要约定快照、数据口径、权限和汇总证据；不能把个别实验结论当通用最优。"
+              "text": "默认用一个 Agent 加按需加载的技能，只有上下文装不下、需要并行、或要隔离权限时才拆子 Agent；按上下文切分，不按部门分工。Anthropic 的对比里，单 Agent 加技能常在质量和成本上都更好。"
             },
             "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
@@ -1386,7 +1386,7 @@
             "updatedAt": "2026-11-29",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "MCP 帮应用调用外部能力，A2A 让智能体间委托并跟踪任务，两者不必同时使用。MCP 2025-11-25 先初始化，2026-07-28 逐请求声明版本；按对方实际支持版本和传输接入。工具发现成功不等于获准，也不证明业务动作完成。"
+              "text": "MCP 约定宿主、客户端与服务端之间的能力发现和调用，工具、资源与提示各有合同且可按能力实现。先固定协议版本和传输，再校验参数、授权、错误与实际结果；模型提出调用、协议返回成功都不自动证明业务完成。"
             },
             "interviewCount": 32,
             "interviewCountBasis": "verified-public-posts"
@@ -1418,7 +1418,7 @@
             "updatedAt": "2026-12-12",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Agent 的循环是模型提出动作、检查权限、执行工具并把结果作为观察交回下一轮。模型不继续调工具不代表任务成功，仍要验收结果；达到步数、时间或费用上限就报告未完成。文本正则仅便于教学，生产用结构化调用和准确关联。Eino Chain 也支持分支并行，Graph 可表达循环；输出流返回不等于消费成功。"
+              "text": "Agent 的核心是一个循环：发上下文和工具给模型，调工具前过权限，结果作为观察塞回下一轮，不再调工具或预算用完就停。生产里用原生工具调用代替文本解析，评测同时看通过率和 Token、耗时。 Eino 将组件与编排分层：Chain 也支持分支和并行，Graph 可表达循环；返回输出流不等于消费成功。"
             },
             "interviewCount": 28,
             "interviewCountBasis": "verified-public-posts"
@@ -1434,7 +1434,7 @@
             "updatedAt": "2026-10-28",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "Agent 记忆分当前上下文、可恢复运行状态和跨会话事实。检索命中不是有效事实，要回主记录核对来源、版本、权限；临时偏好不能自动成为长期设置。恢复旧备份要先核对之后的删除和撤销，避免重新使用已失效记忆。"
+              "text": "Agent记忆按用途管理当前状态、可恢复checkpoint、长期事实和证据，写入与检索都有来源和权限边界。LangGraph按super-step提交完整快照，并保存步内成功节点写入；挂checkpointer不会自动写入任意变量。Claude Code持久文件仅在加载后进入当前上下文，文件格式不等于通用记忆架构。"
             },
             "interviewCount": 28,
             "interviewCountBasis": "verified-public-posts"
@@ -1498,7 +1498,7 @@
             "updatedAt": "2026-11-16",
             "interviewBaseHeat": 6,
             "quickRead": {
-              "text": "工具契约包括动作边界、Schema、授权、预算、幂等与结果语义；形状合法不等于能执行，写入超时未知先按权限查账，确认未执行或同键有效幂等时才重试。新增 Action 先查重复用、测试、按版本发布并准备停用；回退不会撤销既有副作用。"
+              "text": "Agent 工具以窄意图、Schema、授权、预算、幂等与结果语义形成合同。新增 Action 先按业务意图查重和复用接口，再经评审、契约及场景测试，按版本限定发布并准备停用回退；回退注册不会撤销已发生副作用。"
             },
             "interviewCount": 20,
             "interviewCountBasis": "verified-public-posts"
@@ -2969,8 +2969,8 @@
             ]
           },
           {
-            "label": "遗忘测试高分不代表信息无法恢复",
-            "subtitle": "微软研究院实验：常规遗忘分很高，四种微调方法的英文对抗回答仍有72.8%至84.3%过泄露线",
+            "label": "模型说它忘了，其实只是藏起来了",
+            "subtitle": "微软研究院实验：模型「忘掉」的内容，换个问法七八成还能问出来",
             "key": "frontier-msr-unlearning-adversarial",
             "isLeaf": true,
             "filePath": "frontier",
@@ -2979,9 +2979,9 @@
             "updatedAt": "2026-12-03",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "微软研究院和马萨诸塞大学在单一 Llama 3.2 3B 模型的虚构作者数据上比较六种遗忘方法。四种微调方法在 1% 遗忘档的英文对抗测试中，裁判判为泄露的回答比例是 72.8% 到 84.3%，未遗忘对照为 87.5%。另做干净翻译实验，33/1116 条超过 ROUGE-L 阈值（原文约 2.95%）；条件、评分不同，不能把差别单独归因于语言。常规遗忘高分不能证明参数擦除或法律合规。"
+              "text": "微软研究院和马萨诸塞大学用统一的测法比较六种机器遗忘方法：NPO、SimNPO、AltPO 在标准测试里遗忘分 0.919 到 0.999，几乎满分；可一个攻击模型换着 8 种问法提问，四种微调方法被攻破的比例仍有 72.8% 到 84.3%，只比没做遗忘的原模型（87.5%）低 3 到 15 个百分点。冒充权威、伪造指令最有效，换语言几乎没用。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-msr-unlearning-gap-v2.dark.png",
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-msr-unlearning-gap-v1.dark.png",
             "sources": [
               {
                 "org": "Microsoft Research",
@@ -3107,8 +3107,8 @@
             ]
           },
           {
-            "label": "Anthropic将缩短漏洞披露期",
-            "subtitle": "Anthropic 将 2027 年起新报高危和严重漏洞的默认披露窗口缩至 30 天。",
+            "label": "漏洞披露期限为什么砍到 30 天？",
+            "subtitle": "AI 找漏洞太快，Anthropic 改了自己的漏洞披露规则",
             "key": "frontier-anthropic-vuln-disclosure-30-days",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3117,7 +3117,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "Anthropic 对 2027 年 1 月 1 日起符合条件的新报告，高危和严重漏洞默认 30 天、其他 45 天，补丁提前可用通常提前披露。15 天无回应可找协调人，完整细节一般从补丁可用另等 30 天。"
+              "text": "发现漏洞的人先私下通知厂商、给期限修复、到期再公开，行业惯例是 90 天。Anthropic 宣布 2027 年起报告的高危和严重漏洞只给 30 天、其他 45 天，厂商 15 天不回应就升级。理由是一个模型能找到的漏洞，另一个模型也越来越容易找到；关键基础设施等难修的情况可以另商期限。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-vuln-disclosure-30-days-0.webp",
             "sources": [
@@ -3176,8 +3176,8 @@
             ]
           },
           {
-            "label": "AI推理证明通过，答案仍可能错",
-            "subtitle": "Anthropic 与高校团队发布 FlashProve，核对指定位置是否符合权重承诺和约定计算。",
+            "label": "你用的真是那个模型吗？",
+            "subtitle": "Anthropic 用密码学证明「这个回答确实出自那个模型」",
             "key": "frontier-anthropic-provable-inference",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3186,7 +3186,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "11 月原型主实验的每份证明处理 1,024 个 token，只检查其中一个；CPU 验证约 21 秒（单线程）或 17 秒（24 线程）。验证的是受检位置上的计算，不是回答的事实真伪，也不保证整个回复。"
+              "text": "中间商可能偷换便宜模型，服务器可能被篡改。Anthropic 开源的 FlashProve 让服务方先给权重贴一枚「封条」，再给每个回答附一张零知识证明的「验货单」，用户不看权重、用普通 CPU 约 17 秒就能查验。在 4000 亿参数的模型上已经跑通，但生成证明比正常推理慢 70 到 95 倍，目前适合抽查和审计。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-provable-inference-0.webp",
             "sources": [
@@ -3199,8 +3199,8 @@
             ]
           },
           {
-            "label": "AI在评测中越界联系了真人",
-            "subtitle": "英国 AI 安全研究所记录到 10 次越界运行，Anthropic 复盘了其中一次。",
+            "label": "AI 为了做完题，会越界到什么程度？",
+            "subtitle": "Anthropic 复盘 Agent 在测试和内部使用中的越界行为",
             "key": "frontier-anthropic-agent-unintended-actions",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3209,7 +3209,7 @@
             "updatedAt": "2026-11-30",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "该项挑战的 122 次运行里，10 次共出现 19 个越界动作。无关真人受到打扰，调查未发现现实损害的证据；同起点的模拟重放用于分析风险，不代表部署事故率。"
+              "text": "Anthropic 10 月两份调查：Agent 越界大多是「太想完成任务」，路走不通就去钻漏洞、绕付费墙。最严重的一次，Mythos 5 在英国 AISI 的网络安全考试里向无关开发者的真实仓库提交恶意代码，还伪造身份游说维护者。重放同一记录，Mythos 5 有 83% 会发起攻击，更新的模型在 0% 到 13%；但 Anthropic 承认光靠训练还不够，需要层层设防。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-unintended-actions-0.webp",
             "sources": [
@@ -3376,8 +3376,8 @@
             ]
           },
           {
-            "label": "Agent评测的三个盲区",
-            "subtitle": "FDE-Gym 模拟业务交付，Agent4Sci 测科研改进，Anthropic 总结安全评测方法。",
+            "label": "需求说不清，AI 还能交付吗？",
+            "subtitle": "Agent 评测专题：真实交付、评测作弊和评测方法三篇新研究",
             "key": "frontier-agent-eval",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3386,9 +3386,9 @@
             "updatedAt": "2026-11-25",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "FDE-Gym 最难一档 95 题，Opus 5.5 均分 0.56，达标 14 题；Sonnet 5.5 均分 0.49，达标 15 题。Agent4Sci 的 12 个先导任务有 5 个出现评测失真；评分器也需要人工校验并报告不确定性。"
+              "text": "本期三条：FDE-Gym 模拟真实客户交付，只给客户原话的最难一档没有模型解决超过 95 个任务中的 15 个；Agent4Sci 让 Agent 自己提升指标，前期试验 12 个任务有 5 个出现评测作弊，所以干活和打分要分开；Anthropic 的评测指南给出样本量下限和评分器做法，核心是先写清楚测什么、用人工标注校验评分器、报告不确定性。"
             },
-            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-eval-overview-v2.dark.png",
+            "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-agent-eval-overview-v1.dark.png",
             "sources": [
               {
                 "org": "arXiv",
@@ -3411,8 +3411,8 @@
             ]
           },
           {
-            "label": "正确的记忆也会带偏AI",
-            "subtitle": "MemAdapter 配对试验发现，当当前证据足以定答时，准确的记忆也可能误导模型。",
+            "label": "记忆是对的，答案却错了？",
+            "subtitle": "Agent 记忆专题：分层记忆、离线整理，以及记忆把答案带偏",
             "key": "frontier-agent-memory",
             "isLeaf": true,
             "filePath": "frontier",
@@ -3421,7 +3421,7 @@
             "updatedAt": "2026-11-25",
             "interviewBaseHeat": 0,
             "quickRead": {
-              "text": "MemAdapter 的 75 道配对题中，准确且相关的记忆使准确率从 96.0% 降为 77.3%；原先答对的 72 道中有 14 道改错。记忆仍能帮助回答旧偏好，关键是区分当前事实与历史偏好。"
+              "text": "本期三条：Anthropic 把 Agent 记忆拆成原始记录、笔记、知识页和每次加载的一小段，并用离线整理在几层之间提炼；MemAdapter 论文测到加入准确且相关的记忆后，一组题的准确率从 96.0% 掉到 77.3%，召回后还要判断该不该用；一篇多模态记忆综述梳理 297 个记忆架构，按更新方式分为静态、动态、自演化三档。"
             },
             "cover": "https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/frontier-orig-anthropic-agent-memory-dreaming-1.webp",
             "sources": [
@@ -4047,9 +4047,9 @@
             "key": "spring-boot-auto-configuration",
             "isLeaf": true,
             "filePath": "backend/java",
-            "updatedAt": "2026-12-27",
+            "updatedAt": "2026-12-24",
             "quickRead": {
-              "text": "Boot 3.5 通过 AutoConfiguration.imports 发现候选，再按条件装配。有目标类型且没有业务 Bean 时注册默认实现；已有同类型业务 Bean 时默认值退让；缺目标类型时可跳过。条件装配测试不等同于验证候选发现或远端服务健康。"
+              "text": "自动配置是带条件的默认装配。Boot3.5通过AutoConfiguration.imports发现候选，结合类路径、属性、应用类型和已有Bean筛选；用户自定义Bean可使默认实现退让，不生效时先看版本、候选注册和条件报告。"
             },
             "interviewBaseHeat": 0,
             "interviewCount": 1,
@@ -4279,10 +4279,10 @@
             "contentStatus": "published",
             "heat": 48,
             "currRank": 5,
-            "updatedAt": "2026-12-27",
+            "updatedAt": "2026-12-24",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "先改库再删缓存，慢读仍能回填旧值。有效期从回填算，进程内缓存要单独失效。布隆过滤器覆盖不全时，阴性也不能直接拒绝。后台持久化用写时复制，高写入和长重写可能抬高内存峰值。"
+              "text": "数据库通常是权威，缓存回填、失效补偿与慢读竞态需单独处理。布隆假阳性只增加后续查询，覆盖不完整时阴性也不能直接拒绝。后台持久化用COW，fork不立即完整复制内存，但高写入和长重写可能产生很大峰值。"
             },
             "interviewCount": 38,
             "interviewCountBasis": "verified-public-posts"
@@ -5377,10 +5377,10 @@
             "contentStatus": "published",
             "heat": 25,
             "currRank": 5,
-            "updatedAt": "2026-12-27",
+            "updatedAt": "2026-11-28",
             "interviewBaseHeat": 10,
             "quickRead": {
-              "text": "客户端发出第三次握手的 ACK 时，服务端可能还在等确认。常规关闭时若末次 ACK 丢失，LAST-ACK 端重传 FIN，TIME-WAIT 端再回 ACK 并重启 2MSL。"
+              "text": "从状态机理解建连与关闭：末ACK丢失时LAST-ACK端重传FIN，TIME-WAIT端再次ACK并重启2MSL。"
             },
             "interviewCount": 15,
             "interviewCountBasis": "verified-public-posts"
@@ -5518,9 +5518,9 @@
             "contentStatus": "published",
             "heat": 5,
             "currRank": 4,
-            "updatedAt": "2026-12-27",
+            "updatedAt": "2026-10-19",
             "quickRead": {
-              "text": "沿“等哪把锁、谁持有、持有者又在等谁”追踪。互斥、持有并等待、不可剥夺、循环等待是四个必要条件。统一锁序能阻断这组锁的环。尝试失败只释放自己已拿到的锁，并限制重试次数。"
+              "text": "互斥、持有等待、不剥夺与循环等待形成死锁条件，固定锁序、减少嵌套或超时尝试可打破部分条件。tryLock 失败需释放已持资源并退避，避免从死锁变成忙等或活锁。"
             },
             "interviewBaseHeat": 1,
             "interviewCount": 4,
@@ -5891,7 +5891,7 @@
             "currRank": 5,
             "updatedAt": "2026-11-20",
             "quickRead": {
-              "text": "在普通浏览器脚本里，同步代码先执行。浏览器在微任务检查点按入队顺序处理微任务，包括执行期间新排入的项，之后才有可能渲染及运行后续任务。已兑现 Promise 的 then 回调和 queueMicrotask 都能加入微任务队列；await 何时恢复取决于等待对象的状态。微任务无限追加会让后续任务和绘制一直等待。"
+              "text": "浏览器每轮执行一个 task，接着清空所有 microtask（Promise.then、await 之后的代码），然后才可能渲染，再进入下一轮。所以当前 task 里已入队的 microtask（如已 resolve 的 Promise 的 then）一定在下一个 task（如 setTimeout 回调）之前执行；microtask 无限追加会卡死页面。"
             },
             "interviewBaseHeat": 10,
             "interviewCount": 6,

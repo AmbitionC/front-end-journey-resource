@@ -1,10 +1,10 @@
 ## Function Calling 到底是什么
 
-大模型擅长理解自然语言，却不应该直接访问数据库、付款接口或操作系统。以应用自定义的函数为例，Function Calling（也称 Tool Calling）让应用把可用工具及参数 Schema 告诉模型。**模型提出调用，应用校验并执行。** 提供方托管的工具可以在提供方一侧执行，接入时先分清谁能动用哪份资源。
+大模型擅长理解自然语言，却不应该直接访问数据库、付款接口或操作系统。Function Calling（也称 Tool Calling）在二者之间建立了一份结构化契约：应用把可用工具及参数 Schema 告诉模型；模型决定是否建议调用某个工具；**真正的校验和执行始终由应用完成**。
 
 它让模型从“只会说话”扩展到查询订单、搜索知识库、调用计算器或生成工单，但并没有自动解决权限、安全和业务正确性。
 
-![应用把消息和工具定义送给模型，Responses API 的 function_call 携带工具名、参数和 call_id；应用先验证结构、业务和权限，再按风险执行并限制超时、对写入防重。结果用 function_call_output 绑定原调用，模型继续或回答，最终结果需要业务验收。](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/function-calling-propose-validate-execute-anim-v2.dark.png)
+![应用把消息和工具定义发给模型，模型要么直接给出最终回答，要么提出带工具名、JSON 参数和 call_id 的工具调用；应用依次做结构、业务和权限三层校验，不通过就返回可枚举的错误，通过后按风险等级执行，只读直接执行、可撤销写入给预览、高风险写入确认最终参数；结果绑定原 call_id 作为数据回到模型，模型继续调用或回答](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/function-calling-propose-validate-execute-anim.dark.png)
 *图：左边模型只提议，右边应用校验并执行；工具结果绑定原 call_id 回到模型，模型可以继续调用或回答。副作用按风险分级处理，最终回答仍需按业务目标验收。*
 
 ## 一、完整闭环，而不是一次函数调用
@@ -34,7 +34,7 @@
 const tools = [{
   type: "function" as const,
   name: "get_weather",
-  description: "仅用于新加坡天气演示，返回固定样例，不能查询实时天气",
+  description: "查询指定城市当前天气；仅用于实时天气问题",
   strict: true,
   parameters: {
     type: "object",
@@ -66,7 +66,7 @@ const tools = [{
 
 ## 三、用 Responses API 跑通工具循环
 
-把上面的 `tools` 和下面的循环放在同一个支持顶层 `await` 的 TypeScript ES 模块里。示例沿用 OpenAI Node SDK 7.45.1 的接口，需安装对应的 `openai` 包，设置 `OPENAI_API_KEY`，并选用账号可用的 `OPENAI_MODEL`。天气数据是固定的，调用模型仍要联网。读这段代码时，先看它会返回 `answer` 还是 `stop`。本例仅做过离线回放，未接真实模型或做静态类型检查。
+下面以 OpenAI Node SDK 7.45.1 展示 Responses API 的基本模式；以下工具定义与循环片段已用 TypeScript 7.0.2 做静态类型核对，`validateWeatherArgs` 仍需由应用实现，本文未连接真实模型执行。模型名通过环境变量配置，接入时还须核对实际模型与 API 可用性。
 
 ```ts
 import OpenAI from "openai";
@@ -74,75 +74,52 @@ import { toResponseInputItems } from "openai/lib/responses/ResponseInputItems";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-function weatherResult(call: { name: string; arguments: string }) {
-  if (call.name !== "get_weather") return { error: "UNKNOWN_TOOL" };
-  let args: Record<string, unknown>;
-  try {
-    args = JSON.parse(call.arguments);
-  } catch {
-    return { error: "INVALID_JSON" };
-  }
-  if (!args || typeof args !== "object" || Array.isArray(args) ||
-      Object.keys(args).length !== 2 || typeof args.city !== "string" ||
-      (args.unit !== "celsius" && args.unit !== "fahrenheit")) {
-    return { error: "INVALID_ARGS" };
-  }
-  const { city, unit } = args;
-  if (city !== "新加坡") return { error: "UNSUPPORTED_CITY" };
-  const temperature = unit === "celsius" ? 29 : 29 * 9 / 5 + 32;
-  return { city, unit, temperature, condition: "rain", demo: true };
+async function getWeather(city: string, unit: string) {
+  // 真实项目在这里调用受控的天气服务
+  return { city, unit, temperature: 29, condition: "rain" };
 }
 
-async function run() {
-  const input: OpenAI.Responses.ResponseInput = [{
-    role: "user",
-    content: "用演示数据给我看新加坡的天气，注明是样例。",
-  }];
-  const maxRounds = 4;
-  let remainingCalls = 4;
-  for (let round = 1; round <= maxRounds; round++) {
-    const response = await openai.responses.create({
-      model: process.env.OPENAI_MODEL ?? "gpt-5-mini", input, tools,
+let input: OpenAI.Responses.ResponseInput = [{
+  role: "user",
+  content: "新加坡现在天气如何？",
+}];
+
+for (let round = 0; round < 4; round += 1) {
+  const response = await openai.responses.create({
+    model: process.env.OPENAI_MODEL ?? "gpt-5-mini",
+    input,
+    tools,
+  });
+
+  input.push(...toResponseInputItems(response.output));
+  const calls = response.output.filter((item) => item.type === "function_call");
+
+  if (calls.length === 0) {
+    console.log(response.output_text);
+    break;
+  }
+
+  for (const call of calls) {
+    if (call.name !== "get_weather") throw new Error("UNKNOWN_TOOL");
+    const args = JSON.parse(call.arguments);
+    validateWeatherArgs(args); // Zod/Ajv + 业务约束
+    const result = await getWeather(args.city, args.unit);
+
+    input.push({
+      type: "function_call_output",
+      call_id: call.call_id,
+      output: JSON.stringify(result),
     });
-    if (response.status !== "completed") return { stop: "NOT_COMPLETED" };
-    if (response.output.some(item => item.type === "message" &&
-        item.content.some(part => part.type === "refusal"))) {
-      return { stop: "REFUSAL" };
-    }
-    const calls = response.output.filter(item => item.type === "function_call");
-    if (!calls.length) {
-      const text = response.output_text.trim();
-      return text ? { answer: text } : { stop: "EMPTY_OUTPUT" };
-    }
-    if (round === maxRounds) return { stop: "ROUND_LIMIT" };
-    if (calls.length > remainingCalls) return { stop: "CALL_LIMIT" };
-
-    remainingCalls -= calls.length;
-    input.push(...toResponseInputItems(response.output));
-    for (const call of calls) {
-      input.push({
-        type: "function_call_output",
-        call_id: call.call_id,
-        output: JSON.stringify(weatherResult(call)),
-      });
-    }
   }
-  return { stop: "ROUND_LIMIT" };
-}
-
-try {
-  console.log(await run());
-} catch {
-  console.log({ stop: "REQUEST_OR_PROTOCOL_ERROR" });
 }
 ```
 
-假设模型连续四轮都要求查天气。前三轮各查一次，第四轮再查，已经没有下一轮能读到结果了。所以这里允许第四轮直接回答，若它仍要调用，就在执行前返回 `ROUND_LIMIT`。再换个条件，第一轮就提出五次调用，超过四次的总预算，整批不执行，返回 `CALL_LIMIT`。这两个上限是示例的应用策略。
+几个容易忽略的点：
 
 - 在这里固定的 SDK 版本中，按 [官方 Node 示例](https://developers.openai.com/api/docs/guides/function-calling#handling-function-calls)使用 `toResponseInputItems` 规范化历史输出，再加入下一轮输入；保留可回传的推理和调用项，并去除输出专用字段。辅助函数与类型应按所用 SDK 版本核对。
 - `call_id` 是工具请求与结果之间的关联键，不能用数组位置代替。
 - 一轮可能有多个调用；只有互不依赖、无冲突的调用才适合并行执行。
-- 这里每个送去处理的调用占一次预算，参数出错也算。预算恰好用完时仍可在剩余轮次里接收最终回答。`stop` 是交给调用方处理的停止原因，不能当作业务成功。
+- 设置最大轮数，防止模型在工具之间无限循环。
 - 工具异常要转换成受控结果或错误类型，不要把堆栈、密钥和内部地址返回给模型。
 
 不同提供方的字段名与消息回传规则可能不同，换模型时应做协议适配层，不能只替换 `baseURL` 就认为完成迁移。
@@ -151,7 +128,7 @@ try {
 
 下面以 [OpenAI `/v1/responses` 的流式事件合同](https://developers.openai.com/api/docs/guides/function-calling#streaming)为例，按 2026-10-29 的官方文档核对；接入时仍须固定实际提供方、API 与 SDK 版本。参数的字符串分片还不是一次可执行调用。
 
-1. 收到 `response.output_item.added` 的 `function_call` 项时，登记工具名、`call_id` 和 item ID。先按请求对应的响应流隔离，再按 `output_index` 和 `item_id` 区分调用。可从 `response.created` 里的 `response.id` 记录所属响应，不要假设每个增量都带它。
+1. 收到 `response.output_item.added` 的 `function_call` 项时，登记工具名、`call_id` 和 item ID；按所属 `response_id` 与 `output_index`/`item_id` 分开保存缓冲，不能把不同调用的分片混在一起。
 2. 将相应的 `response.function_call_arguments.delta` 按事件顺序追加到该调用的参数缓冲。不要用 token 数、花括号配对或“当前刚好能解析 JSON”判断完成。
 3. 依据该 API 的 `response.function_call_arguments.done` 完整参数，以及 `response.output_item.done` 的完整调用项核对身份与参数。确认调用完成后，才解析 JSON，并依次执行 Schema、业务和权限校验；重复完成事件不能重复触发写操作。
 
@@ -171,7 +148,7 @@ try {
 
 ### 3. 权限验证
 
-权限依据必须来自登录态和服务端数据。下面的取消订单片段假设 `id` 唯一，`Session` 和 `db` 由应用提供。模型只给 `orderId`，`userId` 取自登录态。假设用户看预览时订单还待处理，确认时已经发货，哪一行能挡住这次取消？
+权限依据必须来自登录态和服务端数据，而不是模型参数。比如工具参数只接收 `orderId`，`userId` 从 session 读取，再查询订单是否属于当前用户。
 
 ```ts
 async function cancelOrder(orderId: string, session: Session) {
@@ -184,7 +161,7 @@ async function cancelOrder(orderId: string, session: Session) {
 }
 ```
 
-`where` 要求订单仍属于当前用户且处于 `PENDING`。已经发货时更新零行，不能报取消成功，也不能仅凭零行判断是无权、订单不存在还是状态变了。这里用 [Prisma 的条件更新与计数返回](https://www.prisma.io/docs/orm/v7/prisma-client/queries/transactions#optimistic-concurrency-control) 把检查和写入合在一起，避免先查再按 ID 无条件覆盖。即便更新一行，也只证明本地状态变了，不能据此报退款成功。
+上例采用 [Prisma 的条件更新与计数返回](https://www.prisma.io/docs/orm/v7/prisma-client/queries/transactions#optimistic-concurrency-control)，把归属和允许状态放进同一更新条件，避免“先查可取消、再按 ID 无条件写入”覆盖并发状态变化。它只演示本地订单状态转换；真实取消若涉及退款或其他系统，仍需独立的幂等与恢复合同。
 
 ## 五、副作用必须单独治理
 
@@ -198,7 +175,7 @@ async function cancelOrder(orderId: string, session: Session) {
 
 确认页面应展示**最终真实参数**，而不是只问“是否继续”。用户确认后，服务端仍需重新检查资源状态，避免确认与执行之间发生变化。
 
-取消请求发出后超时，新一轮模型换了 `call_id`，能再退一次款吗？`call_id` 只配对本轮请求和回执。服务端应为**同一次已确认的业务操作**保存稳定的幂等键，绑定用户、动作、对象与最终参数，记录执行状态和结果。超时后先按原键查证，结果未知就保持待核对。下游支持幂等时才按其约定用原键重试，例如 [Stripe 对幂等请求的约定](https://docs.stripe.com/api/idempotent_requests)。另一次独立操作要用新键。
+写操作还需要幂等键。例如网络重试不能重复创建工单或扣款。幂等键应与用户、动作和业务对象绑定，由服务端持久化执行结果。
 
 ## 六、工具输出也不可信
 
@@ -227,7 +204,7 @@ async function cancelOrder(orderId: string, session: Session) {
 }
 ```
 
-“查汇率”和“查余额”互不依赖时可以并行。即使余额先回来，也要把它绑定到查余额的 `call_id`。如果创建订单依赖库存检查，就得等检查结果，提交时还要防止库存已被占用。多个工具修改同一资源时，可用串行执行、事务或版本校验处理冲突。
+并行调用前要检查依赖关系。例如“查汇率”和“查余额”可以并行，“创建订单”必须等“查询库存”完成。多个工具修改同一资源时应串行，或使用事务和版本号处理冲突。
 
 为每个工具配置：单次超时、最大并发、熔断、重试上限和输出大小上限。模型循环本身还要有总时间预算和总调用次数预算。
 

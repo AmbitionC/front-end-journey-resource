@@ -143,7 +143,6 @@
           {
             "label": "字节 Agent：任务取消、Spring 配置与并发执行",
             "key": "bytedance-base-45",
-            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "中国交易与广告",
@@ -153,7 +152,6 @@
           {
             "label": "字节全栈一二面：调度器、流式恢复与浏览器网络",
             "key": "bytedance-base-53",
-            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "中国交易与广告",
@@ -210,8 +208,7 @@
             "updatedAt": "2026-08-30",
             "department": "Seed（豆包）",
             "roleCategory": "Agent 与后端工程",
-            "role": "Agent 开发",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent 开发"
           }
         ]
       },
@@ -233,8 +230,7 @@
             ],
             "updatedAt": "2026-08-29",
             "department": "AML / 火山方舟",
-            "roleCategory": "Agent 与后端工程",
-            "contentFormat": "short-qa-v2"
+            "roleCategory": "Agent 与后端工程"
           }
         ]
       },
@@ -263,7 +259,6 @@
           {
             "label": "字节全栈与测试：JVM、并发与 SQL 排查",
             "key": "bytedance-base-56",
-            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "TikTok",
@@ -411,7 +406,6 @@
           {
             "label": "字节 AI 全栈实习：记忆提炼、群聊搜索与 AI Coding",
             "key": "bytedance-base-48",
-            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "抖音",
@@ -458,7 +452,6 @@
         "children": [
           {
             "key": "bytedance-base-59",
-            "contentFormat": "short-qa-v2",
             "label": "字节 Agent 暑期一面：优化证据、指令偏差与长上下文",
             "isLeaf": true,
             "filePath": "bytedance/base",
@@ -515,7 +508,7 @@
               "随机采样"
             ],
             "updatedAt": "2026-10-03",
-            "contentFormat": "short-qa-v2",
+            "contentFormat": "short-qa-v1",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
             "role": "Agent"
@@ -549,7 +542,7 @@
               "链表"
             ],
             "updatedAt": "2026-10-03",
-            "contentFormat": "short-qa-v2",
+            "contentFormat": "short-qa-v1",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
             "role": "Ai应用开发"
@@ -568,8 +561,7 @@
             "updatedAt": "2026-10-02",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "Agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent开发"
           },
           {
             "label": "字节 Agent Infra 校招：运行时、MySQL 与 LRU",
@@ -584,8 +576,7 @@
             "updatedAt": "2026-10-02",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "Agent 开发",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent 开发"
           },
           {
             "label": "字节 Agent 后端实习一面：LangGraph、评测集与混合检索",
@@ -601,8 +592,7 @@
             "updatedAt": "2026-10-02",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "Agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent开发"
           },
           {
             "label": "字节 Agent 开发一面：推理缓存、网络与存储基础",
@@ -635,8 +625,7 @@
             "updatedAt": "2026-10-02",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "Agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent开发"
           },
           {
             "label": "字节 Agent 开发一面：RAG、AI Coding 与高并发系统（2026 年 8 月）",
@@ -652,8 +641,7 @@
             "updatedAt": "2026-08-26",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "agent开发"
           },
           {
             "label": "字节一面：Agent 项目、Skill、MCP 与后端基础",
@@ -702,8 +690,7 @@
             "updatedAt": "2026-10-02",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "AI Agent",
-            "contentFormat": "short-qa-v2"
+            "role": "AI Agent"
           },
           {
             "label": "字节 AI 应用开发一面：Agent 与 RAG",
@@ -788,8 +775,7 @@
             "updatedAt": "2026-08-23",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "agent开发"
           },
           {
             "label": "字节后端开发秋招二面（2026 年 8 月）",
@@ -805,8 +791,7 @@
             "updatedAt": "2026-08-23",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "后端开发",
-            "contentFormat": "short-qa-v2"
+            "role": "后端开发"
           },
           {
             "label": "字节 Agent 开发日常实习一面（2026 年 8 月）",
@@ -822,8 +807,7 @@
             "updatedAt": "2026-10-02",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
-            "role": "agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "agent开发"
           },
           {
             "label": "字节 Agent 一面：会话记忆、并发更新与算法",
@@ -854,7 +838,7 @@
               "训练"
             ],
             "updatedAt": "2026-10-03",
-            "contentFormat": "short-qa-v2",
+            "contentFormat": "short-qa-v1",
             "department": "其他",
             "roleCategory": "Agent 与后端工程",
             "role": "后端开发"
@@ -934,7 +918,6 @@
           {
             "label": "字节全栈：多智能体导购、客户端与系统评测",
             "key": "bytedance-base-43",
-            "contentFormat": "short-qa-v2",
             "isLeaf": true,
             "filePath": "bytedance/base",
             "department": "其他",
@@ -2117,8 +2100,7 @@
             "updatedAt": "2026-10-02",
             "department": "阿里云",
             "roleCategory": "Agent 与 AI 应用",
-            "role": "Agent",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent"
           },
           {
             "label": "阿里云可观测存储 AI Agent 工程岗一面：存储性能与查询优化",
@@ -2363,8 +2345,7 @@
             "updatedAt": "2026-10-19",
             "department": "淘天",
             "roleCategory": "Agent 与全栈工程",
-            "role": "Agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent开发"
           },
           {
             "label": "阿里淘天 Agent 算法一面：任务构造、轨迹与训练路线",
@@ -4458,8 +4439,7 @@
             "updatedAt": "2026-10-02",
             "department": "其他",
             "roleCategory": "Agent 与 AI 应用",
-            "role": "Agent开发",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent开发"
           },
           {
             "label": "vivo 多模态算法：重排候选与多意图评测",
@@ -4691,8 +4671,7 @@
             "updatedAt": "2026-10-19",
             "department": "Keeta",
             "roleCategory": "Agent 与全栈工程",
-            "role": "Agent开发（智能客服方向）",
-            "contentFormat": "short-qa-v2"
+            "role": "Agent开发（智能客服方向）"
           }
         ]
       },

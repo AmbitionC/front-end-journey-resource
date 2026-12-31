@@ -1,4 +1,4 @@
-![Docker Compose 的 Agent 服务栈。同一项目的服务都在一个共享网络的示例里，服务名就是 hostname：agent-api 按服务名连接 postgres:5432，并把 3000 端口映射到宿主机；postgres 配了 healthcheck（pg_isready），数据放在命名卷 pgdata；redis 做任务队列；qdrant 是向量库，数据放在命名卷。depends_on 加上 condition: service_healthy 才会等依赖真正就绪再启动 api。本例非 external 命名卷在 docker compose down 时保留，down -v 删除。.env 文件不进 Git，密钥单独注入。depends_on 只表达启动顺序，不保证依赖一直可用，应用仍然要重试连接。Compose 常用于本地开发和集成测试，单机生产需评估运维边界](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/docker-compose-service-dependency-network-v2.dark.png)
+![Docker Compose 的 Agent 服务栈。同一项目的服务都在一个共享网络里，服务名就是 hostname：agent-api 按服务名连接 postgres:5432，并把 3000 端口映射到宿主机；postgres 配了 healthcheck（pg_isready），数据放在命名卷 pgdata；redis 做任务队列；qdrant 是向量库，数据放在命名卷。depends_on 加上 condition: service_healthy 才会等依赖真正就绪再启动 api。命名卷在 docker compose down 时保留，加 -v 才删除。.env 文件不进 Git，密钥单独注入。depends_on 只表达启动顺序，不保证依赖一直可用，应用仍然要重试连接。Compose 主要用于本地开发和集成测试，不是生产部署](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/docker-compose-service-dependency-network-v2.dark.png)
 *图：同一项目的服务共享网络、按服务名互连；depends_on 配合健康检查只管启动顺序，数据放命名卷，密钥单独注入。*
 
 ---
@@ -7,7 +7,7 @@ Docker Compose 用 YAML 声明多容器应用的 services、networks、volumes�
 
 ## 定位：本地开发与测试的多容器编排
 
-Docker Compose 常用于**本地开发和集成测试**，也可用于符合可用性、备份、安全要求的单机生产。它解决的问题是：一个 Agent 系统往往依赖多个基础服务（LLM 代理、任务队列、向量检索、关系存储），手动逐一启动和配置既繁琐又容易出错。
+Docker Compose 的核心价值在于**本地开发和集成测试**，而不是生产部署。它解决的问题是：一个 Agent 系统往往依赖多个基础服务（LLM 代理、任务队列、向量检索、关系存储），手动逐一启动和配置既繁琐又容易出错。
 
 | 场景 | 推荐方案 |
 |------|---------|
@@ -55,7 +55,7 @@ services:
       dockerfile: Dockerfile
       target: dev              # 多阶段构建，开发 stage
     ports:
-      - "127.0.0.1:3000:3000"
+      - "3000:3000"
     env_file:
       - .env                   # 从 .env 文件加载所有变量
     environment:
@@ -111,15 +111,14 @@ services:
 
   # ---- Qdrant：向量数据库 ----
   qdrant:
-    # 固定到已确认包含 ./qdrant healthcheck 的镜像 tag 或 digest
-    image: ${QDRANT_IMAGE:?set a verified image}
+    image: qdrant/qdrant:latest
     ports:
-      - "127.0.0.1:6333:6333"            # REST API
-      - "127.0.0.1:6334:6334"            # gRPC
+      - "6333:6333"            # REST API
+      - "6334:6334"            # gRPC
     volumes:
       - qdrantdata:/qdrant/storage
     healthcheck:
-      test: ["CMD", "./qdrant", "healthcheck"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:6333/healthz || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -147,7 +146,7 @@ graph TD
 
     B -->|healthcheck<br/>pg_isready| B
     C -->|healthcheck<br/>redis-cli ping| C
-    D -->|healthcheck<br/>Qdrant readiness| D
+    D -->|healthcheck<br/>curl /healthz| D
 
     style A fill:#4A90D9,color:#fff
     style B fill:#336791,color:#fff
@@ -155,7 +154,7 @@ graph TD
     style D fill:#FF6B35,color:#fff
 ```
 
-`agent-api` 首次启动前等待三个健康探针通过，但服务可能随后重启或失去连接，应用仍需有界重试。Qdrant 探针须匹配已确认含该 healthcheck 子命令的镜像，不能假设镜像内部装有 curl；旧镜像选其实际支持的就绪探针，或使用 service_started 加应用重试。示例密码仅限隔离本地，不是部署凭据。
+`agent-api` 在三个依赖服务全部通过 healthcheck 后才会启动，避免了连接失败导致的启动崩溃。
 
 ## 环境变量管理
 
@@ -265,14 +264,14 @@ docker compose exec agent-api sh
 # 停止并删除容器（保留 volume 和镜像）
 docker compose down
 
-# 停止并删除容器 + 本项目管理的 volume（⚠️ 数据可能丢失；external 不删）
+# 停止并删除容器 + volume（⚠️ 数据库数据会丢失）
 docker compose down -v
 
 # 只重启某个服务（不重建镜像）
 docker compose restart agent-api
 
-# 仅当移除 agent-api 固定宿主端口、前置网关承担单一端口时再扩容
-# docker compose up -d --scale agent-api=3
+# 水平扩展服务副本
+docker compose up -d --scale agent-api=3
 
 # 查看服务配置的最终合并结果（调试 override 文件）
 docker compose config
@@ -298,7 +297,7 @@ docker compose config
 ### 常见误区
 
 - **误区：生产环境直接用 Compose 部署多实例服务**。Compose 没有跨主机调度、自动故障转移和负载均衡能力。多副本场景应使用 Kubernetes、Docker Swarm 或云托管服务（如 Cloud Run、ECS）。
-- **误区：不配置 healthcheck，只用 `depends_on: service_started`**。`service_started` 只等容器进程启动，数据库初始化可能需要数秒，此时连接仍可能失败。必须配合 healthcheck 使用 `condition: service_healthy`。
+- **误区：不配置 healthcheck，只用 `depends_on: service_started`**。`service_started` 只等容器进程启动，数据库初始化可能需要数秒，此时连接必然失败。必须配合 healthcheck 使用 `condition: service_healthy`。
 - **误区：把 `.env` 文件提交到 Git**。`.env` 通常含有数据库密码和 API Key，必须加入 `.gitignore`，用 `.env.example` 提供模板。
 - **误区：开发时挂载 `./:/app` 后 node_modules 被宿主机目录覆盖**。正确做法是在 `volumes` 中额外添加 `- /app/node_modules` 匿名卷，让容器内的 node_modules 不被覆盖。
 
@@ -307,7 +306,7 @@ docker compose config
 - 使用 `compose.yaml`（V2 格式），去掉 `version` 字段，服务都配置 healthcheck。
 - 敏感变量通过 `.env` 注入，代码库只保留 `.env.example`。
 - 开发/生产配置用 override 文件分离：`compose.yaml`（基础）+ `compose.override.yaml`（开发自动加载）+ `compose.prod.yaml`（生产手动指定）。
-- 有状态服务按备份与权限要求选 named volume 或受控 bind mount；两者都能持久化。
+- 数据库等有状态服务始终使用 named volume，不用 bind mount 存储数据。
 
 ### 面试要点
 
@@ -315,7 +314,7 @@ docker compose config
 - **服务间如何互相访问**：同一 Compose 网络内，服务通过服务名作为 hostname 直接通信（如 `postgres:5432`），Docker 内置 DNS 负责解析，无需知道 IP。
 - **Compose V1 和 V2 的主要区别**：命令从 `docker-compose` 变为 `docker compose`，配置文件从 `docker-compose.yml` 变为 `compose.yaml`，`version` 字段废弃，V2 由 Go 实现性能更好。
 - **Volume bind mount 和 named volume 的区别**：bind mount 映射宿主机目录，适合开发热重载；named volume 由 Docker 管理，适合生产数据持久化，容器重建后数据不丢失。
-- **`docker compose down -v` 的风险**：会删除本项目管理的命名卷及附加匿名卷，外部卷不删；未备份的数据可能永久丢失，生产环境严禁随意执行。
+- **`docker compose down -v` 的风险**：会同时删除 named volumes，数据库数据永久丢失，生产环境严禁随意执行。
 
 ## 练一练
 

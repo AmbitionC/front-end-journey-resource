@@ -21,18 +21,15 @@ client → application gateway/BFF → model provider
 ```ts
 const subject = await authenticate(request);
 const input = parseAndValidate(await request.json());
-// 服务端核验用户在所请求租户的成员资格和权限，再得到可信租户 ID
-const tenantId = await resolveAuthorizedTenant(subject, input.tenantId);
-const boundInput = { ...input, tenantId };
 
 await authorize(subject, {
   action: "model.generate",
-  tenantId,
-  resourceId: boundInput.conversationId,
+  tenantId: input.tenantId,
+  resourceId: input.conversationId,
 });
 
-await enforceQuota(subject, estimateWorstCaseCost(boundInput));
-return invokeModelWithServerCredential(boundInput);
+await enforceQuota(subject, estimateWorstCaseCost(input));
+return invokeModelWithServerCredential(input);
 ```
 
 `tenantId` 不能直接相信客户端。它应来自已验证会话或服务端映射，并贯穿检索过滤、缓存键和日志。
@@ -86,7 +83,7 @@ OWASP API Top 10 也提醒“不受限资源消耗”和“不安全消费第三
 - 客户端只能调用固定业务接口，不能任意转发供应商请求；
 - 对话、文件、工具和租户都有对象级授权；
 - 最大输入、输出、并发、时长和费用均有硬上限；
-- 工具执行再次授权，由执行端在有效窗口内按稳定幂等键原子去重，未知写入先对账；
+- 工具执行再次授权，并使用幂等键保护副作用；
 - 密钥可独立轮换与撤销，泄漏响应流程经过演练；
 - 日志默认脱敏且有保留、访问与删除策略。
 

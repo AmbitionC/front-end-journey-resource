@@ -25,7 +25,7 @@ ACE 的回答是把上下文看作一本不断充实的手册，而不是一段�
 | 反思者 | 轨迹、评分结果 | 这次哪里做对了、哪里做错了、哪些条目有帮助或有误导 |
 | 整理者 | 反思结果、当前手册 | 一组增量操作：新增条目、修改某条、调整计数 |
 
-ACE 的角色设计把反思和整理分开；本项目简化版用一次模型调用生成增量操作，代码负责应用与修剪。反思者只管从一次运行里看出教训，整理者只管维护手册的结构。让一个模型同时做两件事，它会倾向于顺手重写整本手册。
+把反思和整理分开是有意的。反思者只管从一次运行里看出教训，整理者只管维护手册的结构。让一个模型同时做两件事，它会倾向于顺手重写整本手册。
 
 ## 手册的数据结构
 
@@ -69,12 +69,10 @@ def apply(playbook: list[PlaybookItem], deltas: list[Delta]) -> list[PlaybookIte
             new_id = next_id(d.section, items)
             items[new_id] = PlaybookItem(new_id, d.section, d.content)
         elif d.op == "update":
-            if d.item_id in items:
-                items[d.item_id] = replace(items[d.item_id], content=d.content or items[d.item_id].content)
+            items[d.item_id].content = d.content
         elif d.op == "mark":
-            if d.item_id in items:
-                it = items[d.item_id]
-                items[d.item_id] = replace(it, helpful=it.helpful + d.helpful, harmful=it.harmful + d.harmful)
+            items[d.item_id].helpful += d.helpful
+            items[d.item_id].harmful += d.harmful
     return list(items.values())
 ```
 
@@ -84,25 +82,21 @@ def apply(playbook: list[PlaybookItem], deltas: list[Delta]) -> list[PlaybookIte
 
 只增不减的手册会无限变长。ACE 把这一步叫增长与精炼，论文里的做法是前两条，第三条是本项目加的：
 
-- **去重。** 论文使用相似条目的精炼思路；当前简化实现使用 SequenceMatcher 文本相似度大于0.9时跳过新增近重复条目，不是向量检索合并。
+- **去重。** 用向量相似度找出内容相近的条目，合并成一条，计数相加。
 - **懒修剪。** 可以每次更新后都精炼，也可以等手册长度超过设定的预算时再做。本项目用后一种。
 - **淘汰（本项目的设计）。** 误导次数明显多于帮助次数的条目，移除。论文给每个条目记了帮助和误导的次数，但没有规定这样一条淘汰规则。
 
 ```python
-def refine(items: list[PlaybookItem], budget_chars: int = 3000) -> list[PlaybookItem]:
-    kept = [i for i in items if not (i.harmful >= 3 and i.harmful > i.helpful)]
-    if sum(len(i.content) for i in kept) > budget_chars:
-        ranked = sorted(kept, key=lambda i: i.helpful - i.harmful, reverse=True)
-        total, chosen = 0, set()
-        for i in ranked:
-            if total + len(i.content) <= budget_chars:
-                chosen.add(i.id)
-                total += len(i.content)
-        kept = [i for i in kept if i.id in chosen]
-    return kept
+def refine(items: list[PlaybookItem], budget_tokens: int) -> list[PlaybookItem]:
+    items = merge_near_duplicates(items, threshold=0.9)
+    items = [i for i in items if not (i.harmful >= 3 and i.harmful > i.helpful)]
+    if count_tokens(items) > budget_tokens:
+        items.sort(key=lambda i: i.helpful - i.harmful, reverse=True)
+        items = take_within_budget(items, budget_tokens)
+    return items
 ```
 
-当前修剪预算为3000字符，不等于3000 token；淘汰条件里的3次是本项目起步值，不是论文参数。
+相似度阈值 0.9、淘汰条件里的 3 次，是本项目的起步值，不是论文给的参数。
 
 ## 手册怎么进上下文
 

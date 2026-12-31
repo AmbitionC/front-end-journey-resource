@@ -222,12 +222,11 @@ Tool Calling 是结构化请求工具能力，MCP 是宿主与工具服务交互
 
 检查点保存执行状态并与线程或会话标识关联，恢复时从持久化状态继续。若重放会重新调用外部工具，仍须幂等或结果对账，检查点不是跨系统事务。
 
-<details data-binding-status="pending_semantic_verification">
+<details data-knowledge-key="event-loop">
 <summary>（37）二面：给定代码的输出顺序和结果是什么（图片缺失）？</summary>
-<p>关联知识点待核实。</p>
 </details>
 
-二面此题依赖缺失图片，无法确认代码、输出顺序与结果。拿到代码后先确认语言与涉及机制；若确为 JavaScript 异步代码，再分析同步栈、Promise 微任务与任务调度。不能编一个常见题替代原题。
+二面此题依赖缺失图片，无法确认代码、输出顺序与结果。拿到代码后逐步分析同步栈、Promise 微任务和任务调度，不能编一个常见题来替代原题。
 
 <details data-knowledge-key="browser-navigation-rendering">
 <summary>（38）在这个文档里面，我不希望这个 script 脚本阻塞它的执行，有哪些方法？(说了 defer 和 async)</summary>

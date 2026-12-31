@@ -172,9 +172,7 @@ interface ShardConfig {
 }
 
 export class ShardRouter {
-  constructor(private config: ShardConfig) {
-    if (!Number.isInteger(config.totalShards) || config.totalShards < 1 || config.dataSources.length !== config.totalShards) throw new RangeError("Invalid shard config");
-  }
+  constructor(private config: ShardConfig) {}
 
   /**
    * 根据 Sharding Key 解析目标 DataSource
@@ -184,7 +182,6 @@ export class ShardRouter {
 
     if (this.config.strategy === 'hash') {
       // Hash 取模：key 转为数字后取模
-      if (typeof shardingKey === "number" && (!Number.isSafeInteger(shardingKey) || shardingKey < 0)) throw new RangeError("Use stable string IDs or nonnegative safe integers");
       const numKey = typeof shardingKey === 'string'
         ? this.hashString(shardingKey)
         : shardingKey;
@@ -196,7 +193,6 @@ export class ShardRouter {
       shardIndex = await this.config.lookupFn(shardingKey);
     }
 
-    if (!Number.isInteger(shardIndex) || shardIndex < 0 || shardIndex >= this.config.totalShards) throw new RangeError("Invalid shard route");
     return this.config.dataSources[shardIndex];
   }
 
@@ -232,8 +228,7 @@ const router = new ShardRouter({
 // 单分片写入：Agent Session 按 userId 路由
 async function createAgentSession(userId: number, sessionData: object) {
   const ds = await router.resolve(userId);
-  // userId 来自已认证主体，sessionData 必须由服务端按允许字段解析
-  await ds.getRepository(AgentSession).save({ ...parseAllowedSessionFields(sessionData), userId });
+  await ds.getRepository(AgentSession).save({ userId, ...sessionData });
 }
 
 // 跨分片分页（谨慎使用）：全局最新 10 条日志
@@ -242,13 +237,12 @@ async function getLatestLogs(limit = 10) {
     ds.getRepository(AgentLog)
       .createQueryBuilder('log')
       .orderBy('log.createdAt', 'DESC')
-      .addOrderBy('log.globalId', 'DESC') // 已约定全局唯一的规范 ASCII ID；数据库排序规则须与应用一致
       .limit(limit)      // 每个分片取 limit 条
       .getMany()
   );
   // 应用层归并排序，取最终 Top N
   return allLogs
-    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || (a.globalId === b.globalId ? 0 : a.globalId > b.globalId ? -1 : 1))
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
     .slice(0, limit);
 }
 ```
@@ -323,7 +317,7 @@ try {
 ```
 ┌──┬───────────────────────────────────────────┬──────────────┬────────────┐
 │0 │         41 bit 毫秒时间戳（相对纪元）       │  10 bit 机器 │ 12 bit 序列│
-│符│  (2^41 ms ≈ 69 年，以配置纪元为起点)         │  ID（最多    │ 号（每毫秒 │
+│符│  (2^41 ms ≈ 69 年，自 2010 纪元起)         │  ID（最多    │ 号（每毫秒 │
 │号│                                            │  1024 节点） │ 最多 4096）│
 └──┴───────────────────────────────────────────┴──────────────┴────────────┘
 ```
@@ -337,17 +331,15 @@ class SnowflakeIdGen {
   private readonly epoch = 1577836800000n; // 2020-01-01 纪元
 
   constructor(machineId: number) {
-    if (!Number.isInteger(machineId) || machineId < 0 || machineId > 1023) throw new RangeError("Invalid machine ID");
-    this.machineId = BigInt(machineId); // 10 bit，拒绝掩码造成静默碰撞
+    this.machineId = BigInt(machineId & 0x3FF); // 10 bit
   }
 
   nextId(): bigint {
     let ts = BigInt(Date.now());
     if (ts < this.lastTimestamp) throw new Error('Clock moved backwards');
-    if (ts < this.epoch || ts - this.epoch >= (1n << 41n)) throw new RangeError("Timestamp outside ID epoch");
     if (ts === this.lastTimestamp) {
-      if (this.sequence === 4095) throw new Error("Sequence exhausted; retry after next millisecond");
-      this.sequence++; // 12 bit；不在事件循环忙等
+      this.sequence = (this.sequence + 1) & 0xFFF; // 12 bit
+      if (this.sequence === 0) ts = this.waitNextMs(ts);
     } else {
       this.sequence = 0;
     }
@@ -355,7 +347,11 @@ class SnowflakeIdGen {
     return ((ts - this.epoch) << 22n) | (this.machineId << 12n) | BigInt(this.sequence);
   }
 
-  // 生产必须有可靠、独占的机器ID分配与重启后的时间/序列安全协议。
+  private waitNextMs(current: bigint): bigint {
+    let ts = BigInt(Date.now());
+    while (ts <= current) ts = BigInt(Date.now());
+    return ts;
+  }
 }
 ```
 
@@ -379,14 +375,14 @@ class SnowflakeIdGen {
   → 各分片分别查 LIMIT 10 → 应用层归并排序 → 取 Top 10
   缺点：OFFSET 越大，每个分片要查的行越多，性能随 OFFSET 线性下降
 
-方案 2（当业务允许索引陈旧且确需全局检索时）：
+方案 2（推荐）：
   → 引入 Elasticsearch 冗余存储日志摘要，专门处理全局搜索/排序
   → DB 分片保留完整数据，ES 只做索引
 ```
 
 ### Agent 后端实践：对话历史分表策略
 
-对于存储 LLM 多轮对话的 `messages` 表，需按 session 查询为主时，可评估按独立生成的 `session_id` 做 Hash 分片：
+对于存储 LLM 多轮对话的 `messages` 表，推荐按 `session_id`（由 `user_id` 生成的雪花 ID）做 Hash 分片：
 
 - 每次对话查询只需命中单个分片（session 内所有消息的 session_id 相同）。
 - 历史消息冷热分离：超过 90 天的消息归档到冷存储（如 OSS + Parquet），热表保留近期数据。
@@ -418,7 +414,7 @@ class SnowflakeIdGen {
 
 - **跨库 JOIN 需要先澄清什么？** 同实例跨 schema JOIN 可以由数据库执行；独立节点的关联则要检查引擎支持、数据共置、过滤下推、网络和一致性合同。按实际计划与负载评估，不把“跨库”直接等同于应用全量拉取。
 
-- **雪花 ID 时钟回拨怎么处理？** 常见方案：检测到回拨时抛出异常（拒绝生成）；或等待时钟追上；或采用经验证的逻辑时钟和序列分配协议，确保同节点重启和回拨都不会重号。生产中应启用 NTP 时钟同步并监控时钟偏移。
+- **雪花 ID 时钟回拨怎么处理？** 常见方案：检测到回拨时抛出异常（拒绝生成）；或等待时钟追上；或记录上次时间戳，回拨时在序列号维度打补丁。生产中应启用 NTP 时钟同步并监控时钟偏移。
 
 - **分布式事务如何处理？** 先明确原子性、隔离、可补偿性、资源预留和失败恢复要求，再比较数据库事务、Saga、TCC 或消息模式。以 [Seata v2.6 TCC](https://seata.apache.org/docs/user/mode/tcc/)为例，业务要实现 Try 预留及 Confirm/Cancel；机制名称本身不能保证所需隔离或吞吐优势，补偿与重试也须按实际合同验证。
 

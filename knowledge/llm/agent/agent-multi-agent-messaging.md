@@ -1,17 +1,15 @@
-Planner 发出任务 `task-42`，Researcher 回了一条 `received`，随后同一份请求又到了。现在能把任务标成完成吗？该再做一遍吗？前一个判断要看任务结果，后一个要查这条消息和它要求的业务动作各自处理到了哪一步。
+多智能体系统中的消息既要承载业务内容，也要表达身份、因果、版本与交付状态。最危险的误解是把“消息已收到”当成“任务已完成”，或把重复消息当成新的指令再次执行副作用。
 
 ## 事件、命令与结果
 
 先区分三类语义：命令请求某个 Agent 做事；事件陈述已经发生的事实；结果回应某次任务。它们可以经过同一队列，但重试、权限和完成语义不同。`SendEmail` 命令的重复可能有副作用，`EmailSent` 事件应是不可变事实，结果则要关联原命令。
 
-[CloudEvents 规范](https://github.com/cloudevents/spec/blob/ce@stable/cloudevents/spec.md)把 event 与承载它的 message 分开，并定义 `id`、`source`、`specversion`、`type` 等上下文属性。在 [CloudEvents 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) 中，`source + id` 标识一个事件，重投同一事件可据此判重。下面借用这种思路，把路由和关联信息放在消息信封里。
+[CloudEvents 规范](https://github.com/cloudevents/spec/blob/ce@stable/cloudevents/spec.md)把 event 与承载它的 message 分开，并定义 `id`、`source`、`specversion`、`type` 等上下文属性；`source + id` 可用于识别重复事件。Agent 协议可借用这种 envelope，而不是把路由信息混入自然语言正文。
 
 ![Planner 经消息中间件向 Researcher 发出 task.requested，信封带 messageId、correlationId、causationId、type 和 planVersion；Researcher 回 received 只表示收到；中间件重投同一条消息，Researcher 按 messageId 去重丢弃；随后回报 running；Planner 改计划到版本 6 后，按版本 5 生成的结果迟到，只记录不覆盖新计划](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/agent-multi-agent-messaging-dedup-late-anim.dark.png)
-*图：沿 `msg-01` 追一次重投，再沿 `task-42` 追一次迟到。图中两次请求来自同一发件方，“已处理”指已登记这份请求。`received`、`running` 和提交结果是三个不同的进度点。*
+*图：received 只确认收到，running 是进度，result 才是结果；重投靠 messageId 去重，迟到结果按 planVersion 对账。*
 
 ## 一个可审计的消息信封
-
-这是自定义信封示例。`data` 留空，只展示信封字段。`schemaVersion` 是这个应用的格式版本。
 
 ```json
 {
@@ -31,9 +29,7 @@ Planner 发出任务 `task-42`，Researcher 回了一条 `received`，随后同�
 }
 ```
 
-一个 `conversationId` 下可以有多个任务。`messageId` 标识一条消息，重投时沿用原 ID。假设 Researcher 直接回复 `msg-01`，回执用新的 `messageId`（如 `msg-02`），沿用 `correlationId=task-42`，把直接触发它的 `msg-01` 写入 `causationId`。这样既能找出同一个任务的所有消息，又能知道某条回复针对哪次请求。
-
-`schemaVersion` 决定怎样解析，`planVersion` 表示依据哪版计划工作。接收方还要核对计划是否仍有效，按约定的结构校验 `data`，不能因为信封格式正确就信任内容。
+`messageId` 标识这一次消息；`correlationId` 把请求、进度和结果归为同一任务；`causationId` 形成因果链；`schemaVersion` 支持演进；`planVersion` 防止迟到结果污染新计划。正文 `data` 仍要按 schema 校验并视为不可信输入。
 
 [CloudEvents Primer](https://github.com/cloudevents/spec/blob/ce@stable/cloudevents/primer.md)解释了 context attributes、事件唯一性与传输绑定。敏感数据不应为了路由方便出现在可广泛索引的 context 字段中；只放最小标识，详细内容使用受控引用。
 
@@ -43,28 +39,22 @@ Planner 发出任务 `task-42`，Researcher 回了一条 `received`，随后同�
 
 对长任务，推荐分离：
 
-1. `task.requested`：请求执行，是否受理由接收方另行确认。
-2. `task.status.changed`：报告 pending、running、blocked、done 等状态。
-3. `task.result.published`：提交结构化结果与证据，交给负责验收的一方。
+1. `task.requested`：命令被接受或拒绝；
+2. `task.status.changed`：pending/running/blocked/done；
+3. `task.result.published`：结构化结果与证据；
 4. `task.cancel.requested` / `task.cancelled`：请求取消与确认取消。
 
-这里把应用回执 `received` 约定为“已收到”。传输层的 ACK 要看谁在向谁确认。例如 [RabbitMQ](https://www.rabbitmq.com/docs/confirms) 把生产者收到的发布确认和消费者给队列的处理确认分开。不能凭发布确认断言消费者已执行任务，也不能凭一条收件回执推断任务成功。AWS 的[异步通信指导](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-integrating-microservices/asynchronous.html)也强调 callback、claim check、重试、死信和幂等处理等独立问题。
+ACK 只说明 broker 或 Agent 接收了消息。AWS 的[异步通信指导](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-integrating-microservices/asynchronous.html)也强调 callback、claim check、重试、死信和幂等处理等独立问题；消息系统不能替业务状态机决定成功。
 
 ## 交付语义与去重
 
-以 [SQS 标准队列](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html)为例，至少一次投递（at-least-once）允许重复和乱序。接收方在同一租户内按经过认证的 `source` 和 `messageId` 查收件记录。若 `msg-01` 已可靠入账且工作可恢复，重投不用再建任务。若只把“见过”写入去重表，待办却只放在内存，执行前进程一崩溃，重启后再丢弃重投就会漏做。
+实际系统多为 at-least-once：消息可能重复，但不轻易丢。消费者用 `source + messageId` 去重，并为有副作用命令使用业务幂等键。去重表要有保留周期；超过窗口的迟到重复仍可能重新出现，因此业务对象还需要唯一约束或操作账本。
 
-再看 `SendEmail`。同一封通知换了 `messageId` 重发，收件记录拦不住。要让实际发送服务按调用方和同一个[业务幂等键](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)识别这次发送。参数一致且已提交就复用结果，同键却换了收件人要拒绝。若外部服务不支持幂等，发送后回执又丢了，本地登记不能证明只发了一封，应先核对发送记录。
-
-“exactly once”通常只是某一边界内的效果承诺，不代表网络只传一次。Agent 应把传输 ACK、消费提交和业务副作用三件事分别记录。去重记录有保留期，超过窗口的请求还得查业务对象或操作账本。
+“exactly once”通常只是某一边界内的效果承诺，不代表网络只传一次。Agent 应把传输 ACK、消费提交和业务副作用三件事分别记录。
 
 ## 顺序、并发与状态同步
 
-按资源 ID 分组能把相关消息送到一起。是否有序还取决于队列和消费方式。例如 [SQS FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)按消息组维持入队顺序，不同组之间没有这个保证。若发送时就已乱序，按到达顺序消费仍可能先见结果、后见进度。
-
-图里计划从 5 升到 6，基于 5 的结果只能留作核对。同一版计划内也可能乱序。假设计划仍是 5，任务已经验收为 `done`，随后才收到早先的 `running`。两条消息都写着 5，只比 `planVersion` 就挡不住状态倒退。
-
-除了计划版本，还可以让任务记录有自己的版本号。比如验收时把记录从第 8 版改到第 9 版。旧进度仍要求 `expectedVersion=8`，在写入时做[版本条件检查](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html)就会失败。即使换成当前版本，也要检查状态是否允许从 `done` 退回 `running`。版本比较和状态限制要在同一次写入中生效，冲突时重读记录再判断。
+全局顺序昂贵且通常不必要。按 `conversationId` 或资源 ID 分区，只保证相关消息的局部顺序；不同任务可并行。每次状态更新带 `expectedVersion`，接收方使用 compare-and-set：版本不匹配时拒绝覆盖并进入 reconcile。
 
 多 Agent 不应通过互相转发完整聊天历史同步状态。共享权威账本保存任务状态，消息只携带变化和引用。若采用事件溯源，current view 是事件折叠结果；修正通过新事件而不是改写旧事件。
 
@@ -72,7 +62,7 @@ Planner 发出任务 `task-42`，Researcher 回了一条 `received`，随后同�
 
 跨进程的消息信封与同一运行时的子图状态传递是两个层次。以当前 [LangGraph 子图文档](https://docs.langchain.com/oss/python/langgraph/use-subgraphs)为例，父子图共享状态键时，可把编译后的子图作为节点，让它读写声明的状态通道；状态 Schema 不同时，用包装节点显式把父状态映射为子图输入，再把子图输出映射回父状态。不能仅因有三个子图，就推断需要三套消息队列或复制完整聊天历史。
 
-并行更新同一状态键时，要定义符合业务语义的 reducer 或先隔离结果再统一合并；简单拼接只适合确实允许追加的字段，不能解决同一事实互相矛盾。若 B 依赖 A 的输出，编排层应在 A 的结果通过结构、版本与业务校验后才解锁 B。跨进程或使用持久队列时，还得约定序列化、认证、去重和交付方式。同一进程里的工具调用也要检查权限，图内状态更新本身不保证外部动作幂等。
+并行更新同一状态键时，要定义符合业务语义的 reducer 或先隔离结果再统一合并；简单拼接只适合确实允许追加的字段，不能解决同一事实互相矛盾。若 B 依赖 A 的输出，编排层应在 A 的结果通过结构、版本与业务校验后才解锁 B。只有跨进程、持久队列或外部 Agent 通信时，再增加前文的序列化、认证、去重与交付协议；图内状态更新本身不自动提供外部副作用幂等。
 
 ## 越过中间 Agent 时，什么必须继续传递
 
@@ -82,9 +72,9 @@ Planner 发出任务 `task-42`，Researcher 回了一条 `received`，随后同�
 
 ## 兼容性与安全
 
-新增可选字段之前，先检查旧消费者是否允许未知字段。例如旧消费者的 JSON Schema 设置了 [`additionalProperties: false`](https://json-schema.org/understanding-json-schema/reference/object)，带新字段的消息仍会校验失败。破坏性变更使用新 type 或 major version。消费者根据 `schemaVersion` 解析，不能让模型猜字段含义。
+schema 演进遵循向后兼容：新增可选字段，旧消费者忽略未知字段；破坏性变更使用新 type 或 major version。消费者根据 schemaVersion 解析，不能让模型猜字段含义。
 
-消息要认证来源并授权目标。即使签名有效，外部文本、URL 和工具结果仍可能包含不可信指令。假设 Researcher 收到一份资料的引用，执行时用户的读取权限已经撤销。读取服务要用已认证的身份、租户和[当前权限](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)复核这份资料，拒绝读取，不能根据旧消息里的授权描述放行。只把获准且必要的片段交给子任务，日志和追踪中也不复制令牌或完整聊天记录。
+消息必须认证来源并授权目标；数字签名能证明完整性，却不能证明内容安全。来自外部 Agent 的文本、URL、工具结果仍可能提示注入。执行前重新做权限、参数和策略校验。消息日志按数据分类脱敏，避免把令牌和用户内容复制到每个队列与 trace。
 
 ## 故障与测试
 
@@ -94,13 +84,13 @@ Planner 发出任务 `task-42`，Researcher 回了一条 `received`，随后同�
 
 ## 小结
 
-沿 `task-42` 查一次处理过程，先用消息 ID 和来源认出重投，用任务 ID 串起进度和结果，再查计划版本、任务状态与验收证据。若还要发邮件，单独查发送服务的操作记录。追踪到一条消息和确认一件事已经办成，需要的证据不同。
+多智能体通信是一套协议与状态机：类型化信封表达身份、因果和版本；ACK、任务状态与结果相互分离；at-least-once 通过去重和幂等吸收；局部顺序和版本检查保护共享状态；安全校验在消费边界重新执行。这样消息才是可追踪协作，而不是互相发送自然语言的黑箱。
 
 ## 练一练
 
 ### 高频考点题 1：ACK 的含义
 
-按图中的应用回执约定，Agent B 对一条任务消息返回 received（收件 ACK）。这能说明什么？
+Agent B 对一条任务消息返回了 ACK。这能说明什么？
 
 - A. 任务已经完成
 - B. 任务结果已经正确
@@ -111,7 +101,7 @@ Planner 发出任务 `task-42`，Researcher 回了一条 `received`，随后同�
 
 ### 高频考点题 2：重复消息
 
-系统是 at-least-once 投递，同一条「发送邮件」命令被投递了两次。发送服务在本次重试窗口内按业务幂等键原子去重。怎样避免重试造成重复发信？
+系统是 at-least-once 投递，同一条「发送邮件」命令被投递了两次。怎么保证只发一封？
 
 - A. 依赖消息队列的 exactly once 投递保证，消费者不用额外处理
 - B. 按 source + messageId 去重，有副作用的命令再加幂等键

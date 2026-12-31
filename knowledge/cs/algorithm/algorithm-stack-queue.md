@@ -152,11 +152,11 @@ console.log(slidingWindowMax([2, 2, 1], 2)); // [2, 2]
 
 [RabbitMQ Queues](https://www.rabbitmq.com/docs/queues)展示消息队列还涉及持久性、消费者、确认和顺序。真实系统必须定义：容量满时阻塞、拒绝还是丢弃；消费者失败后消息何时重投；ack 前崩溃怎样处理；多个消费者是否还保证全局顺序。
 
-“至少一次”意味着可能重复，消费逻辑按稳定业务操作键及原子去重边界实现幂等，不能只因 messageId 一样就保证一次业务效果；“有序”常只在单分区或单消费者内成立。优先级可能让低优先任务饥饿，需要 aging 或配额。有 visibility timeout 的队列需按实际处理时长设置并续期或核对；RabbitMQ 的委托未确认消息重投合同不同，不能混用同一个定时机制。
+“至少一次”意味着可能重复，消费逻辑按 messageId 幂等；“有序”常只在单分区或单消费者内成立。优先级可能让低优先任务饥饿，需要 aging 或配额。可见性超时要大于正常处理时长，又能在 worker 丢失时及时重投。
 
 ## 背压与容量
 
-无界队列只是把过载转成内存和延迟事故。流量守恒说明持续到达速率高于处理速率时积压增长；站在稳定系统、长期平均与相同边界下，Little's Law 用 L=λW 关联在系统内数量、有效吞吐和平均停留时间，不能用它保证过载系统稳定。设置有界容量、生产者限速和 admission control，监控 depth、oldest age、enqueue/dequeue rate、处理耗时与 redelivery。
+无界队列只是把过载转成内存和延迟事故。用 Little's Law 的直觉估算：到达速率高于处理速率时，积压持续增长。设置有界容量、生产者限速和 admission control，监控 depth、oldest age、enqueue/dequeue rate、处理耗时与 redelivery。
 
 队列长度为零不一定健康，可能是生产者断了；长度很高也可能是计划内批处理。告警结合预期到达和最老消息 SLA。
 

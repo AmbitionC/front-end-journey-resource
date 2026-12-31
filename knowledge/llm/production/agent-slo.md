@@ -48,7 +48,7 @@ unknown_effect_rate = jobs_with_unknown_side_effect / write_jobs
 
 ## 多窗口 Burn Rate
 
-[Google SRE 的 Burn Rate 告警](https://sre.google/workbook/alerting-on-slos/) 使用错误预算消耗速率。Burn rate = 观察期坏事件比例 ÷ SLO 允许的坏事件比例。例如 SLO 99%，观察到 14% 的坏事件比例就是 14 倍。若流量近似均匀且从完整预算开始，1 倍持续一个完整窗口恰好耗完；流量随时间变化时还要结合事件数和剩余预算估算耗尽时间。使用短窗口捕捉突发、长窗口确认持续性，典型配对告警要求长短窗口同时越线才触发值班通知，减少单一噪声峰值；严重安全事件仍按独立门槛响应。
+Burn rate 表示错误预算被消耗的速度：1 倍意味着按窗口结束时刚好用完，14 倍意味着很快耗尽。使用短窗口捕捉突发、长窗口确认持续性，只有两者同时越线才分页，减少单个噪声峰值。
 
 [Google SRE 关于 Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)提出围绕延迟、流量、错误和饱和度观察服务。Agent 平台在此基础上加入质量、安全、成本和未知副作用；基础资源信号帮助诊断，但用户 SLI 才决定是否消耗错误预算。
 

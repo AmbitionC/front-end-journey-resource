@@ -1,4 +1,4 @@
-![NumPy 数组的内存模型和广播。图中这个 C 连续 ndarray 用元数据和一块连续内存表示：shape 为 (2, 3)，dtype 为 int64，每格 8 字节，strides 为 (24, 8)，即行步长 24 字节跨 3 格、列步长 8 字节跨 1 格；六个元素 0,0 到 1,2 按行依次排在内存里。切片通常是视图：b = a[:, 1:] 和 a 共享内存，改 b 会改到 a；a.copy() 得到独立内存，互不影响。广播：形状 (3, 1) 的列向量加 (1, 4) 的行向量，长度为 1 的维度被拉伸，并不真的复制内存，结果形状是 (3, 4)。规则是从右往左逐维比较，相等或其中一个是 1 才能广播](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/numpy-ndarray-shape-stride-broadcast-v2.dark.png)
+![NumPy 数组的内存模型和广播。一个 ndarray 由元数据和一块连续内存组成：shape 为 (2, 3)，dtype 为 int64，每格 8 字节，strides 为 (24, 8)，即行步长 24 字节跨 3 格、列步长 8 字节跨 1 格；六个元素 0,0 到 1,2 按行依次排在内存里。切片通常是视图：b = a[:, 1:] 和 a 共享内存，改 b 会改到 a；a.copy() 得到独立内存，互不影响。广播：形状 (3, 1) 的列向量加 (1, 4) 的行向量，长度为 1 的维度被拉伸，并不真的复制内存，结果形状是 (3, 4)。规则是从右往左逐维比较，相等或其中一个是 1 才能广播](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/numpy-ndarray-shape-stride-broadcast-v2.dark.png)
 *图：shape、dtype、strides 把二维数组映射到一块连续内存；切片共享内存，copy 独立；`(3,1)` 和 `(1,4)` 广播成 `(3,4)`。*
 
 ---
@@ -63,7 +63,7 @@ np.linspace(0, 1, 5)         # [0, 0.25, 0.5, 0.75, 1.0]，浮点步长优先用
 eye = np.eye(4, dtype=np.float32)  # 4×4 单位矩阵
 ```
 
-**dtype 陷阱**：NumPy 默认 `float64`，而 PyTorch 默认 `float32`，混用可能提高内存或触发 dtype 不匹配，是否可提升类型由具体运算决定；from_numpy 保留 dtype。在 AI 工程中，创建数组时养成显式声明 `dtype=np.float32` 的习惯。
+**dtype 陷阱**：NumPy 默认 `float64`，而 PyTorch 默认 `float32`，混用会触发隐式上转型，既浪费内存又影响性能。在 AI 工程中，创建数组时养成显式声明 `dtype=np.float32` 的习惯。
 
 ## 索引与切片
 
@@ -209,7 +209,7 @@ scores2 = np.einsum('bd,ds->bs', q, k)  # b=batch, d=dim, s=seq
 ```python
 a = np.arange(24)
 
-# reshape：能用原 stride 则返回视图，否则可能复制；用 shares_memory 核实
+# reshape：重塑形状（不拷贝数据，返回视图）
 a.reshape(4, 6)           # 4 行 6 列
 a.reshape(2, 3, 4)        # 三维
 a.reshape(-1, 8)          # -1 表示自动推断，结果 (3, 8)
@@ -279,13 +279,7 @@ cosine_similarity(a, b) = (a · b) / (‖a‖ × ‖b‖)
 ```python
 def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     """计算两个 1D embedding 向量的余弦相似度"""
-    a, b = np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64)
-    if a.ndim != 1 or a.shape != b.shape:
-        raise ValueError("embedding shape mismatch")
-    an, bn = np.linalg.norm(a), np.linalg.norm(b)
-    if not (np.isfinite(an) and np.isfinite(bn) and an > 0 and bn > 0):
-        raise ValueError("invalid or zero-norm embedding")
-    return float(np.dot(a / an, b / bn))
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
 
 def batch_cosine_similarity(query: np.ndarray, docs: np.ndarray) -> np.ndarray:
@@ -299,19 +293,10 @@ def batch_cosine_similarity(query: np.ndarray, docs: np.ndarray) -> np.ndarray:
     Returns:
         scores: shape (n,)         — 每篇文档的相似度分数
     """
-    query = np.asarray(query, dtype=np.float32)
-    docs = np.asarray(docs, dtype=np.float32)
-    if query.ndim != 1 or docs.ndim != 2 or docs.shape[1] != query.size:
-        raise ValueError("embedding shape mismatch")
     query_norm = np.linalg.norm(query)                  # 标量
-    docs_norm = np.linalg.norm(docs, axis=1)            # (n,)
-    if not (np.isfinite(query_norm) and query_norm > 0):
-        raise ValueError("invalid query embedding")
-    valid = np.isfinite(docs_norm) & (docs_norm > 0)
-    scores = np.full(docs.shape[0], -np.inf, dtype=np.float32)
-    # 跳过坏向量，避免 NaN 混入排序；其他场景可在索引写入时拒绝无效向量
-    scores[valid] = (docs[valid] / docs_norm[valid, None]) @ (query / query_norm)
-    return scores
+    docs_norm  = np.linalg.norm(docs, axis=1)           # (n,)
+    dot_prods  = docs @ query                            # (n,)
+    return dot_prods / (docs_norm * query_norm)
 
 
 # 模拟 RAG 检索
@@ -320,8 +305,7 @@ query    = rng.standard_normal(768).astype(np.float32)
 doc_bank = rng.standard_normal((10000, 768)).astype(np.float32)
 
 scores   = batch_cosine_similarity(query, doc_bank)     # (10000,)
-valid_idx = np.flatnonzero(np.isfinite(scores))
-top5_idx = valid_idx[np.argsort(scores[valid_idx])[::-1][:5]]  # 不把无效 -inf 补满
+top5_idx = np.argsort(scores)[::-1][:5]                 # 降序取 Top-5
 print("Top-5 doc ids:", top5_idx)
 print("Top-5 scores: ", scores[top5_idx])
 ```
@@ -368,7 +352,7 @@ arr3  = gpu_t.detach().cpu().numpy()   # ← 两步缺一不可
 基础切片（`a[1:3]`）返回视图，布尔/花式索引返回副本。修改视图会污染原数组。不确定时用 `np.shares_memory(a, b)` 检查，需要副本时显式调用 `.copy()`。
 
 **2. dtype 默认 float64**
-NumPy 默认 `float64`，但 GPU 训练和大多数 Embedding 模型用 `float32`。from_numpy 保留源 dtype；float64 可能占更大内存，float32 权重参与某些运算时会报 dtype 不匹配或按实际规则提升。
+NumPy 默认 `float64`，但 GPU 训练和大多数 Embedding 模型用 `float32`。不显式声明会导致数组传入 PyTorch 时触发隐式转换，内存翻倍且性能下降。
 
 **3. 广播静默成功但语义错误**
 广播不会报错，但方向搞反会产生非预期的形状。例如将 `(3,)` 误认为列向量参与运算，结果是行向量广播。遇到多维广播时先打印 `shape`，或用 `np.broadcast_shapes(a.shape, b.shape)` 提前验证。
@@ -407,7 +391,7 @@ NumPy 默认 `float64`，但 GPU 训练和大多数 Embedding 模型用 `float32
 对文档矩阵 `(n, d)` 用 `docs @ query` 得到点积向量 `(n,)`，再除以各向量的 L2 范数。关键是用 `np.linalg.norm(docs, axis=1)` 批量计算行范数，整个过程无循环。
 
 **Q：CPU 上 ndarray 与 Tensor 共享内存的前提是什么？**
-对于支持的 dtype/layout，`torch.from_numpy()` 共享数组内存；默认 Tensor.numpy() 要 CPU、无需 grad 且不含共轭标志等，必要时 detach/转换；设备转换可能复制。任何一方修改数据，另一方立即可见。
+`torch.from_numpy()` 和 `.numpy()` 均共享内存，但 Tensor 必须在 CPU 上且不能 `requires_grad=True`（有梯度时需先 `detach()`）。任何一方修改数据，另一方立即可见。
 
 ## 练一练
 

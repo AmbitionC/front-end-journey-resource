@@ -27,7 +27,7 @@ Anthropic 在 2026 年 3 月 25 日发文讲了 [Claude Code auto mode 的设计
 - 项目目录内的文件写入和编辑，直接过。
 - 其余动作交给一个分类器判断。
 
-分类器分两步：先用一个只回答是或否的快速过滤，倾向于拦；被拦下的再用带推理的第二步复核。它只看用户说过的话和 Agent 要发起的工具调用，**故意不看** Agent 自己的解释和工具返回的内容。这样可以降低网页、文件中注入指令及 Agent 自我辩解影响判定的风险，但分类器仍会误判授权范围，也可能缺失工具来源证据。工具返回的内容另有一层注入检测，在进入上下文之前扫描。
+分类器分两步：先用一个只回答是或否的快速过滤，倾向于拦；被拦下的再用带推理的第二步复核。它只看用户说过的话和 Agent 要发起的工具调用，**故意不看** Agent 自己的解释和工具返回的内容。这样网页、文件里藏的指令影响不到它，Agent 也没法用一段漂亮的理由说服它。工具返回的内容另有一层注入检测，在进入上下文之前扫描。
 
 被拦之后，拒绝理由作为工具结果返回给 Agent，让它换一条更安全的路。连续 3 次或累计 20 次被拦，就停下来找人。
 
@@ -49,7 +49,7 @@ Anthropic 在 2026 年 3 月 25 日发文讲了 [Claude Code auto mode 的设计
 
 被问「Agent 的工具调用怎么做权限控制」时：
 
-> 我会分层。在明确的读写权限与敏感信息限制下，低风险动作按策略放行，其余动作过一道独立的审查，高风险的才找人，这样人看到的确认足够少，才会认真看。审查方只看用户的原始要求和将要执行的动作，不看 Agent 的解释和工具返回，避免被注入内容或 Agent 自己的理由带偏。Anthropic 公布过这种做法的数据，误拦率 0.4%，但52 条真实过度热心危险动作样本中的漏放率仍为 17%，所以它只是一层，不能替代环境隔离。
+> 我会分层。只读和项目内的改动直接放行，其余动作过一道独立的审查，高风险的才找人，这样人看到的确认足够少，才会认真看。审查方只看用户的原始要求和将要执行的动作，不看 Agent 的解释和工具返回，避免被注入内容或 Agent 自己的理由带偏。Anthropic 公布过这种做法的数据，误拦率 0.4%，但危险动作仍有 17% 漏掉，所以它只是一层，不能替代环境隔离。
 
 **对应知识点**：[最小权限、授权与工具调用确认](https://www.agent-journey.cn/knowledge?activeKey=agent-permission-model)、[Human-in-the-loop 审批与人工接管](https://www.agent-journey.cn/knowledge?activeKey=agent-human-in-loop)、[Prompt Injection 与间接注入防御](https://www.agent-journey.cn/knowledge?activeKey=prompt-injection-defense)
 
@@ -106,7 +106,7 @@ OpenAI 2026 年 4 月 15 日更新了 [Agents SDK](https://openai.com/index/the-
 
 被问「你的 Agent 架构里，执行环境怎么放」时：
 
-> 我会把 Agent 循环和代码执行环境拆成两层。执行那层是可丢弃的沙箱，里面尽量不放密钥，凭证放在沙箱外的保险库，需要访问外部服务就通过代理转发；会话状态也存在沙箱外面。这样模型生成的代码即使被注入，也很难拿到凭证；沙箱挂了可从有效快照恢复已保存状态，未确认的外部动作还要对账。OpenAI 的 Agents SDK 和 Anthropic 的托管 Agent 都是这个思路。
+> 我会把 Agent 循环和代码执行环境拆成两层。执行那层是可丢弃的沙箱，里面尽量不放密钥，凭证放在沙箱外的保险库，需要访问外部服务就通过代理转发；会话状态也存在沙箱外面。这样模型生成的代码即使被注入，也很难拿到凭证；沙箱挂了可以从快照恢复，不丢任务。OpenAI 的 Agents SDK 和 Anthropic 的托管 Agent 都是这个思路。
 
 **对应知识点**：[代码执行、浏览器与文件操作沙箱](https://www.agent-journey.cn/knowledge?activeKey=agent-sandbox)、[工作流状态、检查点与断点续跑](https://www.agent-journey.cn/knowledge?activeKey=agent-workflow-state)、[从零构建 Agent 运行时](https://www.agent-journey.cn/knowledge?activeKey=build-agent-framework)
 

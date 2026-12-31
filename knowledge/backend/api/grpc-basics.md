@@ -2,7 +2,7 @@ gRPC 用一份服务定义连接客户端与服务端：在 proto 中声明消�
 
 [gRPC Introduction](https://grpc.io/docs/what-is-grpc/introduction/)说明，gRPC 常用 Protocol Buffers 作为接口定义语言和消息格式，并从服务定义生成客户端和服务端代码。不同语言 API 风格不同，线上的方法与字段身份仍来自 proto。
 
-![gRPC 调用路径。proto 文件声明 service 和 message，字段编号是线上身份；protoc 加语言插件生成客户端 Stub 和服务端 Interface。客户端像调本地方法一样调用 Stub，请求经 HTTP/2 以二进制 Protobuf 传输，一条连接承载多路流，有流控和 keepalive；服务端实现 Interface，返回响应。每次调用都随身携带四样东西：deadline（超时通知后服务端处理逻辑应协作停止子调用）、metadata（认证和追踪，只转发白名单）、status（按 code 决定修正、等待或重试）、取消（停止流和后台任务，但不回滚已提交的副作用）。能编译不等于线上兼容：删除字段要 reserved 编号，旧编号不能复用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/grpc-basics-protobuf-call-path-v2.dark.png)
+![gRPC 调用路径。proto 文件声明 service 和 message，字段编号是线上身份；protoc 加语言插件生成客户端 Stub 和服务端 Interface。客户端像调本地方法一样调用 Stub，请求经 HTTP/2 以二进制 Protobuf 传输，一条连接承载多路流，有流控和 keepalive；服务端实现 Interface，返回响应。每次调用都随身携带四样东西：deadline（超时后服务端停止子调用）、metadata（认证和追踪，只转发白名单）、status（按 code 决定修正、等待或重试）、取消（停止流和后台任务，但不回滚已提交的副作用）。能编译不等于线上兼容：删除字段要 reserved 编号，旧编号不能复用](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/grpc-basics-protobuf-call-path-v2.dark.png)
 *图：生成代码提供类型边界，调用的可靠性仍由状态、超时、取消和兼容策略共同决定。*
 
 ## 定义服务
@@ -116,12 +116,12 @@ gRPC 客户端调用时，关于 deadline 下面哪种做法正确？
 
 已上线的 proto 消息，把某字段编号从 3 改成 5，会怎样？
 
-- A. 破坏线协议兼容，旧编号会成为未知字段，新字段可能未赋值
+- A. 破坏线协议兼容，解析错位
 - B. 没有影响，编号只是给人看的
 - C. 只会让生成的代码多一行注释
 - D. 只会影响字段在文档里的显示顺序和排版
 
-**答案：A。** 线协议按字段编号识别，旧客户端可能把新编号当未知字段，而新客户端读取旧消息可能只得到缺失/默认值；不能改编号或在不兼容类型间切换，删除字段要 reserved 编号。
+**答案：A。** 线协议按字段编号识别，不能改编号或在不兼容类型间切换；删除字段要 reserved 编号。
 
 ### 高频考点题 3：错误怎么表示
 

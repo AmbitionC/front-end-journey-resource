@@ -160,17 +160,7 @@ class CellMinHeap {
   }
 }
 function trapRainGrid(grid) {
-  if (!Array.isArray(grid)) throw new TypeError("Expected a rectangular grid");
-  const m = grid.length;
-  if (m === 0) return 0;
-  if (!Array.isArray(grid[0])) throw new TypeError("Expected a rectangular grid");
-  const n = grid[0].length;
-  for (const row of grid) {
-    if (!Array.isArray(row) || row.length !== n) throw new TypeError("Expected a rectangular grid");
-    for (const h of row) {
-      if (!Number.isFinite(h) || h < 0) throw new RangeError("Expected finite nonnegative height");
-    }
-  }
+  const m = grid.length, n = grid[0]?.length ?? 0;
   if (m < 3 || n < 3) return 0;
   const seen = Array.from({length:m}, () => Array(n).fill(false));
   const heap = new CellMinHeap();
@@ -185,7 +175,6 @@ function trapRainGrid(grid) {
       const nr=r+dr, nc=c+dc;
       if (nr<0 || nr>=m || nc<0 || nc>=n || seen[nr][nc]) continue;
       total += Math.max(0,h-grid[nr][nc]);
-      if (!Number.isFinite(total)) throw new RangeError("Result outside finite number range");
       add(nr,nc,Math.max(h,grid[nr][nc]));
     }
   }
@@ -193,7 +182,7 @@ function trapRainGrid(grid) {
 }
 ```
 
-例如外圈高度 3、中心高度 0 的 3×3 网格可存 3 单位水；若外圈存在通向中心的低缺口，则水位下降。示例使用 JS number，精确整数体积还需确保累计值不超安全整数范围，浮点按实际误差合同验证。测试低缺口与非矩形非法数据的契约，不能把示例的输入假设默默扩展到任意对象。
+例如外圈高度 3、中心高度 0 的 3×3 网格可存 3 单位水；若外圈存在通向中心的低缺口，则水位下降。测试低缺口与非矩形非法数据的契约，不能把示例的输入假设默默扩展到任意对象。
 
 ## 练一练
 
@@ -217,7 +206,7 @@ function trapRainGrid(grid) {
 - C. 末尾元素移到根，再下沉
 - D. 把根设为无穷大
 
-**答案：C。** 单元素直接移除；有剩余元素才补根并与更小的子节点交换，直到堆序成立。
+**答案：C。** 下沉时与更小的子节点交换，直到堆序成立。
 
 ### 高频考点题 3：流式 Top-K 最大
 

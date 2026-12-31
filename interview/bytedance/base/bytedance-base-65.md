@@ -4,26 +4,8 @@
 
 本文未展开原题 1 的业务背景、6 的 Transformer、7 的图像处理与 RAG、8 的个人 AI 工具使用、9–12 的 C++/网络/进程线程，以及 13 的三数之和。所有这些都是明确记录的原题，属于本稿未选录范围，并非关键词缺失。答案、数据结构和演算均为编辑补充，不代表原作者当时答过、项目已实现或实测通过。
 
-## 一面
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）简历项目深挖（约一小时，具体题干未公开）。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>这一轮只记录了项目被逐点追问，没有列出具体题干，不补造现场问题。</p>
-
-## 二面
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（2）项目背景？为什么要做？应用场景？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>先讲电子器件相关 Agent 面向的真实使用者、需要解决的工作、输入输出和验收条件。候选人未公开完整应用与效果，不把学术任务外推成企业部署。</p>
-
 <details data-knowledge-key="agent-paradigms">
-<summary>（3）输入输出怎样分层，为什么选 Plan-and-Execute，而不是 ReAct？</summary>
+<summary>（1）输入输出怎样分层，为什么选 Plan-and-Execute，而不是 ReAct？</summary>
 </details>
 
 先定义任务、计划、执行结果和验收四层合同。Plan-and-Execute 显式维护步骤与依赖，ReAct 根据最新观察选择下一行动；两者可组合，选型要用相同任务与总预算比较，不能只声称“先规划更聪明”。
@@ -39,7 +21,7 @@ Plan-and-Execute 也能在执行反馈后重规划，不能把“不允许中途
 知识导航：[Reflection、Plan-and-Execute 与 Tool-Use](../../../knowledge/llm/agent/agent-paradigms.md)。
 
 <details data-knowledge-key="prompt-structured-output">
-<summary>（4）结构化是怎么做的，应该包含哪些内容？</summary>
+<summary>（2）结构化是怎么做的，应该包含哪些内容？</summary>
 </details>
 
 先说明结构化对象服务于哪个下游，再定义字段、版本、必填项、枚举、空值和错误状态。合法 JSON、符合 Schema 与事实正确分别验收；模型输出通过业务与权限检查后才能驱动操作。
@@ -55,7 +37,7 @@ Plan-and-Execute 也能在执行反馈后重规划，不能把“不允许中途
 知识导航：[结构化输出与 JSON Schema](../../../knowledge/llm/prompt/prompt-structured-output.md)。
 
 <details data-knowledge-key="agent-debugging">
-<summary>（5）失败案例是怎么做的？</summary>
+<summary>（3）失败案例是怎么做的？</summary>
 </details>
 
 把失败描述变成可观察断言，保存脱敏输入、版本、状态、工具观察与实际结果，在隔离环境复现并定位最早偏差。修复后比较同一案例与相关回归集；一次重新运行成功不能证明失败已消失。
@@ -71,7 +53,7 @@ Plan-and-Execute 也能在执行反馈后重规划，不能把“不允许中途
 知识导航：[Agent 调试方法与失败复现](../../../knowledge/llm/production/agent-debugging.md)。
 
 <details data-knowledge-key="llm-open-source-deployment">
-<summary>（6）为什么本地部署，显存由哪些部分构成？</summary>
+<summary>（4）为什么本地部署，显存由哪些部分构成？</summary>
 </details>
 
 根据数据位置、离线要求、任务质量、延迟、吞吐和运维成本选择部署位置。推理显存至少包含权重、KV Cache、激活与临时工作区及运行时余量；模型文件装得下不代表目标并发和上下文都跑得动。
@@ -85,67 +67,3 @@ Plan-and-Execute 也能在执行反馈后重规划，不能把“不允许中途
 最后测实际峰值：长输入预填充、长输出、高并发、取消后释放与突发请求；记录显存 allocated/reserved 口径、OOM、首 token 延迟、吞吐和错误率，并给激活、工作区、框架、驱动与碎片留空间。只有满足目标负载与质量才算部署方案合格。
 
 知识导航：[开源模型选型、推理与本地部署](../../../knowledge/llm/basics/llm-open-source-deployment.md)。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）Transformer 的原理？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>输入映射为 token 表示，注意力计算位置间相关权重，前馈层进行非线性变换，残差与归一化形成多层表示。位置机制表达顺序；自回归解码器用因果掩码防止读取未来 token，推理逐步预测与训练并行计算需区分。</p>
-
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（8）图像处理怎么做的？RAG 怎么搭的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>图像先按实际任务选择预处理、OCR、视觉模型或特征提取；保存来源位置与置信边界。RAG 对资料解析、切块建索引，再按权限检索、重排和装配证据。原文没有具体模型、图像算法或索引配置，不假定实现。</p>
-
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（9）平常用哪些 AI 工具？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>列出实际使用工具与工作任务，说明本人设计、验证和修改的内容；未使用的工具不冒充经验。</p>
-
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（10）为什么要用 C++？C++ 的优势？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>C++ 支持静态类型、RAII、资源生命周期控制和低层内存布局，可用于对性能和系统接口有要求的场景。开发和安全成本也存在，优势需根据真实工作负载与工具链测量。</p>
-
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（11）C++ 智能指针有哪些？怎么实现的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>unique_ptr 表达独占所有权，通常通过移动转移；shared_ptr 使用控制块维护强弱引用计数，最后强引用释放对象，最后弱相关引用清除控制块；weak_ptr 不增加强计数，lock 安全尝试取得共享所有权。控制块计数同步并不自动保证被管理对象线程安全，循环强引用仍需处理。</p>
-
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（12）TCP 相关，介绍网络通信全流程。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>先区分地址解析、TCP 建连、TLS（若有）、应用协议和关闭。TCP 提供有序可靠字节流，序列号、ACK、重传、流量及拥塞控制服务传输；应用还需处理分帧、超时、重连及未知业务结果。原题没有指定 HTTP 等应用协议。</p>
-
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（13）进程与线程相关。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>进程有独立虚拟地址空间与资源边界，线程在进程内共享多项资源并各自维持栈与调度状态。共享数据需同步；进程间协作需 IPC，具体创建和切换成本取决于平台及工作负载。</p>
-
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（14）手撕：三数之和（原文只给题名）。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>若按常见求和为0且去重三元组的契约，排序后枚举一个数，用左右指针根据和移动，跳过重复值，时间 O(n²)。原文未给输入范围、目标值或返回约定，不把这些教学前提当完整题面。</p>
-

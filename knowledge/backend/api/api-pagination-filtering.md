@@ -19,7 +19,7 @@ id 必须在排序域中唯一且不可变。若用户选择 score DESC，也追
 
 ## Keyset Predicate
 
-第一页没有 cursor，按 filter 和完整 ORDER BY 取 limit + 1 条。返回 limit 条，并用最后一条的 created_at、id 生成 nextCursor。下面假设 created_at 非 NULL、精度完整保留在 cursor 中且 id 已固定同排序规则；下一页查询：
+第一页没有 cursor，按 filter 和完整 ORDER BY 取 limit + 1 条。返回 limit 条，并用最后一条的 created_at、id 生成 nextCursor。下一页查询：
 
 ~~~sql
 WHERE tenant_id = :tenant
@@ -77,7 +77,7 @@ limit 有默认值和最大值，cursor 中不必绑定当前 limit，允许客�
 
 ~~~json
 {
-  "items": [{"id":"obj_9"}],
+  "items": [],
   "pageInfo": {
     "hasNext": true,
     "nextCursor": "eyJ2IjoyLC4uLg",
@@ -98,7 +98,7 @@ cursor 属于不透明数据，不在日志完整记录；记录版本、queryHa
 
 生成大量相同 created_at 的数据，验证 id tie-breaker 无重复遗漏；在翻页间并发插入、删除和更新；篡改 cursor、换租户、换 filter、过期、旧版本；测试 ASC/DESC、NULL、多字节字符串、最大 limit 和反向分页。
 
-在固定快照或排序键不变的测试中，收集所有 cursor 页，断言跨页严格有序、同一对象不重复、nextCursor 必然推进；并发更新另按已声明的可见性合同测试，不强求 read-committed 等价快照。性能测试检查使用预期复合索引，而不是扫描并 OFFSET。
+性质测试可以收集所有 cursor 页，断言每页内部与跨页严格有序、同一对象不重复、nextCursor 必然推进。性能测试检查使用预期复合索引，而不是扫描并 OFFSET。
 
 ## 小结
 
@@ -134,7 +134,7 @@ cursor 编码后返回给客户端，比较好的做法是？
 
 - A. 直接放明文的 SQL 片段，方便客户端修改
 - B. 只放页码数字，客户端可以随便改
-- C. 提供完整性保护（敏感时加密），并绑定 filter 和 sort
+- C. 签名加密，并绑定 filter 和 sort
 - D. 不用 cursor，让客户端自己算下一页
 
 **答案：C。** queryHash 绑定规范 filter、sort、投影和租户，防止换条件复用 cursor。

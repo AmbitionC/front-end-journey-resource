@@ -1,4 +1,4 @@
-![ETL 流水线的幂等设计。数据源（数据库、API、文件）按水位线做增量抽取，比如按 updated_at；原始数据原样落到不可变的 staging；质量门禁做校验和去重；转换时单条失败不能拖垮整批；加载按不可变批次用原子分区替换或稳定键确定性 upsert，才保证重跑结果一致。旁路处理三件事：坏数据进死信队列单独存，修好后重放；每一步写 checkpoint 记录进度，失败后从安全点重跑；水位线之后才到的迟到数据走回补分支。核心是幂等：同一批重跑多少次，结果都一样](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/etl-idempotent-staging-quality-gates-v3.dark.png)
+![ETL 流水线的幂等设计。数据源（数据库、API、文件）按水位线做增量抽取，比如按 updated_at；原始数据原样落到不可变的 staging；质量门禁做校验和去重；转换时单条失败不能拖垮整批；加载用分区先删后插或 upsert，保证重跑结果一致。旁路处理三件事：坏数据进死信队列单独存，修好后重放；每一步写 checkpoint 记录进度，失败后从安全点重跑；水位线之后才到的迟到数据走回补分支。核心是幂等：同一批重跑多少次，结果都一样](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/etl-idempotent-staging-quality-gates-v2.dark.png)
 *图：按水位线增量抽取、原样落地 staging、过质量门禁后幂等加载；坏数据进死信队列，迟到数据走回补，每步可从 checkpoint 重跑。*
 
 ---
@@ -29,7 +29,7 @@ ETL 和 ELT（Extract、Load、Transform）的本质区别在于**转换发生�
 | 策略 | 原理 | 优点 | 局限 |
 |------|------|------|------|
 | 时间戳（Timestamp） | `WHERE updated_at > last_run_time` | 实现简单，普遍适用 | 无法感知物理删除；依赖源表有 `updated_at` 字段 |
-| 自增 ID（Auto-increment ID） | `WHERE id > last_max_id` | 适合稳定单调提交序列；并发先发号后提交会漏读 | 仅适合只追加不修改的表 |
+| 自增 ID（Auto-increment ID） | `WHERE id > last_max_id` | 绝对准确，无漂移问题 | 仅适合只追加不修改的表 |
 | CDC（Change Data Capture） | 监听数据库 binlog（MySQL）或 WAL（PostgreSQL） | 捕获所有变更包括 DELETE；延迟最低 | 需要源库权限；架构复杂度高；需要 Debezium 等组件 |
 | 全量哈希对比 | 对比两次快照的 MD5/hash | 无需源表改造 | 数据量大时性能差，通常只作兜底方案 |
 
@@ -56,12 +56,12 @@ CDC 是 AI 数据管道中使用最广的方式，能以近实时的方式将业
 
 | 策略 | 操作 | 适用场景 | 幂等性 |
 |------|------|----------|--------|
-| 全量覆盖（Full Refresh） | 清空目标表再全量插入 | 小维度表、配置表 | 在固定批次、确定性写入时幂等 |
+| 全量覆盖（Full Refresh） | 清空目标表再全量插入 | 小维度表、配置表 | 天然幂等 |
 | 追加插入（Append） | 仅写入新增数据 | 日志、事件流水 | 需要去重保证 |
-| Upsert（Merge） | 有则更新，无则插入 | 维度表、状态实体 | 在固定批次、确定性写入时幂等 |
-| 分区覆盖（Partition Overwrite） | 按日期分区替换 | 大事实表的天级刷新 | 固定分区快照、原子替换时幂等 |
+| Upsert（Merge） | 有则更新，无则插入 | 维度表、状态实体 | 天然幂等 |
+| 分区覆盖（Partition Overwrite） | 按日期分区替换 | 大事实表的天级刷新 | 天然幂等（按分区） |
 
-Upsert 只是冲突处理机制。稳定唯一键、确定值赋值、固定输入快照并防止过期版本覆盖后，重跑才幂等；计数累加式 update 即使使用 upsert 仍会重复计数。
+**Upsert 是最推荐的加载策略**，因为它天然支持幂等性，且对网络抖动、任务重试都能安全处理。
 
 ## Batch vs Streaming ETL
 
@@ -102,11 +102,11 @@ flowchart TD
 
 **实现幂等性的三种模式**：
 
-1. **分区先删后插**：在同一个事务内清除目标分区并装入同一个不可变快照；不能在删除后单独提交再插入。适合按日期分区的事实表。
+1. **分区先删后插**：每次运行前先 `DELETE WHERE date_partition = '2024-01-01'`，再插入当天数据。适合按日期分区的事实表。
 
-2. **Upsert**：利用数据库的 `ON CONFLICT DO UPDATE`（PostgreSQL）或 `REPLACE INTO`（MySQL），用稳定业务主键做冲突检测，确定性赋值而非累加；跨批更新要校验源版本。
+2. **Upsert**：利用数据库的 `ON CONFLICT DO UPDATE`（PostgreSQL）或 `REPLACE INTO`（MySQL），用业务主键做冲突检测。
 
-3. **批次状态表**：维护一张 `etl_job_status` 表，记录每个 `(job_name, batch_date)` 的执行状态；示例 batch_date 只代表唯一不可变批次标识，回补或新版本使用不同标识；并发任务应另有唯一租约。任务启动时检查状态，跳过已成功的批次。
+3. **批次状态表**：维护一张 `etl_job_status` 表，记录每个 `(job_name, batch_date)` 的执行状态。任务启动时检查状态，跳过已成功的批次。
 
 ```python
 # 幂等性检查示例：批次状态管理
@@ -145,13 +145,10 @@ def mark_batch_success(conn, job_name: str, batch_date: str) -> None:
 
 ## Python 完整实现示例
 
-下面是一个 Python 3.10+ 的 SQLite 教学示例，适用于单写者与已冻结、稳定分页的输入批次。batch_date 唯一对应输入快照（可含修订号）；每个订单只来自该批次的最终版本，不与更新批次并发。生产需按源版本防过期覆盖、持久化限权 staging/DLQ、调度租约、checkpoint 与监控。示例用明确含时区的时间戳，金额仍应按业务精度定义。
+下面是一个生产可用的 ETL pipeline，展示生成器抽取、错误隔离转换和批量 upsert 加载：
 
 ```python
 import sqlite3
-import hashlib
-import json
-import math
 import requests
 import logging
 from datetime import datetime, timezone
@@ -169,7 +166,7 @@ class PipelineStats:
     transformed_ok: int = 0
     transform_failed: int = 0
     loaded: int = 0
-    dead_letter_count: int = 0
+    dead_letter: list = field(default_factory=list)
 
     @property
     def error_rate(self) -> float:
@@ -223,28 +220,21 @@ def transform_order(raw: dict) -> dict | None:
     """
     try:
         amount = float(str(raw["amount"]).replace(",", "").strip())
-        if not math.isfinite(amount) or amount < 0:
-            raise ValueError(f"无效金额")
+        if amount < 0:
+            raise ValueError(f"负数金额: {amount}")
 
-        order_id = str(raw["id"]).strip()
-        created = datetime.fromisoformat(raw["created_at"])
-        if not order_id or created.tzinfo is None:
-            raise ValueError("无效订单标识或缺少时区")
-        status = raw.get("status", "unknown")
-        if not isinstance(status, str):
-            raise ValueError("无效状态")
         return {
-            "order_id": order_id,
+            "order_id": str(raw["id"]).strip(),
             "user_id": int(raw["user_id"]),
             "amount": amount,
             # 统一 status 格式：小写并去除空白
-            "status": status.lower().strip(),
+            "status": raw.get("status", "unknown").lower().strip(),
             # 统一时区为 UTC
-            "created_at": created.astimezone(timezone.utc),
+            "created_at": datetime.fromisoformat(raw["created_at"]).astimezone(timezone.utc),
         }
     except (KeyError, ValueError, TypeError) as e:
         # 不可重试的数据错误，返回 None 而非抛出异常
-        logger.warning("转换失败，错误类型=%s", type(e).__name__)
+        logger.warning("转换失败 raw_id=%s error=%s", raw.get("id"), e)
         return None
 
 
@@ -253,8 +243,8 @@ def transform_order(raw: dict) -> dict | None:
 def load_orders_upsert(conn: sqlite3.Connection, orders: list[dict]) -> int:
     """
     批量 upsert 订单到目标表。
-    稳定订单键 + 同一冻结快照的确定性赋值保证本例重跑效果一致。
-    返回已提交的输入记录数（不是新插入行数）。
+    ON CONFLICT 保证幂等性：重复执行结果一致。
+    返回实际写入行数。
     """
     if not orders:
         return 0
@@ -273,16 +263,6 @@ def load_orders_upsert(conn: sqlite3.Connection, orders: list[dict]) -> int:
     return len(orders)  # executemany 的 rowcount 在部分驱动下不可靠，用 len 更安全
 
 
-# ── Durable DLQ ───────────────────────────────────────────────────────────────
-def save_rejected(conn: sqlite3.Connection, batch_id: str, raw: dict) -> None:
-    # 教学：数据库先建 etl_dead_letter(batch_id, record_hash, raw_json)，
-    # PRIMARY KEY(batch_id, record_hash)。实际保留原件需按数据分级、加密及期限控制。
-    payload = json.dumps(raw, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    digest = hashlib.sha256(payload.encode()).hexdigest()
-    conn.execute("INSERT INTO etl_dead_letter(batch_id, record_hash, raw_json) VALUES (?, ?, ?) "
-                 "ON CONFLICT(batch_id, record_hash) DO NOTHING", (batch_id, digest, payload))
-    conn.commit()  # DLQ 持久化失败则本批失败而不登记成功
-
 # ── Pipeline 入口 ─────────────────────────────────────────────────────────────
 
 def run_pipeline(
@@ -294,12 +274,12 @@ def run_pipeline(
 ) -> PipelineStats:
     """
     完整的 ETL pipeline 入口，含幂等性检查、错误隔离和统计收集。
-    batch_date 表示唯一冻结批次；同一快照完成才跳过。
+    batch_date 用于幂等性检查，同一天重复运行会跳过。
     """
     conn = sqlite3.connect(db_path)
     stats = PipelineStats()
 
-    # 批次唯一且输入冻结；调度确保本示例没有并发写者。
+    # 幂等性检查：跳过已成功处理的批次
     if is_batch_already_processed(conn, "order_etl", batch_date):
         logger.info("批次 %s 已处理，跳过", batch_date)
         conn.close()
@@ -315,8 +295,7 @@ def run_pipeline(
             if record is None:
                 # 转换失败：写入 dead letter queue，不中断 pipeline
                 stats.transform_failed += 1
-                save_rejected(conn, batch_date, raw)
-                stats.dead_letter_count += 1
+                stats.dead_letter.append(raw)
                 continue
 
             stats.transformed_ok += 1
@@ -332,7 +311,7 @@ def run_pipeline(
         if batch:
             stats.loaded += load_orders_upsert(conn, batch)
 
-        # 已提交有效数据及持久 DLQ 后标记批次完成；生产另记有拒绝数的状态
+        # 标记批次成功，防止重复执行
         mark_batch_success(conn, "order_etl", batch_date)
 
         # 错误率超过阈值时触发告警（生产环境应接入告警系统）
@@ -355,8 +334,8 @@ def run_pipeline(
 
 **核心设计点总结**：
 - `extract` 使用生成器（`yield`）流式处理，避免 OOM；`since_id` 参数支持增量抽取
-- `transform` 返回 None 后先持久化 DLQ 才继续；DLQ 失败则任务失败，不能静默丢数
-- `load` 以稳定订单键对冻结批次作确定性 upsert；已提交批次重放相同效果，批量提交降低 I/O
+- `transform` 每条记录独立捕获异常，失败返回 `None` 写入 DLQ，不阻塞主流程
+- `load` 使用 `ON CONFLICT DO UPDATE` 实现 upsert 幂等性，批量提交减少 I/O 往返
 - pipeline 入口封装幂等性检查和错误率监控
 
 ## 编排与调度：Airflow 核心概念
@@ -433,9 +412,9 @@ ETL pipeline 是 AI 系统的数据基础设施层：
 
 ## 最佳实践
 
-1. **始终设计幂等性**：选择稳定键确定性 upsert 或原子替换固定分区，检查点只推进已持久提交的输入范围；重试验证真实效果。
+1. **始终设计幂等性**：所有加载操作使用 Upsert 或分区先删后插，保证任意次数重试结果一致。
 
-2. **错误隔离 + Dead Letter Queue**：区分可重试错误和不可重试错误，脏数据写入 DLQ 并记录原因，设置错误率告警（按业务允许的缺损比例设阈值），防止静默数据质量下降。
+2. **错误隔离 + Dead Letter Queue**：区分可重试错误和不可重试错误，脏数据写入 DLQ 并记录原因，设置错误率告警（通常 5% 作为阈值），防止静默数据质量下降。
 
 3. **流式处理，避免全量内存加载**：Extract 层使用生成器，批量处理而非一次性加载全部数据，防止 OOM。
 

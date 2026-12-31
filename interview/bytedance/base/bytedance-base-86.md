@@ -1,319 +1,166 @@
-## 自我介绍、实习与表达式
-
-字节跳动 TikTok 后端开发一面。按当事人自述，面试在 9 月 1 日，约一小时，已通过这轮，没写年份。原文列了 54 道编号题，最后还记了算法任务和追问。下面的短答是编辑练习，项目做法和现场答案没有逐项记录。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）请简单做一下自我介绍。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先说自己的方向，再挑一段能体现后端能力的经历。可以从实际负责的功能讲起，说明哪一步最难、自己做了什么、用什么结果验证。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（2）你的实习经历中，主要负责哪一块工作？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以沿着一个真实需求，把团队目标、自己负责的环节和交给别人的部分讲清。比如只负责校验，就说明上游给什么数据、下游怎样用校验结果。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（3）发票校验具体做了什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先说明校验想拦住哪类错误，再按一张发票进入系统的顺序讲。比如必填项检查、金额核对和重复提交检查各依赖哪些数据，失败时让用户修改还是转人工。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（4）发票信息是用户手动填写，还是通过图片识别自动提取？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先按实际入口回答。手填要交代格式和漏填怎么处理，图片识别还要说明哪些字段可能读错、低置信度时怎样让用户核对。两种入口都要做业务校验。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（5）QLExpress 表达式是自己实现的，还是使用了开源组件？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>要把表达式引擎和写在上面的业务规则分开。可以对着依赖版本和调用点，指出哪些由开源库解析执行，哪些函数或校验逻辑是自己加的。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（6）为什么选择使用 QLExpress？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>如果规则经常变化，可以比较写在业务代码里和单独配置表达式的改动成本。还要看语法能不能覆盖需求、允许调用哪些函数、出错后能否回退。规则很少且稳定时，引入引擎也有维护成本。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）是否了解 QLExpress 的底层实现？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先看项目用的是哪一版。比如比较两个变量的大小，解析阶段要认出变量和运算符，执行阶段要从上下文取值、处理类型并比较。至于中间用什么结构、再次执行能复用什么，要沿该版本的代码确认。</p>
-
-<details data-knowledge-key="algorithm-stack-queue">
-<summary>（8）如果让你实现大于、小于、等于、与、或、非等简单表达式，你会怎么设计？</summary>
-</details>
-<p>可以先限定只支持数字、布尔值和只读变量。分词后用一个栈存运算符，另一个栈存表达式片段，按一元、二元运算分别构造语法树。求值时先算左边，“与”遇到假、“或”遇到真就跳过右边。类型不对或语法不完整就报错。还应拒绝未知变量和未消费的多余输入，并限制表达式长度和嵌套深度。</p>
-
-<details data-knowledge-key="algorithm-stack-queue">
-<summary>（9）表达式中的括号和运算符优先级应该如何处理？</summary>
-</details>
-<p>可以约定“非”的优先级最高，接着是大小比较、相等、“与”和“或”。同级的左结合运算先算左边，连续的一元非从右往左结合。左括号先入栈作边界，遇到右括号时一直合并到对应的左括号，找不到配对就报错。处理完整表达式后要检查未闭合的左括号、缺操作数和多余语法片段。</p>
-
-## CLI 编程 Agent 项目
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（10）你开发可定制 CLI 编程 Agent 的背景是什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以从一次常见的命令行任务讲起，说明现有工具在哪一步满足不了需求。再说希望让谁定制什么，比如工具范围、仓库约定或执行前的确认规则。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（11）这个项目目前没有达到最初预期，具体体现在哪些方面？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>把一个最初的验收条件说具体，再给一条真实的失败记录。比如目标是修改后自动验证，就要分清没找到测试、没有执行权限，还是跑了测试却读错结果。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（12）从用户输入指令到 Agent 最终返回结果，中间经历了哪些流程？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以沿一次改代码的请求讲。程序先识别任务和允许改动的范围，再读相关文件，让模型提出下一步。每次执行工具前核权限，执行后把结果交回模型，最后用改动和测试结果说明完成了什么、还缺什么。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（13）是否实现了用户意图改写、纠错和澄清？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>这三项要分开答，分别说做到哪一步。比如明显的命令拼写错误可以提示修正，目标文件有两个可能时就该问清楚。改写前后要保留原意，不能把“看看能不能改”变成直接写文件。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（14）是否了解或实现了 Agent 的中断恢复？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以先说自己做到的是恢复对话，还是恢复执行进度。能调出聊天记录只说明消息还在，能否继续上次的任务，还要看步骤、输入版本和外部操作结果有没有保存。</p>
-
-<details data-knowledge-key="agent-state-storage">
-<summary>（15）如果 Agent 执行过程中断，应该如何恢复？</summary>
-</details>
-<p>先找到最后一个可信检查点，恢复目标、步骤和输入版本，再按顺序补上后续事件。对发邮件这类动作，已经完成就复用回执，明确没执行才继续。如果结果不明，先查外部记录，查不清就暂停。</p>
-
-<details data-knowledge-key="agent-permission-model">
-<summary>（16）对于发送邮件等写操作，用户确认后如何保证执行的内容、对象与确认时完全一致？</summary>
-</details>
-<p>确认时让用户看到实际的收件人、主题、正文和附件版本，把批准记录绑定到这份不可变的发送内容。执行时按同一个标识读回原件，再核对内容摘要、权限和有效期。对象或内容变了就重新确认。</p>
-
-<details data-knowledge-key="agent-deterministic-workflow">
-<summary>（17）用户确认后，是否应该重新调用大模型？为什么？</summary>
-</details>
-<p>提交这次操作时不需要让模型再生成一遍。执行器直接读取确认过的参数，检查授权和是否已经提交，就能避免模型换了收件人或改了正文。之后要解释结果仍可调用模型，改动作就要重新确认。</p>
-
-<details data-knowledge-key="agent-state-machine">
-<summary>（18）如何通过状态机和工程策略保证 Agent 不重复执行或产生新的幻觉？</summary>
-</details>
-<p>把待确认、已批准、执行中、成功和结果未知分开，用版本条件防止两个执行者重复领取。对外提交用固定参数和下游认可的幂等键，超时先查结果。状态机能挡住重复步骤和擅自改参，模型新说的内容仍要对照证据。可靠投递可配合事务 Outbox 和下游幂等约定；本地状态机不能单独保证跨系统恰好一次。</p>
-
-## 工具系统与权限安全
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（19）统一工具系统和权限安全链路是如何设计的？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以给工具统一登记名称、参数、权限和可能产生的影响。调用时先按用户身份筛掉不能用的工具，再按实际参数核对目标资源。需要确认的写操作等批准后再执行，最后记录谁对什么做了什么、结果怎样。</p>
-
-<details data-knowledge-key="function-calling">
-<summary>（20）工具注册信息是否会注入到 system prompt 中？</summary>
-</details>
-<p>看接口约定。支持原生工具调用时，应用一般通过 tools 字段传名称、描述和参数结构，系统指令里写使用规则。服务内部怎么组织输入，还要看具体实现，不能据此认定应用把整个注册表拼进了系统提示词。</p>
-
-<details data-knowledge-key="function-calling">
-<summary>（21）工具描述应该放在系统提示词、用户提示词还是其他位置？</summary>
-</details>
-<p>有原生工具定义就把用途写进 description，参数格式写进对应的 Schema。稳定的调用规则放系统或开发者指令，本轮需求放用户消息。即使用文本描述工具，也要由受信程序提供目录并在执行时鉴权。</p>
-
-<details data-knowledge-key="agent-tool-selection">
-<summary>（22）如果工具数量特别多，应该如何管理和选择工具？</summary>
-</details>
-<p>先按身份和资源过滤工具，再用任务里的动作和对象检索候选。只把少量相关工具的完整参数说明交给模型，候选都不合适就澄清或停止。真正执行时还要根据参数再查一次权限。</p>
-
-<details data-knowledge-key="agent-tool-selection">
-<summary>（23）是否考虑过通过工具索引和子 Agent/小模型筛选工具？</summary>
-</details>
-<p>可以先在允许使用的工具里建索引，再让小模型或子 Agent 挑出合适的候选。用同一批任务比较正确工具有没有漏掉、误选多少、总耗时和费用有没有下降。筛选器只能推荐工具，不能开权限。</p>
-
-<details data-knowledge-key="prompt-cache-design">
-<summary>（24）大模型缓存命中率的原理是什么？</summary>
-</details>
-<p>如果指提示词缓存，系统会复用请求开头相同部分已经做过的计算。模型、前缀内容、顺序和缓存有效期都可能影响命中。按请求统计，可以用发生命中的请求数除以总请求数。按输入量统计，则用复用的 token 数除以输入 token 总数。这里是复用相同前缀计算的提示词缓存，不等于直接复用一条旧答案；语义相近并不必然命中。</p>
-
-<details data-knowledge-key="prompt-cache-design">
-<summary>（25）如何设计 Prompt 才能提高缓存命中率、降低调用成本？</summary>
-</details>
-<p>把稳定的规则、工具定义和示例按固定顺序放在前面，把时间、用户问题和检索结果放在后面。再对比新旧请求的缓存读取量、写入成本和总费用。权限或规则已经变化时，要用最新内容，即使这样会少命中。</p>
-
-## 上下文与记忆
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（26）你的上下文管理和记忆系统采用了什么策略？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>可以拿一个任务分三层讲。本轮先带上目标、最近原话和必要的工具结果，中断后靠检查点恢复进度。跨会话只保留获准复用、来源清楚的事实，读取时再核对权限和有效期。最后说明项目真正实现了哪几层。</p>
-
-<details data-knowledge-key="prompt-context-compression">
-<summary>（27）上下文超过一定长度后如何压缩？</summary>
-</details>
-<p>先给输出留空间，保住目标、禁止事项、关键编号和还没做完的操作。重复日志可以删，较早的对话可以提取要点并保留出处。压完后用同一个任务试一下，看有没有丢条件或把做过的事再做一遍。压缩时保证工具调用和结果按调用 ID 配对，保留原始证据及执行结果未知的操作。</p>
-
-<details data-knowledge-key="agent-memory-architecture">
-<summary>（28）长期记忆具体是如何压缩的？</summary>
-</details>
-<p>可以把多次重复出现的内容合成一条带来源和时间的事实。用户改了偏好，就让新版本取代旧版本，别把冲突的两句话揉成一条。原始记录能保留多久看授权和保留规则，需要时再回查。</p>
-
-<details data-knowledge-key="agent-memory-architecture">
-<summary>（29）长期记忆是否依赖大模型总结？</summary>
-</details>
-<p>不一定。像用户明确要求记住的设置，可以直接存结构化字段。长对话可以让模型提炼候选，但要回看原话，确认适用范围和有效期，避免把一次性的要求当成长期偏好。</p>
-
-<details data-knowledge-key="agent-memory-architecture">
-<summary>（30）除了大模型总结，还能采用哪些记忆管理策略？</summary>
-</details>
-<p>可以按事件顺序记下变化，给需要精确查询的事实建键值索引，给原文建全文检索。相同记录合并，冲突记录保留版本关系，过期或撤回的内容停止使用。</p>
-
-<details data-knowledge-key="agent-memory-architecture">
-<summary>（31）是否考虑过对记忆进行分类、索引和召回？</summary>
-</details>
-<p>可以把当前任务、历史事件、稳定偏好分开，按用户和任务范围建索引。检索时先排除越权或过期的记录，再按关键词或语义找候选，回到主记录检查最新版本后再用。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（32）为什么使用 JSONL 持久化会话记忆？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>如果是单进程顺序记会话，JSONL 一行一个事件，追加和逐行回放都很方便。要处理写到一半中断留下的残行，也要限制谁能读文件。多个进程同时写、频繁按条件查或需要事务时，就要评估其他存储。</p>
-
-## Plan Mode 与执行模式
-
-<details data-knowledge-key="agent-coding">
-<summary>（33）Plan Mode 和执行模式的本质区别是什么？</summary>
-</details>
-<p>规划阶段弄清目标、读相关代码、交付能验收的计划。执行阶段才在授权范围内动代码、运行检查。两种模式都可能用模型，真正的区别是运行时允许产生哪些改变。</p>
-
-<details data-knowledge-key="agent-coding">
-<summary>（34）Plan Mode 是如何实现的？</summary>
-</details>
-<p>一种做法是把当前模式和计划版本写入任务状态。在规划阶段，执行器只放行允许的读取和计划草稿操作，也检查命令可能产生的写入。切到执行前，重新核对计划版本、范围和授权。</p>
-
-<details data-knowledge-key="agent-coding">
-<summary>（35）两种模式在工具调用权限上有什么区别？</summary>
-</details>
-<p>规划时可以允许查文件和保存草案，但限制修改目标项目。执行时按任务开放必要写权限，删除、发布或对外发送仍要单独检查。即使都叫运行命令，也要看这条命令实际会改什么。</p>
-
-<details data-knowledge-key="agent-planning">
-<summary>（36）如何通过 Todo 或计划工具逐步执行计划？</summary>
-</details>
-<p>把每项 Todo 写成有依赖、输入和验收条件的小任务，只启动前置条件已经满足的项。拿到测试结果或其他证据后再标完成。失败就记录卡在哪里，调整后续步骤时保留已经完成的操作，避免重复提交。</p>
-
-## Java 基础与并发
-
-<details data-knowledge-key="java-aqs-reentrant-lock">
-<summary>（37）了解 Java 的 AQS 吗？</summary>
-</details>
-<p>AQS 是 Java 用来构建锁和同步器的框架。它管理同步状态和等待队列，支持独占和共享两种获取方式。至于状态代表什么、什么时候能拿到资源，由具体同步器决定。它围绕可原子更新的 int state 工作，FIFO 等待队列本身并不保证公平获取，公平性仍由具体同步器策略决定。</p>
-
-<details data-knowledge-key="java-aqs-reentrant-lock">
-<summary>（38）AQS 的基本实现原理是什么？</summary>
-</details>
-<p>线程先按同步器的规则尝试获取资源。失败后，AQS 把等待线程组织到队列里，需要时挂起。资源释放后，合适的等待者有机会醒来再试，醒来本身不代表已经拿到了锁。</p>
-
-<details data-knowledge-key="java-aqs-reentrant-lock">
-<summary>（39）AQS 中的 state、CAS 和可重入机制是如何工作的？</summary>
-</details>
-<p>以 ReentrantLock 为例，state 记录持有次数，另外记下持有线程。空闲时按获取策略用 CAS 争取把状态从 0 改成 1。持有者再次进入就增加计数，每次解锁减一，减到 0 才算完全释放。</p>
-
-<details data-knowledge-key="os-thread-sync">
-<summary>（40）了解 CAS 的 ABA 问题吗？</summary>
-</details>
-<p>CAS 只检查当前值和预期值是否相同。如果一个值从 A 变成 B 又回到 A，比较仍可能成功。只关心当前值时未必有问题，依赖中间没人改过时才容易出错。</p>
-
-<details data-knowledge-key="os-thread-sync">
-<summary>（41）ABA 问题是如何产生的？</summary>
-</details>
-<p>比如线程一准备弹出栈顶 A，记下它的下一个节点是 B。这时线程二弹出 A 和 B，又把同一个 A 压回去。线程一只比较栈顶就可能把已经移走的 B 重新接回栈里。</p>
-
-<details data-knowledge-key="os-thread-sync">
-<summary>（42）ABA 问题有哪些解决方案？</summary>
-</details>
-<p>可以用 AtomicStampedReference 把引用和版本戳一起比较更新，每次相关修改都推进版本。有限位数的版本还要考虑回绕。如果没有无锁要求，也可以让所有访问方用同一把锁保护从读取到修改的全过程。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（43）使用过线程池或 ThreadLocal 吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>按真实经历分开说。用过线程池就讲任务从哪里来、并发和排队怎么限制。用过 ThreadLocal 就讲每个线程存什么，在线程复用时怎么在 finally 里清理，换线程后上下文怎么传。</p>
-
-<details data-knowledge-key="java-thread-pool">
-<summary>（44）线程池有哪些拒绝策略？</summary>
-</details>
-<p>Java 的 ThreadPoolExecutor 饱和或关闭后会走拒绝处理。内置的有 AbortPolicy、CallerRunsPolicy、DiscardPolicy 和 DiscardOldestPolicy，也能自己实现 RejectedExecutionHandler。</p>
-
-<details data-knowledge-key="java-thread-pool">
-<summary>（45）各种线程池拒绝策略分别是如何处理任务的？</summary>
-</details>
-<p>AbortPolicy 抛异常，DiscardPolicy 直接丢弃。池没关闭时，CallerRunsPolicy 让提交线程执行，DiscardOldestPolicy 移走队首再试一次，池已关闭时两者都丢弃。静默丢弃后，调用方等待的 Future 可能一直不结束。DiscardOldestPolicy 丢弃的是工作队列队首，未必是业务最旧或最可丢弃的任务。</p>
-
-## Redis
-
-<details data-knowledge-key="redis-data-structure">
-<summary>（46）Redis 常见的五种数据结构是什么？</summary>
-</details>
-<p>String 存单值，也能做计数。Hash 按字段读写，List 保留顺序并允许重复，Set 给成员去重，Sorted Set 按分数给不重复的成员排序。这是常用的五种对外类型，底层编码另说。</p>
-
-<details data-knowledge-key="redis-cache">
-<summary>（47）Redis 的 RDB 和 AOF 持久化有什么区别？</summary>
-</details>
-<p>RDB 保存某一时刻的快照，恢复时加载快照，之后的改动可能丢失。AOF 追加记录写操作，恢复时按持久化内容重建数据。它能保住多少取决于刷盘策略，比如每秒同步仍有未落盘的窗口。AOF 还可通过重写减少恢复表示的体积；要按可接受数据丢失窗口和恢复时长（RPO/RTO）做恢复演练。</p>
-
-<details data-knowledge-key="redis-data-structure">
-<summary>（48）Redis 6.0 的多线程机制了解吗？</summary>
-</details>
-<p>Redis 6.0 可以启用额外的网络 I/O 线程。启用后能帮忙把回复写出去，是否分担读取和协议解析还要看 io-threads-do-reads 等配置和实际负载。普通命令的执行仍然交给主线程。在 Redis 6.0 的常规配置下 I/O 线程默认不启用，io-threads=1 仍只使用主线程；需要核实实际配置再判断。</p>
-
-<details data-knowledge-key="redis-data-structure">
-<summary>（49）Redis 的命令执行是多线程还是单线程？</summary>
-</details>
-<p>接着 Redis 6.0 来说，一个实例里的常规客户端数据命令主要由主线程逐条执行。网络读写可以由别的线程分担，后台也有其他工作。耗时命令仍会拖慢后面排队的请求。</p>
-
-<details data-knowledge-key="redis-data-structure">
-<summary>（50）Redis 的网络读写和 I/O 多路复用是如何配合的？</summary>
-</details>
-<p>事件循环一次等多个连接，收到可读或可写通知后再处理相应的连接。一次读取可能只有半条命令，要留在缓冲区里等后续数据，没写完的回复也得接着写。多路复用负责找到就绪连接，I/O 线程则可以分担读写。</p>
-
-## JVM 与数据库
-
-<details data-knowledge-key="garbage-collection">
-<summary>（51）JVM 常见的垃圾回收算法有哪些？</summary>
-</details>
-<p>可以先讲标记清除、标记整理和复制。至于按不按代划分、哪些阶段能和业务线程并发，是另外的设计选择。不同 JVM 和收集器会组合这些机制。</p>
-
-<details data-knowledge-key="garbage-collection">
-<summary>（52）标记清除、标记整理和复制算法分别有什么特点？</summary>
-</details>
-<p>标记清除回收无用对象占的空间，通常不用挪活对象，但会留下空洞。标记整理把活对象移到一起，减少碎片，要付出移动和改引用的成本。复制把活对象搬到另一区域，需要预留空间，存活对象少时搬得也少。复制所需的预留空间取决于实现，不能把朴素半空间模型推广成所有收集器固定空置半个堆。</p>
-
-<details data-knowledge-key="mysql-index">
-<summary>（53）了解 InnoDB 的 B+ 树吗？</summary>
-</details>
-<p>可以把 InnoDB 常见的有序索引想成一棵按页组织的多路平衡树。上层的键帮忙选下一页，真正的记录在叶子层。一个内部页能指向很多子页，所以数据量大时树也可能不高。</p>
-
-<details data-knowledge-key="mysql-index">
-<summary>（54）InnoDB B+ 树的结构和特点是什么？</summary>
-</details>
-<p>查一个键时从根沿子页指针走到叶子，查范围时可以接着扫相邻叶页。聚簇索引的叶子保存行记录，二级索引的叶子带着索引列和聚簇键。要取二级索引里没有的字段，通常还要回到聚簇索引查。B+ 树高度和实际 I/O 还受页、键宽、填充程度及缓存影响；覆盖索引也不一定免除 MVCC 所需的聚簇记录访问。</p>
-
-## 最长回文子串
-
-当事人说写出了代码，随后被问到思路和优化。记录没有给出输入范围、现场代码或测试结果。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（55）算法题，找出最长回文子串。</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>先确认取连续子串，空串和多个最长答案怎么处理。如果按字符比较、并列取任意一个，可以依次选一个字符或相邻两个字符之间的空隙作中心。两边相同就继续向外扩，记住最长的一段，最后按起止位置取出来。</p>
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（56）解题思路是什么？还能往哪儿优化？</summary>
-<p>关联知识点待核实。</p>
-</details>
-<p>每个回文都有中心，枚举字符和缝隙就不会漏掉奇数或偶数长度的回文。中心扩展最坏用 O(n²) 时间，只记下标时额外空间是 O(1)。如果要降到线性时间，可以用 Manacher 算法，借用对称位置已经算出的回文半径，从已有半径能确定的边界继续尝试扩展，代价是 O(n) 额外空间。</p>
+字节 TikTok 后端开发一面。作者自述 9 月 1 日面试约一小时并已通过，未给面试年份或现场答复；以下短答是编辑备考思路，不代替作者实际经历。原 54 个编号问题与 1 个算法单元完整保留。项目事实、组件版本或算法条件未给全的部分标为待核实，不计对应知识热度；教材版本不推断为原项目环境。
+
+<details data-binding-status="pending_semantic_verification"><summary>（1）请简单做一下自我介绍。</summary><p>关联知识点待核实。</p></details>
+<p>原文没有给出作者自我介绍或个人背景。先按真实学习与工作经历、本人职责和可核验产物补充，不代填学校、项目或成绩。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（2）你的实习经历中，主要负责哪一块工作？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有记录实习中本人负责的范围。需补真实业务目标、本人交付、协作边界和验证证据，不把后续问题涉及的技术反推为作者职责。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（3）发票校验具体做了什么？</summary><p>关联知识点待核实。</p></details>
+<p>原文未说明发票校验的业务规则、输入输出和本人实现。应先补实际流程与约束，不能代造字段规则、识别服务或风险判断。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（4）发票信息是用户手动填写，还是通过图片识别自动提取？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有回答信息来自手工填写还是图片提取。两种方式只是问题中的候选路径，需作者确认实际入口、校验和异常处理。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（5）QLExpress 表达式是自己实现的，还是使用了开源组件？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有答复，无法判断作者是直接依赖开源包、封装开源组件还是自己实现了其他层。先核对项目依赖坐标、固定版本、实际调用点及本人负责范围；不替作者回答“我实现了QLExpress”。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（6）为什么选择使用 QLExpress？</summary><p>关联知识点待核实。</p></details>
+<p>这是项目选型事实，原文未给候选方案、规则需求、性能或维护证据。应根据真实语法需求、扩展性、可治理性、依赖与运行成本说明取舍；这些比较维度只是备考提示，不能写成作者已验证的选型结论。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（7）是否了解 QLExpress 的底层实现？</summary><p>关联知识点待核实。</p></details>
+<p>先确认项目使用的QLExpress版本和所问层次，再沿该版本词法/语法处理、可执行表示、上下文与扩展点查看真实源码。原文没有版本或现场答复，不能把通用解析器流程或另一版架构说成其底层实现；当前保留待核实。</p>
+
+<details data-knowledge-key="algorithm-stack-queue"><summary>（8）如果让你实现大于、小于、等于、与、或、非等简单表达式，你会怎么设计？</summary></details>
+<p>可以先定义受限语言：支持数字/布尔、只读变量、比较与逻辑运算，明确类型和错误行为。分词后用运算符栈及值/AST片段栈按元数、优先级和结合性构树，再受控求值；&amp;&amp;与||按左子树结果短路，不预先执行两侧。拒绝未知变量、类型不符和多余输入，并限制长度与嵌套。本方案是教学设计，不是原项目实现。</p>
+
+<details data-knowledge-key="algorithm-stack-queue"><summary>（9）表达式中的括号和运算符优先级应该如何处理？</summary></details>
+<p>括号作为归约边界；遇右括号先归约到匹配左括号，随后移除括号。优先级与结合性必须先定，例如教材取!高于比较、比较高于相等，再到&amp;&amp;、||；一元!与二元运算的元数不同。输入结束应检查未匹配括号、缺操作数和多余片段。先构AST，求值时再实现逻辑短路；不能只靠括号配对或左到右计算。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（10）你开发可定制 CLI 编程 Agent 的背景是什么？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有记录 CLI 编程 Agent 的真实目标用户、场景和立项原因。先补具体问题与使用约束，不把通用产品定位写成作者经历。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（11）这个项目目前没有达到最初预期，具体体现在哪些方面？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有说明哪些预期没有达到，也没有验收口径与实际结果。先补目标、失败样本和证据，再讨论优化，不代填成功率或性能指标。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（12）从用户输入指令到 Agent 最终返回结果，中间经历了哪些流程？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有给出该项目实际的输入、模型、工具、验证和输出链路。可先列出需核对的步骤与故障边界，再用真实代码或轨迹确认，不能将通用 Agent 流程冒充该项目实现。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（13）是否实现了用户意图改写、纠错和澄清？</summary><p>关联知识点待核实。</p></details>
+<p>原文未确认是否实现意图改写、纠错或澄清。应区分已经实现的功能、规划功能与未支持能力，并给出实际触发规则和例子，不能替作者回答已实现。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（14）是否了解或实现了 Agent 的中断恢复？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有回答作者了解或实际实现过哪些恢复机制。应先补真实经验与实现范围；下一题可单独讨论通用恢复设计，不能将备考说明当成作者已落地。</p>
+
+<details data-knowledge-key="agent-state-storage"><summary>（15）如果 Agent 执行过程中断，应该如何恢复？</summary></details>
+<p>先从持久化的 Run 和可信检查点恢复目标、步骤、待办及版本，再按事件序号补齐状态。逐个查外部操作：已提交的复用结果、确定未执行的继续、未知的先对账；重启进程或重放模型历史不能代替这一步。</p>
+
+<details data-knowledge-key="agent-permission-model"><summary>（16）对于发送邮件等写操作，用户确认后如何保证执行的内容、对象与确认时完全一致？</summary></details>
+<p>确认前冻结机器实际执行的收件人、主题、正文、附件版本和工具参数，生成不可变动作标识与摘要；批准绑定该动作、参数摘要、主体和有效期。执行端读取同一版本再校验，任何关键参数改变使旧批准失效，不能只确认一段友好摘要。</p>
+
+<details data-knowledge-key="agent-deterministic-workflow"><summary>（17）用户确认后，是否应该重新调用大模型？为什么？</summary></details>
+<p>批准后的提交路径读取已冻结的选择和参数，由确定性执行器复核授权、状态及幂等后执行，不再让模型重新生成这次动作。后续解释或其他步骤仍可调用模型；若新证据要求改动作，应生成新版本并重新确认，不能把“不要改已批准动作”说成以后永不调用模型。</p>
+
+<details data-knowledge-key="agent-state-machine"><summary>（18）如何通过状态机和工程策略保证 Agent 不重复执行或产生新的幻觉？</summary></details>
+<p>把待确认、已批准、执行中、已提交、结果未知和终态显式建模，按事件ID和版本拒绝重复/迟到事件；提交只用冻结参数，Outbox负责可靠投递，下游幂等键负责重复效果，未知结果先查。状态机限制非法路径和模型任意改参，不能保证模型从此没有幻觉，也不能仅靠本地账本声称跨系统恰好一次。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（19）统一工具系统和权限安全链路是如何设计的？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有给出统一工具系统及权限链路的实际设计。先核对注册来源、允许集合、身份与作用域、参数验证、副作用确认和审计，不能把通用安全方案写成作者项目事实。</p>
+
+<details data-knowledge-key="function-calling"><summary>（20）工具注册信息是否会注入到 system prompt 中？</summary></details>
+<p>应先核对所用 API 的工具协议：名称、描述和 Schema 通常通过原生 tools 字段提供；稳定调用原则放受信指令，用户消息放当前任务。服务可能内部编译为特殊提示，但不能据此断言作者的注册表一定被拼进了 system prompt。</p>
+
+<details data-knowledge-key="function-calling"><summary>（21）工具描述应该放在系统提示词、用户提示词还是其他位置？</summary></details>
+<p>优先放原生工具定义的 description 与参数 Schema，系统或开发者指令写何时调用、需要哪些证据等规则，用户消息承载本轮请求。文本工具协议也须由受信应用提供受控目录；任意放入高优先级文本都不能替代执行端授权。</p>
+
+<details data-knowledge-key="agent-tool-selection"><summary>（22）如果工具数量特别多，应该如何管理和选择工具？</summary></details>
+<p>建立带版本的能力目录，先按身份、资源和策略过滤，再按动作与对象检索/排序，只加载少量允许候选的详细 Schema；缺输入或匹配低时澄清或放弃，执行前仍按真实参数重新授权。</p>
+
+<details data-knowledge-key="agent-tool-selection"><summary>（23）是否考虑过通过工具索引和子 Agent/小模型筛选工具？</summary></details>
+<p>可以用标签、词法/向量索引或小模型做候选筛选，子 Agent 也只能在限定允许集合中帮助选择。比较召回、误选、延迟和成本后再决定是否拆层；筛选器不能授予权限，也不能为降低上下文成本漏掉本题必要工具。</p>
+
+<details data-knowledge-key="prompt-cache-design"><summary>（24）大模型缓存命中率的原理是什么？</summary></details>
+<p>先区分 Prompt Cache 与应用返回旧答案的结果缓存。前者复用满足供应商规则的相同前缀计算：内容、顺序、模型等条件匹配且缓存仍有效才可能命中，不能只凭语义相近；具体阈值、TTL和计量字段查当前接口，并用真实 usage 验证。</p>
+
+<details data-knowledge-key="prompt-cache-design"><summary>（25）如何设计 Prompt 才能提高缓存命中率、降低调用成本？</summary></details>
+<p>把稳定政策、工具定义、输出合同和示例按确定顺序装配在前，把用户输入、时间、检索与会话变量放后；显式缓存断点放在真正不变的边界，按模型与模板/工具版本管理。分别统计读写缓存、冷请求、总费用和任务质量，不能为命中继续使用旧权限或旧安全规则。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（26）你的上下文管理和记忆系统采用了什么策略？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有回答项目采用的上下文和记忆策略。先补实际保存内容、作用域、召回与淘汰规则、失败样本及验证，再与后续通用压缩方案区分。</p>
+
+<details data-knowledge-key="prompt-context-compression"><summary>（27）上下文超过一定长度后如何压缩？</summary></details>
+<p>按目标模型预算预留指令、关键状态和输出空间，先去重/删除低价值内容，再抽取，必要时摘要；保留目标、否定约束、精确标识符、来源及未完成/未知操作。原文可回读，工具调用与结果保持配对，并用继续任务的质量和总成本验收。</p>
+
+<details data-knowledge-key="agent-memory-architecture"><summary>（28）长期记忆具体是如何压缩的？</summary></details>
+<p>长期记忆压缩通常是把原始事件提炼成带来源的少量事实、偏好或经验，再去重、标记替代与有效期；原始证据独立保留，按任务召回。它与压短本轮上下文不同，也不等于只留一段越来越短的摘要；具体策略取决于查询与保留要求。</p>
+
+<details data-knowledge-key="agent-memory-architecture"><summary>（29）长期记忆是否依赖大模型总结？</summary></details>
+<p>不必须。结构化事实、规则抽取、用户明确要求记录的条目、事件日志、人工整理和检索索引都能承担部分职责；模型摘要只是候选生成方式，仍要核对来源、冲突、权限和有效期，不能直接当永久真相。</p>
+
+<details data-knowledge-key="agent-memory-architecture"><summary>（30）除了大模型总结，还能采用哪些记忆管理策略？</summary></details>
+<p>可按用途与主体分类，保存结构化字段和原始事件，用词法/向量或关系索引按需召回；对重复事实合并、修正用新版本替代旧记录，过期或撤回按规则失效。选择这些机制依据精确查询、规模、一致性及保留政策，不必把所有内容先交给模型总结。</p>
+
+<details data-knowledge-key="agent-memory-architecture"><summary>（31）是否考虑过对记忆进行分类、索引和召回？</summary></details>
+<p>可以按工作/情景/语义/程序记忆及租户、主体、任务作用域组织，先过滤权限、状态和有效期，再按查询选择词法、语义或关系召回，去重排序后装入预算。语义记忆不是语义搜索，命中也不代表正确，须保留来源并验证后续使用效果。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（32）为什么使用 JSONL 持久化会话记忆？</summary><p>关联知识点待核实。</p></details>
+<p>问题提到 JSONL，但原文没有解释实际选择依据或访问合同。应先确认是否真正采用、写入者数量、截断恢复、检索与归档要求，再讨论选择；不能推断已实现并发安全或恢复保证。</p>
+
+<details data-knowledge-key="agent-coding"><summary>（33）Plan Mode 和执行模式的本质区别是什么？</summary></details>
+<p>区别在运行时允许做什么和状态阶段：规划阶段研究、澄清与产出可验收计划，执行阶段在获准范围内调用改变业务状态的工具。两者都能用模型，Plan也可能保存计划文件；不能只靠“先思考”的提示词或UI标签证明只读。</p>
+
+<details data-knowledge-key="agent-coding"><summary>（34）Plan Mode 是如何实现的？</summary></details>
+<p>一种通用实现是将mode和planVersion持久化，给规划阶段限定读取与必要草稿工具，在执行入口按实际操作拦写，同时检查Shell/MCP等间接入口。受信模式切换事件确认范围后再开放所需动作；具体产品与bypass等配置有差异，不能据问句断言作者采用了该方案。</p>
+
+<details data-knowledge-key="agent-coding"><summary>（35）两种模式在工具调用权限上有什么区别？</summary></details>
+<p>规划阶段限制目标业务写入，允许哪些读取、命令或计划草稿由运行时策略决定；执行阶段也只获得任务需要的写权限，发布、删除、外发等仍按其授权/审批合同检查。工具名称相同也要检查实际效果，不能用切换模式自动扩大权限。</p>
+
+<details data-knowledge-key="agent-planning"><summary>（36）如何通过 Todo 或计划工具逐步执行计划？</summary></details>
+<p>把计划任务记录为稳定ID、依赖、输入输出、状态和done-when，选择ready任务后执行并收集结果，证据满足才标done；失败更新blocked/failed或在预算内调整未完成部分。Todo只是状态接口，打勾不证明动作完成，已提交副作用不因重规划而重新执行。</p>
+
+<details data-knowledge-key="java-aqs-reentrant-lock"><summary>（37）了解 Java 的 AQS 吗？</summary></details>
+<p>AQS是Java构建锁与同步器的框架，围绕原子更新的int state和等待队列提供获取、排队、阻塞与释放协调；子类决定state的意义和何时允许获取。它支持独占和共享模式，本身不是业务直接调用的Lock，也不能由FIFO等待队列推出公平获取。这里按Java SE21 API解释，不推断作者JDK。</p>
+
+<details data-knowledge-key="java-aqs-reentrant-lock"><summary>（38）AQS 的基本实现原理是什么？</summary></details>
+<p>获取先调用同步器策略判断是否成功；失败后由AQS安排等待节点、排队与必要的阻塞，醒来仍重试获取，成功后才能进入临界区。释放由子类判断是否真正释放资源，再使等待者有机会竞争。原子状态和等待机制分工不同；快路径、方法布局和自旋细节须按JDK源码版本核对。</p>
+
+<details data-knowledge-key="java-aqs-reentrant-lock"><summary>（39）AQS 中的 state、CAS 和可重入机制是如何工作的？</summary></details>
+<p>AQS的state由子类解释，get/set带规定的可见性语义，compareAndSetState原子地比较并更新。以ReentrantLock为例，state是持有次数，另记录owner；空闲时按策略竞争成功才取得锁，当前owner可重入增加计数，配对释放减到0才完全释放。不是所有AQS同步器都把state当重入次数，也不能让其他线程直接加一取得锁。</p>
+
+<details data-knowledge-key="os-thread-sync"><summary>（40）了解 CAS 的 ABA 问题吗？</summary></details>
+<p>ABA是只比较当前值的CAS无法观察中间变化：原先读到A，期间变为B又回到A，之后CAS仍可能成功。若算法只依赖当前值，这未必是错误；若还依赖对象身份、节点链接或“期间无人修改”的假设，就可能破坏正确性。CAS原子不等于整个算法自动无锁或没有ABA风险。</p>
+
+<details data-knowledge-key="os-thread-sync"><summary>（41）ABA 问题是如何产生的？</summary></details>
+<p>教学时序：T1读到A并暂缓，T2完成A到B再到A，T1按旧观察尝试CAS(A,C)。比较看到的仍是A，无法知道中间修改；若T1继续使用依赖旧历史的结构信息，就可能出错。问题来自比较信息不足，不是CAS把比较和写入拆开了。</p>
+
+<details data-knowledge-key="os-thread-sync"><summary>（42）ABA 问题有哪些解决方案？</summary></details>
+<p>一种办法把引用和值的版本戳一起原子比较更新，每次相关修改推进版本，例如Java AtomicStampedReference；不能分别无同步地改引用和版本。还要处理版本回绕及整体协议，不能声称有限戳永久排除重复。若不需要无锁方案，也可用正确的锁协议串行保护完整操作；内存回收与对象复用另按运行时和算法处理。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（43）使用过线程池或 ThreadLocal 吗？</summary><p>关联知识点待核实。</p></details>
+<p>原文没有作者是否使用过、在哪里使用或如何配置的答复，因此保持经历待补。备考可分别解释线程池的有限执行资源/排队/拒绝，以及ThreadLocal的每线程绑定、线程复用后finally清理与异步传播边界；不能把这些知识解释改写成作者的使用经历。</p>
+
+<details data-knowledge-key="java-thread-pool"><summary>（44）线程池有哪些拒绝策略？</summary></details>
+<p>以JDK21 ThreadPoolExecutor为教学范围，四个内建处理器是AbortPolicy、CallerRunsPolicy、DiscardPolicy、DiscardOldestPolicy，也可实现RejectedExecutionHandler。拒绝可来自饱和或关闭；策略需要与队列容量、调用线程、任务可损失性和结果通知合同一起设计，原文未给作者所用JDK或策略。</p>
+
+<details data-knowledge-key="java-thread-pool"><summary>（45）各种线程池拒绝策略分别是如何处理任务的？</summary></details>
+<p>AbortPolicy抛RejectedExecutionException；CallerRunsPolicy在未关闭时由提交execute的线程执行，关闭时丢弃；DiscardPolicy静默丢弃；DiscardOldestPolicy在未关闭时丢工作队列队首后重新尝试execute，队首未必是业务最旧或最可丢任务。静默丢弃可能让等待Future的调用方长期等待，必须另定失败、取消或记录方式。</p>
+
+<details data-knowledge-key="redis-data-structure"><summary>（46）Redis 常见的五种数据结构是什么？</summary></details>
+<p>常说的五种基本类型是String、Hash、List、Set、Sorted Set/ZSet：分别适合单值或计数、字段访问、有序可重复序列、无序去重成员、按score有序成员。这里是对外数据类型，不是固定内部编码；Redis也不只有这五类。源码和配置随版本变化，不能把本文其他段落的8.4编码直接当作原题6.0环境。</p>
+
+<details data-knowledge-key="redis-cache"><summary>（47）Redis 的 RDB 和 AOF 持久化有什么区别？</summary></details>
+<p>RDB保存某时点数据快照；AOF记录写操作以供恢复，重写会按实现压缩恢复表示。RDB可能丢失快照后的修改；AOF丢失窗口取决于同步策略，everysec通常仍有未同步窗口，不能承诺零丢失。按可重建性、RPO/RTO、备份与恢复演练选择；启用持久化不自动消除复制故障或跨系统一致性问题，原文未给配置。</p>
+
+<details data-knowledge-key="redis-data-structure"><summary>（48）Redis 6.0 的多线程机制了解吗？</summary></details>
+<p>Redis6.0增加可选线程化网络I/O；以固定6.0.20源码核验，I/O线程默认关闭，io-threads=1仍只用主线程。启用后默认可分担写出，读与协议解析还由io-threads-do-reads控制，并有连接/负载等适用条件；线程阶段完成后常规命令仍回主线程执行。6.0.20是研究实例，不是作者已确认补丁版本。</p>
+
+<details data-knowledge-key="redis-data-structure"><summary>（49）在前述 Redis 6.0 场景下，Redis 的命令执行是多线程还是单线程？</summary></details>
+<p>放在原文Redis6.0上下文中，常规客户端数据命令逻辑仍由主线程执行；网络I/O可按配置由其他线程分担，进程还可能有后台工作，所以“整个Redis只有一条线程”也不准确。不要把后来版本架构套到6.0，或由有I/O线程推出多个普通命令并行修改数据结构；耗时命令仍可能阻塞主线程进度。</p>
+
+<details data-knowledge-key="redis-data-structure"><summary>（50）在前述 Redis 6.0 场景下，Redis 的网络读写和 I/O 多路复用是如何配合的？</summary></details>
+<p>主事件循环通过I/O多路复用等待多个socket的就绪事件，然后按实际返回值读写。Redis6.0在配置与条件适用时，可把网络读写或协议解析分派给I/O线程，之后回主线程执行常规命令。就绪不代表完整命令，部分读写要保留缓冲和偏移；多路复用减少逐连接等待，线程化I/O分担字节处理，二者职责不同。</p>
+
+<details data-knowledge-key="garbage-collection"><summary>（51）JVM 常见的垃圾回收算法有哪些？</summary></details>
+<p>可以先按基本机制讲标记清除、标记整理和复制，再区分分代、增量、并发、并行这些其他维度。算法不等于某个具体收集器名称；JVM规范没有规定所有实现必须采用一种GC算法。实际收集器、默认选择和阶段组合要看JDK、VM与配置，不能把V8示例或“新生代复制、老年代整理”当成全部Java运行时的固定规则。</p>
+
+<details data-knowledge-key="garbage-collection"><summary>（52）标记清除、标记整理和复制算法分别有什么特点？</summary></details>
+<p>标记清除标记存活后回收不可达块，基本形式不移动活对象但可能碎片化；标记整理在标记后移动存活对象并修正引用，减少碎片但支付移动成本；复制把存活对象搬到目标区，存活量低时搬移少，却需要目标空间，存活率高时成本增大。朴素半空间模型不代表所有收集器都空置半个堆；吞吐、暂停和内存开销需按实际实现测量。</p>
+
+<details data-knowledge-key="mysql-index"><summary>（53）了解 InnoDB 的 B+ 树吗？</summary></details>
+<p>以MySQL8.4 InnoDB普通有序索引为教学例，索引按页组成多路平衡结构：内部页用导航键与子页引用定位，叶页按键顺序组织记录并连接，便于等值与范围访问。官方称其B-tree，教学常用B+树解释叶页存记录的布局；全文、空间或其他引擎索引不应一概混入。8.4是讲解范围，不是作者环境事实。</p>
+
+<details data-knowledge-key="mysql-index"><summary>（54）InnoDB B+ 树的结构和特点是什么？</summary></details>
+<p>结构上先沿内部页导航到叶页，再在需要时沿有序叶页扫描范围。聚簇索引叶页承载行数据；二级索引叶页包含索引列与聚簇键，取其他列可能再访问聚簇索引。多路扇出有助于控制高度，但高度和物理I/O还受页、键宽、填充与缓存影响，不能固定说三层三次磁盘；覆盖索引也不排除MVCC所需的聚簇记录访问。</p>
+
+<details data-binding-status="pending_semantic_verification"><summary>（55）算法题：最长回文子串，怎样说明解题思路与优化方向？</summary><p>关联知识点待核实。</p></details>
+<p>原文仅给“最长回文子串”题名及作者完成、被追问思路的自述，没有输入、字符单位、空串、多解输出、规模或现场代码合同。按本批要求保留待补，不替作者补算法、复杂度或已通过样例，也不关联知识热度。</p>

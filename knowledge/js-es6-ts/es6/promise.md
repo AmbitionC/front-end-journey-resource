@@ -103,26 +103,22 @@ async function load(url, { signal }) {
 ```javascript
 function promiseAll(iterable) {
   return new Promise((resolve, reject) => {
-    const results = [];
-    let remaining = 1; // sentinel：在迭代结束之前不能完成
-    let i = 0;
-    for (const item of iterable) {
-      const index = i++;
-      remaining++;
+    const items = [...iterable];          // 传入不可迭代的值会抛 TypeError，和原生一样变成 rejected
+    const results = new Array(items.length);
+    let remaining = items.length;
+    if (remaining === 0) return resolve(results);
+    items.forEach((item, i) => {
       Promise.resolve(item).then(value => {
-        results[index] = value; // 按输入下标保存
+        results[i] = value;              // 按下标放，保证顺序
         if (--remaining === 0) resolve(results);
-      }, reject); // 逐个取得元素就注册处理，迭代后来抛错也不漏已见 Promise
-    }
-    if (--remaining === 0) resolve(results);
+      }, reject);                        // 第一个失败就 reject，之后的结果被忽略
+    });
   });
 }
 
 promiseAll([1, Promise.resolve(2), new Promise(r => setTimeout(() => r(3), 10))])
   .then(console.log); // [1, 2, 3]
 ```
-
-这是使用内建 Promise 的教学实现，不等同原生可被子类和自定义 resolve 重载的完整规范算法。先展开 iterable 再绑定 handlers 会漏掉“生成一个已拒绝的 Promise 后 iterator 抛错”这类边界。
 
 追问常见两个：为什么不用 `results.push`（完成顺序和输入顺序不一样）；一个失败后其他请求还在跑吗（还在跑，`Promise.all` 不会取消它们，要取消得另外传 AbortSignal）。如果要求「全部跑完、逐个报告成败」，那就是 `Promise.allSettled`。
 
@@ -133,9 +129,7 @@ promiseAll([1, Promise.resolve(2), new Promise(r => setTimeout(() => r(3), 10))]
 ```javascript
 async function settleLimit(taskFns, limit) {
   if (!Number.isInteger(limit) || limit < 1) throw new RangeError('Invalid limit');
-  if (!Array.isArray(taskFns)) throw new TypeError('Tasks must be an array');
-  taskFns = Array.from(taskFns); // 冻结本次待调度的任务列表，避免调用方修改原数组
-  if (taskFns.some(fn => typeof fn !== 'function')) {
+  if (!Array.isArray(taskFns) || Array.from(taskFns).some(fn => typeof fn !== 'function')) {
     throw new TypeError('Tasks must be lazy functions');
   }
   const results = new Array(taskFns.length);
@@ -182,7 +176,7 @@ then 的回调用了花括号，内部发了请求却没有 return，下一个 t
 
 ### 高频考点题 3：独立请求的写法
 
-两个互不依赖的请求，分别用 await 调用并等待请求函数后才启动下一项，会有什么问题？
+两个互不依赖的请求，用两行 await 依次等待，会有什么问题？
 
 - A. 没问题，会自动并行
 - B. 第二个请求要等页面空闲时才会发出

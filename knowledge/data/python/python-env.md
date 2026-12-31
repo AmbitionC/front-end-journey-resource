@@ -1,4 +1,4 @@
-![Python 依赖从声明到运行的路径。pyproject.toml 声明直接依赖和版本范围；解析器（pip 或 uv）挑出一组互相兼容的版本；完整锁文件固定所支持目标环境的依赖版本等信息，约束文件仅对选中包限定版本；虚拟环境 .venv 隔离安装到自己的 site-packages；解释器按自己的 sys.path 查找模块，通常包含 .venv 的 site-packages，脚本目录等可能在此前。三处不要混：系统 Python 别往里 pip install；每个项目一个 .venv，互不干扰；同一配置的下载与 wheel 缓存可共享，减少重复下载与构建。用 python -m pip 确保装进当前解释器；CI 和生产按锁文件安装，不在线上重新解析](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-environment-package-resolution-v3.dark.png)
+![Python 依赖从声明到运行的路径。pyproject.toml 声明直接依赖和版本范围；解析器（pip 或 uv）挑出一组互相兼容的版本；锁文件或约束文件把全部依赖的确切版本钉死；虚拟环境 .venv 隔离安装到自己的 site-packages；解释器运行时 sys.path 先找 .venv。三处不要混：系统 Python 别往里 pip install；每个项目一个 .venv，互不干扰；下载缓存和 wheel 缓存是共享的，只省下载时间。用 python -m pip 确保装进当前解释器；CI 和生产按锁文件安装，不在线上重新解析](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/python-environment-package-resolution-v2.dark.png)
 *图：pyproject 声明版本范围，解析器挑出兼容版本，锁文件钉死，虚拟环境隔离安装；系统 Python、项目 .venv 和下载缓存各管一处。*
 
 ---
@@ -55,7 +55,7 @@ python -m pip install --upgrade pip
 
 ### requirements.txt 的正确写法
 
-`pip freeze` 是当前解释器已安装包的快照（通常含传递依赖），不是解析出的跨平台 lockfile，也不含制品哈希；仅能作为相近环境的重建线索，但不适合作为项目的"直接依赖声明"。推荐区分两个文件：
+`pip freeze` 输出的是全量锁文件（含所有传递依赖），适合生产部署保证复现，但不适合作为项目的"直接依赖声明"。推荐区分两个文件：
 
 ```
 # requirements.in（只写直接依赖，提交 Git）
@@ -70,8 +70,8 @@ pydantic>=2.0
 
 ```bash
 pip install pip-tools
-pip-compile --generate-hashes requirements.in --output-file requirements.txt
-python -m pip install --require-hashes -r requirements.txt  # 干净目标环境；pip-sync 用于专属环境清理多余包
+pip-compile requirements.in --output-file requirements.txt
+pip-sync requirements.txt  # 同步环境（会删除多余包）
 ```
 
 ### 国内镜像加速
@@ -84,7 +84,7 @@ pip install torch -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 # 永久配置（写入 ~/.pip/pip.conf）
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-# 保留 TLS 证书校验；自定义企业 CA 使用 pip 的证书配置，避免 trusted-host 绕开校验
+pip config set global.trusted-host pypi.tuna.tsinghua.edu.cn
 ```
 
 常用国内镜像源：
@@ -97,7 +97,7 @@ pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 
 ### pip install -e 可编辑模式
 
-当你在开发自己的 Python 包（如一个内部 RAG 工具库）时，`pip install -e .` 由构建后端安装支持 editable 的记录或导入映射（实现不一定是软链接），修改代码后无需重装即可生效。这对 AI 工程中频繁迭代的工具链尤为实用。（参见 [Python Packaging User Guide: Installing packages](https://packaging.python.org/en/latest/tutorials/installing-packages/)）
+当你在开发自己的 Python 包（如一个内部 RAG 工具库）时，`pip install -e .` 会在 `site-packages` 中创建一个指向源码目录的软链接，修改代码后无需重装即可生效。这对 AI 工程中频繁迭代的工具链尤为实用。（参见 [Python Packaging User Guide: Installing packages](https://packaging.python.org/en/latest/tutorials/installing-packages/)）
 
 ```bash
 # 项目结构
@@ -198,7 +198,7 @@ dependencies:
 
 ### CUDA 依赖管理
 
-这是 conda 最大的优势场景。以下是 PyTorch 2.3 旧版官方 Conda 渠道组合的历史复现示例，不应作为新项目默认。按所选版本官方安装矩阵选择 wheel/镜像或有明确来源的 Conda 包：
+这是 conda 最大的优势场景。通过 `nvidia` 和 `pytorch` 渠道，可以同时管理 CUDA toolkit 版本，避免与系统 CUDA 冲突：
 
 ```bash
 # 安装 PyTorch + 指定 CUDA 版本（conda 管理 CUDA toolkit，无需系统安装）
@@ -253,7 +253,7 @@ uv add langchain openai
 uv add --dev pytest pytest-asyncio  # 开发依赖
 
 # 同步环境（根据 uv.lock 精确还原）
-uv sync --locked
+uv sync
 
 # 运行脚本（自动激活环境）
 uv run python main.py
@@ -301,14 +301,14 @@ uv 的速度优势来源：Rust 实现无 Python 启动开销、并发下载、�
 
 ```mermaid
 flowchart TD
-    A[确认服务器驱动和目标 PyTorch 版本] --> B{官方安装矩阵支持什么制品}
-    B -- 旧版已授权复现 --> C[使用已锁 Conda 环境]
-    B -- 当前支持 wheel 或容器 --> D[安装已锁 CUDA wheel 或镜像]
-    C --> E[核对包/驱动兼容与设备]
-    D --> E
+    A[确认服务器 CUDA Driver 版本] --> B{是否需要多 CUDA 版本}
+    B -- 是 --> C[使用 conda 管理 cudatoolkit]
+    B -- 否 --> D[使用 pip 安装对应 CUDA 版本的 PyTorch wheel]
+    C --> E[conda install pytorch-cuda=12.1 -c pytorch -c nvidia]
+    D --> F[pip install torch --index-url https://download.pytorch.org/whl/cu121]
 ```
 
-**关键原则**：NVIDIA 驱动版本是独立版本号，CUDA Runtime 是工具包版本，不能直接作数字比较。查 NVIDIA 的最低驱动与 CUDA 兼容矩阵；同 major 的 minor version compatibility 和特定 forward compatibility 有受支持条件。最后在目标机器验证所锁制品与 GPU。
+**关键原则**：CUDA Driver 版本 >= CUDA Runtime 版本，Driver 向下兼容。Driver 11.8 可以运行 CUDA 11.x 的程序，但无法运行 CUDA 12.x。
 
 ### LLM 应用项目推荐结构
 
@@ -350,12 +350,11 @@ WORKDIR /app
 # 先复制锁文件，利用 Docker 层缓存
 COPY uv.lock pyproject.toml ./
 
-RUN pip install uv && uv sync --locked --no-dev --no-install-project
-# 实际生产另固定 uv 和基础镜像 digest
+RUN pip install uv && uv sync --no-dev
 
 COPY src/ ./src/
 
-CMD ["uv", "run", "--locked", "--no-dev", "python", "-m", "app"]
+CMD ["uv", "run", "python", "-m", "app"]
 ```
 
 ## 常见误区
@@ -380,7 +379,7 @@ Python 包版本相同，但底层 CUDA 版本不同，运行时行为可能完�
 - **新项目优先选 uv**：速度快、锁文件精确、兼容 pyproject.toml，是纯 Python 项目的现代首选。
 - **AI/ML 项目用 conda 管理 CUDA**：只用 conda 管理 Python 版本和 CUDA toolkit，应用层依赖交给 pip 或 uv 管理。
 - **锁文件必须提交 Git**：无论使用 `uv.lock`、`poetry.lock` 还是 `requirements.txt`，锁文件是 CI/CD 和团队协作的唯一真相来源。
-- **CI 环境和本地环境使用同一锁文件**：通过 `uv sync --locked` 或干净目标环境按哈希锁定安装；精确版本 requirements 不会随意升级，但环境、平台 wheel、驱动和系统库仍需记录。
+- **CI 环境和本地环境使用同一锁文件**：通过 `uv sync` 或 `pip-sync` 保证完全一致，而非 `pip install -r requirements.txt`（后者允许升级）。
 - **区分 CPU 和 GPU 依赖**：CI/CD 流水线通常不需要 GPU，可用 `torch` CPU 版加速构建；生产部署用 GPU 版。通过 `extras` 或独立 requirements 文件区分。
 - **定期更新依赖并跑测试**：AI 库更新频繁，用 `uv lock --upgrade` 或 `pip-compile --upgrade` 定期刷新锁文件，配合测试套件验证。
 

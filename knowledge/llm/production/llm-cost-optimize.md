@@ -1,4 +1,4 @@
-![LLM 成本优化的五个杠杆，按请求经过的顺序排列，每个都写明收益怎么量、主要质量风险是什么。模型路由：用小模型先把请求分成简单、中等、复杂三档，收益按各档请求量乘对应模型实际单价计算，风险是错误降级。语义缓存：相似度过阈值、版本有效、当前授权与缓存资格满足才算命中，收益是省下的生成费用减去检索成本，风险是误命中、陈旧和跨租户泄漏。Prompt 压缩：去冗余并改成结构化指令，比较压缩前后的实际 token 和任务分数，风险是丢掉约束或证据。上下文裁剪用于实时长会话，滑动窗口加摘要，量每轮输入 token 和任务分数，风险是遗忘早期约束。Batch API 用于可延迟的离线任务，与实时路径的同批账单对照，代价是完成更晚、要处理失败恢复。原则是先监控再优化：先建立每请求成本基线，每个策略都要有配置开关可快速回滚，计算净节省而不是毛节省](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-cost-levers-anim-v2.dark.png)
+![LLM 成本优化的五个杠杆，按请求经过的顺序排列，每个都写明收益怎么量、主要质量风险是什么。模型路由：用小模型先把请求分成简单、中等、复杂三档，收益按各档请求量乘对应模型实际单价计算，风险是错误降级。语义缓存：相似度超过已校准阈值才算命中，收益是省下的生成费用减去检索成本，风险是误命中、陈旧和跨租户泄漏。Prompt 压缩：去冗余并改成结构化指令，比较压缩前后的实际 token 和任务分数，风险是丢掉约束或证据。上下文裁剪用于实时长会话，滑动窗口加摘要，量每轮输入 token 和任务分数，风险是遗忘早期约束。Batch API 用于可延迟的离线任务，与实时路径的同批账单对照，代价是完成更晚、要处理失败恢复。原则是先监控再优化：先建立每请求成本基线，每个策略都要有配置开关可快速回滚，计算净节省而不是毛节省](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/llm-cost-levers-anim.dark.png)
 *图：每个杠杆都要用真实账单和任务分数量出净收益，同时盯住它引入的质量风险；没有基线就没有优化方向。*
 
 ---
@@ -169,15 +169,12 @@ class SemanticCache {
     });
   }
 
-  async invalidateByTag(scope: CacheScope, tag: string, principal: Principal): Promise<void> {
-    await this.authorizeScope(principal, "write", scope);
-    const scopeFingerprint = stableHash(canonicalizeScope(scope));
-    // 权威失效事件由受信任服务发出，不能让普通客户端选择全局 tag。
-    await this.vectorStore.delete({ filter: { scopeFingerprint, invalidationTags: { contains: tag } } });
+  async invalidateByTag(tag: string): Promise<void> {
+    await this.vectorStore.delete({ filter: { invalidationTags: { contains: tag } } });
   }
 
   private isExpired(entry: CacheEntry): boolean {
-    return Date.now() >= entry.createdAt + entry.ttl * 1000;
+    return Date.now() > entry.createdAt + entry.ttl * 1000;
   }
 }
 
@@ -187,24 +184,27 @@ async function cachedLLMCall(
   principal: Principal,
   cache: SemanticCache,
 ): Promise<string> {
-  const cacheAllowed = await isSafeCacheCandidate(request, principal);
-  const cached = cacheAllowed ? await cache.get(request, principal) : null;
-  if (cached !== null) {
+  const cached = await cache.get(request, principal);
+  if (cached) {
     return cached; // 跳过本次 LLM 生成；仍有查询与缓存基础设施成本
   }
 
   const answer = await callLLM(request.scope.modelVersion, {
     user: request.question,
   });
-  if (cacheAllowed && await isSafeCacheAnswer(request, answer, principal)) {
-    await cache.set(request, answer, principal, CACHE_CONFIG.ttlSeconds,
-      currentAuthorizationDescriptor(principal), currentInvalidationTags(request));
-  }
+  await cache.set(
+    request,
+    answer,
+    principal,
+    CACHE_CONFIG.ttlSeconds,
+    currentAuthorizationDescriptor(principal),
+    currentInvalidationTags(request),
+  );
   return answer;
 }
 ```
 
-request.scope 必须由服务端可信配置与当前主体构造；有副作用、依赖无法可靠判定或未经允许共享的回答不进入语义缓存。此骨架中的调用/授权函数须由实际产品实现。这里的缓存身份不是“问题向量”本身，而是“规范化请求 + 授权/运行语境指纹”的组合。`authorizationScope` 要使用稳定的角色或资源范围，不能把 bearer token、cookie 等秘密直接写进 key。System Prompt、模型、工具 schema、locale 或安全策略的版本变化，都可能让旧答案失效。
+这里的缓存身份不是“问题向量”本身，而是“规范化请求 + 授权/运行语境指纹”的组合。`authorizationScope` 要使用稳定的角色或资源范围，不能把 bearer token、cookie 等秘密直接写进 key。System Prompt、模型、工具 schema、locale 或安全策略的版本变化，都可能让旧答案失效。
 
 **阈值与负样本**：相似度分数不是跨 embedding 模型通用的概率。除“可复用 / 不可复用”普通样本外，还要专门构造**语义很近但答案不能复用**的 negative pairs，例如不同租户/角色、不同日期或数字、肯定与否定、不同 locale、不同政策版本，以及只改一个权限敏感实体的请求。按误命中的业务损失选择阈值，并分切片监控错误复用；更换 embedding 模型后重新校准。
 
@@ -269,20 +269,16 @@ def compress_history(
     """仅接收普通对话记录；可信系统指令由调用方另行保留并传入。"""
     if any(m.get("role") in {"system", "developer"} for m in messages):
         raise ValueError("Keep trusted instructions outside conversation compression")
-    if max_tokens <= 0:
-        raise ValueError("max_tokens must be positive")
     if recent_message_count <= 0:
         raise ValueError("recent_message_count must be positive")
     total = count_tokens(messages)
     if total <= max_tokens:
         return messages
 
-    # 保留最近 N 条消息，对更早的历史生成摘要；调用前已按完整工具调用/结果组对齐
+    # 保留最近 N 轮，对更早的历史生成摘要
     recent = messages[-recent_message_count:]
     older = messages[:-recent_message_count]
 
-    if not older:
-        raise ValueError("Recent history exceeds budget; choose an explicit truncation policy")
     summary_response = call_llm(
         model=summary_model,
         messages=[
@@ -295,10 +291,7 @@ def compress_history(
         "content": f"[Derived conversation summary; check original evidence]: {summary_response}"
     }
 
-    candidate = [summary_message] + recent
-    if count_tokens(candidate) > max_tokens:
-        raise ValueError("Summary still exceeds budget; do not send oversized history")
-    return candidate
+    return [summary_message] + recent
 ```
 
 基于小模型打分的 token 级压缩可以作为候选方案，但“文本更短”不等于“任务质量不变”。应使用目标模型的 tokenizer 记录压缩前后 token，并在任务级评估集上检查信息丢失和答案质量。
@@ -361,16 +354,16 @@ async function batchProcess(
 flowchart TD
     A[用户请求] --> B{规则预筛\n关键词/长度}
     B -->|简单规则命中| C[路由到小模型]
-    B -->|需要 LLM 分类| D[轻量分类器\n按配置选择]
+    B -->|需要 LLM 分类| D[轻量分类器\nclaude-haiku]
     D -->|Simple| C
     D -->|Medium| E[中等模型]
     D -->|Complex| F[强模型]
 
-    C --> G{授权语境内\n查询语义缓存}
+    C --> G{语义缓存\n查询}
     E --> G
     F --> G
 
-    G -->|阈值+版本有效+逐项授权| H[返回缓存结果\n跳过本次模型生成]
+    G -->|超过已校准阈值| H[返回缓存结果\n跳过本次模型生成]
     G -->|未命中| I[Prompt 压缩\n去冗余 + 结构化]
 
     I --> J{实时 or 离线?}
@@ -379,14 +372,13 @@ flowchart TD
 
     L --> M[LLM 调用]
     K --> M
-    M --> N{经审核可安全缓存?}
-    N -->|是，写入授权分区| O[返回结果]
-    N -->|否| O
+    M --> N[写入语义缓存]
+    N --> O[返回结果]
     H --> O
 
-    style H fill:#d4edda,stroke:#28a745,color:#17202a
-    style K fill:#cce5ff,stroke:#004085,color:#17202a
-    style M fill:#fff3cd,stroke:#856404,color:#17202a
+    style H fill:#d4edda,stroke:#28a745
+    style K fill:#cce5ff,stroke:#004085
+    style M fill:#fff3cd,stroke:#856404
 ```
 
 ## 各策略横向对比
@@ -427,7 +419,7 @@ Batch API 的完成时限和模型支持范围由提供商决定。在任务量�
 
 4. **分阶段上线模型路由**：使用由风险政策定义的灰度人群，观察质量、成本与延迟指标并满足预设退出条件后再扩大流量。
 
-5. **区分"省成本"和"省预算"**：某些策略（如语义缓存）需要额外的向量数据库基础设施投入，应计算净节省而非毛节省。净节省 = 避免的模型费用 − 新增推理、基础设施及开发维护费用；若用 ROI，应注明成本与收益口径，例如净收益/新增投入。
+5. **区分"省成本"和"省预算"**：某些策略（如语义缓存）需要额外的向量数据库基础设施投入，应计算净节省而非毛节省。ROI = (节省的 LLM 费用) / (新增基础设施费用 + 开发维护成本)。
 
 6. **输出长度约束与结构化输出结合使用**：`max_tokens` 设置硬上限，JSON Schema 约束格式；在目标任务上测量 token 变化、截断率和字段完整率，不能预设降幅或质量无损。
 

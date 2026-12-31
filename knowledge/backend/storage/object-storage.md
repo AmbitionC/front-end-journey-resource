@@ -13,7 +13,7 @@ object key 是存储定位符，不等于原始文件名，也不应直接作为
 
 [Amazon S3 预签名 URL 文档](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)说明，签名允许持有者在有限时间内执行特定操作。它本质上是 bearer capability：谁拿到 URL，谁就能在权限和有效期内使用，所以不能写入公开日志、分析事件或可长期缓存的页面。
 
-签名接口先认证用户并检查配额，再由服务端固定 method、bucket、key、过期时间和必要请求头。上传签名应按具体产品的能力约束 Content-Type、大小或校验和。例如 S3 的 [POST Policy](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTConstructPolicy.html) 支持 content-length-range；普通预签名 PUT 不会仅凭 URL 自动限制大小范围，须按支持的签名头或上传策略实现约束。使用 multipart upload 时，服务端创建 uploadId、签发各 part、完成后验证 part 清单，并定期清理未完成上传。
+签名接口先认证用户并检查配额，再由服务端固定 method、bucket、key、过期时间和必要请求头。上传签名应约束 Content-Type、大小或校验和；使用 multipart upload 时，服务端创建 uploadId、签发各 part、完成后验证 part 清单，并定期清理未完成上传。
 
 ```text
 客户端申请上传
@@ -25,7 +25,7 @@ object key 是存储定位符，不等于原始文件名，也不应直接作为
   → 标记 ready，异步扫描与派生缩略图
 ```
 
-“上传请求返回 200”不代表业务对象可用。服务端应验证对象确实位于预期 key、大小匹配，并确认独立提供的预期摘要与存储服务实际校验的 checksum 一致；[HEAD 的 checksum 字段](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html)须按服务支持和权限读取，不能把多分片 ETag 当作整文件 MD5。Content-Type 是元数据，不证明实际文件格式，仍需内容检测并在恶意文件扫描完成前隔离下载。完成回调可重复调用，状态转换必须幂等。
+“上传请求返回 200”不代表业务对象可用。服务端应验证对象确实位于预期 key、大小和摘要匹配，并在恶意文件扫描完成前隔离下载。完成回调可重复调用，状态转换必须幂等。
 
 ## 版本与覆盖恢复
 

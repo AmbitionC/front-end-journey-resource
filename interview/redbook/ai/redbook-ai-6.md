@@ -4,12 +4,10 @@
 
 公司为小红书，标题注明商业平台技术、Product Engineer 产品工程师实习一面。正文写 6 月 28 日笔试、7 月 1 日一面，均未给年份；自述面试约一小时。发布日期只表示发布记录的时间。
 
-按原帖10个编号组记录，项目配置及测评成绩未知。
-
-## 原始提问
+选录项目一致性场景、知识库来源、多模态融合与难点、测评四组。Redis、消息队列对比和反转字符串单词的算法题已见且保留库存，本页未展开。原文没有提供项目数据模型或测评成绩。
 
 <details data-knowledge-key="db-transaction-lock">
-<summary>（1）项目数据一致性、高并发具体场景与处理？</summary>
+<summary>（1）项目中的一致性与高并发问题，怎样讲清具体场景和处理方式？</summary>
 </details>
 
 先说明业务不变量、谁保存权威状态、哪些操作会并发，以及允许多长的旧值窗口，再解释事务、条件更新、幂等与缓存的各自职责。吞吐优化必须保留业务约束；只列出 Redis、锁或消息队列，不能证明一致性。
@@ -21,7 +19,7 @@
 知识导航：[事务、隔离级别与锁](../../../knowledge/backend/database/db-transaction-lock.md)。
 
 <details data-knowledge-key="rag-pipeline">
-<summary>（2）Agent知识库来源？</summary>
+<summary>（2）Agent 项目中知识库的来源怎样说明？</summary>
 </details>
 
 说明资料由谁维护、是否获准使用、版本与更新方式，以及原文怎样解析、切块和进入索引。检索到的片段保留文档与位置，权限变化和过期内容要能失效；模型生成的摘要只作为派生内容，不能替代原始证据。
@@ -33,7 +31,7 @@
 知识导航：[RAG 完整流程实战](../../../knowledge/llm/rag/rag-pipeline.md)。
 
 <details data-knowledge-key="llm-multimodal-basics">
-<summary>（3）多模态融合是否有现成组件可处理？</summary>
+<summary>（3）多模态融合能交给现成组件吗，实现难点在哪里？</summary>
 </details>
 
 现成模型和组件可以提供编码、识别或跨模态表示，但应用仍要解决文件格式、坐标或时间对齐、权限、模态冲突及结果验收。先说明任务是检索、理解还是生成，再判断组件覆盖到哪一步；接入一个组件并不自动形成可靠的完整链路。
@@ -44,15 +42,8 @@
 
 知识导航：[多模态模型基础：文本 / 图像 / 音频](../../../knowledge/llm/basics/llm-multimodal-basics.md)。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（4）实现多模态Agent的难点？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-不同模态切片/对齐、图表结构与文本抽取、模型输入限制和索引召回、时序与权限、结果证据验证。组件可缓解但不能替代数据质量、评测和业务边界。
-
 <details data-knowledge-key="agent-eval-framework">
-<summary>（5）做过测评吗？</summary>
+<summary>（4）怎样回答“有没有做过测评”？</summary>
 </details>
 
 先如实区分做过的测评与计划，再给出任务样本、数据与系统版本、成功判据、评分方式和失败切片。可确定的格式与状态用程序验收，开放质量用量表和经校准的人工或模型判断；报告延迟、成本与安全约束，不能只给一个总分。
@@ -62,39 +53,3 @@
 技术核对：[τ-bench：任务结果与重复执行可靠性](https://arxiv.org/abs/2406.12045)。
 
 知识导航：[Agent 评测原理：任务、轨迹与环境结果](../../../knowledge/llm/production/agent-eval-framework.md)。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（6）Redis优缺点？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-内存数据结构、低延迟与丰富原子命令适合缓存与协调；容量、持久恢复、热点和故障一致性有边界，集群操作依键槽和版本。不能用缓存当所有权威存储。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）缓存雪崩、击穿、穿透？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-大量失效或不可用、热点失效、持续查询不存在数据分别需抖动/降级、合并回源、校验与短TTL空值/布隆；结合业务陈旧和数据库保护。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（8）用过哪些消息队列？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-据本人真实使用及确认、重试、消息持久化和失败处理说明，未披露具体经历不填。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（9）Kafka、RabbitMQ、RocketMQ异同？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-Kafka分区日志与offset/回放，RabbitMQ exchange/queue及灵活路由，RocketMQ主题/队列及典型事务消息等；确认、顺序、持久化、重复和资源模型依配置/版本，按需求选。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（10）手撕｜反转字符串中的单词。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-常规：去首尾空格、按空白分词、反转单词序并空格连接，O(n)时间与输出/分词空间；若要求保空格位置或原地修改，按实际题面处理。
-

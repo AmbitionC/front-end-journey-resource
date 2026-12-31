@@ -20,7 +20,7 @@ export const anthropic = new Anthropic({
 
 ## Messages API 的基本心智模型
 
-Messages API 的基本请求包含从首轮生效的顶层 `system` 与一组 `user` / `assistant` 消息，返回一个 `Message`。当前部分支持模型也允许在指定中途位置追加带正文的 system 消息，不应把这一基本用法当成所有模型的唯一角色集合。`content` 不是单个字符串，而是内容块数组；常见块包括 `text`、`tool_use`，启用其他能力时还可能出现更多类型。
+Messages API 接收顶层 `system` 与一组 `user` / `assistant` 消息，返回一个 `Message`。`content` 不是单个字符串，而是内容块数组；常见块包括 `text`、`tool_use`，启用其他能力时还可能出现更多类型。
 
 ```ts
 const message = await anthropic.messages.create({
@@ -106,28 +106,26 @@ const first = await anthropic.messages.create({
   messages,
 });
 
-if (first.stop_reason === "tool_use") {
-  const toolUses = first.content.filter((block) => block.type === "tool_use");
-  if (toolUses.length === 0) throw new Error("工具响应缺失");
-  const results: Anthropic.ToolResultBlockParam[] = [];
+const toolUse = first.content.find((block) => block.type === "tool_use");
 
-  for (const toolUse of toolUses) {
-    if (toolUse.type !== "tool_use") continue;
-    try {
-      if (toolUse.name !== "get_order_status") throw new Error("未知工具");
-      const input = toolUse.input as { order_id?: unknown } | null;
-      if (typeof input?.order_id !== "string") throw new Error("参数错误");
-      // 必须由服务端依据 currentUser 验证订单访问范围
-      const result = await getOrderStatus(currentUser.id, input.order_id);
-      results.push({ type: "tool_result", tool_use_id: toolUse.id, content: JSON.stringify(result) });
-    } catch {
-      results.push({ type: "tool_result", tool_use_id: toolUse.id, content: "工具未成功", is_error: true });
-    }
-  }
+if (toolUse?.type === "tool_use") {
+  if (toolUse.name !== "get_order_status") throw new Error("未知工具");
+  const input = toolUse.input as { order_id?: unknown };
+  if (typeof input.order_id !== "string") throw new Error("参数错误");
+
+  // 必须在服务端依据 currentUser 再做订单归属和权限校验
+  const result = await getOrderStatus(currentUser.id, input.order_id);
 
   messages.push(
     { role: "assistant", content: first.content },
-    { role: "user", content: results },
+    {
+      role: "user",
+      content: [{
+        type: "tool_result",
+        tool_use_id: toolUse.id,
+        content: JSON.stringify(result),
+      }],
+    },
   );
 
   const final = await anthropic.messages.create({
@@ -140,7 +138,7 @@ if (first.stop_reason === "tool_use") {
 }
 ```
 
-并行工具调用可能一次返回多个 `tool_use` 块，应逐个执行并在同一后续 user 消息中返回相应 `tool_result`。上例展示一次回填；若下一响应仍请求工具，真实循环要受次数和时限控制，不将其或 max_tokens 截断当正常最终回答。工具错误也应以明确的错误结果返回，避免模型把超时或权限拒绝当作空数据。[Anthropic Tool Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+并行工具调用可能一次返回多个 `tool_use` 块，应逐个执行并在同一后续 user 消息中返回相应 `tool_result`。工具错误也应以明确的错误结果返回，避免模型把超时或权限拒绝当作空数据。[Anthropic Tool Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
 SDK 也提供 Tool Runner 等辅助循环，但它不会消除业务校验责任。无论使用手写循环还是辅助器，都要限制工具列表、验证 Schema、实施最小权限，并为写操作设计确认与幂等。
 

@@ -1,41 +1,11 @@
 ### 快手 AI 应用开发实习二面：循环、记忆与重排
 
-快手AI应用开发实习二面记录，自述时长约1小时，部门和面试年月未注明。记录原13编号组内公开追问，不补真实模型及指标。
+快手AI应用开发实习二面记录，自述时长约1小时，部门和面试年月未注明。以下选录状态循环、记忆时效和RAG重排三组。
 
 以下短答、详解和示例均为编辑教学补充，不代表候选人现场回答、实际项目实现或企业标准答案。
 
-## 原始提问
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）实习拷打。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-具体题目未披露。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（2）项目一｜MinerU相对传统OCR优势及版面准确率提升来自什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-OCR侧重文字识别；文档解析还包含版面分区、阅读顺序、表格/公式等结构。实际MinerU版本、基线及模型模块须据真实方案和同数据集实验核，不能断言某一训练原因或数值。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（3）项目一｜BM25与向量检索融合权重怎么设？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-原始分数尺度、候选分差与缺失项处理不同，可先归一/校准或RRF，按固定标注集比较Recall/NDCG和延迟，不能只凭分数绝对值设权。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（4）项目一｜介绍Ragas评测。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-按任务定义答案及证据指标，如忠实度、相关性、召回与上下文精确性，指标口径依版本；模型判分需人工校准，不将单分等同现实答案正确。
-
 <details data-knowledge-key="agent-run-loop">
-<summary>（5）项目二｜为什么用LangGraph状态图、如何终止循环？</summary>
+<summary>（1）LangGraph 状态图怎样设置终止条件，避免 Agent 一直循环？</summary>
 </details>
 
 把状态图的正常完成、等待、失败和预算耗尽定义为可检查状态，再用条件边路由到结束或受控恢复节点。除图执行步数上限外，还应限制总时长、模型/工具次数及连续无进展；LangGraph 的 recursion_limit 统计图的super-step，并不等于模型推理token或工具调用次数。
@@ -52,36 +22,8 @@ LangGraph还提供`recursion_limit`限制一次图运行的super-step数，超�
 
 知识导航：[Agent Run Loop、轮次与终止条件](../../../knowledge/llm/agent/agent-run-loop.md)。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（6）项目二｜安全护栏关键词还是专门模型，用的什么模型？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-关键词规则可快速拦具体模式，语义模型可识别更复杂输入但有误判。敏感权限/结构/副作用必须由确定性可信策略验证；原帖没披露模型，不代填。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（7）项目中Prompt一般怎么写？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-目标、输入定义、边界、输出结构和验收，必要例子和失败分支；权限交给运行时，固定场景集对照优化。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（8）了解ToT或GoT吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-Tree of Thoughts探索多个候选推理分支并评估扩展/回退，Graph of Thoughts可允许合并、依赖和图结构操作；都是候选推理组织方式，效果与搜索预算、评估器和任务有关。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（9）工具超时或空值，如何设计Prompt让Agent反馈用户？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-将成功/失败/空结果/未知状态明确编码；只读可有界尝试，写操作超时先查询状态；提示词指导输出事实、缺口和下一步，但终态/重试由宿主控制。
-
 <details data-knowledge-key="agent-memory-forgetting">
-<summary>（10）短期/长期记忆怎样存？</summary>
+<summary>（2）短期和长期记忆怎样存，语义相关但年代久远的信息能直接使用吗？</summary>
 </details>
 
 短期记忆保存当前会话或任务的状态，长期记忆保存跨会话可复用的信息；二者都可以持久化，区别不在是否放内存。历史内容进入当前上下文前要检查主体、用途、版本与有效期；语义相似只提供候选，旧事实可能已被替代、过期或与当前条件不符。
@@ -98,15 +40,8 @@ Tree of Thoughts探索多个候选推理分支并评估扩展/回退，Graph of 
 
 知识导航：[遗忘策略、冲突处理与记忆更新](../../../knowledge/llm/agent/agent-memory-forgetting.md)。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（11）向量库历史语义相关但太旧，能直接用吗？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-不能只看相似度；回查主体、版本、授权、有效期、状态与当前冲突。过时信息保历史用途而不作为现行事实，缺证据就澄清。
-
 <details data-knowledge-key="rag-reranking">
-<summary>（12）向量检索后为何引入Cross-Encoder重排？</summary>
+<summary>（3）向量检索后为什么还要 Cross-Encoder，重排候选数与效果怎样评估？</summary>
 </details>
 
 双塔分别编码查询和文档，便于大规模召回；Cross-Encoder把查询与单个候选联合输入，能比较更细的词语与条件关系，但计算更贵。先保证正确证据进入候选池，再在固定池上比较重排指标；输入候选数与最终送入上下文的数量应分别按质量、尾延迟和预算选择。
@@ -122,32 +57,3 @@ Tree of Thoughts探索多个候选推理分支并评估扩展/回退，Graph of 
 分数也不是事实正确率。具体模型可能输出logits或有界值；即使做sigmoid得到0到1，也不自动校准成业务正确概率。[CrossEncoder用法](https://www.sbert.net/docs/cross_encoder/usage/usage.html)明确保留了模型分数差异。选择阈值和模型前要查模型卡并在独立业务样本上校准，不能长期套用“高于0.8就可信”。
 
 知识导航：[Rerank 重排序原理与实践](../../../knowledge/llm/rag/rag-reranking.md)。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（13）Rerank Top-k怎么确定？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-区分召回候选数与最终送模型数，按Recall@k、排序/答案质量与重排耗时、上下文预算实测，过多增加噪声和成本。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（14）长文档切片粒度怎么选？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-按文档结构/语义与证据完整性，保标题/来源、有限overlap；用固定任务测证据覆盖、召回、答案和资源，不能固定通用token阈值。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（15）如何评估Rerank有效性、有哪些指标？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-固定第一阶段候选，比较MRR/nDCG/Recall@k等排序指标与最终证据/答题质量、P95和成本；正确文档从没召回时不能靠重排恢复。
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（16）平时vibe coding吗，做过什么项目？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-据真实使用经验、本人承担设计和验证说明，不冒充作者。
-

@@ -11,7 +11,7 @@
 
 | 类型 | 典型场景 | 瓶颈 | 推荐方案 |
 |------|----------|------|----------|
-| I/O 密集型（I/O-bound） | LLM API 调用、数据库查询、HTTP 请求、文件读写 | 等待网络/磁盘响应 | 网络用异步客户端；常规文件 I/O 通常移至线程或专用后端 |
+| I/O 密集型（I/O-bound） | LLM API 调用、数据库查询、HTTP 请求、文件读写 | 等待网络/磁盘响应 | `asyncio` |
 | 受 GIL 约束的纯 Python CPU 计算 | 大量 Python 字节码计算 | CPU 计算时间 | 可用 `multiprocessing` / `ProcessPoolExecutor` 并行，计入进程通信成本 |
 | 原生扩展或 GPU 计算 | 矩阵运算、图像处理、本地模型推理 | 取决于后端是否释放 GIL、设备和内存 | 按后端线程安全与资源预算评估线程或独立服务 |
 | 混合型 | 批量 embedding + 向量检索 | 两者都有 | 异步 I/O + 适合该计算后端的隔离方式 |
@@ -44,7 +44,6 @@ async def call_llm(prompt: str) -> str:
             json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": prompt}]},
             headers={"Authorization": f"Bearer {API_KEY}"},
         )
-        resp.raise_for_status()
         return resp.json()["choices"][0]["message"]["content"]
 
 async def main():
@@ -105,13 +104,8 @@ async def main():
     task_embed = asyncio.create_task(embed_text("文档B"))
 
     # 此处可以做其他工作，之后再等待结果
-    try:
-        answer = await task_llm
-        vector = await task_embed
-    finally:
-        for task in (task_llm, task_embed):
-            if not task.done(): task.cancel()
-        await asyncio.gather(task_llm, task_embed, return_exceptions=True)
+    answer = await task_llm
+    vector = await task_embed
 ```
 
 `Task` 对象支持 `.cancel()`、`.done()`、`.result()`、`.add_done_callback()` 等方法，控制粒度比 `gather` 更细。
@@ -123,19 +117,21 @@ async def main():
 ```python
 async def race_llms(prompts: list[str]):
     """多个 LLM 提供商竞速，用最快的那个结果"""
-    if not prompts:
-        raise ValueError("At least one prompt is required")
     tasks = {asyncio.create_task(call_llm(p)) for p in prompts}
-    try:
-        done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        # 首个完成可能失败；若需首个成功，需要另行定义选择策略。
-        winner = next(iter(done))
-        return winner.result()
-    finally:
-        # 外层取消或 winner 失败时也必须终止并回收所有任务。
-        for t in tasks:
-            if not t.done(): t.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
+    done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+    winner = next(iter(done))
+
+    # 取消其余任务后仍要等待它们结束，让 finally/连接清理真正完成。
+    for t in tasks:
+        if t is not winner and not t.done():
+            t.cancel()
+    await asyncio.gather(
+        *(t for t in tasks if t is not winner),
+        return_exceptions=True,
+    )
+
+    # winner 若失败，在完成清理后把原异常传播给调用方。
+    return winner.result()
 ```
 
 `gather` vs `wait` 选择原则：需要有序结果且统一处理用 `gather`；需要先处理最快完成的或部分取消用 `wait`。
@@ -150,11 +146,8 @@ async def race_llms(prompts: list[str]):
 async def fetch_embeddings(texts: list[str]) -> list[list[float]]:
     async with httpx.AsyncClient(timeout=30) as client:
         # client 会在 with 块结束时自动关闭，即便发生异常
-        async with asyncio.TaskGroup() as group:  # Python 3.11+
-            tasks = [group.create_task(client.post(EMBED_URL, json={"input": t})) for t in texts]
-        responses = [task.result() for task in tasks]
-        for response in responses:
-            response.raise_for_status()
+        tasks = [client.post(EMBED_URL, json={"input": t}) for t in texts]
+        responses = await asyncio.gather(*tasks)
     return [r.json()["data"][0]["embedding"] for r in responses]
 ```
 
@@ -184,13 +177,11 @@ async def main():
 
 ## 并发控制：asyncio.Semaphore
 
-`Semaphore`（信号量）限制同时进入受保护区的协程数量，有助于避免连接和在途资源耗尽。批量 RAG 索引、embedding 等场景需有界并发；信号量只是实现之一，不替代按时间窗口计算的请求/Token 限额。
+`Semaphore`（信号量）限制同时执行的协程数量，防止并发过高触发 API 速率限制（Rate Limit）或压垮服务端。在批量处理 RAG 索引、批量 embedding 等场景中**必须**使用。
 
 ```python
 async def batch_embed(texts: list[str], max_concurrent: int) -> list[list[float]]:
-    """批量 embedding，限制在途请求数；速率配额需额外控制。"""
-    if max_concurrent < 1:
-        raise ValueError("max_concurrent must be positive")
+    """批量 embedding，限制最多 20 个并发请求，避免触发 OpenAI Rate Limit"""
     sem = asyncio.Semaphore(max_concurrent)
 
     async def embed_one(text: str) -> list[float]:
@@ -201,10 +192,8 @@ async def batch_embed(texts: list[str], max_concurrent: int) -> list[list[float]
             )
             return resp.data[0].embedding
 
-    # Python 3.11+：任一异常时取消并等待兄弟任务，不遗留后台调用。
-    async with asyncio.TaskGroup() as group:
-        tasks = [group.create_task(embed_one(t)) for t in texts]
-    return [task.result() for task in tasks]
+    # 这里选择整体失败语义，因此不把异常混入 list[list[float]]。
+    return await asyncio.gather(*[embed_one(t) for t in texts])
 ```
 
 `Semaphore` 的值即最大并发数，`async with sem` 进入时计数减一，退出时计数加一，为零时后续协程阻塞等待。
@@ -293,7 +282,7 @@ async def run_agents():
 **误区 1：忘记 `await`**
 
 ```python
-# 错误：协程对象没有执行，未 await 或调度的协程被回收时通常发出 RuntimeWarning
+# 错误：协程对象没有执行，Python 3.12+ 会抛 RuntimeWarning
 async def main():
     call_llm("hello")  # 漏掉 await，无任何效果
 
@@ -335,7 +324,7 @@ Jupyter 已有运行中的事件循环，`asyncio.run()` 会报错。在 noteboo
 - **按宿主选择 runner**：单次脚本通常用 `asyncio.run()`；Python 3.11+ 需要复用同一 loop/context 的多个顶层调用可用 `asyncio.Runner`；已有事件循环中不要嵌套调用 `asyncio.run()`。
 - **隔离会阻塞 event loop 的工作**：同步网络请求、长时间文件 I/O 或 CPU 密集计算不要直接占用事件循环；根据任务性质使用异步库、`asyncio.to_thread` 或进程池。
 - **并发上限来自约束**：结合提供商配额、连接池大小、内存与目标延迟校准，不复制固定的 `max_concurrent`。
-- **按失败语义选择组合方式**：批处理若要保留每项失败，可用 `gather(..., return_exceptions=True)` 并逐项处理；需要统一任务生命周期与异常传播时可考虑 `TaskGroup`；它不会回滚已经发生的外部副作用。
+- **按失败语义选择组合方式**：批处理若要保留每项失败，可用 `gather(..., return_exceptions=True)` 并逐项处理；任务需要共同成败时可考虑 `TaskGroup`。
 - **框架层按工作类型选择处理器**：路由真正执行异步 I/O 时使用 `async def`；若处理器调用无法替换的同步阻塞库，按框架约定使用同步处理器或显式移入线程，避免阻塞 event loop。
 - **流式输出尽早 yield**：LLM 流式接口能显著改善用户感知延迟，Agent 框架应贯通 `async for` 管道，避免中间层缓冲。
 
@@ -357,7 +346,7 @@ Jupyter 已有运行中的事件循环，`asyncio.run()` 会报错。在 noteboo
 
 **Q：Task 取消（Cancel）的机制是什么？**
 
-调用 `task.cancel()` 请求在任务下一次获得执行机会时注入 `CancelledError`；不是同步强制终止。协程可用 `try/except asyncio.CancelledError` 捕获并执行清理逻辑，但**清理后必须重新 `raise`**，否则取消请求被静默吞掉，`Task` 不会标记为已取消。`asyncio.shield(coro)` 可保护内层协程不受外层取消影响，外层仍可能收到取消；应保留内层 Task 强引用并定义监督、对账、幂等与关停策略，shield 不能保证数据库写入完成。
+调用 `task.cancel()` 会在协程的下一个 `await` 点注入 `CancelledError`。协程可用 `try/except asyncio.CancelledError` 捕获并执行清理逻辑，但**清理后必须重新 `raise`**，否则取消请求被静默吞掉，`Task` 不会标记为已取消。`asyncio.shield(coro)` 可保护内层协程不受外层取消影响，适合"取消外层操作但数据库写入必须完成"的场景。
 
 **Q：如何在同步函数中调用异步函数？**
 

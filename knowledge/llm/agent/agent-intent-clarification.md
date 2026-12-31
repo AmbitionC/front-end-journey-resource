@@ -49,24 +49,24 @@ type Interpretation = {
 function nextStep(
   x: Interpretation,
   risk: 'read' | 'write' | 'money',
-  policyDecision: 'allow' | 'deny' | 'human_review',
-  confirmedForExactPlan = false, // 由受信任审批服务校验快照后提供
+  policyAllows: boolean,
+  confirmed = false,
 ) {
   // 比较当前选定意图与最强备选；若备选更高，margin 为负，必须澄清。
   const bestAlternative = Math.max(0, ...x.alternatives.map(item => item.score));
   const margin = x.confidence - bestAlternative;
 
-  if (policyDecision !== 'allow') return { kind: 'escalate', reason: policyDecision };
+  if (!policyAllows) return { kind: 'escalate', reason: 'policy_denied' };
   if (x.missingSlots.length) return { kind: 'clarify', field: x.missingSlots[0] };
   if (x.confidence < 0.75 || margin < 0.15) {
     return { kind: 'clarify', field: 'intent', alternatives: x.alternatives };
   }
-  if (risk !== 'read' && !confirmedForExactPlan) return { kind: 'confirm', preview: x.slots };
+  if (risk !== 'read' && !confirmed) return { kind: 'confirm', preview: x.slots };
   return { kind: 'route', intent: x.intent };
 }
 ```
 
-示例中的 `0.75` 和 `0.15` 仅演示分支，不是通用生产阈值；应按标注集、风险和错误成本校准后配置。输入分数还需先校验为有限且合法的数值。高风险人工升级由策略服务给出 human_review；confirmedForExactPlan 是经服务端核实的本次不可变提案批准，不接受客户端或模型直接传入布尔值，也不能复用参数已变化的旧批准。若当前候选分数为 0.80、备选为 0.99，差值是 -0.19，应返回澄清，不能先排序后只看两个最高分的绝对差。
+示例中的 `0.75` 和 `0.15` 仅演示分支，不是通用生产阈值；应按标注集、风险和错误成本校准后配置。输入分数还需先校验为有限且合法的数值。若当前候选分数为 0.80、备选为 0.99，差值是 -0.19，应返回澄清，不能先排序后只看两个最高分的绝对差。
 
 ### 2. 一次只问能改变决策的问题
 

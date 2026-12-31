@@ -1,42 +1,13 @@
 ### 腾讯 WXG 微信读书一面：Coding Agent 记忆、评测与可靠运行
 
-来源可确认腾讯 WXG 微信读书一面，未披露正式岗位名称；原帖发布于 2026 年 8 月，未给出具体面试日期。本文选录可见技术题，保留原自我介绍及技术题顺序，不扩写面试感受；以下答案是教学整理，不代表候选人现场作答。原帖说明组内 Agent 主要是本地客户端、会话落本地文件；评测和云端恢复涉及另一位实习生的产出，本文云端方案不能当成作者实际实现。
+来源可确认腾讯 WXG 微信读书一面，未披露正式岗位名称；原帖发布于 2026 年 8 月，未给出具体面试日期。本文选录可见技术题，省略自我介绍和面试感受；以下答案是教学整理，不代表候选人现场作答。原帖说明组内 Agent 主要是本地客户端、会话落本地文件；评测和云端恢复涉及另一位实习生的产出，本文云端方案不能当成作者实际实现。
 
 这轮面试同时考察 Coding Agent 的记忆、评测、迁移恢复和目标保持，以及大数乘法和 C++ 并发基础。项目题应以“状态是否可验证、故障后能否恢复”为主线。
 
-<details data-binding-status="pending_semantic_verification">
-<summary>（1）自我介绍。</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-<p>简述真实学习、实习职责与一项能核查的工作，不替候选人补个人经历。</p>
-
-#### （2）怎样实现大整数乘法？
+#### （1）怎样实现 Coding Agent 的记忆？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（2）怎样实现大整数乘法？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-把两个非负整数字符串从低位到高位逐位相乘。结果数组长度最多为两者长度之和；第 $i$、$j$ 位乘积累加到结果的 $i+j$ 位置，再统一处理进位，最后去除前导零。时间复杂度为 $O(mn)$，空间复杂度为 $O(m+n)$。
-
-实现时先处理零值和非法输入，使用足以容纳中间乘积的整数类型，并约定负号和前导零规则。若数字特别长，可再讨论分治乘法，但面试手写应优先保证朴素算法正确。
-
-#### （3）C++ 原子计数如何使用，仍要注意什么？
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（3）C++ 原子计数如何使用，仍要注意什么？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-多个线程只做递增、读取这类独立原子操作时，可用 `std::atomic` 的 `fetch_add` 或自增操作，避免普通整数的读—改—写竞态。若计数只用于统计、不承载其他数据的发布同步，常可使用较弱的内存序；若它同时表示“数据已准备好”，则需用合适的 acquire/release 语义建立可见性关系。
-
-原子计数不等于解决所有并发问题。涉及多个字段的一致性、条件等待或复杂不变量时，仍可能需要互斥锁、条件变量或更高层并发结构；高频共享计数还可能受缓存行争用影响。
-
-#### （4）怎样实现 Coding Agent 的记忆？
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（4）怎样实现 Coding Agent 的记忆？</summary>
+<summary>（1）怎样实现 Coding Agent 的记忆？</summary>
 <p>关联知识点待核实。</p>
 </details>
 
@@ -44,12 +15,12 @@
 
 读取时按任务、权限和相关性检索，写入时先去重、校验和防止低质量内容污染。不要把完整聊天记录直接当“长期记忆”，否则噪声、过期事实和敏感信息会持续累积。
 
+延伸阅读：[Agent 记忆架构](../../../knowledge/llm/agent/agent-memory-architecture.md)。
 
-
-#### （5）怎样比较通用 Coding Agent 与特定团队的内部实现？
+#### （2）怎样比较通用 Coding Agent 与特定团队的内部实现？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（5）怎样比较通用 Coding Agent 与特定团队的内部实现？</summary>
+<summary>（2）怎样比较通用 Coding Agent 与特定团队的内部实现？</summary>
 <p>关联知识点待核实。</p>
 </details>
 
@@ -57,10 +28,10 @@
 
 最重要的是可证据化的成功条件。一个系统即使代码生成更快，若无法正确选择文件、运行验证或防止高风险操作，也不能视为工程能力更强。
 
-#### （6）如何评测一个 Agent？
+#### （3）如何评测一个 Agent？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（6）如何评测一个 Agent？</summary>
+<summary>（3）如何评测一个 Agent？</summary>
 <p>关联知识点待核实。</p>
 </details>
 
@@ -68,12 +39,12 @@
 
 对 Prompt、模型、工具或记忆策略的改动，使用同一基线和对照运行，再抽查失败轨迹。评测集必须与开发样本隔离，且不能只奖励“修改了更多文件”或“调用了更多工具”。
 
+延伸阅读：[Agent 评测](../../../knowledge/llm/agent/agent-evaluation.md)。
 
-
-#### （7）云端容器迁移或重启后，怎样恢复 Agent 上下文？
+#### （4）云端容器迁移或重启后，怎样恢复 Agent 上下文？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（7）云端容器迁移或重启后，怎样恢复 Agent 上下文？</summary>
+<summary>（4）云端容器迁移或重启后，怎样恢复 Agent 上下文？</summary>
 <p>关联知识点待核实。</p>
 </details>
 
@@ -81,12 +52,12 @@
 
 恢复前要确认上一步工具调用是否已经产生副作用。对可重试的幂等步骤在限次预算内重试；对写操作用幂等键或查询操作状态后再决定续跑、补偿或转人工。迁移测试应覆盖容器崩溃、网络中断、检查点损坏和重复投递。
 
+延伸阅读：[检查点与断点续跑](../../../knowledge/llm/agent/agent-workflow-state.md)。
 
-
-#### （8）长任务怎样持续推进而不偏离最初目标？
+#### （5）长任务怎样持续推进而不偏离最初目标？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（8）长任务怎样持续推进而不偏离最初目标？</summary>
+<summary>（5）长任务怎样持续推进而不偏离最初目标？</summary>
 <p>关联知识点待核实。</p>
 </details>
 
@@ -94,20 +65,12 @@
 
 可加入计划—执行—验证循环、里程碑检查、预算和最大重规划次数。若出现冲突需求、关键前提缺失或连续无进展，应暂停并请求澄清或人工决策，这比把不确定性伪装成完成更可靠。
 
+延伸阅读：[Agent 意图澄清与目标对齐](../../../knowledge/llm/agent/agent-intent-clarification.md)。
 
-
-#### （9）Coding Agent 接入什么模型，怎样说明选型依据？
-
-<details data-binding-status="pending_semantic_verification">
-<summary>（9）Coding Agent 接入什么模型，怎样说明选型依据？</summary>
-<p>关联知识点待核实。</p>
-</details>
-
-先给出本人项目真实采用的模型标识、版本和使用范围，再说明代码任务效果、工具调用、上下文、延迟、成本和部署约束的比较方法。原帖只记有“接的什么模型”这一问，没有记录具体答案；本文不补造模型名称、参数或候选人的选型结果。
-#### （10）模型能力很强时，Agent 最重要的工程能力是什么？
+#### （6）模型能力很强时，Agent 最重要的工程能力是什么？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（10）模型能力很强时，Agent 最重要的工程能力是什么？</summary>
+<summary>（6）模型能力很强时，Agent 最重要的工程能力是什么？</summary>
 <p>关联知识点待核实。</p>
 </details>
 
@@ -115,10 +78,10 @@
 
 因此评价 Agent 不应只看单次回答，而应看它在真实约束下是否稳定完成任务、是否知道何时不该行动，以及失败是否可追踪。
 
-#### （11）“Lost in the Middle” 是什么，对上下文设计有什么影响？
+#### （7）“Lost in the Middle” 是什么，对上下文设计有什么影响？
 
 <details data-binding-status="pending_semantic_verification">
-<summary>（11）“Lost in the Middle” 是什么，对上下文设计有什么影响？</summary>
+<summary>（7）“Lost in the Middle” 是什么，对上下文设计有什么影响？</summary>
 <p>关联知识点待核实。</p>
 </details>
 
@@ -126,15 +89,35 @@
 
 应把核心约束放在稳定的系统层或近期工作状态中，对长文档按语义切分、检索并引用关键片段；通过位置扰动测试验证模型是否真的使用了证据。重复粘贴整份材料会增加成本，也未必提高可靠性。
 
+延伸阅读：[长上下文与位置偏置](../../../knowledge/llm/basics/llm-long-context.md)。
 
+#### （8）怎样实现大整数乘法？
 
+<details data-binding-status="pending_semantic_verification">
+<summary>（8）怎样实现大整数乘法？</summary>
+<p>关联知识点待核实。</p>
+</details>
 
-## 延伸阅读（非原题主绑定）
+把两个非负整数字符串从低位到高位逐位相乘。结果数组长度最多为两者长度之和；第 $i$、$j$ 位乘积累加到结果的 $i+j$ 位置，再统一处理进位，最后去除前导零。时间复杂度为 $O(mn)$，空间复杂度为 $O(m+n)$。
 
-以下原有阅读链接作为专题拓展，不代表每道历史原题已核实绑定，也不增加热度。
+实现时先处理零值和非法输入，使用足以容纳中间乘积的整数类型，并约定负号和前导零规则。若数字特别长，可再讨论分治乘法，但面试手写应优先保证朴素算法正确。
 
-- [Agent 记忆架构](../../../knowledge/llm/agent/agent-memory-architecture.md)。
-- [Agent 评测](../../../knowledge/llm/agent/agent-evaluation.md)。
-- [检查点与断点续跑](../../../knowledge/llm/agent/agent-workflow-state.md)。
-- [Agent 意图澄清与目标对齐](../../../knowledge/llm/agent/agent-intent-clarification.md)。
-- [长上下文与位置偏置](../../../knowledge/llm/basics/llm-long-context.md)。
+#### （9）C++ 原子计数如何使用，仍要注意什么？
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（9）C++ 原子计数如何使用，仍要注意什么？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+多个线程只做递增、读取这类独立原子操作时，可用 `std::atomic` 的 `fetch_add` 或自增操作，避免普通整数的读—改—写竞态。若计数只用于统计、不承载其他数据的发布同步，常可使用较弱的内存序；若它同时表示“数据已准备好”，则需用合适的 acquire/release 语义建立可见性关系。
+
+原子计数不等于解决所有并发问题。涉及多个字段的一致性、条件等待或复杂不变量时，仍可能需要互斥锁、条件变量或更高层并发结构；高频共享计数还可能受缓存行争用影响。
+
+#### （10）Coding Agent 接入什么模型，怎样说明选型依据？
+
+<details data-binding-status="pending_semantic_verification">
+<summary>（10）Coding Agent 接入什么模型，怎样说明选型依据？</summary>
+<p>关联知识点待核实。</p>
+</details>
+
+先给出本人项目真实采用的模型标识、版本和使用范围，再说明代码任务效果、工具调用、上下文、延迟、成本和部署约束的比较方法。原帖只记有“接的什么模型”这一问，没有记录具体答案；本文不补造模型名称、参数或候选人的选型结果。

@@ -1,16 +1,16 @@
-![密码存储和校验流程。注册时：明文密码加上每个用户唯一的随机盐，送进慢哈希函数 Argon2id 或 bcrypt，胡椒来自独立的密钥库，不和数据库放在一起；存下来的是包含算法、参数、盐和哈希值的一串字符。登录时从右往左：先取出这个用户的盐和参数，用同样参数对输入的密码重算，再做常量时间比较；通过后如果参数已经过时，就用新参数重新哈希。哈希不是加密，不可逆，没有解密这一步；MD5 和 SHA-256 太快，离线猜测成本过低，不适合存密码](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/password-hash-salt-pepper-verification-v3.dark.png)
+![密码存储和校验流程。注册时：明文密码加上每个用户唯一的随机盐，送进慢哈希函数 Argon2id 或 bcrypt，胡椒来自独立的密钥库，不和数据库放在一起；存下来的是包含算法、参数、盐和哈希值的一串字符。登录时从右往左：先取出这个用户的盐和参数，用同样参数对输入的密码重算，再做常量时间比较；通过后如果参数已经过时，就用新参数重新哈希。哈希不是加密，不可逆，没有解密这一步；MD5 和 SHA-256 太快，GPU 每秒能猜数十亿次，不适合存密码](https://font-end-journey-resources.oss-cn-hangzhou.aliyuncs.com/images/password-hash-salt-pepper-verification-v2.dark.png)
 *图：注册时密码加唯一盐送进慢哈希，胡椒单独存放；登录时取出盐和参数重算，常量时间比较，参数过时就顺手重哈希。*
 
 ---
 
-密码存储是应用安全的第一道防线，也是最容易被低估的一道。数据库一旦泄露，错误的存储方式会导致用户密码被批量破解；而采用独立随机 salt 和合理成本的密码哈希能显著提高离线猜测成本；弱密码仍可能被猜到。对于 AI Agent 平台而言，数据库中不仅存有用户密码，还存有大量 API Key 和第三方凭证，密码哈希策略的重要性更是倍增。
+密码存储是应用安全的第一道防线，也是最容易被低估的一道。数据库一旦泄露，错误的存储方式会导致用户密码被批量破解；而正确的方式让攻击者即便拿到数据，也无从下手。对于 AI Agent 平台而言，数据库中不仅存有用户密码，还存有大量 API Key 和第三方凭证，密码哈希策略的重要性更是倍增。
 
 ## 哈希 vs 加密：本质区别
 
 很多人混淆了这两个概念：
 
 - **加密（Encryption）**：双向操作，有密钥则可解密还原原文。适合需要取回原文的场景（如存储 API Key 供后续请求使用）。
-- **哈希（Hashing）**：单向操作，不存在解密步骤；密码低熵时仍可能通过猜测输入并验证找到原文。适合存储密码——系统根本不需要知道用户的原始密码，只需验证用户输入是否匹配。
+- **哈希（Hashing）**：单向操作，无法逆推原文。适合存储密码——系统根本不需要知道用户的原始密码，只需验证用户输入是否匹配。
 
 密码应当哈希而非加密。如果你加密存储密码，密钥一旦泄露，所有密码即刻暴露；而哈希后的密码，即便数据库被拖走，攻击者也只能逐个暴力猜测。
 
@@ -20,11 +20,14 @@ MD5、SHA-1、SHA-256 是通用哈希算法，设计目标是**快速**——这
 
 **彩虹表攻击（Rainbow Table）**：攻击者预先计算数十亿常见密码的哈希值，构建查找表。一旦有了哈希值，查表瞬间还原原文。加盐（salt）虽然能抵御预计算彩虹表，但并未解决根本问题。
 
-通用快速哈希允许大量离线猜测；随机盐能阻断跨账户共享预计算，但不会让单次猜测变慢。具体吞吐量依硬件、实现、算法而变，不能用某个 GPU 数字承诺破解时间。
+**暴力破解速度极快**：
+- 现代 GPU（如 RTX 4090）每秒可计算约 **164 亿次** MD5
+- 即便加了随机 salt，8 位纯数字密码仍能在秒级破解
+- SHA-256 稍慢，但量级相同，仍属于不可接受范围
 
 **碰撞漏洞**：MD5 和 SHA-1 已被证明存在碰撞（collision）——两个不同输入能产生相同哈希值，这在密码验证场景下会导致额外的安全隐患。
 
-> 目前没有公开实用的 SHA-256 碰撞攻击，但因为速度太快，同样不适合密码存储。"加了 salt 用 SHA-256" 是一个极其常见的误区。
+> SHA-256 无碰撞问题，但因为速度太快，同样不适合密码存储。"加了 salt 用 SHA-256" 是一个极其常见的误区。
 
 ## bcrypt：慢哈希的经典实现
 
@@ -33,17 +36,16 @@ bcrypt 由 Niels Provos 和 David Mazières 于 1999 年设计，至今仍是最
 **关键机制：**
 
 1. **内置 salt**：每次哈希自动生成 128 位随机 salt，嵌入结果字符串，无需单独存储。
-2. **cost factor（工作因子）**：控制哈希迭代次数。每增加 1，计算时间翻倍。同一设备上 cost 每增 1 通常计算量约翻倍；实际延迟按设备及并发实测。
+2. **cost factor（工作因子）**：控制哈希迭代次数。每增加 1，计算时间翻倍。`cost=10` 约耗时 100ms，`cost=12` 约耗时 400ms。
 3. **固定输出长度**：始终输出 60 字符的字符串，便于数据库字段设计。
 
 ```typescript
 import bcrypt from 'bcrypt';
 
-const SALT_ROUNDS = 12; // 示例成本；部署时实际压测，避免资源耗尽
+const SALT_ROUNDS = 12; // 生产环境推荐 12，高安全场景可用 14
 
 // 注册时：对明文密码进行哈希
 export async function hashPassword(plaintext: string): Promise<string> {
-  if (Buffer.byteLength(plaintext, 'utf8') > 72) throw new Error('Use an Argon2id password flow');
   return bcrypt.hash(plaintext, SALT_ROUNDS);
 }
 
@@ -52,7 +54,6 @@ export async function verifyPassword(
   plaintext: string,
   hashed: string
 ): Promise<boolean> {
-  if (Buffer.byteLength(plaintext, 'utf8') > 72) return false;
   return bcrypt.compare(plaintext, hashed);
 }
 ```
@@ -64,7 +65,19 @@ $2b$12$LKHd3.RcKA.eNy9MRb2sVeZFd9PaVV4DX4W.QkgWbKBFElXZBU9m2
 版本  cost
 ```
 
-**注意**：bcrypt 的密码输入最多处理前 72 字节（UTF-8 字节，不是字符），不能静默接受截断。新系统首选 Argon2id；旧 bcrypt 系统需要显式拒绝超限并引导迁移，使用原先版本验证后再按新算法重哈希。不要简单把无密钥 SHA-256 作为预哈希，因为快哈希泄露可能降低保护；若有兼容性要求，按 OWASP 的 vetted 带独立 pepper 预哈希方案制定版本化迁移。
+**注意**：bcrypt 只处理密码的**前 72 字节**，超长密码会被静默截断。如需支持长密码，可在传入前先做一次 SHA-256（转为固定长度的十六进制字符串）：
+
+```typescript
+import crypto from 'crypto';
+
+function prehash(password: string): string {
+  return crypto.createHash('sha256').update(password).digest('hex');
+}
+
+export async function hashPassword(plaintext: string): Promise<string> {
+  return bcrypt.hash(prehash(plaintext), SALT_ROUNDS);
+}
+```
 
 ## Argon2：现代首选
 
@@ -82,9 +95,9 @@ Argon2 是 2015 年密码哈希大赛（Password Hashing Competition，PHC）的
 
 | 参数 | 含义 | OWASP 最低推荐值 |
 |------|------|-----------------|
-| `memoryCost` | 内存用量（KiB） | 19 MiB（19456） |
-| `timeCost` | 迭代次数 | 2 |
-| `parallelism` | 并行度 | 1 |
+| `memoryCost` | 内存用量（KB） | 64 MB（65536） |
+| `timeCost` | 迭代次数 | 3 |
+| `parallelism` | 并行线程数 | 4 |
 
 ```typescript
 import argon2 from 'argon2';
@@ -92,7 +105,7 @@ import argon2 from 'argon2';
 export async function hashPassword(plaintext: string): Promise<string> {
   return argon2.hash(plaintext, {
     type: argon2.argon2id,
-    memoryCost: 65536, // 64 MiB 示例高于最低建议，须按并发资源压测
+    memoryCost: 65536, // 64 MB，使 GPU 并行破解极为昂贵
     timeCost: 3,
     parallelism: 4,
   });
@@ -106,7 +119,7 @@ export async function verifyPassword(
 }
 ```
 
-Argon2 的内存硬度（memory-hardness）是核心优势：破解每个哈希都需要大量内存，增加 GPU 并行猜测的内存和带宽成本，而 bcrypt 在这方面相对较弱。
+Argon2 的内存硬度（memory-hardness）是核心优势：破解每个哈希都需要大量内存，GPU 并行破解的成本呈指数级上升，而 bcrypt 在这方面相对较弱。
 
 ## 算法对比
 
@@ -126,9 +139,9 @@ Argon2 的内存硬度（memory-hardness）是核心优势：破解每个哈希�
 ```mermaid
 flowchart TD
     subgraph 注册流程
-        A[用户提交密码] --> B{基础校验\n长度/策略}
+        A[用户提交密码] --> B{基础校验\n长度/复杂度}
         B -->|不合格| C[返回错误提示]
-        B -->|合格| D[泄露/常用密码阻断]
+        B -->|合格| D[HaveIBeenPwned 泄露检测\n可选]
         D --> E[Argon2id / bcrypt 哈希\n自动生成 salt]
         E --> F[存入数据库\n仅存 hashedPassword]
         F --> G[注册成功]
@@ -145,7 +158,7 @@ flowchart TD
     end
 ```
 
-**时序攻击防护（Timing Attack）**：登录时用户存在与否都执行同成本级哈希比对以减轻枚举，但数据库、缓存与算法版本仍可能导致差异；还要统一错误和限速。否则"用户不存在"会比"密码错误"响应更快，攻击者可借此枚举有效用户名。
+**时序攻击防护（Timing Attack）**：登录时无论用户是否存在，都应执行等时的哈希比对。否则"用户不存在"会比"密码错误"响应更快，攻击者可借此枚举有效用户名。
 
 ```typescript
 // 防用户枚举的登录实现
@@ -162,7 +175,7 @@ async function login(email: string, password: string) {
   if (!user || !isValid) {
     throw new Error('用户名或密码错误');
   }
-  return { id: user.id }; // 不暴露 password hash，随后由会话层颁发凭据
+  return user;
 }
 ```
 
@@ -175,7 +188,7 @@ Agent 平台不仅存储用户密码，还存储用户配置的第三方 API Key
 - 数据库只存密文，应用层解密后使用
 
 **策略 B：仅需验证（如用户自己粘贴 Key 验证所有权）**
-- 只针对无需取回且高熵随机生成的 token，可保存校验摘要或 HMAC，列表仅展示前缀。用户密码、低熵或无法确认熵的凭据不适用快速无密钥摘要。
+- 哈希存储，展示时只显示前缀，其余脱敏
 - 格式：`sk-proj-xxxx...` → 数据库存 `SHA-256(key)` + 前缀 `sk-proj-xxxx`
 
 ```typescript
@@ -196,8 +209,10 @@ export function storeApiKey(rawKey: string): StoredApiKey {
 export function verifyApiKey(rawKey: string, stored: StoredApiKey): boolean {
   const hash = crypto.createHash('sha256').update(rawKey).digest('hex');
   // 使用 timingSafeEqual 防止时序攻击
-  if (!/^[0-9a-f]{64}$/.test(stored.hashedKey)) return false;
-  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(stored.hashedKey, 'hex'));
+  return crypto.timingSafeEqual(
+    Buffer.from(hash),
+    Buffer.from(stored.hashedKey)
+  );
 }
 ```
 
@@ -225,13 +240,13 @@ bcrypt `cost=10` 对低配服务器可接受，但高并发场景下要评估服
 
 **误区 4：忘记处理 bcrypt 72 字节截断**
 
-长密码（passphrase 风格）在 bcrypt 下会被截断，应显式拒绝截断并规划 Argon2id 迁移，不能偷偷改预哈希格式导致既有凭据失效。
+长密码（passphrase 风格）在 bcrypt 下会被截断，需要预处理或改用 Argon2。
 
 **最佳实践清单：**
 - 使用 Argon2id（新项目）或 bcrypt `cost≥12`（老项目）
 - 密码强度校验：长度 ≥ 12，可用 `zxcvbn` 库评分
 - 登录失败计数 + 指数退避锁定（防暴力破解）
-- 符合 NIST 验证要求的系统须在注册/更改密码时做受阻密码列表校验；实现可选本地列表或隐私保护查询，不上传完整密码
+- 注册时可选接入 HaveIBeenPwned 泄露检测
 - 所有密码操作在服务端执行，前端只做格式校验
 - API Key 哈希存储，只展示前缀，永不记录原文
 
