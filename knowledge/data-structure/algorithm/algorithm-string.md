@@ -13,7 +13,8 @@ JavaScript 字符串按 UTF-16 code unit 存储，`length` 与下标统计 code 
 
 ```javascript
 const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'grapheme' });
-const graphemes = [...segmenter.segment('Á👨‍👩‍👧')].map(item => item.segment);
+const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}'; // 用零宽连接符连成一个家庭表情
+const graphemes = [...segmenter.segment('A\u0301' + family)].map(item => item.segment);
 ```
 
 算法题若明确输入仅为 ASCII，可以按下标处理；产品代码必须把这个假设写进契约。
@@ -111,7 +112,7 @@ function longestAtLeastK(text, k) {
 }
 ```
 
-例如 `('ababbc', 2)` 返回 5，`('aabcabb', 3)` 返回 0，`('😀😀a', 2)` 返回 2。k=1 时整串合法；k 大于字符数时无解。这里的“字符”仍不是 grapheme cluster，需要按用户感知字符处理时，应先按前面的分段合同调整输入。
+例如 `('ababbc', 2)` 返回 5，`('aabcabb', 3)` 返回 0，`('\u{1F600}\u{1F600}a', 2)` 返回 2。k=1 时整串合法；k 大于字符数时无解。这里的“字符”仍不是 grapheme cluster，需要按用户感知字符处理时，应先按前面的分段合同调整输入。
 
 设长度为 n、不同字符数为 D。同一分治深度的区间互不重叠，总扫描量至多 O(n)；每次继续分割都会从该路径上删除至少一种字符，深度至多 D，因此时间上界为 O(nD)，一般输入最坏可达 O(n²)。字符数组、待处理区间和频次表的存活额外空间合计 O(n)。只有字符集大小被明确固定时，才能把 D 当作常数，不能仅因“用了分治”就声称 O(n log n)。
 
@@ -152,7 +153,7 @@ function longestPalindromeLength(text) {
 
 有 $O(N)$ 个中心，每个最多扩展 $O(N)$ 次，最坏时间 $O(N^2)$，例如全部字符相同的文本。扩展本身只用常数工作空间，但本实现的 `Array.from` 保存字符数组，因此**总额外空间为 $O(N)$**；不能把整个实现称为 $O(1)$ 空间。
 
-按此合同，空串、`a`、`abba`、`abc`、`aaaa`、`😀a😀` 分别返回 0、1、4、1、4、3。JavaScript 的[String 迭代器规范](https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype-%symbol.iterator%)按 code point 生成元素；组合字素仍可能由多个 code point 组成。若业务要按用户感知字符计长，应先按前述 Unicode 分段规则得到 grapheme 数组，再采用同一中心扩展不变量，另计分段成本。
+按此合同，空串、`a`、`abba`、`abc`、`aaaa`、`'\u{1F600}a\u{1F600}'` 分别返回 0、1、4、1、4、3。JavaScript 的[String 迭代器规范](https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype-%symbol.iterator%)按 code point 生成元素；组合字素仍可能由多个 code point 组成。若业务要按用户感知字符计长，应先按前述 Unicode 分段规则得到 grapheme 数组，再采用同一中心扩展不变量，另计分段成本。
 
 ## KMP 为什么不回退文本指针
 
@@ -233,7 +234,7 @@ function editDistance(source, target) {
 }
 ```
 
-本例用 `Array.from` 按 Unicode code point 迭代，避免把 `😀` 的 surrogate pair 拆成两次删除，但仍可能拆开组合字素或家庭 emoji；[字符串迭代器文档](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator)与前述 Unicode 分段规则说明了这个区别。这里逐 code point 精确比较，不自动归一化：`editDistance('é', 'e\u0301')` 为 2。若产品要求按用户感知字符计费或比较，应先约定归一化与 grapheme 分段，再对分段数组应用相同递推。
+本例用 `Array.from` 按 Unicode code point 迭代，避免把笑脸 `'\u{1F600}'` 的 surrogate pair 拆成两次删除，但仍可能拆开组合字素或家庭 emoji；[字符串迭代器文档](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator)与前述 Unicode 分段规则说明了这个区别。这里逐 code point 精确比较，不自动归一化：`editDistance('é', 'e\u0301')` 为 2。若产品要求按用户感知字符计费或比较，应先约定归一化与 grapheme 分段，再对分段数组应用相同递推。
 
 空串到空串为 0，空串到 `abc` 为 3，`ab` 到 `ba` 为 2，不能把交换当成一次编辑。字符长度为 n、m 时，完整表的时间和空间为 $O((n+1)(m+1))$，非空时通常写为 $O(nm)$。只求距离可压缩 DP 工作空间为 $O(\min(n,m)+1)$，字符数组仍占 $O(n+m)$；本例保留完整表以展示状态，但只返回距离，恢复具体操作还需回溯最优前驱。
 
@@ -270,14 +271,14 @@ function compareVersions(a, b) {
 
 ### 高频考点题 1：length 的含义
 
-JavaScript 里 `'😀'.length` 是多少？
+JavaScript 里，笑脸用 `'\u{1F600}'` 表示。`'\u{1F600}'.length` 是多少？
 
 - A. 1
 - B. 0
 - C. 4
 - D. 2
 
-**答案：D。** length 按 UTF-16 code unit 计数，emoji 占两个；用户可见字符还要按字形簇分段。
+**答案：D。** length 按 UTF-16 code unit 计数，这个笑脸占两个码元；用户可见字符还要按字形簇分段。
 
 ### 高频考点题 2：滑动窗口更新 left
 
