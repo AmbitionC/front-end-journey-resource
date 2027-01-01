@@ -393,8 +393,8 @@
       "id": "agent-memory:mermaid:107",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/agent/agent-memory.md",
-      "articleSha256": "2f8da337228e56c4e353a9e319e9950081ad842b4f3145ec138eabe15f7e9032",
-      "line": 107,
+      "articleSha256": "710b5ab74dc84f69cbf524e7caa4a51b73c6946df239d8b9dfd22ed8ed895c62",
+      "line": 108,
       "sourceText": "flowchart LR\n    A[输入文本] --> B[生成嵌入向量]\n    B --> C[NLP 实体提取]\n    C --> D[关系抽取]\n    D --> E[可选：写入关系/图索引]\n    B --> F[可选：写入向量索引]\n    E & F --> G[存储完成]\n",
       "sourceSha256": "59666da273aaca666df47b98b88122c5f9f0c4968efbb517b2d07e70f7e242ad",
       "type": "flowchart",
@@ -463,8 +463,8 @@
       "id": "agent-memory:mermaid:159",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/agent/agent-memory.md",
-      "articleSha256": "2f8da337228e56c4e353a9e319e9950081ad842b4f3145ec138eabe15f7e9032",
-      "line": 159,
+      "articleSha256": "710b5ab74dc84f69cbf524e7caa4a51b73c6946df239d8b9dfd22ed8ed895c62",
+      "line": 160,
       "sourceText": "sequenceDiagram\n    participant A as Agent\n    participant E as Embedder\n    participant V as 可选向量索引\n\n    Note over A: 存储阶段\n    A->>E: \"用户张三是 Python 开发者\"\n    E->>A: [0.12, -0.34, 0.87, ...]  模型定义的维度\n    A->>V: upsert(vector, metadata)\n\n    Note over A: 检索阶段\n    A->>E: \"张三擅长什么\"\n    E->>A: [0.11, -0.31, 0.85, ...]\n    A->>V: search_similar(query_vector, top_k=policy.top_k)\n    V->>A: 相关记忆列表 + 相似度分数\n",
       "sourceSha256": "4838c82bf252b30a207050d4e57cf5e994d94c277e1930a8f2d05890a7fde3e4",
       "type": "sequenceDiagram",
@@ -501,8 +501,8 @@
       "id": "agent-memory:mermaid:193",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/agent/agent-memory.md",
-      "articleSha256": "2f8da337228e56c4e353a9e319e9950081ad842b4f3145ec138eabe15f7e9032",
-      "line": 193,
+      "articleSha256": "710b5ab74dc84f69cbf524e7caa4a51b73c6946df239d8b9dfd22ed8ed895c62",
+      "line": 194,
       "sourceText": "flowchart TD\n    A[输入] -->|编码| B[提取元数据 + 可选索引表示]\n    B --> C{记忆类型路由}\n    C -->|临时| D[工作记忆\\nTTL 管理]\n    C -->|事件| E[情景记忆\\n持久存储 + 可选索引]\n    C -->|知识| F[语义记忆\\n按查询选择索引]\n    D -->|授权 + 保留政策 + 事实检查| G[整合 Consolidation]\n    G --> E\n    E -->|校验后抽象为可复用知识| F\n    D & E & F -->|定期清理| H[遗忘 Forgetting]\n    E & F -->|用户查询| I[检索 Retrieval]\n",
       "sourceSha256": "e0a724ed743ff65c7b8c82ff531574010011582050416071363885863863de83",
       "type": "flowchart",
@@ -758,7 +758,7 @@
       "id": "build-agent-framework:archify:27",
       "kind": "archify",
       "articlePath": "knowledge/llm/agent/build-agent-framework.md",
-      "articleSha256": "70d482bbac299270178f5cc6815fda8866cd0459472815a6e4c7ae6fb1a3c330",
+      "articleSha256": "a5f464ba9fc782b592e21ffe60222599c9a4a332e21edd1ce4587d7cf8fd1e9d",
       "line": 43,
       "sourceText": "<iframe\n  src=\"/archify/build-agent-framework.html\"\n  title=\"最小 Agent 运行时交互架构图\"\n></iframe>",
       "sourceSha256": "6447d0e5e861f910b7288aa2a39e9c72d8f3dd50af6f67970407e911d61ab4d5",
@@ -1707,7 +1707,7 @@
       "id": "ai-observability:mermaid:61",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/production/ai-observability.md",
-      "articleSha256": "59d9373d8ea81ee2d60ce33e413d874e35a0f21714d4d97a85cbb2debab7b508",
+      "articleSha256": "4cd3457207625ec4010dc27c2bd726ba21e6445f5b8f959bf42d6ce54a1c7d59",
       "line": 61,
       "sourceText": "sequenceDiagram\n    participant U as 用户\n    participant T as Trace (agent-run)\n    participant S1 as Span: intent-classify\n    participant G1 as Generation: llm-plan\n    participant S2 as Span: rag-retrieval\n    participant G2 as Generation: llm-answer\n    participant S3 as Span: tool-search\n\n    U->>T: 用户输入 query\n    T->>S1: 意图识别\n    S1-->>T: intent=Q&A\n    T->>G1: 规划步骤 (LLM 调用)\n    Note over G1: model/version + input/output usage\n    G1-->>T: plan=[retrieve, answer]\n    T->>S2: RAG 向量检索\n    S2-->>T: docs × 5\n    T->>S3: 工具调用 web-search\n    S3-->>T: search results\n    T->>G2: 生成最终回答 (LLM 调用)\n    Note over G2: model/version + input/output usage + price snapshot\n    G2-->>T: answer text\n    T-->>U: 返回最终回答\n",
       "sourceSha256": "3d8f5c2f04b1cfe8848fcb4b9cb53048411eb83eed38c730ad67eb6f92a9e251",
@@ -1777,10 +1777,10 @@
       "id": "ai-observability:mermaid:87",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/production/ai-observability.md",
-      "articleSha256": "59d9373d8ea81ee2d60ce33e413d874e35a0f21714d4d97a85cbb2debab7b508",
+      "articleSha256": "4cd3457207625ec4010dc27c2bd726ba21e6445f5b8f959bf42d6ce54a1c7d59",
       "line": 87,
-      "sourceText": "graph TD\n    TR[\"🔷 Trace: agent-run<br/>duration | computed cost\"]\n    S1[\"Span: intent-classify<br/>duration\"]\n    G1[\"Generation: llm-plan<br/>model/version | token usage\"]\n    S2[\"Span: rag-retrieval<br/>duration | configured top-k\"]\n    S3[\"Span: tool-search<br/>duration\"]\n    G2[\"Generation: llm-answer<br/>model/version | token usage\"]\n\n    TR --> S1\n    TR --> G1\n    TR --> S2\n    TR --> S3\n    TR --> G2\n",
-      "sourceSha256": "a25c816ed2b37abb9e3b9cc86efada6761bb595cd4254d7f5ec0604ffd70b34f",
+      "sourceText": "graph TD\n    TR[\"#128311; Trace: agent-run<br/>duration | computed cost\"]\n    S1[\"Span: intent-classify<br/>duration\"]\n    G1[\"Generation: llm-plan<br/>model/version | token usage\"]\n    S2[\"Span: rag-retrieval<br/>duration | configured top-k\"]\n    S3[\"Span: tool-search<br/>duration\"]\n    G2[\"Generation: llm-answer<br/>model/version | token usage\"]\n\n    TR --> S1\n    TR --> G1\n    TR --> S2\n    TR --> S3\n    TR --> G2\n",
+      "sourceSha256": "3e9e494e526dc9f80c601a5d3e5b95a6065ce00f25d4935c2b7d4f3c1e8e6794",
       "type": "graph",
       "cacheKey": "80aea3c53846e51e66fcb7dacdf3ac6f89261800158748a40f74fb860b27f7ce",
       "renderer": {
@@ -1841,14 +1841,19 @@
           "width": 1010,
           "height": 492
         }
-      ]
+      ],
+      "normalization": {
+        "kind": "mermaid-equivalent-entities-and-breaks-v1",
+        "normalizedSource": "graph TD\n    TR[\"🔷 Trace: agent-run<br/>duration | computed cost\"]\n    S1[\"Span: intent-classify<br/>duration\"]\n    G1[\"Generation: llm-plan<br/>model/version | token usage\"]\n    S2[\"Span: rag-retrieval<br/>duration | configured top-k\"]\n    S3[\"Span: tool-search<br/>duration\"]\n    G2[\"Generation: llm-answer<br/>model/version | token usage\"]\n\n    TR --> S1\n    TR --> G1\n    TR --> S2\n    TR --> S3\n    TR --> G2\n",
+        "normalizedSha256": "a25c816ed2b37abb9e3b9cc86efada6761bb595cd4254d7f5ec0604ffd70b34f"
+      }
     },
     {
       "id": "ai-observability:mermaid:326",
       "kind": "mermaid",
       "articlePath": "knowledge/llm/production/ai-observability.md",
-      "articleSha256": "59d9373d8ea81ee2d60ce33e413d874e35a0f21714d4d97a85cbb2debab7b508",
-      "line": 360,
+      "articleSha256": "4cd3457207625ec4010dc27c2bd726ba21e6445f5b8f959bf42d6ce54a1c7d59",
+      "line": 361,
       "sourceText": "flowchart LR\n    A[\"线上采样\\nOnline Sampling\"] --> B[\"数据集构建\\nDataset Building\"]\n    B --> C[\"离线评估\\nOffline Evaluation\"]\n    C --> D[\"回归对比\\nRegression Analysis\"]\n    D -->|\"发现退步\"| E[\"Prompt / 模型修复\"]\n    E --> A\n    D -->|\"确认改进\"| F[\"发布新版本\"]\n    F --> A\n",
       "sourceSha256": "53251f45b43534c320d33cab99136b37413d55ab8a1e5879b1393d3943499a9b",
       "type": "flowchart",
@@ -3756,13 +3761,13 @@
       "id": "sql-injection:mermaid:61",
       "kind": "mermaid",
       "articlePath": "knowledge/backend/auth/sql-injection.md",
-      "articleSha256": "0ec3791247fff26f6290aa69c95b72c1c9592f3849239acf0988cc3c99019844",
+      "articleSha256": "45c4f38fff67a4647ccd6e9a715b921b416bda313f4d1408e6463961f30d3d5f",
       "line": 61,
-      "sourceText": "flowchart LR\n    subgraph danger[\"危险：字符串拼接\"]\n        A1[用户输入] --> B1[\"拼接成 SQL 字符串\\nSELECT * WHERE name='${input}'\"]\n        B1 --> C1[数据库解析执行\\n输入被当作 SQL 指令]\n        C1 --> D1[\"💥 注入成功\"]\n    end\n\n    subgraph safe[\"安全：参数化查询\"]\n        A2[用户输入] --> B2[\"发送预编译语句\\nSELECT * WHERE name = ?\"]\n        B2 --> C2[\"输入作为独立参数传递\\n数据库只当纯数据处理\"]\n        C2 --> D2[\"✅ 查询安全执行\"]\n    end\n",
-      "sourceSha256": "c8f7d82185022ea7475c5c3847ff33e6dee9ceb6c2a1899f27c3dc156f5e48a3",
+      "sourceText": "flowchart LR\n    subgraph danger[\"危险：字符串拼接\"]\n        A1[用户输入] --> B1[\"拼接成 SQL 字符串\\nSELECT * WHERE name='${input}'\"]\n        B1 --> C1[数据库解析执行\\n输入被当作 SQL 指令]\n        C1 --> D1[\"#128165; 注入成功<br>\"]\n    end\n\n    subgraph safe[\"安全：参数化查询\"]\n        A2[用户输入] --> B2[\"发送预编译语句\\nSELECT * WHERE name = ?\"]\n        B2 --> C2[\"输入作为独立参数传递\\n数据库只当纯数据处理\"]\n        C2 --> D2[\"✅ 查询安全执行\"]\n    end\n",
+      "sourceSha256": "fe92105c0cd76b670c1630193988ad4aafe2b36584e366017d4ab7ef3f3245ea",
       "type": "flowchart",
       "normalization": {
-        "kind": "quote-subgraph-titles-v1",
+        "kind": "mermaid-equivalent-entities-and-breaks-v1",
         "normalizedSource": "flowchart LR\n    subgraph danger[\"危险：字符串拼接\"]\n        A1[用户输入] --> B1[\"拼接成 SQL 字符串\\nSELECT * WHERE name='${input}'\"]\n        B1 --> C1[数据库解析执行\\n输入被当作 SQL 指令]\n        C1 --> D1[\"💥 注入成功\"]\n    end\n\n    subgraph safe[\"安全：参数化查询\"]\n        A2[用户输入] --> B2[\"发送预编译语句\\nSELECT * WHERE name = ?\"]\n        B2 --> C2[\"输入作为独立参数传递\\n数据库只当纯数据处理\"]\n        C2 --> D2[\"✅ 查询安全执行\"]\n    end\n",
         "normalizedSha256": "c8f7d82185022ea7475c5c3847ff33e6dee9ceb6c2a1899f27c3dc156f5e48a3"
       },
@@ -5840,10 +5845,10 @@
       "id": "agent-skill-map:mermaid:89",
       "kind": "mermaid",
       "articlePath": "knowledge/career/agent-skill-map.md",
-      "articleSha256": "14c3a78422a340a6d8118bf7eee7f337e5aec75cededeb50d51c5a4952139567",
+      "articleSha256": "81d86b9b521a7a615d6c219aa9194e67c342ff62d3b36a0a71ec082c681a8547",
       "line": 89,
-      "sourceText": "flowchart TD\n    L1[\"🧱 Layer 1\\n大模型基础\\nTransformer · Token · 推理参数 · 模型选型\"]\n    L2[\"✍️ Layer 2\\nPrompt & 上下文工程\\nSystem Prompt · CoT · Few-shot · 上下文管理\"]\n    L3[\"🔍 Layer 3\\nRAG & 数据管道\\nEmbedding · 向量数据库 · Chunking · 检索\"]\n    L4[\"🤖 Layer 4\\nAgent 范式与核心能力\\nReAct · 记忆 · 规划 · 工具调用\"]\n    L5[\"🛠️ Layer 5\\n框架与工具链\\nLangChain-JS · Vercel AI SDK · MCP 协议\"]\n    L6[\"🔬 Layer 6\\n评估与调试\\nTracing · 评估框架 · 调试技巧\"]\n    L7[\"🚀 Layer 7\\n工程化与部署\\n容错 · 监控 · 成本控制\"]\n\n    L1 --> L2\n    L1 --> L3\n    L2 --> L4\n    L3 --> L4\n    L4 --> L5\n    L5 --> L6\n    L6 --> L7\n",
-      "sourceSha256": "c1266837f2dcf0a7958ef82b4cb1b0e2b6ffcae7fc32fe797b13a13bc8be3e19",
+      "sourceText": "flowchart TD\n    L1[\"#129521; Layer 1<br/>大模型基础<br/>Transformer · Token · 推理参数 · 模型选型\"]\n    L2[\"✍️ Layer 2\\nPrompt & 上下文工程\\nSystem Prompt · CoT · Few-shot · 上下文管理\"]\n    L3[\"#128269; Layer 3<br/>RAG & 数据管道<br/>Embedding · 向量数据库 · Chunking · 检索\"]\n    L4[\"#129302; Layer 4<br/>Agent 范式与核心能力<br/>ReAct · 记忆 · 规划 · 工具调用\"]\n    L5[\"#128736;️ Layer 5<br/>框架与工具链<br/>LangChain-JS · Vercel AI SDK · MCP 协议\"]\n    L6[\"#128300; Layer 6<br/>评估与调试<br/>Tracing · 评估框架 · 调试技巧\"]\n    L7[\"#128640; Layer 7<br/>工程化与部署<br/>容错 · 监控 · 成本控制\"]\n\n    L1 --> L2\n    L1 --> L3\n    L2 --> L4\n    L3 --> L4\n    L4 --> L5\n    L5 --> L6\n    L6 --> L7\n",
+      "sourceSha256": "f2833a199b21837a6d4e1f54e6d8d9d8d36bb6edc6d5028608e6b4c75ec0b73e",
       "type": "flowchart",
       "cacheKey": "eb6fece1670d4e5632be1be83847059894ffb69bdfc839a5681b52d429fa1166",
       "renderer": {
@@ -5872,7 +5877,12 @@
       "outputSha256": "9b40a8c884a8aec1a6444b268467e20ea238ad0b0ec38264a9da7ee1e1b9174a",
       "width": 1252,
       "height": 2076,
-      "renderedVectorSha256": "51dc39594160293744b88cfc7097f19bfb8c85d5093b004857d291e943ffcccf"
+      "renderedVectorSha256": "51dc39594160293744b88cfc7097f19bfb8c85d5093b004857d291e943ffcccf",
+      "normalization": {
+        "kind": "mermaid-equivalent-entities-and-breaks-v1",
+        "normalizedSource": "flowchart TD\n    L1[\"🧱 Layer 1\\n大模型基础\\nTransformer · Token · 推理参数 · 模型选型\"]\n    L2[\"✍️ Layer 2\\nPrompt & 上下文工程\\nSystem Prompt · CoT · Few-shot · 上下文管理\"]\n    L3[\"🔍 Layer 3\\nRAG & 数据管道\\nEmbedding · 向量数据库 · Chunking · 检索\"]\n    L4[\"🤖 Layer 4\\nAgent 范式与核心能力\\nReAct · 记忆 · 规划 · 工具调用\"]\n    L5[\"🛠️ Layer 5\\n框架与工具链\\nLangChain-JS · Vercel AI SDK · MCP 协议\"]\n    L6[\"🔬 Layer 6\\n评估与调试\\nTracing · 评估框架 · 调试技巧\"]\n    L7[\"🚀 Layer 7\\n工程化与部署\\n容错 · 监控 · 成本控制\"]\n\n    L1 --> L2\n    L1 --> L3\n    L2 --> L4\n    L3 --> L4\n    L4 --> L5\n    L5 --> L6\n    L6 --> L7\n",
+        "normalizedSha256": "c1266837f2dcf0a7958ef82b4cb1b0e2b6ffcae7fc32fe797b13a13bc8be3e19"
+      }
     },
     {
       "id": "algorithm-heap-archify-minheap-operations-largest-topk",

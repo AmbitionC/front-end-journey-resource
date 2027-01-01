@@ -63,7 +63,7 @@ flowchart LR
     subgraph danger["危险：字符串拼接"]
         A1[用户输入] --> B1["拼接成 SQL 字符串\nSELECT * WHERE name='${input}'"]
         B1 --> C1[数据库解析执行\n输入被当作 SQL 指令]
-        C1 --> D1["💥 注入成功"]
+        C1 --> D1["#128165; 注入成功<br>"]
     end
 
     subgraph safe["安全：参数化查询"]

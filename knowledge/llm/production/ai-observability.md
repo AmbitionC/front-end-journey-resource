@@ -86,7 +86,7 @@ sequenceDiagram
 
 ```mermaid
 graph TD
-    TR["🔷 Trace: agent-run<br/>duration | computed cost"]
+    TR["#128311; Trace: agent-run<br/>duration | computed cost"]
     S1["Span: intent-classify<br/>duration"]
     G1["Generation: llm-plan<br/>model/version | token usage"]
     S2["Span: rag-retrieval<br/>duration | configured top-k"]
@@ -147,6 +147,7 @@ LangSmith 是 LangChain 团队提供的可观测与评估平台。当前接入�
 使用 LangChain 的项目只需设置环境变量，框架会自动 hook 所有 LLM 调用：
 
 ```python
+# Agent 可观测性与全链路 Tracing
 import os
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
 os.environ["LANGCHAIN_API_KEY"] = "ls__your_api_key"

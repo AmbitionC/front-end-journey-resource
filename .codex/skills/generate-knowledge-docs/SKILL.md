@@ -15,6 +15,8 @@ Turn one or many titles into accurate, teachable Markdown documents. Research be
 
 历史审查时，KEEP 只进入独立逐篇审证清单，不进入下文的 create/update 写稿 manifest、知识更新历史或发布后海报流程；表述、计数和文件保持不变，先前已上线的修订也必须回对历史原稿重新审查。
 
+**站内面经数以目录为准。** 正文、速读和关联短答不写随采集变化的累计场次、热度或排名。核查时按同一版本的 `interviewCount` 和 `interviewCountBasis` 解释来源篇数，缺值记未知，不能用热度或反链条数推算。明确时间范围和出处的历史统计可保留。遇到过期数字，只改受影响的句子，保留原题与技术内容。
+
 ## Inputs
 
 Accept one title, a list of titles or keys, a subtree, or an update criterion as input. Use any audience, depth, length, language, source, or style constraints the user supplies.

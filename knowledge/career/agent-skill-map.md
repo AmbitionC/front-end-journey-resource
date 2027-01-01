@@ -88,13 +88,13 @@ Tracing（链路追踪）让你能看到每一次 LLM 调用的输入输出；�
 
 ```mermaid
 flowchart TD
-    L1["🧱 Layer 1\n大模型基础\nTransformer · Token · 推理参数 · 模型选型"]
+    L1["#129521; Layer 1<br/>大模型基础<br/>Transformer · Token · 推理参数 · 模型选型"]
     L2["✍️ Layer 2\nPrompt & 上下文工程\nSystem Prompt · CoT · Few-shot · 上下文管理"]
-    L3["🔍 Layer 3\nRAG & 数据管道\nEmbedding · 向量数据库 · Chunking · 检索"]
-    L4["🤖 Layer 4\nAgent 范式与核心能力\nReAct · 记忆 · 规划 · 工具调用"]
-    L5["🛠️ Layer 5\n框架与工具链\nLangChain-JS · Vercel AI SDK · MCP 协议"]
-    L6["🔬 Layer 6\n评估与调试\nTracing · 评估框架 · 调试技巧"]
-    L7["🚀 Layer 7\n工程化与部署\n容错 · 监控 · 成本控制"]
+    L3["#128269; Layer 3<br/>RAG & 数据管道<br/>Embedding · 向量数据库 · Chunking · 检索"]
+    L4["#129302; Layer 4<br/>Agent 范式与核心能力<br/>ReAct · 记忆 · 规划 · 工具调用"]
+    L5["#128736;️ Layer 5<br/>框架与工具链<br/>LangChain-JS · Vercel AI SDK · MCP 协议"]
+    L6["#128300; Layer 6<br/>评估与调试<br/>Tracing · 评估框架 · 调试技巧"]
+    L7["#128640; Layer 7<br/>工程化与部署<br/>容错 · 监控 · 成本控制"]
 
     L1 --> L2
     L1 --> L3
