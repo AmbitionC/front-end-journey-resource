@@ -5657,6 +5657,9 @@
             "key": "algorithm-array",
             "isLeaf": true,
             "filePath": "data-structure/algorithm",
+            "tags": [
+              "至多 K 个不同字符"
+            ],
             "contentStatus": "published",
             "heat": 16,
             "currRank": 5,
